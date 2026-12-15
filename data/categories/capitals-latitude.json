@@ -18,50 +18,32 @@
     {
       "name": "REST Countries v3.1 source file (official GitLab repository)",
       "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
-      "retrievedAt": "2026-12-15T15:40:14Z",
+      "retrievedAt": "2026-12-15T15:51:30Z",
       "bytes": 1475287,
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "rawFile": "data/raw/rest-countries-v3.1.json"
     },
     {
-      "name": "QLever Wikidata SPARQL: country sitelinks (P298) [schema:about path]",
+      "name": "QLever Wikidata SPARQL: country sitelinks (P298) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T15:40:14Z",
-      "bytes": 135,
-      "sha256": "c78342e42aeb6ad92ff93efebc26f90e0fd265bb6d77cbfdc050e6d4e464318c",
-      "rawFile": "data/raw/qlever-country-sitelinks.json",
-      "querySha256": "a054a107f48b95b9b3f1cf7af5f728d28f6f42f92c7ceaa954b4cd42c669edc1"
-    },
-    {
-      "name": "QLever Wikidata SPARQL: country sitelinks (P298) [direct wikibase:sitelinks fallback]",
-      "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T15:40:15Z",
+      "retrievedAt": "2026-12-15T15:51:31Z",
       "bytes": 53143,
-      "sha256": "cc9588c954cc93f038e76eda80adf524800b0d05f0d30f5b80adef27d3d1121e",
-      "rawFile": "data/raw/qlever-country-sitelinks-direct.json",
+      "sha256": "40dd8a3e7fd6924a2bbe2adb2dd69a71cb211066648502d8ca0949018459df79",
+      "rawFile": "data/raw/qlever-country-sitelinks.json",
       "querySha256": "1d59bb1f9ea3468ac9105e11db03780a5463f42f0ab9e8dabdfb6900fd542c5d"
     },
     {
-      "name": "QLever Wikidata SPARQL: capitals (P36) with coordinates (P625) [schema:about path]",
+      "name": "QLever Wikidata SPARQL: capitals (P36) with coordinates (P625) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T15:40:38Z",
-      "bytes": 193257,
-      "sha256": "16af57390764a1a0454356e4b4a16e6806cb636f093d2e811b8e0f6b8251c3a3",
+      "retrievedAt": "2026-12-15T15:51:33Z",
+      "bytes": 193970,
+      "sha256": "0d1f653d8684e382dfd6ef3af10ffdb40711683aeca37f88c3afd5914eee0628",
       "rawFile": "data/raw/qlever-capitals-p36-p625.json",
-      "querySha256": "110defb533c16159ea53ab05205a3b3eee7d0ef4326b50757fc6ba2ab1d66ad5"
-    },
-    {
-      "name": "QLever Wikidata SPARQL: capitals (P36) with coordinates (P625) [direct wikibase:sitelinks fallback]",
-      "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T15:40:39Z",
-      "bytes": 218398,
-      "sha256": "e95bda66336d19074c14bedbe8c4c6629c8b93501e47d2f78fd6072b6703bd34",
-      "rawFile": "data/raw/qlever-capitals-p36-p625-direct.json",
-      "querySha256": "1f272cc97bffca07163edca8a6703cddfff0dc03ded2a53e052a03291fc2987f"
+      "querySha256": "4386e16629b3482749d3f207fa27ed3dcd61aab1dceb071e6ef3d9f89df84b98"
     }
   ],
-  "generatedAt": "2026-12-15T15:40:13Z",
-  "generator": "scripts/fetch_group1_geo.py v1.1.0",
+  "generatedAt": "2026-12-15T15:51:30Z",
+  "generator": "scripts/fetch_group1_geo.py v1.2.0",
   "itemCount": 120,
   "items": [
     {
@@ -537,6 +519,14 @@
       "sourceRef": "REST Countries cca3=IRN; Wikidata Q3616 P625"
     },
     {
+      "id": "JPN",
+      "label": "Tokyo",
+      "sub": "Japan",
+      "value": 35.68,
+      "display": "35.7° N",
+      "sourceRef": "REST Countries cca3=JPN; Wikidata Q1490 P625"
+    },
+    {
       "id": "CYP",
       "label": "Nicosia",
       "sub": "Cyprus",
@@ -825,14 +815,6 @@
       "sourceRef": "REST Countries cca3=GHA; Wikidata Q3761 P625"
     },
     {
-      "id": "BRN",
-      "label": "Bandar Seri Begawan",
-      "sub": "Brunei",
-      "value": 4.88,
-      "display": "4.9° N",
-      "sourceRef": "REST Countries cca3=BRN; Wikidata Q9279 P625"
-    },
-    {
       "id": "COL",
       "label": "Bogotá",
       "sub": "Colombia",
@@ -879,6 +861,14 @@
       "value": 0.32,
       "display": "0.3° N",
       "sourceRef": "REST Countries cca3=UGA; Wikidata Q3894 P625"
+    },
+    {
+      "id": "ECU",
+      "label": "Quito",
+      "sub": "Ecuador",
+      "value": -0.22,
+      "display": "0.2° S",
+      "sourceRef": "REST Countries cca3=ECU; Wikidata Q2900 P625"
     },
     {
       "id": "KEN",
@@ -951,14 +941,6 @@
       "value": -17.82,
       "display": "17.8° S",
       "sourceRef": "REST Countries cca3=ZWE; Wikidata Q3921 P625"
-    },
-    {
-      "id": "MDG",
-      "label": "Antananarivo",
-      "sub": "Madagascar",
-      "value": -18.92,
-      "display": "18.9° S",
-      "sourceRef": "REST Countries cca3=MDG; Wikidata Q3915 P625"
     },
     {
       "id": "NAM",

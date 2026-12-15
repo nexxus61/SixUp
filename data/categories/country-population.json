@@ -18,40 +18,31 @@
     {
       "name": "REST Countries v3.1 source file (official GitLab repository)",
       "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
-      "retrievedAt": "2026-12-15T15:40:14Z",
+      "retrievedAt": "2026-12-15T15:51:30Z",
       "bytes": 1475287,
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "rawFile": "data/raw/rest-countries-v3.1.json"
     },
     {
-      "name": "QLever Wikidata SPARQL: country sitelinks (P298) [schema:about path]",
+      "name": "QLever Wikidata SPARQL: country sitelinks (P298) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T15:40:14Z",
-      "bytes": 135,
-      "sha256": "c78342e42aeb6ad92ff93efebc26f90e0fd265bb6d77cbfdc050e6d4e464318c",
-      "rawFile": "data/raw/qlever-country-sitelinks.json",
-      "querySha256": "a054a107f48b95b9b3f1cf7af5f728d28f6f42f92c7ceaa954b4cd42c669edc1"
-    },
-    {
-      "name": "QLever Wikidata SPARQL: country sitelinks (P298) [direct wikibase:sitelinks fallback]",
-      "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T15:40:15Z",
+      "retrievedAt": "2026-12-15T15:51:31Z",
       "bytes": 53143,
-      "sha256": "cc9588c954cc93f038e76eda80adf524800b0d05f0d30f5b80adef27d3d1121e",
-      "rawFile": "data/raw/qlever-country-sitelinks-direct.json",
+      "sha256": "40dd8a3e7fd6924a2bbe2adb2dd69a71cb211066648502d8ca0949018459df79",
+      "rawFile": "data/raw/qlever-country-sitelinks.json",
       "querySha256": "1d59bb1f9ea3468ac9105e11db03780a5463f42f0ab9e8dabdfb6900fd542c5d"
     },
     {
       "name": "World Bank Open Data API, SP.POP.TOTL (page 1)",
       "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=20000&date=2020:2026&page=1",
-      "retrievedAt": "2026-12-15T15:40:36Z",
+      "retrievedAt": "2026-12-15T15:51:31Z",
       "bytes": 321180,
       "sha256": "4428611ba326158b6a2bc11abac9b38bd859b7ade621c7c73c122bfe2da12d45",
       "rawFile": "data/raw/worldbank-SP.POP.TOTL-page1.json"
     }
   ],
-  "generatedAt": "2026-12-15T15:40:13Z",
-  "generator": "scripts/fetch_group1_geo.py v1.1.0",
+  "generatedAt": "2026-12-15T15:51:30Z",
+  "generator": "scripts/fetch_group1_geo.py v1.2.0",
   "itemCount": 130,
   "items": [
     {

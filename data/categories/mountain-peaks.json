@@ -16,26 +16,17 @@
   "sourceNote": "Elevation above sea level — Wikidata (via QLever). Retrieved 2026-12-15.",
   "sources": [
     {
-      "name": "QLever Wikidata SPARQL: mountains, volcanoes and summits (P2044) [schema:about path]",
+      "name": "QLever Wikidata SPARQL: mountains, volcanoes and summits (P2044) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T15:40:40Z",
-      "bytes": 158,
-      "sha256": "c18a9d94ecbdd05bd4658b944a92f42c8819a18ed4b0704e4e19e99e9cffaf91",
-      "rawFile": "data/raw/qlever-mountains.json",
-      "querySha256": "33f722498e2c38bfc495e36cf5f801b740ded40a39e4d2f16026b3c449c45f98"
-    },
-    {
-      "name": "QLever Wikidata SPARQL: mountains, volcanoes and summits (P2044) [direct wikibase:sitelinks fallback]",
-      "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T15:40:41Z",
+      "retrievedAt": "2026-12-15T15:51:35Z",
       "bytes": 169282,
-      "sha256": "eb3c629255903cbd8f15053142df373ad4dcf6456af1cbd2c8d0f54b0ff810cf",
-      "rawFile": "data/raw/qlever-mountains-direct.json",
+      "sha256": "2b8ca885d76d5b751c514d3f03634adc56c8a849ba8f65e659971c6eb657c825",
+      "rawFile": "data/raw/qlever-mountains.json",
       "querySha256": "698658377d50d83e87cfd2579e66d3b8fff5287a66b3402b72d61bf451136cba"
     }
   ],
-  "generatedAt": "2026-12-15T15:40:13Z",
-  "generator": "scripts/fetch_group1_geo.py v1.1.0",
+  "generatedAt": "2026-12-15T15:51:30Z",
+  "generator": "scripts/fetch_group1_geo.py v1.2.0",
   "itemCount": 130,
   "items": [
     {
@@ -137,7 +128,7 @@
     {
       "id": "Q622616",
       "label": "Mount Lu",
-      "sub": "People's Republic of China",
+      "sub": "China",
       "value": 1474,
       "display": "1,474 m",
       "sourceRef": "Wikidata Q622616"
@@ -161,7 +152,7 @@
     {
       "id": "Q216059",
       "label": "Mount Tai",
-      "sub": "People's Republic of China",
+      "sub": "China",
       "value": 1545,
       "display": "1,545 m",
       "sourceRef": "Wikidata Q216059"
@@ -177,7 +168,7 @@
     {
       "id": "Q617511",
       "label": "Sněžka",
-      "sub": "Czech Republic / Poland",
+      "sub": "Czechia / Poland",
       "value": 1603,
       "display": "1,603 m",
       "sourceRef": "Wikidata Q617511"
@@ -209,7 +200,7 @@
     {
       "id": "Q873358",
       "label": "Mount Sanqing",
-      "sub": "People's Republic of China",
+      "sub": "China",
       "value": 1817,
       "display": "1,817 m",
       "sourceRef": "Wikidata Q873358"
@@ -369,7 +360,7 @@
     {
       "id": "Q107635",
       "label": "Mount Paektu",
-      "sub": "North Korea / People's Republic of China",
+      "sub": "China / North Korea",
       "value": 2744,
       "display": "2,744 m",
       "sourceRef": "Wikidata Q107635"
@@ -465,7 +456,7 @@
     {
       "id": "Q120314",
       "label": "Mount Wutai",
-      "sub": "People's Republic of China",
+      "sub": "China",
       "value": 3061,
       "display": "3,061 m",
       "sourceRef": "Wikidata Q120314"
@@ -473,7 +464,7 @@
     {
       "id": "Q134927",
       "label": "Mount Emei",
-      "sub": "People's Republic of China",
+      "sub": "China",
       "value": 3099,
       "display": "3,099 m",
       "sourceRef": "Wikidata Q134927"
@@ -497,7 +488,7 @@
     {
       "id": "Q214696",
       "label": "Mount Nyiragongo",
-      "sub": "Democratic Republic of the Congo",
+      "sub": "DR Congo",
       "value": 3470,
       "display": "3,470 m",
       "sourceRef": "Wikidata Q214696"
@@ -873,7 +864,7 @@
     {
       "id": "Q229107",
       "label": "Mount Kailash",
-      "sub": "People's Republic of China",
+      "sub": "China",
       "value": 6638,
       "display": "6,638 m",
       "sourceRef": "Wikidata Q229107"
@@ -913,7 +904,7 @@
     {
       "id": "Q211529",
       "label": "Khan Tengri",
-      "sub": "Kazakhstan / Kyrgyzstan / People's Republic of China",
+      "sub": "China / Kazakhstan / Kyrgyzstan",
       "value": 7010,
       "display": "7,010 m",
       "sourceRef": "Wikidata Q211529"
@@ -929,7 +920,7 @@
     {
       "id": "Q332762",
       "label": "Jengish Chokusu",
-      "sub": "Kyrgyzstan / People's Republic of China",
+      "sub": "China / Kyrgyzstan",
       "value": 7439,
       "display": "7,439 m",
       "sourceRef": "Wikidata Q332762"
@@ -977,7 +968,7 @@
     {
       "id": "Q105124",
       "label": "Shishapangma",
-      "sub": "People's Republic of China",
+      "sub": "China",
       "value": 8027,
       "display": "8,027 m",
       "sourceRef": "Wikidata Q105124"
@@ -985,7 +976,7 @@
     {
       "id": "Q186853",
       "label": "Gasherbrum II",
-      "sub": "Pakistan / People's Republic of China",
+      "sub": "China / Pakistan",
       "value": 8034,
       "display": "8,034 m",
       "sourceRef": "Wikidata Q186853"
@@ -993,7 +984,7 @@
     {
       "id": "Q180996",
       "label": "Broad Peak",
-      "sub": "Pakistan / People's Republic of China",
+      "sub": "China / Pakistan",
       "value": 8051,
       "display": "8,051 m",
       "sourceRef": "Wikidata Q180996"
@@ -1001,7 +992,7 @@
     {
       "id": "Q187138",
       "label": "Gasherbrum",
-      "sub": "Pakistan / People's Republic of China",
+      "sub": "China / Pakistan",
       "value": 8080,
       "display": "8,080 m",
       "sourceRef": "Wikidata Q187138"
@@ -1033,7 +1024,7 @@
     {
       "id": "Q170089",
       "label": "Cho Oyu",
-      "sub": "Nepal / People's Republic of China",
+      "sub": "China / Nepal",
       "value": 8188,
       "display": "8,188 m",
       "sourceRef": "Wikidata Q170089"
@@ -1041,7 +1032,7 @@
     {
       "id": "Q169986",
       "label": "Makalu",
-      "sub": "Nepal / People's Republic of China",
+      "sub": "China / Nepal",
       "value": 8485,
       "display": "8,485 m",
       "sourceRef": "Wikidata Q169986"
@@ -1049,7 +1040,7 @@
     {
       "id": "Q168702",
       "label": "Lhotse",
-      "sub": "Nepal / People's Republic of China",
+      "sub": "China / Nepal",
       "value": 8516,
       "display": "8,516 m",
       "sourceRef": "Wikidata Q168702"
@@ -1073,7 +1064,7 @@
     {
       "id": "Q513",
       "label": "Mount Everest",
-      "sub": "Nepal / People's Republic of China",
+      "sub": "China / Nepal",
       "value": 8849,
       "display": "8,849 m",
       "sourceRef": "Wikidata Q513"
