@@ -22,6 +22,9 @@ These rules apply to every `scripts/fetch_groupN_*.py` script (group1–group5).
 - **Large classes (films, series — hundreds of thousands of items): two stages.** First a
   light index (`QID + sitelinks + label` only; no dates, quantities, `GROUP BY` or `UNION`),
   filtered in Python; then ask properties only for the top candidates in `VALUES` batches.
+- **Never combine `VALUES ?x { ... }` with `UNION` on QLever:** the planner does not push the
+  `VALUES` into the branches and scans the whole graph (> 25 s even for 100 QIDs). When several
+  properties are needed, send separate flat `VALUES` queries with one property chain each.
 - HTTP 429 with `Please retry in Ns` or `Retry-After: N`: if N ≤ 35, wait N + 2 s and
   retry (within the 2-retry budget); if the wait is longer, fail fast.
 - **Labels: `@en` and `@mul`.** Wikidata stores many person names (e.g. Christopher
