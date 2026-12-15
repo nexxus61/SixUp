@@ -19,6 +19,9 @@ These rules apply to every `scripts/fetch_groupN_*.py` script (group1–group5).
   generic names in the rows already fetched or with a local pattern.
 - Send `P31` and other enrichment queries only for the top candidates by sitelinks
   (≤ 150 QIDs, i.e. one batch), never for every row.
+- **Large classes (films, series — hundreds of thousands of items): two stages.** First a
+  light index (`QID + sitelinks + label` only; no dates, quantities, `GROUP BY` or `UNION`),
+  filtered in Python; then ask properties only for the top candidates in `VALUES` batches.
 - HTTP 429 with `Please retry in Ns` or `Retry-After: N`: if N ≤ 35, wait N + 2 s and
   retry (within the 2-retry budget); if the wait is longer, fail fast.
 - **Labels: `@en` and `@mul`.** Wikidata stores many person names (e.g. Christopher
