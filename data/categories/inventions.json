@@ -18,24 +18,24 @@
     {
       "name": "QLever Wikidata SPARQL: inventions and discoveries (P575, P571) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:50:48Z",
+      "retrievedAt": "2026-12-15T19:05:39Z",
       "bytes": 667048,
-      "sha256": "0733703d0d8df43e5e14f4e35f462b3d3c49b5cf081865d4e46e19fa4a9abc2b",
+      "sha256": "2a8c89a642e7b8c95e694ac3d0be11aa152ffc311143765f89f7fcad04037315",
       "rawFile": "data/raw/qlever-inventions.json",
       "querySha256": "3a3d77212cf7bbb3602ef12dcb8692f1414ad13ec1e6133faef539482ac7a97f"
     },
     {
       "name": "QLever Wikidata SPARQL: invention classes (P31, P279) (batch 1, 140 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:50:49Z",
+      "retrievedAt": "2026-12-15T19:05:40Z",
       "bytes": 23432,
-      "sha256": "8241e5b76aaa334a49fe0cd67506f487d5d7f8da4ab7eb329c6073a7f7570450",
+      "sha256": "d9f0da355394bcfce5a5e710a714c10ef371e37116c2abef34baa7a71df96837",
       "rawFile": "data/raw/qlever-invention-types-1.json",
-      "querySha256": "86022783238e961e895241822d9d9e7a7b0547782aab4780b6fb72a237f75fc0"
+      "querySha256": "736673361d4dc76ace88293e5220c9e0bc231c8654d1def3f979a62fe606272c"
     }
   ],
-  "generatedAt": "2026-12-15T18:50:22Z",
-  "generator": "scripts/fetch_group2_history_science.py v1.2.1",
+  "generatedAt": "2026-12-15T19:05:14Z",
+  "generator": "scripts/fetch_group2_history_science.py v1.2.2",
   "itemCount": 120,
   "items": [
     {
@@ -45,6 +45,14 @@
       "value": 1410,
       "display": "1410",
       "sourceRef": "Wikidata Q124072 P575"
+    },
+    {
+      "id": "Q144334",
+      "label": "Printing press",
+      "sub": "Communication",
+      "value": 1439,
+      "display": "1439",
+      "sourceRef": "Wikidata Q144334 P575"
     },
     {
       "id": "Q11032",
@@ -319,6 +327,14 @@
       "sourceRef": "Wikidata Q76436 P575"
     },
     {
+      "id": "Q162867",
+      "label": "Nitroglycerin",
+      "sub": "Chemistry",
+      "value": 1847,
+      "display": "1847",
+      "sourceRef": "Wikidata Q162867 P575"
+    },
+    {
       "id": "Q122043",
       "label": "keto-D-fructose",
       "sub": "Chemistry",
@@ -549,14 +565,6 @@
       "value": 1897,
       "display": "1897",
       "sourceRef": "Wikidata Q2225 P575"
-    },
-    {
-      "id": "Q131246",
-      "label": "Oedipus complex",
-      "sub": "Technology",
-      "value": 1899,
-      "display": "1899",
-      "sourceRef": "Wikidata Q131246 P575"
     },
     {
       "id": "Q11656",
@@ -989,14 +997,6 @@
       "value": 2012,
       "display": "2012",
       "sourceRef": "Wikidata Q402 P575"
-    },
-    {
-      "id": "Q23702848",
-      "label": "Panama Papers",
-      "sub": "Technology",
-      "value": 2015,
-      "display": "2015",
-      "sourceRef": "Wikidata Q23702848 P575"
     }
   ]
 }

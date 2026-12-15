@@ -1,14 +1,10 @@
 # SixUp — Group 2 (History, Science and Architecture) Verification Report
 
-- Status: **PASSED with warnings**
-- Generated (UTC): 2026-12-15T18:50:22Z
-- Generator: scripts/fetch_group2_history_science.py v1.2.1
+- Status: **PASSED**
+- Generated (UTC): 2026-12-15T19:05:14Z
+- Generator: scripts/fetch_group2_history_science.py v1.2.2
 - Pool rule: no item is removed for small gaps or equal values; the game engine applies `drawRules` when drawing cards.
 - Dates: only Wikidata time precision ≥ 9 (exact year); BCE years are negative (e.g. -438 = 438 BCE).
-
-## Warnings
-
-- inventions check: 'Printing press' is not in the pool (see exclusions)
 
 ## Summary
 
@@ -25,27 +21,26 @@
 
 | source | retrieved (UTC) | bytes | SHA-256 |
 |---|---|---|---|
-| PubChem PUG REST periodic table (official NCBI API) | 2026-12-15T18:50:22Z | 44,490 | `6abc1932a117fccc4c61bf9cdbcf96a0355beac82cddba82bd436e6ce4aee72a` |
-| QLever Wikidata SPARQL: chemical elements (P1086) [direct wikibase:sitelinks] | 2026-12-15T18:50:23Z | 1,267,171 | `2862e47ec24691049d5c7c4c4f663c03c9a6e9af7cc84d1d32cfcb9340e44403` |
-| QLever Wikidata SPARQL: solar system bodies (P2386, P2120) [direct wikibase:sitelinks] | 2026-12-15T18:50:30Z | 1,190,381 | `92343be0424f13e4ee82ebf9e3b5a7878c5a9cde232e818690bf812425588a5c` |
-| QLever Wikidata SPARQL: solar body classes (P31) (batch 1, 150 items) | 2026-12-15T18:50:30Z | 20,681 | `21cb820e85de82ec60d5c9dae3ae3c98d4a7437583cc9adaab01082c46d6ae29` |
-| REST Countries v3.1 source file (official GitLab repository) | 2026-12-15T18:50:31Z | 1,475,287 | `8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e` |
-| QLever Wikidata SPARQL: landmark heights (P2048) [direct wikibase:sitelinks] | 2026-12-15T18:50:33Z | 242,785 | `79494bb99f780aca02634880ee611c88f1d49f28bf34ae4317cfed99bea7383e` |
-| QLever Wikidata SPARQL: landmark classes (P31) (batch 1, 140 items) | 2026-12-15T18:50:33Z | 21,154 | `396d66a8c993ba9f5545e2e624821367dd77954aab8f004ddf7a32a16fbc6904` |
-| QLever Wikidata SPARQL: landmark countries P17 (batch 1, 140 items) | 2026-12-15T18:50:34Z | 33,749 | `172b70f19c8ec8f8e507d4caefeb35e47198672da2f7f6ce3cf515a5010c45b3` |
-| QLever Wikidata SPARQL: landmark opening / inception dates (P1619, P571) [direct wikibase:sitelinks] | 2026-12-15T18:50:36Z | 1,783,356 | `24b2ce66b798e0c9419b81b5414d54e76232bd002933ae754c08bc5b32dee2a1` |
-| QLever Wikidata SPARQL: landmark classes (P31) (batch 2, 99 items) | 2026-12-15T18:50:37Z | 15,935 | `1a5b8de7726de5ff4bdd6ebdf4500f95f0225d224a232a4f7ec489836042aeca` |
-| QLever Wikidata SPARQL: landmark countries P17 (batch 2, 99 items) | 2026-12-15T18:50:38Z | 24,350 | `b2e57e3c8c64b100ec872c041a27843756ebbad9b1d443185bc5d85dbf63516f` |
-| QLever Wikidata SPARQL: landmark classes (P31) (batch 3, 47 items) | 2026-12-15T18:50:39Z | 7,674 | `b21315d4e4544b53e0f111fff6325b28a840ffa7868b6f66b2e54a1a0dc31ef3` |
-| QLever Wikidata SPARQL: landmark countries P17 (batch 3, 47 items) | 2026-12-15T18:50:39Z | 11,418 | `81c0ecf39bfac72d3c615ad08e0b1bfc83d2cf7e82ce15f80cc8dc36b66c0242` |
-| QLever Wikidata SPARQL: landmark classes (P31) (batch 4, 32 items) | 2026-12-15T18:50:40Z | 5,075 | `3d2c602bb37db138b2f41f44b10407136edd3fb25f3db269cccf1118c5f0c6e0` |
-| QLever Wikidata SPARQL: landmark countries P17 (batch 4, 32 items) | 2026-12-15T18:50:40Z | 7,805 | `04182781014378001ee6f0f7b518e1b81ae4109290cdcc521085e754abe03d00` |
-| QLever Wikidata SPARQL: historical events (P585, P580, P582, P619) [direct wikibase:sitelinks] | 2026-12-15T18:50:44Z | 1,378,159 | `0e41e0a6e339ccfe3a08f68050ce1db1a7e6213105a9a07d6a36abb23029f1e8` |
-| QLever Wikidata SPARQL: event classes (P31) (batch 1, 140 items) | 2026-12-15T18:50:44Z | 18,728 | `b26380d1d572fe8de7e81d46db9fbb1f92b632448ac475011f875145c2644c2a` |
-| QLever Wikidata SPARQL: inventions and discoveries (P575, P571) [direct wikibase:sitelinks] | 2026-12-15T18:50:48Z | 667,048 | `0733703d0d8df43e5e14f4e35f462b3d3c49b5cf081865d4e46e19fa4a9abc2b` |
-| QLever Wikidata SPARQL: invention classes (P31, P279) (batch 1, 140 items) | 2026-12-15T18:50:49Z | 23,432 | `8241e5b76aaa334a49fe0cd67506f487d5d7f8da4ab7eb329c6073a7f7570450` |
-| QLever Wikidata SPARQL: missing key item trace (inventions) | 2026-12-15T18:51:00Z | 703 | `e69b3b740c1c75caba6ae4cba1aff090e9d59640b1e7a2fe61788393d6c8fc55` |
-| QLever Wikidata SPARQL: missing key item classes (inventions) (batch 1, 1 items) | 2026-12-15T18:51:00Z | 241 | `0515e23c8496ce1ab506007af2e3eed98c9887707b1059d7d75ccf1f607adf62` |
+| PubChem PUG REST periodic table (official NCBI API) | 2026-12-15T19:05:14Z | 44,490 | `6abc1932a117fccc4c61bf9cdbcf96a0355beac82cddba82bd436e6ce4aee72a` |
+| QLever Wikidata SPARQL: chemical elements (P1086) [direct wikibase:sitelinks] | 2026-12-15T19:05:16Z | 1,267,171 | `0e15e6244190311de4528daf5bb8189fe89650b65006e572eb5e7c6dc8235afe` |
+| QLever Wikidata SPARQL: solar system bodies (P2386, P2120) [direct wikibase:sitelinks] | 2026-12-15T19:05:22Z | 1,190,381 | `438bd4a8c742e4e18b21bfa91f594cf4b26b48246639ab1658c432b7721afe38` |
+| QLever Wikidata SPARQL: solar body classes (P31) (batch 1, 150 items) | 2026-12-15T19:05:23Z | 20,681 | `630ca136d238621352674a91f7584c9eb6828c326b7cd9205746ee6af704a64b` |
+| REST Countries v3.1 source file (official GitLab repository) | 2026-12-15T19:05:23Z | 1,475,287 | `8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e` |
+| QLever Wikidata SPARQL: landmark heights (P2048) [direct wikibase:sitelinks] | 2026-12-15T19:05:25Z | 242,785 | `de9cbcea8b6753d4baed0905705e858f1b354b78b818f3aed966ae250f4f9928` |
+| QLever Wikidata SPARQL: landmark classes (P31) (batch 1, 140 items) | 2026-12-15T19:05:26Z | 21,154 | `a8a63c31aa35caaacfddd433d1b52c573e05f1221a2f33bcd126d7d034d5f0b5` |
+| QLever Wikidata SPARQL: landmark countries P17 (batch 1, 140 items) | 2026-12-15T19:05:27Z | 33,749 | `689e0ba555d5363e80dfc85da8c589ccff6ac03f40ffa67825ac1e9164257d96` |
+| QLever Wikidata SPARQL: landmark opening / inception dates (P1619, P571) [direct wikibase:sitelinks] | 2026-12-15T19:05:30Z | 1,783,352 | `a01fb5bea3fc572a1686110551f9c5b671908340761f1de3c442784aac89782e` |
+| QLever Wikidata SPARQL: landmark classes (P31) (batch 2, 99 items) | 2026-12-15T19:05:30Z | 15,935 | `4fa0eadcf5cdd967a08cc48953cd335022bf42a0476d22501ce154cebd40beb9` |
+| QLever Wikidata SPARQL: landmark countries P17 (batch 2, 99 items) | 2026-12-15T19:05:31Z | 24,350 | `7c801b2d36632410b9a314d2216305bbe1a344421c9768641633d0e5f5bd6523` |
+| QLever Wikidata SPARQL: landmark classes (P31) (batch 3, 47 items) | 2026-12-15T19:05:32Z | 7,674 | `079e7f264c0cdf8aacdc74098e7a10095246a7a0f9126acb8f3d8287c91c5b98` |
+| QLever Wikidata SPARQL: landmark countries P17 (batch 3, 47 items) | 2026-12-15T19:05:32Z | 11,417 | `cb9aeecedce818bba54867f84f05572f4e8e6d358a88cff2f704cbad7f30fc00` |
+| QLever Wikidata SPARQL: landmark classes (P31) (batch 4, 32 items) | 2026-12-15T19:05:33Z | 5,075 | `a28e7e8b70004ce8edbd49746bb0f2662288ddf96c8008aa6fbf135fe2d4e3e4` |
+| QLever Wikidata SPARQL: landmark countries P17 (batch 4, 32 items) | 2026-12-15T19:05:33Z | 7,805 | `f39b8b147a858b5150507f54422b859be5395627607662342de1cc56f9f55c46` |
+| QLever Wikidata SPARQL: historical events (P585, P580, P582, P619) [direct wikibase:sitelinks] | 2026-12-15T19:05:36Z | 1,378,159 | `1bb720213c63fd333441a18fd4859923a81c1831de0b8f967381a4eec916f030` |
+| QLever Wikidata SPARQL: event classes (P31) (batch 1, 140 items) | 2026-12-15T19:05:37Z | 18,728 | `7207dae07eaca3752aa3aee32354c3e8b2a1db9e278f23f317892df807bb3e48` |
+| QLever Wikidata SPARQL: inventions and discoveries (P575, P571) [direct wikibase:sitelinks] | 2026-12-15T19:05:39Z | 667,048 | `2a8c89a642e7b8c95e694ac3d0be11aa152ffc311143765f89f7fcad04037315` |
+| QLever Wikidata SPARQL: invention classes (P31, P279) (batch 1, 140 items) | 2026-12-15T19:05:40Z | 23,432 | `d9f0da355394bcfce5a5e710a714c10ef371e37116c2abef34baa7a71df96837` |
+| QLever Wikidata SPARQL: missing key item trace (inventions) | 2026-12-15T19:05:47Z | 162 | `9612d5f884023e8c794c0bf676ce489fa515b8512dcfb60a8d9941b459752dd9` |
 
 ## SPARQL attempts (QLever)
 
@@ -66,8 +61,7 @@
 - QLever Wikidata SPARQL: event classes (P31) (batch 1, 140 items): 140 rows (HTTP 200)
 - QLever Wikidata SPARQL: inventions and discoveries (P575, P571) [direct wikibase:sitelinks]: 1015 rows (HTTP 200)
 - QLever Wikidata SPARQL: invention classes (P31, P279) (batch 1, 140 items): 140 rows (HTTP 200)
-- QLever Wikidata SPARQL: missing key item trace (inventions): 1 rows (HTTP 200)
-- QLever Wikidata SPARQL: missing key item classes (inventions) (batch 1, 1 items): 1 rows (HTTP 200)
+- QLever Wikidata SPARQL: missing key item trace (inventions): 0 rows (HTTP 200)
 
 ## Categories
 
@@ -317,7 +311,7 @@
 
 **Excluded during verification (not draw-rule related)**
 
-- Airport or spaceport (P31): 45 — Dong Hoi Airport (airport, commercial traffic aerodrome), Tan Son Nhat International Airport (airport, international airport, commercial traffic aerodrome), Da Nang International Airport (international airport, commercial traffic aerodrome, airport), Cam Ranh International Airport (airport, commercial traffic aerodrome, international airport), Cà Mau Airport (commercial traffic aerodrome, airport), London Heathrow Airport (international airport, commercial traffic aerodrome), Amsterdam Schiphol Airport (cadastral populated place in the Netherlands, international airport, commercial traffic aerodrome), Paris-Charles de Gaulle Airport (commercial traffic aerodrome, international airport), Frankfurt Airport (international airport, commercial airport), Baikonur Cosmodrome (condominium, spaceport, Moonport), Ben Gurion Airport (international airport, commercial traffic aerodrome), Domodedovo International Airport (federal aeroport, international airport, commercial traffic aerodrome), John F. Kennedy International Airport (international airport, commercial traffic aerodrome), Dubai International Airport (airbase, commercial traffic aerodrome, international airport), Sheremetyevo International Airport (federal aeroport, commercial traffic aerodrome, international airport, airport), Kennedy Space Center (spaceport, Moonport, research institute, NASA facility), Beijing Capital International Airport (international airport, commercial traffic aerodrome), Singapore Changi Airport (international airport, airport, commercial traffic aerodrome), Madrid–Barajas Airport (international airport, commercial traffic aerodrome), Atatürk Airport (aerodrome), Tokyo International Airport (airport, commercial traffic aerodrome, international airport), Hartsfield–Jackson Atlanta International Airport (commercial traffic aerodrome, airport, international airport), Kansai International Airport (international airport, commercial traffic aerodrome, artificial island airport), London Gatwick Airport (commercial traffic aerodrome, international airport), Brussels Airport (international airport, commercial traffic aerodrome), … (+20 more)
+- Airport or spaceport (P31): 45 — Dong Hoi Airport (airport, commercial traffic aerodrome), Tan Son Nhat International Airport (airport, international airport, commercial traffic aerodrome), Da Nang International Airport (international airport, commercial traffic aerodrome, airport), Cam Ranh International Airport (airport, commercial traffic aerodrome, international airport), Cà Mau Airport (commercial traffic aerodrome, airport), London Heathrow Airport (international airport, commercial traffic aerodrome), Amsterdam Schiphol Airport (cadastral populated place in the Netherlands, international airport, commercial traffic aerodrome), Paris-Charles de Gaulle Airport (commercial traffic aerodrome, international airport), Frankfurt Airport (international airport, commercial airport), Baikonur Cosmodrome (condominium, spaceport, Moonport), Ben Gurion Airport (international airport, commercial traffic aerodrome), Domodedovo International Airport (federal aeroport, international airport, commercial traffic aerodrome), John F. Kennedy International Airport (international airport, commercial traffic aerodrome), Dubai International Airport (airbase, commercial traffic aerodrome, international airport), Sheremetyevo International Airport (federal aeroport, commercial traffic aerodrome, international airport, airport), Kennedy Space Center (spaceport, Moonport, research institute, NASA facility), Beijing Capital International Airport (international airport, commercial traffic aerodrome), Singapore Changi Airport (international airport, airport, commercial traffic aerodrome), Madrid-Barajas Airport (international airport, commercial traffic aerodrome), Atatürk Airport (aerodrome), Tokyo International Airport (airport, commercial traffic aerodrome, international airport), Hartsfield–Jackson Atlanta International Airport (commercial traffic aerodrome, airport, international airport), Kansai International Airport (international airport, commercial traffic aerodrome, artificial island airport), London Gatwick Airport (commercial traffic aerodrome, international airport), Brussels Airport (international airport, commercial traffic aerodrome), … (+20 more)
 - Ambiguous name with parentheses: 2 — Arch of Septimius Severus (Roman Forum), Sarajevo International Airport (SJJ)
 - Company, organisation or brand (P31): 17 — British Museum (charitable organization, non-departmental public body, national museum, art museum, museum), Starbucks (café chain), Metropolitan Museum of Art (nonprofit organization, production company, publishing house, art museum), Israel Museum (national museum, art museum, nonprofit organization), Museo del Prado (organization, tourist destination, art museum, national museum), British Library (nonprofit organization, non-departmental public body, library building, reference library, national library, research library, universal library), Bolshoi Theatre (organization, theatre company, theatre building), ExxonMobil (gas station chain, enterprise, public company, business, multinational corporation, oil company), H&M (fashion label, clothing store chain, brick and mortar, public company, business), Rijksmuseum (national museum, art museum, history museum, data set, production company), Museum of Modern Art (nonprofit organization, museum of modern art, art museum, production company, museum, museum building), TotalEnergies (oil company, business, enterprise, multinational corporation, gas station chain), Imperial College London (public research university, university, educational organization, building), Bible Lands Museum (nonprofit organization, archaeological museum), Uniqlo (clothing store chain, fashion label, brick and mortar, business, enterprise), Zara (clothing store chain, perfume brand, brick and mortar), Yad Vashem (memorial, production team, statutory corporation, publishing house, documentation centre, museum, research institute, history museum, archives)
 - Conflicting years in P1619 / P571 (no preferred value): 15 — Gur-e Amir, Siegfried Line, Cluny Abbey, Frederiksborg Palace, Seville Cathedral, University of California, Santa Barbara, Grand Mosque of Paris, Big Ben, Namdaemun, Basilica of Santa Maria Novella, Akershus Fortress, Saudi Aramco, Santa Maria del Popolo, mask of Tutankhamun, Fort Dodge
@@ -415,9 +409,9 @@
 - sourceNote: Year — Wikidata P575 (time of discovery or invention), else P571 (inception) via QLever; only exact years (time precision ≥ 9) from 1400 on. Retrieved 2026-12-15.
 - drawRules: `{"allowEqual": false, "minGapAbs": 1}`
 - normalSort: `asc` (asc: Earliest → Most recent; desc: Most recent → Earliest)
-- Rules: items with P575, a discoverer/inventor (P61), or a dated (P571) subclass of tool, machine or device; chemical elements, astronomical objects, taxa, places and people excluded; diseases, viruses, food, drink, clothing, natural features, policies, archaeological finds and companies excluded; sitelinks ≥ 30; year ≥ 1400
+- Rules: items with P575, a discoverer/inventor (P61), or a dated (P571) subclass of tool, machine or device; chemical elements, astronomical objects, taxa, places and people excluded; diseases, viruses, food, drink, clothing, natural features, policies, archaeological finds, companies, leaks, scandals, journalism, datasets and archives excluded; equal sitelinks: P575 first, then older year; sitelinks ≥ 30; year ≥ 1400
 - Query rows: 1015; eligible: 810; lowest kept sitelinks: 80; property used: P571: 320, P575: 491
-- `sub` falls back to 'Technology' for 13 items
+- `sub` falls back to 'Technology' for 12 items
 
 **Key item check**
 
@@ -427,7 +421,7 @@
 | Telephone | PASS | Telephone — Communication — 1876 |
 | Telescope | PASS | Telescope — Astronomy — 1607 |
 | World Wide Web | PASS | World Wide Web — Computing — 1989 |
-| Printing press | FAIL | not in pool |
+| Printing press | PASS | Printing press — Communication — 1439 |
 | Light bulb | INFO | not in pool (below the cut-off; no warning) |
 
 **Must-be-excluded check**
@@ -436,10 +430,10 @@
 |---|---|
 | COVID-19 | PASS — not in pool |
 | Bikini | PASS — not in pool |
+| Panama Papers | PASS — not in pool |
 
 **Missing key item trace (live Wikidata via QLever)**
 
-- Printing press: printing press (Q144334, 80 sitelinks) — P31: product — dates: P575 1439 (precision 9) — returned by the category query but not selected (ranked below the target)
 - Light bulb: no Wikidata item with this English label and ≥ 20 sitelinks
 
 **Lowest 3**
@@ -447,27 +441,27 @@
 | label | sub | display | sourceRef |
 |---|---|---|---|
 | Rifle | Weapons | 1410 | Wikidata Q124072 P575 |
+| Printing press | Communication | 1439 | Wikidata Q144334 P575 |
 | Newspaper | Communication | 1605 | Wikidata Q11032 P575 |
-| Telescope | Astronomy | 1607 | Wikidata Q4213 P571 |
 
 **Highest 3**
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
-| Panama Papers | Technology | 2015 | Wikidata Q23702848 P575 |
 | Higgs boson | Physics | 2012 | Wikidata Q402 P575 |
 | Blu-ray Disc | Optics | 2006 | Wikidata Q47770 P571 |
+| iPod | Technology | 2001 | Wikidata Q9479 P571 |
 
 **Random 6 samples**
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
-| Traffic light | Transport | 1868 | Wikidata Q8004 P571 |
-| Airplane | Transport | 1903 | Wikidata Q197 P575 |
-| Köppen climate classification | Technology | 1884 | Wikidata Q124095 P571 |
-| Positron | Physics | 1932 | Wikidata Q3229 P575 |
-| Periodic table | Chemistry | 1869 | Wikidata Q10693 P571 |
-| Fermat's Last Theorem | Mathematics | 1638 | Wikidata Q132469 P575 |
+| Steel | Chemistry | 1865 | Wikidata Q11427 P575 |
+| Hormone | Medicine | 1902 | Wikidata Q11364 P575 |
+| Judo | Games and Sport | 1882 | Wikidata Q11420 P575 |
+| Electric guitar | Music | 1932 | Wikidata Q78987 P571 |
+| Dynamite | Weapons | 1867 | Wikidata Q80728 P575 |
+| Telescope | Astronomy | 1607 | Wikidata Q4213 P571 |
 
 **Excluded during verification (not draw-rule related)**
 
@@ -481,6 +475,7 @@
 - Not an invention or discovery: clothing or fashion: 1 — bikini (female swimwear)
 - Not an invention or discovery: disease, virus or pandemic: 4 — COVID-19 (viral pneumonia), HIV/AIDS (HIV/AIDS), Ebola hemorrhagic fever (Ebola hemorrhagic fever), HIV (HIV)
 - Not an invention or discovery: food or drink: 2 — Coca-Cola (Coca-Cola), Pepsi (cola)
+- Not an invention or discovery: leak, scandal, journalism, dataset or archive: 1 — Panama Papers (information leak)
 - Not an invention or discovery: place, natural feature or geologic period: 1 — atoll (atoll)
 - Not an invention or discovery: policy or ideology: 1 — apartheid (racial segregation)
 

@@ -18,16 +18,16 @@
     {
       "name": "QLever Wikidata SPARQL: landmark opening / inception dates (P1619, P571) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:50:36Z",
-      "bytes": 1783356,
-      "sha256": "24b2ce66b798e0c9419b81b5414d54e76232bd002933ae754c08bc5b32dee2a1",
+      "retrievedAt": "2026-12-15T19:05:30Z",
+      "bytes": 1783352,
+      "sha256": "a01fb5bea3fc572a1686110551f9c5b671908340761f1de3c442784aac89782e",
       "rawFile": "data/raw/qlever-landmarks-built.json",
       "querySha256": "8ebd96a21a74cefee13c8693deb52ea49a04b951ee787437eef430754e32f677"
     },
     {
       "name": "REST Countries v3.1 source file (official GitLab repository)",
       "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
-      "retrievedAt": "2026-12-15T18:50:31Z",
+      "retrievedAt": "2026-12-15T19:05:23Z",
       "bytes": 1475287,
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "rawFile": "data/raw/rest-countries-v3.1.json"
@@ -35,78 +35,78 @@
     {
       "name": "QLever Wikidata SPARQL: landmark countries P17 (batch 1, 140 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:50:34Z",
+      "retrievedAt": "2026-12-15T19:05:27Z",
       "bytes": 33749,
-      "sha256": "172b70f19c8ec8f8e507d4caefeb35e47198672da2f7f6ce3cf515a5010c45b3",
+      "sha256": "689e0ba555d5363e80dfc85da8c589ccff6ac03f40ffa67825ac1e9164257d96",
       "rawFile": "data/raw/qlever-landmark-countries-1.json",
       "querySha256": "6168161916224202095171fe58c108e45477b7a50cfe3426f279d5f870cdd41f"
     },
     {
       "name": "QLever Wikidata SPARQL: landmark countries P17 (batch 2, 99 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:50:38Z",
+      "retrievedAt": "2026-12-15T19:05:31Z",
       "bytes": 24350,
-      "sha256": "b2e57e3c8c64b100ec872c041a27843756ebbad9b1d443185bc5d85dbf63516f",
+      "sha256": "7c801b2d36632410b9a314d2216305bbe1a344421c9768641633d0e5f5bd6523",
       "rawFile": "data/raw/qlever-landmark-countries-2.json",
       "querySha256": "31641e96da7d9fe5852dfcb436d0cb374e950696084d454fb42e50b3356cadb9"
     },
     {
       "name": "QLever Wikidata SPARQL: landmark countries P17 (batch 3, 47 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:50:39Z",
-      "bytes": 11418,
-      "sha256": "81c0ecf39bfac72d3c615ad08e0b1bfc83d2cf7e82ce15f80cc8dc36b66c0242",
+      "retrievedAt": "2026-12-15T19:05:32Z",
+      "bytes": 11417,
+      "sha256": "cb9aeecedce818bba54867f84f05572f4e8e6d358a88cff2f704cbad7f30fc00",
       "rawFile": "data/raw/qlever-landmark-countries-3.json",
       "querySha256": "95414da35e48774497c507ba379ac2e27991eb27fd7a80c217b2c8a7fab40af5"
     },
     {
       "name": "QLever Wikidata SPARQL: landmark countries P17 (batch 4, 32 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:50:40Z",
+      "retrievedAt": "2026-12-15T19:05:33Z",
       "bytes": 7805,
-      "sha256": "04182781014378001ee6f0f7b518e1b81ae4109290cdcc521085e754abe03d00",
+      "sha256": "f39b8b147a858b5150507f54422b859be5395627607662342de1cc56f9f55c46",
       "rawFile": "data/raw/qlever-landmark-countries-4.json",
       "querySha256": "3989af3b056d65bd04b29c0358850622a32ffb1b3aa4b48d4f4e8fcd8aa68baf"
     },
     {
       "name": "QLever Wikidata SPARQL: landmark classes (P31) (batch 1, 140 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:50:33Z",
+      "retrievedAt": "2026-12-15T19:05:26Z",
       "bytes": 21154,
-      "sha256": "396d66a8c993ba9f5545e2e624821367dd77954aab8f004ddf7a32a16fbc6904",
+      "sha256": "a8a63c31aa35caaacfddd433d1b52c573e05f1221a2f33bcd126d7d034d5f0b5",
       "rawFile": "data/raw/qlever-landmark-types-1.json",
       "querySha256": "5ba47bfebc44e5e994af3d3ae458398d0f0889f421b39df2a243845eb8640a96"
     },
     {
       "name": "QLever Wikidata SPARQL: landmark classes (P31) (batch 2, 99 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:50:37Z",
+      "retrievedAt": "2026-12-15T19:05:30Z",
       "bytes": 15935,
-      "sha256": "1a5b8de7726de5ff4bdd6ebdf4500f95f0225d224a232a4f7ec489836042aeca",
+      "sha256": "4fa0eadcf5cdd967a08cc48953cd335022bf42a0476d22501ce154cebd40beb9",
       "rawFile": "data/raw/qlever-landmark-types-2.json",
       "querySha256": "1dfe25499e175decaf5cb10b09fe1d07a51acc337e9b66cd8578c734e5586867"
     },
     {
       "name": "QLever Wikidata SPARQL: landmark classes (P31) (batch 3, 47 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:50:39Z",
+      "retrievedAt": "2026-12-15T19:05:32Z",
       "bytes": 7674,
-      "sha256": "b21315d4e4544b53e0f111fff6325b28a840ffa7868b6f66b2e54a1a0dc31ef3",
+      "sha256": "079e7f264c0cdf8aacdc74098e7a10095246a7a0f9126acb8f3d8287c91c5b98",
       "rawFile": "data/raw/qlever-landmark-types-3.json",
       "querySha256": "468365bb5560c278a91f6693c1864013aa8da6372d49268c7c9ee9f68baf7cd8"
     },
     {
       "name": "QLever Wikidata SPARQL: landmark classes (P31) (batch 4, 32 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:50:40Z",
+      "retrievedAt": "2026-12-15T19:05:33Z",
       "bytes": 5075,
-      "sha256": "3d2c602bb37db138b2f41f44b10407136edd3fb25f3db269cccf1118c5f0c6e0",
+      "sha256": "a28e7e8b70004ce8edbd49746bb0f2662288ddf96c8008aa6fbf135fe2d4e3e4",
       "rawFile": "data/raw/qlever-landmark-types-4.json",
       "querySha256": "859c111f47a9d5911058e4009d8e180d1bbd6748f974fac2b1d32d72f1891bf9"
     }
   ],
-  "generatedAt": "2026-12-15T18:50:22Z",
-  "generator": "scripts/fetch_group2_history_science.py v1.2.1",
+  "generatedAt": "2026-12-15T19:05:14Z",
+  "generator": "scripts/fetch_group2_history_science.py v1.2.2",
   "itemCount": 120,
   "items": [
     {

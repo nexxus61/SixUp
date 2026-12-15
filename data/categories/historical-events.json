@@ -18,24 +18,24 @@
     {
       "name": "QLever Wikidata SPARQL: historical events (P585, P580, P582, P619) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:50:44Z",
+      "retrievedAt": "2026-12-15T19:05:36Z",
       "bytes": 1378159,
-      "sha256": "0e41e0a6e339ccfe3a08f68050ce1db1a7e6213105a9a07d6a36abb23029f1e8",
+      "sha256": "1bb720213c63fd333441a18fd4859923a81c1831de0b8f967381a4eec916f030",
       "rawFile": "data/raw/qlever-events.json",
       "querySha256": "ea6fbc9da9789f37ead44f0cfc9db640e1c395be74db23c0eee94c41da3d14b1"
     },
     {
       "name": "QLever Wikidata SPARQL: event classes (P31) (batch 1, 140 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:50:44Z",
+      "retrievedAt": "2026-12-15T19:05:37Z",
       "bytes": 18728,
-      "sha256": "b26380d1d572fe8de7e81d46db9fbb1f92b632448ac475011f875145c2644c2a",
+      "sha256": "7207dae07eaca3752aa3aee32354c3e8b2a1db9e278f23f317892df807bb3e48",
       "rawFile": "data/raw/qlever-event-types-1.json",
       "querySha256": "3748b673b716472c3b922890cba97e7a9e3e757d353093655a9ecf4329a2006c"
     }
   ],
-  "generatedAt": "2026-12-15T18:50:22Z",
-  "generator": "scripts/fetch_group2_history_science.py v1.2.1",
+  "generatedAt": "2026-12-15T19:05:14Z",
+  "generator": "scripts/fetch_group2_history_science.py v1.2.2",
   "itemCount": 120,
   "items": [
     {

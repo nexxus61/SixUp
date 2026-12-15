@@ -18,16 +18,16 @@
     {
       "name": "QLever Wikidata SPARQL: landmark heights (P2048) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:50:33Z",
+      "retrievedAt": "2026-12-15T19:05:25Z",
       "bytes": 242785,
-      "sha256": "79494bb99f780aca02634880ee611c88f1d49f28bf34ae4317cfed99bea7383e",
+      "sha256": "de9cbcea8b6753d4baed0905705e858f1b354b78b818f3aed966ae250f4f9928",
       "rawFile": "data/raw/qlever-landmarks-height.json",
       "querySha256": "8cf78f727ce967f63f34aac7351b852310a708186b39174a237831bbce500ccf"
     },
     {
       "name": "REST Countries v3.1 source file (official GitLab repository)",
       "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
-      "retrievedAt": "2026-12-15T18:50:31Z",
+      "retrievedAt": "2026-12-15T19:05:23Z",
       "bytes": 1475287,
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "rawFile": "data/raw/rest-countries-v3.1.json"
@@ -35,24 +35,24 @@
     {
       "name": "QLever Wikidata SPARQL: landmark countries P17 (batch 1, 140 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:50:34Z",
+      "retrievedAt": "2026-12-15T19:05:27Z",
       "bytes": 33749,
-      "sha256": "172b70f19c8ec8f8e507d4caefeb35e47198672da2f7f6ce3cf515a5010c45b3",
+      "sha256": "689e0ba555d5363e80dfc85da8c589ccff6ac03f40ffa67825ac1e9164257d96",
       "rawFile": "data/raw/qlever-landmark-countries-1.json",
       "querySha256": "6168161916224202095171fe58c108e45477b7a50cfe3426f279d5f870cdd41f"
     },
     {
       "name": "QLever Wikidata SPARQL: landmark classes (P31) (batch 1, 140 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:50:33Z",
+      "retrievedAt": "2026-12-15T19:05:26Z",
       "bytes": 21154,
-      "sha256": "396d66a8c993ba9f5545e2e624821367dd77954aab8f004ddf7a32a16fbc6904",
+      "sha256": "a8a63c31aa35caaacfddd433d1b52c573e05f1221a2f33bcd126d7d034d5f0b5",
       "rawFile": "data/raw/qlever-landmark-types-1.json",
       "querySha256": "5ba47bfebc44e5e994af3d3ae458398d0f0889f421b39df2a243845eb8640a96"
     }
   ],
-  "generatedAt": "2026-12-15T18:50:22Z",
-  "generator": "scripts/fetch_group2_history_science.py v1.2.1",
+  "generatedAt": "2026-12-15T19:05:14Z",
+  "generator": "scripts/fetch_group2_history_science.py v1.2.2",
   "itemCount": 120,
   "items": [
     {
