@@ -1,0 +1,8 @@
+# Raw source downloads are not committed (they would bloat the repository).
+# Proof of retrieval (SHA-256 digest + retrieval time) is stored inside
+# data/categories/*.json ("sources") and data/reports/*.md instead.
+data/raw/
+
+# Python
+__pycache__/
+*.py[cod]
