@@ -1,0 +1,100 @@
+name: Build data pool
+
+on:
+  workflow_dispatch:
+    inputs:
+      group:
+        description: "Data group to build"
+        required: true
+        type: choice
+        default: group1
+        options:
+          - group1
+          # group2 - group5 will be added here later
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GROUP: ${{ inputs.group }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Resolve group script
+        id: resolve
+        run: |
+          case "$GROUP" in
+            group1) script="scripts/fetch_group1_geo.py" ;;
+            *) echo "::error::Unknown group: $GROUP"; exit 1 ;;
+          esac
+          if [ ! -f "$script" ]; then
+            echo "::error::Script not found: $script"; exit 1
+          fi
+          echo "script=$script" >> "$GITHUB_OUTPUT"
+          echo "report=data/reports/${GROUP}-report.md" >> "$GITHUB_OUTPUT"
+
+      - name: Build and verify data
+        env:
+          SCRIPT: ${{ steps.resolve.outputs.script }}
+          REPORT: ${{ steps.resolve.outputs.report }}
+        run: |
+          # Remove the previous report so a failed run never shows stale results.
+          rm -f "$REPORT"
+          python -u "$SCRIPT"
+
+      - name: Write verification report to job summary
+        if: always()
+        env:
+          REPORT: ${{ steps.resolve.outputs.report }}
+        run: |
+          if [ -n "$REPORT" ] && [ -f "$REPORT" ]; then
+            cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "## No verification report was produced" >> "$GITHUB_STEP_SUMMARY"
+            echo "Check the step logs above for the error." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Commit and push generated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898728+github-actions[bot]@users.noreply.github.com"
+
+          shopt -s nullglob
+          files=(data/categories/*.json data/reports/*.md)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No generated files found; nothing to commit."
+            exit 0
+          fi
+          git add -- "${files[@]}"
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          git commit -m "data(${GROUP}): refresh verified data pool [skip ci]"
+
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "Pushed on attempt ${attempt}."
+              exit 0
+            fi
+            echo "Push rejected; rebasing on the latest remote state (attempt ${attempt})."
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+          done
+          echo "::error::Push failed after 3 attempts."
+          exit 1
