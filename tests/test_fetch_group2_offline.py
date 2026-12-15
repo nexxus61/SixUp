@@ -179,6 +179,9 @@ def build_fixtures() -> dict:
          [("radius", 300, KM, NORMAL, "equator")], ["asteroid"])                      # only partial
     body("Q71004", "Dust (moon)", 160, "Q193", "Saturn", [("diameter", 30, KM)], ["natural satellite"])
     body("Q71005", "Metric Rock", 155, "Q525", "Sun", [("diameter", 500000, METRE)], ["asteroid"])
+    for i in range(200):                                     # low-ranked fragments (not classified)
+        body(f"Q{72000 + i}", f"Fragment {code(i)}", 31, "Q525", "Sun",
+             [("diameter", 1 + i % 50, KM)], ["asteroid"])
     fx["solar_rows"] = solar
 
     # -- Countries (REST Countries + Wikidata P17) -------------------------------
@@ -254,15 +257,12 @@ def build_fixtures() -> dict:
         24: ["cathedral"], 26: ["stadium"], 29: ["skyscraper"], 30: ["art museum"],
         31: ["cathedral"],
     }
-    fx["name_index"] = {"Twin Name Hall": [("Q88027", 360)],           # 360 >= 50 % of 379
-                        "Rare Name Tower": [("Q88028", 60)]}            # 60 < 50 % of 378
     for i in range(200):
         qid, label, sl, country = specials.get(
             i, (f"Q{80000 + i}", f"Landmark {code(i)}", 300 - i, country_cycle[i % 5]))
         if country:
             country_of[qid] = country
         fx["types"][qid] = special_types.get(i, [["skyscraper"], ["cathedral"], ["castle", "museum"]][i % 3])
-        fx["name_index"].setdefault(label, []).append((qid, sl))       # an item matches itself
         use = "under construction" if i == 9 else None
         # heights
         if i == 0:
@@ -336,6 +336,12 @@ def build_fixtures() -> dict:
         else:
             built_rows.append(time_row(qid, label, sl, "P571", f"b{i}", rnd.randint(1100, 2020),
                                        9, use=use))
+    # Same-named rivals inside the fetched rows (no extra name query is made):
+    for qid, label, sl in (("Q88027", "Twin Name Hall", 360),       # 360 >= 50 % of 379: ambiguous
+                           ("Q88028", "Rare Name Tower", 60)):      # 60 < 50 % of 378: minor copy
+        hrow(qid, label, sl, f"h-{qid}", 120)
+        built_rows.append(time_row(qid, label, sl, "P571", f"b-{qid}", 1901, 9))
+        fx["types"][qid] = ["building"]
     fx["height_rows"], fx["built_rows"] = height_rows, built_rows
     fx["country_rows"] = {}
     for qid, cq in country_of.items():
@@ -448,7 +454,6 @@ class FakeNetwork:
     def __init__(self, module, fixtures: dict, qlever_mode: str):
         self.g2, self.fx, self.mode = module, fixtures, qlever_mode
         self.calls: list[dict] = []
-        self.name_queries: list[str] = []
 
     @staticmethod
     def _sparql(rows: list[dict]) -> bytes:
@@ -482,11 +487,6 @@ class FakeNetwork:
             return 200, self._sparql(rows)
         names = [n.replace('\\"', '"').replace("\\\\", "\\")
                  for n in re.findall(r'"((?:[^"\\]|\\.)*)"@en', query)]
-        if "# group2:landmark-names" in query:
-            self.name_queries.append(query)
-            rows = [{"name": v(n), "other": iri(q), "sitelinks": v(sl)}
-                    for n in names for q, sl in self.fx["name_index"].get(n, [])]
-            return 200, self._sparql(rows)
         if "# group2:trace" in query:
             rows = []
             for key in ("event_rows", "invention_rows", "built_rows"):
@@ -648,14 +648,15 @@ class Group2OfflineTests(unittest.TestCase):
         self.assertIn("Lower than 20 m: 1 — Short Kiosk (15 m)", report)
         self.assertIn("Not completed (state of use P5817)", report)
         self.assertIn("No current country (P17): 1 — Homeless Tower", report)
-        self.assertIn("Duplicate name (lower-ranked copy): 1 — Eiffel Tower", report)
+        self.assertIn("Duplicate name (lower-ranked copy): 3 — Twin Name Hall, Rare Name Tower, "
+                      "Eiffel Tower", report)
         self.assertIn("| Eiffel Tower | PASS |", report)
         self.assertIn("| Burj Khalifa | PASS |", report)
         self.assertIn("Statue height ambiguous (statue vs. pedestal): 1 — Statue of Liberty (46 m, 93 m)",
                       report)
         self.assertIn("Generic name without a place (ambiguous): 1 — Olympiastadion", report)
-        self.assertIn("Ambiguous name (another well-known structure has the same name): 1 — "
-                      "Twin Name Hall (also Q88027)", report)
+        self.assertIn("Ambiguous name (another well-known structure in the results has the same "
+                      "name): 1 — Twin Name Hall (also Q88027)", report)
         self.assertIn("Height above the stated tip/antenna height (inconsistent sources): 1 — "
                       "Overshoot Tower", report)
         self.assertIn("Settlement, country or micronation (P31): 2 — Homs (city, big city), "
@@ -805,9 +806,6 @@ class Group2OfflineTests(unittest.TestCase):
             self.assertNotIn(INVERSE, first["query"])
             self.assertIn(INVERSE, second["query"])
         self.assertEqual(report.count("schema:about fallback used"), 6)
-        self.assertTrue(fake.name_queries)
-        for query in fake.name_queries:
-            self.assertIn(INVERSE, query)
 
     def test_zero_rows_everywhere_fails_with_diagnostics(self):
         exit_code, fake, report = self.run_script("none")
@@ -915,6 +913,98 @@ class Group2OfflineTests(unittest.TestCase):
         self.assertIsNotNone(g2.event_class_problem(["historical period"]))
         self.assertIsNotNone(g2.event_class_problem(["genocide"]))
         self.assertIsNotNone(g2.event_class_problem(["legendary war"]))
+
+    # -- QLever query budget (30 s of query time per 60 s) -----------------------
+    def test_no_global_name_search_and_one_solar_class_batch(self):
+        exit_code, fake, report = self.run_script("direct")
+        self.assertEqual(exit_code, 0, report)
+        qlever = [c["query"] for c in fake.calls if c["host"] == "qlever.dev"]
+        self.assertFalse([q for q in qlever if "landmark-names" in q or "skos:altLabel" in q])
+        self.assertNotIn("same-named structures", report)
+        solar_types = [q for q in qlever if "# group2:types:qlever-solar-types" in q]
+        self.assertEqual(len(solar_types), 1, "one P31 batch for solar bodies")
+        asked = re.findall(r"wd:(Q\d+)", solar_types[0].split("VALUES ?item", 1)[1].split("}", 1)[0])
+        self.assertEqual(len(asked), 150)
+        self.assertIn("Q525", asked)                                  # the Sun is a top candidate
+        self.assertFalse({f"Q{72000 + i}" for i in range(200)} >= set(asked))
+        self.assertIn("classified (P31, top by sitelinks): 150", report)
+        self.assertEqual(self.item("solar-system-bodies", "Sun")["sub"], "Star")
+
+    def test_generic_names_need_no_query(self):
+        rx = self.g2.GENERIC_LANDMARK_NAME_RE
+        for generic in ("Olympiastadion", "Olympic Stadium", "National Stadium", "City Hall",
+                        "Central Station", "Grand Mosque", "The National Theatre", "Main Square"):
+            self.assertTrue(rx.match(generic), generic)
+        for named in ("Eiffel Tower", "Wembley Stadium", "Grand Central Terminal", "Hagia Sophia"):
+            self.assertIsNone(rx.match(named), named)
+        index = self.g2.NameIndex()
+        index.add([{"qid": "Q1", "label": "Twin", "sitelinks": 100},
+                   {"qid": "Q2", "label": "twin", "sitelinks": 60},
+                   {"qid": "Q3", "label": "Solo", "sitelinks": 100},
+                   {"qid": "Q4", "label": "Solo", "sitelinks": 40}])
+        self.assertEqual(index.rivals({"qid": "Q1", "label": "Twin", "sitelinks": 100}), [("Q2", 60)])
+        self.assertEqual(index.rivals({"qid": "Q3", "label": "Solo", "sitelinks": 100}), [])
+
+    def _http_429(self, responses):
+        """Replaces the opener: each response is (retry text or None, Retry-After or None) or 'ok'."""
+        import email.message
+        import io
+        import urllib.error
+        g2, sleeps, queue = self.g2, [], list(responses)
+
+        class Ok:
+            status = 200
+
+            def __init__(self):
+                self.data = [b'{"ok": true}', b""]
+
+            def read(self, _n):
+                return self.data.pop(0)
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+        class Opener:
+            def open(self, request, timeout):
+                item = queue.pop(0)
+                if item == "ok":
+                    return Ok()
+                text, retry_after = item
+                headers = email.message.Message()
+                if retry_after is not None:
+                    headers["Retry-After"] = str(retry_after)
+                body = (text or "Too Many Requests").encode()
+                raise urllib.error.HTTPError(request.full_url, 429, "Too Many Requests", headers,
+                                             io.BytesIO(body))
+
+        g2._OPENER = Opener()
+        g2.time.sleep = sleeps.append
+        return sleeps
+
+    def test_rate_limit_short_wait_is_honoured(self):
+        sleeps = self._http_429([("30s of query time per 60s exceeded. Please retry in 15s", None), "ok"])
+        status, body = self.g2.http_fetch("https://qlever.dev/api/wikidata?query=x", label="q")
+        self.assertEqual((status, body), (200, b'{"ok": true}'))
+        self.assertEqual(sleeps, [17.0])                                 # N + 2 s
+        sleeps = self._http_429([(None, 20), "ok"])                      # Retry-After header
+        self.assertEqual(self.g2.http_fetch("https://qlever.dev/api/wikidata?query=x")[0], 200)
+        self.assertEqual(sleeps, [22.0])
+
+    def test_rate_limit_long_wait_fails_fast(self):
+        sleeps = self._http_429([("Please retry in 3600s", None), "ok"])
+        with self.assertRaises(self.g2.FetchError) as ctx:
+            self.g2.http_fetch("https://qlever.dev/api/wikidata?query=x", label="q")
+        self.assertIn("rate limited for 3600 s", str(ctx.exception))
+        self.assertEqual(sleeps, [])                                     # no waiting at all
+
+    def test_rate_limit_keeps_the_retry_budget(self):
+        sleeps = self._http_429([("Please retry in 15s", None)] * 3)
+        with self.assertRaises(self.g2.FetchError):
+            self.g2.http_fetch("https://qlever.dev/api/wikidata?query=x", label="q")
+        self.assertEqual(sleeps, [17.0, 17.0])                           # 2 retries, then stop
 
     # -- Units and guards ------------------------------------------------------
     def test_year_conversion_and_display(self):
