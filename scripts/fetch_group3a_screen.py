@@ -47,7 +47,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SCRIPT_VERSION = "1.1.0"
+SCRIPT_VERSION = "1.2.0"
 GROUP = "group3a"
 GENERATOR = f"scripts/fetch_group3a_screen.py v{SCRIPT_VERSION}"
 
@@ -87,16 +87,18 @@ MAX_YEAR = 2025                          # newer (or future) years are excluded
 ENRICH_LIMIT = 160                       # director / genre / country only for the top candidates
 QID_BATCH = 160                          # QIDs per VALUES query
 
+# Q24869 (feature film) is left out: almost every feature film is also typed Q11424, so it
+# only doubled the rows. The two animation classes catch films typed without Q11424.
 FILM_CLASSES = (
     "Q11424",    # film
-    "Q24869",    # feature film
     "Q202866",   # animated feature film
     "Q20650540", # anime film
 )
 FILM_CLASSES_VALUES = " ".join(f"wd:{q}" for q in FILM_CLASSES)
 SHORT_FILM_CLASS = "Q24862"              # short film: never in the pool
 FILM_RIVAL_RATIO = 0.4                   # a same-named rival must have >= 40 % of the sitelinks
-FILM_ROW_MIN_SITELINKS = 25              # rows fetched (also used to find same-named rivals)
+FILM_ROW_MIN_SITELINKS = 30              # rows fetched (also the same-named rival floor);
+                                         # 25-29 sitelink films made the query ~46 s
 MOVIE_YEAR_RANGE, MOVIE_YEAR_TARGET, MOVIE_YEAR_MIN_SITELINKS = (110, 130), 120, 45
 MOVIE_RUNTIME_RANGE, MOVIE_RUNTIME_TARGET, MOVIE_RUNTIME_MIN_SITELINKS = (100, 130), 120, 45
 RUNTIME_MIN, RUNTIME_MAX = 70, 260
@@ -472,47 +474,52 @@ def fmt_year(year: int) -> str:
 # --------------------------------------------------------------------------
 # Films (one combined query: earliest exact release year + runtimes)
 # --------------------------------------------------------------------------
+# One pass over the films (QLever budget: 30 s per 60 s):
+#   1. unique film QIDs (DISTINCT over the film classes, sitelinks floor),
+#   2. their earliest exact P577 in the same subquery (OPTIONAL, so films without an exact
+#      year still come back for the runtime category and the rival check),
+#   3. labels and runtimes as separate UNION branches, so @en/@mul labels and several
+#      runtimes do not multiply each other (no label x runtime x class product).
 FILMS_QUERY = f"""# group3a:films
-SELECT ?item ?label ?sitelinks ?prop ?first ?st ?amount ?unit ?rank WHERE {{
+SELECT ?item ?sitelinks ?first ?prop ?label ?st ?amount ?unit ?rank WHERE {{
   {{
-    SELECT DISTINCT ?item ?sitelinks WHERE {{
-      VALUES ?cls {{ {FILM_CLASSES_VALUES} }}
-      ?item wdt:P31 ?cls .
-      ?item {SITELINKS_TOKEN} ?sitelinks .
-      FILTER(?sitelinks >= {FILM_ROW_MIN_SITELINKS})
-    }}
-  }}
-  MINUS {{ ?item wdt:P31 wd:{SHORT_FILM_CLASS} }}
-  ?item rdfs:label ?label .
-  FILTER(LANG(?label) IN ("en", "mul"))
-  {{
-    {{
-      SELECT ?item (MIN(?t) AS ?first) WHERE {{
-        VALUES ?fcls {{ {FILM_CLASSES_VALUES} }}
-        ?item wdt:P31 ?fcls .
-        ?item {SITELINKS_TOKEN} ?sl .
-        FILTER(?sl >= {FILM_ROW_MIN_SITELINKS})
+    SELECT ?item ?sitelinks (MIN(?t) AS ?first) WHERE {{
+      {{
+        SELECT DISTINCT ?item ?sitelinks WHERE {{
+          VALUES ?cls {{ {FILM_CLASSES_VALUES} }}
+          ?item wdt:P31 ?cls .
+          ?item {SITELINKS_TOKEN} ?sitelinks .
+          FILTER(?sitelinks >= {FILM_ROW_MIN_SITELINKS})
+        }}
+      }}
+      OPTIONAL {{
         ?item p:P577 ?pst .
         ?pst wikibase:rank ?prank .
-        FILTER(?prank != wikibase:DeprecatedRank)
         ?pst psv:P577 ?tv .
         ?tv wikibase:timeValue ?t ;
             wikibase:timePrecision ?prec .
-        FILTER(?prec >= {MIN_TIME_PRECISION})
+        FILTER(?prank != wikibase:DeprecatedRank && ?prec >= {MIN_TIME_PRECISION})
       }}
-      GROUP BY ?item
     }}
-    BIND("P577" AS ?prop)
+    GROUP BY ?item ?sitelinks
   }}
-  UNION
+  MINUS {{ ?item wdt:P31 wd:{SHORT_FILM_CLASS} }}
   {{
-    ?item p:P2047 ?st .
-    ?st wikibase:rank ?rank .
-    FILTER(?rank != wikibase:DeprecatedRank)
-    ?st psv:P2047 ?qv .
-    ?qv wikibase:quantityAmount ?amount ;
-        wikibase:quantityUnit ?unit .
-    BIND("P2047" AS ?prop)
+    {{
+      ?item rdfs:label ?label .
+      FILTER(LANG(?label) IN ("en", "mul"))
+      BIND("label" AS ?prop)
+    }}
+    UNION
+    {{
+      ?item p:P2047 ?st .
+      ?st wikibase:rank ?rank .
+      FILTER(?rank != wikibase:DeprecatedRank)
+      ?st psv:P2047 ?qv .
+      ?qv wikibase:quantityAmount ?amount ;
+          wikibase:quantityUnit ?unit .
+      BIND("P2047" AS ?prop)
+    }}
   }}
 }}"""
 
@@ -527,27 +534,27 @@ SELECT ?item ?dir ?dirLabel ?dirLinks WHERE {{
 
 
 def collect_films(rows: list[dict]) -> dict[str, dict]:
+    """Rows are either label rows (prop 'label') or runtime rows (prop 'P2047'); every row
+    carries the film's sitelinks and earliest exact P577 ('first')."""
     films: dict[str, dict] = {}
     for row in rows:
         qid = qid_of(bval(row, "item"))
-        label = (bval(row, "label") or "").strip()
         links = to_float(bval(row, "sitelinks"))
-        if not qid or not label or links is None:
+        if not qid or links is None:
             continue
-        film = films.setdefault(qid, {"qid": qid, "label": label, "labelLang": bval_lang(row, "label"),
+        film = films.setdefault(qid, {"qid": qid, "label": "", "labelLang": "",
                                       "sitelinks": int(links), "year": None, "runtimes": {}})
-        take_label(film, label, bval_lang(row, "label"))
-        if bval(row, "prop") == "P577":
-            year = parse_rdf_year(bval(row, "first"))
-            if year is not None and (film["year"] is None or year < film["year"]):
-                film["year"] = year
-        elif bval(row, "prop") == "P2047" and bval(row, "st"):
+        take_label(film, (bval(row, "label") or "").strip(), bval_lang(row, "label"))
+        year = parse_rdf_year(bval(row, "first"))
+        if year is not None and (film["year"] is None or year < film["year"]):
+            film["year"] = year
+        if bval(row, "prop") == "P2047" and bval(row, "st"):
             factor = TIME_UNITS_TO_MIN.get(bval(row, "unit") or "")
             amount = to_float(bval(row, "amount"))
             if factor is not None and amount is not None:
                 film["runtimes"][bval(row, "st")] = (amount * factor,
                                                      bval(row, "rank") == RANK_PREFERRED)
-    return films
+    return {q: f for q, f in films.items() if f["label"]}
 
 
 def resolve_runtime(runtimes: dict) -> tuple[int | None, str]:
@@ -780,6 +787,7 @@ def trace_missing(store: RawStore, cid: str, names: list[str], exclusions: dict,
 # --------------------------------------------------------------------------
 def series_query() -> str:
     classes = " ".join(f"wd:{q}" for q in SERIES_CLASSES)
+    rank = "?st wikibase:rank ?rank . FILTER(?rank != wikibase:DeprecatedRank)"
     return f"""# group3a:series
 SELECT ?item ?label ?sitelinks ?prop ?st ?t ?prec ?amount ?rank WHERE {{
   {{
@@ -790,23 +798,21 @@ SELECT ?item ?label ?sitelinks ?prop ?st ?t ?prec ?amount ?rank WHERE {{
       FILTER(?sitelinks >= {SERIES_ROW_MIN_SITELINKS})
     }}
   }}
-  ?item rdfs:label ?label .
-  FILTER(LANG(?label) IN ("en", "mul"))
   {{
-    {{ ?item p:P580 ?st . ?st psv:P580 ?tv . BIND("P580" AS ?prop)
+    {{ ?item rdfs:label ?label . FILTER(LANG(?label) IN ("en", "mul")) BIND("label" AS ?prop) }}
+    UNION
+    {{ ?item p:P580 ?st . {rank} ?st psv:P580 ?tv . BIND("P580" AS ?prop)
        ?tv wikibase:timeValue ?t ; wikibase:timePrecision ?prec . }}
     UNION
-    {{ ?item p:P577 ?st . ?st psv:P577 ?tv . BIND("P577" AS ?prop)
+    {{ ?item p:P577 ?st . {rank} ?st psv:P577 ?tv . BIND("P577" AS ?prop)
        ?tv wikibase:timeValue ?t ; wikibase:timePrecision ?prec . }}
     UNION
-    {{ ?item p:P582 ?st . ?st psv:P582 ?tv . BIND("P582" AS ?prop)
+    {{ ?item p:P582 ?st . {rank} ?st psv:P582 ?tv . BIND("P582" AS ?prop)
        ?tv wikibase:timeValue ?t ; wikibase:timePrecision ?prec . }}
     UNION
-    {{ ?item p:P1113 ?st . ?st psv:P1113 ?qv . BIND("P1113" AS ?prop)
+    {{ ?item p:P1113 ?st . {rank} ?st psv:P1113 ?qv . BIND("P1113" AS ?prop)
        ?qv wikibase:quantityAmount ?amount . }}
   }}
-  ?st wikibase:rank ?rank .
-  FILTER(?rank != wikibase:DeprecatedRank)
 }}"""
 
 
@@ -824,17 +830,19 @@ SELECT ?item ?kind ?val ?valLabel ?iso WHERE {{
 
 
 def collect_series(rows: list[dict]) -> dict[str, dict]:
+    """Rows are label rows (prop 'label') or statement rows (P580 / P577 / P582 / P1113)."""
     series: dict[str, dict] = {}
     for row in rows:
         qid = qid_of(bval(row, "item"))
-        label = (bval(row, "label") or "").strip()
         links = to_float(bval(row, "sitelinks"))
         st, prop = bval(row, "st"), bval(row, "prop")
-        if not qid or not label or links is None or not st or not prop:
+        if not qid or links is None:
             continue
-        item = series.setdefault(qid, {"qid": qid, "label": label, "labelLang": bval_lang(row, "label"),
+        item = series.setdefault(qid, {"qid": qid, "label": "", "labelLang": "",
                                        "sitelinks": int(links), "statements": {}})
-        take_label(item, label, bval_lang(row, "label"))
+        take_label(item, (bval(row, "label") or "").strip(), bval_lang(row, "label"))
+        if not st or not prop or prop == "label":
+            continue
         item["statements"][st] = {
             "prop": prop,
             "year": parse_rdf_year(bval(row, "t")),
@@ -842,7 +850,7 @@ def collect_series(rows: list[dict]) -> dict[str, dict]:
             "amount": to_float(bval(row, "amount")),
             "preferred": bval(row, "rank") == RANK_PREFERRED,
         }
-    return series
+    return {q: it for q, it in series.items() if it["label"]}
 
 
 def exact_years(item: dict, prop: str) -> list[int]:

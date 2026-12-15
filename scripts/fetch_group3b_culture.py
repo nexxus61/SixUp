@@ -44,7 +44,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SCRIPT_VERSION = "1.0.0"
+SCRIPT_VERSION = "1.1.0"
 GROUP = "group3b"
 GENERATOR = f"scripts/fetch_group3b_culture.py v{SCRIPT_VERSION}"
 
@@ -91,8 +91,10 @@ CATEGORIES = {
         "classes": ("Q7889",), "prop": "P577", "years": (1950, MAX_YEAR),
         "rowMin": 25, "poolMin": 35, "range": (100, 130), "target": 120,
         "rivalMin": 25, "creators": ("P178", "P123"), "creatorName": "developer (P178), else publisher (P123)",
-        "deny": (("Expansion, add-on or series", r"\bexpansion pack\b|\bdownloadable content\b|"
-                  r"\bvideo game series\b|\bfranchise\b"),),
+        "deny": (("Expansion pack or downloadable content", r"\bexpansion pack\b|\bdownloadable content\b"),
+                 # A series class alone means "not a single game"; Tetris is also an arcade game.
+                 ("Video game series (not a single game)", r"\bvideo game series\b|\bfranchise\b",
+                  r"\barcade video game\b|\barcade video game machine\b")),
         "conflictYears": None, "generic": None,
         "checks": ("Minecraft", "Tetris", "Super Mario Bros.", "Grand Theft Auto V",
                    "The Legend of Zelda: Breath of the Wild", "Half-Life", "Portal"),
@@ -113,7 +115,9 @@ CATEGORIES = {
                                             r"\bfranchise\b"),
         ),
         "conflictYears": None, "generic": None,
-        "checks": ("Pride and Prejudice", "Don Quixote", "Frankenstein", "The Great Gatsby", "The Hobbit",
+        "checks": ("Pride and Prejudice", "Don Quixote",
+                   ("Frankenstein", ("Frankenstein", "Frankenstein; or, The Modern Prometheus")),
+                   "The Great Gatsby", "The Hobbit",
                    "Harry Potter and the Philosopher's Stone", "Crime and Punishment"),
         "absent": ("1984", "Bible", "Encyclopædia Britannica"),
     },
@@ -122,6 +126,9 @@ CATEGORIES = {
         "classes": ("Q208569", "Q482994"), "prop": "P577", "years": (1950, MAX_YEAR),
         "rowMin": 20, "poolMin": 30, "range": (100, 130), "target": 120,
         "rivalMin": 20, "creators": ("P175",), "creatorName": "performer (P175)",
+        # Big discographies filled the pool (Rumours fell out): look at the top 220 in two
+        # light batches (<= 150 each) and keep at most 3 albums per artist, by sitelinks.
+        "enrichLimit": 220, "batch": 110, "maxPerCreator": 3,
         "deny": (("Compilation, live, soundtrack, single or EP",
                   r"\bcompilation\b|\bgreatest hits\b|\blive album\b|\bconcert\b|\bsoundtrack\b|"
                   r"\bsingle\b|\bextended play\b|\bep\b|\bremix\b|\bbox set\b|\bvideo album\b|"
@@ -133,11 +140,13 @@ CATEGORIES = {
     },
     "paintings-year": {
         "title": "Famous Paintings: Year Created", "prompt": "Sort these paintings by the year they were made.",
-        "classes": ("Q3305213",), "prop": "P571", "years": (1300, MAX_YEAR),
+        "classes": ("Q3305213", "Q134194", "Q219423"),     # painting, fresco, mural / wall painting
+        "prop": "P571", "years": (1300, MAX_YEAR),
         "rowMin": 20, "poolMin": 25, "range": (90, 120), "target": 105,
         "rivalMin": 20, "creators": ("P170",), "creatorName": "artist (P170)",
         "deny": (), "conflictYears": 2, "generic": GENERIC_PAINTING_RE,
-        "checks": ("The Starry Night", "The Scream", "Guernica", "Girl with a Pearl Earring",
+        # The Scream (Q471379) is a group of four versions, not one dated painting.
+        "checks": ("The Starry Night", "Las Meninas", "Guernica", "Girl with a Pearl Earring",
                    "The Persistence of Memory", "The Last Supper", "American Gothic"),
         "absent": ("Self-Portrait", "The Annunciation"),
     },
@@ -477,10 +486,14 @@ def category_query(cid: str) -> str:
 SELECT ?item ?label ?sitelinks ?first ?last WHERE {{
   {{
     SELECT ?item ?sitelinks (MIN(?t) AS ?first) (MAX(?t) AS ?last) WHERE {{
-      VALUES ?cls {{ {classes} }}
-      ?item wdt:P31 ?cls .
-      ?item {SITELINKS_TOKEN} ?sitelinks .
-      FILTER(?sitelinks >= {cfg["rowMin"]})
+      {{
+        SELECT DISTINCT ?item ?sitelinks WHERE {{
+          VALUES ?cls {{ {classes} }}
+          ?item wdt:P31 ?cls .
+          ?item {SITELINKS_TOKEN} ?sitelinks .
+          FILTER(?sitelinks >= {cfg["rowMin"]})
+        }}
+      }}
       ?item p:{prop} ?st .
       ?st wikibase:rank ?rank .
       FILTER(?rank != wikibase:DeprecatedRank)
@@ -537,8 +550,9 @@ class MetaResolver:
     def lookup(self, qids: list[str]) -> None:
         todo = [q for q in dict.fromkeys(qids) if q not in self.cache]
         unions = "\n  UNION\n  ".join(f'{{ ?item wdt:{p} ?val . BIND("{p}" AS ?kind) }}' for p in self.props)
-        for start in range(0, len(todo), QID_BATCH):
-            batch = todo[start:start + QID_BATCH]
+        size = CATEGORIES[self.cid].get("batch", QID_BATCH)
+        for start in range(0, len(todo), size):
+            batch = todo[start:start + size]
             self.batches += 1
             n = self.batches
             rows, _ = run_sparql(
@@ -565,6 +579,14 @@ class MetaResolver:
     def classes(self, qid: str) -> list[str]:
         return [name for _, name in self.cache.get(qid, {}).get("P31", [])]
 
+    def creator_names(self, qid: str) -> list[str]:
+        """Names of the first creator property that has any (used for the per-artist limit)."""
+        for prop in CATEGORIES[self.cid]["creators"]:
+            names = [n for _, n in self.cache.get(qid, {}).get(prop, []) if not NO_CREATOR_RE.search(n)]
+            if names:
+                return names
+        return []
+
     def creator_sub(self, qid: str) -> str | None:
         """First creator property with a usable name (games: developer, else publisher); max 2."""
         for prop in CATEGORIES[self.cid]["creators"]:
@@ -572,6 +594,21 @@ class MetaResolver:
             if names:
                 return join_names(names)
         return None
+
+
+def class_problem(classes: list[str], rules) -> tuple[str, str] | None:
+    """First (reason, class) hit. A rule may carry a third 'unless' pattern: when any class
+    matches it, the rule does not apply (a series that is also an arcade game is a game)."""
+    folded = [c.casefold() for c in classes]
+    for rule in rules:
+        reason, pattern = rule[0], rule[1]
+        unless = rule[2] if len(rule) > 2 else None
+        if unless and any(re.search(unless, c) for c in folded):
+            continue
+        for cls, low in zip(classes, folded):
+            if re.search(pattern, low):
+                return reason, cls
+    return None
 
 
 def join_names(names: list[str]) -> str:
@@ -626,12 +663,15 @@ def build_category(store: RawStore, cid: str, now_year: int) -> dict:
         ranked.append({**item, "value": year})
 
     meta = MetaResolver(store, cid)
-    pool = ranked[:ENRICH_LIMIT]
+    pool = ranked[:cfg.get("enrichLimit", ENRICH_LIMIT)]
     meta.lookup([c["qid"] for c in pool])
     chosen = []
+    per_creator: dict[str, int] = {}
+    cap = cfg.get("maxPerCreator")
+    capped = 0
     for c in pool:
         classes = meta.classes(c["qid"])
-        hit = first_rule_match(classes, cfg["deny"])
+        hit = class_problem(classes, cfg["deny"])
         if hit:
             add_exclusion(exclusions, hit[0], f"{c['label']} ({hit[1]})")
             continue
@@ -639,6 +679,16 @@ def build_category(store: RawStore, cid: str, now_year: int) -> dict:
         if not sub:
             add_exclusion(exclusions, f"No {cfg['creatorName']} with an @en/@mul name", c["label"])
             continue
+        if cap:
+            names = meta.creator_names(c["qid"])
+            full = [n for n in names if per_creator.get(n, 0) >= cap]
+            if full:
+                add_exclusion(exclusions, f"Artist limit (max {cap} albums per artist, by sitelinks)",
+                              f"{c['label']} ({full[0]})")
+                capped += 1
+                continue
+            for n in names:
+                per_creator[n] = per_creator.get(n, 0) + 1
         chosen.append({**c, "sub": sub})
         if len(chosen) == cfg["target"]:
             break
@@ -652,7 +702,7 @@ def build_category(store: RawStore, cid: str, now_year: int) -> dict:
     } for c in chosen]
     return {"items": out, "exclusions": exclusions, "rowQids": set(items),
             "stats": {"rows": len(rows), "works": len(items), "eligible": len(ranked),
-                      "batches": meta.batches,
+                      "batches": meta.batches, "capped": capped, "pool": len(pool),
                       "minSitelinks": min((c["sitelinks"] for c in chosen), default=0)}}
 
 
@@ -883,7 +933,8 @@ SOURCE_NOTES = {
     "video-games-year": "Release year — Wikidata P577 (earliest publication date with an exact year) via "
                         "QLever; video games (P31 = Q7889) with ≥ {poolMin} sitelinks; sub = developer (P178), "
                         "else publisher (P123). Names with a 4-digit number, names in parentheses and "
-                        "same-named remakes (rival ≥ {rivalMin} sitelinks and ≥ 40%: both copies) excluded; "
+                        "same-named remakes (rival ≥ {rivalMin} sitelinks and ≥ 40%: both copies), expansions "
+                        "and pure game series excluded (a series that is also an arcade game stays); "
                         "{lo}–{hi}. Retrieved {day}.",
     "books-year": "First published — Wikidata P577 (earliest exact year) via QLever; literary works, novels "
                   "and written works with ≥ {poolMin} sitelinks; author (P50) required. Religious texts, "
@@ -892,13 +943,34 @@ SOURCE_NOTES = {
     "albums-year": "Release year — Wikidata P577 (earliest exact year) via QLever; studio albums and albums "
                    "with ≥ {poolMin} sitelinks; performer (P175) required. Compilation, live, soundtrack, "
                    "single and EP releases, names with a 4-digit number or parentheses and same-named albums "
-                   "(rival ≥ {rivalMin} sitelinks and ≥ 40%: both copies) excluded; {lo}–{hi}. "
+                   "(rival ≥ {rivalMin} sitelinks and ≥ 40%: both copies) excluded; at most 3 albums per "
+                   "artist (by sitelinks); {lo}–{hi}. "
                    "Retrieved {day}.",
-    "paintings-year": "Year created — Wikidata P571 (inception, exact year) via QLever; paintings "
-                      "(P31 = Q3305213) with ≥ {poolMin} sitelinks; artist (P170) required. Paintings whose "
+    "paintings-year": "Year created — Wikidata P571 (inception, exact year) via QLever; paintings, "
+                      "frescos and murals (P31 = Q3305213 / Q134194 / Q219423) with ≥ {poolMin} sitelinks; artist (P170) required. Paintings whose "
                       "P571 values differ by more than 2 years, generic or shared titles, names in "
                       "parentheses excluded; {lo}–{hi}. Retrieved {day}.",
 }
+
+
+def check_names(entry) -> tuple[str, tuple[str, ...]]:
+    """A key check is a name or (display name, alternative labels)."""
+    return (entry, (entry,)) if isinstance(entry, str) else (entry[0], tuple(entry[1]))
+
+
+def find_key_item(items: list[dict], names: tuple[str, ...]) -> dict | None:
+    """Exact label, or a long official title that starts with the name and ';'
+    ("Frankenstein; or, The Modern Prometheus" for "Frankenstein")."""
+    for name in names:
+        found = find_label(items, name)
+        if found:
+            return found
+    for name in names:
+        prefix = name.casefold() + ";"
+        found = next((it for it in items if it["label"].casefold().startswith(prefix)), None)
+        if found:
+            return found
+    return None
 
 
 def build_all(store: RawStore, generated_at: str, warnings: list[str]) -> list[tuple[dict, dict]]:
@@ -910,9 +982,11 @@ def build_all(store: RawStore, generated_at: str, warnings: list[str]) -> list[t
                                         lo=cfg["years"][0], hi=cfg["years"][1], day=day)
         cat = make_category(cid, note, store.pick(f"qlever-{cid}", f"qlever-meta-{cid}"),
                             result["items"], generated_at)
-        checks = []
-        for name in cfg["checks"]:
-            found = find_label(cat["items"], name)
+        checks, alternatives = [], {}
+        for entry in cfg["checks"]:
+            name, names = check_names(entry)
+            alternatives[name] = names
+            found = find_key_item(cat["items"], names)
             if not found:
                 warnings.append(f"{cid} check: '{name}' is not in the pool (see exclusions)")
             checks.append((name, found))
@@ -926,9 +1000,11 @@ def build_all(store: RawStore, generated_at: str, warnings: list[str]) -> list[t
         info = {"checks": checks, "absent": absent, "exclusions": result["exclusions"],
                 "notes": [f"Query rows: {st['rows']}; works: {st['works']}; eligible before enrichment: "
                           f"{st['eligible']}; classes and {cfg['creatorName']} asked for the top ≤ "
-                          f"{ENRICH_LIMIT} only ({st['batches']} batch); lowest kept sitelinks: "
-                          f"{st['minSitelinks']}"]}
-        missing = [name for name, found in checks if not found]
+                          f"{cfg.get('enrichLimit', ENRICH_LIMIT)} only ({st['pool']} asked, "
+                          f"{st['batches']} batch(es)); lowest kept sitelinks: {st['minSitelinks']}"]
+                + ([f"Artist limit: at most {cfg['maxPerCreator']} albums per artist (by sitelinks); "
+                    f"{st['capped']} albums skipped by the limit"] if cfg.get("maxPerCreator") else [])}
+        missing = [n for name, found in checks if not found for n in alternatives[name]]
         if missing:
             info["missingTrace"] = trace_missing(store, cid, missing, result["exclusions"], result["rowQids"])
         info["errors"] = validate_category(cat)

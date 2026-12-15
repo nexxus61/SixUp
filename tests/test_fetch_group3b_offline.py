@@ -85,7 +85,8 @@ def build_fixtures() -> dict:
     # -- Video games -------------------------------------------------------------
     g = "video-games-year"
     work(g, "Q49740", "Minecraft", 500, 2011, creators=[("Mojang Studios", 90)], classes=["video game"])
-    work(g, "Q71910", "Tetris", 490, 1985, creators=[("Alexey Pajitnov", 60)], classes=["video game"])
+    work(g, "Q71910", "Tetris", 490, 1985, creators=[("Alexey Pajitnov", 60)],
+         classes=["video game", "video game series", "arcade video game"])          # single game: stays
     work(g, "Q853344", "Super Mario Bros.", 480, 1985, creators=[("Nintendo", 150)], classes=["video game"])
     work(g, "Q17435", "Grand Theft Auto V", 470, 2013, creators=[("Rockstar North", 70)])
     work(g, "Q20500", "The Legend of Zelda: Breath of the Wild", 460, 2017,
@@ -102,6 +103,8 @@ def build_fixtures() -> dict:
     work(g, "Q1500153", "Future Game", 365, 2027, creators=[("Studio Future", 10)])
     work(g, "Q1500154", "Test Expansion", 360, 2004, creators=[("Studio Exp", 10)],
          classes=["expansion pack"])
+    work(g, "Q1500157", "Test Saga", 358, 1996, creators=[("Studio Saga", 10)],
+         classes=["video game", "video game series"])                                  # pure series
     work(g, "Q1500155", "Halo Test", 355, 2001, creators=[("343 Industries", 30)])         # digits ok
     work(g, "Q1500156", "Tetris", 26, 1989, creators=[("Nintendo", 150)])                  # weak rival
     for i in range(200):
@@ -113,7 +116,7 @@ def build_fixtures() -> dict:
     work(b, "Q170583", "Pride and Prejudice", 500, 1813, creators=[("Jane Austen", 150)], classes=["novel"])
     work(b, "Q480", "Don Quixote", 490, 1605, creators=[("Miguel de Cervantes", 140)],
          labels=[("Don Quijote", "mul"), ("Don Quixote", "en")])                        # en wins
-    work(b, "Q150827", "Frankenstein", 480, 1818, creators=[("Mary Shelley", 120)])
+    work(b, "Q150827", "Frankenstein; or, The Modern Prometheus", 480, 1818, creators=[("Mary Shelley", 120)])
     work(b, "Q214371", "The Great Gatsby", 470, 1925, creators=[("F. Scott Fitzgerald", 110)])
     work(b, "Q74287", "The Hobbit", 460, 1937, creators=[("J. R. R. Tolkien", 150)])
     work(b, "Q43361", "Harry Potter and the Philosopher's Stone", 450, 1997,
@@ -137,7 +140,10 @@ def build_fixtures() -> dict:
     work(a, "Q150901", "The Dark Side of the Moon", 460, 1973, creators=[("Pink Floyd", 150)])
     work(a, "Q192331", "Nevermind", 450, 1991, creators=[("Nirvana", 120)])
     work(a, "Q218366", "Back in Black", 440, 1980, creators=[("AC/DC", 110)])
-    work(a, "Q215560", "Rumours", 430, 1977, creators=[("Fleetwood Mac", 90)])
+    work(a, "Q215560", "Rumours", 33, 1977, creators=[("Fleetwood Mac", 90)])             # far down the list
+    for i in range(40):                                                                 # one huge discography
+        work(a, f"Q{2250000 + i}", f"Prolific Record {code(i)}", 400 - i, 1960 + i % 50,
+             creators=[("Prolific Band", 300)], classes=["studio album"])
     work(a, "Q217282", "OK Computer", 420, 1997, creators=[("Radiohead", 100)])
     work(a, "Q17639", "1989", 410, 2014, creators=[("Taylor Swift", 150)])                   # digits name
     work(a, "Q2000400", "1999", 405, 1982, creators=[("Prince", 120)])
@@ -152,18 +158,19 @@ def build_fixtures() -> dict:
     work(a, "Q2000407", "Thriller", 21, 1995, creators=[("Other Band", 5)])                 # weak rival
     work(a, "Q2000408", "Early Album", 375, 1940, creators=[("Old Band", 10)])
     work(a, "Q2000409", "Artistless Album", 370, 1990, creators=[])
-    for i in range(200):
+    for i in range(110):
         work(a, f"Q{2200000 + i}", f"Album {code(i)}", 300 - i, rnd.randint(1955, 2024),
              creators=[(f"Band {code(i)}", 10)], classes=["studio album"])
 
     # -- Paintings ---------------------------------------------------------------
     p = "paintings-year"
     work(p, "Q45585", "The Starry Night", 500, 1889, creators=[("Vincent van Gogh", 200)], classes=["painting"])
-    work(p, "Q18891156", "The Scream", 490, 1893, creators=[("Edvard Munch", 150)])
+    work(p, "Q160112", "Las Meninas", 490, 1656, creators=[("Diego Velázquez", 150)])
     work(p, "Q175036", "Guernica", 480, 1937, creators=[("Pablo Picasso", 200)])
     work(p, "Q185372", "Girl with a Pearl Earring", 470, 1665, creators=[("Johannes Vermeer", 120)])
     work(p, "Q752663", "The Persistence of Memory", 460, 1931, creators=[("Salvador Dalí", 150, "mul")])
-    work(p, "Q128910", "The Last Supper", 450, 1495, 1497, creators=[("Leonardo da Vinci", 200)])  # 2 years ok
+    work(p, "Q128910", "The Last Supper", 450, 1495, 1497, creators=[("Leonardo da Vinci", 200)],
+         classes=["fresco", "mural"])                                               # 2 years ok
     work(p, "Q2000500", "The Last Supper", 22, 1592, creators=[("Tintoretto", 60)])        # weak rival
     work(p, "Q1426826", "American Gothic", 440, 1930, creators=[("Grant Wood", 60)])
     work(p, "Q2000501", "Self-Portrait", 430, 1660, creators=[("Rembrandt", 150)])          # generic
@@ -286,11 +293,20 @@ class Group3BOfflineTests(unittest.TestCase):
         exit_code, fake, report = self.run_script("direct")
         self.assertEqual(exit_code, 0, report)
         meta = [c for c in fake.calls if "# group3b:meta:" in c["query"]]
-        self.assertEqual(len(meta), 4, "one creator + class batch per category")
+        self.assertEqual(len(meta), 5, "one batch per category; albums: two light batches")
         for call in meta:
             self.assertLessEqual(len(call["values"]), 160)
             self.assertIn('FILTER(LANG(?valLabel) IN ("en", "mul"))', call["query"])
-        self.assertEqual(len(fake.calls), 8)
+        albums_meta = [c for c in meta if "# group3b:meta:albums-year" in c["query"]]
+        self.assertEqual(len(albums_meta), 2)
+        self.assertTrue(all(len(c["values"]) <= 150 for c in albums_meta))
+        self.assertGreater(sum(len(c["values"]) for c in albums_meta), 150)      # deeper than one batch
+        paintings = next(c["query"] for c in fake.calls if "# group3b:paintings-year\n" in c["query"])
+        for cls in ("wd:Q3305213", "wd:Q134194", "wd:Q219423"):
+            self.assertIn(cls, paintings)
+        for call in self.main_calls(fake):                                      # unique items first
+            self.assertIn("SELECT DISTINCT ?item ?sitelinks", call["query"])
+        self.assertEqual(len(fake.calls), 9)
         for call in fake.calls:                                # no global label / alias scan
             self.assertNotIn("VALUES ?name", call["query"])
             self.assertNotIn("skos:altLabel", call["query"])
@@ -327,22 +343,27 @@ class Group3BOfflineTests(unittest.TestCase):
         mc = self.item(cid, "Minecraft")
         self.assertEqual((mc["value"], mc["display"], mc["sub"], mc["sourceRef"]),
                          (2011, "2011", "Mojang Studios", "Wikidata Q49740 P577"))
-        self.assertEqual(self.item(cid, "Tetris")["value"], 1985)                    # weak rival ignored
+        tetris = self.item(cid, "Tetris")                     # weak rival ignored; series + arcade game stays
+        self.assertEqual((tetris["value"], tetris["sub"]), (1985, "Alexey Pajitnov"))
         self.assertEqual(self.item(cid, "Publisher Only Game")["sub"], "Test Publisher")  # P123 fallback
         self.assertEqual(self.item(cid, "Halo Test")["sub"], "343 Industries")
         labels = self.labels(cid)
-        self.assertFalse({"Cyberpunk 2077", "Doom", "God of War", "Future Game", "Test Expansion"} & labels)
+        self.assertFalse({"Cyberpunk 2077", "Doom", "God of War", "Future Game", "Test Expansion",
+                          "Test Saga"} & labels)
+        self.assertIn("Video game series (not a single game): 1 — Test Saga (video game series)", report)
         self.assertIn("Same name as another work with ≥ 25 sitelinks and ≥ 40% of its sitelinks "
                       "(remake / ambiguous): 4 — Doom (Q513867; also Q20005)", report)
         self.assertIn("Name contains a year (would give the answer away): 1 — Cyberpunk 2077", report)
-        self.assertIn("Expansion, add-on or series: 1 — Test Expansion (expansion pack)", report)
+        self.assertIn("Expansion pack or downloadable content: 1 — Test Expansion (expansion pack)", report)
         self.assertIn("After 2025: 1 — Future Game (2027)", report)
 
     def test_books(self):
         exit_code, _, report = self.run_script("direct")
         self.assertEqual(exit_code, 0, report)
         cid = "books-year"
-        self.assertEqual(self.item(cid, "Frankenstein")["sub"], "Mary Shelley")
+        self.assertEqual(self.item(cid, "Frankenstein; or, The Modern Prometheus")["sub"], "Mary Shelley")
+        self.assertIn("| Frankenstein | PASS | Frankenstein; or, The Modern Prometheus — Mary Shelley — 1818 |",
+                      report)
         self.assertEqual(self.item(cid, "Don Quixote")["value"], 1605)                # en beats mul
         self.assertEqual(self.item(cid, "Crime and Punishment")["sub"], "Fyodor Dostoevsky")  # @mul name
         labels = self.labels(cid)
@@ -360,6 +381,14 @@ class Group3BOfflineTests(unittest.TestCase):
         cid = "albums-year"
         thriller = self.item(cid, "Thriller")
         self.assertEqual((thriller["value"], thriller["sub"]), (1982, "Michael Jackson"))
+        rumours = self.item(cid, "Rumours")                                       # room thanks to the limit
+        self.assertEqual((rumours["value"], rumours["sub"]), (1977, "Fleetwood Mac"))
+        prolific = [it for it in self.category(cid)["items"] if it["sub"] == "Prolific Band"]
+        self.assertEqual(len(prolific), 3)                                        # the top 3 by sitelinks
+        self.assertEqual({it["label"] for it in prolific},
+                         {"Prolific Record Axaa", "Prolific Record Axba", "Prolific Record Axca"})
+        self.assertIn("Artist limit (max 3 albums per artist, by sitelinks): 37", report)
+        self.assertIn("at most 3 albums per artist", self.category(cid)["sourceNote"])
         labels = self.labels(cid)
         self.assertFalse({"1989", "1999", "Greatest Test Hits", "Live at Testhall", "Test Soundtrack",
                           "Test EP", "Twin Album", "Early Album", "Artistless Album"} & labels)
@@ -374,7 +403,9 @@ class Group3BOfflineTests(unittest.TestCase):
         starry = self.item(cid, "The Starry Night")
         self.assertEqual((starry["value"], starry["sub"], starry["sourceRef"]),
                          (1889, "Vincent van Gogh", "Wikidata Q45585 P571"))
-        self.assertEqual(self.item(cid, "The Last Supper")["value"], 1495)           # 2-year spread is fine
+        self.assertEqual(self.item(cid, "The Last Supper")["value"], 1495)           # fresco, 2-year spread ok
+        self.assertEqual(self.item(cid, "Las Meninas")["sub"], "Diego Velázquez")
+        self.assertIn("frescos and murals", self.category(cid)["sourceNote"])
         self.assertEqual(self.item(cid, "The Persistence of Memory")["sub"], "Salvador Dalí")
         labels = self.labels(cid)
         self.assertFalse({"Self-Portrait", "The Annunciation", "Water Lilies", "Disputed Panel",
@@ -484,6 +515,30 @@ class Group3BOfflineTests(unittest.TestCase):
             self.assertIsNone(g3.GENERIC_PAINTING_RE.match(named), named)
         self.assertIsNotNone(g3.name_problem("FIFA 2002", year_category=True))
         self.assertIsNone(g3.name_problem("Halo 3", year_category=True))
+
+    def test_key_check_names_and_class_rules(self):
+        g3 = self.g3
+        items = [{"label": "Frankenstein; or, The Modern Prometheus"}, {"label": "Dracula"}]
+        self.assertEqual(g3.find_key_item(items, ("Frankenstein",))["label"],
+                         "Frankenstein; or, The Modern Prometheus")
+        self.assertIsNone(g3.find_key_item(items, ("Franken",)))
+        self.assertEqual(g3.check_names("Dracula"), ("Dracula", ("Dracula",)))
+        rules = g3.CATEGORIES["video-games-year"]["deny"]
+        self.assertIsNone(g3.class_problem(["video game", "video game series", "arcade video game"], rules))
+        self.assertEqual(g3.class_problem(["video game", "video game series"], rules)[0],
+                         "Video game series (not a single game)")
+        self.assertEqual(g3.class_problem(["expansion pack", "arcade video game"], rules)[0],
+                         "Expansion pack or downloadable content")
+        self.assertNotIn("The Scream", g3.CATEGORIES["paintings-year"]["checks"])
+
+    def test_missing_frankenstein_trace_asks_for_both_titles(self):
+        self.fixtures["meta"]["Q150827"]["P50"] = []                              # no author -> excluded
+        exit_code, fake, report = self.run_script("direct")
+        self.assertEqual(exit_code, 0, report)
+        trace = next(c["query"] for c in fake.calls if "# group3b:trace" in c["query"])
+        self.assertIn('"Frankenstein"@en', trace)
+        self.assertIn('"Frankenstein; or, The Modern Prometheus"@en', trace)
+        self.assertIn("Frankenstein; or, The Modern Prometheus: Q150827, 480 sitelinks", report)
 
     def test_blocked_and_unknown_hosts_are_refused(self):
         for url in ("https://en.wikipedia.org/x", "https://www.wikidata.org/x",
