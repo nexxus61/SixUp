@@ -18,7 +18,7 @@
     {
       "name": "REST Countries v3.1 source file (official GitLab repository)",
       "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
-      "retrievedAt": "2026-12-15T15:51:30Z",
+      "retrievedAt": "2026-12-15T16:50:04Z",
       "bytes": 1475287,
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "rawFile": "data/raw/rest-countries-v3.1.json"
@@ -26,15 +26,15 @@
     {
       "name": "QLever Wikidata SPARQL: country sitelinks (P298) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T15:51:31Z",
+      "retrievedAt": "2026-12-15T16:50:05Z",
       "bytes": 53143,
-      "sha256": "40dd8a3e7fd6924a2bbe2adb2dd69a71cb211066648502d8ca0949018459df79",
+      "sha256": "36b658845540ff86822fd0fb9a9c3fb926ea0295030966d974aed6e4e07ce995",
       "rawFile": "data/raw/qlever-country-sitelinks.json",
       "querySha256": "1d59bb1f9ea3468ac9105e11db03780a5463f42f0ab9e8dabdfb6900fd542c5d"
     }
   ],
-  "generatedAt": "2026-12-15T15:51:30Z",
-  "generator": "scripts/fetch_group1_geo.py v1.2.0",
+  "generatedAt": "2026-12-15T16:50:04Z",
+  "generator": "scripts/fetch_group1_geo.py v1.2.1",
   "itemCount": 130,
   "items": [
     {

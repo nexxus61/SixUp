@@ -18,7 +18,7 @@
     {
       "name": "REST Countries v3.1 source file (official GitLab repository)",
       "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
-      "retrievedAt": "2026-12-15T15:51:30Z",
+      "retrievedAt": "2026-12-15T16:50:04Z",
       "bytes": 1475287,
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "rawFile": "data/raw/rest-countries-v3.1.json"
@@ -26,24 +26,24 @@
     {
       "name": "QLever Wikidata SPARQL: country sitelinks (P298) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T15:51:31Z",
+      "retrievedAt": "2026-12-15T16:50:05Z",
       "bytes": 53143,
-      "sha256": "40dd8a3e7fd6924a2bbe2adb2dd69a71cb211066648502d8ca0949018459df79",
+      "sha256": "36b658845540ff86822fd0fb9a9c3fb926ea0295030966d974aed6e4e07ce995",
       "rawFile": "data/raw/qlever-country-sitelinks.json",
       "querySha256": "1d59bb1f9ea3468ac9105e11db03780a5463f42f0ab9e8dabdfb6900fd542c5d"
     },
     {
       "name": "QLever Wikidata SPARQL: capitals (P36) with coordinates (P625) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T15:51:33Z",
-      "bytes": 193970,
-      "sha256": "0d1f653d8684e382dfd6ef3af10ffdb40711683aeca37f88c3afd5914eee0628",
+      "retrievedAt": "2026-12-15T16:50:06Z",
+      "bytes": 193969,
+      "sha256": "9d300af14ebad643063c4b516ccb8a42cb72ec342f91fb1e0af74730b52ce070",
       "rawFile": "data/raw/qlever-capitals-p36-p625.json",
       "querySha256": "4386e16629b3482749d3f207fa27ed3dcd61aab1dceb071e6ef3d9f89df84b98"
     }
   ],
-  "generatedAt": "2026-12-15T15:51:30Z",
-  "generator": "scripts/fetch_group1_geo.py v1.2.0",
+  "generatedAt": "2026-12-15T16:50:04Z",
+  "generator": "scripts/fetch_group1_geo.py v1.2.1",
   "itemCount": 120,
   "items": [
     {
@@ -205,6 +205,14 @@
       "value": 49.6,
       "display": "49.6° N",
       "sourceRef": "REST Countries cca3=LUX; Wikidata Q1842 P625"
+    },
+    {
+      "id": "FRA",
+      "label": "Paris",
+      "sub": "France",
+      "value": 48.87,
+      "display": "48.9° N",
+      "sourceRef": "REST Countries cca3=FRA; Wikidata Q90 P625"
     },
     {
       "id": "AUT",
@@ -821,14 +829,6 @@
       "value": 4.71,
       "display": "4.7° N",
       "sourceRef": "REST Countries cca3=COL; Wikidata Q2841 P625"
-    },
-    {
-      "id": "CMR",
-      "label": "Yaoundé",
-      "sub": "Cameroon",
-      "value": 3.85,
-      "display": "3.9° N",
-      "sourceRef": "REST Countries cca3=CMR; Wikidata Q3808 P625"
     },
     {
       "id": "MYS",

@@ -18,15 +18,15 @@
     {
       "name": "QLever Wikidata SPARQL: mountains, volcanoes and summits (P2044) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T15:51:35Z",
+      "retrievedAt": "2026-12-15T16:50:07Z",
       "bytes": 169282,
-      "sha256": "2b8ca885d76d5b751c514d3f03634adc56c8a849ba8f65e659971c6eb657c825",
+      "sha256": "96438b4ddf139474c7fc511fd29a43b701aa5d81b370cfd922ca765f6748e350",
       "rawFile": "data/raw/qlever-mountains.json",
       "querySha256": "698658377d50d83e87cfd2579e66d3b8fff5287a66b3402b72d61bf451136cba"
     }
   ],
-  "generatedAt": "2026-12-15T15:51:30Z",
-  "generator": "scripts/fetch_group1_geo.py v1.2.0",
+  "generatedAt": "2026-12-15T16:50:04Z",
+  "generator": "scripts/fetch_group1_geo.py v1.2.1",
   "itemCount": 130,
   "items": [
     {

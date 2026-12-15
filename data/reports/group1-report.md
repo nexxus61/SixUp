@@ -1,13 +1,9 @@
 # SixUp — Group 1 (Geography) Verification Report
 
-- Status: **PASSED with warnings**
-- Generated (UTC): 2026-12-15T15:51:30Z
-- Generator: scripts/fetch_group1_geo.py v1.2.0
+- Status: **PASSED**
+- Generated (UTC): 2026-12-15T16:50:04Z
+- Generator: scripts/fetch_group1_geo.py v1.2.1
 - Pool rule: no item is removed for small gaps or equal values; the game engine applies `drawRules` when drawing cards.
-
-## Warnings
-
-- Capital check: no verified capital for FRA (see exclusions)
 
 ## Summary
 
@@ -22,11 +18,11 @@
 
 | source | retrieved (UTC) | bytes | SHA-256 |
 |---|---|---|---|
-| REST Countries v3.1 source file (official GitLab repository) | 2026-12-15T15:51:30Z | 1,475,287 | `8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e` |
-| QLever Wikidata SPARQL: country sitelinks (P298) [direct wikibase:sitelinks] | 2026-12-15T15:51:31Z | 53,143 | `40dd8a3e7fd6924a2bbe2adb2dd69a71cb211066648502d8ca0949018459df79` |
-| World Bank Open Data API, SP.POP.TOTL (page 1) | 2026-12-15T15:51:31Z | 321,180 | `4428611ba326158b6a2bc11abac9b38bd859b7ade621c7c73c122bfe2da12d45` |
-| QLever Wikidata SPARQL: capitals (P36) with coordinates (P625) [direct wikibase:sitelinks] | 2026-12-15T15:51:33Z | 193,970 | `0d1f653d8684e382dfd6ef3af10ffdb40711683aeca37f88c3afd5914eee0628` |
-| QLever Wikidata SPARQL: mountains, volcanoes and summits (P2044) [direct wikibase:sitelinks] | 2026-12-15T15:51:35Z | 169,282 | `2b8ca885d76d5b751c514d3f03634adc56c8a849ba8f65e659971c6eb657c825` |
+| REST Countries v3.1 source file (official GitLab repository) | 2026-12-15T16:50:04Z | 1,475,287 | `8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e` |
+| QLever Wikidata SPARQL: country sitelinks (P298) [direct wikibase:sitelinks] | 2026-12-15T16:50:05Z | 53,143 | `36b658845540ff86822fd0fb9a9c3fb926ea0295030966d974aed6e4e07ce995` |
+| World Bank Open Data API, SP.POP.TOTL (page 1) | 2026-12-15T16:50:05Z | 321,180 | `4428611ba326158b6a2bc11abac9b38bd859b7ade621c7c73c122bfe2da12d45` |
+| QLever Wikidata SPARQL: capitals (P36) with coordinates (P625) [direct wikibase:sitelinks] | 2026-12-15T16:50:06Z | 193,969 | `9d300af14ebad643063c4b516ccb8a42cb72ec342f91fb1e0af74730b52ce070` |
+| QLever Wikidata SPARQL: mountains, volcanoes and summits (P2044) [direct wikibase:sitelinks] | 2026-12-15T16:50:07Z | 169,282 | `96438b4ddf139474c7fc511fd29a43b701aa5d81b370cfd922ca765f6748e350` |
 
 ## SPARQL attempts (QLever)
 
@@ -143,7 +139,7 @@
 - sourceNote: Capital latitude (north positive, south negative) — REST Countries v3.1 capitalInfo, cross-checked with Wikidata P625 via QLever (max difference 0.3°; multiple and disputed capitals excluded). Retrieved 2026-12-15.
 - drawRules: `{"allowEqual": false, "minGapAbs": 0.8}`
 - normalSort: `desc` (asc: South → North; desc: North → South)
-- Cross-check passed for 182 capitals; max difference 0.288°, mean 0.022°
+- Cross-check passed for 183 capitals; max difference 0.288°, mean 0.022°
 
 **Key item check**
 
@@ -153,7 +149,7 @@
 | Germany (DEU) | PASS | Berlin — Germany — 52.5° N |
 | United Kingdom (GBR) | PASS | London — United Kingdom — 51.5° N |
 | Canada (CAN) | PASS | Ottawa — Canada — 45.4° N |
-| France (FRA) | FAIL | not in pool |
+| France (FRA) | PASS | Paris — France — 48.9° N |
 | Japan (JPN) | PASS | Tokyo — Japan — 35.7° N |
 
 **Lowest 3**
@@ -176,17 +172,16 @@
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
-| Tokyo | Japan | 35.7° N | REST Countries cca3=JPN; Wikidata Q1490 P625 |
+| Tehran | Iran | 35.7° N | REST Countries cca3=IRN; Wikidata Q3616 P625 |
 | Kuala Lumpur | Malaysia | 3.2° N | REST Countries cca3=MYS; Wikidata Q1865 P625 |
-| New Delhi | India | 28.6° N | REST Countries cca3=IND; Wikidata Q987 P625 |
+| Kuwait City | Kuwait | 29.4° N | REST Countries cca3=KWT; Wikidata Q35178 P625 |
 | Helsinki | Finland | 60.2° N | REST Countries cca3=FIN; Wikidata Q1757 P625 |
-| Dakar | Senegal | 14.7° N | REST Countries cca3=SEN; Wikidata Q3718 P625 |
-| Ouagadougou | Burkina Faso | 12.4° N | REST Countries cca3=BFA; Wikidata Q3777 P625 |
+| Asmara | Eritrea | 15.3° N | REST Countries cca3=ERI; Wikidata Q3642 P625 |
+| Bamako | Mali | 12.7° N | REST Countries cca3=MLI; Wikidata Q3703 P625 |
 
 **Excluded during verification (not draw-rule related)**
 
 - Coordinate mismatch > 0.3°: 2 — Ciudad de la Paz (Equatorial Guinea), St. George's (Grenada)
-- Disputed capital (also a capital of another country): 1 — Paris (France) — also: FXX
 - Multiple capitals (Wikidata P36): 4 — Sucre (Bolivia), Sri Jayawardenepura Kotte (Sri Lanka), Mbabane (Eswatini), Sana'a (Yemen)
 - Multiple or missing capitals (REST Countries): 1 — Pretoria (South Africa)
 - Policy exception: Capital not internationally recognized: 1 — Jerusalem (Israel)
