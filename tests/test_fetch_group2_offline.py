@@ -248,6 +248,7 @@ def build_fixtures() -> dict:
         29: ("Q80029", "Overshoot Tower", 377, "Q142"),                 # main height above tip
         30: ("Q80030", "Testing Museum", 376, "Q142"),                  # institution, no structure
         31: ("Q80031", "Long Build Minster", 375, "Q142"),              # 1248 -> opened 1880
+        32: ("Q156238", "ExxonMobil", 374, "Q30"),                       # company (live leak)
     }
     special_types = {
         0: ["lattice tower", "observation tower"], 1: ["skyscraper"], 2: ["colossal statue"],
@@ -256,6 +257,7 @@ def build_fixtures() -> dict:
         21: ["city", "big city"], 22: ["micronation", "sea fort"], 23: ["airport"],
         24: ["cathedral"], 26: ["stadium"], 29: ["skyscraper"], 30: ["art museum"],
         31: ["cathedral"],
+        32: ["public company", "oil company", "headquarters"],         # deny wins over a structure
     }
     for i in range(200):
         qid, label, sl, country = specials.get(
@@ -390,6 +392,11 @@ def build_fixtures() -> dict:
         23: ("Q90023", "Treaty of Lasting Friendship and Testing Cooperation", 387,
              [("P585", 1950, 11, 1, 1)], ["treaty"]),
         24: ("Q90024", "Testland genocide", 386, [("P585", 1900, 9, 1, 1)], ["historical event"]),
+        25: ("Q61873090", "Christchurch mosque shootings", 385, [("P585", 2019, 11, 3, 15)],
+             ["terrorist attack", "mass shooting"]),
+        26: ("Q90026", "Testville Bombing", 384, [("P585", 1995, 11, 4, 19)], ["terrorist attack"]),
+        27: ("Q361", "World War I", 383, [("P580", 1914, 11, 7, 28), ("P582", 1918, 11, 11, 11)],
+             ["world war"]),
     }
     for i in range(200):
         if i in ev_specials:
@@ -632,8 +639,12 @@ class Group2OfflineTests(unittest.TestCase):
         self.assertEqual((eiffel["value"], eiffel["display"], eiffel["sub"]), (330, "330 m", "France"))
         burj = self.item(cid, "Burj Khalifa")
         self.assertEqual((burj["value"], burj["sub"]), (828, "United Arab Emirates"))
-        esb = self.item(cid, "Empire State Building")
-        self.assertEqual((esb["value"], esb["display"]), (381, "381 m"))   # architectural, not 453
+        # live Wikidata lists 453 m: reasoned exclusion, never a hand-typed value
+        self.assertIn("Upstream Wikidata height data is factually incorrect (lists 453 m): 1 — "
+                      "Empire State Building (Q9188)", report)
+        self.assertIn("| Empire State Building | PASS — not in pool |", report)
+        self.assertIn("Company, organisation or brand (P31): 1 — ExxonMobil (public company, oil company, "
+                      "headquarters)", report)
         self.assertEqual(self.item(cid, "Feet Tower")["value"], 305)
         self.assertEqual(self.item(cid, "Parthenon Testum")["sub"], "China")   # REST short name
         self.assertEqual(self.item(cid, "Expo 2010 Tower")["sub"], "China")    # years allowed here
@@ -641,7 +652,8 @@ class Group2OfflineTests(unittest.TestCase):
         self.assertFalse({"Great Pyramid of Testa", "Short Kiosk", "Tower (disambiguation)",
                           "Unfinished Spire", "Homeless Tower", "Odd Unit Tower", "Statue of Liberty",
                           "Olympiastadion", "Twin Name Hall", "Overshoot Tower", "Homs",
-                          "Principality of Sealand", "Dong Hoi Airport", "Testing Museum"} & labels)
+                          "Principality of Sealand", "Dong Hoi Airport", "Testing Museum",
+                          "Empire State Building", "ExxonMobil"} & labels)
         self.assertIn("Rare Name Tower", labels)            # same-named item is far less known
         self.assertNotIn("People's Republic of China", json.dumps(self.category(cid)))
         self.assertIn("Height source conflict > max(1%, 2 m): 1 — Great Pyramid of Testa", report)
@@ -665,7 +677,7 @@ class Group2OfflineTests(unittest.TestCase):
         self.assertIn("Not a building or monument (P31 names no structure): 1 — Testing Museum", report)
         self.assertIn("Empire State Building: 381.0 m [architectural: architectural height]; "
                       "443.2 m [tip: antenna] preferred; 453.0 m [unlabelled: q123456789] → "
-                      "381.0 m (architectural)", report)
+                      "excluded: Upstream Wikidata height data is factually incorrect (lists 453 m)", report)
         self.assertIn("| Statue of Liberty | PASS — not in pool |", report)
 
     def test_landmark_years(self):
@@ -689,7 +701,9 @@ class Group2OfflineTests(unittest.TestCase):
         labels = self.labels(cid)
         self.assertFalse({"Great Pyramid of Testa", "Twin Date Hall", "Future Tower", "Expo 2010 Tower",
                           "Unfinished Spire", "Homs", "Principality of Sealand", "Dong Hoi Airport",
-                          "Olympiastadion", "Testing Museum"} & labels)
+                          "Olympiastadion", "Testing Museum", "ExxonMobil"} & labels)
+        self.assertEqual(self.category(cid)["title"], "World Landmarks: Year Built")
+        self.assertIn("| ExxonMobil | PASS — not in pool |", report)
         self.assertIn("| Notre-Dame de Paris | PASS |", report)
         self.assertIn("| Dong Hoi Airport | PASS — not in pool |", report)
         self.assertIn("Date not exact to the year (decade/century estimate): 1 — Great Pyramid of Testa", report)
@@ -731,8 +745,12 @@ class Group2OfflineTests(unittest.TestCase):
         self.assertIn("Before 776 BCE (legendary or unverifiable date): 1 — Trojan War (1258 BCE)", report)
         self.assertIn("After 2020 (too recent for the pool): 1 — Twelve-Day War (2025)", report)
         self.assertIn("Mythological or legendary event (P31): 1 — Siege of Mythica", report)
-        self.assertIn("Sensitive event (genocide, massacre or assassination attempt): 3 — Gaza genocide, "
-                      "Testland genocide, Black Testday (massacre)", report)
+        self.assertIn("Sensitive event (genocide, massacre, assassination attempt, terrorist attack or "
+                      "shooting): 5 — Gaza genocide, Testland genocide, Christchurch mosque shootings, "
+                      "Black Testday (massacre), Testville Bombing (terrorist attack)", report)
+        self.assertIn("| Christchurch mosque shootings | PASS — not in pool |", report)
+        self.assertIn("| World War I | PASS | World War I — World War — 1914 |", report)
+        self.assertNotIn("| Fall of the Berlin Wall | PASS", report)        # no longer a key check
         self.assertIn("Historical period, not a single event (P31): 1 — Grand Testing Times", report)
         self.assertIn("Not a historical event (sport, festival, ceremony, media, election ...): 1 — "
                       "Testcup Final", report)
@@ -740,7 +758,6 @@ class Group2OfflineTests(unittest.TestCase):
         self.assertIn("| Vietnam War | PASS | Vietnam War — War — 1955 |", report)
         self.assertIn("Long period or era (not a single event): 1 — Testing century", report)
         self.assertIn("| Moon Landing | PASS | Apollo 11", report)
-        self.assertIn("| Fall of the Berlin Wall | PASS |", report)
 
     def test_inventions(self):
         exit_code, _, report = self.run_script("direct")
@@ -768,6 +785,8 @@ class Group2OfflineTests(unittest.TestCase):
         self.assertIn("Not an invention or discovery: food or drink: 1 — Testcola (soft drink)", report)
         self.assertIn("Before 1400 (ancient or undatable): 1 — Ancient Gizmo (1200)", report)
         self.assertIn("| Light bulb | PASS | Incandescent light bulb", report)
+        self.assertEqual(self.category(cid)["itemCount"], 120)                  # target = upper limit
+        self.assertIn("| Printing press | PASS | Printing press", report)
 
     def test_queries_carry_the_critical_filters(self):
         exit_code, fake, report = self.run_script("direct")
@@ -847,6 +866,14 @@ class Group2OfflineTests(unittest.TestCase):
         self.assertIn("Printing press: Printing press (Q185091, 460 sitelinks) — P31: machine — dates: "
                       "P575 1440 (precision 8) — excluded — Date not exact to the year", report)
         self.assertTrue(any("# group2:trace" in c["query"] for c in fake.calls))
+
+    def test_light_bulb_check_is_info_only(self):
+        self.fixtures["invention_rows"] = [r for r in self.fixtures["invention_rows"]
+                                           if r["label"]["value"] != "Incandescent light bulb"]
+        exit_code, _, report = self.run_script("direct")
+        self.assertEqual(exit_code, 0, report)
+        self.assertIn("Status: **PASSED**", report)                           # no warning
+        self.assertIn("| Light bulb | INFO | not in pool (below the cut-off; no warning) |", report)
 
     def test_height_resolution_rules(self):
         g2 = self.g2

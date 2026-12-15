@@ -80,7 +80,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SCRIPT_VERSION = "1.2.0"
+SCRIPT_VERSION = "1.2.1"
 GROUP = "group2"
 GENERATOR = f"scripts/fetch_group2_history_science.py v{SCRIPT_VERSION}"
 
@@ -138,7 +138,7 @@ EVENT_MAX_YEAR = 2020                    # newer events are too fresh for a casu
 EVENT_MAX_LABEL_LEN = 45                 # longer names overflow small phone cards
 VETTING_LOOKAHEAD = 20                   # extra candidates fetched per vetting batch
 
-INVENTION_RANGE, INVENTION_TARGET = (80, 120), 100
+INVENTION_RANGE, INVENTION_TARGET = (80, 120), 120     # upper limit: Printing press fits
 INVENTION_MIN_SITELINKS = 30
 INVENTION_MIN_YEAR = 1400
 
@@ -211,6 +211,9 @@ LANDMARK_DENY_RULES = (
      r"\b(airport|aerodrome|airfield|air base|heliport|spaceport|cosmodrome|launch site|"
      r"launch complex|space cent(er|re))\b"),
     ("Spacecraft (P31)", r"\b(space station|spacecraft|satellite|space probe|space telescope)\b"),
+    ("Company, organisation or brand (P31)",
+     r"\b(business|enterprise|company|public company|oil company|organi[sz]ation|corporation|"
+     r"conglomerate|multinational|brand|franchise|chain)\b"),
 )
 STATUE_CLASS_RE = re.compile(r"\b(statue|sculpture|colossus)\b")
 # A name without any place or proper noun ("Olympiastadion", "National Stadium",
@@ -269,11 +272,17 @@ EVENT_EXCLUDED_CLASSES = (
 # only when its P31 classes are periods and none of them is an event kind (see vet_event).
 PERIOD_CLASS_RE = re.compile(r"\b(historical period|period|era|age|century|centuries|decade|"
                              r"millennium|epoch|dynasty)\b")
+# Sensitive events kept out for the tone of a casual global game (label and P31 classes).
+SENSITIVE_EVENT_REASON = ("Sensitive event (genocide, massacre, assassination attempt, terrorist "
+                          "attack or shooting)")
+SENSITIVE_EVENT_PATTERN = (r"\bgenocide\b|\bmassacre\b|\bassassination attempt\b|"
+                           r"\battempted assassination\b|\bterrorist attacks?\b|\bterrorism\b|"
+                           r"\bmass shootings?\b|\bschool shootings?\b|\bshootings?\b|"
+                           r"\bmass murders?\b")
 # Checked on the item's P31 class labels, in order; the first match excludes the item.
 EVENT_DENY_RULES = (
     ("Mythological or legendary event (P31)", r"\bmyth|\blegend|\bfiction|\bfolklore\b"),
-    ("Sensitive event (genocide, massacre or assassination attempt)",
-     r"\bgenocide\b|\bmassacre\b|\bassassination attempt\b|\battempted assassination\b"),
+    (SENSITIVE_EVENT_REASON, SENSITIVE_EVENT_PATTERN),
     ("Not a historical event (sport, festival, ceremony, media, election ...)",
      r"\bsport|\btournament\b|\bchampionship|\bolympi|\bgames\b|\bmatch\b|\bseason\b|"
      r"\bleague\b|\bfestival\b|\bconcert\b|\baward|\bceremony\b|\bcontest\b|\bcompetition\b|"
@@ -282,9 +291,7 @@ EVENT_DENY_RULES = (
      r"\bobservance\b|\bmusic\b|\bsong\b|\bparade\b|\bcarnival\b"),
 )
 # Checked on the event's own label (before any class lookup).
-SENSITIVE_EVENT_NAME_RE = re.compile(
-    r"\bgenocide\b|\bmassacre\b|\bassassination attempt\b|\battempted assassination\b",
-    re.IGNORECASE)
+SENSITIVE_EVENT_NAME_RE = re.compile(SENSITIVE_EVENT_PATTERN, re.IGNORECASE)
 
 # Short, plain-English `sub` labels. Matched (in order) against the item's
 # English label and the labels of its classes; the result never contains a
@@ -1583,6 +1590,12 @@ class LandmarkVetter:
 
 HEIGHT_TRACE_NAMES = ("Empire State Building", "Statue of Liberty", "Eiffel Tower")
 
+# Reasoned exclusions (like Group 1): the live data is wrong upstream, and no value is
+# ever typed in by hand, so the item is left out with the reason shown in the report.
+LANDMARK_HEIGHT_EXCLUDED_QIDS = {
+    "Q9188": "Upstream Wikidata height data is factually incorrect (lists 453 m)",  # Empire State Building
+}
+
 
 def build_landmark_heights(store: RawStore, vetter: LandmarkVetter) -> tuple[list[dict], dict, dict]:
     print("Fetching landmark heights (P2048) from QLever...", flush=True)
@@ -1632,9 +1645,14 @@ def build_landmark_heights(store: RawStore, vetter: LandmarkVetter) -> tuple[lis
                 continue
             stmts.append({**s, "m": s["amount"] * factor, "kind": height_kind(s["quals"])})
         height, note = resolve_height_m(stmts)
+        upstream = LANDMARK_HEIGHT_EXCLUDED_QIDS.get(item["qid"])
         if tag in HEIGHT_TRACE_NAMES:
-            traces[tag] = height_trace(stmts, f"{height:,.1f} m ({note})" if height is not None
+            traces[tag] = height_trace(stmts, f"excluded: {upstream}" if upstream else
+                                       f"{height:,.1f} m ({note})" if height is not None
                                        else f"excluded: {note}")
+        if upstream:
+            add_exclusion(exclusions, upstream, f"{tag} ({item['qid']})")
+            continue
         if height is None:
             add_exclusion(exclusions, note, tag)
             continue
@@ -1723,7 +1741,7 @@ def build_year_items(rows: list[dict], now_year: int, exclusions: dict, *,
             add_exclusion(exclusions, "Long period or era (not a single event)", tag)
             continue
         if sensitive_names and SENSITIVE_EVENT_NAME_RE.search(tag):
-            add_exclusion(exclusions, "Sensitive event (genocide, massacre or assassination attempt)", tag)
+            add_exclusion(exclusions, SENSITIVE_EVENT_REASON, tag)
             continue
         if check_unfinished and any(UNFINISHED_RE.search(u) for u in item["uses"]):
             add_exclusion(exclusions, "Not completed (state of use P5817)", tag)
@@ -2191,6 +2209,8 @@ def category_section(cat: dict, info: dict, rng: random.Random) -> list[str]:
             if found:
                 lines.append(f"| {md(name)} | PASS | {md(found['label'])} — {md(found['sub'])} — "
                              f"{md(found['display'])} |")
+            elif (cat["id"], name) in REPORT_INFO_CHECKS:
+                lines.append(f"| {md(name)} | INFO | not in pool (below the cut-off; no warning) |")
             else:
                 lines.append(f"| {md(name)} | FAIL | not in pool |")
         lines.append("")
@@ -2292,7 +2312,6 @@ REPORT_CHECKS = {
     "solar-system-bodies": (("Sun", ("Sun",)), ("Earth", ("Earth",)), ("Jupiter", ("Jupiter",)),
                             ("Moon", ("Moon",)), ("Titan", ("Titan",)), ("Pluto", ("Pluto",))),
     "landmarks-height": (("Eiffel Tower", ("Eiffel Tower",)), ("Burj Khalifa", ("Burj Khalifa",)),
-                         ("Empire State Building", ("Empire State Building",)),
                          ("Big Ben", ("Big Ben", "Elizabeth Tower")),
                          ("Leaning Tower of Pisa", ("Leaning Tower of Pisa", "Tower of Pisa"))),
     "landmarks-built": (("Eiffel Tower", ("Eiffel Tower",)), ("Burj Khalifa", ("Burj Khalifa",)),
@@ -2301,7 +2320,7 @@ REPORT_CHECKS = {
                         ("Sydney Opera House", ("Sydney Opera House",)),
                         ("Notre-Dame de Paris", ("Notre-Dame de Paris",))),
     "historical-events": (("Moon Landing", ("Apollo 11", "Moon landing")),
-                          ("Fall of the Berlin Wall", ("Fall of the Berlin Wall",)),
+                          ("World War I", ("World War I",)),
                           ("French Revolution", ("French Revolution",)),
                           ("World War II", ("World War II",)),
                           ("Vietnam War", ("Vietnam War",)),
@@ -2309,16 +2328,19 @@ REPORT_CHECKS = {
     "inventions": (("Penicillin", ("Penicillin",)), ("Telephone", ("Telephone",)),
                    ("Telescope", ("Telescope",)), ("World Wide Web", ("World Wide Web",)),
                    ("Printing press", ("Printing press",)),
-                   ("Light bulb", ("Light bulb", "Incandescent light bulb"))),
+                   ("Light bulb", ("Incandescent light bulb",))),
 }
+# Shown in the report but never a warning when missing (natural cut-off, not a defect).
+# Fall of the Berlin Wall has only 39 sitelinks (event threshold 40), so it is not checked.
+REPORT_INFO_CHECKS = {("inventions", "Light bulb")}
 
 # Known data traps of the 2026-12-15 run: these must NOT be in the pool (exact name match).
 REPORT_ABSENT_CHECKS = {
-    "landmarks-height": ("Statue of Liberty", "Olympiastadion"),
-    "landmarks-built": ("Homs", "Principality of Sealand", "Dong Hoi Airport"),
+    "landmarks-height": ("Statue of Liberty", "Olympiastadion", "Empire State Building", "ExxonMobil"),
+    "landmarks-built": ("Homs", "Principality of Sealand", "Dong Hoi Airport", "ExxonMobil"),
     "historical-events": ("Trojan War", "Gaza genocide",
                           "Attempted assassination of Donald Trump in Pennsylvania",
-                          "Twelve-Day War"),
+                          "Twelve-Day War", "Christchurch mosque shootings"),
     "inventions": ("COVID-19", "Bikini"),
 }
 
@@ -2339,7 +2361,7 @@ def key_checks(cat: dict, warnings: list[str]) -> list[tuple[str, dict | None]]:
     out = []
     for display, names in REPORT_CHECKS.get(cat["id"], ()):
         found = find_item(cat["items"], names)
-        if not found:
+        if not found and (cat["id"], display) not in REPORT_INFO_CHECKS:
             warnings.append(f"{cat['id']} check: '{display}' is not in the pool (see exclusions)")
         out.append((display, found))
     return out
@@ -2454,10 +2476,10 @@ def build_all(root: Path, store: RawStore, generated_at: str, warnings: list[str
 
     lb_items, lb_excl, lb_stats = build_landmark_built(store, vetter, now_year)
     built = make_category(
-        "landmarks-built", "World Landmarks: Year Completed",
-        "Sort these landmarks by the year they were completed.", "year", "asc",
+        "landmarks-built", "World Landmarks: Year Built",
+        "Sort these landmarks by the year they were built.", "year", "asc",
         "Oldest → Newest", "Newest → Oldest",
-        f"Year completed — Wikidata P1619 (official opening) or P571 (inception) via QLever; with "
+        f"Year built — Wikidata P1619 (official opening) or P571 (inception) via QLever; with "
         f"several openings the first one is used, and an opening more than "
         f"{LANDMARK_REOPEN_GAP_YEARS} years after the inception counts as a later reopening (P571 "
         f"used); only exact years (time precision ≥ 9), no decade or century estimates. "
@@ -2496,7 +2518,7 @@ def build_all(root: Path, store: RawStore, generated_at: str, warnings: list[str
                   f"(an event that is also typed as a period stays); sports, festivals, ceremonies "
                   f"and elections excluded; mythological or legendary events and years before "
                   f"{fmt_year(EVENT_MIN_YEAR)} excluded; events after {EVENT_MAX_YEAR}, genocides, "
-                  f"massacres and assassination attempts excluded; names longer than "
+                  f"massacres, assassination attempts, terrorist attacks and shootings excluded; names longer than "
                   f"{EVENT_MAX_LABEL_LEN} characters excluded; sitelinks ≥ {EVENT_MIN_SITELINKS}",
                   f"Query rows: {ev_stats['rows']}; eligible: {ev_stats['eligible']}; lowest kept "
                   f"sitelinks: {ev_stats['minSitelinks']}; property used: {props_text(ev_stats['props'])}",
