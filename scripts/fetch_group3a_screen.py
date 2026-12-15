@@ -50,7 +50,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SCRIPT_VERSION = "1.3.0"
+SCRIPT_VERSION = "1.4.0"
 GROUP = "group3a"
 GENERATOR = f"scripts/fetch_group3a_screen.py v{SCRIPT_VERSION}"
 
@@ -507,19 +507,36 @@ SELECT ?film ?sl ?label WHERE {{
   FILTER(LANG(?label) IN ("en", "mul"))
 }}"""
 
-FILM_DETAILS_QUERY = """# group3a:films-detail
-SELECT ?film ?prop ?st ?t ?prec ?amount ?unit ?rank ?cls WHERE {{
+# Stage 2 asks ONE property per query: QLever does not push an outer VALUES into UNION
+# branches, so a combined P577 / P2047 / P31 query scanned the whole graph (> 25 s for
+# 100 films). Each flat query below is a plain VALUES + one statement chain.
+FILM_PROP_QUERIES = {
+    "P577": """# group3a:films-p577
+SELECT ?film ?st ?t ?prec ?rank WHERE {{
   {values}
-  {{
-    {{ ?film p:P577 ?st . ?st wikibase:rank ?rank . ?st psv:P577 ?tv .
-       ?tv wikibase:timeValue ?t ; wikibase:timePrecision ?prec . BIND("P577" AS ?prop) }}
-    UNION
-    {{ ?film p:P2047 ?st . ?st wikibase:rank ?rank . ?st psv:P2047 ?qv .
-       ?qv wikibase:quantityAmount ?amount ; wikibase:quantityUnit ?unit . BIND("P2047" AS ?prop) }}
-    UNION
-    {{ ?film wdt:P31 ?cls . BIND("P31" AS ?prop) }}
-  }}
-}}"""
+  ?film p:P577 ?st .
+  ?st wikibase:rank ?rank .
+  ?st psv:P577 ?tv .
+  ?tv wikibase:timeValue ?t ;
+      wikibase:timePrecision ?prec .
+  FILTER(?prec >= 9 && ?rank != wikibase:DeprecatedRank)
+}}""",
+    "P2047": """# group3a:films-p2047
+SELECT ?film ?st ?amount ?unit ?rank WHERE {{
+  {values}
+  ?film p:P2047 ?st .
+  ?st wikibase:rank ?rank .
+  ?st psv:P2047 ?qv .
+  ?qv wikibase:quantityAmount ?amount ;
+      wikibase:quantityUnit ?unit .
+  FILTER(?rank != wikibase:DeprecatedRank)
+}}""",
+    "P31": """# group3a:films-p31
+SELECT ?film ?cls WHERE {{
+  {values}
+  ?film wdt:P31 ?cls .
+}}""",
+}
 
 DIRECTORS_QUERY = """# group3a:directors
 SELECT ?item ?dir ?dirLabel ?dirLinks WHERE {{
@@ -530,6 +547,21 @@ SELECT ?item ?dir ?dirLabel ?dirLinks WHERE {{
   OPTIONAL {{ ?dir {sitelinks} ?dirLinks }}
 }}"""
 RANK_DEPRECATED = "http://wikiba.se/ontology#DeprecatedRank"
+
+
+def run_values(store: RawStore, key: str, description: str, template: str, var: str,
+               qids: list[str], size: int) -> tuple[list[dict], int]:
+    """Runs one flat VALUES query per batch of <= size QIDs. Returns (rows, batches)."""
+    rows_all: list[dict] = []
+    batches = 0
+    for start in range(0, len(qids), size):
+        batch = qids[start:start + size]
+        batches += 1
+        rows, _ = run_sparql(store, f"{key}:{batches}", f"{key}-{batches}.json",
+                             f"{description} (batch {batches}, {len(batch)} items)",
+                             template.format(values=values_clause(var, batch)))
+        rows_all.extend(rows)
+    return rows_all, batches
 
 
 def collect_index(rows: list[dict], var: str) -> dict[str, dict]:
@@ -549,7 +581,9 @@ def collect_index(rows: list[dict], var: str) -> dict[str, dict]:
 
 
 class FilmDetailResolver:
-    """Stage 2 for films: earliest exact P577, P2047 runtimes and P31 classes (batches <= 100)."""
+    """Stage 2 for films: earliest exact P577, P2047 runtimes and P31 classes.
+
+    Three flat single-property queries per batch of <= 100 films (no UNION)."""
 
     def __init__(self, store: RawStore):
         self.store = store
@@ -557,22 +591,18 @@ class FilmDetailResolver:
         self.rows = 0
 
     def lookup(self, films: dict[str, dict], qids: list[str]) -> None:
-        for start in range(0, len(qids), FILM_BATCH):
-            batch = qids[start:start + FILM_BATCH]
-            self.batches += 1
-            n = self.batches
-            rows, _ = run_sparql(self.store, f"qlever-films-detail:{n}", f"qlever-films-detail-{n}.json",
-                                 f"QLever Wikidata SPARQL: film details P577 / P2047 / P31 (batch {n}, "
-                                 f"{len(batch)} films)",
-                                 FILM_DETAILS_QUERY.format(values=values_clause("film", batch)))
+        for qid in qids:
+            films[qid].update({"year": None, "runtimes": {}, "classes": set(), "detailed": True})
+        for prop, template in FILM_PROP_QUERIES.items():
+            rows, batches = run_values(self.store, f"qlever-films-{prop.lower()}",
+                                       f"QLever Wikidata SPARQL: film {prop}", template, "film",
+                                       qids, FILM_BATCH)
+            self.batches += batches
             self.rows += len(rows)
-            for qid in batch:
-                films[qid].update({"year": None, "runtimes": {}, "classes": set(), "detailed": True})
             for row in rows:
                 film = films.get(qid_of(bval(row, "film")) or "")
                 if film is None or not film.get("detailed"):
                     continue
-                prop = bval(row, "prop")
                 if prop == "P31":
                     if qid_of(bval(row, "cls")):
                         film["classes"].add(qid_of(bval(row, "cls")))
@@ -853,73 +883,117 @@ SELECT ?series ?sl ?label WHERE {{
   FILTER(LANG(?label) IN ("en", "mul"))
 }}"""
 
-SERIES_DETAILS_QUERY = """# group3a:series-detail
-SELECT ?series ?prop ?st ?t ?prec ?amount ?rank WHERE {{
+# Flat single-property queries (no UNION; see FILM_PROP_QUERIES). P577 is asked only for
+# series without an exact P580 start year.
+SERIES_PROP_QUERIES = {
+    "P580": """# group3a:series-p580
+SELECT ?series ?st ?t ?prec ?rank WHERE {{
   {values}
-  {{
-    {{ ?series p:P580 ?st . ?st psv:P580 ?tv . BIND("P580" AS ?prop)
-       ?tv wikibase:timeValue ?t ; wikibase:timePrecision ?prec . }}
-    UNION
-    {{ ?series p:P577 ?st . ?st psv:P577 ?tv . BIND("P577" AS ?prop)
-       ?tv wikibase:timeValue ?t ; wikibase:timePrecision ?prec . }}
-    UNION
-    {{ ?series p:P582 ?st . ?st psv:P582 ?tv . BIND("P582" AS ?prop)
-       ?tv wikibase:timeValue ?t ; wikibase:timePrecision ?prec . }}
-    UNION
-    {{ ?series p:P1113 ?st . ?st psv:P1113 ?qv . BIND("P1113" AS ?prop)
-       ?qv wikibase:quantityAmount ?amount . }}
-  }}
+  ?series p:P580 ?st .
   ?st wikibase:rank ?rank .
-}}"""
-
-
-SERIES_META_QUERY = """# group3a:series-meta
-SELECT ?item ?kind ?val ?valLabel ?iso WHERE {{
+  ?st psv:P580 ?tv .
+  ?tv wikibase:timeValue ?t ;
+      wikibase:timePrecision ?prec .
+  FILTER(?prec >= 9 && ?rank != wikibase:DeprecatedRank)
+}}""",
+    "P577": """# group3a:series-p577
+SELECT ?series ?st ?t ?prec ?rank WHERE {{
   {values}
-  {{ ?item wdt:P31 ?val . BIND("P31" AS ?kind) }}
-  UNION
-  {{ ?item wdt:P136 ?val . BIND("P136" AS ?kind) }}
-  UNION
-  {{ ?item wdt:P495 ?val . BIND("P495" AS ?kind) OPTIONAL {{ ?val wdt:P298 ?iso }} }}
+  ?series p:P577 ?st .
+  ?st wikibase:rank ?rank .
+  ?st psv:P577 ?tv .
+  ?tv wikibase:timeValue ?t ;
+      wikibase:timePrecision ?prec .
+  FILTER(?prec >= 9 && ?rank != wikibase:DeprecatedRank)
+}}""",
+    "P582": """# group3a:series-p582
+SELECT ?series ?st ?t ?prec ?rank WHERE {{
+  {values}
+  ?series p:P582 ?st .
+  ?st wikibase:rank ?rank .
+  ?st psv:P582 ?tv .
+  ?tv wikibase:timeValue ?t ;
+      wikibase:timePrecision ?prec .
+  FILTER(?prec >= 9 && ?rank != wikibase:DeprecatedRank)
+}}""",
+    "P1113": """# group3a:series-p1113
+SELECT ?series ?st ?amount ?rank WHERE {{
+  {values}
+  ?series p:P1113 ?st .
+  ?st wikibase:rank ?rank .
+  ?st psv:P1113 ?qv .
+  ?qv wikibase:quantityAmount ?amount .
+  FILTER(?rank != wikibase:DeprecatedRank)
+}}""",
+}
+
+SERIES_META_QUERIES = {
+    "P31": """# group3a:series-p31
+SELECT ?item ?val ?valLabel WHERE {{
+  {values}
+  ?item wdt:P31 ?val .
   ?val rdfs:label ?valLabel .
   FILTER(LANG(?valLabel) IN ("en", "mul"))
-}}"""
+}}""",
+    "P136": """# group3a:series-p136
+SELECT ?item ?val ?valLabel WHERE {{
+  {values}
+  ?item wdt:P136 ?val .
+  ?val rdfs:label ?valLabel .
+  FILTER(LANG(?valLabel) IN ("en", "mul"))
+}}""",
+    "P495": """# group3a:series-p495
+SELECT ?item ?val ?valLabel ?iso WHERE {{
+  {values}
+  ?item wdt:P495 ?val .
+  ?val rdfs:label ?valLabel .
+  FILTER(LANG(?valLabel) IN ("en", "mul"))
+  OPTIONAL {{ ?val wdt:P298 ?iso }}
+}}""",
+}
 
 
 class SeriesDetailResolver:
-    """Stage 2 for series: P580 / P577 / P582 / P1113 statements (batches <= 120)."""
+    """Stage 2 for series: P580, P577 (only where P580 has no exact year), P582 and P1113.
+
+    One flat single-property query per batch of <= 120 series (no UNION)."""
 
     def __init__(self, store: RawStore):
         self.store = store
         self.batches = 0
         self.rows = 0
 
+    def _fetch(self, series: dict[str, dict], prop: str, qids: list[str]) -> None:
+        if not qids:
+            return
+        rows, batches = run_values(self.store, f"qlever-series-{prop.lower()}",
+                                   f"QLever Wikidata SPARQL: series {prop}", SERIES_PROP_QUERIES[prop],
+                                   "series", qids, SERIES_BATCH)
+        self.batches += batches
+        self.rows += len(rows)
+        for row in rows:
+            item = series.get(qid_of(bval(row, "series")) or "")
+            st = bval(row, "st")
+            if item is None or "statements" not in item or not st:
+                continue
+            if bval(row, "rank") == RANK_DEPRECATED:
+                continue
+            item["statements"][st] = {
+                "prop": prop,
+                "year": parse_rdf_year(bval(row, "t")),
+                "precision": int(to_float(bval(row, "prec")) or 0),
+                "amount": to_float(bval(row, "amount")),
+                "preferred": bval(row, "rank") == RANK_PREFERRED,
+            }
+
     def lookup(self, series: dict[str, dict], qids: list[str]) -> None:
-        for start in range(0, len(qids), SERIES_BATCH):
-            batch = qids[start:start + SERIES_BATCH]
-            self.batches += 1
-            n = self.batches
-            rows, _ = run_sparql(self.store, f"qlever-series-detail:{n}", f"qlever-series-detail-{n}.json",
-                                 f"QLever Wikidata SPARQL: series details P580 / P577 / P582 / P1113 "
-                                 f"(batch {n}, {len(batch)} series)",
-                                 SERIES_DETAILS_QUERY.format(values=values_clause("series", batch)))
-            self.rows += len(rows)
-            for qid in batch:
-                series[qid]["statements"] = {}
-            for row in rows:
-                item = series.get(qid_of(bval(row, "series")) or "")
-                st, prop = bval(row, "st"), bval(row, "prop")
-                if item is None or "statements" not in item or not st or not prop:
-                    continue
-                if bval(row, "rank") == RANK_DEPRECATED:
-                    continue
-                item["statements"][st] = {
-                    "prop": prop,
-                    "year": parse_rdf_year(bval(row, "t")),
-                    "precision": int(to_float(bval(row, "prec")) or 0),
-                    "amount": to_float(bval(row, "amount")),
-                    "preferred": bval(row, "rank") == RANK_PREFERRED,
-                }
+        for qid in qids:
+            series[qid]["statements"] = {}
+        self._fetch(series, "P580", qids)
+        no_start = [q for q in qids if not exact_years(series[q], "P580")]
+        self._fetch(series, "P577", no_start)
+        self._fetch(series, "P582", qids)
+        self._fetch(series, "P1113", qids)
 
 
 def exact_years(item: dict, prop: str) -> list[int]:
@@ -940,7 +1014,7 @@ def resolve_end(item: dict, max_year: int) -> tuple[int | None, str]:
     """End year of a FINISHED series, or (None, reason)."""
     ends = [s for s in item["statements"].values() if s["prop"] == "P582"]
     if not ends:
-        return None, "Ongoing or no end date (P582)"
+        return None, "Ongoing, or no exact end year (P582)"
     starts = [s for s in item["statements"].values() if s["prop"] == "P580"]
     start_years = [s["year"] for s in starts if s["year"] is not None]
     end_years = [s["year"] for s in ends if s["year"] is not None]
@@ -1012,36 +1086,36 @@ class SeriesMetaResolver:
         self.unmapped = 0
 
     def lookup(self, qids: list[str]) -> None:
+        """Three flat queries (P31, P136, P495 + ISO), each in batches of <= 160 (no UNION)."""
         todo = [q for q in dict.fromkeys(qids) if q not in self.cache]
-        for start in range(0, len(todo), QID_BATCH):
-            batch = todo[start:start + QID_BATCH]
-            self.batches += 1
-            n = self.batches
-            rows, _ = run_sparql(self.store, f"qlever-series-meta:{n}", f"qlever-series-meta-{n}.json",
-                                 f"QLever Wikidata SPARQL: series classes, genres, countries "
-                                 f"(P31, P136, P495; batch {n}, {len(batch)} series)",
-                                 SERIES_META_QUERY.format(values=values_clause("item", batch)))
-            found: dict[str, dict[str, dict]] = {q: {"P31": {}, "P136": {}, "P495": {}} for q in batch}
+        if not todo:
+            return
+        found: dict[str, dict[str, dict]] = {q: {"P31": {}, "P136": {}, "P495": {}} for q in todo}
+        for kind, template in SERIES_META_QUERIES.items():
+            rows, batches = run_values(self.store, f"qlever-series-{kind.lower()}",
+                                       f"QLever Wikidata SPARQL: series {kind}", template, "item",
+                                       todo, QID_BATCH)
+            self.batches += batches
             for row in rows:
-                qid, kind = qid_of(bval(row, "item")), bval(row, "kind")
+                qid = qid_of(bval(row, "item"))
                 label = (bval(row, "valLabel") or "").strip()
                 val = bval(row, "val") or label
-                if qid not in found or kind not in ("P31", "P136", "P495") or not label:
+                if qid not in found or not label:
                     continue
                 rec = found[qid][kind].setdefault(val, {})
                 take_label(rec, label, bval_lang(row, "valLabel"))
                 if kind == "P495" and bval(row, "iso"):
                     rec["iso"] = (bval(row, "iso") or "").upper()
-            for qid, meta in found.items():
-                countries = []
-                for rec in meta["P495"].values():
-                    short = self.iso_to_name.get(rec.get("iso", ""))
-                    if not short:
-                        self.unmapped += 1
-                    countries.append(short or rec["label"])
-                self.cache[qid] = {"P31": sorted(r["label"] for r in meta["P31"].values()),
-                                   "P136": sorted(r["label"] for r in meta["P136"].values()),
-                                   "P495": sorted(set(countries))}
+        for qid, meta in found.items():
+            countries = []
+            for rec in meta["P495"].values():
+                short = self.iso_to_name.get(rec.get("iso", ""))
+                if not short:
+                    self.unmapped += 1
+                countries.append(short or rec["label"])
+            self.cache[qid] = {"P31": sorted(r["label"] for r in meta["P31"].values()),
+                               "P136": sorted(r["label"] for r in meta["P136"].values()),
+                               "P495": sorted(set(countries))}
 
     def get(self, qid: str) -> dict:
         return self.cache.get(qid, {"P31": [], "P136": [], "P495": []})
@@ -1409,27 +1483,33 @@ def build_all(store: RawStore, generated_at: str, warnings: list[str]) -> list[t
             f"no short films) with ≥ "
             f"{MOVIE_YEAR_MIN_SITELINKS} sitelinks; names with a year, names in parentheses, "
             f"same-named remakes (both copies) and years after {MAX_YEAR} excluded. Retrieved {day}.",
-            ["qlever-films-index", "qlever-films-detail", "qlever-directors"]),
+            ["qlever-films-index", "qlever-films-p577", "qlever-films-p2047", "qlever-films-p31",
+             "qlever-directors"]),
         "movies-runtime": (
             f"Runtime in minutes — Wikidata P2047 via QLever (unit-converted); director P57. Films "
             f"with ≥ {MOVIE_RUNTIME_MIN_SITELINKS} sitelinks and {RUNTIME_MIN}–{RUNTIME_MAX} min; "
             f"films whose runtimes differ by more than {RUNTIME_CONFLICT_MIN} min (theatrical vs. "
             f"extended cut) and same-named remakes excluded. Retrieved {day}.",
-            ["qlever-films-index", "qlever-films-detail", "qlever-directors"]),
+            ["qlever-films-index", "qlever-films-p577", "qlever-films-p2047", "qlever-films-p31",
+             "qlever-directors"]),
         "tv-series-debut": (
             f"Debut year — Wikidata P580 (start time), else P577 (publication date), exact year "
             f"only, via QLever; genre P136 and country of origin P495 (REST Countries short names). "
             f"TV, animated and miniseries with ≥ {DEBUT_MIN_SITELINKS} sitelinks; news, talk, game, "
             f"award and reality programmes, soap operas and telenovelas, same-named adaptations (both copies) and years after "
             f"{MAX_YEAR} excluded. Retrieved {day}.",
-            ["qlever-series-index", "qlever-series-detail", "qlever-series-meta", "rest"]),
+            ["qlever-series-index", "qlever-series-p580", "qlever-series-p577", "qlever-series-p582",
+             "qlever-series-p1113", "qlever-series-p31", "qlever-series-p136", "qlever-series-p495",
+             "rest"]),
         "tv-series-episodes": (
             f"Total episodes — Wikidata P1113 via QLever; finished series only (exact P582 end year "
             f"≤ {MAX_YEAR}); ongoing series excluded. {EPISODES_MIN}–{EPISODES_MAX} episodes, ≥ "
             f"{EPISODES_MIN_SITELINKS} sitelinks; episode counts must agree within "
             f"max({EPISODES_CONFLICT_PCT:g}%, {EPISODES_CONFLICT_ABS}); talk, news, game, reality, "
             f"soap opera and telenovela excluded; genre P136 and country P495. Retrieved {day}.",
-            ["qlever-series-index", "qlever-series-detail", "qlever-series-meta", "rest"]),
+            ["qlever-series-index", "qlever-series-p580", "qlever-series-p577", "qlever-series-p582",
+             "qlever-series-p1113", "qlever-series-p31", "qlever-series-p136", "qlever-series-p495",
+             "rest"]),
     }
     sections = []
     for cid, result in (("movies-year", movies["movies-year"]),
@@ -1461,10 +1541,12 @@ def build_all(store: RawStore, generated_at: str, warnings: list[str]) -> list[t
             info["missingTrace"] = trace_missing(store, cid, missing, result["exclusions"], set(films))
         info["errors"] = validate_category(cat)
         sections.append((cat, info))
-    sections[0][1]["notes"].append(f"Film detail lookups: {movies['_detailBatches']} batch(es) of ≤ "
+    sections[0][1]["notes"].append(f"Film detail lookups (flat P577 / P2047 / P31 queries, no UNION): "
+                                   f"{movies['_detailBatches']} query(ies) of ≤ "
                                    f"{FILM_BATCH}; director lookups: {movies['_directorBatches']} batch(es)")
-    sections[2][1]["notes"].append(f"Series detail lookups: {series['_detailBatches']} batch(es) of ≤ "
-                                   f"{SERIES_BATCH}; genre/country lookups: {series['_metaBatches']} batch(es); "
+    sections[2][1]["notes"].append(f"Series detail lookups (flat P580 / P577 / P582 / P1113 queries, "
+                                   f"no UNION): {series['_detailBatches']} query(ies) of ≤ "
+                                   f"{SERIES_BATCH}; genre/country lookups (flat P31 / P136 / P495): {series['_metaBatches']} query(ies); "
                                    f"{series['_unmapped']} country entries without an ISO match "
                                    f"kept the Wikidata label")
     return sections

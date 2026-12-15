@@ -238,39 +238,46 @@ class FakeNetwork:
         m = re.search(r"VALUES \?(item|film|series) \{([^}]*)\}", query)
         values = re.findall(r"wd:(Q\d+)", m.group(2)) if m else []
         call["values"] = values
-        if "# group3a:films-detail" in query:
+        # Stage 2: one flat single-property query each; the fake applies the same filters
+        # as the SPARQL (precision >= 9 for dates, no deprecated rank).
+        if "# group3a:films-p577\n" in query:
             rows = []
             for q in values:
                 f = self.fx["films"][q]
                 if f["year"] is not None:                # first release, plus a later re-release
                     dates = [(f["year"], f["year_prec"])] + ([(f["year"] + 3, 11)] if f["year_prec"] >= 9 else [])
                     for n, (year, prec) in enumerate(dates):
-                        rows.append({"film": iri(q), "prop": v("P577"), "st": v(f"{q}-d{n}"),
-                                     "t": v(rdf_time(year, 3, 1)), "prec": v(prec), "rank": v(NORMAL)})
-                for n, rt in enumerate(f["runtimes"]):
-                    rows.append({"film": iri(q), "prop": v("P2047"), "st": v(f"{q}-rt{n}"),
-                                 "amount": v(rt[0]), "unit": v(rt[1]),
-                                 "rank": v(rt[2] if len(rt) > 2 else NORMAL)})
-                for cls in f["classes"]:
-                    rows.append({"film": iri(q), "prop": v("P31"), "cls": iri(FILM_CLASS_QIDS[cls])})
+                        if prec >= 9:
+                            rows.append({"film": iri(q), "st": v(f"{q}-d{n}"), "t": v(rdf_time(year, 3, 1)),
+                                         "prec": v(prec), "rank": v(NORMAL)})
             return 200, self._sparql(rows)
-        if "# group3a:series-detail" in query:
-            return 200, self._sparql([r for q in values for r in self.fx["series"][q]["statements"]])
+        if "# group3a:films-p2047\n" in query:
+            rows = [{"film": iri(q), "st": v(f"{q}-rt{n}"), "amount": v(rt[0]), "unit": v(rt[1]),
+                     "rank": v(rt[2] if len(rt) > 2 else NORMAL)}
+                    for q in values for n, rt in enumerate(self.fx["films"][q]["runtimes"])]
+            return 200, self._sparql(rows)
+        if "# group3a:films-p31\n" in query:
+            rows = [{"film": iri(q), "cls": iri(FILM_CLASS_QIDS[cls])}
+                    for q in values for cls in self.fx["films"][q]["classes"]]
+            return 200, self._sparql(rows)
+        for prop in ("P580", "P577", "P582", "P1113"):
+            if f"# group3a:series-{prop.lower()}\n" in query:
+                rows = [r for q in values for r in self.fx["series"][q]["statements"]
+                        if r["prop"]["value"] == prop
+                        and (prop == "P1113" or int(r["prec"]["value"]) >= 9)]
+                return 200, self._sparql(rows)
         if "# group3a:directors" in query:
             rows = [{"item": iri(q), "dir": iri(d), "dirLabel": lv(name, lang), "dirLinks": v(links)}
                     for q in values for d, name, links, lang in self.fx["directors"].get(q, [])]
             return 200, self._sparql(rows)
-        if "# group3a:series-meta" in query:
-            rows = []
-            for q in values:
-                meta = self.fx["meta"].get(q, {})
-                for kind in ("P31", "P136"):
-                    for n, label_ in enumerate(meta.get(kind, [])):
-                        rows.append({"item": iri(q), "kind": v(kind), "val": iri(f"Q9{n}{len(label_)}"),
-                                     "valLabel": lv(label_)})
-                for name, iso in meta.get("P495", []):
-                    rows.append({"item": iri(q), "kind": v("P495"), "val": iri(f"Q8{len(name)}"),
-                                 "valLabel": lv(name), "iso": v(iso)})
+        for kind in ("P31", "P136"):
+            if f"# group3a:series-{kind.lower()}\n" in query:
+                rows = [{"item": iri(q), "val": iri(f"Q9{n}{len(label_)}"), "valLabel": lv(label_)}
+                        for q in values for n, label_ in enumerate(self.fx["meta"].get(q, {}).get(kind, []))]
+                return 200, self._sparql(rows)
+        if "# group3a:series-p495\n" in query:
+            rows = [{"item": iri(q), "val": iri(f"Q8{len(name)}"), "valLabel": lv(name), "iso": v(iso)}
+                    for q in values for name, iso in self.fx["meta"].get(q, {}).get("P495", [])]
             return 200, self._sparql(rows)
         if "# group3a:trace" in query:
             names = {(m.group(1), m.group(2)) for m in re.finditer(r'"((?:[^"\\]|\\.)*)"@(en|mul)', query)}
@@ -371,21 +378,30 @@ class Group3AOfflineTests(unittest.TestCase):
 
         def batches(marker):
             return [c for c in qlever if f"# group3a:{marker}\n" in c["query"]]
-        film_detail, directors = batches("films-detail"), batches("directors")
-        series_detail, meta = batches("series-detail"), batches("series-meta")
-        self.assertEqual(len(film_detail), 2)
-        self.assertTrue(all(len(c["values"]) <= 100 for c in film_detail + directors))
-        detailed = [q for c in film_detail for q in c["values"]]
-        self.assertEqual(len(detailed), 200)                                    # top 200 films only
+        directors = batches("directors")
+        for prop in ("p577", "p2047", "p31"):                                 # one flat query per property
+            calls = batches(f"films-{prop}")
+            self.assertEqual(len(calls), 2, prop)
+            self.assertTrue(all(len(c["values"]) <= 100 for c in calls), prop)
+            detailed = [q for c in calls for q in c["values"]]
+            self.assertEqual(len(detailed), 200, prop)                         # top 200 films only
+        self.assertTrue(all(len(c["values"]) <= 100 for c in directors))
         ranked = sorted(self.fixtures["films"], key=lambda q: -self.fixtures["films"][q]["sl"])
         self.assertNotIn(ranked[-1], detailed)                                  # low-ranked never asked
         self.assertNotIn("Q100004", detailed)                                   # parentheses: decided in stage 1
         self.assertNotIn("Q190050", detailed)                                   # remake pair: decided in stage 1
-        self.assertTrue(all(len(c["values"]) <= 120 for c in series_detail))
-        self.assertLessEqual(sum(len(c["values"]) for c in series_detail), 320)
-        self.assertTrue(all(len(c["values"]) <= 160 for c in meta))
-        self.assertLessEqual(len(qlever), 12, "2 light indexes + small VALUES batches")
-        for marker in ("films-index", "directors", "series-index", "series-meta"):  # @en + @mul labels
+        for prop in ("p580", "p582", "p1113"):
+            calls = batches(f"series-{prop}")
+            self.assertTrue(all(len(c["values"]) <= 120 for c in calls), prop)
+            self.assertLessEqual(sum(len(c["values"]) for c in calls), 320, prop)
+        p577 = [q for c in batches("series-p577") for q in c["values"]]       # only without exact P580
+        self.assertIn("Q2000011", p577)                                         # Premiere Only Series
+        self.assertNotIn("Q1079", p577)                                         # Breaking Bad has P580
+        for kind in ("p31", "p136", "p495"):
+            self.assertTrue(batches(f"series-{kind}"), kind)
+            self.assertTrue(all(len(c["values"]) <= 160 for c in batches(f"series-{kind}")), kind)
+        for marker in ("films-index", "directors", "series-index", "series-p31", "series-p136",
+                       "series-p495"):                                           # @en + @mul labels
             q = batches(marker)[0]["query"]
             self.assertIn('IN ("en", "mul")', q, marker)
             self.assertNotIn('LANG(?label) = "en"', q, marker)
@@ -395,6 +411,23 @@ class Group3AOfflineTests(unittest.TestCase):
         for call in fake.calls:                                # PREFIX IRIs are text, not hosts
             self.assertNotIn(call["host"], {"en.wikipedia.org", "www.wikidata.org", "query.wikidata.org"})
         self.assertIn("stage 2 details asked for the top 200 only", report)
+
+    def test_no_values_query_uses_union(self):
+        """QLever does not push VALUES into UNION branches: every VALUES query must be flat."""
+        exit_code, fake, report = self.run_script("direct")
+        self.assertEqual(exit_code, 0, report)
+        values_calls = [c for c in fake.calls if c["host"] == "qlever.dev" and "VALUES ?" in c["query"]
+                        and "# group3a:trace" not in c["query"]]
+        self.assertGreater(len(values_calls), 10)
+        for call in values_calls:
+            body = call["query"].split("# group3a:", 1)[1]
+            self.assertNotIn("UNION", body, body[:40])
+            self.assertEqual(body.count(" p:"), min(body.count(" p:"), 1), body[:40])   # one statement chain
+        g3 = self.g3
+        for templates in (g3.FILM_PROP_QUERIES, g3.SERIES_PROP_QUERIES, g3.SERIES_META_QUERIES):
+            for prop, template in templates.items():
+                self.assertNotIn("UNION", template, prop)
+        self.assertNotIn("UNION", g3.DIRECTORS_QUERY)
 
     def test_outputs_match_spec_and_have_no_null_or_broken_values(self):
         exit_code, _, report = self.run_script("direct")
@@ -508,9 +541,9 @@ class Group3AOfflineTests(unittest.TestCase):
         self.assertIn("Cancelled and revived (P580 after the last P582): ongoing or unclear: 1 — Family Guy",
                       report)
         self.assertIn("| Family Guy | PASS — not in pool |", report)
-        self.assertIn("Ongoing or no end date (P582)", report)
+        self.assertIn("Ongoing, or no exact end year (P582)", report)
         self.assertIn("Ends after 2025 (not finished): 1 — Ending Soon", report)
-        self.assertIn("End date (P582) not exact to the year: 1 — Vague End Series", report)
+        self.assertRegex(report, r"Ongoing, or no exact end year \(P582\): \d+ — [^\n]*Vague End Series")
         self.assertIn("Episode count conflict > max(2%, 2 episodes): 1 — Conflict Series", report)
         self.assertEqual(report.count("Soap opera or telenovela (daily serial): 2 — Test Soap (soap opera), "
                                       "Terra e paixão (telenovela)"), 2)                # debut + episodes
