@@ -1,0 +1,709 @@
+"""Offline tests for scripts/fetch_group2_history_science.py (standard library only, no network).
+
+Every HTTP call is replaced by a fake that imitates PubChem, GitLab (REST
+Countries) and QLever. The fake QLever server returns rows only for the
+sitelinks path it "supports", so the tests cover the primary direct path
+(wikibase:sitelinks), the one-time ^schema:about fallback, a server that
+returns 0 rows, and a malformed response. The synthetic data contains
+deliberate defects (coarse dates, source conflicts, unit mix-ups, BCE years,
+parentheses, unfinished buildings, ...) that the script must catch.
+
+Run:  python -m unittest discover -s tests -v
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import random
+import re
+import shutil
+import tempfile
+import unittest
+import urllib.parse
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+SCRIPT = REPO / "scripts" / "fetch_group2_history_science.py"
+WORKFLOW = REPO / ".github" / "workflows" / "build-data.yml"
+INVERSE = "^schema:about/wikibase:sitelinks"
+WD = "http://www.wikidata.org/entity/"
+NORMAL = "http://wikiba.se/ontology#NormalRank"
+PREFERRED = "http://wikiba.se/ontology#PreferredRank"
+METRE, KM, FOOT, ODD_UNIT = WD + "Q11573", WD + "Q828224", WD + "Q3710", WD + "Q99999999"
+
+CATEGORY_IDS = ["chemical-elements", "historical-events", "inventions", "landmarks-built",
+                "landmarks-height", "solar-system-bodies"]
+EXPECTED = {
+    # id: (range, drawRules, asc label, desc label)
+    "chemical-elements": ((75, 85), {"allowEqual": False, "minGapAbs": 1},
+                          "Lowest atomic number → Highest", "Highest atomic number → Lowest"),
+    "solar-system-bodies": ((35, 50), {"allowEqual": False, "minGapPct": 5},
+                            "Smallest → Largest", "Largest → Smallest"),
+    "landmarks-height": ((100, 130), {"allowEqual": False, "minGapPct": 3},
+                         "Shortest → Tallest", "Tallest → Shortest"),
+    "landmarks-built": ((100, 130), {"allowEqual": False, "minGapAbs": 1},
+                        "Oldest → Newest", "Newest → Oldest"),
+    "historical-events": ((100, 130), {"allowEqual": False, "minGapAbs": 1},
+                          "Earliest → Most recent", "Most recent → Earliest"),
+    "inventions": ((80, 120), {"allowEqual": False, "minGapAbs": 1},
+                   "Earliest → Most recent", "Most recent → Earliest"),
+}
+
+
+def load_module():
+    spec = importlib.util.spec_from_file_location("fetch_group2_history_science", SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def code(n: int) -> str:
+    """Letters-only code (labels in year categories must not contain numbers)."""
+    return chr(65 + (n // 26) % 26) + "x" + chr(97 + n % 26) + chr(97 + (n // 676) % 26)
+
+
+def v(value) -> dict:
+    return {"value": str(value)}
+
+
+def iri(qid: str) -> dict:
+    return {"value": WD + qid}
+
+
+def rdf_time(year: int, month: int = 1, day: int = 1) -> str:
+    """Historical year -> RDF (astronomical) literal: 44 BCE (-44) -> '-0043-...'."""
+    astro = year if year > 0 else year + 1
+    sign = "-" if astro < 0 else ""
+    return f"{sign}{abs(astro):04d}-{month:02d}-{day:02d}T00:00:00Z"
+
+
+def time_row(qid, label, sitelinks, prop, st, year, prec, rank=NORMAL, month=1, day=1,
+             use=None, raw=None) -> dict:
+    row = {"item": iri(qid), "label": v(label), "sitelinks": v(sitelinks), "prop": v(prop),
+           "st": v(st), "t": v(raw or rdf_time(year, month, day)), "prec": v(prec), "rank": v(rank)}
+    if use:
+        row["useLabel"] = v(use)
+    return row
+
+
+# --------------------------------------------------------------------------
+# Synthetic sources
+# --------------------------------------------------------------------------
+def build_fixtures() -> dict:
+    rnd = random.Random(2)
+    fx: dict = {"types": {}}
+
+    # -- PubChem + element sitelinks ------------------------------------------
+    known = {1: ("H", "Hydrogen", "Nonmetal"), 2: ("He", "Helium", "Noble gas"),
+             6: ("C", "Carbon", "Nonmetal"), 7: ("N", "Nitrogen", "Nonmetal"),
+             8: ("O", "Oxygen", "Nonmetal"), 26: ("Fe", "Iron", "Transition metal"),
+             29: ("Cu", "Copper", "Transition metal"), 47: ("Ag", "Silver", "Transition metal"),
+             79: ("Au", "Gold", "Transition metal"), 80: ("Hg", "Mercury", "Transition metal"),
+             82: ("Pb", "Lead", "Post-transition metal"), 92: ("U", "Uranium", "Actinide"),
+             94: ("Pu", "Plutonium", "Actinide")}
+    groups = ["Alkali metal", "alkaline earth metal", "Lanthanide", "Metalloid", "Halogen",
+              "post-transition  metal"]
+    columns = ["AtomicNumber", "Symbol", "Name", "AtomicMass", "GroupBlock", "YearDiscovered"]
+    pub_rows, el_rows = [], []
+    for z in range(1, 119):
+        sym, name, group = known.get(z, (f"X{code(z)[1:]}", f"Testium {code(z)}", groups[z % 6]))
+        if z == 50:
+            group = ""                                                   # no group -> excluded
+        pub_rows.append({"Cell": [str(z), sym, name, f"{z * 2.1:.3f}", group, "Ancient"]})
+        if z == 44:
+            continue                                                     # no Wikidata match
+        row = {"el": iri(f"Q{5000 + z}"), "z": v(z), "sitelinks": v(300 - z)}
+        if z == 33:
+            row["symbols"] = v("Zz")                                     # symbol mismatch
+        elif z != 60:                                                    # z=60: no symbol at all
+            row["symbols"] = v(sym)
+        el_rows.append(row)
+        if z % 10 == 0:                                                  # isotope, same Z
+            el_rows.append({"el": iri(f"Q{9000 + z}"), "z": v(z), "sitelinks": v(3),
+                            "symbols": v("Iso")})
+    fx["pubchem"] = {"Table": {"Columns": {"Column": columns}, "Row": pub_rows}}
+    fx["element_rows"] = el_rows
+
+    # -- Solar system bodies ----------------------------------------------------
+    solar: list[dict] = []
+
+    def body(qid, label, sl, parent, parent_label, measures, types):
+        for n, m in enumerate(measures):
+            kind, amount, unit = m[0], m[1], m[2]
+            rank = m[3] if len(m) > 3 else NORMAL
+            part = m[4] if len(m) > 4 else None
+            row = {"body": iri(qid), "label": v(label), "sitelinks": v(sl), "parent": iri(parent),
+                   "parentLabel": v(parent_label), "kind": v(kind), "st": v(f"{qid}-s{n}"),
+                   "amount": v(amount), "unit": v(unit), "rank": v(rank)}
+            if part:
+                row["part"] = iri("Q1" + str(abs(hash(part)) % 9999))
+                row["partLabel"] = v(part)
+            solar.append(row)
+        fx["types"][qid] = types
+
+    body("Q525", "Sun", 250, "Q525", "Sun", [("radius", 696342, KM)], ["G-type main-sequence star"])
+    body("Q308", "Mercury", 200, "Q525", "Sun", [("diameter", 4879, KM)], ["inner planet"])
+    body("Q313", "Venus", 205, "Q525", "Sun", [("diameter", 12104, KM)], ["inner planet"])
+    body("Q2", "Earth", 300, "Q525", "Sun",
+         [("radius", 6371, KM), ("radius", 6378.137, KM, NORMAL, "equator"),
+          ("radius", 6356.752, KM, NORMAL, "geographical pole")], ["inner planet"])
+    body("Q111", "Mars", 210, "Q525", "Sun", [("diameter", 6779, KM)], ["inner planet"])
+    body("Q319", "Jupiter", 240, "Q525", "Sun",
+         [("radius", 71492, KM, NORMAL, "equator"), ("radius", 66854, KM, NORMAL, "geographical pole")],
+         ["gas giant", "outer planet"])
+    body("Q193", "Saturn", 230, "Q525", "Sun",
+         [("diameter", 116460, KM, PREFERRED), ("diameter", 116464, KM)], ["gas giant"])
+    body("Q324", "Uranus", 190, "Q525", "Sun", [("diameter", 50724, KM)], ["ice giant"])
+    body("Q332", "Neptune", 190, "Q525", "Sun", [("diameter", 49244, KM)], ["ice giant"])
+    body("Q405", "Moon", 260, "Q2", "Earth", [("radius", 1737.4, KM)], ["natural satellite"])
+    body("Q2565", "Titan", 150, "Q193", "Saturn", [("diameter", 5149.46, KM)], ["regular moon"])
+    body("Q339", "Pluto", 220, "Q525", "Sun", [("diameter", 2376.6, KM)], ["dwarf planet", "plutoid"])
+    body("Q596", "Ceres", 140, "Q525", "Sun", [("diameter", 939.4, KM)], ["dwarf planet", "asteroid"])
+    body("Q3030", "Vesta", 100, "Q525", "Sun", [("diameter", 525.4, KM)], ["main-belt asteroid"])
+    body("Q11", "Halley's Comet", 120, "Q525", "Sun", [("diameter", 11, KM)], ["periodic comet"])
+    body("Q7547", "Phobos", 110, "Q111", "Mars", [("diameter", 22.5, KM)], ["natural satellite"])
+    body("Q7548", "Deimos", 105, "Q111", "Mars", [("diameter", 12.4, KM)], ["natural satellite"])
+    body("Q7600", "Pebble", 40, "Q111", "Mars", [("diameter", 6.3, KM)], ["natural satellite"])
+    for i in range(40):
+        parent, plabel = (("Q319", "Jupiter") if i % 2 else ("Q193", "Saturn"))
+        body(f"Q{70000 + i}", f"Moonlet {code(i)}", 130 - i, parent, plabel,
+             [("diameter", rnd.randint(20, 3000), KM)], ["irregular moon" if i % 3 else "regular moon"])
+    # deliberate defects
+    body("Q71000", "Conflictia", 180, "Q525", "Sun",
+         [("diameter", 100, KM), ("diameter", 120, KM)], ["asteroid"])               # > 5 % conflict
+    body("Q71001", "Spaceprobe One", 175, "Q2", "Earth", [("diameter", 0.005, KM)],
+         ["artificial satellite"])                                                     # not a body
+    body("Q71002", "Odd Unit Rock", 170, "Q525", "Sun", [("diameter", 50, ODD_UNIT)], ["asteroid"])
+    body("Q71003", "Halfbody", 165, "Q525", "Sun",
+         [("radius", 300, KM, NORMAL, "equator")], ["asteroid"])                      # only partial
+    body("Q71004", "Dust (moon)", 160, "Q193", "Saturn", [("diameter", 30, KM)], ["natural satellite"])
+    body("Q71005", "Metric Rock", 155, "Q525", "Sun", [("diameter", 500000, METRE)], ["asteroid"])
+    fx["solar_rows"] = solar
+
+    # -- Countries (REST Countries + Wikidata P17) -------------------------------
+    fx["rest"] = [{"cca3": iso, "name": {"common": name}} for iso, name in
+                  [("FRA", "France"), ("USA", "United States"), ("ARE", "United Arab Emirates"),
+                   ("CHN", "China")]] + [
+                  {"cca3": f"X{code(i)[:2].upper()}", "name": {"common": f"Filler {i}"}}
+                  for i in range(160)]
+    countries = {
+        "Q142": ("French Republic", "FRA"), "Q30": ("United States of America", "USA"),
+        "Q878": ("United Arab Emirates", "ARE"), "Q148": ("People's Republic of China", "CHN"),
+        "Q999": ("Kingdom of Testland", None),
+    }
+    country_cycle = list(countries)
+
+    # -- Landmarks ----------------------------------------------------------------
+    height_rows, built_rows, country_of = [], [], {}
+
+    def hrow(qid, label, sl, st, amount, unit=METRE, rank=NORMAL, qual=None, pit=None, use=None):
+        row = {"item": iri(qid), "label": v(label), "sitelinks": v(sl), "st": v(st),
+               "amount": v(amount), "unit": v(unit), "rank": v(rank)}
+        if qual:
+            row["qualLabel"] = v(qual)
+        if pit:
+            row["pit"] = v(pit)
+        if use:
+            row["useLabel"] = v(use)
+        height_rows.append(row)
+
+    specials = {
+        0: ("Q243", "Eiffel Tower", 500, "Q142"),
+        1: ("Q12495", "Burj Khalifa", 450, "Q878"),
+        2: ("Q9202", "Statue of Liberty", 440, "Q30"),
+        3: ("Q9188", "Empire State Building", 430, "Q30"),
+        4: ("Q80004", "Great Pyramid of Testa", 420, "Q999"),
+        5: ("Q80005", "Parthenon Testum", 410, "Q148"),
+        6: ("Q80006", "Feet Tower", 400, "Q30"),
+        7: ("Q80007", "Short Kiosk", 399, "Q142"),
+        8: ("Q80008", "Tower (disambiguation)", 398, "Q142"),
+        9: ("Q80009", "Unfinished Spire", 397, "Q142"),
+        10: ("Q80010", "Expo 2010 Tower", 396, "Q148"),
+        11: ("Q80011", "Twin Date Hall", 395, "Q142"),
+        12: ("Q80012", "Preferred Date Hall", 394, "Q142"),
+        13: ("Q80013", "Fallback Opening Hall", 393, "Q142"),
+        14: ("Q80014", "Future Tower", 392, "Q142"),
+        15: ("Q80015", "Homeless Tower", 391, None),
+        16: ("Q80016", "Eiffel Tower", 5, "Q142"),
+        17: ("Q80017", "Odd Unit Tower", 389, "Q142"),
+        18: ("Q180", "Big Ben", 388, "Q999"),
+        19: ("Q39054", "Leaning Tower of Pisa", 387, "Q999"),
+        20: ("Q45178", "Sydney Opera House", 386, "Q999"),
+    }
+    for i in range(200):
+        qid, label, sl, country = specials.get(
+            i, (f"Q{80000 + i}", f"Landmark {code(i)}", 300 - i, country_cycle[i % 5]))
+        if country:
+            country_of[qid] = country
+        use = "under construction" if i == 9 else None
+        # heights
+        if i == 0:
+            hrow(qid, label, sl, "h0a", 330, pit="2022-03-15T00:00:00Z")
+            hrow(qid, label, sl, "h0b", 300, pit="1889-03-31T00:00:00Z")
+        elif i == 1:
+            hrow(qid, label, sl, "h1a", 828, qual="architectural height")
+            hrow(qid, label, sl, "h1b", 829.8, qual="tip height")
+        elif i == 2:
+            hrow(qid, label, sl, "h2", 93)
+        elif i == 3:
+            hrow(qid, label, sl, "h3a", 381)
+            hrow(qid, label, sl, "h3b", 443, rank=PREFERRED)
+        elif i == 4:
+            hrow(qid, label, sl, "h4a", 138.5)
+            hrow(qid, label, sl, "h4b", 146.6)                          # conflict
+        elif i == 6:
+            hrow(qid, label, sl, "h6", 1000, unit=FOOT)                  # 305 m
+        elif i == 7:
+            hrow(qid, label, sl, "h7", 15)                               # < 20 m
+        elif i == 17:
+            hrow(qid, label, sl, "h17", 120, unit=ODD_UNIT)
+        else:
+            hrow(qid, label, sl, f"h{i}", rnd.randint(25, 800), use=use)
+        # completion years
+        if i == 0:
+            built_rows.append(time_row(qid, label, sl, "P1619", "b0a", 1889, 11, month=3, day=31))
+            built_rows.append(time_row(qid, label, sl, "P571", "b0b", 1887, 9))
+        elif i == 1:
+            built_rows.append(time_row(qid, label, sl, "P1619", "b1", 2010, 11))
+        elif i == 2:
+            built_rows.append(time_row(qid, label, sl, "P571", "b2", 1886, 9))
+        elif i == 3:
+            built_rows.append(time_row(qid, label, sl, "P1619", "b3", 1931, 11))
+        elif i == 4:
+            built_rows.append(time_row(qid, label, sl, "P571", "b4", -2560, 7))   # century estimate
+        elif i == 5:
+            built_rows.append(time_row(qid, label, sl, "P571", "b5", -438, 9))    # 438 BCE
+        elif i == 11:
+            built_rows.append(time_row(qid, label, sl, "P571", "b11a", 1900, 9))
+            built_rows.append(time_row(qid, label, sl, "P571", "b11b", 1905, 9))  # conflict
+        elif i == 12:
+            built_rows.append(time_row(qid, label, sl, "P571", "b12a", 1900, 9))
+            built_rows.append(time_row(qid, label, sl, "P571", "b12b", 1905, 9, rank=PREFERRED))
+        elif i == 13:
+            built_rows.append(time_row(qid, label, sl, "P1619", "b13a", 1950, 8))  # decade only
+            built_rows.append(time_row(qid, label, sl, "P571", "b13b", 1950, 9))
+        elif i == 14:
+            built_rows.append(time_row(qid, label, sl, "P1619", "b14", 2031, 9))
+        elif i == 20:
+            built_rows.append(time_row(qid, label, sl, "P1619", "b20", 1973, 11, month=10, day=20))
+        else:
+            built_rows.append(time_row(qid, label, sl, "P571", f"b{i}", rnd.randint(1100, 2020),
+                                       9, use=use))
+    fx["height_rows"], fx["built_rows"] = height_rows, built_rows
+    fx["country_rows"] = {}
+    for qid, cq in country_of.items():
+        clabel, iso = countries[cq]
+        row = {"item": iri(qid), "c": iri(cq), "cLabel": v(clabel)}
+        if iso:
+            row["iso"] = v(iso)
+        fx["country_rows"][qid] = [row]
+
+    # -- Historical events --------------------------------------------------------
+    templates = [("Battle of {}", ["battle"]), ("Treaty of {}", ["peace treaty"]),
+                 ("{} Revolution", ["revolution"]), ("Siege of {}", ["siege"]),
+                 ("{} Conflict", ["20th-century war"])]
+    ev_rows = []
+    ev_specials = {
+        0: ("Q43653", "Apollo 11", 500, [("P619", 1969, 11, 7, 16)], ["crewed spaceflight", "space mission"]),
+        1: ("Q2061", "Fall of the Berlin Wall", 490, [("P585", 1989, 11, 11, 9)], ["historical event"]),
+        2: ("Q1100", "Assassination of Julius Caesar", 480, [("P585", -44, 11, 3, 15)], ["assassination"]),
+        3: ("Q362", "World War II", 470, [("P580", 1939, 11, 9, 1)], ["world war"]),
+        4: ("Q6534", "French Revolution", 460, [("P580", 1789, 9, 1, 1)], ["revolution"]),
+        5: ("Q8736", "Treaty of Versailles", 450, [("P585", 1919, 11, 6, 28)], ["peace treaty"]),
+        6: ("Q90006", "Vague Uprising", 440, [("P585", 1650, 8, 1, 1)], ["rebellion"]),
+        7: ("Q90007", "1906 Testquake", 430, [("P585", 1906, 11, 4, 18)], ["earthquake"]),
+        8: ("Q90008", "Testing century", 420, [("P580", 1800, 9, 1, 1)], ["historical event"]),
+        9: ("Q90009", "Twin Battle", 410, [("P585", 1500, 9, 1, 1), ("P585", 1501, 9, 1, 1)], ["battle"]),
+        10: ("Q90010", "Future Summit", 400, [("P585", 2030, 11, 1, 1)], ["conference"]),
+        11: ("Q90011", "Battle of (Disambig)", 399, [("P585", 1600, 9, 1, 1)], ["battle"]),
+        12: ("Q90012", "Moonless Mission", 398, [("P580", 1970, 7, 1, 1), ("P619", 1971, 11, 5, 1)],
+             ["space mission"]),
+    }
+    for i in range(200):
+        if i in ev_specials:
+            qid, label, sl, dates, types = ev_specials[i]
+        else:
+            tpl, types = templates[i % len(templates)]
+            qid, label, sl = f"Q{90000 + i}", tpl.format(code(i)), 300 - i
+            year = rnd.choice([y for y in range(-500, 2021) if y != 0])
+            dates = [("P585" if i % 4 else "P580", year, 9 + i % 3, 1, 1)]
+        for n, (prop, year, prec, month, day) in enumerate(dates):
+            ev_rows.append(time_row(qid, label, sl, prop, f"e{i}-{n}", year, prec, month=month, day=day))
+        fx["types"][qid] = types
+    fx["event_rows"] = ev_rows
+
+    # -- Inventions -----------------------------------------------------------------
+    inv_types = [["telecommunications device"], ["medication"], ["software"], ["vehicle"],
+                 ["optical instrument"], ["machine"]]
+    inv_rows = []
+    inv_specials = {
+        0: ("Q12190", "Penicillin", 500, [("P575", 1928, 9)], ["antibiotic", "medication"]),
+        1: ("Q11035", "Telephone", 490, [("P571", 1876, 9)], ["telecommunications device"]),
+        2: ("Q4213", "Telescope", 480, [("P575", 1608, 9)], ["optical instrument"]),
+        3: ("Q466", "World Wide Web", 470, [("P575", 1989, 11)], ["information system"]),
+        4: ("Q185091", "Printing press", 460, [("P575", 1440, 9)], ["machine"]),
+        5: ("Q47089", "Incandescent light bulb", 450, [("P575", 1879, 9)], ["electric light"]),
+        6: ("Q95006", "Ancient Gizmo", 440, [("P575", 1200, 9)], ["machine"]),
+        7: ("Q95007", "Wheel of Testing", 430, [("P575", -3500, 6)], ["machine"]),
+        8: ("Q95008", "Future Gizmo", 420, [("P575", 2035, 9)], ["machine"]),
+        9: ("Q95009", "Model 1900 Gadget", 410, [("P575", 1900, 9)], ["machine"]),
+        10: ("Q5859", "Boeing 747", 400, [("P571", 1969, 11)], ["wide-body aircraft"]),
+    }
+    for i in range(180):
+        if i in inv_specials:
+            qid, label, sl, dates, types = inv_specials[i]
+        else:
+            qid, label, sl = f"Q{95000 + i}", f"Gadget {code(i)}", 300 - i
+            dates, types = [("P575", rnd.randint(1400, 2020), 9)], inv_types[i % len(inv_types)]
+        for n, (prop, year, prec) in enumerate(dates):
+            inv_rows.append(time_row(qid, label, sl, prop, f"i{i}-{n}", year, prec))
+        fx["types"][qid] = types
+    fx["invention_rows"] = inv_rows
+    return fx
+
+
+class FakeNetwork:
+    """Imitates PubChem, GitLab and QLever.
+
+    qlever_mode:
+      "direct"  - only the direct wikibase:sitelinks predicate returns rows (real qlever.dev)
+      "inverse" - only ^schema:about/wikibase:sitelinks returns rows
+      "none"    - every query returns 0 rows
+      "broken"  - QLever answers JSON without results.bindings
+    """
+
+    def __init__(self, module, fixtures: dict, qlever_mode: str):
+        self.g2, self.fx, self.mode = module, fixtures, qlever_mode
+        self.calls: list[dict] = []
+
+    @staticmethod
+    def _sparql(rows: list[dict]) -> bytes:
+        return json.dumps({"head": {"vars": []}, "results": {"bindings": rows}}).encode()
+
+    def __call__(self, url: str, *, accept: str = "application/json", label: str = ""):
+        self.g2.check_host(url)
+        host = urllib.parse.urlsplit(url).hostname
+        call = {"host": host, "url": url, "accept": accept, "query": ""}
+        self.calls.append(call)
+        if host == "pubchem.ncbi.nlm.nih.gov":
+            return 200, json.dumps(self.fx["pubchem"]).encode()
+        if host == "gitlab.com":
+            return 200, json.dumps(self.fx["rest"]).encode()
+        query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)["query"][0]
+        call["query"] = query
+        if self.mode == "broken":
+            return 200, json.dumps({"exception": "Unknown prefix", "query": "..."}).encode()
+        if self.mode == "none":
+            return 200, self._sparql([])
+        if "sitelinks-probe" in query:
+            return 200, self._sparql([{"path": {"value": "schema:about"}, "count": {"value": "1"}}])
+        values = re.findall(r"wd:(Q\d+)", query.split("VALUES ?item", 1)[1].split("}", 1)[0]) \
+            if "VALUES ?item" in query else []
+        if "# group2:types:" in query:
+            rows = [{"item": iri(q), "types": v("|".join(self.fx["types"][q]))}
+                    for q in values if self.fx["types"].get(q)]
+            return 200, self._sparql(rows)
+        if "# group2:landmark-countries" in query:
+            rows = [r for q in values for r in self.fx["country_rows"].get(q, [])]
+            return 200, self._sparql(rows)
+        uses_inverse = INVERSE in query
+        supported = (self.mode == "inverse") == uses_inverse
+        for marker, key in (("# group2:elements", "element_rows"), ("# group2:solar", "solar_rows"),
+                            ("# group2:landmarks-height", "height_rows"),
+                            ("# group2:landmarks-built", "built_rows"),
+                            ("# group2:events", "event_rows"), ("# group2:inventions", "invention_rows")):
+            if marker in query:
+                return 200, self._sparql(self.fx[key] if supported else [])
+        raise AssertionError("unexpected query: " + query[:200])
+
+
+class Group2OfflineTests(unittest.TestCase):
+    def setUp(self):
+        self.g2 = load_module()
+        self.fixtures = build_fixtures()
+        self.root = Path(tempfile.mkdtemp(prefix="sixup-g2-test-"))
+
+    def tearDown(self):
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def run_script(self, mode: str) -> tuple[int, FakeNetwork, str]:
+        fake = FakeNetwork(self.g2, self.fixtures, mode)
+        self.g2.http_fetch = fake
+        exit_code = self.g2.main(["--root", str(self.root)])
+        report = (self.root / "data" / "reports" / "group2-report.md").read_text(encoding="utf-8")
+        return exit_code, fake, report
+
+    def category(self, cid: str) -> dict:
+        return json.loads((self.root / "data" / "categories" / f"{cid}.json").read_text(encoding="utf-8"))
+
+    def item(self, cid: str, label: str) -> dict:
+        found = [it for it in self.category(cid)["items"] if it["label"] == label]
+        self.assertEqual(len(found), 1, f"{label} in {cid}")
+        return found[0]
+
+    def labels(self, cid: str) -> set[str]:
+        return {it["label"] for it in self.category(cid)["items"]}
+
+    def category_files(self) -> list[Path]:
+        return sorted((self.root / "data" / "categories").glob("*.json"))
+
+    def sitelink_calls(self, fake: FakeNetwork) -> list[dict]:
+        return [c for c in fake.calls if c["host"] == "qlever.dev" and "wikibase:sitelinks" in c["query"]]
+
+    # -- QLever path and outputs ---------------------------------------------
+    def test_direct_path_is_primary_and_enough(self):
+        exit_code, fake, report = self.run_script("direct")
+        self.assertEqual(exit_code, 0, report)
+        calls = self.sitelink_calls(fake)
+        self.assertEqual(len(calls), 6, "one sitelinks query per category")
+        for call in calls:
+            self.assertEqual(call["accept"], "application/sparql-results+json")
+            self.assertNotIn(INVERSE, call["query"])
+            self.assertIn("PREFIX schema: <http://schema.org/>", call["query"])
+            self.assertNotIn("%SITELINKS%", call["query"])
+        hosts = {c["host"] for c in fake.calls}
+        self.assertEqual(hosts, {"qlever.dev", "pubchem.ncbi.nlm.nih.gov", "gitlab.com"})
+        self.assertEqual([p.name for p in self.category_files()],
+                         [f"{cid}.json" for cid in CATEGORY_IDS])
+        self.assertNotIn("fallback used", report)
+        self.assertIn("Status: **PASSED**", report)            # no warnings: every key item found
+
+    def test_outputs_match_spec_and_have_no_null_or_broken_values(self):
+        exit_code, _, report = self.run_script("direct")
+        self.assertEqual(exit_code, 0, report)
+        for cid in CATEGORY_IDS:
+            data = self.category(cid)
+            (lo, hi), rules, asc, desc = EXPECTED[cid]
+            self.assertTrue(lo <= data["itemCount"] <= hi, cid)
+            self.assertEqual(data["drawRules"], rules, cid)
+            self.assertEqual(data["normalSort"], "asc", cid)
+            self.assertEqual(data["directions"], {"asc": asc, "desc": desc}, cid)
+            self.assertEqual(data["group"], "group2")
+            self.assertEqual(self.g2.validate_category(data, (lo, hi)), [], cid)
+            for it in data["items"]:
+                self.assertIsNone(re.search(r"\d", it["sub"]), f"{cid}: {it['sub']}")
+                self.assertNotIn("(", it["label"])
+        self.assertEqual(report.count("Null/broken record test: PASS — 0 null or broken records"), 6)
+        for heading in ("Lowest 3", "Highest 3", "Random 6 samples", "Key item check",
+                        "Excluded during verification", "Raw source digests"):
+            self.assertIn(heading, report)
+
+    # -- Categories ----------------------------------------------------------
+    def test_chemical_elements(self):
+        exit_code, _, report = self.run_script("direct")
+        self.assertEqual(exit_code, 0, report)
+        iron = self.item("chemical-elements", "Iron")
+        self.assertEqual((iron["value"], iron["display"], iron["sub"]), (26, "Atomic #26", "Fe · Transition metal"))
+        labels = self.labels("chemical-elements")
+        self.assertTrue({"Hydrogen", "Oxygen", "Gold", "Iron", "Uranium", "Plutonium"} <= labels)
+        values = [it["value"] for it in self.category("chemical-elements")["items"]]
+        self.assertTrue(all(isinstance(z, int) and z <= 103 for z in values))
+        self.assertEqual(len(self.category("chemical-elements")["items"]), 80)
+        self.assertIn("Superheavy synthetic element (Z > 103): 15", report)
+        self.assertIn("Symbol mismatch (PubChem vs Wikidata P246)", report)
+        self.assertIn("No Wikidata match for recognition rank (P1086)", report)
+        self.assertIn("No chemical group in PubChem", report)
+        self.assertIn("Anchor elements added (atomic numbers): 92, 94", report)
+        self.assertIn("Alkaline earth metal", json.dumps(self.category("chemical-elements")))
+
+    def test_solar_system_bodies(self):
+        exit_code, _, report = self.run_script("direct")
+        self.assertEqual(exit_code, 0, report)
+        cid = "solar-system-bodies"
+        earth = self.item(cid, "Earth")
+        self.assertEqual((earth["value"], earth["display"], earth["sub"]), (12742, "12,742 km", "Planet"))
+        self.assertEqual(self.item(cid, "Jupiter")["value"], 139892)       # (2 x eq + polar) / 3
+        self.assertEqual(self.item(cid, "Saturn")["value"], 116460)        # preferred rank
+        self.assertEqual(self.item(cid, "Sun")["display"], "1,392,684 km")
+        self.assertEqual(self.item(cid, "Sun")["sub"], "Star")
+        self.assertEqual(self.item(cid, "Moon")["sub"], "Moon of Earth")
+        self.assertEqual(self.item(cid, "Titan")["sub"], "Moon of Saturn")
+        self.assertEqual(self.item(cid, "Pluto")["sub"], "Dwarf Planet")
+        self.assertEqual(self.item(cid, "Ceres")["sub"], "Dwarf Planet")
+        self.assertEqual(self.item(cid, "Halley's Comet")["sub"], "Comet")
+        self.assertEqual(self.item(cid, "Metric Rock")["value"], 500)      # metres -> km
+        self.assertEqual(self.item(cid, "Phobos")["sub"], "Moon of Mars")
+        labels = self.labels(cid)
+        self.assertFalse({"Conflictia", "Spaceprobe One", "Odd Unit Rock", "Halfbody", "Dust (moon)"} & labels)
+        self.assertIn("Diameter source conflict > 5%: 1 — Conflictia", report)
+        self.assertIn("No mean diameter (only partial measurements): 1 — Halfbody", report)
+        self.assertIn("Spaceprobe One", report)
+        self.assertIn("Mean derived from equatorial/polar values: Jupiter", report)
+
+    def test_landmark_heights(self):
+        exit_code, _, report = self.run_script("direct")
+        self.assertEqual(exit_code, 0, report)
+        cid = "landmarks-height"
+        eiffel = self.item(cid, "Eiffel Tower")
+        self.assertEqual((eiffel["value"], eiffel["display"], eiffel["sub"]), (330, "330 m", "France"))
+        burj = self.item(cid, "Burj Khalifa")
+        self.assertEqual((burj["value"], burj["sub"]), (828, "United Arab Emirates"))
+        self.assertEqual(self.item(cid, "Empire State Building")["value"], 443)
+        self.assertEqual(self.item(cid, "Feet Tower")["value"], 305)
+        self.assertEqual(self.item(cid, "Parthenon Testum")["sub"], "China")   # REST short name
+        self.assertEqual(self.item(cid, "Expo 2010 Tower")["sub"], "China")    # years allowed here
+        labels = self.labels(cid)
+        self.assertFalse({"Great Pyramid of Testa", "Short Kiosk", "Tower (disambiguation)",
+                          "Unfinished Spire", "Homeless Tower", "Odd Unit Tower"} & labels)
+        self.assertNotIn("People's Republic of China", json.dumps(self.category(cid)))
+        self.assertIn("Height source conflict > max(1%, 2 m): 1 — Great Pyramid of Testa", report)
+        self.assertIn("Lower than 20 m: 1 — Short Kiosk (15 m)", report)
+        self.assertIn("Not completed (state of use P5817)", report)
+        self.assertIn("No current country (P17): 1 — Homeless Tower", report)
+        self.assertIn("Duplicate name (lower-ranked copy): 1 — Eiffel Tower", report)
+        self.assertIn("| Eiffel Tower | PASS |", report)
+        self.assertIn("| Burj Khalifa | PASS |", report)
+
+    def test_landmark_years(self):
+        exit_code, _, report = self.run_script("direct")
+        self.assertEqual(exit_code, 0, report)
+        cid = "landmarks-built"
+        eiffel = self.item(cid, "Eiffel Tower")
+        self.assertEqual((eiffel["value"], eiffel["display"], eiffel["sourceRef"]),
+                         (1889, "1889", "Wikidata Q243 P1619"))
+        parthenon = self.item(cid, "Parthenon Testum")
+        self.assertEqual((parthenon["value"], parthenon["display"]), (-438, "438 BCE"))
+        self.assertEqual(self.item(cid, "Preferred Date Hall")["value"], 1905)
+        fallback = self.item(cid, "Fallback Opening Hall")
+        self.assertEqual((fallback["value"], fallback["sourceRef"]), (1950, "Wikidata Q80013 P571"))
+        labels = self.labels(cid)
+        self.assertFalse({"Great Pyramid of Testa", "Twin Date Hall", "Future Tower", "Expo 2010 Tower",
+                          "Unfinished Spire"} & labels)
+        self.assertIn("Date not exact to the year (decade/century estimate): 1 — Great Pyramid of Testa", report)
+        self.assertIn("Conflicting years in P1619 / P571 (no preferred value): 1 — Twin Date Hall", report)
+        self.assertIn("Date in the future: 1 — Future Tower (2031)", report)
+        self.assertIn("Name contains a year (would give the answer away): 1 — Expo 2010 Tower", report)
+
+    def test_historical_events(self):
+        exit_code, _, report = self.run_script("direct")
+        self.assertEqual(exit_code, 0, report)
+        cid = "historical-events"
+        apollo = self.item(cid, "Apollo 11")
+        self.assertEqual((apollo["value"], apollo["display"], apollo["sub"]), (1969, "1969", "Spaceflight"))
+        self.assertEqual(self.item(cid, "Fall of the Berlin Wall")["value"], 1989)
+        caesar = self.item(cid, "Assassination of Julius Caesar")
+        self.assertEqual((caesar["value"], caesar["display"], caesar["sub"]), (-44, "44 BCE", "Assassination"))
+        self.assertEqual(self.item(cid, "World War II")["sub"], "World War")
+        self.assertEqual(self.item(cid, "Treaty of Versailles")["sub"], "Treaty")
+        self.assertEqual(self.item(cid, "Moonless Mission")["value"], 1971)       # P580 coarse -> P619
+        subs = {it["sub"] for it in self.category(cid)["items"]}
+        self.assertIn("War", subs)                                                # "20th-century war"
+        labels = self.labels(cid)
+        self.assertFalse({"Vague Uprising", "1906 Testquake", "Testing century", "Twin Battle",
+                          "Future Summit", "Battle of (Disambig)"} & labels)
+        self.assertIn("Long period or era (not a single event): 1 — Testing century", report)
+        self.assertIn("| Moon Landing | PASS | Apollo 11", report)
+        self.assertIn("| Fall of the Berlin Wall | PASS |", report)
+
+    def test_inventions(self):
+        exit_code, _, report = self.run_script("direct")
+        self.assertEqual(exit_code, 0, report)
+        cid = "inventions"
+        self.assertEqual(self.item(cid, "Penicillin")["display"], "1928")
+        self.assertEqual(self.item(cid, "Penicillin")["sub"], "Medicine")
+        phone = self.item(cid, "Telephone")
+        self.assertEqual((phone["value"], phone["sub"], phone["sourceRef"]),
+                         (1876, "Communication", "Wikidata Q11035 P571"))
+        self.assertEqual(self.item(cid, "Telescope")["sub"], "Astronomy")
+        self.assertEqual(self.item(cid, "World Wide Web")["sub"], "Computing")
+        self.assertEqual(self.item(cid, "Incandescent light bulb")["sub"], "Electricity")
+        self.assertEqual(self.item(cid, "Boeing 747")["sub"], "Transport")        # model number kept
+        self.assertTrue(all(it["value"] >= 1400 for it in self.category(cid)["items"]))
+        labels = self.labels(cid)
+        self.assertFalse({"Ancient Gizmo", "Wheel of Testing", "Future Gizmo", "Model 1900 Gadget"} & labels)
+        self.assertIn("Before 1400 (ancient or undatable): 1 — Ancient Gizmo (1200)", report)
+        self.assertIn("| Light bulb | PASS | Incandescent light bulb", report)
+
+    def test_queries_carry_the_critical_filters(self):
+        exit_code, fake, report = self.run_script("direct")
+        self.assertEqual(exit_code, 0, report)
+        queries = {m: c["query"] for c in fake.calls if c["query"]
+                   for m in re.findall(r"# group2:([a-z-]+)", c["query"])[:1]}
+        for name in ("landmarks-built", "events", "inventions"):
+            self.assertIn("wikibase:timePrecision", queries[name])
+        self.assertIn("FILTER(?sitelinks >= 35)", queries["landmarks-height"])
+        self.assertIn("FILTER(?sitelinks >= 35)", queries["landmarks-built"])
+        self.assertIn("FILTER(?sitelinks >= 40)", queries["events"])
+        self.assertIn("FILTER(?sitelinks >= 30)", queries["inventions"])
+        for period in ("wd:Q11514315", "wd:Q6428674", "wd:Q578"):                # period, era, century
+            self.assertIn(period, queries["events"])
+        self.assertIn("wd:Q12280", queries["landmarks-height"])                  # bridges excluded
+        self.assertIn("MINUS { ?item wdt:P1086 ?atomicNumber }", queries["inventions"])
+        self.assertIn("P2386", queries["solar"])
+        self.assertIn("P2120", queries["solar"])
+        for call in fake.calls:
+            self.assertNotIn("wikipedia.org", call["url"])
+            self.assertNotIn("query.wikidata.org", call["url"])
+
+    # -- Fallback and diagnostics ---------------------------------------------
+    def test_schema_about_fallback_used_once_when_primary_gives_zero_rows(self):
+        exit_code, fake, report = self.run_script("inverse")
+        self.assertEqual(exit_code, 0, report)
+        calls = self.sitelink_calls(fake)
+        self.assertEqual(len(calls), 12, "primary + one fallback for each of the 6 queries")
+        for first, second in zip(calls[0::2], calls[1::2]):
+            self.assertNotIn(INVERSE, first["query"])
+            self.assertIn(INVERSE, second["query"])
+        self.assertEqual(report.count("schema:about fallback used"), 6)
+
+    def test_zero_rows_everywhere_fails_with_diagnostics(self):
+        exit_code, fake, report = self.run_script("none")
+        self.assertEqual(exit_code, 1)
+        self.assertEqual(self.category_files(), [])
+        qlever = [c for c in fake.calls if c["host"] == "qlever.dev"]
+        self.assertEqual(len(qlever), 3, "primary + fallback + probe, then stop")
+        self.assertIn("no usable rows with either sitelinks path", report)
+        self.assertIn("HTTP 200", report)
+        self.assertIn("top-level keys: head, results", report)
+        self.assertIn("first 300 chars", report)
+        self.assertIn("FAILED — no category file was written", report)
+
+    def test_missing_bindings_fails_with_status_keys_and_raw_text(self):
+        exit_code, _, report = self.run_script("broken")
+        self.assertEqual(exit_code, 1)
+        self.assertEqual(self.category_files(), [])
+        self.assertIn("no results.bindings", report)
+        self.assertIn("top-level keys: exception, query", report)
+        self.assertIn("Unknown prefix", report)
+
+    def test_failed_validation_writes_no_category_file(self):
+        self.g2.ELEMENT_TARGET = 60                                               # below 75-85
+        exit_code, _, report = self.run_script("direct")
+        self.assertEqual(exit_code, 1)
+        self.assertEqual(self.category_files(), [])
+        self.assertIn("item count 60 is outside 75-85", report)
+
+    # -- Units and guards ------------------------------------------------------
+    def test_year_conversion_and_display(self):
+        g2 = self.g2
+        self.assertEqual(g2.parse_rdf_year("-0437-01-01T00:00:00Z"), -438)
+        self.assertEqual(g2.parse_rdf_year("-0043-03-15T00:00:00Z"), -44)
+        self.assertEqual(g2.parse_rdf_year("0000-01-01T00:00:00Z"), -1)
+        self.assertEqual(g2.parse_rdf_year("1889-03-31T00:00:00Z"), 1889)
+        self.assertEqual(g2.parse_rdf_year("+1969"), 1969)
+        self.assertIsNone(g2.parse_rdf_year("not a date"))
+        self.assertEqual(g2.fmt_year(-438), "438 BCE")
+        self.assertEqual(g2.fmt_year(1889), "1889")
+        self.assertEqual(g2.fmt_km(1392684), "1,392,684 km")
+        self.assertEqual(g2.fmt_km(6.3), "6.3 km")
+
+    def test_blocked_and_unknown_hosts_are_refused(self):
+        for url in ("https://en.wikipedia.org/x", "https://www.wikidata.org/x",
+                    "https://query.wikidata.org/sparql", "https://example.com/"):
+            with self.assertRaises(self.g2.FetchError):
+                self.g2.check_host(url)
+        for url in ("https://qlever.dev/api/wikidata", self.g2.PUBCHEM_URL, "https://gitlab.com/x"):
+            self.g2.check_host(url)
+
+    def test_workflow_offers_group2(self):
+        text = WORKFLOW.read_text(encoding="utf-8")
+        self.assertRegex(text, r"(?m)^\s*- group2\s*$")
+        self.assertIn('group2) script="scripts/fetch_group2_history_science.py"', text)
+        self.assertIn('report=data/reports/${GROUP}-report.md', text)
+        self.assertIn("GITHUB_STEP_SUMMARY", text)
+        self.assertIn("data/categories/*.json data/reports/*.md", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

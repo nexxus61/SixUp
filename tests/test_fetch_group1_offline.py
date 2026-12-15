@@ -62,7 +62,11 @@ def build_fixtures(wd: str) -> dict:
             "capSitelinks": {"value": str(300 - i)},
             "coords": {"value": f"Point({lon} {wd_lat})"},
             "capCountries": {"value": wd + qid},
-            "capitalOfIsos": {"value": code + ("|XAA" if i == 41 else "")},  # shared capital
+            # i == 41: capital shared with another UN member (must be excluded).
+            # FRA: Paris is also listed for the retired ISO code FXX (Metropolitan
+            # France), which is not a UN member and must NOT exclude Paris.
+            "capitalOfIsos": {"value": code + ("|XAA" if i == 41 else "")
+                                             + ("|FXX" if code == "FRA" else "")},
             "disputedCount": {"value": "1" if i == 40 else "0"},            # disputed capital
             "natureCount": {"value": "0"},
         })
@@ -257,6 +261,18 @@ class Group1OfflineTests(unittest.TestCase):
         self.assertFalse({"ISR", "NRU"} & ids)
         self.assertIn("| Land FRA (FRA) | PASS |", report)
         self.assertIn("| Land JPN (JPN) | PASS |", report)
+
+    def test_retired_iso_code_fxx_does_not_exclude_paris(self):
+        fra_rows = [r for r in self.fixtures["capital_rows"] if r["iso3"]["value"] == "FRA"]
+        self.assertIn("FXX", fra_rows[0]["capitalOfIsos"]["value"])  # scenario is really present
+        code, _, report = self.run_script("direct")
+        self.assertEqual(code, 0, report)
+        capitals = json.loads((self.root / "data/categories/capitals-latitude.json").read_text())
+        self.assertIn("FRA", {item["id"] for item in capitals["items"]})
+        self.assertNotIn("also: FXX", report)
+        self.assertNotIn("no verified capital for FRA", report)
+        # A capital shared with a real UN member is still excluded.
+        self.assertIn("— also: XAA", report)
 
     def test_mountain_sub_uses_short_country_names(self):
         code, _, report = self.run_script("direct")
