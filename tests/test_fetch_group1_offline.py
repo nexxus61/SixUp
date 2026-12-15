@@ -2,8 +2,9 @@
 
 Every HTTP call is replaced by a fake that imitates the real sources. The fake
 QLever server returns rows only for the sitelinks path it "supports", so the
-tests cover the QLever path (^schema:about/wikibase:sitelinks), the one-time
-direct fallback, a server that returns 0 rows, and a malformed response.
+tests cover the primary direct path (wikibase:sitelinks, confirmed on
+qlever.dev), the one-time ^schema:about fallback, a server that returns 0 rows,
+and a malformed response.
 
 Run:  python -m unittest discover -s tests -v
 """
@@ -36,7 +37,8 @@ def load_module():
 def build_fixtures(wd: str) -> dict:
     """Synthetic data with deliberate defects the script must catch."""
     rnd = random.Random(1)
-    codes = ANCHORS + [f"X{chr(65 + i // 26)}{chr(65 + i % 26)}" for i in range(185)]
+    codes = ANCHORS + ["JPN", "ISR", "NRU"] + [f"X{chr(65 + i // 26)}{chr(65 + i % 26)}"
+                                               for i in range(182)]
     subs = ["Western Europe", "Southern Asia", "Eastern Asia", "Middle Africa",
             "Australia and New Zealand", "Caribbean", "Western Asia"]
     countries, country_rows, capital_rows, wb_rows = [], [], [], []
@@ -59,7 +61,8 @@ def build_fixtures(wd: str) -> dict:
             "cap": {"value": wd + f"Q9{i}"}, "rank": {"value": NORMAL},
             "capSitelinks": {"value": str(300 - i)},
             "coords": {"value": f"Point({lon} {wd_lat})"},
-            "capCountries": {"value": wd + qid}, "capitalOfIsos": {"value": code},
+            "capCountries": {"value": wd + qid},
+            "capitalOfIsos": {"value": code + ("|XAA" if i == 41 else "")},  # shared capital
             "disputedCount": {"value": "1" if i == 40 else "0"},            # disputed capital
             "natureCount": {"value": "0"},
         })
@@ -82,7 +85,9 @@ def build_fixtures(wd: str) -> dict:
             "label": {"value": names[i] if i < len(names) else f"Peak {i}"},
             "sitelinks": {"value": str(200 - i // 2)},
             "elevations": {"value": values},
-            "countries": {"value": f"{wd}Q38|Italy||{wd}Q39|Switzerland"},
+            # Q1000 is China's item in country_rows -> must become the REST short name.
+            "countries": {"value": (f"{wd}Q1000|People's Republic of China||{wd}Q39|Switzerland"
+                                    if i % 2 else f"{wd}Q38|Italy||{wd}Q39|Switzerland")},
         })
     return {"countries": countries, "country_rows": country_rows, "capital_rows": capital_rows,
             "wb_rows": wb_rows, "mountain_rows": mountain_rows}
@@ -92,8 +97,8 @@ class FakeNetwork:
     """Imitates GitLab, World Bank and QLever.
 
     qlever_mode:
-      "inverse" - only ^schema:about/wikibase:sitelinks returns rows (real QLever)
-      "direct"  - only the direct wikibase:sitelinks predicate returns rows
+      "direct"  - only the direct wikibase:sitelinks predicate returns rows (real qlever.dev)
+      "inverse" - only ^schema:about/wikibase:sitelinks returns rows
       "none"    - every query returns 0 rows
       "broken"  - QLever answers JSON without results.bindings
     """
@@ -162,15 +167,17 @@ class Group1OfflineTests(unittest.TestCase):
         return sorted((self.root / "data" / "categories").glob("*.json"))
 
     # -- QLever path ---------------------------------------------------------
-    def test_qlever_path_is_primary_and_enough(self):
-        code, fake, report = self.run_script("inverse")
+    def test_direct_path_is_primary_and_enough(self):
+        code, fake, report = self.run_script("direct")
         self.assertEqual(code, 0, report)
         calls = self.qlever_calls(fake)
         self.assertEqual(len(calls), 3, "one query each: countries, capitals, mountains")
         for call in calls:
             self.assertEqual(call["accept"], "application/sparql-results+json")
-            self.assertIn(INVERSE, call["query"])
+            self.assertNotIn(INVERSE, call["query"])
+            self.assertIn("wikibase:sitelinks", call["query"])
             self.assertIn("PREFIX schema: <http://schema.org/>", call["query"])
+            self.assertNotIn("P5102", call["query"])
             self.assertNotIn("%SITELINKS%", call["query"])
         self.assertEqual([p.name for p in self.category_files()],
                          ["capitals-latitude.json", "country-area.json",
@@ -179,7 +186,7 @@ class Group1OfflineTests(unittest.TestCase):
         self.assertNotIn("fallback used", report)
 
     def test_outputs_have_draw_rules_and_no_empty_values(self):
-        code, _, report = self.run_script("inverse")
+        code, _, report = self.run_script("direct")
         self.assertEqual(code, 0, report)
         expected_counts = {"country-area": (120, 140), "country-population": (120, 140),
                            "capitals-latitude": (110, 130), "mountain-peaks": (100, 140)}
@@ -195,25 +202,26 @@ class Group1OfflineTests(unittest.TestCase):
         self.assertIn("2024", population["sourceNote"])  # 2026 absent, 2025 incomplete for CAN
 
     def test_deliberate_defects_are_caught(self):
-        code, _, report = self.run_script("inverse")
+        code, _, report = self.run_script("direct")
         self.assertEqual(code, 0, report)
         self.assertIn("Multiple or missing capitals (REST Countries)", report)
         self.assertIn("Coordinate mismatch > 0.3°", report)
-        self.assertIn("Internationally disputed or qualified capital", report)
+        self.assertIn("Disputed capital (P1310 'statement disputed by')", report)
+        self.assertIn("Disputed capital (also a capital of another country)", report)
         self.assertIn("Elevation source conflict", report)
         self.assertIn("Micro-state", report)
 
     # -- Fallback ------------------------------------------------------------
-    def test_direct_fallback_used_once_when_primary_gives_zero_rows(self):
-        code, fake, report = self.run_script("direct")
+    def test_schema_about_fallback_used_once_when_primary_gives_zero_rows(self):
+        code, fake, report = self.run_script("inverse")
         self.assertEqual(code, 0, report)
         calls = self.qlever_calls(fake)
         self.assertEqual(len(calls), 6, "primary + one fallback for each of the 3 queries")
         for first, second in zip(calls[0::2], calls[1::2]):
-            self.assertIn(INVERSE, first["query"])
-            self.assertNotIn(INVERSE, second["query"])
-            self.assertIn("wikibase:sitelinks", second["query"])
-        self.assertEqual(report.count("direct wikibase:sitelinks fallback used"), 3)
+            self.assertNotIn(INVERSE, first["query"])
+            self.assertIn("wikibase:sitelinks", first["query"])
+            self.assertIn(INVERSE, second["query"])
+        self.assertEqual(report.count("schema:about fallback used"), 3)
 
     # -- Diagnostics ---------------------------------------------------------
     def test_zero_rows_everywhere_fails_with_diagnostics(self):
@@ -236,6 +244,29 @@ class Group1OfflineTests(unittest.TestCase):
         self.assertIn("HTTP 200", report)
         self.assertIn("top-level keys: exception, query", report)
         self.assertIn("Unknown prefix", report)
+
+    # -- Capitals and mountains --------------------------------------------
+    def test_capital_policy_exceptions_and_paris_tokyo_checks(self):
+        code, _, report = self.run_script("direct")
+        self.assertEqual(code, 0, report)
+        self.assertIn("Policy exception: Capital not internationally recognized: 1 — CapISR", report)
+        self.assertIn("Policy exception: No official capital: 1 — CapNRU", report)
+        capitals = json.loads((self.root / "data/categories/capitals-latitude.json").read_text())
+        ids = {item["id"] for item in capitals["items"]}
+        self.assertTrue({"FRA", "JPN"} <= ids)
+        self.assertFalse({"ISR", "NRU"} & ids)
+        self.assertIn("| Land FRA (FRA) | PASS |", report)
+        self.assertIn("| Land JPN (JPN) | PASS |", report)
+
+    def test_mountain_sub_uses_short_country_names(self):
+        code, _, report = self.run_script("direct")
+        self.assertEqual(code, 0, report)
+        mountains = json.loads((self.root / "data/categories/mountain-peaks.json").read_text())
+        subs = [item["sub"] for item in mountains["items"]]
+        self.assertFalse(any("People's Republic of China" in sub for sub in subs))
+        self.assertTrue(any("Land CHN" in sub for sub in subs))
+        self.assertTrue(any(sub == "Italy / Switzerland" for sub in subs))  # no ISO match: label kept
+        self.assertIn("had no ISO match", report)
 
     # -- Guards --------------------------------------------------------------
     def test_blocked_and_unknown_hosts_are_refused(self):
