@@ -18,104 +18,104 @@
     {
       "name": "REST Countries v3.1 source file (official GitLab repository)",
       "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
-      "retrievedAt": "2026-12-15T19:54:12Z",
+      "retrievedAt": "2026-12-15T20:14:53Z",
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "bytes": 1475287
     },
     {
       "name": "QLever Wikidata SPARQL: TV series index (QID, sitelinks, label) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:54:13Z",
-      "sha256": "156086236256c9d29b1e3fad19ccaafe18f9845dd18cbc33109dadf4814042b4",
-      "bytes": 371140
+      "retrievedAt": "2026-12-15T20:14:54Z",
+      "sha256": "de1023a423e4c87dea3ee2d83393d04a1368b6d84fe3b6bbb9fbb793dc95ded2",
+      "bytes": 473873
     },
     {
       "name": "QLever Wikidata SPARQL: series P580 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:54:14Z",
-      "sha256": "ceb0f4b19479686cf2771ed14b5f6c977817c49f240eae4fad5c5ae68a26ad7d",
-      "bytes": 58404
+      "retrievedAt": "2026-12-15T20:14:54Z",
+      "sha256": "71fec405f64ac22905ab3df3ad46d6a8ec54c4d8487564fe4d86e19b1fa7435b",
+      "bytes": 59268
     },
     {
       "name": "QLever Wikidata SPARQL: series P580 (batch 2, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:54:15Z",
-      "sha256": "754cb74190d0f5b15cb2dc65306b25be44d8fac0435833aafb066fdb287145c7",
-      "bytes": 58023
+      "retrievedAt": "2026-12-15T20:14:55Z",
+      "sha256": "f24eaaca0635775af1d07b6793048efd830503506c84d696cb7b4e7d9d8e623d",
+      "bytes": 58943
     },
     {
       "name": "QLever Wikidata SPARQL: series P580 (batch 3, 80 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:54:15Z",
-      "sha256": "507e4b76c084dc3897510cb85d23515e0ae95cebf7b5ff2a653e534399f075b1",
-      "bytes": 38281
+      "retrievedAt": "2026-12-15T20:14:55Z",
+      "sha256": "5cb08e72f0b7ca6fb52a47a458bfc59e6f863ac3c09f61065d6eb721bbb9d814",
+      "bytes": 38716
     },
     {
       "name": "QLever Wikidata SPARQL: series P582 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:54:16Z",
-      "sha256": "db10488b11196c3c960262b3d52cb187bc58517ca4e4716614bc746a0dfec579",
-      "bytes": 48304
+      "retrievedAt": "2026-12-15T20:14:56Z",
+      "sha256": "6388380cff6a06e228bfa3cfe82c51a6c257e73ba802040771b00fb8d0f2096f",
+      "bytes": 45506
     },
     {
       "name": "QLever Wikidata SPARQL: series P582 (batch 2, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:54:16Z",
-      "sha256": "d994709272bb71f6a5b1ec686760105f16391d3e4fef3144a1d3151db2a19233",
-      "bytes": 48827
+      "retrievedAt": "2026-12-15T20:14:57Z",
+      "sha256": "69f4fcb6ab25e21b865b5a626cc288d3737e744885711a89567033b7198eeb78",
+      "bytes": 48825
     },
     {
       "name": "QLever Wikidata SPARQL: series P582 (batch 3, 80 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:54:17Z",
-      "sha256": "087d17764d400e1ae80c0969f7c809681d00d4c51fb34e69dd7fafaa9553e600",
-      "bytes": 32735
+      "retrievedAt": "2026-12-15T20:14:57Z",
+      "sha256": "a38d631dcce4e01051b875f598f42a4e8a6b25f1e4a80be87767bb9f4a1a7fe6",
+      "bytes": 31822
     },
     {
       "name": "QLever Wikidata SPARQL: series P1113 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:54:18Z",
-      "sha256": "5205dfe6fbe0e9ca253d9dd8053db29efe0f0fb742f6856d22c506258c44217a",
-      "bytes": 44574
+      "retrievedAt": "2026-12-15T20:14:58Z",
+      "sha256": "f4aa0233d1d30e70f85cc917a789a0ead46e67db7a2e0ddaf54c7b0971471ed6",
+      "bytes": 44539
     },
     {
       "name": "QLever Wikidata SPARQL: series P1113 (batch 2, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:54:18Z",
-      "sha256": "c14d2b76a18e6b88d3022641bc8f65ee53c26a603fd1e464b5134627a3ec3af0",
-      "bytes": 43914
+      "retrievedAt": "2026-12-15T20:14:58Z",
+      "sha256": "dd8df3abcc337d0ae4f313e4e54ba3f5a137b1cbf58989dff85bd1dae026693b",
+      "bytes": 43928
     },
     {
       "name": "QLever Wikidata SPARQL: series P1113 (batch 3, 80 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:54:19Z",
-      "sha256": "c25f7cfd2f2ee12f5c1c16bad3880ed0d73dab49af931f6a9a8889bbbf3a1bb8",
-      "bytes": 28849
+      "retrievedAt": "2026-12-15T20:14:59Z",
+      "sha256": "94c23d98cfd3cbc37c4465e43d5d4c0f1d756bf7c3e1f8c71565fde61b2a7ff9",
+      "bytes": 28824
     },
     {
-      "name": "QLever Wikidata SPARQL: series P31 (batch 1, 32 items)",
+      "name": "QLever Wikidata SPARQL: series P31 (batch 1, 41 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:54:21Z",
-      "sha256": "d661b3beee92219c673b80d2b2dac6a8d6d8d841861f5f3da6eb91d8c04ab3c7",
-      "bytes": 7551
+      "retrievedAt": "2026-12-15T20:15:01Z",
+      "sha256": "3a222a23eb158fb4dab4623264eb0f5797e7650183fe5f9a74ddb5707ca97691",
+      "bytes": 10036
     },
     {
-      "name": "QLever Wikidata SPARQL: series P136 (batch 1, 32 items)",
+      "name": "QLever Wikidata SPARQL: series P136 (batch 1, 41 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:54:22Z",
-      "sha256": "732e546b9951f4ce31741b3790c421d20a1be99a17fffae97bd114dcc2b12bd4",
-      "bytes": 21603
+      "retrievedAt": "2026-12-15T20:15:02Z",
+      "sha256": "5679c754464a3d6a54956c4c387f8b4fbb2a139b78da0125c44edb3e89a78309",
+      "bytes": 28770
     },
     {
-      "name": "QLever Wikidata SPARQL: series P495 (batch 1, 32 items)",
+      "name": "QLever Wikidata SPARQL: series P495 (batch 1, 41 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:54:22Z",
-      "sha256": "849bd77e63a27ade51095ef6c1d87de37582995451a6d59247f06a4996321768",
-      "bytes": 9563
+      "retrievedAt": "2026-12-15T20:15:02Z",
+      "sha256": "33f03ed7416fc779f3629d1b041c17c0a72d852d58ee51d7a85584b2517ea54d",
+      "bytes": 10798
     }
   ],
-  "generatedAt": "2026-12-15T19:54:04Z",
-  "generator": "scripts/fetch_group3a_screen.py v1.4.0",
+  "generatedAt": "2026-12-15T20:14:46Z",
+  "generator": "scripts/fetch_group3a_screen.py v1.4.1",
   "itemCount": 100,
   "items": [
     {
@@ -125,14 +125,6 @@
       "value": 5,
       "display": "5 episodes",
       "sourceRef": "Wikidata Q48741246 P1113 + P582"
-    },
-    {
-      "id": "Q85808226",
-      "label": "The Queen's Gambit",
-      "sub": "Drama · USA",
-      "value": 7,
-      "display": "7 episodes",
-      "sourceRef": "Wikidata Q85808226 P1113 + P582"
     },
     {
       "id": "Q65980217",
@@ -175,6 +167,14 @@
       "sourceRef": "Wikidata Q484020 P1113 + P582"
     },
     {
+      "id": "Q2668662",
+      "label": "Father of the Pride",
+      "sub": "Comedy · USA",
+      "value": 15,
+      "display": "15 episodes",
+      "sourceRef": "Wikidata Q2668662 P1113 + P582"
+    },
+    {
       "id": "Q65258113",
       "label": "Crash Landing on You",
       "sub": "Comedy · South Korea",
@@ -207,14 +207,6 @@
       "sourceRef": "Wikidata Q79997183 P1113 + P582"
     },
     {
-      "id": "Q98791700",
-      "label": "Snowdrop",
-      "sub": "Historical · South Korea",
-      "value": 16,
-      "display": "16 episodes",
-      "sourceRef": "Wikidata Q98791700 P1113 + P582"
-    },
-    {
       "id": "Q65272745",
       "label": "True Beauty",
       "sub": "Comedy · South Korea",
@@ -223,36 +215,12 @@
       "sourceRef": "Wikidata Q65272745 P1113 + P582"
     },
     {
-      "id": "Q100605045",
-      "label": "Mr. Queen",
-      "sub": "Fantasy · South Korea",
-      "value": 20,
-      "display": "20 episodes",
-      "sourceRef": "Wikidata Q100605045 P1113 + P582"
-    },
-    {
-      "id": "Q101252455",
-      "label": "Vincenzo",
-      "sub": "Crime · South Korea",
-      "value": 20,
-      "display": "20 episodes",
-      "sourceRef": "Wikidata Q101252455 P1113 + P582"
-    },
-    {
       "id": "Q106582931",
       "label": "Squid Game",
       "sub": "Thriller · South Korea",
       "value": 22,
       "display": "22 episodes",
       "sourceRef": "Wikidata Q106582931 P1113 + P582"
-    },
-    {
-      "id": "Q482653",
-      "label": "Boys Over Flowers",
-      "sub": "Comedy · South Korea",
-      "value": 25,
-      "display": "25 episodes",
-      "sourceRef": "Wikidata Q482653 P1113 + P582"
     },
     {
       "id": "Q101244908",
@@ -311,12 +279,20 @@
       "sourceRef": "Wikidata Q17572811 P1113 + P582"
     },
     {
-      "id": "Q16977365",
-      "label": "Daredevil",
-      "sub": "Superhero · USA",
-      "value": 39,
-      "display": "39 episodes",
-      "sourceRef": "Wikidata Q16977365 P1113 + P582"
+      "id": "Q104750296",
+      "label": "Go, Dog. Go!",
+      "sub": "Comedy · USA",
+      "value": 40,
+      "display": "40 episodes",
+      "sourceRef": "Wikidata Q104750296 P1113 + P582"
+    },
+    {
+      "id": "Q550555",
+      "label": "Gravity Falls",
+      "sub": "Fantasy · USA",
+      "value": 40,
+      "display": "40 episodes",
+      "sourceRef": "Wikidata Q550555 P1113 + P582"
     },
     {
       "id": "Q19798734",
@@ -375,14 +351,6 @@
       "sourceRef": "Wikidata Q20707362 P1113 + P582"
     },
     {
-      "id": "Q478360",
-      "label": "The Wire",
-      "sub": "Crime · USA",
-      "value": 60,
-      "display": "60 episodes",
-      "sourceRef": "Wikidata Q478360 P1113 + P582"
-    },
-    {
       "id": "Q4533",
       "label": "Victorious",
       "sub": "Comedy · USA",
@@ -407,20 +375,20 @@
       "sourceRef": "Wikidata Q14925221 P1113 + P582"
     },
     {
+      "id": "Q838588",
+      "label": "The Adventures of Jimmy Neutron, Boy Genius",
+      "sub": "Comedy · USA",
+      "value": 64,
+      "display": "64 episodes",
+      "sourceRef": "Wikidata Q838588 P1113 + P582"
+    },
+    {
       "id": "Q1176076",
       "label": "Merlin",
       "sub": "Fantasy · UK",
       "value": 65,
       "display": "65 episodes",
       "sourceRef": "Wikidata Q1176076 P1113 + P582"
-    },
-    {
-      "id": "Q371207",
-      "label": "Columbo",
-      "sub": "Crime · USA",
-      "value": 69,
-      "display": "69 episodes",
-      "sourceRef": "Wikidata Q371207 P1113 + P582"
     },
     {
       "id": "Q23572",
@@ -439,6 +407,14 @@
       "sourceRef": "Wikidata Q83401 P1113 + P582"
     },
     {
+      "id": "Q904733",
+      "label": "Dexter's Laboratory",
+      "sub": "Sci-Fi · USA",
+      "value": 78,
+      "display": "78 episodes",
+      "sourceRef": "Wikidata Q904733 P1113 + P582"
+    },
+    {
       "id": "Q1077",
       "label": "Star Trek: The Original Series",
       "sub": "Sci-Fi · USA",
@@ -455,12 +431,12 @@
       "sourceRef": "Wikidata Q8172269 P1113 + P582"
     },
     {
-      "id": "Q186219",
-      "label": "True Blood",
-      "sub": "Fantasy · USA",
+      "id": "Q323335",
+      "label": "The Penguins of Madagascar",
+      "sub": "Comedy · USA",
       "value": 80,
       "display": "80 episodes",
-      "sourceRef": "Wikidata Q186219 P1113 + P582"
+      "sourceRef": "Wikidata Q323335 P1113 + P582"
     },
     {
       "id": "Q23628",
@@ -469,6 +445,14 @@
       "value": 86,
       "display": "86 episodes",
       "sourceRef": "Wikidata Q23628 P1113 + P582"
+    },
+    {
+      "id": "Q203707",
+      "label": "Kim Possible",
+      "sub": "Comedy · USA",
+      "value": 87,
+      "display": "87 episodes",
+      "sourceRef": "Wikidata Q203707 P1113 + P582"
     },
     {
       "id": "Q2579463",
@@ -485,14 +469,6 @@
       "value": 90,
       "display": "90 episodes",
       "sourceRef": "Wikidata Q80044 P1113 + P582"
-    },
-    {
-      "id": "Q7099650",
-      "label": "Orange Is the New Black",
-      "sub": "Crime · USA",
-      "value": 91,
-      "display": "91 episodes",
-      "sourceRef": "Wikidata Q7099650 P1113 + P582"
     },
     {
       "id": "Q223977",
@@ -527,28 +503,12 @@
       "sourceRef": "Wikidata Q126631 P1113 + P582"
     },
     {
-      "id": "Q72100361",
-      "label": "Enfermeras",
-      "sub": "Medical Drama · Colombia",
-      "value": 100,
-      "display": "100 episodes",
-      "sourceRef": "Wikidata Q72100361 P1113 + P582"
-    },
-    {
       "id": "Q3815",
       "label": "Fringe",
       "sub": "Sci-Fi · USA",
       "value": 100,
       "display": "100 episodes",
       "sourceRef": "Wikidata Q3815 P1113 + P582"
-    },
-    {
-      "id": "Q836393",
-      "label": "Teen Wolf",
-      "sub": "Fantasy · USA",
-      "value": 100,
-      "display": "100 episodes",
-      "sourceRef": "Wikidata Q836393 P1113 + P582"
     },
     {
       "id": "Q13098946",
@@ -575,12 +535,12 @@
       "sourceRef": "Wikidata Q184342 P1113 + P582"
     },
     {
-      "id": "Q210146",
-      "label": "Babylon 5",
+      "id": "Q7615342",
+      "label": "Steven Universe",
       "sub": "Sci-Fi · USA",
-      "value": 110,
-      "display": "110 episodes",
-      "sourceRef": "Wikidata Q210146 P1113 + P582"
+      "value": 108,
+      "display": "108 episodes",
+      "sourceRef": "Wikidata Q7615342 P1113 + P582"
     },
     {
       "id": "Q152178",
@@ -623,14 +583,6 @@
       "sourceRef": "Wikidata Q23001951 P1113 + P582"
     },
     {
-      "id": "Q30014613",
-      "label": "Young Sheldon",
-      "sub": "Comedy · USA",
-      "value": 141,
-      "display": "141 episodes",
-      "sourceRef": "Wikidata Q30014613 P1113 + P582"
-    },
-    {
       "id": "Q183513",
       "label": "Buffy the Vampire Slayer",
       "sub": "Fantasy · USA",
@@ -639,12 +591,12 @@
       "sourceRef": "Wikidata Q183513 P1113 + P582"
     },
     {
-      "id": "Q242596",
-      "label": "Malcolm in the Middle",
-      "sub": "Comedy · USA",
+      "id": "Q73622",
+      "label": "Futurama",
+      "sub": "Sci-Fi · USA",
       "value": 151,
       "display": "151 episodes",
-      "sourceRef": "Wikidata Q242596 P1113 + P582"
+      "sourceRef": "Wikidata Q73622 P1113 + P582"
     },
     {
       "id": "Q204228",
@@ -671,20 +623,20 @@
       "sourceRef": "Wikidata Q193462 P1113 + P582"
     },
     {
-      "id": "Q23673",
-      "label": "Once Upon a Time",
-      "sub": "Fantasy · USA",
-      "value": 155,
-      "display": "155 episodes",
-      "sourceRef": "Wikidata Q23673 P1113 + P582"
-    },
-    {
       "id": "Q32450",
       "label": "Pretty Little Liars",
       "sub": "Thriller · USA",
       "value": 160,
       "display": "160 episodes",
       "sourceRef": "Wikidata Q32450 P1113 + P582"
+    },
+    {
+      "id": "Q201358",
+      "label": "The Flintstones",
+      "sub": "Comedy · USA",
+      "value": 166,
+      "display": "166 episodes",
+      "sourceRef": "Wikidata Q201358 P1113 + P582"
     },
     {
       "id": "Q28537",
@@ -695,12 +647,28 @@
       "sourceRef": "Wikidata Q28537 P1113 + P582"
     },
     {
+      "id": "Q331031",
+      "label": "Dora the Explorer",
+      "sub": "Action · USA",
+      "value": 172,
+      "display": "172 episodes",
+      "sourceRef": "Wikidata Q331031 P1113 + P582"
+    },
+    {
       "id": "Q156329",
       "label": "Star Trek: Voyager",
       "sub": "Sci-Fi · USA",
       "value": 172,
       "display": "172 episodes",
       "sourceRef": "Wikidata Q156329 P1113 + P582"
+    },
+    {
+      "id": "Q39037",
+      "label": "The Fairly OddParents",
+      "sub": "Fantasy · USA",
+      "value": 172,
+      "display": "172 episodes",
+      "sourceRef": "Wikidata Q39037 P1113 + P582"
     },
     {
       "id": "Q386880",
@@ -759,20 +727,20 @@
       "sourceRef": "Wikidata Q15711398 P1113 + P582"
     },
     {
+      "id": "Q477959",
+      "label": "Shaun the Sheep",
+      "sub": "Comedy · UK",
+      "value": 188,
+      "display": "188 episodes",
+      "sourceRef": "Wikidata Q477959 P1113 + P582"
+    },
+    {
       "id": "Q56194",
       "label": "24",
       "sub": "Crime · USA",
       "value": 192,
       "display": "192 episodes",
       "sourceRef": "Wikidata Q56194 P1113 + P582"
-    },
-    {
-      "id": "Q192259",
-      "label": "CSI: NY",
-      "sub": "Crime · USA",
-      "value": 197,
-      "display": "197 episodes",
-      "sourceRef": "Wikidata Q192259 P1113 + P582"
     },
     {
       "id": "Q208072",
@@ -789,6 +757,14 @@
       "value": 208,
       "display": "208 episodes",
       "sourceRef": "Wikidata Q147235 P1113 + P582"
+    },
+    {
+      "id": "Q77522",
+      "label": "Winx Club",
+      "sub": "Fantasy · USA",
+      "value": 208,
+      "display": "208 episodes",
+      "sourceRef": "Wikidata Q77522 P1113 + P582"
     },
     {
       "id": "Q187462",
@@ -815,6 +791,14 @@
       "sourceRef": "Wikidata Q2744 P1113 + P582"
     },
     {
+      "id": "Q5415",
+      "label": "My Little Pony: Friendship Is Magic",
+      "sub": "Fantasy · USA",
+      "value": 222,
+      "display": "222 episodes",
+      "sourceRef": "Wikidata Q5415 P1113 + P582"
+    },
+    {
       "id": "Q79784",
       "label": "Friends",
       "sub": "Comedy · USA",
@@ -839,12 +823,12 @@
       "sourceRef": "Wikidata Q16756 P1113 + P582"
     },
     {
-      "id": "Q208647",
-      "label": "Married... with Children",
-      "sub": "Comedy · USA",
-      "value": 259,
-      "display": "259 episodes",
-      "sourceRef": "Wikidata Q208647 P1113 + P582"
+      "id": "Q82617",
+      "label": "Regular Show",
+      "sub": "Sci-Fi · USA",
+      "value": 261,
+      "display": "261 episodes",
+      "sourceRef": "Wikidata Q82617 P1113 + P582"
     },
     {
       "id": "Q189267",
@@ -861,6 +845,14 @@
       "value": 268,
       "display": "268 episodes",
       "sourceRef": "Wikidata Q213588 P1113 + P582"
+    },
+    {
+      "id": "Q53093",
+      "label": "Adventure Time",
+      "sub": "Fantasy · USA",
+      "value": 278,
+      "display": "278 episodes",
+      "sourceRef": "Wikidata Q53093 P1113 + P582"
     },
     {
       "id": "Q8539",
@@ -885,6 +877,14 @@
       "value": 291,
       "display": "291 episodes",
       "sourceRef": "Wikidata Q477916 P1113 + P582"
+    },
+    {
+      "id": "Q888360",
+      "label": "Bob the Builder",
+      "sub": "Comedy · UK",
+      "value": 298,
+      "display": "298 episodes",
+      "sourceRef": "Wikidata Q888360 P1113 + P582"
     },
     {
       "id": "Q130585",

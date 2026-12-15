@@ -1,14 +1,10 @@
 # SixUp — Group 3A (Movies and TV Series) Verification Report
 
-- Status: **PASSED with warnings**
-- Generated (UTC): 2026-12-15T19:54:04Z
-- Generator: scripts/fetch_group3a_screen.py v1.4.0
+- Status: **PASSED**
+- Generated (UTC): 2026-12-15T20:14:46Z
+- Generator: scripts/fetch_group3a_screen.py v1.4.1
 - Pool rule: no item is removed for small gaps or equal values; the game engine applies `drawRules` when drawing cards.
 - Years: only Wikidata time precision ≥ 9 (exact year); nothing after 2025.
-
-## Warnings
-
-- tv-series-debut check: 'The Simpsons' is not in the pool (see exclusions)
 
 ## Summary
 
@@ -23,29 +19,29 @@
 
 | source | retrieved (UTC) | bytes | SHA-256 |
 |---|---|---|---|
-| QLever Wikidata SPARQL: film index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-15T19:54:06Z | 1,205,345 | `c63c7f2a0471c3e1f3a6f5fb8552b276580913fbbf36fec8b676f6b8655319ed` |
-| QLever Wikidata SPARQL: film P577 (batch 1, 100 items) | 2026-12-15T19:54:07Z | 230,968 | `addcc565877a551727f6162a60b10dd44911ff2cd12c0c4941969ab9d15e1525` |
-| QLever Wikidata SPARQL: film P577 (batch 2, 100 items) | 2026-12-15T19:54:08Z | 236,736 | `b3fd64809a4404b2ddc923473836e8f0077e858788e5dd8467c5192a576f47a7` |
-| QLever Wikidata SPARQL: film P2047 (batch 1, 100 items) | 2026-12-15T19:54:09Z | 49,004 | `30446fd4aedf1b58453aa3b27e32a45791bf74c5f902f0f78ff78db5227e1d24` |
-| QLever Wikidata SPARQL: film P2047 (batch 2, 100 items) | 2026-12-15T19:54:09Z | 47,360 | `e3755e4fd0cf9939782cf8ff5cd70fcfa522d069a0b35fb878ed83bd802e33d9` |
-| QLever Wikidata SPARQL: film P31 (batch 1, 100 items) | 2026-12-15T19:54:10Z | 14,508 | `014052e906e42c14b619b967201aeba74caab2ce9c88b9e82d1f72ef9efc5bac` |
-| QLever Wikidata SPARQL: film P31 (batch 2, 100 items) | 2026-12-15T19:54:10Z | 14,375 | `51b2d41d6105aa4158c2df2f8eb185f41809c41d5140ccf55c6b04d9683c8ae7` |
-| QLever Wikidata SPARQL: film directors P57 (batch 1, 100 films) | 2026-12-15T19:54:11Z | 81,993 | `364d41db45324f98ccfd321acda3453716ec34d52bcc4638c5be4b745e54827c` |
-| QLever Wikidata SPARQL: film directors P57 (batch 2, 100 films) | 2026-12-15T19:54:12Z | 67,076 | `debad44f1ce0d07ddbaf78cc0416296f5b186465328051101fbddfee18574cff` |
-| REST Countries v3.1 source file (official GitLab repository) | 2026-12-15T19:54:12Z | 1,475,287 | `8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e` |
-| QLever Wikidata SPARQL: TV series index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-15T19:54:13Z | 371,140 | `156086236256c9d29b1e3fad19ccaafe18f9845dd18cbc33109dadf4814042b4` |
-| QLever Wikidata SPARQL: series P580 (batch 1, 120 items) | 2026-12-15T19:54:14Z | 58,404 | `ceb0f4b19479686cf2771ed14b5f6c977817c49f240eae4fad5c5ae68a26ad7d` |
-| QLever Wikidata SPARQL: series P580 (batch 2, 120 items) | 2026-12-15T19:54:15Z | 58,023 | `754cb74190d0f5b15cb2dc65306b25be44d8fac0435833aafb066fdb287145c7` |
-| QLever Wikidata SPARQL: series P580 (batch 3, 80 items) | 2026-12-15T19:54:15Z | 38,281 | `507e4b76c084dc3897510cb85d23515e0ae95cebf7b5ff2a653e534399f075b1` |
-| QLever Wikidata SPARQL: series P582 (batch 1, 120 items) | 2026-12-15T19:54:16Z | 48,304 | `db10488b11196c3c960262b3d52cb187bc58517ca4e4716614bc746a0dfec579` |
-| QLever Wikidata SPARQL: series P582 (batch 2, 120 items) | 2026-12-15T19:54:16Z | 48,827 | `d994709272bb71f6a5b1ec686760105f16391d3e4fef3144a1d3151db2a19233` |
-| QLever Wikidata SPARQL: series P582 (batch 3, 80 items) | 2026-12-15T19:54:17Z | 32,735 | `087d17764d400e1ae80c0969f7c809681d00d4c51fb34e69dd7fafaa9553e600` |
-| QLever Wikidata SPARQL: series P1113 (batch 1, 120 items) | 2026-12-15T19:54:18Z | 44,574 | `5205dfe6fbe0e9ca253d9dd8053db29efe0f0fb742f6856d22c506258c44217a` |
-| QLever Wikidata SPARQL: series P1113 (batch 2, 120 items) | 2026-12-15T19:54:18Z | 43,914 | `c14d2b76a18e6b88d3022641bc8f65ee53c26a603fd1e464b5134627a3ec3af0` |
-| QLever Wikidata SPARQL: series P1113 (batch 3, 80 items) | 2026-12-15T19:54:19Z | 28,849 | `c25f7cfd2f2ee12f5c1c16bad3880ed0d73dab49af931f6a9a8889bbbf3a1bb8` |
-| QLever Wikidata SPARQL: series P31 (batch 1, 32 items) | 2026-12-15T19:54:21Z | 7,551 | `d661b3beee92219c673b80d2b2dac6a8d6d8d841861f5f3da6eb91d8c04ab3c7` |
-| QLever Wikidata SPARQL: series P136 (batch 1, 32 items) | 2026-12-15T19:54:22Z | 21,603 | `732e546b9951f4ce31741b3790c421d20a1be99a17fffae97bd114dcc2b12bd4` |
-| QLever Wikidata SPARQL: series P495 (batch 1, 32 items) | 2026-12-15T19:54:22Z | 9,563 | `849bd77e63a27ade51095ef6c1d87de37582995451a6d59247f06a4996321768` |
+| QLever Wikidata SPARQL: film index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-15T20:14:47Z | 1,205,345 | `9da13e58dd31baad8449f4f90aa87d6b7f15d0db9f9a3931c8cd0cfc58ac0ced` |
+| QLever Wikidata SPARQL: film P577 (batch 1, 100 items) | 2026-12-15T20:14:48Z | 230,968 | `a34daa4df732558cf9719eeb5d752cdb349bcf3aa64ccbbb8990c0200a4357ad` |
+| QLever Wikidata SPARQL: film P577 (batch 2, 100 items) | 2026-12-15T20:14:49Z | 236,735 | `be8973941dc6e65ec42cd94f74e979ece7ddc39c79ded595b5d6400570c6647c` |
+| QLever Wikidata SPARQL: film P2047 (batch 1, 100 items) | 2026-12-15T20:14:49Z | 49,004 | `9800d3f636a404fba40f0e72c5c48604864339dfaf79fbf397340967a7a39a1e` |
+| QLever Wikidata SPARQL: film P2047 (batch 2, 100 items) | 2026-12-15T20:14:50Z | 47,361 | `9104326ba367d8e1c7bde6164e48e519ca2be4f9741e8ba01c37e678a93e7647` |
+| QLever Wikidata SPARQL: film P31 (batch 1, 100 items) | 2026-12-15T20:14:51Z | 14,507 | `4f131689d80052f6c32f5ecc1873009118c9964b8d80314846d758727f6d5e67` |
+| QLever Wikidata SPARQL: film P31 (batch 2, 100 items) | 2026-12-15T20:14:51Z | 14,375 | `010337c1470dd588d5ffa51c38d9ae46e6698db33b7dff90569ff03d27af5968` |
+| QLever Wikidata SPARQL: film directors P57 (batch 1, 100 films) | 2026-12-15T20:14:52Z | 81,993 | `abc58b70652f42303c41dc99ea7e3a1d3a7e2fbadb4d15dad6d5658b5f3c8de6` |
+| QLever Wikidata SPARQL: film directors P57 (batch 2, 100 films) | 2026-12-15T20:14:52Z | 67,075 | `66b74fe63a916a1349f39df403fed3192dbfe8f9e607a93a9a4162c310da226b` |
+| REST Countries v3.1 source file (official GitLab repository) | 2026-12-15T20:14:53Z | 1,475,287 | `8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e` |
+| QLever Wikidata SPARQL: TV series index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-15T20:14:54Z | 473,873 | `de1023a423e4c87dea3ee2d83393d04a1368b6d84fe3b6bbb9fbb793dc95ded2` |
+| QLever Wikidata SPARQL: series P580 (batch 1, 120 items) | 2026-12-15T20:14:54Z | 59,268 | `71fec405f64ac22905ab3df3ad46d6a8ec54c4d8487564fe4d86e19b1fa7435b` |
+| QLever Wikidata SPARQL: series P580 (batch 2, 120 items) | 2026-12-15T20:14:55Z | 58,943 | `f24eaaca0635775af1d07b6793048efd830503506c84d696cb7b4e7d9d8e623d` |
+| QLever Wikidata SPARQL: series P580 (batch 3, 80 items) | 2026-12-15T20:14:55Z | 38,716 | `5cb08e72f0b7ca6fb52a47a458bfc59e6f863ac3c09f61065d6eb721bbb9d814` |
+| QLever Wikidata SPARQL: series P582 (batch 1, 120 items) | 2026-12-15T20:14:56Z | 45,506 | `6388380cff6a06e228bfa3cfe82c51a6c257e73ba802040771b00fb8d0f2096f` |
+| QLever Wikidata SPARQL: series P582 (batch 2, 120 items) | 2026-12-15T20:14:57Z | 48,825 | `69f4fcb6ab25e21b865b5a626cc288d3737e744885711a89567033b7198eeb78` |
+| QLever Wikidata SPARQL: series P582 (batch 3, 80 items) | 2026-12-15T20:14:57Z | 31,822 | `a38d631dcce4e01051b875f598f42a4e8a6b25f1e4a80be87767bb9f4a1a7fe6` |
+| QLever Wikidata SPARQL: series P1113 (batch 1, 120 items) | 2026-12-15T20:14:58Z | 44,539 | `f4aa0233d1d30e70f85cc917a789a0ead46e67db7a2e0ddaf54c7b0971471ed6` |
+| QLever Wikidata SPARQL: series P1113 (batch 2, 120 items) | 2026-12-15T20:14:58Z | 43,928 | `dd8df3abcc337d0ae4f313e4e54ba3f5a137b1cbf58989dff85bd1dae026693b` |
+| QLever Wikidata SPARQL: series P1113 (batch 3, 80 items) | 2026-12-15T20:14:59Z | 28,824 | `94c23d98cfd3cbc37c4465e43d5d4c0f1d756bf7c3e1f8c71565fde61b2a7ff9` |
+| QLever Wikidata SPARQL: series P31 (batch 1, 41 items) | 2026-12-15T20:15:01Z | 10,036 | `3a222a23eb158fb4dab4623264eb0f5797e7650183fe5f9a74ddb5707ca97691` |
+| QLever Wikidata SPARQL: series P136 (batch 1, 41 items) | 2026-12-15T20:15:02Z | 28,770 | `5679c754464a3d6a54956c4c387f8b4fbb2a139b78da0125c44edb3e89a78309` |
+| QLever Wikidata SPARQL: series P495 (batch 1, 41 items) | 2026-12-15T20:15:02Z | 10,798 | `33f03ed7416fc779f3629d1b041c17c0a72d852d58ee51d7a85584b2517ea54d` |
 
 ## SPARQL attempts (QLever)
 
@@ -58,22 +54,22 @@
 - QLever Wikidata SPARQL: film P31 (batch 2, 100 items): 100 rows (HTTP 200)
 - QLever Wikidata SPARQL: film directors P57 (batch 1, 100 films): 267 rows (HTTP 200)
 - QLever Wikidata SPARQL: film directors P57 (batch 2, 100 films): 218 rows (HTTP 200)
-- QLever Wikidata SPARQL: TV series index (QID, sitelinks, label) [direct wikibase:sitelinks]: 1606 rows (HTTP 200)
-- QLever Wikidata SPARQL: series P580 (batch 1, 120 items): 127 rows (HTTP 200)
-- QLever Wikidata SPARQL: series P580 (batch 2, 120 items): 126 rows (HTTP 200)
-- QLever Wikidata SPARQL: series P580 (batch 3, 80 items): 83 rows (HTTP 200)
-- QLever Wikidata SPARQL: series P582 (batch 1, 120 items): 105 rows (HTTP 200)
+- QLever Wikidata SPARQL: TV series index (QID, sitelinks, label) [direct wikibase:sitelinks]: 2045 rows (HTTP 200)
+- QLever Wikidata SPARQL: series P580 (batch 1, 120 items): 129 rows (HTTP 200)
+- QLever Wikidata SPARQL: series P580 (batch 2, 120 items): 128 rows (HTTP 200)
+- QLever Wikidata SPARQL: series P580 (batch 3, 80 items): 84 rows (HTTP 200)
+- QLever Wikidata SPARQL: series P582 (batch 1, 120 items): 99 rows (HTTP 200)
 - QLever Wikidata SPARQL: series P582 (batch 2, 120 items): 106 rows (HTTP 200)
-- QLever Wikidata SPARQL: series P582 (batch 3, 80 items): 71 rows (HTTP 200)
+- QLever Wikidata SPARQL: series P582 (batch 3, 80 items): 69 rows (HTTP 200)
 - QLever Wikidata SPARQL: series P1113 (batch 1, 120 items): 124 rows (HTTP 200)
 - QLever Wikidata SPARQL: series P1113 (batch 2, 120 items): 122 rows (HTTP 200)
 - QLever Wikidata SPARQL: series P1113 (batch 3, 80 items): 80 rows (HTTP 200)
-- QLever Wikidata SPARQL: series P31 (batch 1, 160 items): 176 rows (HTTP 200)
-- QLever Wikidata SPARQL: series P136 (batch 1, 160 items): 505 rows (HTTP 200)
-- QLever Wikidata SPARQL: series P495 (batch 1, 160 items): 171 rows (HTTP 200)
-- QLever Wikidata SPARQL: series P31 (batch 1, 32 items): 34 rows (HTTP 200)
-- QLever Wikidata SPARQL: series P136 (batch 1, 32 items): 96 rows (HTTP 200)
-- QLever Wikidata SPARQL: series P495 (batch 1, 32 items): 38 rows (HTTP 200)
+- QLever Wikidata SPARQL: series P31 (batch 1, 160 items): 171 rows (HTTP 200)
+- QLever Wikidata SPARQL: series P136 (batch 1, 160 items): 544 rows (HTTP 200)
+- QLever Wikidata SPARQL: series P495 (batch 1, 160 items): 176 rows (HTTP 200)
+- QLever Wikidata SPARQL: series P31 (batch 1, 41 items): 45 rows (HTTP 200)
+- QLever Wikidata SPARQL: series P136 (batch 1, 41 items): 127 rows (HTTP 200)
+- QLever Wikidata SPARQL: series P495 (batch 1, 41 items): 43 rows (HTTP 200)
 
 ## Categories
 
@@ -207,7 +203,7 @@
 - sourceNote: Debut year — Wikidata P580 (start time), else P577 (publication date), exact year only, via QLever; genre P136 and country of origin P495 (REST Countries short names). TV, animated and miniseries with ≥ 35 sitelinks; news, talk, game, award and reality programmes, soap operas and telenovelas, same-named adaptations (both copies) and years after 2025 excluded. Retrieved 2026-12-15.
 - drawRules: `{"allowEqual": false, "minGapAbs": 1}`
 - normalSort: `asc` (asc: Oldest → Newest; desc: Newest → Oldest)
-- Stage 1 index rows: 1606; titles: 1349; stage 2 details asked for the top 320 only; eligible after details: 320; lowest kept sitelinks: 48
+- Stage 1 index rows: 2045; titles: 1736; stage 2 details asked for the top 320 only; eligible after details: 320; lowest kept sitelinks: 52
 - Series detail lookups (flat P580 / P577 / P582 / P1113 queries, no UNION): 9 query(ies) of ≤ 120; genre/country lookups (flat P31 / P136 / P495): 6 query(ies); 0 country entries without an ISO match kept the Wikidata label
 
 **Key item check**
@@ -217,7 +213,7 @@
 | Breaking Bad | PASS | Breaking Bad — Crime · USA — 2008 |
 | Friends | PASS | Friends — Comedy · USA — 1994 |
 | Game of Thrones | PASS | Game of Thrones — Fantasy · USA — 2011 |
-| The Simpsons | FAIL | not in pool |
+| The Simpsons | PASS | The Simpsons — Comedy · USA — 1989 |
 | Stranger Things | PASS | Stranger Things — Sci-Fi · USA — 2016 |
 | Squid Game | PASS | Squid Game — Thriller · South Korea — 2021 |
 
@@ -233,9 +229,9 @@
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
+| The Flintstones | Comedy · USA | 1960 | Wikidata Q201358 P580 |
 | Doctor Who | Sci-Fi · UK | 1963 | Wikidata Q34316 P580 |
 | Star Trek: The Original Series | Sci-Fi · USA | 1966 | Wikidata Q1077 P580 |
-| Columbo | Crime · USA | 1968 | Wikidata Q371207 P580 |
 
 **Highest 3**
 
@@ -249,18 +245,18 @@
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
-| Columbo | Crime · USA | 1968 | Wikidata Q371207 P580 |
-| Riverdale | Drama · USA | 2017 | Wikidata Q23001951 P580 |
-| Once Upon a Time | Fantasy · USA | 2011 | Wikidata Q23673 P580 |
-| Scrubs | Comedy · USA | 2001 | Wikidata Q485668 P580 |
-| Blackadder | Historical · UK | 1983 | Wikidata Q49019 P580 |
-| The Mentalist | Crime · USA | 2008 | Wikidata Q204228 P580 |
+| Star Trek: The Original Series | Sci-Fi · USA | 1966 | Wikidata Q1077 P580 |
+| Descendants of the Sun | Comedy · South Korea | 2016 | Wikidata Q18652415 P580 |
+| Downton Abbey | Historical · UK | 2010 | Wikidata Q83071 P580 |
+| CSI: Crime Scene Investigation | Crime · USA | 2000 | Wikidata Q117396 P580 |
+| ALF | Comedy · USA | 1986 | Wikidata Q264221 P580 |
+| Shaun the Sheep | Comedy · UK | 2007 | Wikidata Q477959 P580 |
 
 **Excluded during verification (not draw-rule related)**
 
 - News, talk, game, award or reality programme: 1 — Saturday Night Live (variety show)
-- Same name as another series with ≥ 20 sitelinks (adaptation / ambiguous; both excluded): 13 — The Office (Q23831; also Q23829), iCarly (Q3013; also Q106091490), Twin Peaks (Q2085; also Q23971551), House of Cards (Q3330940; also Q1055984), Shameless (Q23599; also Q23605), MacGyver (Q210257; also Q25397002), Battlestar Galactica (Q237072; also Q2367132), Dallas (Q168708; also Q726735), The Office (Q23829; also Q23831), Knight Rider (Q464009; also Q838372), Queer as Folk (Q23619; also Q23623), Full House (Q465472; also Q386680), Dynasty (Q584025; also Q29982557)
-- Soap opera or telenovela (daily serial): 6 — Desperate Housewives (soap opera), Magnificent Century (soap opera), Terra e paixão (telenovela), Beverly Hills, 90210 (soap opera), Carrossel (telenovela), One Tree Hill (soap opera)
+- Same name as another series with ≥ 20 sitelinks (adaptation / ambiguous; both excluded): 22 — The Office (Q23831; also Q23829), Avatar: The Last Airbender (Q11572; also Q109608844), iCarly (Q3013; also Q106091490), Twin Peaks (Q2085; also Q23971551), Ben 10 (Q207746; also Q27061887), House of Cards (Q3330940; also Q1055984), The Powerpuff Girls (Q1236206; also Q20107431), DuckTales (Q214107; also Q28739895), Shameless (Q23599; also Q23605), MacGyver (Q210257; also Q25397002), Teenage Mutant Ninja Turtles (Q158869; also Q249056, Q501338), Battlestar Galactica (Q237072; also Q2367132), Dallas (Q168708; also Q726735), The Office (Q23829; also Q23831), Knight Rider (Q464009; also Q838372), Queer as Folk (Q23619; also Q23623), The Smurfs (Q1216045; also Q69652877), Full House (Q465472; also Q386680), Teenage Mutant Ninja Turtles (Q249056; also Q158869, Q501338), Dynasty (Q584025; also Q29982557), DuckTales (Q28739895; also Q214107), Teenage Mutant Ninja Turtles (Q501338; also Q158869, Q249056)
+- Soap opera or telenovela (daily serial): 3 — Desperate Housewives (soap opera), Magnificent Century (soap opera), Terra e paixão (telenovela)
 
 **Null/broken record test: PASS — 0 null or broken records**
 
@@ -270,7 +266,7 @@
 - sourceNote: Total episodes — Wikidata P1113 via QLever; finished series only (exact P582 end year ≤ 2025); ongoing series excluded. 5–500 episodes, ≥ 30 sitelinks; episode counts must agree within max(2%, 2); talk, news, game, reality, soap opera and telenovela excluded; genre P136 and country P495. Retrieved 2026-12-15.
 - drawRules: `{"allowEqual": false, "minGapPct": 10}`
 - normalSort: `asc` (asc: Fewest episodes → Most episodes; desc: Most episodes → Fewest episodes)
-- Stage 1 index rows: 1606; titles: 1349; stage 2 details asked for the top 320 only; eligible after details: 263; lowest kept sitelinks: 48
+- Stage 1 index rows: 2045; titles: 1736; stage 2 details asked for the top 320 only; eligible after details: 247; lowest kept sitelinks: 51
 
 **Key item check**
 
@@ -298,8 +294,8 @@
 | label | sub | display | sourceRef |
 |---|---|---|---|
 | Chernobyl | Historical · USA / UK | 5 episodes | Wikidata Q48741246 P1113 + P582 |
-| The Queen's Gambit | Drama · USA | 7 episodes | Wikidata Q85808226 P1113 + P582 |
 | WandaVision | Superhero · USA | 9 episodes | Wikidata Q65980217 P1113 + P582 |
+| Band of Brothers | Historical · USA | 10 episodes | Wikidata Q208048 P1113 + P582 |
 
 **Highest 3**
 
@@ -313,22 +309,22 @@
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
-| Monk | Crime · USA | 125 episodes | Wikidata Q189068 P1113 + P582 |
-| Sherlock | Crime · UK | 13 episodes | Wikidata Q192837 P1113 + P582 |
-| Pretty Little Liars | Thriller · USA | 160 episodes | Wikidata Q32450 P1113 + P582 |
-| Merlin | Fantasy · UK | 65 episodes | Wikidata Q1176076 P1113 + P582 |
-| Columbo | Crime · USA | 69 episodes | Wikidata Q371207 P1113 + P582 |
-| The 100 | Sci-Fi · USA | 100 episodes | Wikidata Q13098946 P1113 + P582 |
+| The Mentalist | Crime · USA | 151 episodes | Wikidata Q204228 P1113 + P582 |
+| Mr. Bean | Comedy · UK | 14 episodes | Wikidata Q484020 P1113 + P582 |
+| MythBusters | Series · USA | 173 episodes | Wikidata Q486844 P1113 + P582 |
+| Dexter's Laboratory | Sci-Fi · USA | 78 episodes | Wikidata Q904733 P1113 + P582 |
+| Star Trek: The Original Series | Sci-Fi · USA | 79 episodes | Wikidata Q1077 P1113 + P582 |
+| Lost | Sci-Fi · USA | 121 episodes | Wikidata Q23567 P1113 + P582 |
 
 **Excluded during verification (not draw-rule related)**
 
-- Cancelled and revived (P580 after the last P582): ongoing or unclear: 10 — The Walking Dead, Gossip Girl, Arrow, Scrubs, Suits, American Idol, CSI: Miami, The Pacific, The Suite Life on Deck, How to Get Away with Murder
-- Ends after 2025 (not finished): 1 — Heartstopper
+- Cancelled and revived (P580 after the last P582): ongoing or unclear: 15 — Family Guy, The Walking Dead, Gossip Girl, Arrow, The Amazing World of Gumball, Scrubs, Suits, American Idol, Samurai Jack, CSI: Miami, The Legend of Korra, Animaniacs, The Pacific, The Suite Life on Deck, How to Get Away with Murder
+- Ends after 2025 (not finished): 1 — Happy Tree Friends
 - Episode count conflict > max(2%, 2 episodes): 2 — Money Heist, Person of Interest
-- Episode count outside 5–500: 1 — It
+- Episode count outside 5–500: 3 — Thomas & Friends, Oggy and the Cockroaches, It
 - Name contains a year (would give the answer away): 1 — Reply 1988
-- Ongoing, or no exact end year (P582): 43 — Doctor Who, Sesame Street, Grey's Anatomy, Black Mirror, American Horror Story, Criminal Minds, The Last of Us, Wednesday, House of the Dragon, NCIS, Saturday Night Live, The Mandalorian, Totally Spies!, The Boys, The Witcher, True Detective, Euphoria, WWE SmackDown, Pokémon, The Lord of the Rings: The Rings of Power, WWE Raw, All of Us Are Dead, Fargo, Heated Rivalry, Law & Order, … (+18 more)
-- Same name as another series with ≥ 20 sitelinks (adaptation / ambiguous; both excluded): 17 — The Office (Q23831; also Q23829), iCarly (Q3013; also Q106091490), Twin Peaks (Q2085; also Q23971551), House of Cards (Q3330940; also Q1055984), Shameless (Q23599; also Q23605), MacGyver (Q210257; also Q25397002), Battlestar Galactica (Q237072; also Q2367132), Dallas (Q168708; also Q726735), The Office (Q23829; also Q23831), Knight Rider (Q464009; also Q838372), Queer as Folk (Q23619; also Q23623), Full House (Q465472; also Q386680), Dynasty (Q584025; also Q29982557), One Piece (Q109526557; also Q710324), Mission: Impossible (Q369111; also Q715107), Magnum, P.I. (Q254689; also Q53230783), Lost in Space (Q25341232; also Q536137)
-- Soap opera or telenovela (daily serial): 6 — Desperate Housewives (soap opera), Magnificent Century (soap opera), Terra e paixão (telenovela), Beverly Hills, 90210 (soap opera), Carrossel (telenovela), One Tree Hill (soap opera)
+- Ongoing, or no exact end year (P582): 52 — The Simpsons, SpongeBob SquarePants, South Park, As Aventuras de Gui & Estopa, Doctor Who, Sesame Street, Grey's Anatomy, Rick and Morty, Peppa Pig, Masha and the Bear, Phineas and Ferb, Black Mirror, American Horror Story, Bluey, Criminal Minds, The Last of Us, Wednesday, House of the Dragon, NCIS, Saturday Night Live, Paw Patrol, The Mandalorian, American Dad!, The Loud House, Miraculous: Tales of Ladybug & Cat Noir, … (+27 more)
+- Same name as another series with ≥ 20 sitelinks (adaptation / ambiguous; both excluded): 27 — The Office (Q23831; also Q23829), Avatar: The Last Airbender (Q11572; also Q109608844), iCarly (Q3013; also Q106091490), Twin Peaks (Q2085; also Q23971551), Ben 10 (Q207746; also Q27061887), House of Cards (Q3330940; also Q1055984), The Powerpuff Girls (Q1236206; also Q20107431), DuckTales (Q214107; also Q28739895), Shameless (Q23599; also Q23605), MacGyver (Q210257; also Q25397002), Teenage Mutant Ninja Turtles (Q158869; also Q249056, Q501338), Battlestar Galactica (Q237072; also Q2367132), Dallas (Q168708; also Q726735), The Office (Q23829; also Q23831), Knight Rider (Q464009; also Q838372), Queer as Folk (Q23619; also Q23623), The Smurfs (Q1216045; also Q69652877), Full House (Q465472; also Q386680), Teenage Mutant Ninja Turtles (Q249056; also Q158869, Q501338), Dynasty (Q584025; also Q29982557), DuckTales (Q28739895; also Q214107), Teenage Mutant Ninja Turtles (Q501338; also Q158869, Q249056), One Piece (Q109526557; also Q710324), Mission: Impossible (Q369111; also Q715107), Avatar: The Last Airbender (Q109608844; also Q11572), … (+2 more)
+- Soap opera or telenovela (daily serial): 3 — Desperate Housewives (soap opera), Magnificent Century (soap opera), Terra e paixão (telenovela)
 
 **Null/broken record test: PASS — 0 null or broken records**

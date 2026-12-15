@@ -18,69 +18,69 @@
     {
       "name": "QLever Wikidata SPARQL: film index (QID, sitelinks, label) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:54:06Z",
-      "sha256": "c63c7f2a0471c3e1f3a6f5fb8552b276580913fbbf36fec8b676f6b8655319ed",
+      "retrievedAt": "2026-12-15T20:14:47Z",
+      "sha256": "9da13e58dd31baad8449f4f90aa87d6b7f15d0db9f9a3931c8cd0cfc58ac0ced",
       "bytes": 1205345
     },
     {
       "name": "QLever Wikidata SPARQL: film P577 (batch 1, 100 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:54:07Z",
-      "sha256": "addcc565877a551727f6162a60b10dd44911ff2cd12c0c4941969ab9d15e1525",
+      "retrievedAt": "2026-12-15T20:14:48Z",
+      "sha256": "a34daa4df732558cf9719eeb5d752cdb349bcf3aa64ccbbb8990c0200a4357ad",
       "bytes": 230968
     },
     {
       "name": "QLever Wikidata SPARQL: film P577 (batch 2, 100 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:54:08Z",
-      "sha256": "b3fd64809a4404b2ddc923473836e8f0077e858788e5dd8467c5192a576f47a7",
-      "bytes": 236736
+      "retrievedAt": "2026-12-15T20:14:49Z",
+      "sha256": "be8973941dc6e65ec42cd94f74e979ece7ddc39c79ded595b5d6400570c6647c",
+      "bytes": 236735
     },
     {
       "name": "QLever Wikidata SPARQL: film P2047 (batch 1, 100 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:54:09Z",
-      "sha256": "30446fd4aedf1b58453aa3b27e32a45791bf74c5f902f0f78ff78db5227e1d24",
+      "retrievedAt": "2026-12-15T20:14:49Z",
+      "sha256": "9800d3f636a404fba40f0e72c5c48604864339dfaf79fbf397340967a7a39a1e",
       "bytes": 49004
     },
     {
       "name": "QLever Wikidata SPARQL: film P2047 (batch 2, 100 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:54:09Z",
-      "sha256": "e3755e4fd0cf9939782cf8ff5cd70fcfa522d069a0b35fb878ed83bd802e33d9",
-      "bytes": 47360
+      "retrievedAt": "2026-12-15T20:14:50Z",
+      "sha256": "9104326ba367d8e1c7bde6164e48e519ca2be4f9741e8ba01c37e678a93e7647",
+      "bytes": 47361
     },
     {
       "name": "QLever Wikidata SPARQL: film P31 (batch 1, 100 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:54:10Z",
-      "sha256": "014052e906e42c14b619b967201aeba74caab2ce9c88b9e82d1f72ef9efc5bac",
-      "bytes": 14508
+      "retrievedAt": "2026-12-15T20:14:51Z",
+      "sha256": "4f131689d80052f6c32f5ecc1873009118c9964b8d80314846d758727f6d5e67",
+      "bytes": 14507
     },
     {
       "name": "QLever Wikidata SPARQL: film P31 (batch 2, 100 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:54:10Z",
-      "sha256": "51b2d41d6105aa4158c2df2f8eb185f41809c41d5140ccf55c6b04d9683c8ae7",
+      "retrievedAt": "2026-12-15T20:14:51Z",
+      "sha256": "010337c1470dd588d5ffa51c38d9ae46e6698db33b7dff90569ff03d27af5968",
       "bytes": 14375
     },
     {
       "name": "QLever Wikidata SPARQL: film directors P57 (batch 1, 100 films)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:54:11Z",
-      "sha256": "364d41db45324f98ccfd321acda3453716ec34d52bcc4638c5be4b745e54827c",
+      "retrievedAt": "2026-12-15T20:14:52Z",
+      "sha256": "abc58b70652f42303c41dc99ea7e3a1d3a7e2fbadb4d15dad6d5658b5f3c8de6",
       "bytes": 81993
     },
     {
       "name": "QLever Wikidata SPARQL: film directors P57 (batch 2, 100 films)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:54:12Z",
-      "sha256": "debad44f1ce0d07ddbaf78cc0416296f5b186465328051101fbddfee18574cff",
-      "bytes": 67076
+      "retrievedAt": "2026-12-15T20:14:52Z",
+      "sha256": "66b74fe63a916a1349f39df403fed3192dbfe8f9e607a93a9a4162c310da226b",
+      "bytes": 67075
     }
   ],
-  "generatedAt": "2026-12-15T19:54:04Z",
-  "generator": "scripts/fetch_group3a_screen.py v1.4.0",
+  "generatedAt": "2026-12-15T20:14:46Z",
+  "generator": "scripts/fetch_group3a_screen.py v1.4.1",
   "itemCount": 120,
   "items": [
     {
