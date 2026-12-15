@@ -41,7 +41,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SCRIPT_VERSION = "1.2.0"
+SCRIPT_VERSION = "1.2.1"
 GROUP = "group1"
 
 # --------------------------------------------------------------------------
@@ -784,7 +784,9 @@ def build_capitals(store: RawStore, members: dict[str, dict], sitelinks: dict[st
         if any(st["disputed"] for st in stmts):
             add_exclusion(exclusions, "Disputed capital (P1310 'statement disputed by')", tag)
             continue
-        claimed_by = sorted(set().union(*(st["capitalOfIsos"] for st in stmts)) - {cca3})
+        # Only active UN member states count as "another country". Retired or
+        # historical ISO codes (e.g. FXX, Metropolitan France) are ignored.
+        claimed_by = sorted((set().union(*(st["capitalOfIsos"] for st in stmts)) & set(members)) - {cca3})
         if claimed_by:
             add_exclusion(exclusions, "Disputed capital (also a capital of another country)",
                           f"{tag} — also: {', '.join(claimed_by)}")
