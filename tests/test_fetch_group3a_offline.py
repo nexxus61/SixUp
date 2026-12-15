@@ -89,14 +89,16 @@ def build_fixtures() -> dict:
 
         labels: [(text, lang)] — one row per label language, like LANG(...) IN ("en", "mul").
         """
+        # Same shape as the live query: every row has sitelinks + earliest exact P577 ("first");
+        # label rows and runtime rows are separate UNION branches (no label x runtime product).
+        base = {"item": iri(qid), "sitelinks": v(sl)}
+        if year is not None:
+            base["first"] = v(rdf_time(year, 3, 1))
         for text, lang in labels or [(label, "en")]:
-            if year is not None:
-                film_rows.append({"item": iri(qid), "label": lv(text, lang), "sitelinks": v(sl),
-                                  "prop": v("P577"), "first": v(rdf_time(year, 3, 1))})
-            for n, rt in enumerate(runtimes):
-                film_rows.append({"item": iri(qid), "label": lv(text, lang), "sitelinks": v(sl),
-                                  "prop": v("P2047"), "st": v(f"{qid}-rt{n}"), "amount": v(rt[0]),
-                                  "unit": v(rt[1]), "rank": v(rt[2] if len(rt) > 2 else NORMAL)})
+            film_rows.append({**base, "prop": v("label"), "label": lv(text, lang)})
+        for n, rt in enumerate(runtimes):
+            film_rows.append({**base, "prop": v("P2047"), "st": v(f"{qid}-rt{n}"), "amount": v(rt[0]),
+                              "unit": v(rt[1]), "rank": v(rt[2] if len(rt) > 2 else NORMAL)})
         fx["film_classes"][qid] = list(classes)
         dirs = []
         for d in directors:
@@ -150,10 +152,11 @@ def build_fixtures() -> dict:
                genres=("drama",), countries=(("United States of America", "USA"),),
                start_prop="P580", end_prec=11, start_prec=11, extra_starts=()):
         def row(prop, st, **extra):
-            r = {"item": iri(qid), "label": lv(label), "sitelinks": v(sl), "prop": v(prop),
+            r = {"item": iri(qid), "sitelinks": v(sl), "prop": v(prop),
                  "st": v(f"{qid}-{st}"), "rank": v(NORMAL)}
             r.update(extra)
             series_rows.append(r)
+        series_rows.append({"item": iri(qid), "sitelinks": v(sl), "prop": v("label"), "label": lv(label)})
         if start is not None:
             row(start_prop, "s", t=v(rdf_time(start)), prec=v(start_prec))
         for n, again in enumerate(extra_starts):                       # revived after a cancellation
@@ -263,6 +266,8 @@ class FakeNetwork:
             names = {(m.group(1), m.group(2)) for m in re.finditer(r'"((?:[^"\\]|\\.)*)"@(en|mul)', query)}
             rows, seen = [], set()
             for r in self.fx["film_rows"]:
+                if "label" not in r:
+                    continue
                 key = (r["item"]["value"], r["label"]["value"], r["label"]["xml:lang"])
                 if (r["label"]["value"], r["label"]["xml:lang"]) in names and key not in seen:
                     seen.add(key)
@@ -343,8 +348,15 @@ class Group3AOfflineTests(unittest.TestCase):
             self.assertIn('IN ("en", "mul")', q, marker)
             self.assertNotIn('LANG(?label) = "en"', q, marker)
         films = next(c["query"] for c in qlever if "# group3a:films\n" in c["query"])
-        for cls in ("wd:Q11424", "wd:Q24869", "wd:Q202866", "wd:Q20650540"):
+        for cls in ("wd:Q11424", "wd:Q202866", "wd:Q20650540"):
             self.assertIn(cls, films)
+        self.assertNotIn("wd:Q24869", films)                                   # no overlapping class
+        self.assertIn("FILTER(?sitelinks >= 30)", films)
+        self.assertEqual(films.count("GROUP BY"), 1)                             # one aggregation pass
+        self.assertIn('BIND("label" AS ?prop)', films)                           # labels in their own branch
+        series_q = next(c["query"] for c in qlever if "# group3a:series\n" in c["query"])
+        self.assertIn('BIND("label" AS ?prop)', series_q)
+        self.assertNotIn("OPTIONAL { ?st wikibase:rank", series_q)
         self.assertIn("MINUS { ?item wdt:P31 wd:Q24862 }", films)                 # no short films
         for call in qlever:                                    # no global label / alias scan
             self.assertNotIn("VALUES ?name", call["query"])
@@ -394,7 +406,7 @@ class Group3AOfflineTests(unittest.TestCase):
         self.assertFalse({"Dune", "The Lion King", "2001: A Space Odyssey", "1917",
                           "Future Film", "Film (disambiguation)", "Directorless Film",
                           "Coarse Year Film", "Sen to Chihiro no Kamikakushi"} & labels)
-        self.assertIn("Same name as another film with ≥ 25 sitelinks and ≥ 40% of its sitelinks "
+        self.assertIn("Same name as another film with ≥ 30 sitelinks and ≥ 40% of its sitelinks "
                       "(remake / ambiguous): 4 — Dune (Q190050; also Q63985561), "
                       "Dune (Q63985561; also Q190050)", report)
         self.assertNotIn("Parasite (Q61448040", report)
@@ -472,8 +484,9 @@ class Group3AOfflineTests(unittest.TestCase):
         self.assertTrue(all(5 <= it["value"] <= 500 for it in self.category(cid)["items"]))
 
     def test_missing_key_film_is_traced(self):
-        self.fixtures["film_rows"] = [r for r in self.fixtures["film_rows"]
-                                      if not (r["label"]["value"] == "Jurassic Park" and r["prop"]["value"] == "P577")]
+        for r in self.fixtures["film_rows"]:                                    # no exact P577 any more
+            if r["item"]["value"].endswith("/Q167726"):
+                r.pop("first", None)
         exit_code, fake, report = self.run_script("direct")
         self.assertEqual(exit_code, 0, report)
         self.assertIn("Status: **PASSED with warnings**", report)
