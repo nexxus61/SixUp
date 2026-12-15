@@ -13,53 +13,115 @@
     "allowEqual": false,
     "minGapAbs": 1
   },
-  "sourceNote": "Debut year — Wikidata P580 (start time), else P577 (publication date), exact year only, via QLever; genre P136 and country of origin P495 (REST Countries short names). TV, animated and miniseries with ≥ 35 sitelinks; news, talk, game, award and reality programmes, same-named adaptations (both copies) and years after 2025 excluded. Retrieved 2026-12-15.",
+  "sourceNote": "Debut year — Wikidata P580 (start time), else P577 (publication date), exact year only, via QLever; genre P136 and country of origin P495 (REST Countries short names). TV, animated and miniseries with ≥ 35 sitelinks; news, talk, game, award and reality programmes, soap operas and telenovelas, same-named adaptations (both copies) and years after 2025 excluded. Retrieved 2026-12-15.",
   "sources": [
     {
       "name": "REST Countries v3.1 source file (official GitLab repository)",
       "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
-      "retrievedAt": "2026-12-15T19:07:24Z",
+      "retrievedAt": "2026-12-15T19:54:12Z",
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "bytes": 1475287
     },
     {
-      "name": "QLever Wikidata SPARQL: TV series (P580, P577, P582, P1113) [direct wikibase:sitelinks]",
+      "name": "QLever Wikidata SPARQL: TV series index (QID, sitelinks, label) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:07:41Z",
-      "sha256": "af6d914df0ac074152f7f74c7e57627147bd31d633733142cae2260c1a0afec5",
-      "bytes": 3286372
+      "retrievedAt": "2026-12-15T19:54:13Z",
+      "sha256": "156086236256c9d29b1e3fad19ccaafe18f9845dd18cbc33109dadf4814042b4",
+      "bytes": 371140
     },
     {
-      "name": "QLever Wikidata SPARQL: series classes, genres, countries (P31, P136, P495; batch 1, 160 series)",
+      "name": "QLever Wikidata SPARQL: series P580 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:08:00Z",
-      "sha256": "f4b87989d827fcd30968e5247f12562d39c881703025a127f05204ef4505216d",
-      "bytes": 239067
+      "retrievedAt": "2026-12-15T19:54:14Z",
+      "sha256": "ceb0f4b19479686cf2771ed14b5f6c977817c49f240eae4fad5c5ae68a26ad7d",
+      "bytes": 58404
     },
     {
-      "name": "QLever Wikidata SPARQL: series classes, genres, countries (P31, P136, P495; batch 2, 34 series)",
+      "name": "QLever Wikidata SPARQL: series P580 (batch 2, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:08:45Z",
-      "sha256": "9be2e27bc6054461913a9a01682dfd6e73f8bd3c60c70e17553e6f71d7d5cd9d",
-      "bytes": 49313
+      "retrievedAt": "2026-12-15T19:54:15Z",
+      "sha256": "754cb74190d0f5b15cb2dc65306b25be44d8fac0435833aafb066fdb287145c7",
+      "bytes": 58023
+    },
+    {
+      "name": "QLever Wikidata SPARQL: series P580 (batch 3, 80 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T19:54:15Z",
+      "sha256": "507e4b76c084dc3897510cb85d23515e0ae95cebf7b5ff2a653e534399f075b1",
+      "bytes": 38281
+    },
+    {
+      "name": "QLever Wikidata SPARQL: series P582 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T19:54:16Z",
+      "sha256": "db10488b11196c3c960262b3d52cb187bc58517ca4e4716614bc746a0dfec579",
+      "bytes": 48304
+    },
+    {
+      "name": "QLever Wikidata SPARQL: series P582 (batch 2, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T19:54:16Z",
+      "sha256": "d994709272bb71f6a5b1ec686760105f16391d3e4fef3144a1d3151db2a19233",
+      "bytes": 48827
+    },
+    {
+      "name": "QLever Wikidata SPARQL: series P582 (batch 3, 80 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T19:54:17Z",
+      "sha256": "087d17764d400e1ae80c0969f7c809681d00d4c51fb34e69dd7fafaa9553e600",
+      "bytes": 32735
+    },
+    {
+      "name": "QLever Wikidata SPARQL: series P1113 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T19:54:18Z",
+      "sha256": "5205dfe6fbe0e9ca253d9dd8053db29efe0f0fb742f6856d22c506258c44217a",
+      "bytes": 44574
+    },
+    {
+      "name": "QLever Wikidata SPARQL: series P1113 (batch 2, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T19:54:18Z",
+      "sha256": "c14d2b76a18e6b88d3022641bc8f65ee53c26a603fd1e464b5134627a3ec3af0",
+      "bytes": 43914
+    },
+    {
+      "name": "QLever Wikidata SPARQL: series P1113 (batch 3, 80 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T19:54:19Z",
+      "sha256": "c25f7cfd2f2ee12f5c1c16bad3880ed0d73dab49af931f6a9a8889bbbf3a1bb8",
+      "bytes": 28849
+    },
+    {
+      "name": "QLever Wikidata SPARQL: series P31 (batch 1, 32 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T19:54:21Z",
+      "sha256": "d661b3beee92219c673b80d2b2dac6a8d6d8d841861f5f3da6eb91d8c04ab3c7",
+      "bytes": 7551
+    },
+    {
+      "name": "QLever Wikidata SPARQL: series P136 (batch 1, 32 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T19:54:22Z",
+      "sha256": "732e546b9951f4ce31741b3790c421d20a1be99a17fffae97bd114dcc2b12bd4",
+      "bytes": 21603
+    },
+    {
+      "name": "QLever Wikidata SPARQL: series P495 (batch 1, 32 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T19:54:22Z",
+      "sha256": "849bd77e63a27ade51095ef6c1d87de37582995451a6d59247f06a4996321768",
+      "bytes": 9563
     }
   ],
-  "generatedAt": "2026-12-15T19:07:16Z",
-  "generator": "scripts/fetch_group3a_screen.py v1.0.0",
+  "generatedAt": "2026-12-15T19:54:04Z",
+  "generator": "scripts/fetch_group3a_screen.py v1.4.0",
   "itemCount": 120,
   "items": [
     {
-      "id": "Q201358",
-      "label": "The Flintstones",
-      "sub": "Comedy · USA",
-      "value": 1960,
-      "display": "1960",
-      "sourceRef": "Wikidata Q201358 P580"
-    },
-    {
       "id": "Q34316",
       "label": "Doctor Who",
-      "sub": "Sci-Fi · United Kingdom",
+      "sub": "Sci-Fi · UK",
       "value": 1963,
       "display": "1963",
       "sourceRef": "Wikidata Q34316 P580"
@@ -73,6 +135,14 @@
       "sourceRef": "Wikidata Q1077 P580"
     },
     {
+      "id": "Q371207",
+      "label": "Columbo",
+      "sub": "Crime · USA",
+      "value": 1968,
+      "display": "1968",
+      "sourceRef": "Wikidata Q371207 P580"
+    },
+    {
       "id": "Q155629",
       "label": "Sesame Street",
       "sub": "Comedy · USA",
@@ -81,12 +151,28 @@
       "sourceRef": "Wikidata Q155629 P580"
     },
     {
-      "id": "Q501663",
-      "label": "Thomas & Friends",
-      "sub": "Fantasy · United Kingdom",
-      "value": 1984,
-      "display": "1984",
-      "sourceRef": "Wikidata Q501663 P580"
+      "id": "Q1323981",
+      "label": "El Chavo del 8",
+      "sub": "Comedy · Mexico",
+      "value": 1973,
+      "display": "1973",
+      "sourceRef": "Wikidata Q1323981 P580"
+    },
+    {
+      "id": "Q49019",
+      "label": "Blackadder",
+      "sub": "Historical · UK",
+      "value": 1983,
+      "display": "1983",
+      "sourceRef": "Wikidata Q49019 P580"
+    },
+    {
+      "id": "Q264221",
+      "label": "ALF",
+      "sub": "Comedy · USA",
+      "value": 1986,
+      "display": "1986",
+      "sourceRef": "Wikidata Q264221 P580"
     },
     {
       "id": "Q16290",
@@ -113,20 +199,28 @@
       "sourceRef": "Wikidata Q23733 P580"
     },
     {
-      "id": "Q886",
-      "label": "The Simpsons",
-      "sub": "Comedy · USA",
-      "value": 1989,
-      "display": "1989",
-      "sourceRef": "Wikidata Q886 P580"
-    },
-    {
       "id": "Q484020",
       "label": "Mr. Bean",
-      "sub": "Comedy · United Kingdom",
+      "sub": "Comedy · UK",
       "value": 1990,
       "display": "1990",
       "sourceRef": "Wikidata Q484020 P580"
+    },
+    {
+      "id": "Q213588",
+      "label": "Barney & Friends",
+      "sub": "Series · USA",
+      "value": 1992,
+      "display": "1992",
+      "sourceRef": "Wikidata Q213588 P580"
+    },
+    {
+      "id": "Q210146",
+      "label": "Babylon 5",
+      "sub": "Sci-Fi · USA",
+      "value": 1993,
+      "display": "1993",
+      "sourceRef": "Wikidata Q210146 P580"
     },
     {
       "id": "Q2744",
@@ -161,20 +255,20 @@
       "sourceRef": "Wikidata Q662 P580"
     },
     {
+      "id": "Q156329",
+      "label": "Star Trek: Voyager",
+      "sub": "Sci-Fi · USA",
+      "value": 1995,
+      "display": "1995",
+      "sourceRef": "Wikidata Q156329 P580"
+    },
+    {
       "id": "Q38497",
       "label": "Xena: Warrior Princess",
       "sub": "Fantasy · USA",
       "value": 1995,
       "display": "1995",
       "sourceRef": "Wikidata Q38497 P580"
-    },
-    {
-      "id": "Q888360",
-      "label": "Bob the Builder",
-      "sub": "Comedy · United Kingdom",
-      "value": 1997,
-      "display": "1997",
-      "sourceRef": "Wikidata Q888360 P580"
     },
     {
       "id": "Q183513",
@@ -187,7 +281,7 @@
     {
       "id": "Q187462",
       "label": "Stargate SG-1",
-      "sub": "Sci-Fi · Canada / USA",
+      "sub": "Sci-Fi · USA",
       "value": 1997,
       "display": "1997",
       "sourceRef": "Wikidata Q187462 P580"
@@ -195,7 +289,7 @@
     {
       "id": "Q41403",
       "label": "Teletubbies",
-      "sub": "Series · United Kingdom",
+      "sub": "Series · UK",
       "value": 1997,
       "display": "1997",
       "sourceRef": "Wikidata Q41403 P580"
@@ -217,14 +311,6 @@
       "sourceRef": "Wikidata Q101244908 P580"
     },
     {
-      "id": "Q216843",
-      "label": "Oggy and the Cockroaches",
-      "sub": "Comedy · France",
-      "value": 1998,
-      "display": "1998",
-      "sourceRef": "Wikidata Q216843 P580"
-    },
-    {
       "id": "Q35791",
       "label": "Sex and the City",
       "sub": "Comedy · USA",
@@ -241,30 +327,6 @@
       "sourceRef": "Wikidata Q208072 P580"
     },
     {
-      "id": "Q5930",
-      "label": "Family Guy",
-      "sub": "Comedy · USA",
-      "value": 1999,
-      "display": "1999",
-      "sourceRef": "Wikidata Q5930 P580"
-    },
-    {
-      "id": "Q73622",
-      "label": "Futurama",
-      "sub": "Sci-Fi · USA",
-      "value": 1999,
-      "display": "1999",
-      "sourceRef": "Wikidata Q73622 P580"
-    },
-    {
-      "id": "Q83279",
-      "label": "SpongeBob SquarePants",
-      "sub": "Comedy · USA",
-      "value": 1999,
-      "display": "1999",
-      "sourceRef": "Wikidata Q83279 P580"
-    },
-    {
       "id": "Q23628",
       "label": "The Sopranos",
       "sub": "Crime · USA",
@@ -279,14 +341,6 @@
       "value": 2000,
       "display": "2000",
       "sourceRef": "Wikidata Q117396 P580"
-    },
-    {
-      "id": "Q331031",
-      "label": "Dora the Explorer",
-      "sub": "Action · USA",
-      "value": 2000,
-      "display": "2000",
-      "sourceRef": "Wikidata Q331031 P580"
     },
     {
       "id": "Q193462",
@@ -329,12 +383,28 @@
       "sourceRef": "Wikidata Q180228 P580"
     },
     {
-      "id": "Q39037",
-      "label": "The Fairly OddParents",
-      "sub": "Fantasy · Canada / USA",
+      "id": "Q218524",
+      "label": "Totally Spies!",
+      "sub": "Comedy · Canada",
       "value": 2001,
       "display": "2001",
-      "sourceRef": "Wikidata Q39037 P580"
+      "sourceRef": "Wikidata Q218524 P580"
+    },
+    {
+      "id": "Q201052",
+      "label": "American Idol",
+      "sub": "Series · USA",
+      "value": 2002,
+      "display": "2002",
+      "sourceRef": "Wikidata Q201052 P580"
+    },
+    {
+      "id": "Q189411",
+      "label": "CSI: Miami",
+      "sub": "Crime · USA",
+      "value": 2002,
+      "display": "2002",
+      "sourceRef": "Wikidata Q189411 P580"
     },
     {
       "id": "Q189068",
@@ -345,12 +415,20 @@
       "sourceRef": "Wikidata Q189068 P580"
     },
     {
-      "id": "Q838588",
-      "label": "The Adventures of Jimmy Neutron, Boy Genius",
-      "sub": "Comedy · USA",
+      "id": "Q478360",
+      "label": "The Wire",
+      "sub": "Crime · USA",
       "value": 2002,
       "display": "2002",
-      "sourceRef": "Wikidata Q838588 P580"
+      "sourceRef": "Wikidata Q478360 P580"
+    },
+    {
+      "id": "Q486844",
+      "label": "MythBusters",
+      "sub": "Series · USA",
+      "value": 2003,
+      "display": "2003",
+      "sourceRef": "Wikidata Q486844 P580"
     },
     {
       "id": "Q4525",
@@ -377,20 +455,12 @@
       "sourceRef": "Wikidata Q189267 P580"
     },
     {
-      "id": "Q131758",
-      "label": "Desperate Housewives",
-      "sub": "Comedy · USA",
+      "id": "Q192259",
+      "label": "CSI: NY",
+      "sub": "Crime · USA",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q131758 P580"
-    },
-    {
-      "id": "Q2668662",
-      "label": "Father of the Pride",
-      "sub": "Comedy · USA",
-      "value": 2004,
-      "display": "2004",
-      "sourceRef": "Wikidata Q2668662 P580"
+      "sourceRef": "Wikidata Q192259 P580"
     },
     {
       "id": "Q23558",
@@ -407,30 +477,6 @@
       "value": 2004,
       "display": "2004",
       "sourceRef": "Wikidata Q23567 P580"
-    },
-    {
-      "id": "Q938985",
-      "label": "Peppa Pig",
-      "sub": "Comedy · United Kingdom",
-      "value": 2004,
-      "display": "2004",
-      "sourceRef": "Wikidata Q938985 P580"
-    },
-    {
-      "id": "Q77522",
-      "label": "Winx Club",
-      "sub": "Fantasy · Italy / USA",
-      "value": 2004,
-      "display": "2004",
-      "sourceRef": "Wikidata Q77522 P580"
-    },
-    {
-      "id": "Q210311",
-      "label": "American Dad!",
-      "sub": "Comedy · USA",
-      "value": 2005,
-      "display": "2005",
-      "sourceRef": "Wikidata Q210311 P580"
     },
     {
       "id": "Q207803",
@@ -475,7 +521,7 @@
     {
       "id": "Q130585",
       "label": "Supernatural",
-      "sub": "Fantasy · Canada / USA",
+      "sub": "Fantasy · USA",
       "value": 2005,
       "display": "2005",
       "sourceRef": "Wikidata Q130585 P580"
@@ -513,20 +559,12 @@
       "sourceRef": "Wikidata Q199853 P580"
     },
     {
-      "id": "Q217679",
-      "label": "Phineas and Ferb",
-      "sub": "Sci-Fi",
+      "id": "Q223977",
+      "label": "Mad Men",
+      "sub": "Drama · USA",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q217679 P580"
-    },
-    {
-      "id": "Q477959",
-      "label": "Shaun the Sheep",
-      "sub": "Comedy · United Kingdom",
-      "value": 2007,
-      "display": "2007",
-      "sourceRef": "Wikidata Q477959 P580"
+      "sourceRef": "Wikidata Q223977 P580"
     },
     {
       "id": "Q8539",
@@ -553,9 +591,17 @@
       "sourceRef": "Wikidata Q1079 P580"
     },
     {
+      "id": "Q3815",
+      "label": "Fringe",
+      "sub": "Sci-Fi · USA",
+      "value": 2008,
+      "display": "2008",
+      "sourceRef": "Wikidata Q3815 P580"
+    },
+    {
       "id": "Q1176076",
       "label": "Merlin",
-      "sub": "Fantasy · United Kingdom",
+      "sub": "Fantasy · UK",
       "value": 2008,
       "display": "2008",
       "sourceRef": "Wikidata Q1176076 P580"
@@ -569,20 +615,20 @@
       "sourceRef": "Wikidata Q204228 P580"
     },
     {
-      "id": "Q323335",
-      "label": "The Penguins of Madagascar",
-      "sub": "Comedy · USA",
+      "id": "Q186219",
+      "label": "True Blood",
+      "sub": "Fantasy · USA",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q323335 P580"
+      "sourceRef": "Wikidata Q186219 P580"
     },
     {
-      "id": "Q16494556",
-      "label": "As Aventuras de Gui & Estopa",
-      "sub": "Comedy · Brazil",
+      "id": "Q482653",
+      "label": "Boys Over Flowers",
+      "sub": "Comedy · South Korea",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q16494556 P580"
+      "sourceRef": "Wikidata Q482653 P580"
     },
     {
       "id": "Q386880",
@@ -601,14 +647,6 @@
       "sourceRef": "Wikidata Q152178 P580"
     },
     {
-      "id": "Q2667119",
-      "label": "Masha and the Bear",
-      "sub": "Animation · Russia",
-      "value": 2009,
-      "display": "2009",
-      "sourceRef": "Wikidata Q2667119 P580"
-    },
-    {
       "id": "Q16756",
       "label": "Modern Family",
       "sub": "Comedy · USA",
@@ -625,28 +663,12 @@
       "sourceRef": "Wikidata Q28537 P580"
     },
     {
-      "id": "Q53093",
-      "label": "Adventure Time",
-      "sub": "Fantasy · USA",
-      "value": 2010,
-      "display": "2010",
-      "sourceRef": "Wikidata Q53093 P580"
-    },
-    {
       "id": "Q83071",
       "label": "Downton Abbey",
-      "sub": "Historical · United Kingdom",
+      "sub": "Historical · UK",
       "value": 2010,
       "display": "2010",
       "sourceRef": "Wikidata Q83071 P580"
-    },
-    {
-      "id": "Q5415",
-      "label": "My Little Pony: Friendship Is Magic",
-      "sub": "Fantasy · Canada / USA",
-      "value": 2010,
-      "display": "2010",
-      "sourceRef": "Wikidata Q5415 P580"
     },
     {
       "id": "Q32450",
@@ -657,17 +679,9 @@
       "sourceRef": "Wikidata Q32450 P580"
     },
     {
-      "id": "Q82617",
-      "label": "Regular Show",
-      "sub": "Sci-Fi · USA",
-      "value": 2010,
-      "display": "2010",
-      "sourceRef": "Wikidata Q82617 P580"
-    },
-    {
       "id": "Q192837",
       "label": "Sherlock",
-      "sub": "Crime · United Kingdom",
+      "sub": "Crime · UK",
       "value": 2010,
       "display": "2010",
       "sourceRef": "Wikidata Q192837 P580"
@@ -691,7 +705,7 @@
     {
       "id": "Q558112",
       "label": "Black Mirror",
-      "sub": "Sci-Fi · United Kingdom",
+      "sub": "Sci-Fi · UK",
       "value": 2011,
       "display": "2011",
       "sourceRef": "Wikidata Q558112 P580"
@@ -705,12 +719,12 @@
       "sourceRef": "Wikidata Q23572 P580"
     },
     {
-      "id": "Q176615",
-      "label": "Magnificent Century",
-      "sub": "Historical · Turkey",
+      "id": "Q23673",
+      "label": "Once Upon a Time",
+      "sub": "Fantasy · USA",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q176615 P580"
+      "sourceRef": "Wikidata Q23673 P580"
     },
     {
       "id": "Q370185",
@@ -721,12 +735,12 @@
       "sourceRef": "Wikidata Q370185 P580"
     },
     {
-      "id": "Q906186",
-      "label": "The Amazing World of Gumball",
-      "sub": "Comedy · USA / United Kingdom",
+      "id": "Q836393",
+      "label": "Teen Wolf",
+      "sub": "Fantasy · USA",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q906186 P580"
+      "sourceRef": "Wikidata Q836393 P580"
     },
     {
       "id": "Q552314",
@@ -735,14 +749,6 @@
       "value": 2012,
       "display": "2012",
       "sourceRef": "Wikidata Q552314 P580"
-    },
-    {
-      "id": "Q550555",
-      "label": "Gravity Falls",
-      "sub": "Fantasy · USA",
-      "value": 2012,
-      "display": "2012",
-      "sourceRef": "Wikidata Q550555 P580"
     },
     {
       "id": "Q13417244",
@@ -761,44 +767,28 @@
       "sourceRef": "Wikidata Q8172269 P580"
     },
     {
-      "id": "Q15106029",
-      "label": "Paw Patrol",
-      "sub": "Comedy · Canada",
-      "value": 2013,
-      "display": "2013",
-      "sourceRef": "Wikidata Q15106029 P580"
-    },
-    {
       "id": "Q14944179",
       "label": "Peaky Blinders",
-      "sub": "Crime · United Kingdom",
+      "sub": "Crime · UK",
       "value": 2013,
       "display": "2013",
       "sourceRef": "Wikidata Q14944179 P580"
     },
     {
-      "id": "Q15659308",
-      "label": "Rick and Morty",
-      "sub": "Comedy · USA",
-      "value": 2013,
-      "display": "2013",
-      "sourceRef": "Wikidata Q15659308 P580"
-    },
-    {
-      "id": "Q7615342",
-      "label": "Steven Universe",
-      "sub": "Sci-Fi · USA",
-      "value": 2013,
-      "display": "2013",
-      "sourceRef": "Wikidata Q7615342 P580"
-    },
-    {
       "id": "Q2579463",
       "label": "Vikings",
-      "sub": "Historical · Canada / Ireland",
+      "sub": "Historical · Canada",
       "value": 2013,
       "display": "2013",
       "sourceRef": "Wikidata Q2579463 P580"
+    },
+    {
+      "id": "Q13098946",
+      "label": "The 100",
+      "sub": "Sci-Fi · USA",
+      "value": 2014,
+      "display": "2014",
+      "sourceRef": "Wikidata Q13098946 P580"
     },
     {
       "id": "Q15711398",
@@ -809,12 +799,44 @@
       "sourceRef": "Wikidata Q15711398 P580"
     },
     {
+      "id": "Q7847400",
+      "label": "True Detective",
+      "sub": "Crime · USA",
+      "value": 2014,
+      "display": "2014",
+      "sourceRef": "Wikidata Q7847400 P580"
+    },
+    {
       "id": "Q14925221",
       "label": "Better Call Saul",
       "sub": "Crime · USA",
       "value": 2015,
       "display": "2015",
       "sourceRef": "Wikidata Q14925221 P580"
+    },
+    {
+      "id": "Q16977365",
+      "label": "Daredevil",
+      "sub": "Superhero · USA",
+      "value": 2015,
+      "display": "2015",
+      "sourceRef": "Wikidata Q16977365 P580"
+    },
+    {
+      "id": "Q18844729",
+      "label": "Mr. Robot",
+      "sub": "Thriller · USA",
+      "value": 2015,
+      "display": "2015",
+      "sourceRef": "Wikidata Q18844729 P580"
+    },
+    {
+      "id": "Q20642206",
+      "label": "Narcos",
+      "sub": "Crime · USA",
+      "value": 2015,
+      "display": "2015",
+      "sourceRef": "Wikidata Q20642206 P580"
     },
     {
       "id": "Q21546165",
@@ -851,18 +873,10 @@
     {
       "id": "Q20707362",
       "label": "The Crown",
-      "sub": "Historical · USA / United Kingdom",
+      "sub": "Historical · USA / UK",
       "value": 2016,
       "display": "2016",
       "sourceRef": "Wikidata Q20707362 P580"
-    },
-    {
-      "id": "Q20642692",
-      "label": "The Loud House",
-      "sub": "Comedy · USA",
-      "value": 2016,
-      "display": "2016",
-      "sourceRef": "Wikidata Q20642692 P580"
     },
     {
       "id": "Q17572811",
@@ -873,6 +887,14 @@
       "sourceRef": "Wikidata Q17572811 P580"
     },
     {
+      "id": "Q18464203",
+      "label": "13 Reasons Why",
+      "sub": "Thriller · USA",
+      "value": 2017,
+      "display": "2017",
+      "sourceRef": "Wikidata Q18464203 P580"
+    },
+    {
       "id": "Q29647346",
       "label": "Money Heist",
       "sub": "Crime · Spain",
@@ -881,17 +903,25 @@
       "sourceRef": "Wikidata Q29647346 P580"
     },
     {
-      "id": "Q39071378",
-      "label": "Bluey",
-      "sub": "Action · Australia",
-      "value": 2018,
-      "display": "2018",
-      "sourceRef": "Wikidata Q39071378 P580"
+      "id": "Q23001951",
+      "label": "Riverdale",
+      "sub": "Drama · USA",
+      "value": 2017,
+      "display": "2017",
+      "sourceRef": "Wikidata Q23001951 P580"
+    },
+    {
+      "id": "Q30014613",
+      "label": "Young Sheldon",
+      "sub": "Comedy · USA",
+      "value": 2017,
+      "display": "2017",
+      "sourceRef": "Wikidata Q30014613 P580"
     },
     {
       "id": "Q48741246",
       "label": "Chernobyl",
-      "sub": "Historical · USA / United Kingdom",
+      "sub": "Historical · USA / UK",
       "value": 2019,
       "display": "2019",
       "sourceRef": "Wikidata Q48741246 P580"
@@ -905,12 +935,36 @@
       "sourceRef": "Wikidata Q65258113 P580"
     },
     {
+      "id": "Q72100361",
+      "label": "Enfermeras",
+      "sub": "Medical Drama · Colombia",
+      "value": 2019,
+      "display": "2019",
+      "sourceRef": "Wikidata Q72100361 P580"
+    },
+    {
+      "id": "Q56275505",
+      "label": "Euphoria",
+      "sub": "Drama · USA",
+      "value": 2019,
+      "display": "2019",
+      "sourceRef": "Wikidata Q56275505 P580"
+    },
+    {
       "id": "Q55632932",
       "label": "Sex Education",
-      "sub": "Comedy · United Kingdom",
+      "sub": "Comedy · UK",
       "value": 2019,
       "display": "2019",
       "sourceRef": "Wikidata Q55632932 P580"
+    },
+    {
+      "id": "Q48796994",
+      "label": "The Boys",
+      "sub": "Sci-Fi · USA",
+      "value": 2019,
+      "display": "2019",
+      "sourceRef": "Wikidata Q48796994 P580"
     },
     {
       "id": "Q56876444",
@@ -921,12 +975,28 @@
       "sourceRef": "Wikidata Q56876444 P580"
     },
     {
+      "id": "Q47500433",
+      "label": "The Witcher",
+      "sub": "Fantasy · USA",
+      "value": 2019,
+      "display": "2019",
+      "sourceRef": "Wikidata Q47500433 P580"
+    },
+    {
       "id": "Q79997183",
       "label": "It's Okay to Not Be Okay",
       "sub": "Drama · South Korea",
       "value": 2020,
       "display": "2020",
       "sourceRef": "Wikidata Q79997183 P580"
+    },
+    {
+      "id": "Q100605045",
+      "label": "Mr. Queen",
+      "sub": "Fantasy · South Korea",
+      "value": 2020,
+      "display": "2020",
+      "sourceRef": "Wikidata Q100605045 P580"
     },
     {
       "id": "Q85987403",
@@ -937,20 +1007,20 @@
       "sourceRef": "Wikidata Q85987403 P580"
     },
     {
+      "id": "Q85808226",
+      "label": "The Queen's Gambit",
+      "sub": "Drama · USA",
+      "value": 2020,
+      "display": "2020",
+      "sourceRef": "Wikidata Q85808226 P580"
+    },
+    {
       "id": "Q65272745",
       "label": "True Beauty",
       "sub": "Comedy · South Korea",
       "value": 2020,
       "display": "2020",
       "sourceRef": "Wikidata Q65272745 P580"
-    },
-    {
-      "id": "Q104750296",
-      "label": "Go, Dog. Go!",
-      "sub": "Comedy · Canada / USA",
-      "value": 2021,
-      "display": "2021",
-      "sourceRef": "Wikidata Q104750296 P580"
     },
     {
       "id": "Q64349029",
@@ -967,6 +1037,14 @@
       "value": 2021,
       "display": "2021",
       "sourceRef": "Wikidata Q106582931 P580"
+    },
+    {
+      "id": "Q101252455",
+      "label": "Vincenzo",
+      "sub": "Crime · South Korea",
+      "value": 2021,
+      "display": "2021",
+      "sourceRef": "Wikidata Q101252455 P580"
     },
     {
       "id": "Q65980217",
@@ -991,14 +1069,6 @@
       "value": 2022,
       "display": "2022",
       "sourceRef": "Wikidata Q105553568 P580"
-    },
-    {
-      "id": "Q116957085",
-      "label": "Terra e paixão",
-      "sub": "Series · Brazil",
-      "value": 2023,
-      "display": "2023",
-      "sourceRef": "Wikidata Q116957085 P580"
     },
     {
       "id": "Q87131973",
