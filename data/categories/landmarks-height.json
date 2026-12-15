@@ -13,21 +13,21 @@
     "allowEqual": false,
     "minGapPct": 3
   },
-  "sourceNote": "Height in metres — Wikidata P2048 via QLever (unit-converted; sources must agree within max(1%, 2 m)); country names from REST Countries. Retrieved 2026-12-15.",
+  "sourceNote": "Height in metres — Wikidata P2048 via QLever (unit-converted): architectural height first, else the unqualified value; antenna/tip only when nothing else exists; sources must agree within max(1%, 2 m); statues with unclear statue/pedestal heights excluded; country names from REST Countries. Retrieved 2026-12-15.",
   "sources": [
     {
       "name": "QLever Wikidata SPARQL: landmark heights (P2048) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T16:55:31Z",
-      "bytes": 235856,
-      "sha256": "bcecbbc94bd520ea728a9783739c3386db6dba03e693624cb28c62cbcc0a6815",
+      "retrievedAt": "2026-12-15T18:43:49Z",
+      "bytes": 242785,
+      "sha256": "8814363a21c378da3692c397e64dd5681aaaabe2be731dc978e4655f5b6c62f2",
       "rawFile": "data/raw/qlever-landmarks-height.json",
-      "querySha256": "a7c8247216d648e90d24a379fb42986cfcf4d66f25c58f8e330c39ea6eeefd42"
+      "querySha256": "8cf78f727ce967f63f34aac7351b852310a708186b39174a237831bbce500ccf"
     },
     {
       "name": "REST Countries v3.1 source file (official GitLab repository)",
       "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
-      "retrievedAt": "2026-12-15T16:55:28Z",
+      "retrievedAt": "2026-12-15T18:43:44Z",
       "bytes": 1475287,
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "rawFile": "data/raw/rest-countries-v3.1.json"
@@ -35,15 +35,24 @@
     {
       "name": "QLever Wikidata SPARQL: landmark countries P17 (batch 1, 140 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T16:55:32Z",
-      "bytes": 33788,
-      "sha256": "143b3bb6432e7472bf191c5dfd389a4a0fdd319c1f417f52926756e51087e4fc",
+      "retrievedAt": "2026-12-15T18:43:51Z",
+      "bytes": 33789,
+      "sha256": "c1b246dd69b3beca1de4582376c9889c051dcf49d82f3687ad8af557ffbecdec",
       "rawFile": "data/raw/qlever-landmark-countries-1.json",
-      "querySha256": "4153fbf5f485abc0df297cc8bc09fb3f74f8eb741eb782564f6029fb5d72787b"
+      "querySha256": "88e833a92df4a096abf9facc35e523f752211d464c85565df3d1c8ab926db646"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: landmark classes (P31) (batch 1, 140 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T18:43:50Z",
+      "bytes": 21168,
+      "sha256": "2023584b13d864c46281dd67cc151b5a86ffcb090a57e47981c391d4a4177b7e",
+      "rawFile": "data/raw/qlever-landmark-types-1.json",
+      "querySha256": "ec5c4a62b9d4884c2f4253d0b4eccfcdc141343d2b689ac0608ef18f12cf6cd4"
     }
   ],
-  "generatedAt": "2026-12-15T16:55:14Z",
-  "generator": "scripts/fetch_group2_history_science.py v1.0.0",
+  "generatedAt": "2026-12-15T18:43:32Z",
+  "generator": "scripts/fetch_group2_history_science.py v1.2.0",
   "itemCount": 120,
   "items": [
     {
@@ -53,14 +62,6 @@
       "value": 20,
       "display": "20 m",
       "sourceRef": "Wikidata Q130958 P2048"
-    },
-    {
-      "id": "Q151374",
-      "label": "Olympiastadion",
-      "sub": "Germany",
-      "value": 21,
-      "display": "21 m",
-      "sourceRef": "Wikidata Q151374 P2048"
     },
     {
       "id": "Q2943",
@@ -231,12 +232,12 @@
       "sourceRef": "Wikidata Q99309 P2048"
     },
     {
-      "id": "Q9202",
-      "label": "Statue of Liberty",
-      "sub": "United States",
-      "value": 46,
-      "display": "46 m",
-      "sourceRef": "Wikidata Q9202 P2048"
+      "id": "Q1140026",
+      "label": "Azadi Tower",
+      "sub": "Iran",
+      "value": 45,
+      "display": "45 m",
+      "sourceRef": "Wikidata Q1140026 P2048"
     },
     {
       "id": "Q47721",
@@ -301,14 +302,6 @@
       "value": 50,
       "display": "50 m",
       "sourceRef": "Wikidata Q183529 P2048"
-    },
-    {
-      "id": "Q43282",
-      "label": "Alexander Nevsky Cathedral",
-      "sub": "Bulgaria",
-      "value": 53,
-      "display": "53 m",
-      "sourceRef": "Wikidata Q43282 P2048"
     },
     {
       "id": "Q643098",
@@ -439,14 +432,6 @@
       "sourceRef": "Wikidata Q2981 P2048"
     },
     {
-      "id": "Q205131",
-      "label": "Leshan Giant Buddha",
-      "sub": "China",
-      "value": 71,
-      "display": "71 m",
-      "sourceRef": "Wikidata Q205131 P2048"
-    },
-    {
       "id": "Q187635",
       "label": "Qutb Minar",
       "sub": "India",
@@ -463,14 +448,6 @@
       "sourceRef": "Wikidata Q9141 P2048"
     },
     {
-      "id": "Q186282",
-      "label": "Santa Maria Maggiore",
-      "sub": "Italy",
-      "value": 75,
-      "display": "75 m",
-      "sourceRef": "Wikidata Q186282 P2048"
-    },
-    {
       "id": "Q205136",
       "label": "Santiago de Compostela Cathedral",
       "sub": "Spain",
@@ -485,6 +462,14 @@
       "value": 76,
       "display": "76 m",
       "sourceRef": "Wikidata Q193193 P2048"
+    },
+    {
+      "id": "Q330385",
+      "label": "Church of Saint Sava",
+      "sub": "Serbia",
+      "value": 77,
+      "display": "77 m",
+      "sourceRef": "Wikidata Q330385 P2048"
     },
     {
       "id": "Q206823",
@@ -743,6 +728,14 @@
       "sourceRef": "Wikidata Q4176 P2048"
     },
     {
+      "id": "Q815584",
+      "label": "Basilica of Our Lady of Peace of Yamoussoukro",
+      "sub": "Ivory Coast",
+      "value": 158,
+      "display": "158 m",
+      "sourceRef": "Wikidata Q815584 P2048"
+    },
+    {
       "id": "Q169420",
       "label": "Edifício Altino Arantes",
       "sub": "Brazil",
@@ -815,6 +808,14 @@
       "sourceRef": "Wikidata Q1030463 P2048"
     },
     {
+      "id": "Q323767",
+      "label": "Montparnasse Tower",
+      "sub": "France",
+      "value": 209,
+      "display": "209 m",
+      "sourceRef": "Wikidata Q323767 P2048"
+    },
+    {
       "id": "Q171857",
       "label": "Agra Fort",
       "sub": "India",
@@ -871,6 +872,14 @@
       "sourceRef": "Wikidata Q62939 P2048"
     },
     {
+      "id": "Q29272",
+      "label": "Ryugyong Hotel",
+      "sub": "North Korea",
+      "value": 323,
+      "display": "323 m",
+      "sourceRef": "Wikidata Q29272 P2048"
+    },
+    {
       "id": "Q183536",
       "label": "Tokyo Tower",
       "sub": "Japan",
@@ -890,8 +899,8 @@
       "id": "Q80813",
       "label": "Jin Mao Tower",
       "sub": "China",
-      "value": 421,
-      "display": "421 m",
+      "value": 420,
+      "display": "420 m",
       "sourceRef": "Wikidata Q80813 P2048"
     },
     {
@@ -943,14 +952,6 @@
       "sourceRef": "Wikidata Q80852 P2048"
     },
     {
-      "id": "Q83101",
-      "label": "Taipei 101",
-      "sub": "Taiwan",
-      "value": 508,
-      "display": "508 m",
-      "sourceRef": "Wikidata Q83101 P2048"
-    },
-    {
       "id": "Q181324",
       "label": "Ostankino Tower",
       "sub": "Russia",
@@ -965,6 +966,14 @@
       "value": 541,
       "display": "541 m",
       "sourceRef": "Wikidata Q11245 P2048"
+    },
+    {
+      "id": "Q134883",
+      "label": "CN Tower",
+      "sub": "Canada",
+      "value": 553,
+      "display": "553 m",
+      "sourceRef": "Wikidata Q134883 P2048"
     },
     {
       "id": "Q168400",

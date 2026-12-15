@@ -13,21 +13,21 @@
     "allowEqual": false,
     "minGapAbs": 1
   },
-  "sourceNote": "Year completed — Wikidata P1619 (official opening) or P571 (inception) via QLever; only exact years (time precision ≥ 9), no decade or century estimates. Retrieved 2026-12-15.",
+  "sourceNote": "Year completed — Wikidata P1619 (official opening) or P571 (inception) via QLever; with several openings the first one is used, and an opening more than 50 years after the inception counts as a later reopening (P571 used); only exact years (time precision ≥ 9), no decade or century estimates. Retrieved 2026-12-15.",
   "sources": [
     {
       "name": "QLever Wikidata SPARQL: landmark opening / inception dates (P1619, P571) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T16:55:35Z",
-      "bytes": 1783352,
-      "sha256": "e6bde2cbd08004885c9b07f7f1d3b62e33f803f2ffa34eb124970b1b716d08fe",
+      "retrievedAt": "2026-12-15T18:43:56Z",
+      "bytes": 1783356,
+      "sha256": "58d8a27d0ab5ad2fad50c193b61cfb691a82d2b327a09a39b17d50f01d4abba7",
       "rawFile": "data/raw/qlever-landmarks-built.json",
       "querySha256": "8ebd96a21a74cefee13c8693deb52ea49a04b951ee787437eef430754e32f677"
     },
     {
       "name": "REST Countries v3.1 source file (official GitLab repository)",
       "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
-      "retrievedAt": "2026-12-15T16:55:28Z",
+      "retrievedAt": "2026-12-15T18:43:44Z",
       "bytes": 1475287,
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "rawFile": "data/raw/rest-countries-v3.1.json"
@@ -35,24 +35,78 @@
     {
       "name": "QLever Wikidata SPARQL: landmark countries P17 (batch 1, 140 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T16:55:32Z",
-      "bytes": 33788,
-      "sha256": "143b3bb6432e7472bf191c5dfd389a4a0fdd319c1f417f52926756e51087e4fc",
+      "retrievedAt": "2026-12-15T18:43:51Z",
+      "bytes": 33789,
+      "sha256": "c1b246dd69b3beca1de4582376c9889c051dcf49d82f3687ad8af557ffbecdec",
       "rawFile": "data/raw/qlever-landmark-countries-1.json",
-      "querySha256": "4153fbf5f485abc0df297cc8bc09fb3f74f8eb741eb782564f6029fb5d72787b"
+      "querySha256": "88e833a92df4a096abf9facc35e523f752211d464c85565df3d1c8ab926db646"
     },
     {
-      "name": "QLever Wikidata SPARQL: landmark countries P17 (batch 2, 97 items)",
+      "name": "QLever Wikidata SPARQL: landmark countries P17 (batch 2, 98 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T16:55:35Z",
-      "bytes": 23865,
-      "sha256": "2a13b57cd0d7443ab7ea7fcfc2bff5242e1a0f9bf563abb0e8233b8850b3eee9",
+      "retrievedAt": "2026-12-15T18:43:57Z",
+      "bytes": 24108,
+      "sha256": "28c16151cacc6251053a48944c2ed69aadc9e628554c1b12f53dae0e639115b1",
       "rawFile": "data/raw/qlever-landmark-countries-2.json",
-      "querySha256": "74c83bc2b9fcfc98b0405297476f39c1c69e28bb820ce180392aeb96b4210316"
+      "querySha256": "b4cffa361ffd2ddd071f56b0f17d3694840ebc7be4902faae956861bf7680f2b"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: landmark countries P17 (batch 3, 44 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T18:43:58Z",
+      "bytes": 10674,
+      "sha256": "b9ad62d7fd5c8b3d036a8170a399ab2617ed7c08bd06eced4639d9db3f7d4e86",
+      "rawFile": "data/raw/qlever-landmark-countries-3.json",
+      "querySha256": "9a735bf6097ba10ff2d62e7bc3f043c4aad647975a48592dbf6e13573b1a41eb"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: landmark countries P17 (batch 4, 27 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T18:43:59Z",
+      "bytes": 6615,
+      "sha256": "6b30c6ca3e47e6193e5667531348c4278abe8f0e7b7de2284c907fc7e167faaf",
+      "rawFile": "data/raw/qlever-landmark-countries-4.json",
+      "querySha256": "554e9eed4fb8782a9a0a0032c2d91af0c3235ba0d4c776b68af53a30cca31d3f"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: landmark classes (P31) (batch 1, 140 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T18:43:50Z",
+      "bytes": 21168,
+      "sha256": "2023584b13d864c46281dd67cc151b5a86ffcb090a57e47981c391d4a4177b7e",
+      "rawFile": "data/raw/qlever-landmark-types-1.json",
+      "querySha256": "ec5c4a62b9d4884c2f4253d0b4eccfcdc141343d2b689ac0608ef18f12cf6cd4"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: landmark classes (P31) (batch 2, 98 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T18:43:56Z",
+      "bytes": 15800,
+      "sha256": "b8650f0e49dadeada8e3930b75c6b380348fa537d2fe8ca561130fa5ef0b3472",
+      "rawFile": "data/raw/qlever-landmark-types-2.json",
+      "querySha256": "5109840634f7d848ffb58caf81c5c079924130341a2722603a609856ec5f1eb4"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: landmark classes (P31) (batch 3, 44 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T18:43:58Z",
+      "bytes": 7226,
+      "sha256": "7893e862602b488276a4806d776e05544f9d56c9d21670222e853fb6a832f7ab",
+      "rawFile": "data/raw/qlever-landmark-types-3.json",
+      "querySha256": "4e5a7fe6eb2ccd11d11fa195a686d0ab39e3a0e9d5bf188190e752b5964937f4"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: landmark classes (P31) (batch 4, 27 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T18:43:59Z",
+      "bytes": 4352,
+      "sha256": "fb2c6eca965496f3d234032592515077a85cb13fb71dbbaa3108fe8b88c9860b",
+      "rawFile": "data/raw/qlever-landmark-types-4.json",
+      "querySha256": "ad65e2000a5cbc13e81ea324ca3bfe14dc4a26416db140981f011e85e1839ff8"
     }
   ],
-  "generatedAt": "2026-12-15T16:55:14Z",
-  "generator": "scripts/fetch_group2_history_science.py v1.0.0",
+  "generatedAt": "2026-12-15T18:43:32Z",
+  "generator": "scripts/fetch_group2_history_science.py v1.2.0",
   "itemCount": 120,
   "items": [
     {
@@ -64,12 +118,12 @@
       "sourceRef": "Wikidata Q37200 P571"
     },
     {
-      "id": "Q131301",
-      "label": "Homs",
-      "sub": "Syria",
-      "value": -2000,
-      "display": "2000 BCE",
-      "sourceRef": "Wikidata Q131301 P571"
+      "id": "Q522862",
+      "label": "Karnak Temple Complex",
+      "sub": "Egypt",
+      "value": -1900,
+      "display": "1900 BCE",
+      "sourceRef": "Wikidata Q522862 P571"
     },
     {
       "id": "Q134140",
@@ -128,20 +182,20 @@
       "sourceRef": "Wikidata Q10285 P1619"
     },
     {
-      "id": "Q57357",
-      "label": "Hadrian's Wall",
-      "sub": "United Kingdom",
-      "value": 122,
-      "display": "122",
-      "sourceRef": "Wikidata Q57357 P571"
-    },
-    {
       "id": "Q187702",
       "label": "Church of the Holy Sepulchre",
       "sub": "Israel / Palestine",
       "value": 335,
       "display": "335",
       "sourceRef": "Wikidata Q187702 P571"
+    },
+    {
+      "id": "Q191763",
+      "label": "Itsukushima Shrine",
+      "sub": "Japan",
+      "value": 593,
+      "display": "593",
+      "sourceRef": "Wikidata Q191763 P571"
     },
     {
       "id": "Q486080",
@@ -192,6 +246,22 @@
       "sourceRef": "Wikidata Q221716 P571"
     },
     {
+      "id": "Q172988",
+      "label": "St Mark's Basilica",
+      "sub": "Italy",
+      "value": 828,
+      "display": "828",
+      "sourceRef": "Wikidata Q172988 P571"
+    },
+    {
+      "id": "Q47721",
+      "label": "Prambanan",
+      "sub": "Indonesia",
+      "value": 850,
+      "display": "850",
+      "sourceRef": "Wikidata Q47721 P571"
+    },
+    {
       "id": "Q1143049",
       "label": "Château de Montsoreau",
       "sub": "France",
@@ -206,6 +276,14 @@
       "value": 1031,
       "display": "1031",
       "sourceRef": "Wikidata Q177549 P571"
+    },
+    {
+      "id": "Q242711",
+      "label": "Kyiv Pechersk Lavra",
+      "sub": "Ukraine",
+      "value": 1051,
+      "display": "1051",
+      "sourceRef": "Wikidata Q242711 P571"
     },
     {
       "id": "Q62378",
@@ -224,6 +302,38 @@
       "sourceRef": "Wikidata Q42646 P571"
     },
     {
+      "id": "Q180274",
+      "label": "Chartres Cathedral",
+      "sub": "France",
+      "value": 1145,
+      "display": "1145",
+      "sourceRef": "Wikidata Q180274 P571"
+    },
+    {
+      "id": "Q2981",
+      "label": "Notre-Dame de Paris",
+      "sub": "France",
+      "value": 1163,
+      "display": "1163",
+      "sourceRef": "Wikidata Q2981 P571"
+    },
+    {
+      "id": "Q39054",
+      "label": "Leaning Tower of Pisa",
+      "sub": "Italy",
+      "value": 1173,
+      "display": "1173",
+      "sourceRef": "Wikidata Q39054 P571"
+    },
+    {
+      "id": "Q192981",
+      "label": "Minaret of Jam",
+      "sub": "Afghanistan",
+      "value": 1194,
+      "display": "1194",
+      "sourceRef": "Wikidata Q192981 P571"
+    },
+    {
       "id": "Q47476",
       "label": "Alhambra",
       "sub": "Spain",
@@ -232,12 +342,20 @@
       "sourceRef": "Wikidata Q47476 P571"
     },
     {
-      "id": "Q12996",
-      "label": "Ostend",
-      "sub": "Belgium",
-      "value": 1265,
-      "display": "1265",
-      "sourceRef": "Wikidata Q12996 P571"
+      "id": "Q4176",
+      "label": "Cologne Cathedral",
+      "sub": "Germany",
+      "value": 1248,
+      "display": "1248",
+      "sourceRef": "Wikidata Q4176 P571"
+    },
+    {
+      "id": "Q191739",
+      "label": "Florence Cathedral",
+      "sub": "Italy",
+      "value": 1296,
+      "display": "1296",
+      "sourceRef": "Wikidata Q191739 P571"
     },
     {
       "id": "Q62408",
@@ -256,30 +374,6 @@
       "sourceRef": "Wikidata Q188754 P571"
     },
     {
-      "id": "Q2211",
-      "label": "Malmö",
-      "sub": "Sweden",
-      "value": 1353,
-      "display": "1353",
-      "sourceRef": "Wikidata Q2211 P571"
-    },
-    {
-      "id": "Q39054",
-      "label": "Leaning Tower of Pisa",
-      "sub": "Italy",
-      "value": 1373,
-      "display": "1373",
-      "sourceRef": "Wikidata Q39054 P1619"
-    },
-    {
-      "id": "Q151510",
-      "label": "Heidelberg University",
-      "sub": "Germany",
-      "value": 1386,
-      "display": "1386",
-      "sourceRef": "Wikidata Q151510 P571"
-    },
-    {
       "id": "Q18068",
       "label": "Milan Cathedral",
       "sub": "Italy",
@@ -288,20 +382,12 @@
       "sourceRef": "Wikidata Q18068 P571"
     },
     {
-      "id": "Q164055",
-      "label": "Tiananmen Square",
+      "id": "Q80290",
+      "label": "Forbidden City",
       "sub": "China",
-      "value": 1417,
-      "display": "1417",
-      "sourceRef": "Wikidata Q164055 P571"
-    },
-    {
-      "id": "Q133274",
-      "label": "Kremlin",
-      "sub": "Russia",
       "value": 1420,
       "display": "1420",
-      "sourceRef": "Wikidata Q133274 P571"
+      "sourceRef": "Wikidata Q80290 P571"
     },
     {
       "id": "Q170495",
@@ -328,20 +414,12 @@
       "sourceRef": "Wikidata Q12512 P571"
     },
     {
-      "id": "Q81398",
-      "label": "Acapulco",
-      "sub": "Mexico",
-      "value": 1520,
-      "display": "1520",
-      "sourceRef": "Wikidata Q81398 P571"
-    },
-    {
-      "id": "Q105037",
-      "label": "Callao",
-      "sub": "Peru",
-      "value": 1537,
-      "display": "1537",
-      "sourceRef": "Wikidata Q105037 P571"
+      "id": "Q178643",
+      "label": "Süleymaniye Mosque",
+      "sub": "Turkey",
+      "value": 1550,
+      "display": "1550",
+      "sourceRef": "Wikidata Q178643 P571"
     },
     {
       "id": "Q129846",
@@ -350,6 +428,14 @@
       "value": 1555,
       "display": "1555",
       "sourceRef": "Wikidata Q129846 P571"
+    },
+    {
+      "id": "Q189648",
+      "label": "Humayun's tomb",
+      "sub": "India",
+      "value": 1560,
+      "display": "1560",
+      "sourceRef": "Wikidata Q189648 P571"
     },
     {
       "id": "Q28471",
@@ -368,12 +454,12 @@
       "sourceRef": "Wikidata Q171857 P571"
     },
     {
-      "id": "Q179046",
-      "label": "Fatehpur Sikri",
-      "sub": "India",
-      "value": 1569,
-      "display": "1569",
-      "sourceRef": "Wikidata Q179046 P571"
+      "id": "Q51252",
+      "label": "Uffizi Gallery",
+      "sub": "Italy",
+      "value": 1581,
+      "display": "1581",
+      "sourceRef": "Wikidata Q51252 P1619"
     },
     {
       "id": "Q180422",
@@ -392,6 +478,22 @@
       "sourceRef": "Wikidata Q80541 P1619"
     },
     {
+      "id": "Q131330",
+      "label": "Schönbrunn Palace",
+      "sub": "Austria",
+      "value": 1638,
+      "display": "1638",
+      "sourceRef": "Wikidata Q131330 P571"
+    },
+    {
+      "id": "Q45957",
+      "label": "Red Fort",
+      "sub": "India",
+      "value": 1648,
+      "display": "1648",
+      "sourceRef": "Wikidata Q45957 P1619"
+    },
+    {
       "id": "Q9141",
       "label": "Taj Mahal",
       "sub": "India",
@@ -408,28 +510,68 @@
       "sourceRef": "Wikidata Q2946 P571"
     },
     {
-      "id": "Q550",
-      "label": "avenue des Champs-Élysées",
-      "sub": "France",
-      "value": 1670,
-      "display": "1670",
-      "sourceRef": "Wikidata Q550 P571"
+      "id": "Q330872",
+      "label": "Badshahi Mosque",
+      "sub": "Pakistan",
+      "value": 1671,
+      "display": "1671",
+      "sourceRef": "Wikidata Q330872 P571"
     },
     {
-      "id": "Q6373",
-      "label": "British Museum",
+      "id": "Q173882",
+      "label": "St Paul's Cathedral",
       "sub": "United Kingdom",
-      "value": 1759,
-      "display": "1759",
-      "sourceRef": "Wikidata Q6373 P1619"
+      "value": 1675,
+      "display": "1675",
+      "sourceRef": "Wikidata Q173882 P571"
     },
     {
-      "id": "Q41599",
-      "label": "Świnoujście",
-      "sub": "Poland",
-      "value": 1765,
-      "display": "1765",
-      "sourceRef": "Wikidata Q41599 P571"
+      "id": "Q169101",
+      "label": "10 Downing Street",
+      "sub": "United Kingdom",
+      "value": 1684,
+      "display": "1684",
+      "sourceRef": "Wikidata Q169101 P571"
+    },
+    {
+      "id": "Q42182",
+      "label": "Buckingham Palace",
+      "sub": "United Kingdom",
+      "value": 1703,
+      "display": "1703",
+      "sourceRef": "Wikidata Q42182 P571"
+    },
+    {
+      "id": "Q188190",
+      "label": "Élysée Palace",
+      "sub": "France",
+      "value": 1722,
+      "display": "1722",
+      "sourceRef": "Wikidata Q188190 P1619"
+    },
+    {
+      "id": "Q191583",
+      "label": "Royal Swedish Academy of Sciences",
+      "sub": "Sweden",
+      "value": 1739,
+      "display": "1739",
+      "sourceRef": "Wikidata Q191583 P571"
+    },
+    {
+      "id": "Q185382",
+      "label": "Trevi Fountain",
+      "sub": "Italy",
+      "value": 1762,
+      "display": "1762",
+      "sourceRef": "Wikidata Q185382 P1619"
+    },
+    {
+      "id": "Q182147",
+      "label": "Winter Palace",
+      "sub": "Russia",
+      "value": 1762,
+      "display": "1762",
+      "sourceRef": "Wikidata Q182147 P1619"
     },
     {
       "id": "Q138908",
@@ -440,12 +582,12 @@
       "sourceRef": "Wikidata Q138908 P571"
     },
     {
-      "id": "Q15758",
-      "label": "Anapa",
-      "sub": "Russia",
-      "value": 1781,
-      "display": "1781",
-      "sourceRef": "Wikidata Q15758 P571"
+      "id": "Q5471",
+      "label": "La Scala",
+      "sub": "Italy",
+      "value": 1778,
+      "display": "1778",
+      "sourceRef": "Wikidata Q5471 P1619"
     },
     {
       "id": "Q82425",
@@ -454,14 +596,6 @@
       "value": 1791,
       "display": "1791",
       "sourceRef": "Wikidata Q82425 P1619"
-    },
-    {
-      "id": "Q19675",
-      "label": "Louvre Museum",
-      "sub": "France",
-      "value": 1793,
-      "display": "1793",
-      "sourceRef": "Wikidata Q19675 P1619"
     },
     {
       "id": "Q54109",
@@ -480,14 +614,6 @@
       "sourceRef": "Wikidata Q35525 P1619"
     },
     {
-      "id": "Q160112",
-      "label": "Museo del Prado",
-      "sub": "Spain",
-      "value": 1819,
-      "display": "1819",
-      "sourceRef": "Wikidata Q160112 P1619"
-    },
-    {
       "id": "Q64436",
       "label": "Arc de Triomphe",
       "sub": "France",
@@ -496,36 +622,12 @@
       "sourceRef": "Wikidata Q64436 P1619"
     },
     {
-      "id": "Q42182",
-      "label": "Buckingham Palace",
-      "sub": "United Kingdom",
-      "value": 1849,
-      "display": "1849",
-      "sourceRef": "Wikidata Q42182 P1619"
-    },
-    {
-      "id": "Q160409",
-      "label": "Central Park",
+      "id": "Q216344",
+      "label": "Arlington National Cemetery",
       "sub": "United States",
-      "value": 1856,
-      "display": "1856",
-      "sourceRef": "Wikidata Q160409 P571"
-    },
-    {
-      "id": "Q37819",
-      "label": "Auckland Grammar School",
-      "sub": "New Zealand",
-      "value": 1868,
-      "display": "1868",
-      "sourceRef": "Wikidata Q37819 P571"
-    },
-    {
-      "id": "Q477232",
-      "label": "Aktobe",
-      "sub": "Kazakhstan",
-      "value": 1869,
-      "display": "1869",
-      "sourceRef": "Wikidata Q477232 P571"
+      "value": 1864,
+      "display": "1864",
+      "sourceRef": "Wikidata Q216344 P1619"
     },
     {
       "id": "Q4152",
@@ -552,12 +654,12 @@
       "sourceRef": "Wikidata Q160236 P571"
     },
     {
-      "id": "Q4176",
-      "label": "Cologne Cathedral",
-      "sub": "Germany",
-      "value": 1880,
-      "display": "1880",
-      "sourceRef": "Wikidata Q4176 P1619"
+      "id": "Q187840",
+      "label": "Palais Garnier",
+      "sub": "France",
+      "value": 1875,
+      "display": "1875",
+      "sourceRef": "Wikidata Q187840 P1619"
     },
     {
       "id": "Q48435",
@@ -568,12 +670,20 @@
       "sourceRef": "Wikidata Q48435 P571"
     },
     {
-      "id": "Q45671",
-      "label": "Anfield",
-      "sub": "United Kingdom",
+      "id": "Q156238",
+      "label": "ExxonMobil",
+      "sub": "United States",
+      "value": 1882,
+      "display": "1882",
+      "sourceRef": "Wikidata Q156238 P571"
+    },
+    {
+      "id": "Q178114",
+      "label": "Washington Monument",
+      "sub": "United States",
       "value": 1885,
       "display": "1885",
-      "sourceRef": "Wikidata Q45671 P1619"
+      "sourceRef": "Wikidata Q178114 P1619"
     },
     {
       "id": "Q9202",
@@ -592,20 +702,36 @@
       "sourceRef": "Wikidata Q243 P1619"
     },
     {
-      "id": "Q199889",
-      "label": "Kumamoto",
-      "sub": "Japan",
-      "value": 1889,
-      "display": "1889",
-      "sourceRef": "Wikidata Q199889 P571"
+      "id": "Q182873",
+      "label": "Corinth Canal",
+      "sub": "Greece",
+      "value": 1893,
+      "display": "1893",
+      "sourceRef": "Wikidata Q182873 P1619"
     },
     {
-      "id": "Q83457",
-      "label": "Old Trafford",
+      "id": "Q151897",
+      "label": "Reichstag building",
+      "sub": "Germany",
+      "value": 1894,
+      "display": "1894",
+      "sourceRef": "Wikidata Q151897 P1619"
+    },
+    {
+      "id": "Q201219",
+      "label": "Egyptian Museum",
+      "sub": "Egypt",
+      "value": 1902,
+      "display": "1902",
+      "sourceRef": "Wikidata Q201219 P1619"
+    },
+    {
+      "id": "Q189022",
+      "label": "Imperial College London",
       "sub": "United Kingdom",
-      "value": 1910,
-      "display": "1910",
-      "sourceRef": "Wikidata Q83457 P1619"
+      "value": 1907,
+      "display": "1907",
+      "sourceRef": "Wikidata Q189022 P571"
     },
     {
       "id": "Q214619",
@@ -624,28 +750,20 @@
       "sourceRef": "Wikidata Q7350 P1619"
     },
     {
-      "id": "Q9694",
-      "label": "Amsterdam Schiphol Airport",
-      "sub": "Netherlands",
-      "value": 1916,
-      "display": "1916",
-      "sourceRef": "Wikidata Q9694 P1619"
-    },
-    {
-      "id": "Q26418",
-      "label": "Hakodate",
+      "id": "Q231140",
+      "label": "Hiroshima Peace Memorial",
       "sub": "Japan",
-      "value": 1922,
-      "display": "1922",
-      "sourceRef": "Wikidata Q26418 P571"
+      "value": 1915,
+      "display": "1915",
+      "sourceRef": "Wikidata Q231140 P1619"
     },
     {
-      "id": "Q80290",
-      "label": "Forbidden City",
-      "sub": "China",
-      "value": 1923,
-      "display": "1923",
-      "sourceRef": "Wikidata Q80290 P1619"
+      "id": "Q154037",
+      "label": "TotalEnergies",
+      "sub": "France",
+      "value": 1924,
+      "display": "1924",
+      "sourceRef": "Wikidata Q154037 P571"
     },
     {
       "id": "Q133566",
@@ -656,12 +774,20 @@
       "sourceRef": "Wikidata Q133566 P1619"
     },
     {
-      "id": "Q237",
-      "label": "Vatican City",
-      "sub": "Vatican City",
+      "id": "Q191684",
+      "label": "Palomar Observatory",
+      "sub": "United States",
+      "value": 1928,
+      "display": "1928",
+      "sourceRef": "Wikidata Q191684 P1619"
+    },
+    {
+      "id": "Q188740",
+      "label": "Museum of Modern Art",
+      "sub": "United States",
       "value": 1929,
       "display": "1929",
-      "sourceRef": "Wikidata Q237 P571"
+      "sourceRef": "Wikidata Q188740 P1619"
     },
     {
       "id": "Q79961",
@@ -688,52 +814,12 @@
       "sourceRef": "Wikidata Q9188 P1619"
     },
     {
-      "id": "Q4156",
-      "label": "Dong Hoi Airport",
-      "sub": "Vietnam",
+      "id": "Q159884",
+      "label": "Stadio Olimpico",
+      "sub": "Italy",
       "value": 1932,
       "display": "1932",
-      "sourceRef": "Wikidata Q4156 P1619"
-    },
-    {
-      "id": "Q478595",
-      "label": "Tan Son Nhat International Airport",
-      "sub": "Vietnam",
-      "value": 1932,
-      "display": "1932",
-      "sourceRef": "Wikidata Q478595 P1619"
-    },
-    {
-      "id": "Q900492",
-      "label": "Cà Mau Airport",
-      "sub": "Vietnam",
-      "value": 1935,
-      "display": "1935",
-      "sourceRef": "Wikidata Q900492 P1619"
-    },
-    {
-      "id": "Q773330",
-      "label": "Da Nang International Airport",
-      "sub": "Vietnam",
-      "value": 1935,
-      "display": "1935",
-      "sourceRef": "Wikidata Q773330 P1619"
-    },
-    {
-      "id": "Q46033",
-      "label": "Frankfurt Airport",
-      "sub": "Germany",
-      "value": 1936,
-      "display": "1936",
-      "sourceRef": "Wikidata Q46033 P1619"
-    },
-    {
-      "id": "Q181479",
-      "label": "Ben Gurion Airport",
-      "sub": "Israel",
-      "value": 1937,
-      "display": "1937",
-      "sourceRef": "Wikidata Q181479 P571"
+      "sourceRef": "Wikidata Q159884 P1619"
     },
     {
       "id": "Q11208",
@@ -744,14 +830,6 @@
       "sourceRef": "Wikidata Q11208 P1619"
     },
     {
-      "id": "Q8691",
-      "label": "London Heathrow Airport",
-      "sub": "United Kingdom",
-      "value": 1946,
-      "display": "1946",
-      "sourceRef": "Wikidata Q8691 P1619"
-    },
-    {
       "id": "Q164027",
       "label": "Bernabéu",
       "sub": "Spain",
@@ -760,12 +838,12 @@
       "sourceRef": "Wikidata Q164027 P1619"
     },
     {
-      "id": "Q8685",
-      "label": "John F. Kennedy International Airport",
-      "sub": "United States",
-      "value": 1947,
-      "display": "1947",
-      "sourceRef": "Wikidata Q8685 P1619"
+      "id": "Q477675",
+      "label": "National Diet Library",
+      "sub": "Japan",
+      "value": 1948,
+      "display": "1948",
+      "sourceRef": "Wikidata Q477675 P1619"
     },
     {
       "id": "Q155174",
@@ -776,44 +854,12 @@
       "sourceRef": "Wikidata Q155174 P1619"
     },
     {
-      "id": "Q177477",
-      "label": "Baikonur Cosmodrome",
-      "sub": "Kazakhstan",
-      "value": 1955,
-      "display": "1955",
-      "sourceRef": "Wikidata Q177477 P1619"
-    },
-    {
-      "id": "Q181185",
-      "label": "Disneyland",
-      "sub": "United States",
-      "value": 1955,
-      "display": "1955",
-      "sourceRef": "Wikidata Q181185 P1619"
-    },
-    {
-      "id": "Q159848",
-      "label": "Camp Nou",
-      "sub": "Spain",
-      "value": 1957,
-      "display": "1957",
-      "sourceRef": "Wikidata Q159848 P1619"
-    },
-    {
-      "id": "Q32190",
-      "label": "Beijing Capital International Airport",
-      "sub": "China",
+      "id": "Q183536",
+      "label": "Tokyo Tower",
+      "sub": "Japan",
       "value": 1958,
       "display": "1958",
-      "sourceRef": "Wikidata Q32190 P1619"
-    },
-    {
-      "id": "Q193439",
-      "label": "Dubai International Airport",
-      "sub": "United Arab Emirates",
-      "value": 1960,
-      "display": "1960",
-      "sourceRef": "Wikidata Q193439 P1619"
+      "sourceRef": "Wikidata Q183536 P1619"
     },
     {
       "id": "Q71719",
@@ -824,52 +870,20 @@
       "sourceRef": "Wikidata Q71719 P1619"
     },
     {
-      "id": "Q192733",
-      "label": "Sheremetyevo International Airport",
-      "sub": "Russia",
-      "value": 1961,
-      "display": "1961",
-      "sourceRef": "Wikidata Q192733 P1619"
+      "id": "Q42258",
+      "label": "Mirante do Vale",
+      "sub": "Brazil",
+      "value": 1966,
+      "display": "1966",
+      "sourceRef": "Wikidata Q42258 P1619"
     },
     {
-      "id": "Q186614",
-      "label": "Domodedovo International Airport",
-      "sub": "Russia",
-      "value": 1962,
-      "display": "1962",
-      "sourceRef": "Wikidata Q186614 P1619"
-    },
-    {
-      "id": "Q48821",
-      "label": "Kennedy Space Center",
-      "sub": "United States",
-      "value": 1962,
-      "display": "1962",
-      "sourceRef": "Wikidata Q48821 P571"
-    },
-    {
-      "id": "Q46815",
-      "label": "Israel Museum",
-      "sub": "Israel",
-      "value": 1965,
-      "display": "1965",
-      "sourceRef": "Wikidata Q46815 P1619"
-    },
-    {
-      "id": "Q13706",
-      "label": "Principality of Sealand",
-      "sub": "United Kingdom",
-      "value": 1967,
-      "display": "1967",
-      "sourceRef": "Wikidata Q13706 P571"
-    },
-    {
-      "id": "Q37158",
-      "label": "Starbucks",
-      "sub": "United States",
-      "value": 1971,
-      "display": "1971",
-      "sourceRef": "Wikidata Q37158 P571"
+      "id": "Q193431",
+      "label": "Parc des Princes",
+      "sub": "France",
+      "value": 1972,
+      "display": "1972",
+      "sourceRef": "Wikidata Q193431 P1619"
     },
     {
       "id": "Q23308",
@@ -896,14 +910,6 @@
       "sourceRef": "Wikidata Q29294 P1619"
     },
     {
-      "id": "Q46280",
-      "label": "Paris-Charles de Gaulle Airport",
-      "sub": "France",
-      "value": 1974,
-      "display": "1974",
-      "sourceRef": "Wikidata Q46280 P1619"
-    },
-    {
       "id": "Q134883",
       "label": "CN Tower",
       "sub": "Canada",
@@ -912,12 +918,12 @@
       "sourceRef": "Wikidata Q134883 P1619"
     },
     {
-      "id": "Q23402",
-      "label": "Musée d'Orsay",
-      "sub": "France",
-      "value": 1986,
-      "display": "1986",
-      "sourceRef": "Wikidata Q23402 P1619"
+      "id": "Q179191",
+      "label": "Rock and Roll Hall of Fame",
+      "sub": "United States",
+      "value": 1983,
+      "display": "1983",
+      "sourceRef": "Wikidata Q179191 P1619"
     },
     {
       "id": "Q10257",
@@ -926,6 +932,22 @@
       "value": 1994,
       "display": "1994",
       "sourceRef": "Wikidata Q10257 P1619"
+    },
+    {
+      "id": "Q179199",
+      "label": "Guggenheim Museum Bilbao",
+      "sub": "Spain",
+      "value": 1997,
+      "display": "1997",
+      "sourceRef": "Wikidata Q179199 P1619"
+    },
+    {
+      "id": "Q13205",
+      "label": "Stade de France",
+      "sub": "France",
+      "value": 1998,
+      "display": "1998",
+      "sourceRef": "Wikidata Q13205 P1619"
     },
     {
       "id": "Q62939",
@@ -952,12 +974,12 @@
       "sourceRef": "Wikidata Q83063 P1619"
     },
     {
-      "id": "Q25226",
-      "label": "Cam Ranh International Airport",
-      "sub": "Vietnam",
-      "value": 2004,
-      "display": "2004",
-      "sourceRef": "Wikidata Q25226 P1619"
+      "id": "Q48159",
+      "label": "Etihad Stadium",
+      "sub": "United Kingdom",
+      "value": 2002,
+      "display": "2002",
+      "sourceRef": "Wikidata Q48159 P1619"
     },
     {
       "id": "Q127429",
@@ -976,20 +998,20 @@
       "sourceRef": "Wikidata Q83101 P1619"
     },
     {
-      "id": "Q163995",
-      "label": "Emirates Stadium",
-      "sub": "United Kingdom",
-      "value": 2006,
-      "display": "2006",
-      "sourceRef": "Wikidata Q163995 P1619"
-    },
-    {
       "id": "Q128468",
       "label": "Wembley Stadium",
       "sub": "United Kingdom",
       "value": 2007,
       "display": "2007",
       "sourceRef": "Wikidata Q128468 P1619"
+    },
+    {
+      "id": "Q133525",
+      "label": "Beijing National Stadium",
+      "sub": "China",
+      "value": 2008,
+      "display": "2008",
+      "sourceRef": "Wikidata Q133525 P1619"
     },
     {
       "id": "Q1030463",
@@ -1008,12 +1030,44 @@
       "sourceRef": "Wikidata Q12495 P1619"
     },
     {
-      "id": "Q2981",
-      "label": "Notre-Dame de Paris",
-      "sub": "France",
-      "value": 2024,
-      "display": "2024",
-      "sourceRef": "Wikidata Q2981 P1619"
+      "id": "Q57965",
+      "label": "Tokyo Skytree",
+      "sub": "Japan",
+      "value": 2012,
+      "display": "2012",
+      "sourceRef": "Wikidata Q57965 P1619"
+    },
+    {
+      "id": "Q16318627",
+      "label": "Abeno Harukas",
+      "sub": "Japan",
+      "value": 2014,
+      "display": "2014",
+      "sourceRef": "Wikidata Q16318627 P1619"
+    },
+    {
+      "id": "Q11245",
+      "label": "One World Trade Center",
+      "sub": "United States",
+      "value": 2014,
+      "display": "2014",
+      "sourceRef": "Wikidata Q11245 P1619"
+    },
+    {
+      "id": "Q193002",
+      "label": "Gotthard Base Tunnel",
+      "sub": "Switzerland",
+      "value": 2016,
+      "display": "2016",
+      "sourceRef": "Wikidata Q193002 P1619"
+    },
+    {
+      "id": "Q7604504",
+      "label": "Statue of Unity",
+      "sub": "India",
+      "value": 2018,
+      "display": "2018",
+      "sourceRef": "Wikidata Q7604504 P571"
     }
   ]
 }

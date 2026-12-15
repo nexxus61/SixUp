@@ -1,16 +1,14 @@
 # SixUp — Group 2 (History, Science and Architecture) Verification Report
 
 - Status: **PASSED with warnings**
-- Generated (UTC): 2026-12-15T16:55:14Z
-- Generator: scripts/fetch_group2_history_science.py v1.0.0
+- Generated (UTC): 2026-12-15T18:43:32Z
+- Generator: scripts/fetch_group2_history_science.py v1.2.0
 - Pool rule: no item is removed for small gaps or equal values; the game engine applies `drawRules` when drawing cards.
 - Dates: only Wikidata time precision ≥ 9 (exact year); BCE years are negative (e.g. -438 = 438 BCE).
 
 ## Warnings
 
 - historical-events check: 'Fall of the Berlin Wall' is not in the pool (see exclusions)
-- historical-events check: 'French Revolution' is not in the pool (see exclusions)
-- historical-events check: 'World War II' is not in the pool (see exclusions)
 - inventions check: 'Printing press' is not in the pool (see exclusions)
 - inventions check: 'Light bulb' is not in the pool (see exclusions)
 
@@ -29,51 +27,53 @@
 
 | source | retrieved (UTC) | bytes | SHA-256 |
 |---|---|---|---|
-| PubChem PUG REST periodic table (official NCBI API) | 2026-12-15T16:55:14Z | 44,490 | `6abc1932a117fccc4c61bf9cdbcf96a0355beac82cddba82bd436e6ce4aee72a` |
-| QLever Wikidata SPARQL: chemical elements (P1086) [direct wikibase:sitelinks] | 2026-12-15T16:55:16Z | 1,267,170 | `5862c59701fee8cd2f723063da418c0558e7644efc36e81a1c0c83f1b099661e` |
-| QLever Wikidata SPARQL: solar system bodies (P2386, P2120) [direct wikibase:sitelinks] | 2026-12-15T16:55:20Z | 1,190,381 | `ec305fede38864c4acbf04bda84a354f742095b899453667f00bb9c5eac5b5aa` |
-| QLever Wikidata SPARQL: solar body classes (P31) (batch 1, 150 items) | 2026-12-15T16:55:21Z | 18,496 | `061f54eb0fa2f1e94cf0f463efc6d309a7c4ee24a136463a8cbdf3a53e29df05` |
-| QLever Wikidata SPARQL: solar body classes (P31) (batch 2, 150 items) | 2026-12-15T16:55:22Z | 18,296 | `aa77c81c1f1633fb9414f00e523242456744af5b4236f658bbc3215cca398cdc` |
-| QLever Wikidata SPARQL: solar body classes (P31) (batch 3, 150 items) | 2026-12-15T16:55:22Z | 18,427 | `c3b250276975c7c2e5552f65db3ac5de036664674ade8e9977cea28305125981` |
-| QLever Wikidata SPARQL: solar body classes (P31) (batch 4, 150 items) | 2026-12-15T16:55:23Z | 18,317 | `902e8f2bfc87b2f0326daf6009b0c0246d50545686bc34b4b4c345816c538d3d` |
-| QLever Wikidata SPARQL: solar body classes (P31) (batch 5, 150 items) | 2026-12-15T16:55:24Z | 18,611 | `d7652f5b36fcf3bd23a359dc300ca9fa1fa7e317902ad9f5d96fe9f0e9773c12` |
-| QLever Wikidata SPARQL: solar body classes (P31) (batch 6, 150 items) | 2026-12-15T16:55:24Z | 18,380 | `c2547b54c77e81e312d21401f38ba59336a845adbd2547d879c1acde9155b72a` |
-| QLever Wikidata SPARQL: solar body classes (P31) (batch 7, 150 items) | 2026-12-15T16:55:25Z | 18,915 | `5afa2b5e03855417fbe6aa10cfb4ea7a3d8860c4d88ec8c0d4b0803f95344490` |
-| QLever Wikidata SPARQL: solar body classes (P31) (batch 8, 150 items) | 2026-12-15T16:55:26Z | 20,292 | `d3bfd7e18c6cfbd6d7d3e23fb62851bd76a3d4a08a9174121dd69c829f886ae1` |
-| QLever Wikidata SPARQL: solar body classes (P31) (batch 9, 150 items) | 2026-12-15T16:55:27Z | 18,693 | `37c30f0dc19a1c09934b6bf11529743e9ee7f9e56a1e064e7bfc1fdd9325e3d4` |
-| QLever Wikidata SPARQL: solar body classes (P31) (batch 10, 31 items) | 2026-12-15T16:55:27Z | 3,813 | `ebeac70d9d909544c0068b72d8445b5da94348b4e01e42dda7f810666211acb7` |
-| REST Countries v3.1 source file (official GitLab repository) | 2026-12-15T16:55:28Z | 1,475,287 | `8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e` |
-| QLever Wikidata SPARQL: landmark heights (P2048) [direct wikibase:sitelinks] | 2026-12-15T16:55:31Z | 235,856 | `bcecbbc94bd520ea728a9783739c3386db6dba03e693624cb28c62cbcc0a6815` |
-| QLever Wikidata SPARQL: landmark countries P17 (batch 1, 140 items) | 2026-12-15T16:55:32Z | 33,788 | `143b3bb6432e7472bf191c5dfd389a4a0fdd319c1f417f52926756e51087e4fc` |
-| QLever Wikidata SPARQL: landmark opening / inception dates (P1619, P571) [direct wikibase:sitelinks] | 2026-12-15T16:55:35Z | 1,783,352 | `e6bde2cbd08004885c9b07f7f1d3b62e33f803f2ffa34eb124970b1b716d08fe` |
-| QLever Wikidata SPARQL: landmark countries P17 (batch 2, 97 items) | 2026-12-15T16:55:35Z | 23,865 | `2a13b57cd0d7443ab7ea7fcfc2bff5242e1a0f9bf563abb0e8233b8850b3eee9` |
-| QLever Wikidata SPARQL: historical events (P585, P580, P619) [direct wikibase:sitelinks] | 2026-12-15T16:55:38Z | 753,462 | `cb516ce59505fd4fe2cb50de58808a22b92bbe36505fb88109a87cfbb73c8ca3` |
-| QLever Wikidata SPARQL: event classes (P31) (batch 1, 120 items) | 2026-12-15T16:55:39Z | 16,324 | `e63c6f47514bdbf8594aeca046391c70b7c2fffe70c321e6161ba35fd1fc9cac` |
-| QLever Wikidata SPARQL: inventions and discoveries (P575, P571) [direct wikibase:sitelinks] | 2026-12-15T16:55:41Z | 514,885 | `209ecbc3d2b23c9cc40657e75b5bc916b6431972814a5056077c3762345fb4fc` |
-| QLever Wikidata SPARQL: invention classes (P31, P279) (batch 1, 100 items) | 2026-12-15T16:55:42Z | 17,029 | `7a61d55abb6c4242b96b8f401312a2af2eded25e157a4b90a2cbdabc7f46ee60` |
+| PubChem PUG REST periodic table (official NCBI API) | 2026-12-15T18:43:32Z | 44,490 | `6abc1932a117fccc4c61bf9cdbcf96a0355beac82cddba82bd436e6ce4aee72a` |
+| QLever Wikidata SPARQL: chemical elements (P1086) [direct wikibase:sitelinks] | 2026-12-15T18:43:34Z | 1,267,171 | `5dccb735db5ad0d145e5686773a6ff600a5f99a7ba90a1972929afbc1f4fb92e` |
+| QLever Wikidata SPARQL: solar system bodies (P2386, P2120) [direct wikibase:sitelinks] | 2026-12-15T18:43:43Z | 1,190,381 | `de9fb45d716f037621e5ab7a99e93e7e992c505a46a41b94b793edad94a07da6` |
+| QLever Wikidata SPARQL: solar body classes (P31) (batch 1, 150 items) | 2026-12-15T18:43:44Z | 20,681 | `578f9ac52910f7c40bb40cde9ed3882a2f6b071b867d61c01190cf79fd373116` |
+| REST Countries v3.1 source file (official GitLab repository) | 2026-12-15T18:43:44Z | 1,475,287 | `8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e` |
+| QLever Wikidata SPARQL: landmark heights (P2048) [direct wikibase:sitelinks] | 2026-12-15T18:43:49Z | 242,785 | `8814363a21c378da3692c397e64dd5681aaaabe2be731dc978e4655f5b6c62f2` |
+| QLever Wikidata SPARQL: landmark classes (P31) (batch 1, 140 items) | 2026-12-15T18:43:50Z | 21,168 | `2023584b13d864c46281dd67cc151b5a86ffcb090a57e47981c391d4a4177b7e` |
+| QLever Wikidata SPARQL: landmark countries P17 (batch 1, 140 items) | 2026-12-15T18:43:51Z | 33,789 | `c1b246dd69b3beca1de4582376c9889c051dcf49d82f3687ad8af557ffbecdec` |
+| QLever Wikidata SPARQL: landmark opening / inception dates (P1619, P571) [direct wikibase:sitelinks] | 2026-12-15T18:43:56Z | 1,783,356 | `58d8a27d0ab5ad2fad50c193b61cfb691a82d2b327a09a39b17d50f01d4abba7` |
+| QLever Wikidata SPARQL: landmark classes (P31) (batch 2, 98 items) | 2026-12-15T18:43:56Z | 15,800 | `b8650f0e49dadeada8e3930b75c6b380348fa537d2fe8ca561130fa5ef0b3472` |
+| QLever Wikidata SPARQL: landmark countries P17 (batch 2, 98 items) | 2026-12-15T18:43:57Z | 24,108 | `28c16151cacc6251053a48944c2ed69aadc9e628554c1b12f53dae0e639115b1` |
+| QLever Wikidata SPARQL: landmark classes (P31) (batch 3, 44 items) | 2026-12-15T18:43:58Z | 7,226 | `7893e862602b488276a4806d776e05544f9d56c9d21670222e853fb6a832f7ab` |
+| QLever Wikidata SPARQL: landmark countries P17 (batch 3, 44 items) | 2026-12-15T18:43:58Z | 10,674 | `b9ad62d7fd5c8b3d036a8170a399ab2617ed7c08bd06eced4639d9db3f7d4e86` |
+| QLever Wikidata SPARQL: landmark classes (P31) (batch 4, 27 items) | 2026-12-15T18:43:59Z | 4,352 | `fb2c6eca965496f3d234032592515077a85cb13fb71dbbaa3108fe8b88c9860b` |
+| QLever Wikidata SPARQL: landmark countries P17 (batch 4, 27 items) | 2026-12-15T18:43:59Z | 6,615 | `6b30c6ca3e47e6193e5667531348c4278abe8f0e7b7de2284c907fc7e167faaf` |
+| QLever Wikidata SPARQL: historical events (P585, P580, P582, P619) [direct wikibase:sitelinks] | 2026-12-15T18:44:03Z | 1,378,159 | `b2aaa4f2c70b4fad80d87e33e7246179ddf729c2bb8ebf0969780c19f57c3b68` |
+| QLever Wikidata SPARQL: event classes (P31) (batch 1, 140 items) | 2026-12-15T18:44:04Z | 18,738 | `5a7e11db99e47b696e716c89b260655cc72f3eafc8fc5a3a1dada9410226aaa2` |
+| QLever Wikidata SPARQL: missing key item trace (historical-events) | 2026-12-15T18:44:16Z | 715 | `b36cf83789218adbe9f2a627a2ef648d79bc6f7c3c4f902cf3370a041148dacd` |
+| QLever Wikidata SPARQL: missing key item classes (historical-events) (batch 1, 1 items) | 2026-12-15T18:44:38Z | 263 | `e36a30016d3d7646a66ca8dde14d45f2f6986e109cd5c1ae4df75fa3deb0bd65` |
+| QLever Wikidata SPARQL: inventions and discoveries (P575, P571) [direct wikibase:sitelinks] | 2026-12-15T18:44:43Z | 667,048 | `081841a6d6440776aa0e5ee4a73cd2f50b8340a5bed862ee1484b32b1a9f47cd` |
+| QLever Wikidata SPARQL: invention classes (P31, P279) (batch 1, 120 items) | 2026-12-15T18:44:43Z | 20,200 | `40231c25f96b7e8ccdfd39e2071b7f5af26e1765a6beb3cfd440448c3e605291` |
+| QLever Wikidata SPARQL: missing key item trace (inventions) | 2026-12-15T18:44:54Z | 702 | `b16d321b85ede1e8998aa8a9d15a0760243bc75752fb3f9999f670aeb861fe8e` |
+| QLever Wikidata SPARQL: missing key item classes (inventions) (batch 1, 1 items) | 2026-12-15T18:44:54Z | 241 | `5a0fbff9fb922325e172d4ca394411ac5521ecd16ab94d8ee5cf2687244070d2` |
 
 ## SPARQL attempts (QLever)
 
 - QLever Wikidata SPARQL: chemical elements (P1086) [direct wikibase:sitelinks]: 4894 rows (HTTP 200)
 - QLever Wikidata SPARQL: solar system bodies (P2386, P2120) [direct wikibase:sitelinks]: 1550 rows (HTTP 200)
 - QLever Wikidata SPARQL: solar body classes (P31) (batch 1, 150 items): 150 rows (HTTP 200)
-- QLever Wikidata SPARQL: solar body classes (P31) (batch 2, 150 items): 150 rows (HTTP 200)
-- QLever Wikidata SPARQL: solar body classes (P31) (batch 3, 150 items): 150 rows (HTTP 200)
-- QLever Wikidata SPARQL: solar body classes (P31) (batch 4, 150 items): 150 rows (HTTP 200)
-- QLever Wikidata SPARQL: solar body classes (P31) (batch 5, 150 items): 150 rows (HTTP 200)
-- QLever Wikidata SPARQL: solar body classes (P31) (batch 6, 150 items): 150 rows (HTTP 200)
-- QLever Wikidata SPARQL: solar body classes (P31) (batch 7, 150 items): 150 rows (HTTP 200)
-- QLever Wikidata SPARQL: solar body classes (P31) (batch 8, 150 items): 150 rows (HTTP 200)
-- QLever Wikidata SPARQL: solar body classes (P31) (batch 9, 150 items): 150 rows (HTTP 200)
-- QLever Wikidata SPARQL: solar body classes (P31) (batch 10, 31 items): 31 rows (HTTP 200)
 - QLever Wikidata SPARQL: landmark heights (P2048) [direct wikibase:sitelinks]: 383 rows (HTTP 200)
+- QLever Wikidata SPARQL: landmark classes (P31) (batch 1, 140 items): 140 rows (HTTP 200)
 - QLever Wikidata SPARQL: landmark countries P17 (batch 1, 140 items): 140 rows (HTTP 200)
 - QLever Wikidata SPARQL: landmark opening / inception dates (P1619, P571) [direct wikibase:sitelinks]: 2631 rows (HTTP 200)
-- QLever Wikidata SPARQL: landmark countries P17 (batch 2, 97 items): 99 rows (HTTP 200)
-- QLever Wikidata SPARQL: historical events (P585, P580, P619) [direct wikibase:sitelinks]: 1131 rows (HTTP 200)
-- QLever Wikidata SPARQL: event classes (P31) (batch 1, 120 items): 120 rows (HTTP 200)
-- QLever Wikidata SPARQL: inventions and discoveries (P575, P571) [direct wikibase:sitelinks]: 783 rows (HTTP 200)
-- QLever Wikidata SPARQL: invention classes (P31, P279) (batch 1, 100 items): 100 rows (HTTP 200)
+- QLever Wikidata SPARQL: landmark classes (P31) (batch 2, 98 items): 98 rows (HTTP 200)
+- QLever Wikidata SPARQL: landmark countries P17 (batch 2, 98 items): 100 rows (HTTP 200)
+- QLever Wikidata SPARQL: landmark classes (P31) (batch 3, 44 items): 44 rows (HTTP 200)
+- QLever Wikidata SPARQL: landmark countries P17 (batch 3, 44 items): 44 rows (HTTP 200)
+- QLever Wikidata SPARQL: landmark classes (P31) (batch 4, 27 items): 27 rows (HTTP 200)
+- QLever Wikidata SPARQL: landmark countries P17 (batch 4, 27 items): 27 rows (HTTP 200)
+- QLever Wikidata SPARQL: historical events (P585, P580, P582, P619) [direct wikibase:sitelinks]: 2069 rows (HTTP 200)
+- QLever Wikidata SPARQL: event classes (P31) (batch 1, 140 items): 140 rows (HTTP 200)
+- QLever Wikidata SPARQL: missing key item trace (historical-events): 1 rows (HTTP 200)
+- QLever Wikidata SPARQL: missing key item classes (historical-events) (batch 1, 1 items): 1 rows (HTTP 200)
+- QLever Wikidata SPARQL: inventions and discoveries (P575, P571) [direct wikibase:sitelinks]: 1015 rows (HTTP 200)
+- QLever Wikidata SPARQL: invention classes (P31, P279) (batch 1, 120 items): 120 rows (HTTP 200)
+- QLever Wikidata SPARQL: missing key item trace (inventions): 1 rows (HTTP 200)
+- QLever Wikidata SPARQL: missing key item classes (inventions) (batch 1, 1 items): 1 rows (HTTP 200)
 
 ## Categories
 
@@ -137,7 +137,7 @@
 - drawRules: `{"allowEqual": false, "minGapPct": 5}`
 - normalSort: `asc` (asc: Smallest → Largest; desc: Largest → Smallest)
 - Rules: the Sun, bodies orbiting the Sun and their moons (P397); sitelinks ≥ 30; unqualified values give the mean; if only equatorial and polar values exist, mean = (2 × equatorial + polar) / 3
-- Query rows: 1550; eligible: 1365; lowest kept sitelinks: 72
+- Query rows: 1550; bodies with a usable diameter: 1381; classified (P31, top by sitelinks): 150; eligible: 143; lowest kept sitelinks: 72
 - Mean derived from equatorial/polar values: Moon, Mars, Venus, Saturn, Uranus, Pluto
 
 **Key item check**
@@ -181,9 +181,8 @@
 **Excluded during verification (not draw-rule related)**
 
 - Ambiguous name with parentheses: 27 — (1022) Olympiada, (84522) 2002 TC302, (1047) Geisha, (1048) Feodosia, (1118) Hanskya, (1275) Cimbria, (1313) Berna, (1406) Komppa, (1425) Tuorla, (1460) Haltia, (1660) Wood, (1941) Wild, (2106) Hugo, (2413) van de Hulst, (2689) Bruxelles, (2803) Vilho, (383) Janina, (308635) 2005 YU55, (440) Theodora, (569) Misa, (718) Erida, S/2015 (136472) 1, (2110) Moore-Sitterly, (2627) Churyumov, (2575) Bulgaria, … (+2 more)
-- Diameter rounds to zero: 2 — Giotto, Sputnik 3
 - Diameter source conflict > 5%: 27 — Dysnomia, 15 Eunomia, 10199 Chariklo, 1036 Ganymed, 1143 Odysseus, 1172 Äneas, Hiʻiaka, 239 Adrastea, 2709 Sagan, 281 Lucretia, 3122 Florence, 319 Leona, 417 Suevia, 4179 Toutatis, Namaka, 471 Papagena, 53 Kalypso, Juliet, 762 Pulcova, 844 Leontina, Themisto, Himalia, Methone, Polydeuces, 3 Juno, … (+2 more)
-- No clear body type (not a star, planet, dwarf planet, moon, asteroid or comet): 14 — Theia, 28978 Ixion, Skylab, Spitzer Space Telescope, Salyut 1, Comet Shoemaker–Levy 9, Tiangong-2, Kepler Space Telescope, Juno, Tiangong space station, Vanguard 1, Interstellar Boundary Explorer, Salyut 4, Parker Solar Probe
+- No clear body type (not a star, planet, dwarf planet, moon, asteroid or comet): 7 — Kepler Space Telescope, Skylab, Juno, Spitzer Space Telescope, Comet Shoemaker–Levy 9, Tiangong space station, Theia
 - No mean diameter (only partial measurements): 2 — Hubble Space Telescope, Nancy Grace Roman Space Telescope
 
 **Null/broken record test: PASS — 0 null or broken records**
@@ -191,12 +190,12 @@
 ### landmarks-height — World Landmarks: Height
 
 - Items: **120** (allowed 100–130)
-- sourceNote: Height in metres — Wikidata P2048 via QLever (unit-converted; sources must agree within max(1%, 2 m)); country names from REST Countries. Retrieved 2026-12-15.
+- sourceNote: Height in metres — Wikidata P2048 via QLever (unit-converted): architectural height first, else the unqualified value; antenna/tip only when nothing else exists; sources must agree within max(1%, 2 m); statues with unclear statue/pedestal heights excluded; country names from REST Countries. Retrieved 2026-12-15.
 - drawRules: `{"allowEqual": false, "minGapPct": 3}`
 - normalSort: `asc` (asc: Shortest → Tallest; desc: Tallest → Shortest)
-- Rules: buildings, towers, statues, monuments and other structures (bridges and dams excluded, demolished or unfinished excluded); sitelinks ≥ 35; height ≥ 20 m; no parentheses
-- Height choice: unqualified values first (else 'architectural'), latest P585 point in time, preferred rank over normal rank
-- Query rows: 383; eligible: 258; lowest kept sitelinks: 48; height basis: architectural: 20, architectural, latest point in time: 1, qualified: 10, unqualified: 229
+- Rules: real structures only — P31 must name a building, tower, palace, temple, church, stadium, statue, monument or similar; settlements, countries, micronations, airports and spaceports always excluded; bridges and dams, demolished or unfinished structures excluded; generic or shared names excluded; sitelinks ≥ 35; no parentheses; height ≥ 20 m
+- Height choice: architectural (CTBUH) → unqualified → other labelled qualifier → antenna/tip; statue, pedestal, floor and unlabelled-qualifier values are never the main height; latest P585 point in time; preferred rank over normal rank; a main height above the stated tip height is a conflict
+- Query rows: 383; eligible: 259; lowest kept sitelinks: 47; height basis: architectural: 18, architectural, latest point in time: 1, other: 7, tip: 8, unqualified: 227
 
 **Key item check**
 
@@ -204,18 +203,30 @@
 |---|---|---|
 | Eiffel Tower | PASS | Eiffel Tower — France — 300 m |
 | Burj Khalifa | PASS | Burj Khalifa — United Arab Emirates — 828 m |
-| Statue of Liberty | PASS | Statue of Liberty — United States — 46 m |
 | Empire State Building | PASS | Empire State Building — United States — 453 m |
 | Big Ben | PASS | Big Ben — United Kingdom — 96 m |
 | Leaning Tower of Pisa | PASS | Leaning Tower of Pisa — Italy — 58 m |
+
+**Must-be-excluded check**
+
+| item | result |
+|---|---|
+| Statue of Liberty | PASS — not in pool |
+| Olympiastadion | PASS — not in pool |
+
+**Height statements of key landmarks** (height choice; class, name and statue checks come after it)
+
+- Eiffel Tower: 300.0 m [architectural: architectural height]; 330.0 m [tip: height to pinnacle] preferred → 300.0 m (architectural)
+- Empire State Building: 453.0 m [architectural: architectural height]; 457.2 m [tip: height to pinnacle] → 453.0 m (architectural)
+- Statue of Liberty: 46.0 m [statue: statue]; 47.0 m [pedestal: pedestal] → excluded: No main height (only statue, pedestal, floor or unlabelled values)
 
 **Lowest 3**
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
 | The Great Sphinx | Egypt | 20 m | Wikidata Q130958 P2048 |
-| Olympiastadion | Germany | 21 m | Wikidata Q151374 P2048 |
 | Sistine Chapel | Vatican City | 21 m | Wikidata Q2943 P2048 |
+| White House | United States | 21 m | Wikidata Q35525 P2048 |
 
 **Highest 3**
 
@@ -229,32 +240,37 @@
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
-| Reims Cathedral | France | 81 m | Wikidata Q206823 P2048 |
-| Qutb Minar | India | 72 m | Wikidata Q187635 P2048 |
+| Sacré-Cœur | France | 83 m | Wikidata Q28785 P2048 |
+| Sainte Chapelle | France | 76 m | Wikidata Q193193 P2048 |
 | Abraj Al Bait | Saudi Arabia | 607 m | Wikidata Q189476 P2048 |
-| Sistine Chapel | Vatican City | 21 m | Wikidata Q2943 P2048 |
-| Potala Palace | China | 117 m | Wikidata Q71229 P2048 |
-| Big Ben | United Kingdom | 96 m | Wikidata Q41225 P2048 |
+| White House | United States | 21 m | Wikidata Q35525 P2048 |
+| St. Stephen's Cathedral | Austria | 136 m | Wikidata Q5943 P2048 |
+| Saint Isaac's Cathedral | Russia | 102 m | Wikidata Q215423 P2048 |
 
 **Excluded during verification (not draw-rule related)**
 
+- Ambiguous name (another well-known structure in the results has the same name): 1 — Alexander Nevsky Cathedral (also Q568214)
 - Duplicate name (lower-ranked copy): 2 — Alexander Nevsky Cathedral, White House
-- Height source conflict > max(1%, 2 m): 16 — Amiens Cathedral, Great Wall of China, CN Tower, The Motherland Calls, Cathedral of the Holy Cross and Saint Eulalia, Canterbury Cathedral, Ryugyong Hotel, Church of Saint-Sulpice, Zifeng Tower, Buddhas of Bamiyan, Hadrian's Wall, Holy Trinity Column in Olomouc, Durham Cathedral, Statue of Unity, Christ the Redeemer, Spring Temple Buddha
+- Generic name without a place (ambiguous): 1 — Olympiastadion
+- Height source conflict > max(1%, 2 m): 10 — Amiens Cathedral, Great Wall of China, Cathedral of the Holy Cross and Saint Eulalia, Canterbury Cathedral, Church of Saint-Sulpice, Buddhas of Bamiyan, Hadrian's Wall, Holy Trinity Column in Olomouc, Durham Cathedral, Taipei 101
 - Lower than 20 m: 52 — Parthenon (14 m), Temple of Olympian Zeus (17 m), Mask of Agamemnon (0 m), Venus of Willendorf (0 m), Ecstasy of Saint Teresa (4 m), Discobolus (2 m), Western Wall (19 m), Tsar Bell (6 m), Venus de Milo (2 m), Palace of Shaki Khans (10 m), David (5 m), Hollywood Sign (13 m), Wikipedia Monument (2 m), Lenin's Mausoleum (12 m), Moses (2 m), Merlion (9 m), Herschel Space Observatory (8 m), The Little Mermaid (1 m), HMHS Britannic (18 m), Winged Victory of Samothrace (2 m), Pietà (2 m), Tomb of Cyrus the Great (11 m), Wilkinson Microwave Anisotropy Probe (5 m), Victims of Acts of Terror Memorial (3 m), Stolpersteine Project (0 m), … (+27 more)
 - No height in a length unit: 1 — Pioneer plaque
+- No main height (only statue, pedestal, floor or unlabelled values): 5 — The Motherland Calls, Statue of Unity, Christ the Redeemer, Statue of Liberty, Spring Temple Buddha
+- Not a building or monument (P31 names no structure): 1 — Leshan Giant Buddha (daibutsu, cultural heritage of China, archaeological site)
 - Not completed (state of use P5817): 1 — Selimiye Mosque
+- Settlement, country or micronation (P31): 2 — Santa Maria Maggiore (major basilica, shrine of Our Lady, papal basilica, ecclesiastical district), Boudhanath (stupa, human settlement)
 
 **Null/broken record test: PASS — 0 null or broken records**
 
 ### landmarks-built — World Landmarks: Year Completed
 
 - Items: **120** (allowed 100–130)
-- sourceNote: Year completed — Wikidata P1619 (official opening) or P571 (inception) via QLever; only exact years (time precision ≥ 9), no decade or century estimates. Retrieved 2026-12-15.
+- sourceNote: Year completed — Wikidata P1619 (official opening) or P571 (inception) via QLever; with several openings the first one is used, and an opening more than 50 years after the inception counts as a later reopening (P571 used); only exact years (time precision ≥ 9), no decade or century estimates. Retrieved 2026-12-15.
 - drawRules: `{"allowEqual": false, "minGapAbs": 1}`
 - normalSort: `asc` (asc: Oldest → Newest; desc: Newest → Oldest)
-- Rules: same landmark classes as heights; sitelinks ≥ 35; exact year only; name must not contain a year
-- Query rows: 2631; eligible: 1613; lowest kept sitelinks: 76; property used: P1619: 999, P571: 619
-- Country names: REST Countries short names via ISO code; 1 country entries had no ISO match and kept the Wikidata label
+- Rules: real structures only — P31 must name a building, tower, palace, temple, church, stadium, statue, monument or similar; settlements, countries, micronations, airports and spaceports always excluded; bridges and dams, demolished or unfinished structures excluded; generic or shared names excluded; sitelinks ≥ 35; no parentheses; exact year only; name must not contain a year
+- Query rows: 2631; eligible: 1612; lowest kept sitelinks: 63; property used: P1619: 950, P1619 (earliest of several openings): 14, P571: 614, P571 (P1619 is > 50 years later (reopening)): 39
+- Country names: REST Countries short names via ISO code; 2 country entries had no ISO match and kept the Wikidata label
 
 **Key item check**
 
@@ -265,54 +281,69 @@
 | Statue of Liberty | PASS | Statue of Liberty — United States — 1886 |
 | Empire State Building | PASS | Empire State Building — United States — 1931 |
 | Sydney Opera House | PASS | Sydney Opera House — Australia — 1973 |
+| Notre-Dame de Paris | PASS | Notre-Dame de Paris — France — 1163 |
+
+**Must-be-excluded check**
+
+| item | result |
+|---|---|
+| Homs | PASS — not in pool |
+| Principality of Sealand | PASS — not in pool |
+| Dong Hoi Airport | PASS — not in pool |
 
 **Lowest 3**
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
 | Great Pyramid of Giza | Egypt | 2560 BCE | Wikidata Q37200 P571 |
-| Homs | Syria | 2000 BCE | Wikidata Q131301 P571 |
+| Karnak Temple Complex | Egypt | 1900 BCE | Wikidata Q522862 P571 |
 | Abu Simbel | Egypt | 1274 BCE | Wikidata Q134140 P571 |
 
 **Highest 3**
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
-| Notre-Dame de Paris | France | 2024 | Wikidata Q2981 P1619 |
-| Burj Khalifa | United Arab Emirates | 2010 | Wikidata Q12495 P1619 |
-| Mode Gakuen Cocoon Tower | Japan | 2008 | Wikidata Q1030463 P1619 |
+| Statue of Unity | India | 2018 | Wikidata Q7604504 P571 |
+| Gotthard Base Tunnel | Switzerland | 2016 | Wikidata Q193002 P1619 |
+| One World Trade Center | United States | 2014 | Wikidata Q11245 P1619 |
 
 **Random 6 samples**
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
+| ExxonMobil | United States | 1882 | Wikidata Q156238 P571 |
 | Panama Canal | Panama | 1914 | Wikidata Q7350 P1619 |
-| Dong Hoi Airport | Vietnam | 1932 | Wikidata Q4156 P1619 |
-| United States Capitol | United States | 1793 | Wikidata Q54109 P571 |
-| Leaning Tower of Pisa | Italy | 1373 | Wikidata Q39054 P1619 |
-| Baikonur Cosmodrome | Kazakhstan | 1955 | Wikidata Q177477 P1619 |
-| Principality of Sealand | United Kingdom | 1967 | Wikidata Q13706 P571 |
+| St Paul's Cathedral | United Kingdom | 1675 | Wikidata Q173882 P571 |
+| Leaning Tower of Pisa | Italy | 1173 | Wikidata Q39054 P571 |
+| Bernabéu | Spain | 1947 | Wikidata Q164027 P1619 |
+| CN Tower | Canada | 1976 | Wikidata Q134883 P1619 |
 
 **Excluded during verification (not draw-rule related)**
 
+- Airport or spaceport (P31): 43 — Dong Hoi Airport (airport, commercial traffic aerodrome), Tan Son Nhat International Airport (airport, international airport, commercial traffic aerodrome), Da Nang International Airport (international airport, commercial traffic aerodrome, airport), Cam Ranh International Airport (international airport, airport, commercial traffic aerodrome), Cà Mau Airport (commercial traffic aerodrome, airport), London Heathrow Airport (commercial traffic aerodrome, international airport), Amsterdam Schiphol Airport (cadastral populated place in the Netherlands, international airport, commercial traffic aerodrome), Paris-Charles de Gaulle Airport (commercial traffic aerodrome, international airport), Frankfurt Airport (commercial airport, international airport), Baikonur Cosmodrome (Moonport, spaceport, condominium), Ben Gurion Airport (commercial traffic aerodrome, international airport), Domodedovo International Airport (federal aeroport, international airport, commercial traffic aerodrome), John F. Kennedy International Airport (commercial traffic aerodrome, international airport), Dubai International Airport (airbase, commercial traffic aerodrome, international airport), Sheremetyevo International Airport (airport, international airport, federal aeroport, commercial traffic aerodrome), Kennedy Space Center (NASA facility, Moonport, research institute, spaceport), Beijing Capital International Airport (commercial traffic aerodrome, international airport), Singapore Changi Airport (commercial traffic aerodrome, airport, international airport), Madrid–Barajas Airport (international airport, commercial traffic aerodrome), Atatürk Airport (aerodrome), Tokyo International Airport (airport, commercial traffic aerodrome, international airport), Hartsfield–Jackson Atlanta International Airport (commercial traffic aerodrome, airport, international airport), Kansai International Airport (artificial island airport, commercial traffic aerodrome, international airport), London Gatwick Airport (international airport, commercial traffic aerodrome), Brussels Airport (commercial traffic aerodrome, international airport), … (+18 more)
 - Ambiguous name with parentheses: 2 — Arch of Septimius Severus (Roman Forum), Sarajevo International Airport (SJJ)
-- Conflicting years in P1619 / P571 (no preferred value): 17 — Gur-e Amir, Siegfried Line, Red Bull Ring, The Shard, Cluny Abbey, Frederiksborg Palace, Seville Cathedral, University of California, Santa Barbara, Grand Mosque of Paris, Big Ben, Namdaemun, Basilica of Santa Maria Novella, Akershus Fortress, Saudi Aramco, Santa Maria del Popolo, mask of Tutankhamun, Fort Dodge
-- Date not exact to the year (decade/century estimate): 140 — Chufut-Kale, Parthenon, Louvre Palace, Mask of Agamemnon, Solovetsky Monastery, St. Mary's Basilica in Kraków, Khor Virap, Takht-e Soleyman, Great Wall of China, Jameh Mosque of Isfahan, Jvari, The Great Sphinx, Acropolis of Athens, Cave of Altamira, Discobolus, House of the Virgin Mary, Venus de Milo, Bojnice Castle, Hildesheim Cathedral, Mount Etna, Zvartnots Cathedral, Abbey Church of Saint-Savin-sur-Gartempe, David, Behistun inscription, Roman Forum, … (+115 more)
+- Conflicting years in P1619 / P571 (no preferred value): 15 — Gur-e Amir, Siegfried Line, Cluny Abbey, Frederiksborg Palace, Seville Cathedral, University of California, Santa Barbara, Grand Mosque of Paris, Big Ben, Namdaemun, Basilica of Santa Maria Novella, Akershus Fortress, Saudi Aramco, Santa Maria del Popolo, mask of Tutankhamun, Fort Dodge
+- Date not exact to the year (decade/century estimate): 139 — Chufut-Kale, Parthenon, Louvre Palace, Mask of Agamemnon, Solovetsky Monastery, St. Mary's Basilica in Kraków, Khor Virap, Takht-e Soleyman, Great Wall of China, Jvari, The Great Sphinx, Acropolis of Athens, Cave of Altamira, Discobolus, House of the Virgin Mary, Venus de Milo, Bojnice Castle, Hildesheim Cathedral, Mount Etna, Zvartnots Cathedral, Abbey Church of Saint-Savin-sur-Gartempe, David, Behistun inscription, Roman Forum, Basilica of Saint-Denis, … (+114 more)
 - Duplicate name (lower-ranked copy): 5 — Blue Mosque, Alexander Nevsky Cathedral, Red Bull Arena, White House, Olympic Stadium
+- Generic name without a place (ambiguous): 1 — Olympiastadion
 - Name contains a year (would give the answer away): 1 — Saitama Stadium 2002
+- Not a building or monument (P31 names no structure): 39 — Louvre Museum (archaeological museum, art museum), Musée d'Orsay (national museum, art museum), British Museum (charitable organization, art museum, museum, non-departmental public body, national museum), Auckland Grammar School (grammar school, secondary school, public school, boarding school), avenue des Champs-Élysées (avenue, boulevard), Starbucks (café chain), Israel Museum (art museum, national museum, nonprofit organization), Camp Nou (association football venue), Central Park (urban park), Heidelberg University (University of Excellence, open-access publisher, public research university, comprehensive university), Old Trafford (association football venue), Hadrian's Wall (Roman limes, cordon, Roman archaeological site, international border), Museo del Prado (national museum, art museum, tourist destination, organization), Tiananmen Square (square), Anfield (association football venue), Disneyland (theme park, resort), Emirates Stadium (association football venue), Stamford Bridge (association football venue), Paulista Avenue (avenue), Times Square (square, neighborhood), Trafalgar Square (square), Maginot Line (defense line), Rams Park (association football venue), H&M (business, fashion label, brick and mortar, clothing store chain, public company), London Stadium (rugby union venue, baseball venue, association football venue, rugby league venue), … (+14 more)
 - Not completed (state of use P5817): 3 — Munich Olympic Stadium, Selimiye Mosque, Fehmarn Belt fixed link
+- Opening date is a later reopening and the inception (P571) has no usable exact year: 4 — Frauenkirche, Reims Cathedral, Ca' d'Oro, Roman Theatre of Orange
+- Settlement, country or micronation (P31): 15 — Vatican City (tourist destination, enclave, religious complex, city-state, sovereign state, confessional state, successor state, country, sacerdotal state, institutional complex, landlocked country, urban area), Malmö (big city, urban area in Sweden, seaport, city), Acapulco (port city, city, seaside resort, locality of Mexico, big city), Homs (populated place in Syria, big city, tell), Principality of Sealand (artificial island, small states, offshore construction, micronation, principality), Kremlin (official residence, architectural landmark, kremlin, historic district, government building), Kumamoto (fortified town, prefectural capital of Japan, city of Japan, big city, city for international conferences and tourism, city designated by government ordinance), Świnoujście (outport, port city, city with powiat rights in Poland, spa town, border city), Fatehpur Sikri (Municipal council (India), city, fort), Aktobe (big city, administrative centre, city of regional significance, fortress, city), Ostend (port city, centre city, Belgian municipality with the title of city, seaside resort, municipality of Belgium), Hakodate (port city, core city of Japan, big city, fortified town, city of Japan), Anapa (seaside resort, port city, city/town in Russia, city or town), Callao (seaport, city, big city), Area 51 (region associated with claims of anomalous or paranormal events, airbase, military restricted area)
 
 **Null/broken record test: PASS — 0 null or broken records**
 
 ### historical-events — Historical Events
 
 - Items: **120** (allowed 100–130)
-- sourceNote: Year — Wikidata P585 (point in time), else P580 (start time; P619 launch date for spaceflights) via QLever; only exact years (time precision ≥ 9); periods and eras excluded. Retrieved 2026-12-15.
+- sourceNote: Year — Wikidata via QLever. Start year used for multi-year events (P580 when both a start P580 and an end P582 exist); otherwise P585 (point in time), else P580, else P619 (launch date for spaceflights). Only exact years (time precision ≥ 9) from 776 BCE to 2020. Retrieved 2026-12-15.
 - drawRules: `{"allowEqual": false, "minGapAbs": 1}`
 - normalSort: `asc` (asc: Earliest → Most recent; desc: Most recent → Earliest)
-- Rules: wars, battles, revolutions, treaties, disasters, spaceflights and other historical events; historical periods, eras, centuries, sports competitions and elections excluded; sitelinks ≥ 40
-- Query rows: 1131; eligible: 762; lowest kept sitelinks: 75; property used: P580: 312, P585: 424, P619: 34
-- `sub` falls back to 'Historical Event' for 12 items
+- Rules: wars, battles, revolutions, treaties, disasters, spaceflights and other historical events; items that are only periods, eras or centuries excluded (an event that is also typed as a period stays); sports, festivals, ceremonies and elections excluded; mythological or legendary events and years before 776 BCE excluded; events after 2020, genocides, massacres and assassination attempts excluded; names longer than 45 characters excluded; sitelinks ≥ 40
+- Query rows: 2069; eligible: 824; lowest kept sitelinks: 75; property used: P580: 50, P580 (start of multi-year event): 434, P585: 318, P619: 30
+- Multi-year events in the pool shown with their start year: 83
+- `sub` falls back to 'Historical Event' for 14 items
 
 **Key item check**
 
@@ -320,46 +351,66 @@
 |---|---|---|
 | Moon Landing | PASS | Apollo 11 — Spaceflight — 1969 |
 | Fall of the Berlin Wall | FAIL | not in pool |
-| French Revolution | FAIL | not in pool |
-| World War II | FAIL | not in pool |
+| French Revolution | PASS | French Revolution — Revolution — 1789 |
+| World War II | PASS | World War II — World War — 1939 |
+| Vietnam War | PASS | Vietnam War — War — 1955 |
 | Treaty of Versailles | PASS | Treaty of Versailles — Treaty — 1919 |
+
+**Must-be-excluded check**
+
+| item | result |
+|---|---|
+| Trojan War | PASS — not in pool |
+| Gaza genocide | PASS — not in pool |
+| Attempted assassination of Donald Trump in Pennsylvania | PASS — not in pool |
+| Twelve-Day War | PASS — not in pool |
+
+**Missing key item trace (live Wikidata via QLever)**
+
+- Fall of the Berlin Wall: fall of the Berlin Wall (Q69163529, 39 sitelinks) — P31: historical event, demolition — dates: P585 1989 (precision 11) — not returned by the category query (its classes or date properties are outside the query)
 
 **Lowest 3**
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
-| Trojan War | War | 1258 BCE | Wikidata Q42937 P580 |
 | Greco-Persian Wars | Historical Event | 499 BCE | Wikidata Q76026 P580 |
 | Battle of Marathon | Battle | 490 BCE | Wikidata Q31900 P585 |
+| Battle of Thermopylae | Battle | 480 BCE | Wikidata Q131969 P585 |
 
 **Highest 3**
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
-| Twelve-Day War | War | 2025 | Wikidata Q134900605 P585 |
-| attempted assassination of Donald Trump in Pennsylvania | Assassination | 2024 | Wikidata Q127421251 P585 |
-| Gaza genocide | War | 2023 | Wikidata Q124086054 P580 |
+| Christchurch mosque shootings | Terrorist Attack | 2019 | Wikidata Q62066211 P585 |
+| COVID-19 pandemic | Pandemic | 2019 | Wikidata Q81068910 P580 |
+| Paris Agreement | Treaty | 2015 | Wikidata Q21707860 P585 |
 
 **Random 6 samples**
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
-| Armenian Genocide | Historical Event | 1915 | Wikidata Q80034 P585 |
-| Vietnam War | War | 1975 | Wikidata Q8740 P585 |
-| atomic bombings of Hiroshima and Nagasaki | Bombing | 1945 | Wikidata Q488 P585 |
-| Falklands War | War | 1982 | Wikidata Q48249 P585 |
-| Napoleonic Wars | Historical Event | 1803 | Wikidata Q78994 P580 |
-| Cuban Revolution | Revolution | 1959 | Wikidata Q11264 P585 |
+| Russo-Japanese War | War | 1904 | Wikidata Q159950 P580 |
+| Cuban Missile Crisis | Crisis | 1962 | Wikidata Q128160 P580 |
+| Battle of Stalingrad | Battle | 1942 | Wikidata Q38789 P580 |
+| Apollo 11 | Spaceflight | 1969 | Wikidata Q43653 P619 |
+| American Revolutionary War | Revolution | 1775 | Wikidata Q40949 P580 |
+| Arab–Israeli conflict | Conflict | 1948 | Wikidata Q8669 P580 |
 
 **Excluded during verification (not draw-rule related)**
 
+- After 2020 (too recent for the pool): 37 — January 6 United States Capitol attack (2021), Fall of Kabul (2021), prelude to the Russian invasion of Ukraine (2021), Myanmar Civil War (2021), full-scale Russo-Ukrainian war (2022), Snake Island campaign (2022), Siege of Mariupol (2022), Battle of Bakhmut (2022), Robb Elementary School shooting (2022), assassination of Shinzō Abe (2022), coronation of Charles III and Camilla (2023), Mahsa Amini protests (2022), Itaewon Halloween crowd crush (2022), Sudanese civil war (2023), Titan submersible implosion (2023), Wagner Group rebellion (2023), Gaza War (2023), October 7 attacks (2023), Crocus City Hall attack (2024), Kursk campaign (2024), Operation Spiderweb (2025), Operation Rising Lion (2025), Twelve-Day War (2025), assassination of Charlie Kirk (2025), assassination of Ali Khamenei (2026), … (+12 more)
 - Ambiguous name with parentheses: 6 — Treaty of Paris (1763), Gaza War (2008–2009), War in Afghanistan (2001–2021), Romanian Revolution (1989), Treaty of Paris (1783), Treaty of Paris (1898)
-- Conflicting years in P585 / P580 / P619 (no preferred value): 5 — Treaty of Amiens, Mongol invasions of Japan, Conquest of Mecca, War of Attrition, Battle of Covadonga
+- Before 776 BCE (legendary or unverifiable date): 2 — Battle of Kadesh (1274 BCE), Trojan War (1258 BCE)
+- Conflicting years in P580 / P585 / P619 (no preferred value): 1 — War of Attrition
+- Conflicting years in P585 / P580 / P619 (no preferred value): 6 — Treaty of Amiens, Mongol invasions of Japan, Conquest of Mecca, Google I/O, jubilee, Battle of Covadonga
 - Date in the future: 1 — Artemis III (2027)
-- Date not exact to the year (decade/century estimate): 3 — neolithic revolution, nuclear warfare, Circassian genocide
+- Date not exact to the year (decade/century estimate): 3 — neolithic revolution, climate change denial, nuclear warfare
 - Duplicate name (lower-ranked copy): 8 — Bloody Sunday, Western Front, Treaty of Paris, Treaty of Paris, Treaty of London, Siege of Jerusalem, Treaty of Bucharest, Treaty of London
 - Long period or era (not a single event): 1 — Reconstruction Era
-- Name contains a year (would give the answer away): 116 — Aegean Sea earthquake of 2020, 2009 swine flu pandemic, Treaty of Berlin of 1878, 2021 Myanmar coup d'état, 2021 Suez Canal obstruction, 2021 Israel–Palestine crisis, 2021 Taliban offensive, 2021 European floods, 2003 invasion of Iraq, 7 July 2005 London bombings, 2021 Kabul airport attack, 2023 Chinese balloon incident, 2023 Turkey–Syria earthquakes, 2023 Nigerien coup d'état, 2023 Marrakesh-Safi earthquake, 2023 Azerbaijani offensive in Nagorno-Karabakh, 2024 Noto earthquake, 2024 Hualien earthquake, April 2024 Iranian strikes on Israel, Indian Mutiny of 1857, 2024 Lebanon electronic device attacks, 2024 Spain floods, 2004 Indian Ocean earthquake, 1994 Genocide against Tutsi, 2025 Tibet earthquake, … (+91 more)
+- Name contains a year (would give the answer away): 212 — Aegean Sea earthquake of 2020, 2009 swine flu pandemic, Eurovision Song Contest 2002, Eurovision Song Contest 2003, Eurovision Song Contest 2004, Eurovision Song Contest 2005, Eurovision Song Contest 2006, Eurovision Song Contest 2007, Eurovision Song Contest 2008, Eurovision Song Contest 2009, Eurovision Song Contest 2010, Eurovision Song Contest 2011, Eurovision Song Contest 2012, Eurovision Song Contest 2013, Wikipedia Asian Month 2021, Treaty of Berlin of 1878, 2021 Myanmar coup d'état, 2021 Suez Canal obstruction, 2021 Israel–Palestine crisis, 2021 Taliban offensive, 2021 European floods, Eurovision Song Contest 2023, 2003 invasion of Iraq, 7 July 2005 London bombings, 2021 Kabul airport attack, … (+187 more)
+- Name longer than 45 characters: 16 — European Charter for Regional or Minority Languages, Convention on the Rights of Persons with Disabilities, attempted assassination of Donald Trump in Pennsylvania, Treaty on the Final Settlement with Respect to Germany, Convention on preventing and combating violence against women and domestic violence, Treaty on the Non-Proliferation of Nuclear Weapons, United Nations Framework Convention on Climate Change, United Nations Convention on the Law of the Sea, Berne Convention for the Protection of Literary and Artistic Works, Convention on the Elimination of All Forms of Discrimination against Women, International Covenant on Civil and Political Rights, wedding of Prince William and Catherine Middleton, Massacres of Poles in Volhynia and Eastern Galicia, International Convention on the Elimination of All Forms of Racial Discrimination, Stockholm Convention on Persistent Organic Pollutants, Rome Statute of the International Criminal Court
+- Not a historical event (sport, festival, ceremony, media, election ...): 9 — Eurovision Song Contest (music competition, television franchise), April Fools' Day (recurring event, annual commemoration), Golden Globes (group of awards, television award, film award, award), Pulitzer Prize (literary award, group of awards, science award, journalism prize), Oktoberfest (folk festival), Miss Universe (female beauty pageant, beauty contest), Palme d'Or (Cannes Film Festival Awards), space race (race to space, competition, space exploration), Nativity of Jesus (childbirth, historical event, gospel episode, artistic theme)
+- Sensitive event (genocide, massacre or assassination attempt): 25 — Wounded Knee Massacre, Bucha massacre, Deir Yassin massacre, Gaza genocide, Katyn massacre, St. Bartholomew's Day massacre, Srebrenica massacre, My Lai Massacre, Nanjing Massacre, Sabra and Shatila massacre, Jallianwala Bagh massacre, Boston Massacre, Khojaly Massacre, Munich massacre, Circassian genocide, Rohingya genocide, Cambodian genocide, Herero and Nama genocide, Columbine High School massacre, Nepalese royal massacre, Sharpeville massacre, Armenian Genocide, Genocide Convention, The Holocaust (state crime, genocide, hate crime, racism, ethnic violence, crime against humanity, key event), Holodomor (communist crime, famine, mass killings under communist regimes, genocide)
 
 **Null/broken record test: PASS — 0 null or broken records**
 
@@ -369,54 +420,73 @@
 - sourceNote: Year — Wikidata P575 (time of discovery or invention), else P571 (inception) via QLever; only exact years (time precision ≥ 9) from 1400 on. Retrieved 2026-12-15.
 - drawRules: `{"allowEqual": false, "minGapAbs": 1}`
 - normalSort: `asc` (asc: Earliest → Most recent; desc: Most recent → Earliest)
-- Rules: items with P575 or a discoverer/inventor (P61); chemical elements, astronomical objects, taxa, places and people excluded; sitelinks ≥ 30; year ≥ 1400
-- Query rows: 783; eligible: 615; lowest kept sitelinks: 85; property used: P571: 125, P575: 491
-- `sub` falls back to 'Technology' for 26 items
+- Rules: items with P575, a discoverer/inventor (P61), or a dated (P571) subclass of tool, machine or device; chemical elements, astronomical objects, taxa, places and people excluded; diseases, viruses, food, drink, clothing, natural features, policies, archaeological finds and companies excluded; sitelinks ≥ 30; year ≥ 1400
+- Query rows: 1015; eligible: 810; lowest kept sitelinks: 84; property used: P571: 320, P575: 491
+- `sub` falls back to 'Technology' for 8 items
 
 **Key item check**
 
 | check | result | item |
 |---|---|---|
-| Penicillin | PASS | penicillin — Medicine — 1928 |
-| Telephone | PASS | telephone — Communication — 1876 |
-| Telescope | PASS | telescope — Astronomy — 1607 |
+| Penicillin | PASS | Penicillin — Medicine — 1928 |
+| Telephone | PASS | Telephone — Communication — 1876 |
+| Telescope | PASS | Telescope — Astronomy — 1607 |
 | World Wide Web | PASS | World Wide Web — Computing — 1989 |
 | Printing press | FAIL | not in pool |
 | Light bulb | FAIL | not in pool |
+
+**Must-be-excluded check**
+
+| item | result |
+|---|---|
+| COVID-19 | PASS — not in pool |
+| Bikini | PASS — not in pool |
+
+**Missing key item trace (live Wikidata via QLever)**
+
+- Printing press: printing press (Q144334, 80 sitelinks) — P31: product — dates: P575 1439 (precision 9) — returned by the category query but not selected (ranked below the target)
+- Light bulb: no Wikidata item with this English label and ≥ 20 sitelinks
 
 **Lowest 3**
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
-| rifle | Weapons | 1410 | Wikidata Q124072 P575 |
-| newspaper | Technology | 1605 | Wikidata Q11032 P575 |
-| telescope | Astronomy | 1607 | Wikidata Q4213 P571 |
+| Rifle | Weapons | 1410 | Wikidata Q124072 P575 |
+| Newspaper | Communication | 1605 | Wikidata Q11032 P575 |
+| Telescope | Astronomy | 1607 | Wikidata Q4213 P571 |
 
 **Highest 3**
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
-| COVID-19 | Medicine | 2019 | Wikidata Q84263196 P575 |
 | Higgs boson | Physics | 2012 | Wikidata Q402 P575 |
-| emoji | Technology | 1999 | Wikidata Q1049294 P575 |
+| iPod | Technology | 2001 | Wikidata Q9479 P571 |
+| Emoji | Communication | 1999 | Wikidata Q1049294 P575 |
 
 **Random 6 samples**
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
-| electromagnetic radiation | Physics | 1886 | Wikidata Q12969754 P575 |
-| bikini | Technology | 1946 | Wikidata Q14090 P571 |
-| diode | Technology | 1901 | Wikidata Q11656 P575 |
+| Car | Transport | 1884 | Wikidata Q1420 P575 |
+| Positron | Physics | 1932 | Wikidata Q3229 P575 |
+| Volleyball | Games and Sport | 1895 | Wikidata Q1734 P575 |
 | Internet | Computing | 1969 | Wikidata Q75 P571 |
-| International Phonetic Alphabet | Technology | 1888 | Wikidata Q21204 P571 |
-| barometer | Technology | 1643 | Wikidata Q79757 P575 |
+| Köppen climate classification | Technology | 1884 | Wikidata Q124095 P571 |
+| Fermat's Last Theorem | Mathematics | 1638 | Wikidata Q132469 P575 |
 
 **Excluded during verification (not draw-rule related)**
 
-- Ambiguous name with parentheses: 2 — poly(methyl methacrylate), cheongsam (qipao)
-- Before 1400 (ancient or undatable): 21 — tangent (1092), go (2255 BCE), paper (141 BCE), Hippodamian Plan (2600 BCE), bomb (1221), scurvy (2000 BCE), land mine (1277), Greek fire (672), Linear B (1450 BCE), hydroponics (304), Vinland (1000), complaint tablet to Ea-nāṣir (1750 BCE), cesarean section (320 BCE), Linear A (1800 BCE), glasses (1270), cuneiform (3000 BCE), banknote (618), chicken or the egg (322 BCE), oracle bone script (1500 BCE), cannon (1326), G/g (230 BCE)
-- Conflicting years in P575 / P571 (no preferred value): 12 — animation, phonograph record, amylase, cellophane, Waldorf salad, 7 Up, macadam, movie camera, revised Hepburn romanization, length contraction, portland cement, hair clipper
-- Date not exact to the year (decade/century estimate): 61 — instant noodles, Hammond organ, daifuku, chicken nugget, Fluxus, cylinder seal, Dunbar's number, rice cooker, flip book, acupuncture, gunpowder, kilt, tank destroyer, potato, biathlon, caravel, bayonet, xerography, stroboscope, Gospel of Judas, ukiyo-e, gnome, undine, lobotomy, action painting, … (+36 more)
+- Ambiguous name with parentheses: 5 — iPhone SE (3rd generation), poly(methyl methacrylate), iPad (3rd generation), 80 cm K (E), cheongsam (qipao)
+- Before 1400 (ancient or undatable): 25 — tangent (1092), go (2255 BCE), paper (141 BCE), Hippodamian Plan (2600 BCE), bomb (1221), button (1200), seismometer (132), scurvy (2000 BCE), land mine (1277), Greek fire (672), Linear B (1450 BCE), hydroponics (304), Vinland (1000), lyre (3200 BCE), complaint tablet to Ea-nāṣir (1750 BCE), cesarean section (320 BCE), Linear A (1800 BCE), glasses (1270), cuneiform (3000 BCE), banknote (618), chicken or the egg (322 BCE), oracle bone script (1500 BCE), shirt (3000 BCE), cannon (1326), G/g (230 BCE)
+- Conflicting years in P575 / P571 (no preferred value): 14 — animation, Iron Cross, phonograph record, amylase, cellophane, Waldorf salad, 7 Up, macadam, movie camera, revised Hepburn romanization, length contraction, portland cement, SVT, hair clipper
+- Date not exact to the year (decade/century estimate): 78 — instant noodles, morning star, Hammond organ, daifuku, chicken nugget, Fluxus, cylinder seal, Dunbar's number, rice cooker, flip book, acupuncture, gunpowder, kilt, tank destroyer, seal, potato, biathlon, caravel, bayonet, xerography, stroboscope, catapult, Gospel of Judas, ukiyo-e, gnome, … (+53 more)
 - Duplicate name (lower-ranked copy): 1 — transformer
+- Name contains a year (would give the answer away): 3 — IEEE 1394, Nokia 1100, Nokia 1110
+- Not an invention or discovery: archaeological find: 1 — Rosetta Stone (bilingual inscription)
+- Not an invention or discovery: clothing or fashion: 1 — bikini (female swimwear)
+- Not an invention or discovery: disease, virus or pandemic: 4 — COVID-19 (emerging communicable disease), HIV/AIDS (HIV/AIDS), Ebola hemorrhagic fever (Ebola hemorrhagic fever), HIV (HIV)
+- Not an invention or discovery: food or drink: 2 — Coca-Cola (Coca-Cola), Pepsi (cola)
+- Not an invention or discovery: place, natural feature or geologic period: 1 — atoll (atoll)
+- Not an invention or discovery: policy or ideology: 1 — apartheid (racial segregation)
 
 **Null/broken record test: PASS — 0 null or broken records**
