@@ -1,0 +1,1002 @@
+{
+  "id": "historical-events",
+  "group": "group2",
+  "title": "Historical Events",
+  "prompt": "Sort these events by the year they happened.",
+  "unit": "year",
+  "normalSort": "asc",
+  "directions": {
+    "asc": "Earliest → Most recent",
+    "desc": "Most recent → Earliest"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapAbs": 1
+  },
+  "sourceNote": "Year — Wikidata P585 (point in time), else P580 (start time; P619 launch date for spaceflights) via QLever; only exact years (time precision ≥ 9); periods and eras excluded. Retrieved 2026-12-15.",
+  "sources": [
+    {
+      "name": "QLever Wikidata SPARQL: historical events (P585, P580, P619) [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T16:55:38Z",
+      "bytes": 753462,
+      "sha256": "cb516ce59505fd4fe2cb50de58808a22b92bbe36505fb88109a87cfbb73c8ca3",
+      "rawFile": "data/raw/qlever-events.json",
+      "querySha256": "71a2e25dbc0a5392a5ad002e0adeccce811c98b64a0cb0b8b38a092f398151a7"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: event classes (P31) (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T16:55:39Z",
+      "bytes": 16324,
+      "sha256": "e63c6f47514bdbf8594aeca046391c70b7c2fffe70c321e6161ba35fd1fc9cac",
+      "rawFile": "data/raw/qlever-event-types-1.json",
+      "querySha256": "881d56a8d7e050523a055c761f37c53fe48e47225b53bb8c85089bc3ea812027"
+    }
+  ],
+  "generatedAt": "2026-12-15T16:55:14Z",
+  "generator": "scripts/fetch_group2_history_science.py v1.0.0",
+  "itemCount": 120,
+  "items": [
+    {
+      "id": "Q42937",
+      "label": "Trojan War",
+      "sub": "War",
+      "value": -1258,
+      "display": "1258 BCE",
+      "sourceRef": "Wikidata Q42937 P580"
+    },
+    {
+      "id": "Q76026",
+      "label": "Greco-Persian Wars",
+      "sub": "Historical Event",
+      "value": -499,
+      "display": "499 BCE",
+      "sourceRef": "Wikidata Q76026 P580"
+    },
+    {
+      "id": "Q31900",
+      "label": "Battle of Marathon",
+      "sub": "Battle",
+      "value": -490,
+      "display": "490 BCE",
+      "sourceRef": "Wikidata Q31900 P585"
+    },
+    {
+      "id": "Q131969",
+      "label": "Battle of Thermopylae",
+      "sub": "Battle",
+      "value": -480,
+      "display": "480 BCE",
+      "sourceRef": "Wikidata Q131969 P585"
+    },
+    {
+      "id": "Q33745",
+      "label": "Peloponnesian War",
+      "sub": "War",
+      "value": -431,
+      "display": "431 BCE",
+      "sourceRef": "Wikidata Q33745 P580"
+    },
+    {
+      "id": "Q124988",
+      "label": "Punic Wars",
+      "sub": "Historical Event",
+      "value": -264,
+      "display": "264 BCE",
+      "sourceRef": "Wikidata Q124988 P580"
+    },
+    {
+      "id": "Q6271",
+      "label": "Second Punic War",
+      "sub": "War",
+      "value": -218,
+      "display": "218 BCE",
+      "sourceRef": "Wikidata Q6271 P580"
+    },
+    {
+      "id": "Q486124",
+      "label": "Battle of Badr",
+      "sub": "Battle",
+      "value": 624,
+      "display": "624",
+      "sourceRef": "Wikidata Q486124 P585"
+    },
+    {
+      "id": "Q79791",
+      "label": "Reconquista",
+      "sub": "War",
+      "value": 722,
+      "display": "722",
+      "sourceRef": "Wikidata Q79791 P580"
+    },
+    {
+      "id": "Q83224",
+      "label": "Battle of Hastings",
+      "sub": "Battle",
+      "value": 1066,
+      "display": "1066",
+      "sourceRef": "Wikidata Q83224 P585"
+    },
+    {
+      "id": "Q12546",
+      "label": "Crusades",
+      "sub": "War",
+      "value": 1095,
+      "display": "1095",
+      "sourceRef": "Wikidata Q12546 P580"
+    },
+    {
+      "id": "Q51649",
+      "label": "First Crusade",
+      "sub": "War",
+      "value": 1096,
+      "display": "1096",
+      "sourceRef": "Wikidata Q51649 P580"
+    },
+    {
+      "id": "Q51654",
+      "label": "Second Crusade",
+      "sub": "War",
+      "value": 1147,
+      "display": "1147",
+      "sourceRef": "Wikidata Q51654 P580"
+    },
+    {
+      "id": "Q51656",
+      "label": "Fourth Crusade",
+      "sub": "War",
+      "value": 1202,
+      "display": "1202",
+      "sourceRef": "Wikidata Q51656 P580"
+    },
+    {
+      "id": "Q12551",
+      "label": "Hundred Years' War",
+      "sub": "War",
+      "value": 1337,
+      "display": "1337",
+      "sourceRef": "Wikidata Q12551 P580"
+    },
+    {
+      "id": "Q42005",
+      "label": "Black Death",
+      "sub": "Pandemic",
+      "value": 1346,
+      "display": "1346",
+      "sourceRef": "Wikidata Q42005 P580"
+    },
+    {
+      "id": "Q160077",
+      "label": "Fall of Constantinople",
+      "sub": "Siege",
+      "value": 1453,
+      "display": "1453",
+      "sourceRef": "Wikidata Q160077 P580"
+    },
+    {
+      "id": "Q127751",
+      "label": "Wars of the Roses",
+      "sub": "Civil War",
+      "value": 1455,
+      "display": "1455",
+      "sourceRef": "Wikidata Q127751 P580"
+    },
+    {
+      "id": "Q164432",
+      "label": "Eighty Years' War",
+      "sub": "Civil War",
+      "value": 1568,
+      "display": "1568",
+      "sourceRef": "Wikidata Q164432 P580"
+    },
+    {
+      "id": "Q2487",
+      "label": "Thirty Years' War",
+      "sub": "War",
+      "value": 1618,
+      "display": "1618",
+      "sourceRef": "Wikidata Q2487 P580"
+    },
+    {
+      "id": "Q80330",
+      "label": "English Civil War",
+      "sub": "Civil War",
+      "value": 1642,
+      "display": "1642",
+      "sourceRef": "Wikidata Q80330 P580"
+    },
+    {
+      "id": "Q150995",
+      "label": "Peace of Westph",
+      "sub": "Treaty",
+      "value": 1648,
+      "display": "1648",
+      "sourceRef": "Wikidata Q150995 P585"
+    },
+    {
+      "id": "Q151616",
+      "label": "Great Northern War",
+      "sub": "War",
+      "value": 1700,
+      "display": "1700",
+      "sourceRef": "Wikidata Q151616 P580"
+    },
+    {
+      "id": "Q150701",
+      "label": "War of the Spanish Succession",
+      "sub": "World War",
+      "value": 1701,
+      "display": "1701",
+      "sourceRef": "Wikidata Q150701 P580"
+    },
+    {
+      "id": "Q33143",
+      "label": "Seven Years' War",
+      "sub": "War",
+      "value": 1756,
+      "display": "1756",
+      "sourceRef": "Wikidata Q33143 P580"
+    },
+    {
+      "id": "Q192769",
+      "label": "American Revolution",
+      "sub": "Revolution",
+      "value": 1763,
+      "display": "1763",
+      "sourceRef": "Wikidata Q192769 P585"
+    },
+    {
+      "id": "Q40949",
+      "label": "American Revolutionary War",
+      "sub": "Revolution",
+      "value": 1775,
+      "display": "1775",
+      "sourceRef": "Wikidata Q40949 P580"
+    },
+    {
+      "id": "Q78994",
+      "label": "Napoleonic Wars",
+      "sub": "Historical Event",
+      "value": 1803,
+      "display": "1803",
+      "sourceRef": "Wikidata Q78994 P580"
+    },
+    {
+      "id": "Q134114",
+      "label": "Battle of Austerlitz",
+      "sub": "Battle",
+      "value": 1805,
+      "display": "1805",
+      "sourceRef": "Wikidata Q134114 P585"
+    },
+    {
+      "id": "Q171416",
+      "label": "Battle of Trafalgar",
+      "sub": "Battle",
+      "value": 1805,
+      "display": "1805",
+      "sourceRef": "Wikidata Q171416 P585"
+    },
+    {
+      "id": "Q179250",
+      "label": "French invasion of Russia",
+      "sub": "Invasion",
+      "value": 1812,
+      "display": "1812",
+      "sourceRef": "Wikidata Q179250 P580"
+    },
+    {
+      "id": "Q48314",
+      "label": "Battle of Waterloo",
+      "sub": "Battle",
+      "value": 1815,
+      "display": "1815",
+      "sourceRef": "Wikidata Q48314 P585"
+    },
+    {
+      "id": "Q46362",
+      "label": "Congress of Vienna",
+      "sub": "Treaty",
+      "value": 1815,
+      "display": "1815",
+      "sourceRef": "Wikidata Q46362 P585"
+    },
+    {
+      "id": "Q191282",
+      "label": "First Opium War",
+      "sub": "War",
+      "value": 1839,
+      "display": "1839",
+      "sourceRef": "Wikidata Q191282 P580"
+    },
+    {
+      "id": "Q6683",
+      "label": "Mexican-American War",
+      "sub": "War",
+      "value": 1846,
+      "display": "1846",
+      "sourceRef": "Wikidata Q6683 P580"
+    },
+    {
+      "id": "Q254106",
+      "label": "Crimean War",
+      "sub": "War",
+      "value": 1853,
+      "display": "1853",
+      "sourceRef": "Wikidata Q254106 P580"
+    },
+    {
+      "id": "Q46083",
+      "label": "Franco-Prussian War",
+      "sub": "War",
+      "value": 1870,
+      "display": "1870",
+      "sourceRef": "Wikidata Q46083 P580"
+    },
+    {
+      "id": "Q133132",
+      "label": "Paris Commune",
+      "sub": "Historical Event",
+      "value": 1871,
+      "display": "1871",
+      "sourceRef": "Wikidata Q133132 P580"
+    },
+    {
+      "id": "Q174205",
+      "label": "Tenth Russo-Turkish War",
+      "sub": "War",
+      "value": 1878,
+      "display": "1878",
+      "sourceRef": "Wikidata Q174205 P585"
+    },
+    {
+      "id": "Q178687",
+      "label": "First Sino-Japanese War",
+      "sub": "War",
+      "value": 1894,
+      "display": "1894",
+      "sourceRef": "Wikidata Q178687 P580"
+    },
+    {
+      "id": "Q12583",
+      "label": "Spanish–American War",
+      "sub": "War",
+      "value": 1898,
+      "display": "1898",
+      "sourceRef": "Wikidata Q12583 P585"
+    },
+    {
+      "id": "Q150229",
+      "label": "Boxer Rebellion",
+      "sub": "Uprising",
+      "value": 1899,
+      "display": "1899",
+      "sourceRef": "Wikidata Q150229 P580"
+    },
+    {
+      "id": "Q159950",
+      "label": "Russo-Japanese War",
+      "sub": "War",
+      "value": 1904,
+      "display": "1904",
+      "sourceRef": "Wikidata Q159950 P580"
+    },
+    {
+      "id": "Q165725",
+      "label": "Balkan Wars",
+      "sub": "Historical Event",
+      "value": 1912,
+      "display": "1912",
+      "sourceRef": "Wikidata Q165725 P580"
+    },
+    {
+      "id": "Q177918",
+      "label": "First Balkan War",
+      "sub": "War",
+      "value": 1912,
+      "display": "1912",
+      "sourceRef": "Wikidata Q177918 P580"
+    },
+    {
+      "id": "Q80034",
+      "label": "Armenian Genocide",
+      "sub": "Historical Event",
+      "value": 1915,
+      "display": "1915",
+      "sourceRef": "Wikidata Q80034 P585"
+    },
+    {
+      "id": "Q164983",
+      "label": "Gallipoli Campaign",
+      "sub": "Military Operation",
+      "value": 1915,
+      "display": "1915",
+      "sourceRef": "Wikidata Q164983 P580"
+    },
+    {
+      "id": "Q101534",
+      "label": "February Revolution",
+      "sub": "Revolution",
+      "value": 1917,
+      "display": "1917",
+      "sourceRef": "Wikidata Q101534 P585"
+    },
+    {
+      "id": "Q42976",
+      "label": "October Revolution",
+      "sub": "Revolution",
+      "value": 1917,
+      "display": "1917",
+      "sourceRef": "Wikidata Q42976 P585"
+    },
+    {
+      "id": "Q79911",
+      "label": "Russian Civil War",
+      "sub": "Civil War",
+      "value": 1917,
+      "display": "1917",
+      "sourceRef": "Wikidata Q79911 P580"
+    },
+    {
+      "id": "Q8729",
+      "label": "Russian Revolution",
+      "sub": "Revolution",
+      "value": 1917,
+      "display": "1917",
+      "sourceRef": "Wikidata Q8729 P585"
+    },
+    {
+      "id": "Q199820",
+      "label": "Paris Peace Conference",
+      "sub": "Treaty",
+      "value": 1919,
+      "display": "1919",
+      "sourceRef": "Wikidata Q199820 P585"
+    },
+    {
+      "id": "Q8736",
+      "label": "Treaty of Versailles",
+      "sub": "Treaty",
+      "value": 1919,
+      "display": "1919",
+      "sourceRef": "Wikidata Q8736 P585"
+    },
+    {
+      "id": "Q165058",
+      "label": "Holodomor",
+      "sub": "Historical Event",
+      "value": 1932,
+      "display": "1932",
+      "sourceRef": "Wikidata Q165058 P580"
+    },
+    {
+      "id": "Q2763",
+      "label": "The Holocaust",
+      "sub": "Historical Event",
+      "value": 1933,
+      "display": "1933",
+      "sourceRef": "Wikidata Q2763 P580"
+    },
+    {
+      "id": "Q10859",
+      "label": "Spanish Civil War",
+      "sub": "Civil War",
+      "value": 1936,
+      "display": "1936",
+      "sourceRef": "Wikidata Q10859 P580"
+    },
+    {
+      "id": "Q170314",
+      "label": "Second Sino-Japanese War",
+      "sub": "War",
+      "value": 1937,
+      "display": "1937",
+      "sourceRef": "Wikidata Q170314 P580"
+    },
+    {
+      "id": "Q36756",
+      "label": "Kristallnacht",
+      "sub": "Historical Event",
+      "value": 1938,
+      "display": "1938",
+      "sourceRef": "Wikidata Q36756 P585"
+    },
+    {
+      "id": "Q154255",
+      "label": "Munich agreement",
+      "sub": "Treaty",
+      "value": 1938,
+      "display": "1938",
+      "sourceRef": "Wikidata Q154255 P585"
+    },
+    {
+      "id": "Q130796",
+      "label": "Molotov–Ribbentrop Pact",
+      "sub": "Treaty",
+      "value": 1939,
+      "display": "1939",
+      "sourceRef": "Wikidata Q130796 P585"
+    },
+    {
+      "id": "Q134949",
+      "label": "Winter War",
+      "sub": "War",
+      "value": 1939,
+      "display": "1939",
+      "sourceRef": "Wikidata Q134949 P580"
+    },
+    {
+      "id": "Q154720",
+      "label": "Battle of Britain",
+      "sub": "Battle",
+      "value": 1940,
+      "display": "1940",
+      "sourceRef": "Wikidata Q154720 P585"
+    },
+    {
+      "id": "Q151340",
+      "label": "Battle of France",
+      "sub": "Battle",
+      "value": 1940,
+      "display": "1940",
+      "sourceRef": "Wikidata Q151340 P580"
+    },
+    {
+      "id": "Q134301",
+      "label": "Katyn massacre",
+      "sub": "War",
+      "value": 1940,
+      "display": "1940",
+      "sourceRef": "Wikidata Q134301 P585"
+    },
+    {
+      "id": "Q52418",
+      "label": "Attack on Pearl Harbor",
+      "sub": "Battle",
+      "value": 1941,
+      "display": "1941",
+      "sourceRef": "Wikidata Q52418 P585"
+    },
+    {
+      "id": "Q189266",
+      "label": "Eastern Front",
+      "sub": "War",
+      "value": 1941,
+      "display": "1941",
+      "sourceRef": "Wikidata Q189266 P580"
+    },
+    {
+      "id": "Q83055",
+      "label": "Operation Barbarossa",
+      "sub": "Invasion",
+      "value": 1941,
+      "display": "1941",
+      "sourceRef": "Wikidata Q83055 P580"
+    },
+    {
+      "id": "Q184425",
+      "label": "Pacific War",
+      "sub": "War",
+      "value": 1941,
+      "display": "1941",
+      "sourceRef": "Wikidata Q184425 P580"
+    },
+    {
+      "id": "Q38789",
+      "label": "Battle of Stalingrad",
+      "sub": "Battle",
+      "value": 1942,
+      "display": "1942",
+      "sourceRef": "Wikidata Q38789 P580"
+    },
+    {
+      "id": "Q171328",
+      "label": "Charter of the United Nations",
+      "sub": "Treaty",
+      "value": 1945,
+      "display": "1945",
+      "sourceRef": "Wikidata Q171328 P585"
+    },
+    {
+      "id": "Q151187",
+      "label": "Potsdam Conference",
+      "sub": "Treaty",
+      "value": 1945,
+      "display": "1945",
+      "sourceRef": "Wikidata Q151187 P580"
+    },
+    {
+      "id": "Q488",
+      "label": "atomic bombings of Hiroshima and Nagasaki",
+      "sub": "Bombing",
+      "value": 1945,
+      "display": "1945",
+      "sourceRef": "Wikidata Q488 P585"
+    },
+    {
+      "id": "Q179975",
+      "label": "Chinese Civil War",
+      "sub": "Civil War",
+      "value": 1946,
+      "display": "1946",
+      "sourceRef": "Wikidata Q179975 P585"
+    },
+    {
+      "id": "Q183191",
+      "label": "European Convention on Human Rights",
+      "sub": "Treaty",
+      "value": 1950,
+      "display": "1950",
+      "sourceRef": "Wikidata Q183191 P585"
+    },
+    {
+      "id": "Q8663",
+      "label": "Korean War",
+      "sub": "War",
+      "value": 1950,
+      "display": "1950",
+      "sourceRef": "Wikidata Q8663 P580"
+    },
+    {
+      "id": "Q49101",
+      "label": "Suez Crisis",
+      "sub": "Military Operation",
+      "value": 1957,
+      "display": "1957",
+      "sourceRef": "Wikidata Q49101 P585"
+    },
+    {
+      "id": "Q182814",
+      "label": "Antarctic Treaty System",
+      "sub": "Treaty",
+      "value": 1959,
+      "display": "1959",
+      "sourceRef": "Wikidata Q182814 P585"
+    },
+    {
+      "id": "Q11264",
+      "label": "Cuban Revolution",
+      "sub": "Revolution",
+      "value": 1959,
+      "display": "1959",
+      "sourceRef": "Wikidata Q11264 P585"
+    },
+    {
+      "id": "Q12199",
+      "label": "HIV/AIDS",
+      "sub": "Pandemic",
+      "value": 1959,
+      "display": "1959",
+      "sourceRef": "Wikidata Q12199 P580"
+    },
+    {
+      "id": "Q8690",
+      "label": "Cultural Revolution",
+      "sub": "Revolution",
+      "value": 1966,
+      "display": "1966",
+      "sourceRef": "Wikidata Q8690 P580"
+    },
+    {
+      "id": "Q49077",
+      "label": "Six-Day War",
+      "sub": "War",
+      "value": 1967,
+      "display": "1967",
+      "sourceRef": "Wikidata Q49077 P580"
+    },
+    {
+      "id": "Q186444",
+      "label": "Treaty on the Non-Proliferation of Nuclear Weapons",
+      "sub": "Treaty",
+      "value": 1968,
+      "display": "1968",
+      "sourceRef": "Wikidata Q186444 P585"
+    },
+    {
+      "id": "Q43653",
+      "label": "Apollo 11",
+      "sub": "Spaceflight",
+      "value": 1969,
+      "display": "1969",
+      "sourceRef": "Wikidata Q43653 P619"
+    },
+    {
+      "id": "Q170170",
+      "label": "Ramsar Convention",
+      "sub": "Treaty",
+      "value": 1971,
+      "display": "1971",
+      "sourceRef": "Wikidata Q170170 P585"
+    },
+    {
+      "id": "Q49100",
+      "label": "Yom Kippur War",
+      "sub": "War",
+      "value": 1973,
+      "display": "1973",
+      "sourceRef": "Wikidata Q49100 P580"
+    },
+    {
+      "id": "Q8740",
+      "label": "Vietnam War",
+      "sub": "War",
+      "value": 1975,
+      "display": "1975",
+      "sourceRef": "Wikidata Q8740 P585"
+    },
+    {
+      "id": "Q126065",
+      "label": "Iranian Revolution",
+      "sub": "Revolution",
+      "value": 1978,
+      "display": "1978",
+      "sourceRef": "Wikidata Q126065 P580"
+    },
+    {
+      "id": "Q83085",
+      "label": "Soviet-Afghan War",
+      "sub": "War",
+      "value": 1979,
+      "display": "1979",
+      "sourceRef": "Wikidata Q83085 P580"
+    },
+    {
+      "id": "Q82664",
+      "label": "Iran–Iraq War",
+      "sub": "War",
+      "value": 1980,
+      "display": "1980",
+      "sourceRef": "Wikidata Q82664 P580"
+    },
+    {
+      "id": "Q48249",
+      "label": "Falklands War",
+      "sub": "War",
+      "value": 1982,
+      "display": "1982",
+      "sourceRef": "Wikidata Q48249 P585"
+    },
+    {
+      "id": "Q2822795",
+      "label": "Schengen Agreement",
+      "sub": "Treaty",
+      "value": 1985,
+      "display": "1985",
+      "sourceRef": "Wikidata Q2822795 P585"
+    },
+    {
+      "id": "Q486",
+      "label": "Chernobyl disaster",
+      "sub": "Nuclear Accident",
+      "value": 1986,
+      "display": "1986",
+      "sourceRef": "Wikidata Q486 P585"
+    },
+    {
+      "id": "Q466087",
+      "label": "Convention on the Rights of the Child",
+      "sub": "Treaty",
+      "value": 1989,
+      "display": "1989",
+      "sourceRef": "Wikidata Q466087 P585"
+    },
+    {
+      "id": "Q37643",
+      "label": "Gulf War",
+      "sub": "War",
+      "value": 1990,
+      "display": "1990",
+      "sourceRef": "Wikidata Q37643 P580"
+    },
+    {
+      "id": "Q11146",
+      "label": "Maastricht Treaty",
+      "sub": "Treaty",
+      "value": 1992,
+      "display": "1992",
+      "sourceRef": "Wikidata Q11146 P585"
+    },
+    {
+      "id": "Q29269",
+      "label": "First Chechen War",
+      "sub": "War",
+      "value": 1994,
+      "display": "1994",
+      "sourceRef": "Wikidata Q29269 P580"
+    },
+    {
+      "id": "Q170334",
+      "label": "Srebrenica massacre",
+      "sub": "War",
+      "value": 1995,
+      "display": "1995",
+      "sourceRef": "Wikidata Q170334 P585"
+    },
+    {
+      "id": "Q165585",
+      "label": "Cassini−Huygens",
+      "sub": "Spaceflight",
+      "value": 1997,
+      "display": "1997",
+      "sourceRef": "Wikidata Q165585 P619"
+    },
+    {
+      "id": "Q47359",
+      "label": "Kyoto Protocol",
+      "sub": "Historical Event",
+      "value": 1997,
+      "display": "1997",
+      "sourceRef": "Wikidata Q47359 P585"
+    },
+    {
+      "id": "Q10806",
+      "label": "September 11 attacks",
+      "sub": "Historical Event",
+      "value": 2001,
+      "display": "2001",
+      "sourceRef": "Wikidata Q10806 P585"
+    },
+    {
+      "id": "Q545449",
+      "label": "Iraq War",
+      "sub": "Invasion",
+      "value": 2003,
+      "display": "2003",
+      "sourceRef": "Wikidata Q545449 P580"
+    },
+    {
+      "id": "Q16422",
+      "label": "Hurricane Katrina",
+      "sub": "Historical Event",
+      "value": 2005,
+      "display": "2005",
+      "sourceRef": "Wikidata Q16422 P585"
+    },
+    {
+      "id": "Q52843",
+      "label": "Treaty of Lisbon",
+      "sub": "Treaty",
+      "value": 2007,
+      "display": "2007",
+      "sourceRef": "Wikidata Q52843 P585"
+    },
+    {
+      "id": "Q620735",
+      "label": "Russo-Georgian War",
+      "sub": "War",
+      "value": 2008,
+      "display": "2008",
+      "sourceRef": "Wikidata Q620735 P585"
+    },
+    {
+      "id": "Q33761",
+      "label": "Arab Spring",
+      "sub": "Revolution",
+      "value": 2010,
+      "display": "2010",
+      "sourceRef": "Wikidata Q33761 P585"
+    },
+    {
+      "id": "Q81545",
+      "label": "Libyan Civil War",
+      "sub": "Revolution",
+      "value": 2011,
+      "display": "2011",
+      "sourceRef": "Wikidata Q81545 P580"
+    },
+    {
+      "id": "Q178810",
+      "label": "Syrian Civil War",
+      "sub": "Civil War",
+      "value": 2011,
+      "display": "2011",
+      "sourceRef": "Wikidata Q178810 P580"
+    },
+    {
+      "id": "Q15224558",
+      "label": "Euromaidan",
+      "sub": "Coup",
+      "value": 2013,
+      "display": "2013",
+      "sourceRef": "Wikidata Q15224558 P580"
+    },
+    {
+      "id": "Q15920546",
+      "label": "Russian annexation of Crimea",
+      "sub": "Military Operation",
+      "value": 2014,
+      "display": "2014",
+      "sourceRef": "Wikidata Q15920546 P585"
+    },
+    {
+      "id": "Q15860072",
+      "label": "Russo-Ukrainian war",
+      "sub": "War",
+      "value": 2014,
+      "display": "2014",
+      "sourceRef": "Wikidata Q15860072 P580"
+    },
+    {
+      "id": "Q18718876",
+      "label": "Charlie Hebdo shooting",
+      "sub": "Terrorist Attack",
+      "value": 2015,
+      "display": "2015",
+      "sourceRef": "Wikidata Q18718876 P585"
+    },
+    {
+      "id": "Q21707860",
+      "label": "Paris Agreement",
+      "sub": "Treaty",
+      "value": 2015,
+      "display": "2015",
+      "sourceRef": "Wikidata Q21707860 P585"
+    },
+    {
+      "id": "Q81068910",
+      "label": "COVID-19 pandemic",
+      "sub": "Pandemic",
+      "value": 2019,
+      "display": "2019",
+      "sourceRef": "Wikidata Q81068910 P580"
+    },
+    {
+      "id": "Q62066211",
+      "label": "Christchurch mosque shootings",
+      "sub": "Terrorist Attack",
+      "value": 2019,
+      "display": "2019",
+      "sourceRef": "Wikidata Q62066211 P585"
+    },
+    {
+      "id": "Q104705419",
+      "label": "January 6 United States Capitol attack",
+      "sub": "Coup",
+      "value": 2021,
+      "display": "2021",
+      "sourceRef": "Wikidata Q104705419 P585"
+    },
+    {
+      "id": "Q110999040",
+      "label": "full-scale Russo-Ukrainian war",
+      "sub": "Invasion",
+      "value": 2022,
+      "display": "2022",
+      "sourceRef": "Wikidata Q110999040 P585"
+    },
+    {
+      "id": "Q122962941",
+      "label": "Gaza War",
+      "sub": "War",
+      "value": 2023,
+      "display": "2023",
+      "sourceRef": "Wikidata Q122962941 P580"
+    },
+    {
+      "id": "Q124086054",
+      "label": "Gaza genocide",
+      "sub": "War",
+      "value": 2023,
+      "display": "2023",
+      "sourceRef": "Wikidata Q124086054 P580"
+    },
+    {
+      "id": "Q127421251",
+      "label": "attempted assassination of Donald Trump in Pennsylvania",
+      "sub": "Assassination",
+      "value": 2024,
+      "display": "2024",
+      "sourceRef": "Wikidata Q127421251 P585"
+    },
+    {
+      "id": "Q134900605",
+      "label": "Twelve-Day War",
+      "sub": "War",
+      "value": 2025,
+      "display": "2025",
+      "sourceRef": "Wikidata Q134900605 P585"
+    }
+  ]
+}

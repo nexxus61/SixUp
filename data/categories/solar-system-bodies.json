@@ -1,0 +1,483 @@
+{
+  "id": "solar-system-bodies",
+  "group": "group2",
+  "title": "Solar System Bodies (Mean Diameter)",
+  "prompt": "Sort these solar system bodies by mean diameter.",
+  "unit": "km",
+  "normalSort": "asc",
+  "directions": {
+    "asc": "Smallest → Largest",
+    "desc": "Largest → Smallest"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapPct": 5
+  },
+  "sourceNote": "Mean diameter in km — Wikidata P2386 (diameter) or 2 × P2120 (radius) via QLever; bodies whose sources disagree by more than 5% are excluded. Retrieved 2026-12-15.",
+  "sources": [
+    {
+      "name": "QLever Wikidata SPARQL: solar system bodies (P2386, P2120) [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T16:55:20Z",
+      "bytes": 1190381,
+      "sha256": "ec305fede38864c4acbf04bda84a354f742095b899453667f00bb9c5eac5b5aa",
+      "rawFile": "data/raw/qlever-solar-bodies.json",
+      "querySha256": "d29a90cce1501a87afaa40061903dd006cd9c81d4b87065df557cbc690027762"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: solar body classes (P31) (batch 1, 150 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T16:55:21Z",
+      "bytes": 18496,
+      "sha256": "061f54eb0fa2f1e94cf0f463efc6d309a7c4ee24a136463a8cbdf3a53e29df05",
+      "rawFile": "data/raw/qlever-solar-types-1.json",
+      "querySha256": "c0c52c3b02f79a95605837ab2b375724d7831a37f8a9f6f59d07b0194ed66bfa"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: solar body classes (P31) (batch 2, 150 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T16:55:22Z",
+      "bytes": 18296,
+      "sha256": "aa77c81c1f1633fb9414f00e523242456744af5b4236f658bbc3215cca398cdc",
+      "rawFile": "data/raw/qlever-solar-types-2.json",
+      "querySha256": "3eb94c7a6316594be7ccc9a97305e93d74b47f30fd5005dcb483cfa65d8b62f7"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: solar body classes (P31) (batch 3, 150 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T16:55:22Z",
+      "bytes": 18427,
+      "sha256": "c3b250276975c7c2e5552f65db3ac5de036664674ade8e9977cea28305125981",
+      "rawFile": "data/raw/qlever-solar-types-3.json",
+      "querySha256": "700f5861706d6b89bb317a340c41a71ca8dc12116d2532dbf20e0b510d647668"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: solar body classes (P31) (batch 4, 150 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T16:55:23Z",
+      "bytes": 18317,
+      "sha256": "902e8f2bfc87b2f0326daf6009b0c0246d50545686bc34b4b4c345816c538d3d",
+      "rawFile": "data/raw/qlever-solar-types-4.json",
+      "querySha256": "c39b7d839249770968a5a0d9fbcb92b548ef1687373df5ca328c3be29ae1911a"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: solar body classes (P31) (batch 5, 150 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T16:55:24Z",
+      "bytes": 18611,
+      "sha256": "d7652f5b36fcf3bd23a359dc300ca9fa1fa7e317902ad9f5d96fe9f0e9773c12",
+      "rawFile": "data/raw/qlever-solar-types-5.json",
+      "querySha256": "3915c6484d8997212467cf562d0fb5290e7316e8efcadba40d095fc84671888b"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: solar body classes (P31) (batch 6, 150 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T16:55:24Z",
+      "bytes": 18380,
+      "sha256": "c2547b54c77e81e312d21401f38ba59336a845adbd2547d879c1acde9155b72a",
+      "rawFile": "data/raw/qlever-solar-types-6.json",
+      "querySha256": "071c2b8186a722174b15e7f4a25b93263d66d6a4dd1658269d00b29411f1bd9a"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: solar body classes (P31) (batch 7, 150 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T16:55:25Z",
+      "bytes": 18915,
+      "sha256": "5afa2b5e03855417fbe6aa10cfb4ea7a3d8860c4d88ec8c0d4b0803f95344490",
+      "rawFile": "data/raw/qlever-solar-types-7.json",
+      "querySha256": "43d0d6d17cdebc60333dea95bad43c5b6c086eee66cec206ad2e5c1c25f9211d"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: solar body classes (P31) (batch 8, 150 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T16:55:26Z",
+      "bytes": 20292,
+      "sha256": "d3bfd7e18c6cfbd6d7d3e23fb62851bd76a3d4a08a9174121dd69c829f886ae1",
+      "rawFile": "data/raw/qlever-solar-types-8.json",
+      "querySha256": "ba6146ed729a959e1bba5702653354c186f605410a0d0633a6688b496f914f11"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: solar body classes (P31) (batch 9, 150 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T16:55:27Z",
+      "bytes": 18693,
+      "sha256": "37c30f0dc19a1c09934b6bf11529743e9ee7f9e56a1e064e7bfc1fdd9325e3d4",
+      "rawFile": "data/raw/qlever-solar-types-9.json",
+      "querySha256": "1f71cc2cfca0d9dc534e57b191a5401382748a0676f83172992f03ebcbf9a937"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: solar body classes (P31) (batch 10, 31 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T16:55:27Z",
+      "bytes": 3813,
+      "sha256": "ebeac70d9d909544c0068b72d8445b5da94348b4e01e42dda7f810666211acb7",
+      "rawFile": "data/raw/qlever-solar-types-10.json",
+      "querySha256": "635b1bedeea89a53369d209d293a77364cf031ad8436d039e92c5718939f6826"
+    }
+  ],
+  "generatedAt": "2026-12-15T16:55:14Z",
+  "generator": "scripts/fetch_group2_history_science.py v1.0.0",
+  "itemCount": 45,
+  "items": [
+    {
+      "id": "Q23054",
+      "label": "Halley's Comet",
+      "sub": "Comet",
+      "value": 11,
+      "display": "11 km",
+      "sourceRef": "Wikidata Q23054 P2386/P2120"
+    },
+    {
+      "id": "Q7548",
+      "label": "Deimos",
+      "sub": "Moon of Mars",
+      "value": 12,
+      "display": "12 km",
+      "sourceRef": "Wikidata Q7548 P2386/P2120"
+    },
+    {
+      "id": "Q16757",
+      "label": "Adrastea",
+      "sub": "Moon of Jupiter",
+      "value": 16,
+      "display": "16 km",
+      "sourceRef": "Wikidata Q16757 P2386/P2120"
+    },
+    {
+      "id": "Q16711",
+      "label": "433 Eros",
+      "sub": "Asteroid",
+      "value": 17,
+      "display": "17 km",
+      "sourceRef": "Wikidata Q16711 P2386/P2120"
+    },
+    {
+      "id": "Q7547",
+      "label": "Phobos",
+      "sub": "Moon of Mars",
+      "value": 22,
+      "display": "22 km",
+      "sourceRef": "Wikidata Q7547 P2386/P2120"
+    },
+    {
+      "id": "Q16755",
+      "label": "Metis",
+      "sub": "Moon of Jupiter",
+      "value": 43,
+      "display": "43 km",
+      "sourceRef": "Wikidata Q16755 P2386/P2120"
+    },
+    {
+      "id": "Q16765",
+      "label": "Thebe",
+      "sub": "Moon of Jupiter",
+      "value": 99,
+      "display": "99 km",
+      "sourceRef": "Wikidata Q16765 P2386/P2120"
+    },
+    {
+      "id": "Q3257",
+      "label": "Amalthea",
+      "sub": "Moon of Jupiter",
+      "value": 167,
+      "display": "167 km",
+      "sourceRef": "Wikidata Q3257 P2386/P2120"
+    },
+    {
+      "id": "Q15034",
+      "label": "Mimas",
+      "sub": "Moon of Saturn",
+      "value": 406,
+      "display": "406 km",
+      "sourceRef": "Wikidata Q15034 P2386/P2120"
+    },
+    {
+      "id": "Q2640",
+      "label": "10 Hygiea",
+      "sub": "Asteroid",
+      "value": 407,
+      "display": "407 km",
+      "sourceRef": "Wikidata Q2640 P2386/P2120"
+    },
+    {
+      "id": "Q16081",
+      "label": "Proteus",
+      "sub": "Moon of Neptune",
+      "value": 419,
+      "display": "419 km",
+      "sourceRef": "Wikidata Q16081 P2386/P2120"
+    },
+    {
+      "id": "Q3352",
+      "label": "Miranda",
+      "sub": "Moon of Uranus",
+      "value": 470,
+      "display": "470 km",
+      "sourceRef": "Wikidata Q3352 P2386/P2120"
+    },
+    {
+      "id": "Q3303",
+      "label": "Enceladus",
+      "sub": "Moon of Saturn",
+      "value": 504,
+      "display": "504 km",
+      "sourceRef": "Wikidata Q3303 P2386/P2120"
+    },
+    {
+      "id": "Q3002",
+      "label": "2 Pallas",
+      "sub": "Asteroid",
+      "value": 512,
+      "display": "512 km",
+      "sourceRef": "Wikidata Q3002 P2386/P2120"
+    },
+    {
+      "id": "Q3030",
+      "label": "Vesta",
+      "sub": "Asteroid",
+      "value": 524,
+      "display": "524 km",
+      "sourceRef": "Wikidata Q3030 P2386/P2120"
+    },
+    {
+      "id": "Q596",
+      "label": "Ceres",
+      "sub": "Dwarf Planet",
+      "value": 939,
+      "display": "939 km",
+      "sourceRef": "Wikidata Q596 P2386/P2120"
+    },
+    {
+      "id": "Q15610",
+      "label": "Sedna",
+      "sub": "Dwarf Planet",
+      "value": 1010,
+      "display": "1,010 km",
+      "sourceRef": "Wikidata Q15610 P2386/P2120"
+    },
+    {
+      "id": "Q15047",
+      "label": "Tethys",
+      "sub": "Moon of Saturn",
+      "value": 1062,
+      "display": "1,062 km",
+      "sourceRef": "Wikidata Q15047 P2386/P2120"
+    },
+    {
+      "id": "Q15040",
+      "label": "Dione",
+      "sub": "Moon of Saturn",
+      "value": 1123,
+      "display": "1,123 km",
+      "sourceRef": "Wikidata Q15040 P2386/P2120"
+    },
+    {
+      "id": "Q3343",
+      "label": "Ariel",
+      "sub": "Moon of Uranus",
+      "value": 1157,
+      "display": "1,157 km",
+      "sourceRef": "Wikidata Q3343 P2386/P2120"
+    },
+    {
+      "id": "Q3338",
+      "label": "Umbriel",
+      "sub": "Moon of Uranus",
+      "value": 1169,
+      "display": "1,169 km",
+      "sourceRef": "Wikidata Q3338 P2386/P2120"
+    },
+    {
+      "id": "Q6604",
+      "label": "Charon",
+      "sub": "Moon of Pluto",
+      "value": 1210,
+      "display": "1,210 km",
+      "sourceRef": "Wikidata Q6604 P2386/P2120"
+    },
+    {
+      "id": "Q604",
+      "label": "Makemake",
+      "sub": "Dwarf Planet",
+      "value": 1456,
+      "display": "1,456 km",
+      "sourceRef": "Wikidata Q604 P2386/P2120"
+    },
+    {
+      "id": "Q17958",
+      "label": "Iapetus",
+      "sub": "Moon of Saturn",
+      "value": 1469,
+      "display": "1,469 km",
+      "sourceRef": "Wikidata Q17958 P2386/P2120"
+    },
+    {
+      "id": "Q3332",
+      "label": "Oberon",
+      "sub": "Moon of Uranus",
+      "value": 1523,
+      "display": "1,523 km",
+      "sourceRef": "Wikidata Q3332 P2386/P2120"
+    },
+    {
+      "id": "Q15050",
+      "label": "Rhea",
+      "sub": "Moon of Saturn",
+      "value": 1528,
+      "display": "1,528 km",
+      "sourceRef": "Wikidata Q15050 P2386/P2120"
+    },
+    {
+      "id": "Q3322",
+      "label": "Titania",
+      "sub": "Moon of Uranus",
+      "value": 1577,
+      "display": "1,577 km",
+      "sourceRef": "Wikidata Q3322 P2386/P2120"
+    },
+    {
+      "id": "Q611",
+      "label": "Eris",
+      "sub": "Dwarf Planet",
+      "value": 2326,
+      "display": "2,326 km",
+      "sourceRef": "Wikidata Q611 P2386/P2120"
+    },
+    {
+      "id": "Q339",
+      "label": "Pluto",
+      "sub": "Dwarf Planet",
+      "value": 2372,
+      "display": "2,372 km",
+      "sourceRef": "Wikidata Q339 P2386/P2120"
+    },
+    {
+      "id": "Q3359",
+      "label": "Triton",
+      "sub": "Moon of Neptune",
+      "value": 2703,
+      "display": "2,703 km",
+      "sourceRef": "Wikidata Q3359 P2386/P2120"
+    },
+    {
+      "id": "Q3143",
+      "label": "Europa",
+      "sub": "Moon of Jupiter",
+      "value": 3122,
+      "display": "3,122 km",
+      "sourceRef": "Wikidata Q3143 P2386/P2120"
+    },
+    {
+      "id": "Q405",
+      "label": "Moon",
+      "sub": "Moon of Earth",
+      "value": 3475,
+      "display": "3,475 km",
+      "sourceRef": "Wikidata Q405 P2386/P2120"
+    },
+    {
+      "id": "Q3123",
+      "label": "Io",
+      "sub": "Moon of Jupiter",
+      "value": 3652,
+      "display": "3,652 km",
+      "sourceRef": "Wikidata Q3123 P2386/P2120"
+    },
+    {
+      "id": "Q3134",
+      "label": "Callisto",
+      "sub": "Moon of Jupiter",
+      "value": 4821,
+      "display": "4,821 km",
+      "sourceRef": "Wikidata Q3134 P2386/P2120"
+    },
+    {
+      "id": "Q308",
+      "label": "Mercury",
+      "sub": "Planet",
+      "value": 4878,
+      "display": "4,878 km",
+      "sourceRef": "Wikidata Q308 P2386/P2120"
+    },
+    {
+      "id": "Q2565",
+      "label": "Titan",
+      "sub": "Moon of Saturn",
+      "value": 5148,
+      "display": "5,148 km",
+      "sourceRef": "Wikidata Q2565 P2386/P2120"
+    },
+    {
+      "id": "Q3169",
+      "label": "Ganymede",
+      "sub": "Moon of Jupiter",
+      "value": 5262,
+      "display": "5,262 km",
+      "sourceRef": "Wikidata Q3169 P2386/P2120"
+    },
+    {
+      "id": "Q111",
+      "label": "Mars",
+      "sub": "Planet",
+      "value": 6781,
+      "display": "6,781 km",
+      "sourceRef": "Wikidata Q111 P2386/P2120"
+    },
+    {
+      "id": "Q313",
+      "label": "Venus",
+      "sub": "Planet",
+      "value": 12104,
+      "display": "12,104 km",
+      "sourceRef": "Wikidata Q313 P2386/P2120"
+    },
+    {
+      "id": "Q2",
+      "label": "Earth",
+      "sub": "Planet",
+      "value": 12711,
+      "display": "12,711 km",
+      "sourceRef": "Wikidata Q2 P2386/P2120"
+    },
+    {
+      "id": "Q332",
+      "label": "Neptune",
+      "sub": "Planet",
+      "value": 49528,
+      "display": "49,528 km",
+      "sourceRef": "Wikidata Q332 P2386/P2120"
+    },
+    {
+      "id": "Q324",
+      "label": "Uranus",
+      "sub": "Planet",
+      "value": 50727,
+      "display": "50,727 km",
+      "sourceRef": "Wikidata Q324 P2386/P2120"
+    },
+    {
+      "id": "Q193",
+      "label": "Saturn",
+      "sub": "Planet",
+      "value": 116600,
+      "display": "116,600 km",
+      "sourceRef": "Wikidata Q193 P2386/P2120"
+    },
+    {
+      "id": "Q319",
+      "label": "Jupiter",
+      "sub": "Planet",
+      "value": 142984,
+      "display": "142,984 km",
+      "sourceRef": "Wikidata Q319 P2386/P2120"
+    },
+    {
+      "id": "Q525",
+      "label": "Sun",
+      "sub": "Star",
+      "value": 1391400,
+      "display": "1,391,400 km",
+      "sourceRef": "Wikidata Q525 P2386/P2120"
+    }
+  ]
+}

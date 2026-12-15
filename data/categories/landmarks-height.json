@@ -1,0 +1,1010 @@
+{
+  "id": "landmarks-height",
+  "group": "group2",
+  "title": "World Landmarks: Height",
+  "prompt": "Sort these landmarks by height.",
+  "unit": "m",
+  "normalSort": "asc",
+  "directions": {
+    "asc": "Shortest → Tallest",
+    "desc": "Tallest → Shortest"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapPct": 3
+  },
+  "sourceNote": "Height in metres — Wikidata P2048 via QLever (unit-converted; sources must agree within max(1%, 2 m)); country names from REST Countries. Retrieved 2026-12-15.",
+  "sources": [
+    {
+      "name": "QLever Wikidata SPARQL: landmark heights (P2048) [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T16:55:31Z",
+      "bytes": 235856,
+      "sha256": "bcecbbc94bd520ea728a9783739c3386db6dba03e693624cb28c62cbcc0a6815",
+      "rawFile": "data/raw/qlever-landmarks-height.json",
+      "querySha256": "a7c8247216d648e90d24a379fb42986cfcf4d66f25c58f8e330c39ea6eeefd42"
+    },
+    {
+      "name": "REST Countries v3.1 source file (official GitLab repository)",
+      "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
+      "retrievedAt": "2026-12-15T16:55:28Z",
+      "bytes": 1475287,
+      "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
+      "rawFile": "data/raw/rest-countries-v3.1.json"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: landmark countries P17 (batch 1, 140 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T16:55:32Z",
+      "bytes": 33788,
+      "sha256": "143b3bb6432e7472bf191c5dfd389a4a0fdd319c1f417f52926756e51087e4fc",
+      "rawFile": "data/raw/qlever-landmark-countries-1.json",
+      "querySha256": "4153fbf5f485abc0df297cc8bc09fb3f74f8eb741eb782564f6029fb5d72787b"
+    }
+  ],
+  "generatedAt": "2026-12-15T16:55:14Z",
+  "generator": "scripts/fetch_group2_history_science.py v1.0.0",
+  "itemCount": 120,
+  "items": [
+    {
+      "id": "Q130958",
+      "label": "The Great Sphinx",
+      "sub": "Egypt",
+      "value": 20,
+      "display": "20 m",
+      "sourceRef": "Wikidata Q130958 P2048"
+    },
+    {
+      "id": "Q151374",
+      "label": "Olympiastadion",
+      "sub": "Germany",
+      "value": 21,
+      "display": "21 m",
+      "sourceRef": "Wikidata Q151374 P2048"
+    },
+    {
+      "id": "Q2943",
+      "label": "Sistine Chapel",
+      "sub": "Vatican City",
+      "value": 21,
+      "display": "21 m",
+      "sourceRef": "Wikidata Q2943 P2048"
+    },
+    {
+      "id": "Q35525",
+      "label": "White House",
+      "sub": "United States",
+      "value": 21,
+      "display": "21 m",
+      "sourceRef": "Wikidata Q35525 P2048"
+    },
+    {
+      "id": "Q133575",
+      "label": "Cave of Altamira",
+      "sub": "Spain",
+      "value": 22,
+      "display": "22 m",
+      "sourceRef": "Wikidata Q133575 P2048"
+    },
+    {
+      "id": "Q11208",
+      "label": "The Pentagon",
+      "sub": "United States",
+      "value": 22,
+      "display": "22 m",
+      "sourceRef": "Wikidata Q11208 P2048"
+    },
+    {
+      "id": "Q372647",
+      "label": "Chillon Castle",
+      "sub": "Switzerland",
+      "value": 25,
+      "display": "25 m",
+      "sourceRef": "Wikidata Q372647 P2048"
+    },
+    {
+      "id": "Q231140",
+      "label": "Hiroshima Peace Memorial",
+      "sub": "Japan",
+      "value": 25,
+      "display": "25 m",
+      "sourceRef": "Wikidata Q231140 P2048"
+    },
+    {
+      "id": "Q82425",
+      "label": "Brandenburg Gate",
+      "sub": "Germany",
+      "value": 26,
+      "display": "26 m",
+      "sourceRef": "Wikidata Q82425 P2048"
+    },
+    {
+      "id": "Q215897",
+      "label": "Castel del Monte",
+      "sub": "Italy",
+      "value": 26,
+      "display": "26 m",
+      "sourceRef": "Wikidata Q215897 P2048"
+    },
+    {
+      "id": "Q185382",
+      "label": "Trevi Fountain",
+      "sub": "Italy",
+      "value": 26,
+      "display": "26 m",
+      "sourceRef": "Wikidata Q185382 P2048"
+    },
+    {
+      "id": "Q1294648",
+      "label": "Etchmiadzin Cathedral",
+      "sub": "Armenia",
+      "value": 27,
+      "display": "27 m",
+      "sourceRef": "Wikidata Q1294648 P2048"
+    },
+    {
+      "id": "Q184407",
+      "label": "Basilica of Saint-Denis",
+      "sub": "France",
+      "value": 29,
+      "display": "29 m",
+      "sourceRef": "Wikidata Q184407 P2048"
+    },
+    {
+      "id": "Q842822",
+      "label": "Maiden Tower",
+      "sub": "Azerbaijan",
+      "value": 30,
+      "display": "30 m",
+      "sourceRef": "Wikidata Q842822 P2048"
+    },
+    {
+      "id": "Q41553",
+      "label": "Colossus of Rhodes",
+      "sub": "Greece",
+      "value": 33,
+      "display": "33 m",
+      "sourceRef": "Wikidata Q41553 P2048"
+    },
+    {
+      "id": "Q204496",
+      "label": "Millennium Stadium",
+      "sub": "United Kingdom",
+      "value": 33,
+      "display": "33 m",
+      "sourceRef": "Wikidata Q204496 P2048"
+    },
+    {
+      "id": "Q45957",
+      "label": "Red Fort",
+      "sub": "India",
+      "value": 33,
+      "display": "33 m",
+      "sourceRef": "Wikidata Q45957 P2048"
+    },
+    {
+      "id": "Q215003",
+      "label": "Belém Tower",
+      "sub": "Portugal",
+      "value": 35,
+      "display": "35 m",
+      "sourceRef": "Wikidata Q215003 P2048"
+    },
+    {
+      "id": "Q12192963",
+      "label": "Al-Aqsa Mosque",
+      "sub": "Palestine",
+      "value": 37,
+      "display": "37 m",
+      "sourceRef": "Wikidata Q12192963 P2048"
+    },
+    {
+      "id": "Q233678",
+      "label": "Jama Masjid, Delhi",
+      "sub": "India",
+      "value": 40,
+      "display": "40 m",
+      "sourceRef": "Wikidata Q233678 P2048"
+    },
+    {
+      "id": "Q189648",
+      "label": "Humayun's tomb",
+      "sub": "India",
+      "value": 42,
+      "display": "42 m",
+      "sourceRef": "Wikidata Q189648 P2048"
+    },
+    {
+      "id": "Q245347",
+      "label": "India Gate",
+      "sub": "India",
+      "value": 42,
+      "display": "42 m",
+      "sourceRef": "Wikidata Q245347 P2048"
+    },
+    {
+      "id": "Q99309",
+      "label": "Pantheon",
+      "sub": "Italy",
+      "value": 43,
+      "display": "43 m",
+      "sourceRef": "Wikidata Q99309 P2048"
+    },
+    {
+      "id": "Q9202",
+      "label": "Statue of Liberty",
+      "sub": "United States",
+      "value": 46,
+      "display": "46 m",
+      "sourceRef": "Wikidata Q9202 P2048"
+    },
+    {
+      "id": "Q47721",
+      "label": "Prambanan",
+      "sub": "Indonesia",
+      "value": 47,
+      "display": "47 m",
+      "sourceRef": "Wikidata Q47721 P2048"
+    },
+    {
+      "id": "Q151897",
+      "label": "Reichstag building",
+      "sub": "Germany",
+      "value": 47,
+      "display": "47 m",
+      "sourceRef": "Wikidata Q151897 P2048"
+    },
+    {
+      "id": "Q10285",
+      "label": "Colosseum",
+      "sub": "Italy",
+      "value": 48,
+      "display": "48 m",
+      "sourceRef": "Wikidata Q10285 P2048"
+    },
+    {
+      "id": "Q129846",
+      "label": "St. Basil's Cathedral",
+      "sub": "Russia",
+      "value": 48,
+      "display": "48 m",
+      "sourceRef": "Wikidata Q129846 P2048"
+    },
+    {
+      "id": "Q1771696",
+      "label": "Charminar",
+      "sub": "India",
+      "value": 49,
+      "display": "49 m",
+      "sourceRef": "Wikidata Q1771696 P2048"
+    },
+    {
+      "id": "Q245151",
+      "label": "Tower of Hercules",
+      "sub": "Spain",
+      "value": 49,
+      "display": "49 m",
+      "sourceRef": "Wikidata Q245151 P2048"
+    },
+    {
+      "id": "Q64436",
+      "label": "Arc de Triomphe",
+      "sub": "France",
+      "value": 50,
+      "display": "50 m",
+      "sourceRef": "Wikidata Q64436 P2048"
+    },
+    {
+      "id": "Q183529",
+      "label": "Olimpiyskiy National Sports Complex",
+      "sub": "Ukraine",
+      "value": 50,
+      "display": "50 m",
+      "sourceRef": "Wikidata Q183529 P2048"
+    },
+    {
+      "id": "Q43282",
+      "label": "Alexander Nevsky Cathedral",
+      "sub": "Bulgaria",
+      "value": 53,
+      "display": "53 m",
+      "sourceRef": "Wikidata Q43282 P2048"
+    },
+    {
+      "id": "Q643098",
+      "label": "Shah Mosque",
+      "sub": "Iran",
+      "value": 53,
+      "display": "53 m",
+      "sourceRef": "Wikidata Q643098 P2048"
+    },
+    {
+      "id": "Q178643",
+      "label": "Süleymaniye Mosque",
+      "sub": "Turkey",
+      "value": 53,
+      "display": "53 m",
+      "sourceRef": "Wikidata Q178643 P2048"
+    },
+    {
+      "id": "Q330872",
+      "label": "Badshahi Mosque",
+      "sub": "Pakistan",
+      "value": 54,
+      "display": "54 m",
+      "sourceRef": "Wikidata Q330872 P2048"
+    },
+    {
+      "id": "Q33200",
+      "label": "Mosque-Cathedral of Cordoba",
+      "sub": "Spain",
+      "value": 54,
+      "display": "54 m",
+      "sourceRef": "Wikidata Q33200 P2048"
+    },
+    {
+      "id": "Q4513",
+      "label": "Mahabodhi Temple",
+      "sub": "India",
+      "value": 55,
+      "display": "55 m",
+      "sourceRef": "Wikidata Q4513 P2048"
+    },
+    {
+      "id": "Q39054",
+      "label": "Leaning Tower of Pisa",
+      "sub": "Italy",
+      "value": 58,
+      "display": "58 m",
+      "sourceRef": "Wikidata Q39054 P2048"
+    },
+    {
+      "id": "Q192418",
+      "label": "Pyramid of Djoser",
+      "sub": "Egypt",
+      "value": 60,
+      "display": "60 m",
+      "sourceRef": "Wikidata Q192418 P2048"
+    },
+    {
+      "id": "Q91274",
+      "label": "Galata Tower",
+      "sub": "Turkey",
+      "value": 63,
+      "display": "63 m",
+      "sourceRef": "Wikidata Q91274 P2048"
+    },
+    {
+      "id": "Q80541",
+      "label": "Sultan Ahmed Mosque",
+      "sub": "Turkey",
+      "value": 64,
+      "display": "64 m",
+      "sourceRef": "Wikidata Q80541 P2048"
+    },
+    {
+      "id": "Q192981",
+      "label": "Minaret of Jam",
+      "sub": "Afghanistan",
+      "value": 65,
+      "display": "65 m",
+      "sourceRef": "Wikidata Q192981 P2048"
+    },
+    {
+      "id": "Q4152",
+      "label": "Neuschwanstein Castle",
+      "sub": "Germany",
+      "value": 65,
+      "display": "65 m",
+      "sourceRef": "Wikidata Q4152 P2048"
+    },
+    {
+      "id": "Q29238",
+      "label": "Pyramid of the Sun",
+      "sub": "Mexico",
+      "value": 65,
+      "display": "65 m",
+      "sourceRef": "Wikidata Q29238 P2048"
+    },
+    {
+      "id": "Q916943",
+      "label": "Prahadisvarar Temple",
+      "sub": "India",
+      "value": 66,
+      "display": "66 m",
+      "sourceRef": "Wikidata Q916943 P2048"
+    },
+    {
+      "id": "Q610961",
+      "label": "Mexico City Metropolitan Cathedral",
+      "sub": "Mexico",
+      "value": 67,
+      "display": "67 m",
+      "sourceRef": "Wikidata Q610961 P2048"
+    },
+    {
+      "id": "Q45178",
+      "label": "Sydney Opera House",
+      "sub": "Australia",
+      "value": 67,
+      "display": "67 m",
+      "sourceRef": "Wikidata Q45178 P2048"
+    },
+    {
+      "id": "Q2981",
+      "label": "Notre-Dame de Paris",
+      "sub": "France",
+      "value": 69,
+      "display": "69 m",
+      "sourceRef": "Wikidata Q2981 P2048"
+    },
+    {
+      "id": "Q205131",
+      "label": "Leshan Giant Buddha",
+      "sub": "China",
+      "value": 71,
+      "display": "71 m",
+      "sourceRef": "Wikidata Q205131 P2048"
+    },
+    {
+      "id": "Q187635",
+      "label": "Qutb Minar",
+      "sub": "India",
+      "value": 72,
+      "display": "72 m",
+      "sourceRef": "Wikidata Q187635 P2048"
+    },
+    {
+      "id": "Q9141",
+      "label": "Taj Mahal",
+      "sub": "India",
+      "value": 73,
+      "display": "73 m",
+      "sourceRef": "Wikidata Q9141 P2048"
+    },
+    {
+      "id": "Q186282",
+      "label": "Santa Maria Maggiore",
+      "sub": "Italy",
+      "value": 75,
+      "display": "75 m",
+      "sourceRef": "Wikidata Q186282 P2048"
+    },
+    {
+      "id": "Q205136",
+      "label": "Santiago de Compostela Cathedral",
+      "sub": "Spain",
+      "value": 75,
+      "display": "75 m",
+      "sourceRef": "Wikidata Q205136 P2048"
+    },
+    {
+      "id": "Q193193",
+      "label": "Sainte Chapelle",
+      "sub": "France",
+      "value": 76,
+      "display": "76 m",
+      "sourceRef": "Wikidata Q193193 P2048"
+    },
+    {
+      "id": "Q206823",
+      "label": "Reims Cathedral",
+      "sub": "France",
+      "value": 81,
+      "display": "81 m",
+      "sourceRef": "Wikidata Q206823 P2048"
+    },
+    {
+      "id": "Q390169",
+      "label": "Lincoln Cathedral",
+      "sub": "United Kingdom",
+      "value": 83,
+      "display": "83 m",
+      "sourceRef": "Wikidata Q390169 P2048"
+    },
+    {
+      "id": "Q188856",
+      "label": "Panthéon",
+      "sub": "France",
+      "value": 83,
+      "display": "83 m",
+      "sourceRef": "Wikidata Q188856 P2048"
+    },
+    {
+      "id": "Q28785",
+      "label": "Sacré-Cœur",
+      "sub": "France",
+      "value": 83,
+      "display": "83 m",
+      "sourceRef": "Wikidata Q28785 P2048"
+    },
+    {
+      "id": "Q391229",
+      "label": "Tournai Cathedral",
+      "sub": "Belgium",
+      "value": 83,
+      "display": "83 m",
+      "sourceRef": "Wikidata Q391229 P2048"
+    },
+    {
+      "id": "Q54109",
+      "label": "United States Capitol",
+      "sub": "United States",
+      "value": 88,
+      "display": "88 m",
+      "sourceRef": "Wikidata Q54109 P2048"
+    },
+    {
+      "id": "Q500983",
+      "label": "Faisal Mosque",
+      "sub": "Pakistan",
+      "value": 90,
+      "display": "90 m",
+      "sourceRef": "Wikidata Q500983 P2048"
+    },
+    {
+      "id": "Q220728",
+      "label": "Flatiron Building",
+      "sub": "United States",
+      "value": 94,
+      "display": "94 m",
+      "sourceRef": "Wikidata Q220728 P2048"
+    },
+    {
+      "id": "Q41225",
+      "label": "Big Ben",
+      "sub": "United Kingdom",
+      "value": 96,
+      "display": "96 m",
+      "sourceRef": "Wikidata Q41225 P2048"
+    },
+    {
+      "id": "Q11819",
+      "label": "Hungarian Parliament Building",
+      "sub": "Hungary",
+      "value": 96,
+      "display": "96 m",
+      "sourceRef": "Wikidata Q11819 P2048"
+    },
+    {
+      "id": "Q154563",
+      "label": "Berlin Cathedral",
+      "sub": "Germany",
+      "value": 98,
+      "display": "98 m",
+      "sourceRef": "Wikidata Q154563 P2048"
+    },
+    {
+      "id": "Q215423",
+      "label": "Saint Isaac's Cathedral",
+      "sub": "Russia",
+      "value": 102,
+      "display": "102 m",
+      "sourceRef": "Wikidata Q215423 P2048"
+    },
+    {
+      "id": "Q486080",
+      "label": "Prophet's Mosque",
+      "sub": "Saudi Arabia",
+      "value": 105,
+      "display": "105 m",
+      "sourceRef": "Wikidata Q486080 P2048"
+    },
+    {
+      "id": "Q231606",
+      "label": "Seville Cathedral",
+      "sub": "Spain",
+      "value": 105,
+      "display": "105 m",
+      "sourceRef": "Wikidata Q231606 P2048"
+    },
+    {
+      "id": "Q18068",
+      "label": "Milan Cathedral",
+      "sub": "Italy",
+      "value": 108,
+      "display": "108 m",
+      "sourceRef": "Wikidata Q18068 P2048"
+    },
+    {
+      "id": "Q216357",
+      "label": "Grande Arche",
+      "sub": "France",
+      "value": 111,
+      "display": "111 m",
+      "sourceRef": "Wikidata Q216357 P2048"
+    },
+    {
+      "id": "Q173882",
+      "label": "St Paul's Cathedral",
+      "sub": "United Kingdom",
+      "value": 111,
+      "display": "111 m",
+      "sourceRef": "Wikidata Q173882 P2048"
+    },
+    {
+      "id": "Q464535",
+      "label": "Shwedagon Pagoda",
+      "sub": "Myanmar",
+      "value": 112,
+      "display": "112 m",
+      "sourceRef": "Wikidata Q464535 P2048"
+    },
+    {
+      "id": "Q180274",
+      "label": "Chartres Cathedral",
+      "sub": "France",
+      "value": 113,
+      "display": "113 m",
+      "sourceRef": "Wikidata Q180274 P2048"
+    },
+    {
+      "id": "Q191739",
+      "label": "Florence Cathedral",
+      "sub": "Italy",
+      "value": 114,
+      "display": "114 m",
+      "sourceRef": "Wikidata Q191739 P2048"
+    },
+    {
+      "id": "Q71229",
+      "label": "Potala Palace",
+      "sub": "China",
+      "value": 117,
+      "display": "117 m",
+      "sourceRef": "Wikidata Q71229 P2048"
+    },
+    {
+      "id": "Q390150",
+      "label": "Salisbury Cathedral",
+      "sub": "United Kingdom",
+      "value": 123,
+      "display": "123 m",
+      "sourceRef": "Wikidata Q390150 P2048"
+    },
+    {
+      "id": "Q160659",
+      "label": "London Eye",
+      "sub": "United Kingdom",
+      "value": 135,
+      "display": "135 m",
+      "sourceRef": "Wikidata Q160659 P2048"
+    },
+    {
+      "id": "Q5943",
+      "label": "St. Stephen's Cathedral",
+      "sub": "Austria",
+      "value": 136,
+      "display": "136 m",
+      "sourceRef": "Wikidata Q5943 P2048"
+    },
+    {
+      "id": "Q12512",
+      "label": "St. Peter's Basilica",
+      "sub": "Vatican City",
+      "value": 137,
+      "display": "137 m",
+      "sourceRef": "Wikidata Q12512 P2048"
+    },
+    {
+      "id": "Q428858",
+      "label": "Al-Masjid Al-Haram",
+      "sub": "Saudi Arabia",
+      "value": 138,
+      "display": "138 m",
+      "sourceRef": "Wikidata Q428858 P2048"
+    },
+    {
+      "id": "Q37200",
+      "label": "Great Pyramid of Giza",
+      "sub": "Egypt",
+      "value": 138,
+      "display": "138 m",
+      "sourceRef": "Wikidata Q37200 P2048"
+    },
+    {
+      "id": "Q745460",
+      "label": "Cathedral of Our Lady of Strasbourg",
+      "sub": "France",
+      "value": 142,
+      "display": "142 m",
+      "sourceRef": "Wikidata Q745460 P2048"
+    },
+    {
+      "id": "Q208358",
+      "label": "Pyramid of Khafre",
+      "sub": "Egypt",
+      "value": 144,
+      "display": "144 m",
+      "sourceRef": "Wikidata Q208358 P2048"
+    },
+    {
+      "id": "Q476516",
+      "label": "Rouen Cathedral",
+      "sub": "France",
+      "value": 151,
+      "display": "151 m",
+      "sourceRef": "Wikidata Q476516 P2048"
+    },
+    {
+      "id": "Q11297",
+      "label": "Headquarters of the United Nations",
+      "sub": "United States",
+      "value": 154,
+      "display": "154 m",
+      "sourceRef": "Wikidata Q11297 P2048"
+    },
+    {
+      "id": "Q4176",
+      "label": "Cologne Cathedral",
+      "sub": "Germany",
+      "value": 157,
+      "display": "157 m",
+      "sourceRef": "Wikidata Q4176 P2048"
+    },
+    {
+      "id": "Q169420",
+      "label": "Edifício Altino Arantes",
+      "sub": "Brazil",
+      "value": 161,
+      "display": "161 m",
+      "sourceRef": "Wikidata Q169420 P2048"
+    },
+    {
+      "id": "Q44562",
+      "label": "Ulm Minster",
+      "sub": "Germany",
+      "value": 162,
+      "display": "162 m",
+      "sourceRef": "Wikidata Q44562 P2048"
+    },
+    {
+      "id": "Q170610",
+      "label": "Edifício Itália",
+      "sub": "Brazil",
+      "value": 165,
+      "display": "165 m",
+      "sourceRef": "Wikidata Q170610 P2048"
+    },
+    {
+      "id": "Q178114",
+      "label": "Washington Monument",
+      "sub": "United States",
+      "value": 169,
+      "display": "169 m",
+      "sourceRef": "Wikidata Q178114 P2048"
+    },
+    {
+      "id": "Q321697",
+      "label": "Juche Tower",
+      "sub": "North Korea",
+      "value": 170,
+      "display": "170 m",
+      "sourceRef": "Wikidata Q321697 P2048"
+    },
+    {
+      "id": "Q42258",
+      "label": "Mirante do Vale",
+      "sub": "Brazil",
+      "value": 170,
+      "display": "170 m",
+      "sourceRef": "Wikidata Q42258 P2048"
+    },
+    {
+      "id": "Q48435",
+      "label": "Basilica and Expiatory Church of the Holy Family",
+      "sub": "Spain",
+      "value": 172,
+      "display": "172 m",
+      "sourceRef": "Wikidata Q48435 P2048"
+    },
+    {
+      "id": "Q191161",
+      "label": "30 St Mary Axe",
+      "sub": "United Kingdom",
+      "value": 180,
+      "display": "180 m",
+      "sourceRef": "Wikidata Q191161 P2048"
+    },
+    {
+      "id": "Q1030463",
+      "label": "Mode Gakuen Cocoon Tower",
+      "sub": "Japan",
+      "value": 204,
+      "display": "204 m",
+      "sourceRef": "Wikidata Q1030463 P2048"
+    },
+    {
+      "id": "Q171857",
+      "label": "Agra Fort",
+      "sub": "India",
+      "value": 214,
+      "display": "214 m",
+      "sourceRef": "Wikidata Q171857 P2048"
+    },
+    {
+      "id": "Q167566",
+      "label": "Palace of Culture and Science",
+      "sub": "Poland",
+      "value": 230,
+      "display": "230 m",
+      "sourceRef": "Wikidata Q167566 P2048"
+    },
+    {
+      "id": "Q11274",
+      "label": "Chrysler Building",
+      "sub": "United States",
+      "value": 282,
+      "display": "282 m",
+      "sourceRef": "Wikidata Q11274 P2048"
+    },
+    {
+      "id": "Q16318627",
+      "label": "Abeno Harukas",
+      "sub": "Japan",
+      "value": 300,
+      "display": "300 m",
+      "sourceRef": "Wikidata Q16318627 P2048"
+    },
+    {
+      "id": "Q243",
+      "label": "Eiffel Tower",
+      "sub": "France",
+      "value": 300,
+      "display": "300 m",
+      "sourceRef": "Wikidata Q243 P2048"
+    },
+    {
+      "id": "Q18536",
+      "label": "The Shard",
+      "sub": "United Kingdom",
+      "value": 306,
+      "display": "306 m",
+      "sourceRef": "Wikidata Q18536 P2048"
+    },
+    {
+      "id": "Q62939",
+      "label": "Jumeirah Burj Al Arab",
+      "sub": "United Arab Emirates",
+      "value": 321,
+      "display": "321 m",
+      "sourceRef": "Wikidata Q62939 P2048"
+    },
+    {
+      "id": "Q183536",
+      "label": "Tokyo Tower",
+      "sub": "Japan",
+      "value": 333,
+      "display": "333 m",
+      "sourceRef": "Wikidata Q183536 P2048"
+    },
+    {
+      "id": "Q151356",
+      "label": "Fernsehturm Berlin",
+      "sub": "Germany",
+      "value": 368,
+      "display": "368 m",
+      "sourceRef": "Wikidata Q151356 P2048"
+    },
+    {
+      "id": "Q80813",
+      "label": "Jin Mao Tower",
+      "sub": "China",
+      "value": 421,
+      "display": "421 m",
+      "sourceRef": "Wikidata Q80813 P2048"
+    },
+    {
+      "id": "Q622796",
+      "label": "Milad Tower",
+      "sub": "Iran",
+      "value": 435,
+      "display": "435 m",
+      "sourceRef": "Wikidata Q622796 P2048"
+    },
+    {
+      "id": "Q29294",
+      "label": "Willis Tower",
+      "sub": "United States",
+      "value": 442,
+      "display": "442 m",
+      "sourceRef": "Wikidata Q29294 P2048"
+    },
+    {
+      "id": "Q83063",
+      "label": "Petronas Towers",
+      "sub": "Malaysia",
+      "value": 452,
+      "display": "452 m",
+      "sourceRef": "Wikidata Q83063 P2048"
+    },
+    {
+      "id": "Q9188",
+      "label": "Empire State Building",
+      "sub": "United States",
+      "value": 453,
+      "display": "453 m",
+      "sourceRef": "Wikidata Q9188 P2048"
+    },
+    {
+      "id": "Q223207",
+      "label": "Oriental Pearl Tower",
+      "sub": "China",
+      "value": 468,
+      "display": "468 m",
+      "sourceRef": "Wikidata Q223207 P2048"
+    },
+    {
+      "id": "Q80852",
+      "label": "Shanghai World Financial Center",
+      "sub": "China",
+      "value": 492,
+      "display": "492 m",
+      "sourceRef": "Wikidata Q80852 P2048"
+    },
+    {
+      "id": "Q83101",
+      "label": "Taipei 101",
+      "sub": "Taiwan",
+      "value": 508,
+      "display": "508 m",
+      "sourceRef": "Wikidata Q83101 P2048"
+    },
+    {
+      "id": "Q181324",
+      "label": "Ostankino Tower",
+      "sub": "Russia",
+      "value": 540,
+      "display": "540 m",
+      "sourceRef": "Wikidata Q181324 P2048"
+    },
+    {
+      "id": "Q11245",
+      "label": "One World Trade Center",
+      "sub": "United States",
+      "value": 541,
+      "display": "541 m",
+      "sourceRef": "Wikidata Q11245 P2048"
+    },
+    {
+      "id": "Q168400",
+      "label": "Canton Tower",
+      "sub": "China",
+      "value": 600,
+      "display": "600 m",
+      "sourceRef": "Wikidata Q168400 P2048"
+    },
+    {
+      "id": "Q189476",
+      "label": "Abraj Al Bait",
+      "sub": "Saudi Arabia",
+      "value": 607,
+      "display": "607 m",
+      "sourceRef": "Wikidata Q189476 P2048"
+    },
+    {
+      "id": "Q18547",
+      "label": "Shanghai Tower",
+      "sub": "China",
+      "value": 632,
+      "display": "632 m",
+      "sourceRef": "Wikidata Q18547 P2048"
+    },
+    {
+      "id": "Q57965",
+      "label": "Tokyo Skytree",
+      "sub": "Japan",
+      "value": 634,
+      "display": "634 m",
+      "sourceRef": "Wikidata Q57965 P2048"
+    },
+    {
+      "id": "Q12495",
+      "label": "Burj Khalifa",
+      "sub": "United Arab Emirates",
+      "value": 828,
+      "display": "828 m",
+      "sourceRef": "Wikidata Q12495 P2048"
+    }
+  ]
+}

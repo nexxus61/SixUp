@@ -1,0 +1,681 @@
+{
+  "id": "chemical-elements",
+  "group": "group2",
+  "title": "Chemical Elements (Atomic Number)",
+  "prompt": "Sort these chemical elements by atomic number.",
+  "unit": "atomic number",
+  "normalSort": "asc",
+  "directions": {
+    "asc": "Lowest atomic number → Highest",
+    "desc": "Highest atomic number → Lowest"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapAbs": 1
+  },
+  "sourceNote": "Atomic number, symbol and chemical group — PubChem periodic table (NCBI PUG REST); best-known elements ranked by Wikidata sitelinks via QLever (matched on P1086, symbol cross-checked with P246). Retrieved 2026-12-15.",
+  "sources": [
+    {
+      "name": "PubChem PUG REST periodic table (official NCBI API)",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/JSON",
+      "retrievedAt": "2026-12-15T16:55:14Z",
+      "bytes": 44490,
+      "sha256": "6abc1932a117fccc4c61bf9cdbcf96a0355beac82cddba82bd436e6ce4aee72a",
+      "rawFile": "data/raw/pubchem-periodictable.json"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: chemical elements (P1086) [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T16:55:16Z",
+      "bytes": 1267170,
+      "sha256": "5862c59701fee8cd2f723063da418c0558e7644efc36e81a1c0c83f1b099661e",
+      "rawFile": "data/raw/qlever-elements.json",
+      "querySha256": "a66612af0335c867d783bfb420a4cb6b5e848900f485fa47bbf58c2a9145ae8c"
+    }
+  ],
+  "generatedAt": "2026-12-15T16:55:14Z",
+  "generator": "scripts/fetch_group2_history_science.py v1.0.0",
+  "itemCount": 80,
+  "items": [
+    {
+      "id": "Q556",
+      "label": "Hydrogen",
+      "sub": "H · Nonmetal",
+      "value": 1,
+      "display": "Atomic #1",
+      "sourceRef": "PubChem periodic table Z=1; Wikidata Q556"
+    },
+    {
+      "id": "Q560",
+      "label": "Helium",
+      "sub": "He · Noble gas",
+      "value": 2,
+      "display": "Atomic #2",
+      "sourceRef": "PubChem periodic table Z=2; Wikidata Q560"
+    },
+    {
+      "id": "Q568",
+      "label": "Lithium",
+      "sub": "Li · Alkali metal",
+      "value": 3,
+      "display": "Atomic #3",
+      "sourceRef": "PubChem periodic table Z=3; Wikidata Q568"
+    },
+    {
+      "id": "Q569",
+      "label": "Beryllium",
+      "sub": "Be · Alkaline earth metal",
+      "value": 4,
+      "display": "Atomic #4",
+      "sourceRef": "PubChem periodic table Z=4; Wikidata Q569"
+    },
+    {
+      "id": "Q618",
+      "label": "Boron",
+      "sub": "B · Metalloid",
+      "value": 5,
+      "display": "Atomic #5",
+      "sourceRef": "PubChem periodic table Z=5; Wikidata Q618"
+    },
+    {
+      "id": "Q623",
+      "label": "Carbon",
+      "sub": "C · Nonmetal",
+      "value": 6,
+      "display": "Atomic #6",
+      "sourceRef": "PubChem periodic table Z=6; Wikidata Q623"
+    },
+    {
+      "id": "Q627",
+      "label": "Nitrogen",
+      "sub": "N · Nonmetal",
+      "value": 7,
+      "display": "Atomic #7",
+      "sourceRef": "PubChem periodic table Z=7; Wikidata Q627"
+    },
+    {
+      "id": "Q629",
+      "label": "Oxygen",
+      "sub": "O · Nonmetal",
+      "value": 8,
+      "display": "Atomic #8",
+      "sourceRef": "PubChem periodic table Z=8; Wikidata Q629"
+    },
+    {
+      "id": "Q650",
+      "label": "Fluorine",
+      "sub": "F · Halogen",
+      "value": 9,
+      "display": "Atomic #9",
+      "sourceRef": "PubChem periodic table Z=9; Wikidata Q650"
+    },
+    {
+      "id": "Q654",
+      "label": "Neon",
+      "sub": "Ne · Noble gas",
+      "value": 10,
+      "display": "Atomic #10",
+      "sourceRef": "PubChem periodic table Z=10; Wikidata Q654"
+    },
+    {
+      "id": "Q658",
+      "label": "Sodium",
+      "sub": "Na · Alkali metal",
+      "value": 11,
+      "display": "Atomic #11",
+      "sourceRef": "PubChem periodic table Z=11; Wikidata Q658"
+    },
+    {
+      "id": "Q660",
+      "label": "Magnesium",
+      "sub": "Mg · Alkaline earth metal",
+      "value": 12,
+      "display": "Atomic #12",
+      "sourceRef": "PubChem periodic table Z=12; Wikidata Q660"
+    },
+    {
+      "id": "Q663",
+      "label": "Aluminum",
+      "sub": "Al · Post-transition metal",
+      "value": 13,
+      "display": "Atomic #13",
+      "sourceRef": "PubChem periodic table Z=13; Wikidata Q663"
+    },
+    {
+      "id": "Q670",
+      "label": "Silicon",
+      "sub": "Si · Metalloid",
+      "value": 14,
+      "display": "Atomic #14",
+      "sourceRef": "PubChem periodic table Z=14; Wikidata Q670"
+    },
+    {
+      "id": "Q674",
+      "label": "Phosphorus",
+      "sub": "P · Nonmetal",
+      "value": 15,
+      "display": "Atomic #15",
+      "sourceRef": "PubChem periodic table Z=15; Wikidata Q674"
+    },
+    {
+      "id": "Q682",
+      "label": "Sulfur",
+      "sub": "S · Nonmetal",
+      "value": 16,
+      "display": "Atomic #16",
+      "sourceRef": "PubChem periodic table Z=16; Wikidata Q682"
+    },
+    {
+      "id": "Q688",
+      "label": "Chlorine",
+      "sub": "Cl · Halogen",
+      "value": 17,
+      "display": "Atomic #17",
+      "sourceRef": "PubChem periodic table Z=17; Wikidata Q688"
+    },
+    {
+      "id": "Q696",
+      "label": "Argon",
+      "sub": "Ar · Noble gas",
+      "value": 18,
+      "display": "Atomic #18",
+      "sourceRef": "PubChem periodic table Z=18; Wikidata Q696"
+    },
+    {
+      "id": "Q703",
+      "label": "Potassium",
+      "sub": "K · Alkali metal",
+      "value": 19,
+      "display": "Atomic #19",
+      "sourceRef": "PubChem periodic table Z=19; Wikidata Q703"
+    },
+    {
+      "id": "Q706",
+      "label": "Calcium",
+      "sub": "Ca · Alkaline earth metal",
+      "value": 20,
+      "display": "Atomic #20",
+      "sourceRef": "PubChem periodic table Z=20; Wikidata Q706"
+    },
+    {
+      "id": "Q713",
+      "label": "Scandium",
+      "sub": "Sc · Transition metal",
+      "value": 21,
+      "display": "Atomic #21",
+      "sourceRef": "PubChem periodic table Z=21; Wikidata Q713"
+    },
+    {
+      "id": "Q716",
+      "label": "Titanium",
+      "sub": "Ti · Transition metal",
+      "value": 22,
+      "display": "Atomic #22",
+      "sourceRef": "PubChem periodic table Z=22; Wikidata Q716"
+    },
+    {
+      "id": "Q722",
+      "label": "Vanadium",
+      "sub": "V · Transition metal",
+      "value": 23,
+      "display": "Atomic #23",
+      "sourceRef": "PubChem periodic table Z=23; Wikidata Q722"
+    },
+    {
+      "id": "Q725",
+      "label": "Chromium",
+      "sub": "Cr · Transition metal",
+      "value": 24,
+      "display": "Atomic #24",
+      "sourceRef": "PubChem periodic table Z=24; Wikidata Q725"
+    },
+    {
+      "id": "Q731",
+      "label": "Manganese",
+      "sub": "Mn · Transition metal",
+      "value": 25,
+      "display": "Atomic #25",
+      "sourceRef": "PubChem periodic table Z=25; Wikidata Q731"
+    },
+    {
+      "id": "Q677",
+      "label": "Iron",
+      "sub": "Fe · Transition metal",
+      "value": 26,
+      "display": "Atomic #26",
+      "sourceRef": "PubChem periodic table Z=26; Wikidata Q677"
+    },
+    {
+      "id": "Q740",
+      "label": "Cobalt",
+      "sub": "Co · Transition metal",
+      "value": 27,
+      "display": "Atomic #27",
+      "sourceRef": "PubChem periodic table Z=27; Wikidata Q740"
+    },
+    {
+      "id": "Q744",
+      "label": "Nickel",
+      "sub": "Ni · Transition metal",
+      "value": 28,
+      "display": "Atomic #28",
+      "sourceRef": "PubChem periodic table Z=28; Wikidata Q744"
+    },
+    {
+      "id": "Q753",
+      "label": "Copper",
+      "sub": "Cu · Transition metal",
+      "value": 29,
+      "display": "Atomic #29",
+      "sourceRef": "PubChem periodic table Z=29; Wikidata Q753"
+    },
+    {
+      "id": "Q758",
+      "label": "Zinc",
+      "sub": "Zn · Transition metal",
+      "value": 30,
+      "display": "Atomic #30",
+      "sourceRef": "PubChem periodic table Z=30; Wikidata Q758"
+    },
+    {
+      "id": "Q861",
+      "label": "Gallium",
+      "sub": "Ga · Post-transition metal",
+      "value": 31,
+      "display": "Atomic #31",
+      "sourceRef": "PubChem periodic table Z=31; Wikidata Q861"
+    },
+    {
+      "id": "Q867",
+      "label": "Germanium",
+      "sub": "Ge · Metalloid",
+      "value": 32,
+      "display": "Atomic #32",
+      "sourceRef": "PubChem periodic table Z=32; Wikidata Q867"
+    },
+    {
+      "id": "Q871",
+      "label": "Arsenic",
+      "sub": "As · Metalloid",
+      "value": 33,
+      "display": "Atomic #33",
+      "sourceRef": "PubChem periodic table Z=33; Wikidata Q871"
+    },
+    {
+      "id": "Q876",
+      "label": "Selenium",
+      "sub": "Se · Nonmetal",
+      "value": 34,
+      "display": "Atomic #34",
+      "sourceRef": "PubChem periodic table Z=34; Wikidata Q876"
+    },
+    {
+      "id": "Q879",
+      "label": "Bromine",
+      "sub": "Br · Halogen",
+      "value": 35,
+      "display": "Atomic #35",
+      "sourceRef": "PubChem periodic table Z=35; Wikidata Q879"
+    },
+    {
+      "id": "Q888",
+      "label": "Krypton",
+      "sub": "Kr · Noble gas",
+      "value": 36,
+      "display": "Atomic #36",
+      "sourceRef": "PubChem periodic table Z=36; Wikidata Q888"
+    },
+    {
+      "id": "Q895",
+      "label": "Rubidium",
+      "sub": "Rb · Alkali metal",
+      "value": 37,
+      "display": "Atomic #37",
+      "sourceRef": "PubChem periodic table Z=37; Wikidata Q895"
+    },
+    {
+      "id": "Q938",
+      "label": "Strontium",
+      "sub": "Sr · Alkaline earth metal",
+      "value": 38,
+      "display": "Atomic #38",
+      "sourceRef": "PubChem periodic table Z=38; Wikidata Q938"
+    },
+    {
+      "id": "Q941",
+      "label": "Yttrium",
+      "sub": "Y · Transition metal",
+      "value": 39,
+      "display": "Atomic #39",
+      "sourceRef": "PubChem periodic table Z=39; Wikidata Q941"
+    },
+    {
+      "id": "Q1038",
+      "label": "Zirconium",
+      "sub": "Zr · Transition metal",
+      "value": 40,
+      "display": "Atomic #40",
+      "sourceRef": "PubChem periodic table Z=40; Wikidata Q1038"
+    },
+    {
+      "id": "Q1046",
+      "label": "Niobium",
+      "sub": "Nb · Transition metal",
+      "value": 41,
+      "display": "Atomic #41",
+      "sourceRef": "PubChem periodic table Z=41; Wikidata Q1046"
+    },
+    {
+      "id": "Q1053",
+      "label": "Molybdenum",
+      "sub": "Mo · Transition metal",
+      "value": 42,
+      "display": "Atomic #42",
+      "sourceRef": "PubChem periodic table Z=42; Wikidata Q1053"
+    },
+    {
+      "id": "Q1054",
+      "label": "Technetium",
+      "sub": "Tc · Transition metal",
+      "value": 43,
+      "display": "Atomic #43",
+      "sourceRef": "PubChem periodic table Z=43; Wikidata Q1054"
+    },
+    {
+      "id": "Q1086",
+      "label": "Ruthenium",
+      "sub": "Ru · Transition metal",
+      "value": 44,
+      "display": "Atomic #44",
+      "sourceRef": "PubChem periodic table Z=44; Wikidata Q1086"
+    },
+    {
+      "id": "Q1087",
+      "label": "Rhodium",
+      "sub": "Rh · Transition metal",
+      "value": 45,
+      "display": "Atomic #45",
+      "sourceRef": "PubChem periodic table Z=45; Wikidata Q1087"
+    },
+    {
+      "id": "Q1089",
+      "label": "Palladium",
+      "sub": "Pd · Transition metal",
+      "value": 46,
+      "display": "Atomic #46",
+      "sourceRef": "PubChem periodic table Z=46; Wikidata Q1089"
+    },
+    {
+      "id": "Q1090",
+      "label": "Silver",
+      "sub": "Ag · Transition metal",
+      "value": 47,
+      "display": "Atomic #47",
+      "sourceRef": "PubChem periodic table Z=47; Wikidata Q1090"
+    },
+    {
+      "id": "Q1091",
+      "label": "Cadmium",
+      "sub": "Cd · Transition metal",
+      "value": 48,
+      "display": "Atomic #48",
+      "sourceRef": "PubChem periodic table Z=48; Wikidata Q1091"
+    },
+    {
+      "id": "Q1094",
+      "label": "Indium",
+      "sub": "In · Post-transition metal",
+      "value": 49,
+      "display": "Atomic #49",
+      "sourceRef": "PubChem periodic table Z=49; Wikidata Q1094"
+    },
+    {
+      "id": "Q1096",
+      "label": "Tin",
+      "sub": "Sn · Post-transition metal",
+      "value": 50,
+      "display": "Atomic #50",
+      "sourceRef": "PubChem periodic table Z=50; Wikidata Q1096"
+    },
+    {
+      "id": "Q1099",
+      "label": "Antimony",
+      "sub": "Sb · Metalloid",
+      "value": 51,
+      "display": "Atomic #51",
+      "sourceRef": "PubChem periodic table Z=51; Wikidata Q1099"
+    },
+    {
+      "id": "Q1100",
+      "label": "Tellurium",
+      "sub": "Te · Metalloid",
+      "value": 52,
+      "display": "Atomic #52",
+      "sourceRef": "PubChem periodic table Z=52; Wikidata Q1100"
+    },
+    {
+      "id": "Q1103",
+      "label": "Iodine",
+      "sub": "I · Halogen",
+      "value": 53,
+      "display": "Atomic #53",
+      "sourceRef": "PubChem periodic table Z=53; Wikidata Q1103"
+    },
+    {
+      "id": "Q1106",
+      "label": "Xenon",
+      "sub": "Xe · Noble gas",
+      "value": 54,
+      "display": "Atomic #54",
+      "sourceRef": "PubChem periodic table Z=54; Wikidata Q1106"
+    },
+    {
+      "id": "Q1108",
+      "label": "Cesium",
+      "sub": "Cs · Alkali metal",
+      "value": 55,
+      "display": "Atomic #55",
+      "sourceRef": "PubChem periodic table Z=55; Wikidata Q1108"
+    },
+    {
+      "id": "Q1112",
+      "label": "Barium",
+      "sub": "Ba · Alkaline earth metal",
+      "value": 56,
+      "display": "Atomic #56",
+      "sourceRef": "PubChem periodic table Z=56; Wikidata Q1112"
+    },
+    {
+      "id": "Q1801",
+      "label": "Lanthanum",
+      "sub": "La · Lanthanide",
+      "value": 57,
+      "display": "Atomic #57",
+      "sourceRef": "PubChem periodic table Z=57; Wikidata Q1801"
+    },
+    {
+      "id": "Q1396",
+      "label": "Europium",
+      "sub": "Eu · Lanthanide",
+      "value": 63,
+      "display": "Atomic #63",
+      "sourceRef": "PubChem periodic table Z=63; Wikidata Q1396"
+    },
+    {
+      "id": "Q1119",
+      "label": "Hafnium",
+      "sub": "Hf · Transition metal",
+      "value": 72,
+      "display": "Atomic #72",
+      "sourceRef": "PubChem periodic table Z=72; Wikidata Q1119"
+    },
+    {
+      "id": "Q1123",
+      "label": "Tantalum",
+      "sub": "Ta · Transition metal",
+      "value": 73,
+      "display": "Atomic #73",
+      "sourceRef": "PubChem periodic table Z=73; Wikidata Q1123"
+    },
+    {
+      "id": "Q743",
+      "label": "Tungsten",
+      "sub": "W · Transition metal",
+      "value": 74,
+      "display": "Atomic #74",
+      "sourceRef": "PubChem periodic table Z=74; Wikidata Q743"
+    },
+    {
+      "id": "Q737",
+      "label": "Rhenium",
+      "sub": "Re · Transition metal",
+      "value": 75,
+      "display": "Atomic #75",
+      "sourceRef": "PubChem periodic table Z=75; Wikidata Q737"
+    },
+    {
+      "id": "Q751",
+      "label": "Osmium",
+      "sub": "Os · Transition metal",
+      "value": 76,
+      "display": "Atomic #76",
+      "sourceRef": "PubChem periodic table Z=76; Wikidata Q751"
+    },
+    {
+      "id": "Q877",
+      "label": "Iridium",
+      "sub": "Ir · Transition metal",
+      "value": 77,
+      "display": "Atomic #77",
+      "sourceRef": "PubChem periodic table Z=77; Wikidata Q877"
+    },
+    {
+      "id": "Q880",
+      "label": "Platinum",
+      "sub": "Pt · Transition metal",
+      "value": 78,
+      "display": "Atomic #78",
+      "sourceRef": "PubChem periodic table Z=78; Wikidata Q880"
+    },
+    {
+      "id": "Q897",
+      "label": "Gold",
+      "sub": "Au · Transition metal",
+      "value": 79,
+      "display": "Atomic #79",
+      "sourceRef": "PubChem periodic table Z=79; Wikidata Q897"
+    },
+    {
+      "id": "Q925",
+      "label": "Mercury",
+      "sub": "Hg · Transition metal",
+      "value": 80,
+      "display": "Atomic #80",
+      "sourceRef": "PubChem periodic table Z=80; Wikidata Q925"
+    },
+    {
+      "id": "Q932",
+      "label": "Thallium",
+      "sub": "Tl · Post-transition metal",
+      "value": 81,
+      "display": "Atomic #81",
+      "sourceRef": "PubChem periodic table Z=81; Wikidata Q932"
+    },
+    {
+      "id": "Q708",
+      "label": "Lead",
+      "sub": "Pb · Post-transition metal",
+      "value": 82,
+      "display": "Atomic #82",
+      "sourceRef": "PubChem periodic table Z=82; Wikidata Q708"
+    },
+    {
+      "id": "Q942",
+      "label": "Bismuth",
+      "sub": "Bi · Post-transition metal",
+      "value": 83,
+      "display": "Atomic #83",
+      "sourceRef": "PubChem periodic table Z=83; Wikidata Q942"
+    },
+    {
+      "id": "Q979",
+      "label": "Polonium",
+      "sub": "Po · Metalloid",
+      "value": 84,
+      "display": "Atomic #84",
+      "sourceRef": "PubChem periodic table Z=84; Wikidata Q979"
+    },
+    {
+      "id": "Q999",
+      "label": "Astatine",
+      "sub": "At · Halogen",
+      "value": 85,
+      "display": "Atomic #85",
+      "sourceRef": "PubChem periodic table Z=85; Wikidata Q999"
+    },
+    {
+      "id": "Q1133",
+      "label": "Radon",
+      "sub": "Rn · Noble gas",
+      "value": 86,
+      "display": "Atomic #86",
+      "sourceRef": "PubChem periodic table Z=86; Wikidata Q1133"
+    },
+    {
+      "id": "Q671",
+      "label": "Francium",
+      "sub": "Fr · Alkali metal",
+      "value": 87,
+      "display": "Atomic #87",
+      "sourceRef": "PubChem periodic table Z=87; Wikidata Q671"
+    },
+    {
+      "id": "Q1128",
+      "label": "Radium",
+      "sub": "Ra · Alkaline earth metal",
+      "value": 88,
+      "display": "Atomic #88",
+      "sourceRef": "PubChem periodic table Z=88; Wikidata Q1128"
+    },
+    {
+      "id": "Q1121",
+      "label": "Actinium",
+      "sub": "Ac · Actinide",
+      "value": 89,
+      "display": "Atomic #89",
+      "sourceRef": "PubChem periodic table Z=89; Wikidata Q1121"
+    },
+    {
+      "id": "Q1115",
+      "label": "Thorium",
+      "sub": "Th · Actinide",
+      "value": 90,
+      "display": "Atomic #90",
+      "sourceRef": "PubChem periodic table Z=90; Wikidata Q1115"
+    },
+    {
+      "id": "Q1098",
+      "label": "Uranium",
+      "sub": "U · Actinide",
+      "value": 92,
+      "display": "Atomic #92",
+      "sourceRef": "PubChem periodic table Z=92; Wikidata Q1098"
+    },
+    {
+      "id": "Q1105",
+      "label": "Neptunium",
+      "sub": "Np · Actinide",
+      "value": 93,
+      "display": "Atomic #93",
+      "sourceRef": "PubChem periodic table Z=93; Wikidata Q1105"
+    },
+    {
+      "id": "Q1102",
+      "label": "Plutonium",
+      "sub": "Pu · Actinide",
+      "value": 94,
+      "display": "Atomic #94",
+      "sourceRef": "PubChem periodic table Z=94; Wikidata Q1102"
+    }
+  ]
+}

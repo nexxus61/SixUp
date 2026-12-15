@@ -1,0 +1,842 @@
+{
+  "id": "inventions",
+  "group": "group2",
+  "title": "Famous Inventions & Discoveries",
+  "prompt": "Sort these inventions and discoveries by year.",
+  "unit": "year",
+  "normalSort": "asc",
+  "directions": {
+    "asc": "Earliest → Most recent",
+    "desc": "Most recent → Earliest"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapAbs": 1
+  },
+  "sourceNote": "Year — Wikidata P575 (time of discovery or invention), else P571 (inception) via QLever; only exact years (time precision ≥ 9) from 1400 on. Retrieved 2026-12-15.",
+  "sources": [
+    {
+      "name": "QLever Wikidata SPARQL: inventions and discoveries (P575, P571) [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T16:55:41Z",
+      "bytes": 514885,
+      "sha256": "209ecbc3d2b23c9cc40657e75b5bc916b6431972814a5056077c3762345fb4fc",
+      "rawFile": "data/raw/qlever-inventions.json",
+      "querySha256": "973b5e4cb87cfe352229d21347290666de4dca8a4a0522646ad3f8324c31c6cb"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: invention classes (P31, P279) (batch 1, 100 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T16:55:42Z",
+      "bytes": 17029,
+      "sha256": "7a61d55abb6c4242b96b8f401312a2af2eded25e157a4b90a2cbdabc7f46ee60",
+      "rawFile": "data/raw/qlever-invention-types-1.json",
+      "querySha256": "e3c7280a3b60dffac7d9ee7186b87206d8989a717c9666339d68e8e329ea7c7b"
+    }
+  ],
+  "generatedAt": "2026-12-15T16:55:14Z",
+  "generator": "scripts/fetch_group2_history_science.py v1.0.0",
+  "itemCount": 100,
+  "items": [
+    {
+      "id": "Q124072",
+      "label": "rifle",
+      "sub": "Weapons",
+      "value": 1410,
+      "display": "1410",
+      "sourceRef": "Wikidata Q124072 P575"
+    },
+    {
+      "id": "Q11032",
+      "label": "newspaper",
+      "sub": "Technology",
+      "value": 1605,
+      "display": "1605",
+      "sourceRef": "Wikidata Q11032 P575"
+    },
+    {
+      "id": "Q4213",
+      "label": "telescope",
+      "sub": "Astronomy",
+      "value": 1607,
+      "display": "1607",
+      "sourceRef": "Wikidata Q4213 P571"
+    },
+    {
+      "id": "Q79757",
+      "label": "barometer",
+      "sub": "Technology",
+      "value": 1643,
+      "display": "1643",
+      "sourceRef": "Wikidata Q79757 P575"
+    },
+    {
+      "id": "Q37187",
+      "label": "red blood cell",
+      "sub": "Biology",
+      "value": 1658,
+      "display": "1658",
+      "sourceRef": "Wikidata Q37187 P575"
+    },
+    {
+      "id": "Q5994",
+      "label": "piano",
+      "sub": "Music",
+      "value": 1700,
+      "display": "1700",
+      "sourceRef": "Wikidata Q5994 P575"
+    },
+    {
+      "id": "Q134566",
+      "label": "weighing scale",
+      "sub": "Physics",
+      "value": 1770,
+      "display": "1770",
+      "sourceRef": "Wikidata Q134566 P575"
+    },
+    {
+      "id": "Q37129",
+      "label": "methane",
+      "sub": "Chemistry",
+      "value": 1777,
+      "display": "1777",
+      "sourceRef": "Wikidata Q37129 P575"
+    },
+    {
+      "id": "Q64403",
+      "label": "electrolysis",
+      "sub": "Chemistry",
+      "value": 1787,
+      "display": "1787",
+      "sourceRef": "Wikidata Q64403 P575"
+    },
+    {
+      "id": "Q49013",
+      "label": "sewing machine",
+      "sub": "Technology",
+      "value": 1790,
+      "display": "1790",
+      "sourceRef": "Wikidata Q49013 P575"
+    },
+    {
+      "id": "Q128015",
+      "label": "guillotine",
+      "sub": "Technology",
+      "value": 1792,
+      "display": "1792",
+      "sourceRef": "Wikidata Q128015 P575"
+    },
+    {
+      "id": "Q81058",
+      "label": "homeopathy",
+      "sub": "Medicine",
+      "value": 1796,
+      "display": "1796",
+      "sourceRef": "Wikidata Q81058 P575"
+    },
+    {
+      "id": "Q48584",
+      "label": "Rosetta Stone",
+      "sub": "Technology",
+      "value": 1799,
+      "display": "1799",
+      "sourceRef": "Wikidata Q48584 P575"
+    },
+    {
+      "id": "Q267298",
+      "label": "battery",
+      "sub": "Electricity",
+      "value": 1800,
+      "display": "1800",
+      "sourceRef": "Wikidata Q267298 P575"
+    },
+    {
+      "id": "Q81225",
+      "label": "morphine",
+      "sub": "Chemistry",
+      "value": 1804,
+      "display": "1804",
+      "sourceRef": "Wikidata Q81225 P575"
+    },
+    {
+      "id": "Q43177",
+      "label": "chlorophyll",
+      "sub": "Chemistry",
+      "value": 1820,
+      "display": "1820",
+      "sourceRef": "Wikidata Q43177 P575"
+    },
+    {
+      "id": "Q12725",
+      "label": "electricity",
+      "sub": "Electricity",
+      "value": 1821,
+      "display": "1821",
+      "sourceRef": "Wikidata Q12725 P575"
+    },
+    {
+      "id": "Q2270",
+      "label": "benzene",
+      "sub": "Chemistry",
+      "value": 1825,
+      "display": "1825",
+      "sourceRef": "Wikidata Q2270 P575"
+    },
+    {
+      "id": "Q5325",
+      "label": "inductor",
+      "sub": "Electricity",
+      "value": 1831,
+      "display": "1831",
+      "sourceRef": "Wikidata Q5325 P575"
+    },
+    {
+      "id": "Q11658",
+      "label": "transformer",
+      "sub": "Technology",
+      "value": 1831,
+      "display": "1831",
+      "sourceRef": "Wikidata Q11658 P575"
+    },
+    {
+      "id": "Q72313",
+      "label": "electric motor",
+      "sub": "Transport",
+      "value": 1834,
+      "display": "1834",
+      "sourceRef": "Wikidata Q72313 P575"
+    },
+    {
+      "id": "Q79897",
+      "label": "Morse code",
+      "sub": "Technology",
+      "value": 1836,
+      "display": "1836",
+      "sourceRef": "Wikidata Q79897 P575"
+    },
+    {
+      "id": "Q11633",
+      "label": "photography",
+      "sub": "Media",
+      "value": 1839,
+      "display": "1839",
+      "sourceRef": "Wikidata Q11633 P575"
+    },
+    {
+      "id": "Q9798",
+      "label": "saxophone",
+      "sub": "Music",
+      "value": 1840,
+      "display": "1840",
+      "sourceRef": "Wikidata Q9798 P571"
+    },
+    {
+      "id": "Q76402",
+      "label": "Permian",
+      "sub": "Technology",
+      "value": 1841,
+      "display": "1841",
+      "sourceRef": "Wikidata Q76402 P575"
+    },
+    {
+      "id": "Q76436",
+      "label": "Doppler effect",
+      "sub": "Physics",
+      "value": 1842,
+      "display": "1842",
+      "sourceRef": "Wikidata Q76436 P575"
+    },
+    {
+      "id": "Q42523",
+      "label": "atoll",
+      "sub": "Technology",
+      "value": 1842,
+      "display": "1842",
+      "sourceRef": "Wikidata Q42523 P575"
+    },
+    {
+      "id": "Q133585",
+      "label": "airship",
+      "sub": "Transport",
+      "value": 1852,
+      "display": "1852",
+      "sourceRef": "Wikidata Q133585 P575"
+    },
+    {
+      "id": "Q37828",
+      "label": "refrigerator",
+      "sub": "Electricity",
+      "value": 1856,
+      "display": "1856",
+      "sourceRef": "Wikidata Q37828 P575"
+    },
+    {
+      "id": "Q43478",
+      "label": "natural selection",
+      "sub": "Biology",
+      "value": 1858,
+      "display": "1858",
+      "sourceRef": "Wikidata Q43478 P575"
+    },
+    {
+      "id": "Q2736",
+      "label": "association football",
+      "sub": "Games and Sport",
+      "value": 1863,
+      "display": "1863",
+      "sourceRef": "Wikidata Q2736 P575"
+    },
+    {
+      "id": "Q58148",
+      "label": "pasteurization",
+      "sub": "Technology",
+      "value": 1864,
+      "display": "1864",
+      "sourceRef": "Wikidata Q58148 P575"
+    },
+    {
+      "id": "Q11427",
+      "label": "steel",
+      "sub": "Technology",
+      "value": 1865,
+      "display": "1865",
+      "sourceRef": "Wikidata Q11427 P575"
+    },
+    {
+      "id": "Q80728",
+      "label": "dynamite",
+      "sub": "Weapons",
+      "value": 1867,
+      "display": "1867",
+      "sourceRef": "Wikidata Q80728 P575"
+    },
+    {
+      "id": "Q8004",
+      "label": "traffic light",
+      "sub": "Physics",
+      "value": 1868,
+      "display": "1868",
+      "sourceRef": "Wikidata Q8004 P571"
+    },
+    {
+      "id": "Q10693",
+      "label": "periodic table",
+      "sub": "Chemistry",
+      "value": 1869,
+      "display": "1869",
+      "sourceRef": "Wikidata Q10693 P571"
+    },
+    {
+      "id": "Q83152",
+      "label": "Coulomb's law",
+      "sub": "Physics",
+      "value": 1875,
+      "display": "1875",
+      "sourceRef": "Wikidata Q83152 P575"
+    },
+    {
+      "id": "Q11035",
+      "label": "telephone",
+      "sub": "Communication",
+      "value": 1876,
+      "display": "1876",
+      "sourceRef": "Wikidata Q11035 P575"
+    },
+    {
+      "id": "Q47616",
+      "label": "la bombilla",
+      "sub": "Electricity",
+      "value": 1879,
+      "display": "1879",
+      "sourceRef": "Wikidata Q47616 P575"
+    },
+    {
+      "id": "Q11420",
+      "label": "judo",
+      "sub": "Games and Sport",
+      "value": 1882,
+      "display": "1882",
+      "sourceRef": "Wikidata Q11420 P575"
+    },
+    {
+      "id": "Q124095",
+      "label": "Köppen climate classification",
+      "sub": "Technology",
+      "value": 1884,
+      "display": "1884",
+      "sourceRef": "Wikidata Q124095 P571"
+    },
+    {
+      "id": "Q1420",
+      "label": "car",
+      "sub": "Transport",
+      "value": 1884,
+      "display": "1884",
+      "sourceRef": "Wikidata Q1420 P575"
+    },
+    {
+      "id": "Q11442",
+      "label": "bicycle",
+      "sub": "Transport",
+      "value": 1885,
+      "display": "1885",
+      "sourceRef": "Wikidata Q11442 P575"
+    },
+    {
+      "id": "Q2813",
+      "label": "Coca-Cola",
+      "sub": "Technology",
+      "value": 1886,
+      "display": "1886",
+      "sourceRef": "Wikidata Q2813 P571"
+    },
+    {
+      "id": "Q12969754",
+      "label": "electromagnetic radiation",
+      "sub": "Physics",
+      "value": 1886,
+      "display": "1886",
+      "sourceRef": "Wikidata Q12969754 P575"
+    },
+    {
+      "id": "Q21204",
+      "label": "International Phonetic Alphabet",
+      "sub": "Technology",
+      "value": 1888,
+      "display": "1888",
+      "sourceRef": "Wikidata Q21204 P571"
+    },
+    {
+      "id": "Q5372",
+      "label": "basketball",
+      "sub": "Games and Sport",
+      "value": 1891,
+      "display": "1891",
+      "sourceRef": "Wikidata Q5372 P575"
+    },
+    {
+      "id": "Q47719",
+      "label": "Pepsi",
+      "sub": "Technology",
+      "value": 1893,
+      "display": "1893",
+      "sourceRef": "Wikidata Q47719 P575"
+    },
+    {
+      "id": "Q872",
+      "label": "radio",
+      "sub": "Communication",
+      "value": 1894,
+      "display": "1894",
+      "sourceRef": "Wikidata Q872 P575"
+    },
+    {
+      "id": "Q1734",
+      "label": "volleyball",
+      "sub": "Games and Sport",
+      "value": 1895,
+      "display": "1895",
+      "sourceRef": "Wikidata Q1734 P575"
+    },
+    {
+      "id": "Q2225",
+      "label": "electron",
+      "sub": "Physics",
+      "value": 1897,
+      "display": "1897",
+      "sourceRef": "Wikidata Q2225 P575"
+    },
+    {
+      "id": "Q122894",
+      "label": "Planck constant",
+      "sub": "Physics",
+      "value": 1901,
+      "display": "1901",
+      "sourceRef": "Wikidata Q122894 P575"
+    },
+    {
+      "id": "Q11656",
+      "label": "diode",
+      "sub": "Technology",
+      "value": 1901,
+      "display": "1901",
+      "sourceRef": "Wikidata Q11656 P575"
+    },
+    {
+      "id": "Q101674",
+      "label": "vacuum cleaner",
+      "sub": "Technology",
+      "value": 1901,
+      "display": "1901",
+      "sourceRef": "Wikidata Q101674 P575"
+    },
+    {
+      "id": "Q11364",
+      "label": "hormone",
+      "sub": "Medicine",
+      "value": 1902,
+      "display": "1902",
+      "sourceRef": "Wikidata Q11364 P575"
+    },
+    {
+      "id": "Q197",
+      "label": "airplane",
+      "sub": "Transport",
+      "value": 1903,
+      "display": "1903",
+      "sourceRef": "Wikidata Q197 P575"
+    },
+    {
+      "id": "Q11455",
+      "label": "special relativity",
+      "sub": "Physics",
+      "value": 1905,
+      "display": "1905",
+      "sourceRef": "Wikidata Q11455 P575"
+    },
+    {
+      "id": "Q8418",
+      "label": "handball",
+      "sub": "Games and Sport",
+      "value": 1915,
+      "display": "1915",
+      "sourceRef": "Wikidata Q8418 P575"
+    },
+    {
+      "id": "Q11452",
+      "label": "general relativity",
+      "sub": "Physics",
+      "value": 1916,
+      "display": "1916",
+      "sourceRef": "Wikidata Q11452 P571"
+    },
+    {
+      "id": "Q12876",
+      "label": "tank",
+      "sub": "Transport",
+      "value": 1916,
+      "display": "1916",
+      "sourceRef": "Wikidata Q12876 P575"
+    },
+    {
+      "id": "Q2294",
+      "label": "proton",
+      "sub": "Physics",
+      "value": 1920,
+      "display": "1920",
+      "sourceRef": "Wikidata Q2294 P575"
+    },
+    {
+      "id": "Q3198",
+      "label": "photon",
+      "sub": "Physics",
+      "value": 1923,
+      "display": "1923",
+      "sourceRef": "Wikidata Q3198 P575"
+    },
+    {
+      "id": "Q12757",
+      "label": "internal combustion engine",
+      "sub": "Transport",
+      "value": 1924,
+      "display": "1924",
+      "sourceRef": "Wikidata Q12757 P575"
+    },
+    {
+      "id": "Q12190",
+      "label": "penicillin",
+      "sub": "Medicine",
+      "value": 1928,
+      "display": "1928",
+      "sourceRef": "Wikidata Q12190 P575"
+    },
+    {
+      "id": "Q323",
+      "label": "Big Bang",
+      "sub": "Technology",
+      "value": 1931,
+      "display": "1931",
+      "sourceRef": "Wikidata Q323 P575"
+    },
+    {
+      "id": "Q78987",
+      "label": "electric guitar",
+      "sub": "Electricity",
+      "value": 1932,
+      "display": "1932",
+      "sourceRef": "Wikidata Q78987 P571"
+    },
+    {
+      "id": "Q3229",
+      "label": "positron",
+      "sub": "Physics",
+      "value": 1932,
+      "display": "1932",
+      "sourceRef": "Wikidata Q3229 P575"
+    },
+    {
+      "id": "Q68",
+      "label": "computer",
+      "sub": "Computing",
+      "value": 1945,
+      "display": "1945",
+      "sourceRef": "Wikidata Q68 P575"
+    },
+    {
+      "id": "Q127956",
+      "label": "microwave oven",
+      "sub": "Electricity",
+      "value": 1945,
+      "display": "1945",
+      "sourceRef": "Wikidata Q127956 P575"
+    },
+    {
+      "id": "Q14090",
+      "label": "bikini",
+      "sub": "Technology",
+      "value": 1946,
+      "display": "1946",
+      "sourceRef": "Wikidata Q14090 P571"
+    },
+    {
+      "id": "Q5339",
+      "label": "transistor",
+      "sub": "Computing",
+      "value": 1947,
+      "display": "1947",
+      "sourceRef": "Wikidata Q5339 P575"
+    },
+    {
+      "id": "Q11409",
+      "label": "apartheid",
+      "sub": "Technology",
+      "value": 1948,
+      "display": "1948",
+      "sourceRef": "Wikidata Q11409 P571"
+    },
+    {
+      "id": "Q23118",
+      "label": "lysergic acid diethylamide",
+      "sub": "Chemistry",
+      "value": 1948,
+      "display": "1948",
+      "sourceRef": "Wikidata Q23118 P575"
+    },
+    {
+      "id": "Q4439",
+      "label": "hard disk",
+      "sub": "Computing",
+      "value": 1956,
+      "display": "1956",
+      "sourceRef": "Wikidata Q4439 P575"
+    },
+    {
+      "id": "Q26540",
+      "label": "artificial satellite",
+      "sub": "Technology",
+      "value": 1957,
+      "display": "1957",
+      "sourceRef": "Wikidata Q26540 P575"
+    },
+    {
+      "id": "Q16338",
+      "label": "personal computer",
+      "sub": "Computing",
+      "value": 1957,
+      "display": "1957",
+      "sourceRef": "Wikidata Q16338 P575"
+    },
+    {
+      "id": "Q80831",
+      "label": "integrated circuit",
+      "sub": "Computing",
+      "value": 1958,
+      "display": "1958",
+      "sourceRef": "Wikidata Q80831 P575"
+    },
+    {
+      "id": "Q167447",
+      "label": "Barbie",
+      "sub": "Technology",
+      "value": 1959,
+      "display": "1959",
+      "sourceRef": "Wikidata Q167447 P571"
+    },
+    {
+      "id": "Q12199",
+      "label": "HIV/AIDS",
+      "sub": "Medicine",
+      "value": 1959,
+      "display": "1959",
+      "sourceRef": "Wikidata Q12199 P575"
+    },
+    {
+      "id": "Q38867",
+      "label": "laser",
+      "sub": "Technology",
+      "value": 1960,
+      "display": "1960",
+      "sourceRef": "Wikidata Q38867 P575"
+    },
+    {
+      "id": "Q101667",
+      "label": "hadron",
+      "sub": "Physics",
+      "value": 1962,
+      "display": "1962",
+      "sourceRef": "Wikidata Q101667 P575"
+    },
+    {
+      "id": "Q7987",
+      "label": "computer mouse",
+      "sub": "Computing",
+      "value": 1963,
+      "display": "1963",
+      "sourceRef": "Wikidata Q7987 P571"
+    },
+    {
+      "id": "Q4360",
+      "label": "pulsar",
+      "sub": "Astronomy",
+      "value": 1967,
+      "display": "1967",
+      "sourceRef": "Wikidata Q4360 P575"
+    },
+    {
+      "id": "Q75",
+      "label": "Internet",
+      "sub": "Computing",
+      "value": 1969,
+      "display": "1969",
+      "sourceRef": "Wikidata Q75 P571"
+    },
+    {
+      "id": "Q9158",
+      "label": "email",
+      "sub": "Computing",
+      "value": 1971,
+      "display": "1971",
+      "sourceRef": "Wikidata Q9158 P575"
+    },
+    {
+      "id": "Q17517",
+      "label": "mobile phone",
+      "sub": "Communication",
+      "value": 1973,
+      "display": "1973",
+      "sourceRef": "Wikidata Q17517 P575"
+    },
+    {
+      "id": "Q47043",
+      "label": "Rubik's Cube",
+      "sub": "Games and Sport",
+      "value": 1974,
+      "display": "1974",
+      "sourceRef": "Wikidata Q47043 P571"
+    },
+    {
+      "id": "Q81414",
+      "label": "Internet protocol suite",
+      "sub": "Computing",
+      "value": 1975,
+      "display": "1975",
+      "sourceRef": "Wikidata Q81414 P575"
+    },
+    {
+      "id": "Q51993",
+      "label": "Ebola hemorrhagic fever",
+      "sub": "Medicine",
+      "value": 1976,
+      "display": "1976",
+      "sourceRef": "Wikidata Q51993 P575"
+    },
+    {
+      "id": "Q34467",
+      "label": "compact disc",
+      "sub": "Computing",
+      "value": 1979,
+      "display": "1979",
+      "sourceRef": "Wikidata Q34467 P571"
+    },
+    {
+      "id": "Q1138529",
+      "label": "Glosa",
+      "sub": "Technology",
+      "value": 1981,
+      "display": "1981",
+      "sourceRef": "Wikidata Q1138529 P571"
+    },
+    {
+      "id": "Q15787",
+      "label": "HIV",
+      "sub": "Biology",
+      "value": 1983,
+      "display": "1983",
+      "sourceRef": "Wikidata Q15787 P575"
+    },
+    {
+      "id": "Q8811",
+      "label": "HTML",
+      "sub": "Technology",
+      "value": 1989,
+      "display": "1989",
+      "sourceRef": "Wikidata Q8811 P571"
+    },
+    {
+      "id": "Q8777",
+      "label": "Hypertext Transfer Protocol",
+      "sub": "Computing",
+      "value": 1989,
+      "display": "1989",
+      "sourceRef": "Wikidata Q8777 P571"
+    },
+    {
+      "id": "Q466",
+      "label": "World Wide Web",
+      "sub": "Computing",
+      "value": 1989,
+      "display": "1989",
+      "sourceRef": "Wikidata Q466 P575"
+    },
+    {
+      "id": "Q6368",
+      "label": "web browser",
+      "sub": "Computing",
+      "value": 1990,
+      "display": "1990",
+      "sourceRef": "Wikidata Q6368 P575"
+    },
+    {
+      "id": "Q1647694",
+      "label": "USB flash drive",
+      "sub": "Computing",
+      "value": 1996,
+      "display": "1996",
+      "sourceRef": "Wikidata Q1647694 P571"
+    },
+    {
+      "id": "Q1049294",
+      "label": "emoji",
+      "sub": "Technology",
+      "value": 1999,
+      "display": "1999",
+      "sourceRef": "Wikidata Q1049294 P575"
+    },
+    {
+      "id": "Q402",
+      "label": "Higgs boson",
+      "sub": "Physics",
+      "value": 2012,
+      "display": "2012",
+      "sourceRef": "Wikidata Q402 P575"
+    },
+    {
+      "id": "Q84263196",
+      "label": "COVID-19",
+      "sub": "Medicine",
+      "value": 2019,
+      "display": "2019",
+      "sourceRef": "Wikidata Q84263196 P575"
+    }
+  ]
+}
