@@ -33,6 +33,8 @@ NORMAL = "http://wikiba.se/ontology#NormalRank"
 PREFERRED = "http://wikiba.se/ontology#PreferredRank"
 MINUTE, HOUR = WD + "Q7727", WD + "Q25235"
 
+FILM_CLASS_QIDS = {"film": "Q11424", "animated feature film": "Q202866", "anime film": "Q20650540",
+                   "short film": "Q24862"}
 CATEGORY_IDS = ["movies-runtime", "movies-year", "tv-series-debut", "tv-series-episodes"]
 EXPECTED = {
     "movies-year": ((110, 130), {"allowEqual": False, "minGapAbs": 1}, "Oldest → Newest", "Newest → Oldest"),
@@ -79,27 +81,17 @@ def rdf_time(year: int, month: int = 1, day: int = 1) -> str:
 # --------------------------------------------------------------------------
 def build_fixtures() -> dict:
     rnd = random.Random(3)
-    fx: dict = {"directors": {}, "meta": {}, "film_classes": {}}
+    fx: dict = {"directors": {}, "meta": {}, "films": {}, "series": {}}
 
     # -- Films --------------------------------------------------------------------
-    film_rows = []
-
-    def film(qid, label, sl, year, runtimes, directors, labels=None, classes=("film",)):
+    def film(qid, label, sl, year, runtimes, directors, labels=None, classes=("film",), year_prec=11):
         """runtimes: (amount, unit[, rank]); directors: (name, sitelinks[, lang[, other-lang name]]).
 
-        labels: [(text, lang)] — one row per label language, like LANG(...) IN ("en", "mul").
+        labels: [(text, lang)] — @en / @mul labels. The fake builds the stage-1 index rows and the
+        stage-2 detail rows (P577 statements: a later re-release too, P2047, P31) from this.
         """
-        # Same shape as the live query: every row has sitelinks + earliest exact P577 ("first");
-        # label rows and runtime rows are separate UNION branches (no label x runtime product).
-        base = {"item": iri(qid), "sitelinks": v(sl)}
-        if year is not None:
-            base["first"] = v(rdf_time(year, 3, 1))
-        for text, lang in labels or [(label, "en")]:
-            film_rows.append({**base, "prop": v("label"), "label": lv(text, lang)})
-        for n, rt in enumerate(runtimes):
-            film_rows.append({**base, "prop": v("P2047"), "st": v(f"{qid}-rt{n}"), "amount": v(rt[0]),
-                              "unit": v(rt[1]), "rank": v(rt[2] if len(rt) > 2 else NORMAL)})
-        fx["film_classes"][qid] = list(classes)
+        fx["films"][qid] = {"labels": labels or [(label, "en")], "sl": sl, "year": year,
+                            "year_prec": year_prec, "runtimes": list(runtimes), "classes": list(classes)}
         dirs = []
         for d in directors:
             dqid = f"Q{7000000 + sum(map(ord, d[0])) * 7 % 999999}"
@@ -135,7 +127,10 @@ def build_fixtures() -> dict:
     film("Q100004", "Film (disambiguation)", 394, 1960, [(100, MINUTE)], [("Some Director", 10)])
     film("Q100005", "Directorless Film", 393, 1961, [(100, MINUTE)], [])
     film("Q100006", "Hour Film", 392, 1962, [(2, HOUR)], [("Hour Director", 10)])
-    film("Q100007", "Coarse Year Film", 391, None, [(101, MINUTE)], [("Coarse Director", 10)])
+    film("Q100007", "Coarse Year Film", 391, 1960, [(101, MINUTE)], [("Coarse Director", 10)],
+         year_prec=8)                                                                    # decade only
+    film("Q100011", "Tiny Testfilm", 388, 1990, [(95, MINUTE)], [("Tiny Director", 10)],
+         classes=("film", "short film"))                                                # short film
     film("Q100008", "Brothers Film", 390, 1984, [(99, MINUTE)],
          [("Joel Coen", 70), ("Ethan Coen", 65), ("Third Person", 5)])
     film("Q100009", "Preferred Cut Film", 389, 1985, [(130, MINUTE), (134, MINUTE, PREFERRED)],
@@ -143,20 +138,18 @@ def build_fixtures() -> dict:
     for i in range(200):
         film(f"Q{200000 + i}", f"Film {code(i)}", 300 - i, rnd.randint(1920, 2024),
              [(rnd.randint(80, 200), MINUTE)], [(f"Director {code(i)}", 10)])
-    fx["film_rows"] = film_rows
 
     # -- TV series ---------------------------------------------------------------
-    series_rows = []
-
     def series(qid, label, sl, start=None, end=None, episodes=(), p31=("television series",),
                genres=("drama",), countries=(("United States of America", "USA"),),
                start_prop="P580", end_prec=11, start_prec=11, extra_starts=()):
+        statements = []
+
         def row(prop, st, **extra):
-            r = {"item": iri(qid), "sitelinks": v(sl), "prop": v(prop),
-                 "st": v(f"{qid}-{st}"), "rank": v(NORMAL)}
+            r = {"series": iri(qid), "prop": v(prop), "st": v(f"{qid}-{st}"), "rank": v(NORMAL)}
             r.update(extra)
-            series_rows.append(r)
-        series_rows.append({"item": iri(qid), "sitelinks": v(sl), "prop": v("label"), "label": lv(label)})
+            statements.append(r)
+        fx["series"][qid] = {"label": label, "sl": sl, "statements": statements}
         if start is not None:
             row(start_prop, "s", t=v(rdf_time(start)), prec=v(start_prec))
         for n, again in enumerate(extra_starts):                       # revived after a cancellation
@@ -209,7 +202,6 @@ def build_fixtures() -> dict:
         series(f"Q{3000000 + i}", f"Series {code(i)}", 300 - i, start,
                min(start + rnd.randint(1, 10), 2025), [rnd.randint(6, 300)],
                genres=(genre_cycle[i % 5],), countries=(country_cycle[i % 5],))
-    fx["series_rows"] = series_rows
 
     fx["rest"] = [{"cca3": iso, "name": {"common": name}} for iso, name in
                   [("USA", "United States"), ("GBR", "United Kingdom"), ("JPN", "Japan"),
@@ -243,9 +235,27 @@ class FakeNetwork:
             return 200, json.dumps({"exception": "Unknown prefix", "query": "..."}).encode()
         if self.mode == "none":
             return 200, self._sparql([])
-        values = re.findall(r"wd:(Q\d+)", query.split("VALUES ?item", 1)[1].split("}", 1)[0]) \
-            if "VALUES ?item" in query else []
+        m = re.search(r"VALUES \?(item|film|series) \{([^}]*)\}", query)
+        values = re.findall(r"wd:(Q\d+)", m.group(2)) if m else []
         call["values"] = values
+        if "# group3a:films-detail" in query:
+            rows = []
+            for q in values:
+                f = self.fx["films"][q]
+                if f["year"] is not None:                # first release, plus a later re-release
+                    dates = [(f["year"], f["year_prec"])] + ([(f["year"] + 3, 11)] if f["year_prec"] >= 9 else [])
+                    for n, (year, prec) in enumerate(dates):
+                        rows.append({"film": iri(q), "prop": v("P577"), "st": v(f"{q}-d{n}"),
+                                     "t": v(rdf_time(year, 3, 1)), "prec": v(prec), "rank": v(NORMAL)})
+                for n, rt in enumerate(f["runtimes"]):
+                    rows.append({"film": iri(q), "prop": v("P2047"), "st": v(f"{q}-rt{n}"),
+                                 "amount": v(rt[0]), "unit": v(rt[1]),
+                                 "rank": v(rt[2] if len(rt) > 2 else NORMAL)})
+                for cls in f["classes"]:
+                    rows.append({"film": iri(q), "prop": v("P31"), "cls": iri(FILM_CLASS_QIDS[cls])})
+            return 200, self._sparql(rows)
+        if "# group3a:series-detail" in query:
+            return 200, self._sparql([r for q in values for r in self.fx["series"][q]["statements"]])
         if "# group3a:directors" in query:
             rows = [{"item": iri(q), "dir": iri(d), "dirLabel": lv(name, lang), "dirLinks": v(links)}
                     for q in values for d, name, links, lang in self.fx["directors"].get(q, [])]
@@ -265,22 +275,23 @@ class FakeNetwork:
         if "# group3a:trace" in query:
             names = {(m.group(1), m.group(2)) for m in re.finditer(r'"((?:[^"\\]|\\.)*)"@(en|mul)', query)}
             rows, seen = [], set()
-            for r in self.fx["film_rows"]:
-                if "label" not in r:
-                    continue
-                key = (r["item"]["value"], r["label"]["value"], r["label"]["xml:lang"])
-                if (r["label"]["value"], r["label"]["xml:lang"]) in names and key not in seen:
-                    seen.add(key)
-                    qid = r["item"]["value"].rsplit("/", 1)[1]
-                    for cls in self.fx["film_classes"].get(qid, []):
-                        rows.append({"name": r["label"], "item": r["item"], "sitelinks": r["sitelinks"],
-                                     "cls": iri("Q11424"), "clsLabel": lv(cls)})
+            for qid, f in self.fx["films"].items():
+                for text, lang in f["labels"]:
+                    if (text, lang) in names and (qid, text, lang) not in seen:
+                        seen.add((qid, text, lang))
+                        for cls in f["classes"]:
+                            rows.append({"name": lv(text, lang), "item": iri(qid), "sitelinks": v(f["sl"]),
+                                         "cls": iri(FILM_CLASS_QIDS[cls]), "clsLabel": lv(cls)})
             return 200, self._sparql(rows)
         supported = (self.mode == "inverse") == (INVERSE in query)
-        if "# group3a:films" in query:
-            return 200, self._sparql(self.fx["film_rows"] if supported else [])
-        if "# group3a:series" in query:
-            return 200, self._sparql(self.fx["series_rows"] if supported else [])
+        if "# group3a:films-index" in query:            # one row per class x label language
+            rows = [{"film": iri(q), "sl": v(f["sl"]), "label": lv(text, lang)}
+                    for q, f in self.fx["films"].items() for _ in f["classes"] for text, lang in f["labels"]]
+            return 200, self._sparql(rows if supported else [])
+        if "# group3a:series-index" in query:
+            rows = [{"series": iri(q), "sl": v(it["sl"]), "label": lv(it["label"])}
+                    for q, it in self.fx["series"].items()]
+            return 200, self._sparql(rows if supported else [])
         raise AssertionError("unexpected query: " + query[:200])
 
 
@@ -316,14 +327,14 @@ class Group3AOfflineTests(unittest.TestCase):
 
     @staticmethod
     def main_calls(fake: FakeNetwork) -> list[dict]:
-        return [c for c in fake.calls if re.search(r"# group3a:(films|series)\n", c["query"])]
+        return [c for c in fake.calls if re.search(r"# group3a:(films|series)-index\n", c["query"])]
 
     # -- Paths, budget and outputs -----------------------------------------------
     def test_direct_path_is_primary_and_enough(self):
         exit_code, fake, report = self.run_script("direct")
         self.assertEqual(exit_code, 0, report)
         calls = self.main_calls(fake)
-        self.assertEqual(len(calls), 2, "one combined film query and one combined series query")
+        self.assertEqual(len(calls), 2, "one light film index and one light series index")
         for call in calls:
             self.assertEqual(call["accept"], "application/sparql-results+json")
             self.assertIn("wikibase:sitelinks", call["query"])
@@ -333,36 +344,57 @@ class Group3AOfflineTests(unittest.TestCase):
         self.assertEqual([p.name for p in self.category_files()], [f"{c}.json" for c in CATEGORY_IDS])
         self.assertIn("Status: **PASSED**", report)            # every key check passes, no warnings
 
-    def test_qlever_budget_enrichment_only_for_top_candidates(self):
+    def test_stage_one_indexes_are_light(self):
+        exit_code, fake, report = self.run_script("direct")
+        self.assertEqual(exit_code, 0, report)
+        for call in self.main_calls(fake):
+            q = call["query"].split("# group3a:", 1)[1]                  # without the PREFIX lines
+            for heavy in ("P577", "P2047", "P580", "P582", "P1113", "GROUP BY", "UNION", "MIN(",
+                          "OPTIONAL"):
+                self.assertNotIn(heavy, q, heavy)
+            self.assertIn('FILTER(LANG(?label) IN ("en", "mul"))', q)
+        films = next(c["query"] for c in fake.calls if "# group3a:films-index\n" in c["query"])
+        self.assertIn("SELECT ?film ?sl ?label", films)
+        self.assertIn("FILTER(?sl >= 30)", films)
+        for cls in ("wd:Q11424", "wd:Q202866", "wd:Q20650540"):
+            self.assertIn(cls, films)
+        self.assertNotIn("wd:Q24869", films)
+        series = next(c["query"] for c in fake.calls if "# group3a:series-index\n" in c["query"])
+        self.assertIn("SELECT ?series ?sl ?label", series)
+        self.assertIn("FILTER(?sl >= 20)", series)
+        self.assertNotIn("wdt:P279*", series)
+
+    def test_qlever_budget_stage_two_only_for_top_candidates(self):
         exit_code, fake, report = self.run_script("direct")
         self.assertEqual(exit_code, 0, report)
         qlever = [c for c in fake.calls if c["host"] == "qlever.dev"]
-        enrich = [c for c in qlever if "# group3a:directors" in c["query"]
-                  or "# group3a:series-meta" in c["query"]]
-        self.assertTrue(enrich)
-        for call in enrich:
-            self.assertLessEqual(len(call["values"]), 160)
-        self.assertLessEqual(len(qlever), 6, "2 main queries + a few enrichment batches")
-        for marker in ("films", "directors", "series", "series-meta"):  # @en + @mul labels
-            q = next(c["query"] for c in qlever if f"# group3a:{marker}\n" in c["query"])
+
+        def batches(marker):
+            return [c for c in qlever if f"# group3a:{marker}\n" in c["query"]]
+        film_detail, directors = batches("films-detail"), batches("directors")
+        series_detail, meta = batches("series-detail"), batches("series-meta")
+        self.assertEqual(len(film_detail), 2)
+        self.assertTrue(all(len(c["values"]) <= 100 for c in film_detail + directors))
+        detailed = [q for c in film_detail for q in c["values"]]
+        self.assertEqual(len(detailed), 200)                                    # top 200 films only
+        ranked = sorted(self.fixtures["films"], key=lambda q: -self.fixtures["films"][q]["sl"])
+        self.assertNotIn(ranked[-1], detailed)                                  # low-ranked never asked
+        self.assertNotIn("Q100004", detailed)                                   # parentheses: decided in stage 1
+        self.assertNotIn("Q190050", detailed)                                   # remake pair: decided in stage 1
+        self.assertTrue(all(len(c["values"]) <= 120 for c in series_detail))
+        self.assertLessEqual(sum(len(c["values"]) for c in series_detail), 320)
+        self.assertTrue(all(len(c["values"]) <= 160 for c in meta))
+        self.assertLessEqual(len(qlever), 12, "2 light indexes + small VALUES batches")
+        for marker in ("films-index", "directors", "series-index", "series-meta"):  # @en + @mul labels
+            q = batches(marker)[0]["query"]
             self.assertIn('IN ("en", "mul")', q, marker)
             self.assertNotIn('LANG(?label) = "en"', q, marker)
-        films = next(c["query"] for c in qlever if "# group3a:films\n" in c["query"])
-        for cls in ("wd:Q11424", "wd:Q202866", "wd:Q20650540"):
-            self.assertIn(cls, films)
-        self.assertNotIn("wd:Q24869", films)                                   # no overlapping class
-        self.assertIn("FILTER(?sitelinks >= 30)", films)
-        self.assertEqual(films.count("GROUP BY"), 1)                             # one aggregation pass
-        self.assertIn('BIND("label" AS ?prop)', films)                           # labels in their own branch
-        series_q = next(c["query"] for c in qlever if "# group3a:series\n" in c["query"])
-        self.assertIn('BIND("label" AS ?prop)', series_q)
-        self.assertNotIn("OPTIONAL { ?st wikibase:rank", series_q)
-        self.assertIn("MINUS { ?item wdt:P31 wd:Q24862 }", films)                 # no short films
         for call in qlever:                                    # no global label / alias scan
             self.assertNotIn("VALUES ?name", call["query"])
             self.assertNotIn("skos:altLabel", call["query"])
         for call in fake.calls:                                # PREFIX IRIs are text, not hosts
             self.assertNotIn(call["host"], {"en.wikipedia.org", "www.wikidata.org", "query.wikidata.org"})
+        self.assertIn("stage 2 details asked for the top 200 only", report)
 
     def test_outputs_match_spec_and_have_no_null_or_broken_values(self):
         exit_code, _, report = self.run_script("direct")
@@ -415,6 +447,8 @@ class Group3AOfflineTests(unittest.TestCase):
                       report)
         self.assertIn("Release year after 2025: 1 — Future Film (2027)", report)
         self.assertIn("No director (P57) with an English name: 1 — Directorless Film", report)
+        self.assertIn("Short film (P31 Q24862): 1 — Tiny Testfilm", report)        # found in stage 2
+        self.assertIn("No exact release year (P577, precision ≥ year): 1 — Coarse Year Film", report)
         self.assertIn("| Dune | PASS — not in pool |", report)
 
     def test_movies_runtime(self):
@@ -484,9 +518,7 @@ class Group3AOfflineTests(unittest.TestCase):
         self.assertTrue(all(5 <= it["value"] <= 500 for it in self.category(cid)["items"]))
 
     def test_missing_key_film_is_traced(self):
-        for r in self.fixtures["film_rows"]:                                    # no exact P577 any more
-            if r["item"]["value"].endswith("/Q167726"):
-                r.pop("first", None)
+        self.fixtures["films"]["Q167726"]["year"] = None                       # no exact P577 any more
         exit_code, fake, report = self.run_script("direct")
         self.assertEqual(exit_code, 0, report)
         self.assertIn("Status: **PASSED with warnings**", report)
@@ -558,6 +590,8 @@ class Group3AOfflineTests(unittest.TestCase):
                 item = queue.pop(0)
                 if item == "ok":
                     return Ok()
+                if item == "timeout":
+                    raise TimeoutError("The read operation timed out")
                 text, retry_after = item
                 headers = email.message.Message()
                 if retry_after is not None:
@@ -576,6 +610,17 @@ class Group3AOfflineTests(unittest.TestCase):
         sleeps = self._http_429([(None, 35), "ok"])
         self.assertEqual(self.g3.http_fetch("https://qlever.dev/api/wikidata?query=x")[0], 200)
         self.assertEqual(sleeps, [37.0])
+
+    def test_failure_lists_every_attempt(self):
+        sleeps = self._http_429(["timeout", ("Please retry in 15s", None), ("Please retry in 15s", None)])
+        with self.assertRaises(self.g3.FetchError) as ctx:
+            self.g3.http_fetch("https://qlever.dev/api/wikidata?query=x", label="films")
+        message = str(ctx.exception)
+        self.assertIn("failed after 3 attempts", message)
+        self.assertIn("attempt 1: timeout", message)                          # not hidden by the 429s
+        self.assertIn("attempt 2: HTTP 429", message)
+        self.assertIn("attempt 3: HTTP 429", message)
+        self.assertEqual(sleeps, [1.5, 17.0])                                  # backoff, then N + 2 s
 
     def test_rate_limit_long_wait_fails_fast(self):
         sleeps = self._http_429([("Please retry in 3600s", None), "ok"])
