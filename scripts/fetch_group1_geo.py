@@ -41,7 +41,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SCRIPT_VERSION = "1.0.0"
+SCRIPT_VERSION = "1.1.0"
 GROUP = "group1"
 
 # --------------------------------------------------------------------------
@@ -183,7 +183,15 @@ _OPENER = urllib.request.build_opener(_SafeRedirectHandler())
 
 
 def http_get(url: str, *, accept: str = "application/json", label: str = "") -> bytes:
-    """GET with a 25 s limit per attempt and at most HTTP_MAX_RETRIES retries."""
+    """GET that returns only the response body (see http_fetch)."""
+    return http_fetch(url, accept=accept, label=label)[1]
+
+
+def http_fetch(url: str, *, accept: str = "application/json", label: str = "") -> tuple[int, bytes]:
+    """GET with a 25 s limit per attempt and at most HTTP_MAX_RETRIES retries.
+
+    Returns (HTTP status code, response body).
+    """
     check_host(url)
     name = label or url
     last_error = "unknown error"
@@ -207,14 +215,15 @@ def http_get(url: str, *, accept: str = "application/json", label: str = "") -> 
                     if not chunk:
                         break
                     chunks.append(chunk)
-                print(f"  [ok] {name} ({time.monotonic() - started:.1f} s)", flush=True)
-                return b"".join(chunks)
+                status = int(getattr(response, "status", 0) or 0)
+                print(f"  [ok] {name} (HTTP {status}, {time.monotonic() - started:.1f} s)", flush=True)
+                return status, b"".join(chunks)
         except urllib.error.HTTPError as exc:
             try:
-                body = exc.read(400).decode("utf-8", "replace").strip()
+                body = exc.read(300).decode("utf-8", "replace").strip()
             except Exception:  # pragma: no cover - best effort only
                 body = ""
-            last_error = f"HTTP {exc.code}" + (f": {body}" if body else "")
+            last_error = f"HTTP {exc.code}" + (f"; first 300 chars: {body!r}" if body else "")
             if exc.code not in RETRYABLE_HTTP_CODES:
                 raise FetchError(f"{name}: {last_error}") from exc
         except (urllib.error.URLError, TimeoutError, socket.timeout,
@@ -241,6 +250,7 @@ class RawStore:
     def __init__(self, raw_dir: Path):
         self.raw_dir = raw_dir
         self.records: dict[str, dict] = {}
+        self.sparql_log: list[str] = []
 
     def save(self, key: str, filename: str, url: str, data: bytes, description: str,
              query: str | None = None) -> dict:
@@ -294,19 +304,95 @@ def fetch_rest_countries(store: RawStore) -> list[dict]:
     raise FetchError("REST Countries could not be fetched: " + " | ".join(errors))
 
 
-def run_sparql(store: RawStore, key: str, filename: str, description: str, query: str) -> list[dict]:
+def describe_response(status: int, data: bytes, parsed=None) -> str:
+    """Short diagnostic text: HTTP status, top-level JSON keys, first 300 raw characters."""
+    if isinstance(parsed, dict):
+        keys = ", ".join(sorted(map(str, parsed.keys()))) or "(none)"
+        results = parsed.get("results")
+        if isinstance(results, dict):
+            keys += f"; results keys: {', '.join(sorted(map(str, results.keys()))) or '(none)'}"
+    elif isinstance(parsed, list):
+        keys = f"(top level is a list of {len(parsed)})"
+    else:
+        keys = "(not JSON)"
+    head = data[:300].decode("utf-8", "replace").replace("\n", " ")
+    return f"HTTP {status}; top-level keys: {keys}; first 300 chars: {head!r}"
+
+
+def run_sparql(store: RawStore, key: str, filename: str, description: str,
+               query: str) -> tuple[list[dict], str]:
+    """Runs one SPARQL query on QLever. Returns (bindings, diagnostic text).
+
+    The request is a GET with the standard `query` parameter and the header
+    `Accept: application/sparql-results+json`.
+    """
     full_query = SPARQL_PREFIXES + query
     url = QLEVER_URL + "?" + urllib.parse.urlencode({"query": full_query})
-    data = http_get(url, accept="application/sparql-results+json", label=description)
+    status, data = http_fetch(url, accept="application/sparql-results+json", label=description)
+    store.save(key, filename, QLEVER_URL, data, description, query=full_query)
+    parsed = None
     try:
         parsed = json.loads(data.decode("utf-8"))
-        bindings = parsed["results"]["bindings"]
-    except (ValueError, KeyError, TypeError) as exc:
-        raise FetchError(f"{description}: unexpected SPARQL response") from exc
+    except ValueError:
+        pass
+    diag = describe_response(status, data, parsed)
+    bindings = None
+    if isinstance(parsed, dict) and isinstance(parsed.get("results"), dict):
+        bindings = parsed["results"].get("bindings")
     if not isinstance(bindings, list):
-        raise FetchError(f"{description}: unexpected SPARQL response")
-    store.save(key, filename, QLEVER_URL, data, description, query=full_query)
-    return bindings
+        store.sparql_log.append(f"{description}: no results.bindings — {diag}")
+        raise FetchError(f"{description}: response has no results.bindings — {diag}")
+    store.sparql_log.append(f"{description}: {len(bindings)} rows (HTTP {status})")
+    if not bindings:
+        print(f"  [warn] {description}: 0 rows — {diag}", flush=True)
+    return bindings, diag
+
+
+# QLever exposes the sitelink count through the dataset node: ^schema:about/wikibase:sitelinks.
+# The direct predicate (as on WDQS/Blazegraph) is tried once only if the primary path gives 0 rows.
+SITELINK_PATHS = (
+    ("schema:about path", "^schema:about/wikibase:sitelinks"),
+    ("direct wikibase:sitelinks fallback", "wikibase:sitelinks"),
+)
+SITELINKS_TOKEN = "%SITELINKS%"
+
+SITELINKS_PROBE_QUERY = """# sitelinks-probe: which sitelinks path exists for Earth (Q2)?
+SELECT ?path (COUNT(?n) AS ?count) WHERE {
+  { ?doc schema:about wd:Q2 . ?doc wikibase:sitelinks ?n . BIND("schema:about" AS ?path) }
+  UNION
+  { wd:Q2 wikibase:sitelinks ?n . BIND("direct" AS ?path) }
+}
+GROUP BY ?path"""
+
+
+def run_sparql_sitelinks(store: RawStore, key: str, filename: str, description: str,
+                         template: str, usable=lambda rows: bool(rows)) -> list[dict]:
+    """Runs a query with the QLever sitelinks path first, then (once) the direct path."""
+    if SITELINKS_TOKEN not in template:
+        raise ValueError("query template has no sitelinks token")
+    attempts = []
+    for i, (path_name, path) in enumerate(SITELINK_PATHS):
+        query = template.replace(SITELINKS_TOKEN, path)
+        attempt_key = key if i == 0 else f"{key}:fallback"
+        attempt_file = filename if i == 0 else filename.replace(".json", "-direct.json")
+        rows, diag = run_sparql(store, attempt_key, attempt_file,
+                                f"{description} [{path_name}]", query)
+        if usable(rows):
+            if i > 0:
+                store.sparql_log.append(f"{description}: primary path gave no usable rows; "
+                                        f"direct wikibase:sitelinks fallback used")
+            return rows
+        attempts.append(f"[{path_name}] {len(rows)} rows, {diag}")
+    probe = ""
+    try:
+        probe_rows, probe_diag = run_sparql(store, f"{key}:probe", filename.replace(".json", "-probe.json"),
+                                            f"{description} [sitelinks probe]", SITELINKS_PROBE_QUERY)
+        found = {bval(r, "path"): bval(r, "count") for r in probe_rows}
+        probe = f" | Probe on Q2: {found or 'no sitelinks triples found'} ({probe_diag})"
+    except Exception as exc:  # the probe must never hide the real problem
+        probe = f" | Probe failed: {exc}"
+    raise DataError(f"{description}: no usable rows with either sitelinks path. "
+                    + " || ".join(attempts) + probe)
 
 
 def fetch_world_bank(store: RawStore, year_from: int, year_to: int) -> tuple[dict, str]:
@@ -481,7 +567,7 @@ def parse_un_members(raw: list[dict]) -> dict[str, dict]:
 
 COUNTRY_SITELINKS_QUERY = """SELECT ?item ?iso3 ?sitelinks WHERE {
   ?item wdt:P298 ?iso3 .
-  ?item ^schema:about/wikibase:sitelinks ?sitelinks .
+  ?item %SITELINKS% ?sitelinks .
   MINUS { ?item wdt:P576 ?dissolved }
 }"""
 
@@ -489,8 +575,9 @@ COUNTRY_SITELINKS_QUERY = """SELECT ?item ?iso3 ?sitelinks WHERE {
 def fetch_country_sitelinks(store: RawStore) -> tuple[dict[str, dict], dict[str, str]]:
     """Returns ({iso3: {qid, sitelinks}}, {qid: iso3}) - best item per ISO code."""
     print("Fetching country recognition (sitelinks) from QLever...", flush=True)
-    rows = run_sparql(store, "qlever-countries", "qlever-country-sitelinks.json",
-                      "QLever Wikidata SPARQL: country sitelinks (P298)", COUNTRY_SITELINKS_QUERY)
+    rows = run_sparql_sitelinks(store, "qlever-countries", "qlever-country-sitelinks.json",
+                                "QLever Wikidata SPARQL: country sitelinks (P298)",
+                                COUNTRY_SITELINKS_QUERY)
     best: dict[str, dict] = {}
     qid_to_iso: dict[str, str] = {}
     for row in rows:
@@ -503,7 +590,9 @@ def fetch_country_sitelinks(store: RawStore) -> tuple[dict[str, dict], dict[str,
         if iso3 not in best or links > best[iso3]["sitelinks"]:
             best[iso3] = {"qid": qid, "sitelinks": int(links)}
     if len(best) < 150:
-        raise DataError(f"Country sitelinks: only {len(best)} countries returned")
+        sample = json.dumps(rows[0], ensure_ascii=False)[:300] if rows else "(no rows)"
+        raise DataError(f"Country sitelinks: only {len(best)} countries usable from "
+                        f"{len(rows)} rows. First row: {sample}")
     return best, qid_to_iso
 
 
@@ -615,7 +704,7 @@ WHERE {
   OPTIONAL { ?st pq:P5102 ?nature }
   OPTIONAL { ?cap wdt:P625 ?coord }
   OPTIONAL { ?cap wdt:P17 ?cc . MINUS { ?cc wdt:P576 ?ccDissolved } }
-  OPTIONAL { ?cap ^schema:about/wikibase:sitelinks ?capSitelinks }
+  OPTIONAL { ?cap %SITELINKS% ?capSitelinks }
   OPTIONAL { ?otherCountry wdt:P36 ?cap ;
                            wdt:P298 ?otherIso .
              MINUS { ?otherCountry wdt:P576 ?otherDissolved } }
@@ -626,9 +715,12 @@ GROUP BY ?country ?iso3 ?st ?cap ?rank ?capSitelinks"""
 def build_capitals(store: RawStore, members: dict[str, dict], sitelinks: dict[str, dict],
                    qid_to_iso: dict[str, str]) -> tuple[list[dict], dict, list[str], dict]:
     print("Fetching capital statements and coordinates from QLever...", flush=True)
-    rows = run_sparql(store, "qlever-capitals", "qlever-capitals-p36-p625.json",
-                      "QLever Wikidata SPARQL: capitals (P36) with coordinates (P625)",
-                      CAPITALS_QUERY)
+    # Sitelinks are OPTIONAL here, so a broken path would not give 0 rows but rows
+    # without any capital sitelinks; that also counts as "not usable".
+    rows = run_sparql_sitelinks(
+        store, "qlever-capitals", "qlever-capitals-p36-p625.json",
+        "QLever Wikidata SPARQL: capitals (P36) with coordinates (P625)", CAPITALS_QUERY,
+        usable=lambda rs: any(bval(r, "capSitelinks") for r in rs))
     statements: dict[str, list[dict]] = {}
     for row in rows:
         country_qid = qid_of(bval(row, "country"))
@@ -740,7 +832,7 @@ def mountains_query() -> str:
 WHERE {{
   VALUES ?type {{ {types} }}
   ?m wdt:P31 ?type .
-  ?m ^schema:about/wikibase:sitelinks ?sitelinks .
+  ?m {SITELINKS_TOKEN} ?sitelinks .
   FILTER(?sitelinks >= {MOUNTAIN_MIN_SITELINKS})
   MINUS {{ ?m wdt:P376 ?body . FILTER(?body != wd:Q2) }}
   ?m rdfs:label ?label .
@@ -764,9 +856,9 @@ GROUP BY ?m ?label ?sitelinks"""
 
 def build_mountains(store: RawStore) -> tuple[list[dict], dict, dict]:
     print("Fetching mountains from QLever (single query)...", flush=True)
-    rows = run_sparql(store, "qlever-mountains", "qlever-mountains.json",
-                      "QLever Wikidata SPARQL: mountains, volcanoes and summits (P2044)",
-                      mountains_query())
+    rows = run_sparql_sitelinks(store, "qlever-mountains", "qlever-mountains.json",
+                                "QLever Wikidata SPARQL: mountains, volcanoes and summits (P2044)",
+                                mountains_query())
     exclusions: dict[str, list[str]] = {}
     by_qid: dict[str, dict] = {}
     for row in rows:
@@ -1016,6 +1108,9 @@ def write_report(path: Path, generated_at: str, store: RawStore, sections: list[
     if not store.records:
         lines.append("| (no source was fetched) | – | – | – |")
     lines.append("")
+
+    if store.sparql_log:
+        lines += ["## SPARQL attempts (QLever)", ""] + [f"- {md(e)}" for e in store.sparql_log] + [""]
 
     if sections:
         lines += ["## Categories", ""]
