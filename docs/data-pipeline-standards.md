@@ -21,6 +21,10 @@ These rules apply to every `scripts/fetch_groupN_*.py` script (group1–group5).
   (≤ 150 QIDs, i.e. one batch), never for every row.
 - HTTP 429 with `Please retry in Ns` or `Retry-After: N`: if N ≤ 35, wait N + 2 s and
   retry (within the 2-retry budget); if the wait is longer, fail fast.
+- **Labels: `@en` and `@mul`.** Wikidata stores many person names (e.g. Christopher
+  Nolan) and international titles only as `@mul` (multilingual default), not `@en`.
+  Use `FILTER(LANG(?label) IN ("en", "mul"))` for item, creator and class labels,
+  never `= "en"` alone. In Python, prefer the `en` label when both exist.
 
 ## Network
 
