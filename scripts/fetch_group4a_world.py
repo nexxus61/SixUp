@@ -20,9 +20,15 @@ Rules (docs/data-pipeline-standards.md):
       1. an index of QID + sitelinks + label (@en / @mul) only — no dates, GROUP BY or
          UNION; labels deduplicated (en > mul); parentheses, a year in the name, title /
          team-type names and same-named rivals are decided in Python with no query;
-      2. for the top <= 200 candidates only: one flat VALUES query per property
-         (<= 120 QIDs per batch, never UNION — QLever does not push VALUES into UNION
-         branches): P571 / P569, then P576, P31, P17 / P27, P452, P106, P39, P19/P17.
+      2. for the top <= 200 candidates only (people: 360): one flat VALUES query per
+         property (<= 120 QIDs per batch, never UNION — QLever does not push VALUES into
+         UNION branches): P571 / P569, then P576, wikibase:statements (clubs, people),
+         P31, P17 / P27, P452, P106, P39, P19/P17.
+  * P571: preferred-rank exact years (agreeing within 2 years) win over normal-rank
+    re-founding years; without them every exact value must agree within 2 years.
+  * Clubs and people: a low statement count (wikibase:statements) marks sitelinks
+    inflated by bot-made articles; an empty answer skips the filter safely.
+  * Missing key items are traced (QID, P31, reason) in the report.
     No global rdfs:label search. Failed requests list every attempt (timeout vs. 429).
   * Country names: REST Countries short common names (USA, UK, ...), mapped by ISO alpha-3.
   * The pool keeps small gaps and equal values; `drawRules` tell the game engine.
@@ -52,7 +58,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SCRIPT_VERSION = "1.0.0"
+SCRIPT_VERSION = "1.1.0"
 GROUP = "group4a"
 GENERATOR = f"scripts/fetch_group4a_world.py v{SCRIPT_VERSION}"
 
@@ -107,27 +113,35 @@ CATEGORIES = {
         "marker": "companies", "noun": "company",
         "title": "Famous Companies: Year Founded",
         "prompt": "Sort these companies by the year they were founded.",
-        "classes": ("Q4830453", "Q891723", "Q783794", "Q6881511"),  # business, public co., company, enterprise
+        # business, public company, company, enterprise, multinational corporation,
+        # conglomerate, corporation
+        "classes": ("Q4830453", "Q891723", "Q783794", "Q6881511", "Q161726", "Q778575", "Q167037"),
         "yearProp": "P571", "range": (1700, 2020), "minSitelinks": 45,
-        "count": (110, 130), "target": 120, "conflict": 2, "dissolved": True,
+        "count": (110, 130), "target": 120, "conflict": 2, "dissolved": True, "preferRank": True,
+        "detailLimit": DETAIL_LIMIT, "minStatements": None,
         "countryProp": "P17", "labelProps": ("P31", "P452"),
     },
     "universities-founded": {
         "marker": "universities", "noun": "university",
         "title": "World Universities: Year Founded",
         "prompt": "Sort these universities by the year they were founded.",
-        "classes": ("Q3918", "Q875538", "Q902104"),  # university, public university, private university
+        # university, public / private university, research university, public research
+        # university, national university
+        "classes": ("Q3918", "Q875538", "Q902104", "Q15936437", "Q23002054", "Q62078547"),
         "yearProp": "P571", "range": (1000, 2020), "minSitelinks": 40,
-        "count": (100, 130), "target": 120, "conflict": 2, "dissolved": True,
+        "count": (100, 130), "target": 120, "conflict": 2, "dissolved": True, "preferRank": True,
+        "detailLimit": DETAIL_LIMIT, "minStatements": None,
         "countryProp": "P17", "labelProps": ("P31",),
     },
     "football-clubs-founded": {
         "marker": "clubs", "noun": "football club",
         "title": "Football Clubs: Year Founded",
         "prompt": "Sort these football clubs by the year they were founded.",
-        "classes": ("Q476028",),  # association football club
+        # association football club, association football team, men's association football team
+        "classes": ("Q476028", "Q15944511", "Q103229495"),
         "yearProp": "P571", "range": (1850, 2020), "minSitelinks": 40,
-        "count": (100, 130), "target": 120, "conflict": 2, "dissolved": True,
+        "count": (100, 130), "target": 120, "conflict": 2, "dissolved": True, "preferRank": True,
+        "detailLimit": DETAIL_LIMIT, "minStatements": 55,
         "countryProp": "P17", "labelProps": ("P31",),
     },
     "famous-people-born": {
@@ -136,7 +150,8 @@ CATEGORIES = {
         "prompt": "Sort these people by the year they were born.",
         "classes": ("Q5",),  # human; the high floor keeps the light index fast
         "yearProp": "P569", "range": (1400, 1995), "minSitelinks": 110,
-        "count": (120, 130), "target": 125, "conflict": 1, "dissolved": False,
+        "count": (120, 130), "target": 125, "conflict": 1, "dissolved": False, "preferRank": False,
+        "detailLimit": 360, "minStatements": 75,
         "countryProp": "P27", "labelProps": ("P31", "P106", "P39"), "birthCountry": True,
     },
 }
@@ -180,11 +195,18 @@ CLASS_DENY = {
          r"non-?profit|non-governmental|charit|\bfoundation\b|international organi|intergovernmental|"
          r"religious|church|museum|hospital|trade union"),
         ("Defunct or former company (P31)", r"defunct|former\b|dissolved|bankrupt"),
+        ("Website or online database, not a company (P31)", r"online database|\bwebsite\b|web portal",
+         r"technology company|internet company|software company|tech company|e-commerce company|"
+         r"video game (company|developer|publisher)"),
     ),
     "universities-founded": (
-        ("Faculty, department or institute of a university (P31)",
+        ("Faculty, department or school of a university (P31)",
          r"\bfaculty\b|academic department|university department|constituent college|medical school|"
-         r"law school|business school|graduate school|school of|research institute|university hospital"),
+         r"law school|business school|graduate school|school of|university hospital"),
+        # Johns Hopkins, Amsterdam, Northwestern also carry "research institute": a university
+        # class exempts them; only pure institutes are excluded.
+        ("Research institute, not a university (P31)", r"research institute|\binstitute\b",
+         r"^(public |private |national |state |research |public research |private research )*university$"),
         ("Multi-campus university system (P31)", r"university system"),
         ("Defunct or former university (P31)", r"defunct|former\b|historical universit"),
     ),
@@ -203,7 +225,9 @@ CLASS_DENY = {
 
 # -- Companies: short sector from P452 (first rule that any industry label matches) --------
 SECTOR_RULES = (
-    (r"telecommunication|mobile network|telecom", "Telecom"),
+    (r"conglomerate", "Conglomerate"),
+    (r"consumer goods|fast-moving consumer|household (goods|products)", "Consumer goods"),
+    (r"\bindustrial\b|heavy industry|machinery|electrical equipment|automation", "Industrial"),
     (r"software|internet|information technology|computer|semiconductor|electronics|technology|"
      r"e-commerce|online|social media|search engine|cloud", "Tech"),
     (r"video game", "Video games"),
@@ -221,6 +245,7 @@ SECTOR_RULES = (
     (r"\bbank", "Banking"),
     (r"insurance", "Insurance"),
     (r"financ|investment|asset management|payment", "Finance"),
+    (r"telecommunication|mobile network|telecom", "Telecom"),
     (r"pharmaceutic|biotech|health ?care|medical", "Pharma"),
     (r"cosmetic|personal care", "Cosmetics"),
     (r"media|publishing|entertainment|\bfilm|television|broadcasting|music industry", "Media"),
@@ -229,7 +254,6 @@ SECTOR_RULES = (
     (r"logistics|shipping|courier|transport|railway", "Logistics"),
     (r"hotel|hospitality|tourism", "Hospitality"),
     (r"construction|engineering", "Construction"),
-    (r"conglomerate", "Conglomerate"),
 )
 
 # -- People: occupation (P106) — science, arts, literature, music, philosophy, sport,
@@ -248,16 +272,19 @@ OCCUPATION_RULES = (
     (r"athlete|sprinter|runner", "Athlete"),
     (r"astronaut|cosmonaut", "Astronaut"),
     (r"explorer|navigator", "Explorer"),
+    (r"computer scientist", "Computer scientist"),        # before every secondary label
+    (r"cryptographer", "Cryptographer"),
+    (r"^(political |moral )?philosopher$", "Philosopher"),  # before physicist and playwright
     (r"composer", "Composer"),
+    (r"physicist", "Physicist"),                           # Newton: physicist, not astronomer
+    (r"astronomer", "Astronomer"),                         # before painter (Copernicus)
     (r"painter", "Painter"),
     (r"sculptor", "Sculptor"),
     (r"playwright|dramatist", "Playwright"),
     (r"\bpoet\b", "Poet"),
     (r"novelist", "Novelist"),
-    (r"physicist", "Physicist"),
     (r"chemist", "Chemist"),
     (r"mathematician", "Mathematician"),
-    (r"astronomer", "Astronomer"),
     (r"biologist|naturalist|botanist|zoologist|geneticist", "Biologist"),
     (r"psychoanalyst", "Psychoanalyst"),
     (r"psychologist|psychiatrist|neurologist", "Psychologist"),
@@ -265,7 +292,7 @@ OCCUPATION_RULES = (
     (r"inventor", "Inventor"),
     (r"engineer", "Engineer"),
     (r"economist", "Economist"),
-    (r"philosopher", "Philosopher"),
+    (r"philosopher", "Philosopher"),                       # "philosopher of science" etc. come late
     (r"architect", "Architect"),
     (r"film director|filmmaker", "Film director"),
     (r"\bactor\b|\bactress\b", "Actor"),
@@ -276,6 +303,18 @@ OCCUPATION_RULES = (
     (r"entrepreneur|businessperson|business magnate|industrialist|business executive", "Entrepreneur"),
     (r"historian", "Historian"),
     (r"writer|author|essayist", "Writer"),
+)
+# "Polymath": visual art AND engineering AND at least three fields (Leonardo da Vinci),
+# so an astronomer who also painted (Copernicus) stays an astronomer.
+OCCUPATION_FIELDS = (
+    ("art", r"painter|sculptor|drawer|illustrator"),
+    ("architecture", r"architect"),
+    ("engineering", r"engineer|inventor"),
+    ("science", r"physicist|chemist|mathematician|astronomer|biologist|naturalist|botanist|anatomist|"
+                r"scientist|geologist|physician"),
+    ("music", r"composer|musician|singer|pianist|violinist"),
+    ("literature", r"writer|poet|playwright|novelist"),
+    ("philosophy", r"philosopher"),
 )
 # Any of these: excluded at once (religious figures, monarchs, dictators, crime).
 OCCUPATION_STRONG_DENY = (
@@ -291,38 +330,78 @@ OCCUPATION_STRONG_DENY = (
 # Counted against the allowed occupations: excluded when they are at least as many.
 OCCUPATION_WEAK_DENY = (r"politician|statesperson|statesman|diplomat|activist|military officer|"
                         r"army officer|naval officer|\bsoldier\b|military personnel|theologian|lawyer")
-# Head of state or government (P39): excluded.
-POSITION_DENY = (r"^president of (?!.*\b(society|academy|association|club|federation|committee|union|"
-                 r"university|college|institute|board|bank|company|court|foundation)\b)|prime minister|"
-                 r"chancellor of (germany|austria|the federal republic)|head of (state|government)|"
-                 r"monarch|^king of|^queen of|emperor|empress|\btsar\b|\bczar\b|sultan|caliph|^pope$|"
-                 r"f[uü]hrer|dictator|chairman of the (central committee|communist|chinese communist|"
-                 r"council of people)|general secretary of the|premier of|supreme leader|governor-general")
+# Head of state or government (P39): excluded. "President of" counts only for a country
+# (REST Countries name) or a republic / state / government — not for societies or academies
+# (Victor Hugo: president of the Société des gens de lettres).
+POSITION_DENY = (r"prime minister|chancellor of (germany|austria|the federal republic)|"
+                 r"head of (state|government)|monarch|^king of|^queen of|emperor|empress|\btsar\b|"
+                 r"\bczar\b|sultan|caliph|^pope$|f[uü]hrer|dictator|chairman of the (central committee|"
+                 r"communist|chinese communist|council of people)|general secretary of the|premier of|"
+                 r"supreme leader|governor-general")
+PRESIDENT_STATE_RE = (r"\b(republic|united states|confederation|federation|government|state of|"
+                      r"council of ministers|people's)\b")
+# Historical states (no ISO code) -> today's country (ISO alpha-3, named via REST Countries).
+HISTORICAL_COUNTRY_ISO = {
+    "kingdom of prussia": "DEU", "duchy of prussia": "DEU", "weimar republic": "DEU", "german empire": "DEU",
+    "german reich": "DEU", "nazi germany": "DEU", "west germany": "DEU", "east germany": "DEU",
+    "german confederation": "DEU", "north german confederation": "DEU", "kingdom of bavaria": "DEU",
+    "kingdom of saxony": "DEU", "electorate of saxony": "DEU", "kingdom of württemberg": "DEU",
+    "kingdom of hanover": "DEU",
+    "austrian empire": "AUT", "austria-hungary": "AUT", "archduchy of austria": "AUT",
+    "habsburg monarchy": "AUT", "archbishopric of salzburg": "AUT", "first republic of austria": "AUT",
+    "russian empire": "RUS", "soviet union": "RUS", "tsardom of russia": "RUS",
+    "russian soviet federative socialist republic": "RUS",
+    "republic of florence": "ITA", "kingdom of italy": "ITA", "grand duchy of tuscany": "ITA",
+    "republic of venice": "ITA", "duchy of milan": "ITA", "papal states": "ITA", "kingdom of naples": "ITA",
+    "kingdom of sardinia": "ITA", "kingdom of the two sicilies": "ITA", "republic of genoa": "ITA",
+    "kingdom of great britain": "GBR", "kingdom of england": "GBR", "kingdom of scotland": "GBR",
+    "united kingdom of great britain and ireland": "GBR",
+    "polish-lithuanian commonwealth": "POL", "kingdom of poland": "POL", "congress poland": "POL",
+    "second polish republic": "POL",
+    "ottoman empire": "TUR",
+    "kingdom of france": "FRA", "french first republic": "FRA", "first french empire": "FRA",
+    "second french empire": "FRA", "french third republic": "FRA",
+    "crown of castile": "ESP", "kingdom of castile": "ESP", "spanish empire": "ESP",
+    "dutch republic": "NLD", "kingdom of hungary": "HUN", "kingdom of bohemia": "CZE",
+    "swedish empire": "SWE", "kingdom of portugal": "PRT", "denmark-norway": "DNK",
+}
 
+# (name, QID for the missing-item trace or None). Names are matched to labels loosely.
 REPORT_CHECKS = {
-    "companies-founded": ("Apple", "Microsoft", "Nintendo", "Toyota", "Coca-Cola", "IKEA", "LEGO",
-                          "Sony", "Samsung", "Nike"),
-    "universities-founded": ("University of Oxford", "University of Bologna", "Harvard University",
-                             "Massachusetts Institute of Technology", "Stanford University",
-                             "University of Tokyo", "Sorbonne University"),
-    "football-clubs-founded": ("Real Madrid", "FC Barcelona", "Manchester United", "Liverpool",
-                               "Bayern Munich", "AC Milan", "Juventus", "Galatasaray", "Boca Juniors",
-                               "FC Schalke 04"),
-    "famous-people-born": ("Leonardo da Vinci", "Albert Einstein", "Isaac Newton", "William Shakespeare",
-                           "Marie Curie", "Wolfgang Amadeus Mozart", "Nikola Tesla", "Lionel Messi"),
+    "companies-founded": (("Apple", "Q312"), ("Microsoft", "Q2283"), ("Nintendo", "Q8093"),
+                          ("Toyota", "Q53268"), ("Coca-Cola", "Q3295867"), ("IKEA", "Q54078"),
+                          ("LEGO", "Q1063455"), ("Sony", "Q41187"), ("Samsung", "Q20718"),
+                          ("Nike", "Q483915"), ("Procter & Gamble", "Q212405"), ("Siemens", "Q81230")),
+    "universities-founded": (("University of Oxford", "Q34433"), ("University of Bologna", "Q131262"),
+                             ("Harvard University", "Q13371"),
+                             ("Massachusetts Institute of Technology", "Q49108"),
+                             ("Stanford University", "Q41506"), ("University of Tokyo", "Q7842"),
+                             ("Sorbonne University", None), ("Johns Hopkins University", "Q193727"),
+                             ("University of Amsterdam", "Q214341"), ("Northwestern University", "Q309350")),
+    "football-clubs-founded": (("Real Madrid", "Q8682"), ("FC Barcelona", "Q7156"),
+                               ("Manchester United", "Q18656"), ("Liverpool", "Q1130849"),
+                               ("Bayern Munich", "Q15789"), ("AC Milan", "Q1543"), ("Juventus", "Q1422"),
+                               ("Galatasaray", None), ("Boca Juniors", "Q170703"), ("FC Schalke 04", "Q32494"),
+                               ("Napoli", "Q2641"), ("Sevilla", None)),
+    "famous-people-born": (("Leonardo da Vinci", "Q762"), ("Albert Einstein", "Q937"), ("Isaac Newton", "Q935"),
+                           ("William Shakespeare", "Q692"), ("Marie Curie", "Q7186"),
+                           ("Wolfgang Amadeus Mozart", "Q254"), ("Nikola Tesla", "Q9036"),
+                           ("Lionel Messi", "Q615"), ("Immanuel Kant", "Q9312"), ("Nicolaus Copernicus", "Q619"),
+                           ("Alan Turing", "Q7251"), ("Victor Hugo", "Q535"), ("Yuri Gagarin", "Q7327"),
+                           ("Niccolò Machiavelli", "Q1399")),
 }
 REPORT_ABSENT_CHECKS = {
-    "companies-founded": ("Lehman Brothers", "Enron", "Pan Am", "The New York Times", "BBC"),
+    "companies-founded": ("Lehman Brothers", "Enron", "Pan Am", "The New York Times", "BBC", "IMDb"),
     "universities-founded": ("University of Paris", "Harvard Medical School"),
     "football-clubs-founded": ("TSV 1860 Munich", "TSG 1899 Hoffenheim", "Brazil national football team",
-                               "FC Barcelona Femení"),
+                               "FC Barcelona Femení", "DFK Dainava", "FK Panevėžys", "FC Džiugas", "FK Riteriai"),
     "famous-people-born": ("Adolf Hitler", "Joseph Stalin", "Napoleon", "Jesus", "Muhammad",
-                           "Elizabeth II", "Sherlock Holmes"),
+                           "Elizabeth II", "Sherlock Holmes", "Corbin Bleu"),
 }
 # Words ignored when a report check name is matched to a label ("Apple" = "Apple Inc.").
 CHECK_STOPWORDS = frozenset({"the", "inc", "company", "corporation", "corp", "co", "ltd", "group", "plc",
                              "ag", "se", "sa", "motor", "electronics", "fc", "f", "c", "cf", "sk", "s", "k",
-                             "afc", "club", "atletico", "calcio", "ac"})
+                             "afc", "club", "atletico", "calcio", "ac", "ssc", "university"})
 
 
 class FetchError(RuntimeError):
@@ -736,6 +815,26 @@ SELECT ?item ?val ?valLabel ?iso WHERE {{
 }}"""
 
 
+def statements_query(marker: str, values: str) -> str:
+    return f"""# group4a:{marker}-statements
+SELECT ?item ?stmts WHERE {{
+  {values}
+  ?item wikibase:statements ?stmts .
+}}"""
+
+
+def trace_query(marker: str, values: str) -> str:
+    """Missing key items only (a handful of QIDs): label, sitelinks and P31 classes."""
+    return f"""# group4a:{marker}-trace
+SELECT ?item ?label ?sl ?cls ?clsLabel WHERE {{
+  {values}
+  ?item rdfs:label ?label .
+  FILTER(LANG(?label) IN ("en", "mul"))
+  OPTIONAL {{ ?item wikibase:sitelinks ?sl }}
+  OPTIONAL {{ ?item wdt:P31 ?cls . ?cls rdfs:label ?clsLabel . FILTER(LANG(?clsLabel) = "en") }}
+}}"""
+
+
 class Stage2:
     """Runs flat single-property VALUES queries for one category, batch by batch."""
 
@@ -774,14 +873,19 @@ def collect_years(rows: list[dict]) -> dict[str, dict[str, tuple[int, bool]]]:
     return out
 
 
-def choose_year(statements: dict[str, tuple[int, bool]], tolerance: int) -> tuple[int | None, str | None]:
-    """Earliest exact year (preferred rank first); all values must agree within `tolerance`."""
+def choose_year(statements: dict[str, tuple[int, bool]], tolerance: int,
+                prefer_rank: bool = False) -> tuple[int | None, str | None]:
+    """Earliest exact year. With prefer_rank, preferred-rank years that agree within
+    `tolerance` win and normal-rank re-founding years are ignored (Nintendo 1889);
+    otherwise every value must agree within `tolerance`."""
     if not statements:
         return None, "none"
+    preferred = sorted({y for y, p in statements.values() if p})
+    if prefer_rank and preferred and preferred[-1] - preferred[0] <= tolerance:
+        return preferred[0], None
     years = sorted({y for y, _ in statements.values()})
     if years[-1] - years[0] > tolerance:
         return None, " / ".join(str(y) for y in years)
-    preferred = [y for y, p in statements.values() if p]
     return min(preferred or years), None
 
 
@@ -805,42 +909,66 @@ def label_list(found: dict[str, dict[str, dict]], qid: str) -> list[str]:
 
 
 def country_names(found: dict[str, dict[str, dict]], qid: str,
-                  iso_to_name: dict[str, str], counter: dict) -> list[tuple[str, str]]:
-    """[(short name, ISO or '')]: REST Countries short name when the ISO code maps."""
+                  iso_to_name: dict[str, str], counter: dict) -> list[tuple[str, str, bool]]:
+    """[(short name, ISO or '', historical)]: REST Countries short name when the ISO code
+    maps; historical states without a code (Kingdom of Prussia) map to today's country."""
     out = []
     for rec in found.get(qid, {}).values():
-        iso = rec.get("iso", "")
+        iso, historical = rec.get("iso", ""), False
+        if not iso_to_name.get(iso):
+            key = re.sub(r"[‐-―−]", "-", rec["label"].casefold())
+            iso, historical = HISTORICAL_COUNTRY_ISO.get(key, ""), True
         short = iso_to_name.get(iso)
         if not short:
             counter["unmapped"] = counter.get("unmapped", 0) + 1
-        out.append((short or rec["label"], iso if short else ""))
+        out.append((short or rec["label"], iso if short else "", historical and bool(short)))
     return sorted(set(out))
 
 
-def place_of(countries: list[tuple[str, str]]) -> str:
+def place_of(countries: list[tuple]) -> str:
     """One country; two short ones at most ("USA / UK"); ISO-mapped names before labels."""
     if not countries:
         return ""
-    mapped = [name for name, iso in countries if iso]
-    names = mapped or [name for name, _ in countries]
+    mapped = sorted({c[0] for c in countries if c[1]})
+    names = mapped or sorted({c[0] for c in countries})
     if len(names) == 1:
         return names[0]
-    ordered = [c for c in SHORT_COUNTRY_ORDER if c in names] + sorted(n for n in names
-                                                                      if n not in SHORT_COUNTRY_ORDER)
+    ordered = [c for c in SHORT_COUNTRY_ORDER if c in names] + [n for n in names if n not in SHORT_COUNTRY_ORDER]
     return " / ".join(ordered[:2])
 
 
-def person_place(citizenship: list[tuple[str, str]], birth: list[tuple[str, str]]) -> str:
-    """P27 citizenship with an ISO code; several -> the birth country (P19/P17) if among them;
-    none (historical states such as the Republic of Florence) -> the birth country."""
-    cit = sorted({name for name, iso in citizenship if iso})
-    born = sorted({name for name, iso in birth if iso})
+def person_place(citizenship: list[tuple], birth: list[tuple]) -> str:
+    """Country of citizenship (P27, historical states mapped to today's country):
+    one -> it; several -> the birth country (P19/P17) if among them, else the only
+    present-day one; none -> the birth country."""
+    cit = sorted({c[0] for c in citizenship if c[1]})
+    modern = sorted({c[0] for c in citizenship if c[1] and not c[2]})
+    born = sorted({c[0] for c in birth if c[1]})
     if len(cit) == 1:
         return cit[0]
     if len(cit) > 1:
         shared = [b for b in born if b in cit]
-        return shared[0] if len(shared) == 1 else place_of([(c, "ISO") for c in cit])
+        if len(shared) == 1:
+            return shared[0]
+        if len(modern) == 1:
+            return modern[0]
+        return place_of([(c, "ISO", False) for c in (modern or cit)])
     return born[0] if len(born) == 1 else ""
+
+
+def class_problem(labels: list[str], rules) -> tuple[str, str] | None:
+    """First (reason, label) whose pattern matches a P31 label, unless the rule's
+    exemption pattern matches any label of the item (a university that is also a
+    research institute)."""
+    for rule in rules:
+        reason, pattern = rule[0], rule[1]
+        exempt = rule[2] if len(rule) > 2 else None
+        if exempt and any(re.search(exempt, t.casefold()) for t in labels):
+            continue
+        hit = next((t for t in labels if re.search(pattern, t.casefold())), None)
+        if hit:
+            return reason, hit
+    return None
 
 
 def sector_of(industries: list[str]) -> str:
@@ -851,23 +979,41 @@ def sector_of(industries: list[str]) -> str:
 
 
 def occupation_of(occupations: list[str]) -> str:
+    texts = [o.casefold() for o in occupations]
+    fields = {name for name, pattern in OCCUPATION_FIELDS if any(re.search(pattern, t) for t in texts)}
+    if {"art", "engineering"} <= fields and len(fields) >= 3:
+        return "Polymath"
     for pattern, short in OCCUPATION_RULES:
-        if any(re.search(pattern, text.casefold()) for text in occupations):
+        if any(re.search(pattern, t) for t in texts):
             return short
     return ""
 
 
-def person_problem(occupations: list[str], positions: list[str]) -> tuple[str, str] | None:
+def position_denied(position: str, country_names: set[str]) -> bool:
+    text = position.casefold().strip()
+    if re.search(POSITION_DENY, text):
+        return True
+    m = re.match(r"^president of (the )?(.+)$", text)
+    if not m:
+        return False
+    place = m.group(2).strip()
+    return place in country_names or bool(re.search(PRESIDENT_STATE_RE, place))
+
+
+def person_problem(occupations: list[str], positions: list[str],
+                   country_names: set[str] = frozenset()) -> tuple[str, str] | None:
     hit = first_rule_match(occupations, OCCUPATION_STRONG_DENY)
     if hit:
         return hit
-    pos = next((p for p in positions if re.search(POSITION_DENY, p.casefold())), None)
+    pos = next((p for p in positions if position_denied(p, country_names)), None)
     if pos:
         return "Head of state or government (P39)", pos
     allowed = [o for o in occupations if any(re.search(p, o.casefold()) for p, _ in OCCUPATION_RULES)]
     if not allowed:
         return ("No occupation in science, arts, literature, music, philosophy, sport, exploration, "
                 "film, business or history (P106)"), ", ".join(occupations[:3]) or "none"
+    if any(re.search(r"astronaut|cosmonaut", o.casefold()) for o in occupations):
+        return None                     # space travel is exploration: a military rank is not politics
     weak = [o for o in occupations if re.search(OCCUPATION_WEAK_DENY, o.casefold())]
     if len(weak) >= len(allowed):
         return "Mainly a political, military or religious figure (P106)", ", ".join(weak[:3])
@@ -901,7 +1047,7 @@ def build_category(store: RawStore, cid: str, iso_to_name: dict[str, str]) -> di
                           f"sitelinks (ambiguous; both excluded)", f"{it['label']} {it['qid']}")
             continue
         candidates.append(it)
-        if len(candidates) == DETAIL_LIMIT:
+        if len(candidates) == spec["detailLimit"]:
             break
     print(f"Fetching {prop} for the top {len(candidates)} {noun} candidates...", flush=True)
     stage2 = Stage2(store, marker, noun)
@@ -910,7 +1056,7 @@ def build_category(store: RawStore, cid: str, iso_to_name: dict[str, str]) -> di
     lo, hi = spec["range"]
     dated = []
     for c in candidates:
-        year, problem = choose_year(years.get(c["qid"], {}), spec["conflict"])
+        year, problem = choose_year(years.get(c["qid"], {}), spec["conflict"], spec["preferRank"])
         if problem == "none":
             add_exclusion(exclusions, f"No exact year ({prop}, time precision ≥ 9)", c["label"])
         elif problem:
@@ -927,6 +1073,16 @@ def build_category(store: RawStore, cid: str, iso_to_name: dict[str, str]) -> di
     if spec["dissolved"]:
         ended = {qid_of(bval(r, "item")) for r in stage2.run("p576", lambda v: exists_query(marker, "P576", v),
                                                               qids)}
+    statements: dict[str, int] = {}
+    statements_note = ""
+    if spec["minStatements"]:
+        for r in stage2.run("statements", lambda v: statements_query(marker, v), qids):
+            n = to_float(bval(r, "stmts"))
+            if qid_of(bval(r, "item")) and n is not None:
+                statements[qid_of(bval(r, "item"))] = int(n)
+        statements_note = (f"Statements filter (wikibase:statements ≥ {spec['minStatements']}): "
+                           + (f"{len(statements)} of {len(qids)} counts received" if statements else
+                              "no counts returned — filter skipped safely"))
     labels = {lp: collect_labels(stage2.run(lp.lower(), lambda v, lp=lp: label_query(marker, lp, v), qids))
               for lp in spec["labelProps"]}
     cp = spec["countryProp"]
@@ -943,14 +1099,19 @@ def build_category(store: RawStore, cid: str, iso_to_name: dict[str, str]) -> di
         if qid in ended:
             add_exclusion(exclusions, "Dissolved or closed (P576)", label)
             continue
-        hit = first_rule_match(label_list(labels["P31"], qid), CLASS_DENY[cid])
+        if statements and qid in statements and statements[qid] < spec["minStatements"]:
+            add_exclusion(exclusions, f"Few Wikidata statements (< {spec['minStatements']}): sitelinks "
+                          f"inflated by bot-made articles", f"{label} {statements[qid]}")
+            continue
+        hit = class_problem(label_list(labels["P31"], qid), CLASS_DENY[cid])
         if hit:
             add_exclusion(exclusions, hit[0], f"{label}: {hit[1]}")
             continue
         place = place_of(country_names(countries, qid, iso_to_name, counter))
         if cid == "famous-people-born":
             occupations = label_list(labels["P106"], qid)
-            problem = person_problem(occupations, label_list(labels["P39"], qid))
+            problem = person_problem(occupations, label_list(labels["P39"], qid),
+                                     {n.casefold() for n in iso_to_name.values()})
             if problem:
                 add_exclusion(exclusions, problem[0], f"{label}: {problem[1]}")
                 continue
@@ -981,7 +1142,10 @@ def build_category(store: RawStore, cid: str, iso_to_name: dict[str, str]) -> di
         "display": fmt_year(c["value"]),
         "sourceRef": f"Wikidata {c['qid']} {prop}",
     } for c in chosen]
-    return {"items": items_out, "exclusions": exclusions,
+    return {"items": items_out, "exclusions": exclusions, "statementsNote": statements_note,
+            "trace": {"index": items, "rank": {it["qid"]: n for n, it in enumerate(ranked, 1)},
+                      "candidates": {c["qid"] for c in candidates}, "dated": set(qids),
+                      "p31": labels["P31"]},
             "stats": {"rows": len(rows), "titles": len(items), "detailed": len(candidates),
                       "dated": len(dated), "queries": stage2.queries, "asked": stage2.asked,
                       "unmapped": counter.get("unmapped", 0),
@@ -1111,15 +1275,85 @@ def find_label(items: list[dict], name: str) -> dict | None:
     return next((it for it in items if check_key(it["label"]) == key), None)
 
 
-def exclusion_of(exclusions: dict, name: str) -> str | None:
-    """The verification reason of a missing key item, if it was seen and excluded."""
-    key = check_key(name)
+def exclusion_for_label(exclusions: dict, label: str) -> str | None:
     for reason, entries in sorted(exclusions.items()):
         for entry in entries:
-            head = re.split(r":| Q\d+\b| \d{4}\b", entry, maxsplit=1)[0]
-            if check_key(head) == key:
+            if entry == label or entry.startswith(label + " ") or entry.startswith(label + ":"):
                 return f"{reason} — {entry}"
     return None
+
+
+def trace_missing(store: RawStore, cid: str, result: dict,
+                  missing: list[tuple[str, str | None]]) -> list[dict]:
+    """QID, P31 and reason for key items that are not in the pool. Uses what the run
+    already fetched; one small VALUES query only for configured QIDs that were not even
+    in the stage-1 index. A failed trace query never fails the run."""
+    spec, tr = CATEGORIES[cid], result["trace"]
+    index, out, ask = tr["index"], [], []
+    for name, qid in missing:
+        rec = index.get(qid) if qid else None
+        if rec is None:
+            hits = [r for r in index.values() if check_key(r["label"]) == check_key(name)]
+            rec = max(hits, key=lambda r: r["sitelinks"]) if hits else None
+        if rec is None:
+            entry = {"name": name, "qid": qid or "–", "label": "–", "p31": "–",
+                     "reason": "not in the stage-1 index (no QID configured for a trace query)"}
+            if qid:
+                ask.append(qid)
+            out.append(entry)
+            continue
+        q = rec["qid"]
+        reason = exclusion_for_label(result["exclusions"], rec["label"])
+        if not reason:
+            if q not in tr["candidates"]:
+                reason = (f"ranked #{tr['rank'].get(q, '?')} in the stage-1 index; stage 2 asks only "
+                          f"the top {spec['detailLimit']} candidates")
+            elif q in tr["dated"]:
+                reason = f"passed every check, but the pool was already full ({spec['target']} items)"
+            else:
+                reason = "no reason recorded"
+        out.append({"name": name, "qid": q, "label": rec["label"],
+                    "p31": ", ".join(label_list(tr["p31"], q)) or "not asked (no exact year in range)",
+                    "reason": reason})
+    if not ask:
+        return out
+    marker = spec["marker"]
+    try:
+        rows, _ = run_sparql(store, f"qlever-{marker}-trace:1", f"qlever-{marker}-trace.json",
+                             f"QLever Wikidata SPARQL: missing key {spec['noun']} trace ({len(ask)} QIDs)",
+                             trace_query(marker, values_clause("item", ask)))
+    except (FetchError, DataError) as exc:
+        for entry in out:
+            if entry["qid"] in ask:
+                entry["reason"] = f"not in the stage-1 index; trace query failed: {str(exc)[:160]}"
+        return out
+    found: dict[str, dict] = {}
+    for row in rows:
+        q = qid_of(bval(row, "item"))
+        if not q:
+            continue
+        rec = found.setdefault(q, {"label": "", "sl": None, "cls": set()})
+        take_label(rec, (bval(row, "label") or "").strip(), bval_lang(row, "label"))
+        if to_float(bval(row, "sl")) is not None:
+            rec["sl"] = int(to_float(bval(row, "sl")))
+        if bval(row, "clsLabel"):
+            rec["cls"].add(bval(row, "clsLabel").strip())
+    for entry in out:
+        q = entry["qid"]
+        if q not in ask:
+            continue
+        rec = found.get(q)
+        if rec is None:
+            entry["reason"] = "not in the stage-1 index; QID not found on QLever"
+            continue
+        entry["label"], entry["p31"] = rec["label"] or "–", ", ".join(sorted(rec["cls"])) or "none"
+        if rec["sl"] is not None and rec["sl"] < spec["minSitelinks"]:
+            entry["reason"] = (f"not in the stage-1 index: {rec['sl']} sitelinks, below the floor of "
+                               f"{spec['minSitelinks']}")
+        else:
+            entry["reason"] = ("not in the stage-1 index: none of its P31 classes is in the class list "
+                               + " / ".join(spec["classes"]))
+    return out
 
 
 def category_section(cat: dict, info: dict, rng: random.Random) -> list[str]:
@@ -1140,6 +1374,12 @@ def category_section(cat: dict, info: dict, rng: random.Random) -> list[str]:
         else:
             lines.append(f"| {md(name)} | FAIL | not in pool" + (f": {md(why)}" if why else
                          " (not in the stage-1 index or below the cut)") + " |")
+    if info.get("trace"):
+        lines += ["", "**Missing key item trace**", "", "| check | QID | label | P31 | reason |",
+                  "|---|---|---|---|---|"]
+        for t in info["trace"]:
+            lines.append(f"| {md(t['name'])} | {md(t['qid'])} | {md(t['label'])} | {md(t['p31'])} | "
+                         f"{md(t['reason'])} |")
     lines += ["", "**Must-be-excluded check**", "", "| item | result |", "|---|---|"]
     for name, found in info["absent"]:
         lines.append(f"| {md(name)} | " + (f"FAIL — still in pool ({md(found['display'])})"
@@ -1176,7 +1416,8 @@ def write_report(path: Path, generated_at: str, store: RawStore, sections: list[
              "the game engine applies `drawRules` when drawing cards.",
              "- Years: only Wikidata time precision ≥ 9 (exact year).",
              f"- QLever: light stage-1 index per category; stage 2 for the top ≤ {DETAIL_LIMIT} "
-             f"candidates only, one flat VALUES query per property (≤ {VALUES_BATCH} QIDs, no UNION).",
+             f"candidates only (people: {CATEGORIES['famous-people-born']['detailLimit']}), one flat "
+             f"VALUES query per property (≤ {VALUES_BATCH} QIDs, no UNION).",
              ""]
     if failure:
         lines += ["## Failure", "", "```", failure.strip()[-3000:], "```", ""]
@@ -1213,28 +1454,33 @@ def write_report(path: Path, generated_at: str, store: RawStore, sections: list[
 # --------------------------------------------------------------------------
 SOURCE_NOTES = {
     "companies-founded": (
-        "Founding year — Wikidata P571 (inception, exact year, all values within 2 years) via QLever; "
-        "sector P452 and country P17 (REST Countries short names). Businesses, companies, public "
-        "companies and enterprises (P31 Q4830453 / Q783794 / Q891723 / Q6881511) with ≥ {min} "
-        "sitelinks, founded {lo}–{hi}; dissolved companies (P576), government bodies, universities, "
-        "sports clubs, political parties, newspapers and other media outlets, names with a year or "
-        "parentheses and same-named rivals excluded. Retrieved {day}."),
+        "Founding year — Wikidata P571 (inception, exact year; preferred-rank years first, else all "
+        "values within 2 years) via QLever; sector P452 and country P17 (REST Countries short names). "
+        "Businesses, companies, public companies, enterprises, multinationals, conglomerates and "
+        "corporations (P31 Q4830453 / Q783794 / Q891723 / Q6881511 / Q161726 / Q778575 / Q167037) "
+        "with ≥ {min} sitelinks, founded {lo}–{hi}; dissolved companies (P576), government bodies, "
+        "universities, sports clubs, political parties, newspapers and other media outlets, websites "
+        "and online databases, names with a year or parentheses and same-named rivals excluded. "
+        "Retrieved {day}."),
     "universities-founded": (
-        "Founding year — Wikidata P571 (inception, exact year, all values within 2 years) via QLever; "
-        "country P17 (REST Countries short names). Universities (P31 Q3918 / Q875538 / Q902104) with "
-        "≥ {min} sitelinks, founded {lo}–{hi}; closed universities (P576), faculties, departments, "
-        "institutes and university systems, names with a year or parentheses and same-named rivals "
-        "excluded. Retrieved {day}."),
+        "Founding year — Wikidata P571 (inception, exact year; preferred-rank years first, else all "
+        "values within 2 years) via QLever; country P17 (REST Countries short names). Universities "
+        "(P31 Q3918 / Q875538 / Q902104 / Q15936437 / Q23002054 / Q62078547) with ≥ {min} sitelinks, "
+        "founded {lo}–{hi}; closed universities (P576), faculties, departments, schools, pure "
+        "research institutes and university systems, names with a year or parentheses and same-named "
+        "rivals excluded. Retrieved {day}."),
     "football-clubs-founded": (
         "Founding year — Wikidata P571 (inception, exact year, all values within 2 years) via QLever; "
-        "country P17 (REST Countries short names). Association football clubs (P31 Q476028) with "
-        "≥ {min} sitelinks, founded {lo}–{hi}; national teams, women's, youth and reserve teams, "
-        "dissolved clubs (P576), names with a four-digit year or parentheses and same-named rivals "
-        "excluded. Retrieved {day}."),
+        "country P17 (REST Countries short names). Association football clubs and men's teams "
+        "(P31 Q476028 / Q15944511 / Q103229495) with ≥ {min} sitelinks and ≥ 55 Wikidata statements "
+        "(bot-inflated sitelinks), founded {lo}–{hi}; national teams, women's, youth and reserve "
+        "teams, dissolved clubs (P576), names with a four-digit year or parentheses and same-named "
+        "rivals excluded. Retrieved {day}."),
     "famous-people-born": (
         "Birth year — Wikidata P569 (date of birth, exact year, all values within 1 year) via QLever; "
-        "occupation P106 and country of citizenship P27 (else country of the place of birth P19/P17; "
-        "REST Countries short names). Humans (P31 Q5) with ≥ {min} sitelinks, born {lo}–{hi}, "
+        "occupation P106 and country of citizenship P27 (historical states mapped to today's "
+        "country; else country of the place of birth P19/P17; REST Countries short names). Humans "
+        "(P31 Q5) with ≥ {min} sitelinks and ≥ 75 Wikidata statements, born {lo}–{hi}, "
         "whose occupations are in science, arts, literature, music, philosophy, sport, exploration, "
         "film, business or history; heads of state or government (P39), monarchs, dictators, "
         "revolutionaries, religious figures, mainly political or military figures, fictional or "
@@ -1254,13 +1500,15 @@ def build_all(store: RawStore, generated_at: str, warnings: list[str]) -> list[t
         sources = [dict(rec) for key, rec in store.records.items()
                    if key.startswith(f"qlever-{spec['marker']}-")] + store.pick("rest")
         cat = make_category(cid, note, sources, result["items"], generated_at)
+        found_by = {name: find_label(cat["items"], name) for name, _ in REPORT_CHECKS[cid]}
+        trace = trace_missing(store, cid, result,
+                              [(name, qid) for name, qid in REPORT_CHECKS[cid] if not found_by[name]])
+        reasons = {t["name"]: t["reason"] for t in trace}
         checks = []
-        for name in REPORT_CHECKS[cid]:
-            found = find_label(cat["items"], name)
-            why = None if found else exclusion_of(result["exclusions"], name)
+        for name, _ in REPORT_CHECKS[cid]:
+            found, why = found_by[name], reasons.get(name)
             if not found:
-                warnings.append(f"{cid} check: '{name}' is not in the pool"
-                                + (f" ({why})" if why else ""))
+                warnings.append(f"{cid} check: '{name}' is not in the pool ({why})")
             checks.append((name, found, why))
         absent = []
         for name in REPORT_ABSENT_CHECKS[cid]:
@@ -1270,13 +1518,14 @@ def build_all(store: RawStore, generated_at: str, warnings: list[str]) -> list[t
             absent.append((name, found))
         st = result["stats"]
         asked = ", ".join(f"{k.upper()} {v}" for k, v in st["asked"].items())
-        info = {"checks": checks, "absent": absent, "exclusions": result["exclusions"],
+        info = {"checks": checks, "absent": absent, "exclusions": result["exclusions"], "trace": trace,
                 "notes": [f"Stage 1 index rows: {st['rows']}; distinct items: {st['titles']}; stage 2 "
-                          f"asked for the top {st['detailed']} only; exact year in range: {st['dated']}; "
+                          f"asked for the top {st['detailed']} only (limit {spec['detailLimit']}); exact year in range: {st['dated']}; "
                           f"lowest kept sitelinks: {st['minSitelinks']}",
                           f"Stage 2: {st['queries']} flat VALUES query(ies), no UNION "
                           f"(QIDs asked per property: {asked}); {st['unmapped']} country entries "
-                          f"without an ISO match kept the Wikidata label"]}
+                          f"without an ISO or historical-state match kept the Wikidata label"]
+                + ([result["statementsNote"]] if result["statementsNote"] else [])}
         info["errors"] = validate_category(cat)
         sections.append((cat, info))
     return sections
