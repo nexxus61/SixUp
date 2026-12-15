@@ -1,0 +1,1082 @@
+{
+  "id": "mountain-peaks",
+  "group": "group1",
+  "title": "Mountain Peaks",
+  "prompt": "Sort these mountains by elevation.",
+  "unit": "m",
+  "normalSort": "asc",
+  "directions": {
+    "asc": "Lowest → Highest",
+    "desc": "Highest → Lowest"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapAbs": 25
+  },
+  "sourceNote": "Elevation above sea level — Wikidata (via QLever). Retrieved 2026-12-15.",
+  "sources": [
+    {
+      "name": "QLever Wikidata SPARQL: mountains, volcanoes and summits (P2044) [schema:about path]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T15:40:40Z",
+      "bytes": 158,
+      "sha256": "c18a9d94ecbdd05bd4658b944a92f42c8819a18ed4b0704e4e19e99e9cffaf91",
+      "rawFile": "data/raw/qlever-mountains.json",
+      "querySha256": "33f722498e2c38bfc495e36cf5f801b740ded40a39e4d2f16026b3c449c45f98"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: mountains, volcanoes and summits (P2044) [direct wikibase:sitelinks fallback]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T15:40:41Z",
+      "bytes": 169282,
+      "sha256": "eb3c629255903cbd8f15053142df373ad4dcf6456af1cbd2c8d0f54b0ff810cf",
+      "rawFile": "data/raw/qlever-mountains-direct.json",
+      "querySha256": "698658377d50d83e87cfd2579e66d3b8fff5287a66b3402b72d61bf451136cba"
+    }
+  ],
+  "generatedAt": "2026-12-15T15:40:13Z",
+  "generator": "scripts/fetch_group1_geo.py v1.1.0",
+  "itemCount": 130,
+  "items": [
+    {
+      "id": "Q503368",
+      "label": "Carrauntoohil",
+      "sub": "Ireland",
+      "value": 1039,
+      "display": "1,039 m",
+      "sourceRef": "Wikidata Q503368"
+    },
+    {
+      "id": "Q217142",
+      "label": "Snowdon",
+      "sub": "United Kingdom",
+      "value": 1085,
+      "display": "1,085 m",
+      "sourceRef": "Wikidata Q217142"
+    },
+    {
+      "id": "Q213360",
+      "label": "Table Mountain",
+      "sub": "South Africa",
+      "value": 1085,
+      "display": "1,085 m",
+      "sourceRef": "Wikidata Q213360"
+    },
+    {
+      "id": "Q16648",
+      "label": "Monte San Giorgio",
+      "sub": "Switzerland",
+      "value": 1097,
+      "display": "1,097 m",
+      "sourceRef": "Wikidata Q16648"
+    },
+    {
+      "id": "Q128841",
+      "label": "Sakurajima",
+      "sub": "Japan",
+      "value": 1117,
+      "display": "1,117 m",
+      "sourceRef": "Wikidata Q128841"
+    },
+    {
+      "id": "Q695221",
+      "label": "Aburaj",
+      "sub": "India",
+      "value": 1220,
+      "display": "1,220 m",
+      "sourceRef": "Wikidata Q695221"
+    },
+    {
+      "id": "Q732115",
+      "label": "Montserrat",
+      "sub": "Spain",
+      "value": 1236,
+      "display": "1,236 m",
+      "sourceRef": "Wikidata Q732115"
+    },
+    {
+      "id": "Q524",
+      "label": "Mount Vesuvius",
+      "sub": "Italy",
+      "value": 1281,
+      "display": "1,281 m",
+      "sourceRef": "Wikidata Q524"
+    },
+    {
+      "id": "Q104674",
+      "label": "Ben Nevis",
+      "sub": "United Kingdom",
+      "value": 1345,
+      "display": "1,345 m",
+      "sourceRef": "Wikidata Q104674"
+    },
+    {
+      "id": "Q76309",
+      "label": "Mount Pelée",
+      "sub": "France",
+      "value": 1397,
+      "display": "1,397 m",
+      "sourceRef": "Wikidata Q76309"
+    },
+    {
+      "id": "Q1315012",
+      "label": "Snæfellsjökull",
+      "sub": "Iceland",
+      "value": 1446,
+      "display": "1,446 m",
+      "sourceRef": "Wikidata Q1315012"
+    },
+    {
+      "id": "Q201914",
+      "label": "Katla",
+      "sub": "Iceland",
+      "value": 1450,
+      "display": "1,450 m",
+      "sourceRef": "Wikidata Q201914"
+    },
+    {
+      "id": "Q622616",
+      "label": "Mount Lu",
+      "sub": "People's Republic of China",
+      "value": 1474,
+      "display": "1,474 m",
+      "sourceRef": "Wikidata Q622616"
+    },
+    {
+      "id": "Q1451",
+      "label": "Mount Pinatubo",
+      "sub": "Philippines",
+      "value": 1486,
+      "display": "1,486 m",
+      "sourceRef": "Wikidata Q1451"
+    },
+    {
+      "id": "Q184975",
+      "label": "Hekla",
+      "sub": "Iceland",
+      "value": 1491,
+      "display": "1,491 m",
+      "sourceRef": "Wikidata Q184975"
+    },
+    {
+      "id": "Q216059",
+      "label": "Mount Tai",
+      "sub": "People's Republic of China",
+      "value": 1545,
+      "display": "1,545 m",
+      "sourceRef": "Wikidata Q216059"
+    },
+    {
+      "id": "Q306201",
+      "label": "Devils Tower",
+      "sub": "United States",
+      "value": 1558,
+      "display": "1,558 m",
+      "sourceRef": "Wikidata Q306201"
+    },
+    {
+      "id": "Q617511",
+      "label": "Sněžka",
+      "sub": "Czech Republic / Poland",
+      "value": 1603,
+      "display": "1,603 m",
+      "sourceRef": "Wikidata Q617511"
+    },
+    {
+      "id": "Q1514176",
+      "label": "Mount Yamantau",
+      "sub": "Russia",
+      "value": 1640,
+      "display": "1,640 m",
+      "sourceRef": "Wikidata Q1514176"
+    },
+    {
+      "id": "Q182913",
+      "label": "Grímsvötn",
+      "sub": "Iceland",
+      "value": 1725,
+      "display": "1,725 m",
+      "sourceRef": "Wikidata Q182913"
+    },
+    {
+      "id": "Q83497",
+      "label": "Mount Rushmore",
+      "sub": "United States",
+      "value": 1745,
+      "display": "1,745 m",
+      "sourceRef": "Wikidata Q83497"
+    },
+    {
+      "id": "Q873358",
+      "label": "Mount Sanqing",
+      "sub": "People's Republic of China",
+      "value": 1817,
+      "display": "1,817 m",
+      "sourceRef": "Wikidata Q873358"
+    },
+    {
+      "id": "Q209064",
+      "label": "Mont Ventoux",
+      "sub": "France",
+      "value": 1910,
+      "display": "1,910 m",
+      "sourceRef": "Wikidata Q209064"
+    },
+    {
+      "id": "Q130321",
+      "label": "Mount Athos",
+      "sub": "Greece",
+      "value": 2033,
+      "display": "2,033 m",
+      "sourceRef": "Wikidata Q130321"
+    },
+    {
+      "id": "Q627508",
+      "label": "Hoverla",
+      "sub": "Ukraine",
+      "value": 2061,
+      "display": "2,061 m",
+      "sourceRef": "Wikidata Q627508"
+    },
+    {
+      "id": "Q207917",
+      "label": "Mount Nemrut",
+      "sub": "Turkey",
+      "value": 2150,
+      "display": "2,150 m",
+      "sourceRef": "Wikidata Q207917"
+    },
+    {
+      "id": "Q178167",
+      "label": "Mount Kosciuszko",
+      "sub": "Australia",
+      "value": 2228,
+      "display": "2,228 m",
+      "sourceRef": "Wikidata Q178167"
+    },
+    {
+      "id": "Q60789",
+      "label": "Adam's Peak",
+      "sub": "Sri Lanka",
+      "value": 2243,
+      "display": "2,243 m",
+      "sourceRef": "Wikidata Q60789"
+    },
+    {
+      "id": "Q377485",
+      "label": "Mount Sinai",
+      "sub": "Egypt",
+      "value": 2287,
+      "display": "2,287 m",
+      "sourceRef": "Wikidata Q377485"
+    },
+    {
+      "id": "Q679590",
+      "label": "Mount Bromo",
+      "sub": "Indonesia",
+      "value": 2329,
+      "display": "2,329 m",
+      "sourceRef": "Wikidata Q679590"
+    },
+    {
+      "id": "Q1010335",
+      "label": "Burkhan Khaldun",
+      "sub": "Mongolia",
+      "value": 2450,
+      "display": "2,450 m",
+      "sourceRef": "Wikidata Q1010335"
+    },
+    {
+      "id": "Q105261",
+      "label": "Mount Parnassus",
+      "sub": "Greece",
+      "value": 2455,
+      "display": "2,455 m",
+      "sourceRef": "Wikidata Q105261"
+    },
+    {
+      "id": "Q207678",
+      "label": "Mount Sinabung",
+      "sub": "Indonesia",
+      "value": 2460,
+      "display": "2,460 m",
+      "sourceRef": "Wikidata Q207678"
+    },
+    {
+      "id": "Q1484",
+      "label": "Mayon",
+      "sub": "Philippines",
+      "value": 2462,
+      "display": "2,462 m",
+      "sourceRef": "Wikidata Q1484"
+    },
+    {
+      "id": "Q203942",
+      "label": "Galdhøpiggen",
+      "sub": "Norway",
+      "value": 2469,
+      "display": "2,469 m",
+      "sourceRef": "Wikidata Q203942"
+    },
+    {
+      "id": "Q672936",
+      "label": "Rysy",
+      "sub": "Poland / Slovakia",
+      "value": 2501,
+      "display": "2,501 m",
+      "sourceRef": "Wikidata Q672936"
+    },
+    {
+      "id": "Q746524",
+      "label": "Moldoveanu Peak",
+      "sub": "Romania",
+      "value": 2544,
+      "display": "2,544 m",
+      "sourceRef": "Wikidata Q746524"
+    },
+    {
+      "id": "Q4675",
+      "label": "Mount St. Helens",
+      "sub": "United States",
+      "value": 2549,
+      "display": "2,549 m",
+      "sourceRef": "Wikidata Q4675"
+    },
+    {
+      "id": "Q242730",
+      "label": "Mount Asama",
+      "sub": "Japan",
+      "value": 2568,
+      "display": "2,568 m",
+      "sourceRef": "Wikidata Q242730"
+    },
+    {
+      "id": "Q81213",
+      "label": "Gerlachovský štít",
+      "sub": "Slovakia",
+      "value": 2655,
+      "display": "2,655 m",
+      "sourceRef": "Wikidata Q81213"
+    },
+    {
+      "id": "Q791652",
+      "label": "Avachinsky",
+      "sub": "Russia",
+      "value": 2741,
+      "display": "2,741 m",
+      "sourceRef": "Wikidata Q791652"
+    },
+    {
+      "id": "Q107635",
+      "label": "Mount Paektu",
+      "sub": "North Korea / People's Republic of China",
+      "value": 2744,
+      "display": "2,744 m",
+      "sourceRef": "Wikidata Q107635"
+    },
+    {
+      "id": "Q912579",
+      "label": "Korab",
+      "sub": "Albania / North Macedonia",
+      "value": 2764,
+      "display": "2,764 m",
+      "sourceRef": "Wikidata Q912579"
+    },
+    {
+      "id": "Q207284",
+      "label": "Mount Ruapehu",
+      "sub": "New Zealand",
+      "value": 2797,
+      "display": "2,797 m",
+      "sourceRef": "Wikidata Q207284"
+    },
+    {
+      "id": "Q231620",
+      "label": "Parícutin",
+      "sub": "Mexico",
+      "value": 2800,
+      "display": "2,800 m",
+      "sourceRef": "Wikidata Q231620"
+    },
+    {
+      "id": "Q4777",
+      "label": "Mount Roraima",
+      "sub": "Brazil / Guyana / Venezuela",
+      "value": 2810,
+      "display": "2,810 m",
+      "sourceRef": "Wikidata Q4777"
+    },
+    {
+      "id": "Q215471",
+      "label": "Mount Hermon",
+      "sub": "Israeli-occupied territories",
+      "value": 2814,
+      "display": "2,814 m",
+      "sourceRef": "Wikidata Q215471"
+    },
+    {
+      "id": "Q1024",
+      "label": "Triglav",
+      "sub": "Slovenia",
+      "value": 2864,
+      "display": "2,864 m",
+      "sourceRef": "Wikidata Q1024"
+    },
+    {
+      "id": "Q80344",
+      "label": "Mount Olympus",
+      "sub": "Greece",
+      "value": 2918,
+      "display": "2,918 m",
+      "sourceRef": "Wikidata Q80344"
+    },
+    {
+      "id": "Q209341",
+      "label": "Musala",
+      "sub": "Bulgaria",
+      "value": 2925,
+      "display": "2,925 m",
+      "sourceRef": "Wikidata Q209341"
+    },
+    {
+      "id": "Q455963",
+      "label": "Mount Apo",
+      "sub": "Philippines",
+      "value": 2954,
+      "display": "2,954 m",
+      "sourceRef": "Wikidata Q455963"
+    },
+    {
+      "id": "Q746787",
+      "label": "Ol Doinyo Lengai",
+      "sub": "Tanzania",
+      "value": 2960,
+      "display": "2,960 m",
+      "sourceRef": "Wikidata Q746787"
+    },
+    {
+      "id": "Q3375",
+      "label": "Zugspitze",
+      "sub": "Austria / Germany",
+      "value": 2962,
+      "display": "2,962 m",
+      "sourceRef": "Wikidata Q3375"
+    },
+    {
+      "id": "Q120314",
+      "label": "Mount Wutai",
+      "sub": "People's Republic of China",
+      "value": 3061,
+      "display": "3,061 m",
+      "sourceRef": "Wikidata Q120314"
+    },
+    {
+      "id": "Q134927",
+      "label": "Mount Emei",
+      "sub": "People's Republic of China",
+      "value": 3099,
+      "display": "3,099 m",
+      "sourceRef": "Wikidata Q134927"
+    },
+    {
+      "id": "Q123782",
+      "label": "Fansipan",
+      "sub": "Vietnam",
+      "value": 3145,
+      "display": "3,145 m",
+      "sourceRef": "Wikidata Q123782"
+    },
+    {
+      "id": "Q208081",
+      "label": "Aneto",
+      "sub": "Spain",
+      "value": 3404,
+      "display": "3,404 m",
+      "sourceRef": "Wikidata Q208081"
+    },
+    {
+      "id": "Q214696",
+      "label": "Mount Nyiragongo",
+      "sub": "Democratic Republic of the Congo",
+      "value": 3470,
+      "display": "3,470 m",
+      "sourceRef": "Wikidata Q214696"
+    },
+    {
+      "id": "Q209528",
+      "label": "Mulhacén",
+      "sub": "Spain",
+      "value": 3479,
+      "display": "3,479 m",
+      "sourceRef": "Wikidata Q209528"
+    },
+    {
+      "id": "Q270158",
+      "label": "Semeru",
+      "sub": "Indonesia",
+      "value": 3676,
+      "display": "3,676 m",
+      "sourceRef": "Wikidata Q270158"
+    },
+    {
+      "id": "Q38954",
+      "label": "Teide",
+      "sub": "Spain",
+      "value": 3715,
+      "display": "3,715 m",
+      "sourceRef": "Wikidata Q38954"
+    },
+    {
+      "id": "Q5059",
+      "label": "Aoraki / Mount Cook",
+      "sub": "New Zealand",
+      "value": 3724,
+      "display": "3,724 m",
+      "sourceRef": "Wikidata Q5059"
+    },
+    {
+      "id": "Q847323",
+      "label": "Rinjani",
+      "sub": "Indonesia",
+      "value": 3726,
+      "display": "3,726 m",
+      "sourceRef": "Wikidata Q847323"
+    },
+    {
+      "id": "Q859376",
+      "label": "Volcán de Fuego",
+      "sub": "Guatemala",
+      "value": 3765,
+      "display": "3,765 m",
+      "sourceRef": "Wikidata Q859376"
+    },
+    {
+      "id": "Q39231",
+      "label": "Mount Fuji",
+      "sub": "Japan",
+      "value": 3777,
+      "display": "3,777 m",
+      "sourceRef": "Wikidata Q39231"
+    },
+    {
+      "id": "Q3388",
+      "label": "Grossglockner",
+      "sub": "Austria",
+      "value": 3798,
+      "display": "3,798 m",
+      "sourceRef": "Wikidata Q3388"
+    },
+    {
+      "id": "Q827728",
+      "label": "Mount Kerinci",
+      "sub": "Indonesia",
+      "value": 3805,
+      "display": "3,805 m",
+      "sourceRef": "Wikidata Q827728"
+    },
+    {
+      "id": "Q825347",
+      "label": "Colima",
+      "sub": "Mexico",
+      "value": 3850,
+      "display": "3,850 m",
+      "sourceRef": "Wikidata Q825347"
+    },
+    {
+      "id": "Q126804",
+      "label": "Mount Erciyes",
+      "sub": "Turkey",
+      "value": 3916,
+      "display": "3,916 m",
+      "sourceRef": "Wikidata Q126804"
+    },
+    {
+      "id": "Q500275",
+      "label": "Yushan Main Peak",
+      "sub": "Taiwan",
+      "value": 3952,
+      "display": "3,952 m",
+      "sourceRef": "Wikidata Q500275"
+    },
+    {
+      "id": "Q4425",
+      "label": "Eiger",
+      "sub": "Switzerland",
+      "value": 3967,
+      "display": "3,967 m",
+      "sourceRef": "Wikidata Q4425"
+    },
+    {
+      "id": "Q203568",
+      "label": "Mount Aragats",
+      "sub": "Armenia",
+      "value": 4090,
+      "display": "4,090 m",
+      "sourceRef": "Wikidata Q203568"
+    },
+    {
+      "id": "Q60967",
+      "label": "Mount Kinabalu",
+      "sub": "Malaysia",
+      "value": 4095,
+      "display": "4,095 m",
+      "sourceRef": "Wikidata Q60967"
+    },
+    {
+      "id": "Q16525",
+      "label": "Mönch",
+      "sub": "Switzerland",
+      "value": 4110,
+      "display": "4,110 m",
+      "sourceRef": "Wikidata Q16525"
+    },
+    {
+      "id": "Q15312",
+      "label": "Jungfrau",
+      "sub": "Switzerland",
+      "value": 4158,
+      "display": "4,158 m",
+      "sourceRef": "Wikidata Q15312"
+    },
+    {
+      "id": "Q503433",
+      "label": "Jbel Toubkal",
+      "sub": "Morocco",
+      "value": 4167,
+      "display": "4,167 m",
+      "sourceRef": "Wikidata Q503433"
+    },
+    {
+      "id": "Q131230",
+      "label": "Mauna Kea",
+      "sub": "United States",
+      "value": 4207,
+      "display": "4,207 m",
+      "sourceRef": "Wikidata Q131230"
+    },
+    {
+      "id": "Q235062",
+      "label": "Galeras",
+      "sub": "Colombia",
+      "value": 4276,
+      "display": "4,276 m",
+      "sourceRef": "Wikidata Q235062"
+    },
+    {
+      "id": "Q194057",
+      "label": "Mount Rainier",
+      "sub": "United States",
+      "value": 4389,
+      "display": "4,389 m",
+      "sourceRef": "Wikidata Q194057"
+    },
+    {
+      "id": "Q235539",
+      "label": "Mount Whitney",
+      "sub": "United States",
+      "value": 4421,
+      "display": "4,421 m",
+      "sourceRef": "Wikidata Q235539"
+    },
+    {
+      "id": "Q1374",
+      "label": "Matterhorn",
+      "sub": "Italy / Switzerland",
+      "value": 4478,
+      "display": "4,478 m",
+      "sourceRef": "Wikidata Q1374"
+    },
+    {
+      "id": "Q724367",
+      "label": "Belukha Mountain",
+      "sub": "Russia",
+      "value": 4506,
+      "display": "4,506 m",
+      "sourceRef": "Wikidata Q724367"
+    },
+    {
+      "id": "Q275435",
+      "label": "Ras Dashen",
+      "sub": "Ethiopia",
+      "value": 4533,
+      "display": "4,533 m",
+      "sourceRef": "Wikidata Q275435"
+    },
+    {
+      "id": "Q3403",
+      "label": "Dufourspitze",
+      "sub": "Switzerland",
+      "value": 4634,
+      "display": "4,634 m",
+      "sourceRef": "Wikidata Q3403"
+    },
+    {
+      "id": "Q210252",
+      "label": "Klyuchevskaya Sopka",
+      "sub": "Russia",
+      "value": 4800,
+      "display": "4,800 m",
+      "sourceRef": "Wikidata Q210252"
+    },
+    {
+      "id": "Q583",
+      "label": "Mont Blanc",
+      "sub": "France / Italy",
+      "value": 4806,
+      "display": "4,806 m",
+      "sourceRef": "Wikidata Q583"
+    },
+    {
+      "id": "Q1045888",
+      "label": "Puncak Jaya",
+      "sub": "Indonesia",
+      "value": 4884,
+      "display": "4,884 m",
+      "sourceRef": "Wikidata Q1045888"
+    },
+    {
+      "id": "Q213704",
+      "label": "Pico Bolívar",
+      "sub": "Venezuela",
+      "value": 4978,
+      "display": "4,978 m",
+      "sourceRef": "Wikidata Q213704"
+    },
+    {
+      "id": "Q207421",
+      "label": "Tungurahua",
+      "sub": "Ecuador",
+      "value": 5016,
+      "display": "5,016 m",
+      "sourceRef": "Wikidata Q207421"
+    },
+    {
+      "id": "Q207680",
+      "label": "Mount Kazbek",
+      "sub": "Russia",
+      "value": 5033,
+      "display": "5,033 m",
+      "sourceRef": "Wikidata Q207680"
+    },
+    {
+      "id": "Q72303",
+      "label": "Mount Ararat",
+      "sub": "Turkey",
+      "value": 5137,
+      "display": "5,137 m",
+      "sourceRef": "Wikidata Q72303"
+    },
+    {
+      "id": "Q217457",
+      "label": "Shkhara",
+      "sub": "Georgia / Russia",
+      "value": 5193,
+      "display": "5,193 m",
+      "sourceRef": "Wikidata Q217457"
+    },
+    {
+      "id": "Q172070",
+      "label": "Mount Kenya",
+      "sub": "Kenya",
+      "value": 5199,
+      "display": "5,199 m",
+      "sourceRef": "Wikidata Q172070"
+    },
+    {
+      "id": "Q476313",
+      "label": "Dykh-Tau",
+      "sub": "Russia",
+      "value": 5204,
+      "display": "5,204 m",
+      "sourceRef": "Wikidata Q476313"
+    },
+    {
+      "id": "Q664059",
+      "label": "Iztaccihuatl",
+      "sub": "Mexico",
+      "value": 5230,
+      "display": "5,230 m",
+      "sourceRef": "Wikidata Q664059"
+    },
+    {
+      "id": "Q233351",
+      "label": "Nevado del Ruiz",
+      "sub": "Colombia",
+      "value": 5389,
+      "display": "5,389 m",
+      "sourceRef": "Wikidata Q233351"
+    },
+    {
+      "id": "Q40758",
+      "label": "Mount Damavand",
+      "sub": "Iran",
+      "value": 5619,
+      "display": "5,619 m",
+      "sourceRef": "Wikidata Q40758"
+    },
+    {
+      "id": "Q238147",
+      "label": "Pico de Orizaba",
+      "sub": "Mexico",
+      "value": 5636,
+      "display": "5,636 m",
+      "sourceRef": "Wikidata Q238147"
+    },
+    {
+      "id": "Q43105",
+      "label": "Mount Elbrus",
+      "sub": "Russia",
+      "value": 5642,
+      "display": "5,642 m",
+      "sourceRef": "Wikidata Q43105"
+    },
+    {
+      "id": "Q181476",
+      "label": "Cotopaxi",
+      "sub": "Ecuador",
+      "value": 5897,
+      "display": "5,897 m",
+      "sourceRef": "Wikidata Q181476"
+    },
+    {
+      "id": "Q120306",
+      "label": "Mount Logan",
+      "sub": "Canada",
+      "value": 5959,
+      "display": "5,959 m",
+      "sourceRef": "Wikidata Q120306"
+    },
+    {
+      "id": "Q130018",
+      "label": "Denali",
+      "sub": "United States",
+      "value": 6190,
+      "display": "6,190 m",
+      "sourceRef": "Wikidata Q130018"
+    },
+    {
+      "id": "Q14081",
+      "label": "Chimborazo",
+      "sub": "Ecuador",
+      "value": 6263,
+      "display": "6,263 m",
+      "sourceRef": "Wikidata Q14081"
+    },
+    {
+      "id": "Q272593",
+      "label": "Nevado Sajama",
+      "sub": "Bolivia",
+      "value": 6542,
+      "display": "6,542 m",
+      "sourceRef": "Wikidata Q272593"
+    },
+    {
+      "id": "Q229107",
+      "label": "Mount Kailash",
+      "sub": "People's Republic of China",
+      "value": 6638,
+      "display": "6,638 m",
+      "sourceRef": "Wikidata Q229107"
+    },
+    {
+      "id": "Q214916",
+      "label": "Llullaillaco",
+      "sub": "Argentina / Chile",
+      "value": 6723,
+      "display": "6,723 m",
+      "sourceRef": "Wikidata Q214916"
+    },
+    {
+      "id": "Q200935",
+      "label": "Huascarán",
+      "sub": "Peru",
+      "value": 6768,
+      "display": "6,768 m",
+      "sourceRef": "Wikidata Q200935"
+    },
+    {
+      "id": "Q233836",
+      "label": "Ojos del Salado",
+      "sub": "Argentina / Chile",
+      "value": 6893,
+      "display": "6,893 m",
+      "sourceRef": "Wikidata Q233836"
+    },
+    {
+      "id": "Q39739",
+      "label": "Aconcagua",
+      "sub": "Argentina",
+      "value": 6962,
+      "display": "6,962 m",
+      "sourceRef": "Wikidata Q39739"
+    },
+    {
+      "id": "Q211529",
+      "label": "Khan Tengri",
+      "sub": "Kazakhstan / Kyrgyzstan / People's Republic of China",
+      "value": 7010,
+      "display": "7,010 m",
+      "sourceRef": "Wikidata Q211529"
+    },
+    {
+      "id": "Q838587",
+      "label": "Lenin Peak",
+      "sub": "Kyrgyzstan / Tajikistan",
+      "value": 7134,
+      "display": "7,134 m",
+      "sourceRef": "Wikidata Q838587"
+    },
+    {
+      "id": "Q332762",
+      "label": "Jengish Chokusu",
+      "sub": "Kyrgyzstan / People's Republic of China",
+      "value": 7439,
+      "display": "7,439 m",
+      "sourceRef": "Wikidata Q332762"
+    },
+    {
+      "id": "Q271700",
+      "label": "Noshaq",
+      "sub": "Afghanistan / Pakistan",
+      "value": 7492,
+      "display": "7,492 m",
+      "sourceRef": "Wikidata Q271700"
+    },
+    {
+      "id": "Q41413",
+      "label": "Ismoil Somoni Peak",
+      "sub": "Tajikistan",
+      "value": 7495,
+      "display": "7,495 m",
+      "sourceRef": "Wikidata Q41413"
+    },
+    {
+      "id": "Q219986",
+      "label": "Gangkhar Puensum",
+      "sub": "Bhutan",
+      "value": 7570,
+      "display": "7,570 m",
+      "sourceRef": "Wikidata Q219986"
+    },
+    {
+      "id": "Q207132",
+      "label": "Terich Mir",
+      "sub": "Pakistan",
+      "value": 7708,
+      "display": "7,708 m",
+      "sourceRef": "Wikidata Q207132"
+    },
+    {
+      "id": "Q213262",
+      "label": "Nanda Devi",
+      "sub": "India",
+      "value": 7816,
+      "display": "7,816 m",
+      "sourceRef": "Wikidata Q213262"
+    },
+    {
+      "id": "Q105124",
+      "label": "Shishapangma",
+      "sub": "People's Republic of China",
+      "value": 8027,
+      "display": "8,027 m",
+      "sourceRef": "Wikidata Q105124"
+    },
+    {
+      "id": "Q186853",
+      "label": "Gasherbrum II",
+      "sub": "Pakistan / People's Republic of China",
+      "value": 8034,
+      "display": "8,034 m",
+      "sourceRef": "Wikidata Q186853"
+    },
+    {
+      "id": "Q180996",
+      "label": "Broad Peak",
+      "sub": "Pakistan / People's Republic of China",
+      "value": 8051,
+      "display": "8,051 m",
+      "sourceRef": "Wikidata Q180996"
+    },
+    {
+      "id": "Q187138",
+      "label": "Gasherbrum",
+      "sub": "Pakistan / People's Republic of China",
+      "value": 8080,
+      "display": "8,080 m",
+      "sourceRef": "Wikidata Q187138"
+    },
+    {
+      "id": "Q130736",
+      "label": "Nanga Parbat",
+      "sub": "Pakistan",
+      "value": 8126,
+      "display": "8,126 m",
+      "sourceRef": "Wikidata Q130736"
+    },
+    {
+      "id": "Q170070",
+      "label": "Manaslu",
+      "sub": "Nepal",
+      "value": 8163,
+      "display": "8,163 m",
+      "sourceRef": "Wikidata Q170070"
+    },
+    {
+      "id": "Q165440",
+      "label": "Dhaulagiri",
+      "sub": "Nepal",
+      "value": 8167,
+      "display": "8,167 m",
+      "sourceRef": "Wikidata Q165440"
+    },
+    {
+      "id": "Q170089",
+      "label": "Cho Oyu",
+      "sub": "Nepal / People's Republic of China",
+      "value": 8188,
+      "display": "8,188 m",
+      "sourceRef": "Wikidata Q170089"
+    },
+    {
+      "id": "Q169986",
+      "label": "Makalu",
+      "sub": "Nepal / People's Republic of China",
+      "value": 8485,
+      "display": "8,485 m",
+      "sourceRef": "Wikidata Q169986"
+    },
+    {
+      "id": "Q168702",
+      "label": "Lhotse",
+      "sub": "Nepal / People's Republic of China",
+      "value": 8516,
+      "display": "8,516 m",
+      "sourceRef": "Wikidata Q168702"
+    },
+    {
+      "id": "Q82019",
+      "label": "Kanchenjunga",
+      "sub": "India / Nepal",
+      "value": 8586,
+      "display": "8,586 m",
+      "sourceRef": "Wikidata Q82019"
+    },
+    {
+      "id": "Q43512",
+      "label": "K2",
+      "sub": "Pakistan",
+      "value": 8611,
+      "display": "8,611 m",
+      "sourceRef": "Wikidata Q43512"
+    },
+    {
+      "id": "Q513",
+      "label": "Mount Everest",
+      "sub": "Nepal / People's Republic of China",
+      "value": 8849,
+      "display": "8,849 m",
+      "sourceRef": "Wikidata Q513"
+    }
+  ]
+}

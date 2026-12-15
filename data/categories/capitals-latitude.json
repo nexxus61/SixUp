@@ -1,0 +1,1028 @@
+{
+  "id": "capitals-latitude",
+  "group": "group1",
+  "title": "Capital Latitude",
+  "prompt": "Sort these capitals from north to south.",
+  "unit": "degrees",
+  "normalSort": "desc",
+  "directions": {
+    "asc": "South → North",
+    "desc": "North → South"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapAbs": 0.8
+  },
+  "sourceNote": "Capital latitude (north positive, south negative) — REST Countries v3.1 capitalInfo, cross-checked with Wikidata P625 via QLever (max difference 0.3°; multiple and disputed capitals excluded). Retrieved 2026-12-15.",
+  "sources": [
+    {
+      "name": "REST Countries v3.1 source file (official GitLab repository)",
+      "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
+      "retrievedAt": "2026-12-15T15:40:14Z",
+      "bytes": 1475287,
+      "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
+      "rawFile": "data/raw/rest-countries-v3.1.json"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: country sitelinks (P298) [schema:about path]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T15:40:14Z",
+      "bytes": 135,
+      "sha256": "c78342e42aeb6ad92ff93efebc26f90e0fd265bb6d77cbfdc050e6d4e464318c",
+      "rawFile": "data/raw/qlever-country-sitelinks.json",
+      "querySha256": "a054a107f48b95b9b3f1cf7af5f728d28f6f42f92c7ceaa954b4cd42c669edc1"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: country sitelinks (P298) [direct wikibase:sitelinks fallback]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T15:40:15Z",
+      "bytes": 53143,
+      "sha256": "cc9588c954cc93f038e76eda80adf524800b0d05f0d30f5b80adef27d3d1121e",
+      "rawFile": "data/raw/qlever-country-sitelinks-direct.json",
+      "querySha256": "1d59bb1f9ea3468ac9105e11db03780a5463f42f0ab9e8dabdfb6900fd542c5d"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: capitals (P36) with coordinates (P625) [schema:about path]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T15:40:38Z",
+      "bytes": 193257,
+      "sha256": "16af57390764a1a0454356e4b4a16e6806cb636f093d2e811b8e0f6b8251c3a3",
+      "rawFile": "data/raw/qlever-capitals-p36-p625.json",
+      "querySha256": "110defb533c16159ea53ab05205a3b3eee7d0ef4326b50757fc6ba2ab1d66ad5"
+    },
+    {
+      "name": "QLever Wikidata SPARQL: capitals (P36) with coordinates (P625) [direct wikibase:sitelinks fallback]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T15:40:39Z",
+      "bytes": 218398,
+      "sha256": "e95bda66336d19074c14bedbe8c4c6629c8b93501e47d2f78fd6072b6703bd34",
+      "rawFile": "data/raw/qlever-capitals-p36-p625-direct.json",
+      "querySha256": "1f272cc97bffca07163edca8a6703cddfff0dc03ded2a53e052a03291fc2987f"
+    }
+  ],
+  "generatedAt": "2026-12-15T15:40:13Z",
+  "generator": "scripts/fetch_group1_geo.py v1.1.0",
+  "itemCount": 120,
+  "items": [
+    {
+      "id": "ISL",
+      "label": "Reykjavik",
+      "sub": "Iceland",
+      "value": 64.15,
+      "display": "64.2° N",
+      "sourceRef": "REST Countries cca3=ISL; Wikidata Q1764 P625"
+    },
+    {
+      "id": "FIN",
+      "label": "Helsinki",
+      "sub": "Finland",
+      "value": 60.17,
+      "display": "60.2° N",
+      "sourceRef": "REST Countries cca3=FIN; Wikidata Q1757 P625"
+    },
+    {
+      "id": "NOR",
+      "label": "Oslo",
+      "sub": "Norway",
+      "value": 59.92,
+      "display": "59.9° N",
+      "sourceRef": "REST Countries cca3=NOR; Wikidata Q585 P625"
+    },
+    {
+      "id": "EST",
+      "label": "Tallinn",
+      "sub": "Estonia",
+      "value": 59.43,
+      "display": "59.4° N",
+      "sourceRef": "REST Countries cca3=EST; Wikidata Q1770 P625"
+    },
+    {
+      "id": "SWE",
+      "label": "Stockholm",
+      "sub": "Sweden",
+      "value": 59.33,
+      "display": "59.3° N",
+      "sourceRef": "REST Countries cca3=SWE; Wikidata Q1754 P625"
+    },
+    {
+      "id": "LVA",
+      "label": "Riga",
+      "sub": "Latvia",
+      "value": 56.95,
+      "display": "57.0° N",
+      "sourceRef": "REST Countries cca3=LVA; Wikidata Q1773 P625"
+    },
+    {
+      "id": "RUS",
+      "label": "Moscow",
+      "sub": "Russia",
+      "value": 55.75,
+      "display": "55.8° N",
+      "sourceRef": "REST Countries cca3=RUS; Wikidata Q649 P625"
+    },
+    {
+      "id": "DNK",
+      "label": "Copenhagen",
+      "sub": "Denmark",
+      "value": 55.67,
+      "display": "55.7° N",
+      "sourceRef": "REST Countries cca3=DNK; Wikidata Q1748 P625"
+    },
+    {
+      "id": "LTU",
+      "label": "Vilnius",
+      "sub": "Lithuania",
+      "value": 54.68,
+      "display": "54.7° N",
+      "sourceRef": "REST Countries cca3=LTU; Wikidata Q216 P625"
+    },
+    {
+      "id": "BLR",
+      "label": "Minsk",
+      "sub": "Belarus",
+      "value": 53.9,
+      "display": "53.9° N",
+      "sourceRef": "REST Countries cca3=BLR; Wikidata Q2280 P625"
+    },
+    {
+      "id": "IRL",
+      "label": "Dublin",
+      "sub": "Ireland",
+      "value": 53.32,
+      "display": "53.3° N",
+      "sourceRef": "REST Countries cca3=IRL; Wikidata Q1761 P625"
+    },
+    {
+      "id": "DEU",
+      "label": "Berlin",
+      "sub": "Germany",
+      "value": 52.52,
+      "display": "52.5° N",
+      "sourceRef": "REST Countries cca3=DEU; Wikidata Q64 P625"
+    },
+    {
+      "id": "NLD",
+      "label": "Amsterdam",
+      "sub": "Netherlands",
+      "value": 52.35,
+      "display": "52.4° N",
+      "sourceRef": "REST Countries cca3=NLD; Wikidata Q727 P625"
+    },
+    {
+      "id": "POL",
+      "label": "Warsaw",
+      "sub": "Poland",
+      "value": 52.25,
+      "display": "52.2° N",
+      "sourceRef": "REST Countries cca3=POL; Wikidata Q270 P625"
+    },
+    {
+      "id": "GBR",
+      "label": "London",
+      "sub": "United Kingdom",
+      "value": 51.5,
+      "display": "51.5° N",
+      "sourceRef": "REST Countries cca3=GBR; Wikidata Q84 P625"
+    },
+    {
+      "id": "KAZ",
+      "label": "Astana",
+      "sub": "Kazakhstan",
+      "value": 51.16,
+      "display": "51.2° N",
+      "sourceRef": "REST Countries cca3=KAZ; Wikidata Q1520 P625"
+    },
+    {
+      "id": "BEL",
+      "label": "Brussels",
+      "sub": "Belgium",
+      "value": 50.83,
+      "display": "50.8° N",
+      "sourceRef": "REST Countries cca3=BEL; Wikidata Q239 P625"
+    },
+    {
+      "id": "UKR",
+      "label": "Kyiv",
+      "sub": "Ukraine",
+      "value": 50.43,
+      "display": "50.4° N",
+      "sourceRef": "REST Countries cca3=UKR; Wikidata Q1899 P625"
+    },
+    {
+      "id": "CZE",
+      "label": "Prague",
+      "sub": "Czechia",
+      "value": 50.08,
+      "display": "50.1° N",
+      "sourceRef": "REST Countries cca3=CZE; Wikidata Q1085 P625"
+    },
+    {
+      "id": "LUX",
+      "label": "Luxembourg",
+      "sub": "Luxembourg",
+      "value": 49.6,
+      "display": "49.6° N",
+      "sourceRef": "REST Countries cca3=LUX; Wikidata Q1842 P625"
+    },
+    {
+      "id": "AUT",
+      "label": "Vienna",
+      "sub": "Austria",
+      "value": 48.2,
+      "display": "48.2° N",
+      "sourceRef": "REST Countries cca3=AUT; Wikidata Q1741 P625"
+    },
+    {
+      "id": "SVK",
+      "label": "Bratislava",
+      "sub": "Slovakia",
+      "value": 48.15,
+      "display": "48.1° N",
+      "sourceRef": "REST Countries cca3=SVK; Wikidata Q1780 P625"
+    },
+    {
+      "id": "MNG",
+      "label": "Ulan Bator",
+      "sub": "Mongolia",
+      "value": 47.92,
+      "display": "47.9° N",
+      "sourceRef": "REST Countries cca3=MNG; Wikidata Q23430 P625"
+    },
+    {
+      "id": "HUN",
+      "label": "Budapest",
+      "sub": "Hungary",
+      "value": 47.5,
+      "display": "47.5° N",
+      "sourceRef": "REST Countries cca3=HUN; Wikidata Q1781 P625"
+    },
+    {
+      "id": "LIE",
+      "label": "Vaduz",
+      "sub": "Liechtenstein",
+      "value": 47.13,
+      "display": "47.1° N",
+      "sourceRef": "REST Countries cca3=LIE; Wikidata Q1844 P625"
+    },
+    {
+      "id": "MDA",
+      "label": "Chișinău",
+      "sub": "Moldova",
+      "value": 47.01,
+      "display": "47.0° N",
+      "sourceRef": "REST Countries cca3=MDA; Wikidata Q21197 P625"
+    },
+    {
+      "id": "CHE",
+      "label": "Bern",
+      "sub": "Switzerland",
+      "value": 46.92,
+      "display": "46.9° N",
+      "sourceRef": "REST Countries cca3=CHE; Wikidata Q70 P625"
+    },
+    {
+      "id": "SVN",
+      "label": "Ljubljana",
+      "sub": "Slovenia",
+      "value": 46.05,
+      "display": "46.0° N",
+      "sourceRef": "REST Countries cca3=SVN; Wikidata Q437 P625"
+    },
+    {
+      "id": "HRV",
+      "label": "Zagreb",
+      "sub": "Croatia",
+      "value": 45.8,
+      "display": "45.8° N",
+      "sourceRef": "REST Countries cca3=HRV; Wikidata Q1435 P625"
+    },
+    {
+      "id": "CAN",
+      "label": "Ottawa",
+      "sub": "Canada",
+      "value": 45.42,
+      "display": "45.4° N",
+      "sourceRef": "REST Countries cca3=CAN; Wikidata Q1930 P625"
+    },
+    {
+      "id": "SRB",
+      "label": "Belgrade",
+      "sub": "Serbia",
+      "value": 44.83,
+      "display": "44.8° N",
+      "sourceRef": "REST Countries cca3=SRB; Wikidata Q3711 P625"
+    },
+    {
+      "id": "ROU",
+      "label": "Bucharest",
+      "sub": "Romania",
+      "value": 44.43,
+      "display": "44.4° N",
+      "sourceRef": "REST Countries cca3=ROU; Wikidata Q19660 P625"
+    },
+    {
+      "id": "BIH",
+      "label": "Sarajevo",
+      "sub": "Bosnia and Herzegovina",
+      "value": 43.87,
+      "display": "43.9° N",
+      "sourceRef": "REST Countries cca3=BIH; Wikidata Q11194 P625"
+    },
+    {
+      "id": "MCO",
+      "label": "Monaco",
+      "sub": "Monaco",
+      "value": 43.73,
+      "display": "43.7° N",
+      "sourceRef": "REST Countries cca3=MCO; Wikidata Q235 P625"
+    },
+    {
+      "id": "KGZ",
+      "label": "Bishkek",
+      "sub": "Kyrgyzstan",
+      "value": 42.87,
+      "display": "42.9° N",
+      "sourceRef": "REST Countries cca3=KGZ; Wikidata Q9361 P625"
+    },
+    {
+      "id": "BGR",
+      "label": "Sofia",
+      "sub": "Bulgaria",
+      "value": 42.68,
+      "display": "42.7° N",
+      "sourceRef": "REST Countries cca3=BGR; Wikidata Q472 P625"
+    },
+    {
+      "id": "AND",
+      "label": "Andorra la Vella",
+      "sub": "Andorra",
+      "value": 42.5,
+      "display": "42.5° N",
+      "sourceRef": "REST Countries cca3=AND; Wikidata Q1863 P625"
+    },
+    {
+      "id": "MNE",
+      "label": "Podgorica",
+      "sub": "Montenegro",
+      "value": 42.43,
+      "display": "42.4° N",
+      "sourceRef": "REST Countries cca3=MNE; Wikidata Q23564 P625"
+    },
+    {
+      "id": "MKD",
+      "label": "Skopje",
+      "sub": "North Macedonia",
+      "value": 42.0,
+      "display": "42.0° N",
+      "sourceRef": "REST Countries cca3=MKD; Wikidata Q384 P625"
+    },
+    {
+      "id": "ITA",
+      "label": "Rome",
+      "sub": "Italy",
+      "value": 41.9,
+      "display": "41.9° N",
+      "sourceRef": "REST Countries cca3=ITA; Wikidata Q220 P625"
+    },
+    {
+      "id": "GEO",
+      "label": "Tbilisi",
+      "sub": "Georgia",
+      "value": 41.68,
+      "display": "41.7° N",
+      "sourceRef": "REST Countries cca3=GEO; Wikidata Q994 P625"
+    },
+    {
+      "id": "ALB",
+      "label": "Tirana",
+      "sub": "Albania",
+      "value": 41.32,
+      "display": "41.3° N",
+      "sourceRef": "REST Countries cca3=ALB; Wikidata Q19689 P625"
+    },
+    {
+      "id": "UZB",
+      "label": "Tashkent",
+      "sub": "Uzbekistan",
+      "value": 41.32,
+      "display": "41.3° N",
+      "sourceRef": "REST Countries cca3=UZB; Wikidata Q269 P625"
+    },
+    {
+      "id": "ESP",
+      "label": "Madrid",
+      "sub": "Spain",
+      "value": 40.4,
+      "display": "40.4° N",
+      "sourceRef": "REST Countries cca3=ESP; Wikidata Q2807 P625"
+    },
+    {
+      "id": "AZE",
+      "label": "Baku",
+      "sub": "Azerbaijan",
+      "value": 40.38,
+      "display": "40.4° N",
+      "sourceRef": "REST Countries cca3=AZE; Wikidata Q9248 P625"
+    },
+    {
+      "id": "ARM",
+      "label": "Yerevan",
+      "sub": "Armenia",
+      "value": 40.17,
+      "display": "40.2° N",
+      "sourceRef": "REST Countries cca3=ARM; Wikidata Q1953 P625"
+    },
+    {
+      "id": "TUR",
+      "label": "Ankara",
+      "sub": "Turkey",
+      "value": 39.93,
+      "display": "39.9° N",
+      "sourceRef": "REST Countries cca3=TUR; Wikidata Q3640 P625"
+    },
+    {
+      "id": "CHN",
+      "label": "Beijing",
+      "sub": "China",
+      "value": 39.92,
+      "display": "39.9° N",
+      "sourceRef": "REST Countries cca3=CHN; Wikidata Q956 P625"
+    },
+    {
+      "id": "PRK",
+      "label": "Pyongyang",
+      "sub": "North Korea",
+      "value": 39.02,
+      "display": "39.0° N",
+      "sourceRef": "REST Countries cca3=PRK; Wikidata Q18808 P625"
+    },
+    {
+      "id": "USA",
+      "label": "Washington, D.C.",
+      "sub": "United States",
+      "value": 38.89,
+      "display": "38.9° N",
+      "sourceRef": "REST Countries cca3=USA; Wikidata Q61 P625"
+    },
+    {
+      "id": "PRT",
+      "label": "Lisbon",
+      "sub": "Portugal",
+      "value": 38.72,
+      "display": "38.7° N",
+      "sourceRef": "REST Countries cca3=PRT; Wikidata Q597 P625"
+    },
+    {
+      "id": "TJK",
+      "label": "Dushanbe",
+      "sub": "Tajikistan",
+      "value": 38.55,
+      "display": "38.5° N",
+      "sourceRef": "REST Countries cca3=TJK; Wikidata Q9365 P625"
+    },
+    {
+      "id": "GRC",
+      "label": "Athens",
+      "sub": "Greece",
+      "value": 37.98,
+      "display": "38.0° N",
+      "sourceRef": "REST Countries cca3=GRC; Wikidata Q1524 P625"
+    },
+    {
+      "id": "TKM",
+      "label": "Ashgabat",
+      "sub": "Turkmenistan",
+      "value": 37.95,
+      "display": "38.0° N",
+      "sourceRef": "REST Countries cca3=TKM; Wikidata Q23438 P625"
+    },
+    {
+      "id": "KOR",
+      "label": "Seoul",
+      "sub": "South Korea",
+      "value": 37.55,
+      "display": "37.5° N",
+      "sourceRef": "REST Countries cca3=KOR; Wikidata Q8684 P625"
+    },
+    {
+      "id": "TUN",
+      "label": "Tunis",
+      "sub": "Tunisia",
+      "value": 36.8,
+      "display": "36.8° N",
+      "sourceRef": "REST Countries cca3=TUN; Wikidata Q3572 P625"
+    },
+    {
+      "id": "DZA",
+      "label": "Algiers",
+      "sub": "Algeria",
+      "value": 36.75,
+      "display": "36.8° N",
+      "sourceRef": "REST Countries cca3=DZA; Wikidata Q3561 P625"
+    },
+    {
+      "id": "MLT",
+      "label": "Valletta",
+      "sub": "Malta",
+      "value": 35.88,
+      "display": "35.9° N",
+      "sourceRef": "REST Countries cca3=MLT; Wikidata Q23800 P625"
+    },
+    {
+      "id": "IRN",
+      "label": "Tehran",
+      "sub": "Iran",
+      "value": 35.7,
+      "display": "35.7° N",
+      "sourceRef": "REST Countries cca3=IRN; Wikidata Q3616 P625"
+    },
+    {
+      "id": "CYP",
+      "label": "Nicosia",
+      "sub": "Cyprus",
+      "value": 35.17,
+      "display": "35.2° N",
+      "sourceRef": "REST Countries cca3=CYP; Wikidata Q3856 P625"
+    },
+    {
+      "id": "AFG",
+      "label": "Kabul",
+      "sub": "Afghanistan",
+      "value": 34.52,
+      "display": "34.5° N",
+      "sourceRef": "REST Countries cca3=AFG; Wikidata Q5838 P625"
+    },
+    {
+      "id": "MAR",
+      "label": "Rabat",
+      "sub": "Morocco",
+      "value": 34.02,
+      "display": "34.0° N",
+      "sourceRef": "REST Countries cca3=MAR; Wikidata Q3551 P625"
+    },
+    {
+      "id": "LBN",
+      "label": "Beirut",
+      "sub": "Lebanon",
+      "value": 33.87,
+      "display": "33.9° N",
+      "sourceRef": "REST Countries cca3=LBN; Wikidata Q3820 P625"
+    },
+    {
+      "id": "PAK",
+      "label": "Islamabad",
+      "sub": "Pakistan",
+      "value": 33.68,
+      "display": "33.7° N",
+      "sourceRef": "REST Countries cca3=PAK; Wikidata Q1362 P625"
+    },
+    {
+      "id": "SYR",
+      "label": "Damascus",
+      "sub": "Syria",
+      "value": 33.5,
+      "display": "33.5° N",
+      "sourceRef": "REST Countries cca3=SYR; Wikidata Q3766 P625"
+    },
+    {
+      "id": "IRQ",
+      "label": "Baghdad",
+      "sub": "Iraq",
+      "value": 33.33,
+      "display": "33.3° N",
+      "sourceRef": "REST Countries cca3=IRQ; Wikidata Q1530 P625"
+    },
+    {
+      "id": "LBY",
+      "label": "Tripoli",
+      "sub": "Libya",
+      "value": 32.88,
+      "display": "32.9° N",
+      "sourceRef": "REST Countries cca3=LBY; Wikidata Q3579 P625"
+    },
+    {
+      "id": "JOR",
+      "label": "Amman",
+      "sub": "Jordan",
+      "value": 31.95,
+      "display": "31.9° N",
+      "sourceRef": "REST Countries cca3=JOR; Wikidata Q3805 P625"
+    },
+    {
+      "id": "EGY",
+      "label": "Cairo",
+      "sub": "Egypt",
+      "value": 30.05,
+      "display": "30.1° N",
+      "sourceRef": "REST Countries cca3=EGY; Wikidata Q85 P625"
+    },
+    {
+      "id": "KWT",
+      "label": "Kuwait City",
+      "sub": "Kuwait",
+      "value": 29.37,
+      "display": "29.4° N",
+      "sourceRef": "REST Countries cca3=KWT; Wikidata Q35178 P625"
+    },
+    {
+      "id": "IND",
+      "label": "New Delhi",
+      "sub": "India",
+      "value": 28.6,
+      "display": "28.6° N",
+      "sourceRef": "REST Countries cca3=IND; Wikidata Q987 P625"
+    },
+    {
+      "id": "NPL",
+      "label": "Kathmandu",
+      "sub": "Nepal",
+      "value": 27.72,
+      "display": "27.7° N",
+      "sourceRef": "REST Countries cca3=NPL; Wikidata Q3037 P625"
+    },
+    {
+      "id": "BTN",
+      "label": "Thimphu",
+      "sub": "Bhutan",
+      "value": 27.47,
+      "display": "27.5° N",
+      "sourceRef": "REST Countries cca3=BTN; Wikidata Q9270 P625"
+    },
+    {
+      "id": "BHR",
+      "label": "Manama",
+      "sub": "Bahrain",
+      "value": 26.23,
+      "display": "26.2° N",
+      "sourceRef": "REST Countries cca3=BHR; Wikidata Q3882 P625"
+    },
+    {
+      "id": "QAT",
+      "label": "Doha",
+      "sub": "Qatar",
+      "value": 25.28,
+      "display": "25.3° N",
+      "sourceRef": "REST Countries cca3=QAT; Wikidata Q3861 P625"
+    },
+    {
+      "id": "SAU",
+      "label": "Riyadh",
+      "sub": "Saudi Arabia",
+      "value": 24.65,
+      "display": "24.6° N",
+      "sourceRef": "REST Countries cca3=SAU; Wikidata Q3692 P625"
+    },
+    {
+      "id": "ARE",
+      "label": "Abu Dhabi",
+      "sub": "United Arab Emirates",
+      "value": 24.47,
+      "display": "24.5° N",
+      "sourceRef": "REST Countries cca3=ARE; Wikidata Q1519 P625"
+    },
+    {
+      "id": "BGD",
+      "label": "Dhaka",
+      "sub": "Bangladesh",
+      "value": 23.72,
+      "display": "23.7° N",
+      "sourceRef": "REST Countries cca3=BGD; Wikidata Q1354 P625"
+    },
+    {
+      "id": "CUB",
+      "label": "Havana",
+      "sub": "Cuba",
+      "value": 23.12,
+      "display": "23.1° N",
+      "sourceRef": "REST Countries cca3=CUB; Wikidata Q1563 P625"
+    },
+    {
+      "id": "VNM",
+      "label": "Hanoi",
+      "sub": "Vietnam",
+      "value": 21.03,
+      "display": "21.0° N",
+      "sourceRef": "REST Countries cca3=VNM; Wikidata Q1858 P625"
+    },
+    {
+      "id": "MEX",
+      "label": "Mexico City",
+      "sub": "Mexico",
+      "value": 19.43,
+      "display": "19.4° N",
+      "sourceRef": "REST Countries cca3=MEX; Wikidata Q1489 P625"
+    },
+    {
+      "id": "LAO",
+      "label": "Vientiane",
+      "sub": "Laos",
+      "value": 17.97,
+      "display": "18.0° N",
+      "sourceRef": "REST Countries cca3=LAO; Wikidata Q9326 P625"
+    },
+    {
+      "id": "SDN",
+      "label": "Khartoum",
+      "sub": "Sudan",
+      "value": 15.6,
+      "display": "15.6° N",
+      "sourceRef": "REST Countries cca3=SDN; Wikidata Q1963 P625"
+    },
+    {
+      "id": "ERI",
+      "label": "Asmara",
+      "sub": "Eritrea",
+      "value": 15.33,
+      "display": "15.3° N",
+      "sourceRef": "REST Countries cca3=ERI; Wikidata Q3642 P625"
+    },
+    {
+      "id": "SEN",
+      "label": "Dakar",
+      "sub": "Senegal",
+      "value": 14.73,
+      "display": "14.7° N",
+      "sourceRef": "REST Countries cca3=SEN; Wikidata Q3718 P625"
+    },
+    {
+      "id": "PHL",
+      "label": "Manila",
+      "sub": "Philippines",
+      "value": 14.6,
+      "display": "14.6° N",
+      "sourceRef": "REST Countries cca3=PHL; Wikidata Q1461 P625"
+    },
+    {
+      "id": "THA",
+      "label": "Bangkok",
+      "sub": "Thailand",
+      "value": 13.75,
+      "display": "13.8° N",
+      "sourceRef": "REST Countries cca3=THA; Wikidata Q1861 P625"
+    },
+    {
+      "id": "MLI",
+      "label": "Bamako",
+      "sub": "Mali",
+      "value": 12.65,
+      "display": "12.7° N",
+      "sourceRef": "REST Countries cca3=MLI; Wikidata Q3703 P625"
+    },
+    {
+      "id": "BFA",
+      "label": "Ouagadougou",
+      "sub": "Burkina Faso",
+      "value": 12.37,
+      "display": "12.4° N",
+      "sourceRef": "REST Countries cca3=BFA; Wikidata Q3777 P625"
+    },
+    {
+      "id": "TCD",
+      "label": "N'Djamena",
+      "sub": "Chad",
+      "value": 12.1,
+      "display": "12.1° N",
+      "sourceRef": "REST Countries cca3=TCD; Wikidata Q3659 P625"
+    },
+    {
+      "id": "KHM",
+      "label": "Phnom Penh",
+      "sub": "Cambodia",
+      "value": 11.55,
+      "display": "11.6° N",
+      "sourceRef": "REST Countries cca3=KHM; Wikidata Q1850 P625"
+    },
+    {
+      "id": "VEN",
+      "label": "Caracas",
+      "sub": "Venezuela",
+      "value": 10.48,
+      "display": "10.5° N",
+      "sourceRef": "REST Countries cca3=VEN; Wikidata Q1533 P625"
+    },
+    {
+      "id": "NGA",
+      "label": "Abuja",
+      "sub": "Nigeria",
+      "value": 9.08,
+      "display": "9.1° N",
+      "sourceRef": "REST Countries cca3=NGA; Wikidata Q3787 P625"
+    },
+    {
+      "id": "ETH",
+      "label": "Addis Ababa",
+      "sub": "Ethiopia",
+      "value": 9.03,
+      "display": "9.0° N",
+      "sourceRef": "REST Countries cca3=ETH; Wikidata Q3624 P625"
+    },
+    {
+      "id": "GHA",
+      "label": "Accra",
+      "sub": "Ghana",
+      "value": 5.55,
+      "display": "5.5° N",
+      "sourceRef": "REST Countries cca3=GHA; Wikidata Q3761 P625"
+    },
+    {
+      "id": "BRN",
+      "label": "Bandar Seri Begawan",
+      "sub": "Brunei",
+      "value": 4.88,
+      "display": "4.9° N",
+      "sourceRef": "REST Countries cca3=BRN; Wikidata Q9279 P625"
+    },
+    {
+      "id": "COL",
+      "label": "Bogotá",
+      "sub": "Colombia",
+      "value": 4.71,
+      "display": "4.7° N",
+      "sourceRef": "REST Countries cca3=COL; Wikidata Q2841 P625"
+    },
+    {
+      "id": "CMR",
+      "label": "Yaoundé",
+      "sub": "Cameroon",
+      "value": 3.85,
+      "display": "3.9° N",
+      "sourceRef": "REST Countries cca3=CMR; Wikidata Q3808 P625"
+    },
+    {
+      "id": "MYS",
+      "label": "Kuala Lumpur",
+      "sub": "Malaysia",
+      "value": 3.17,
+      "display": "3.2° N",
+      "sourceRef": "REST Countries cca3=MYS; Wikidata Q1865 P625"
+    },
+    {
+      "id": "SOM",
+      "label": "Mogadishu",
+      "sub": "Somalia",
+      "value": 2.07,
+      "display": "2.1° N",
+      "sourceRef": "REST Countries cca3=SOM; Wikidata Q2449 P625"
+    },
+    {
+      "id": "SGP",
+      "label": "Singapore",
+      "sub": "Singapore",
+      "value": 1.28,
+      "display": "1.3° N",
+      "sourceRef": "REST Countries cca3=SGP; Wikidata Q334 P625"
+    },
+    {
+      "id": "UGA",
+      "label": "Kampala",
+      "sub": "Uganda",
+      "value": 0.32,
+      "display": "0.3° N",
+      "sourceRef": "REST Countries cca3=UGA; Wikidata Q3894 P625"
+    },
+    {
+      "id": "KEN",
+      "label": "Nairobi",
+      "sub": "Kenya",
+      "value": -1.28,
+      "display": "1.3° S",
+      "sourceRef": "REST Countries cca3=KEN; Wikidata Q3870 P625"
+    },
+    {
+      "id": "COG",
+      "label": "Brazzaville",
+      "sub": "Republic of the Congo",
+      "value": -4.25,
+      "display": "4.2° S",
+      "sourceRef": "REST Countries cca3=COG; Wikidata Q3844 P625"
+    },
+    {
+      "id": "COD",
+      "label": "Kinshasa",
+      "sub": "DR Congo",
+      "value": -4.32,
+      "display": "4.3° S",
+      "sourceRef": "REST Countries cca3=COD; Wikidata Q3838 P625"
+    },
+    {
+      "id": "IDN",
+      "label": "Jakarta",
+      "sub": "Indonesia",
+      "value": -6.17,
+      "display": "6.2° S",
+      "sourceRef": "REST Countries cca3=IDN; Wikidata Q3630 P625"
+    },
+    {
+      "id": "AGO",
+      "label": "Luanda",
+      "sub": "Angola",
+      "value": -8.83,
+      "display": "8.8° S",
+      "sourceRef": "REST Countries cca3=AGO; Wikidata Q3897 P625"
+    },
+    {
+      "id": "PER",
+      "label": "Lima",
+      "sub": "Peru",
+      "value": -12.05,
+      "display": "12.1° S",
+      "sourceRef": "REST Countries cca3=PER; Wikidata Q2868 P625"
+    },
+    {
+      "id": "ZMB",
+      "label": "Lusaka",
+      "sub": "Zambia",
+      "value": -15.42,
+      "display": "15.4° S",
+      "sourceRef": "REST Countries cca3=ZMB; Wikidata Q3881 P625"
+    },
+    {
+      "id": "BRA",
+      "label": "Brasília",
+      "sub": "Brazil",
+      "value": -15.79,
+      "display": "15.8° S",
+      "sourceRef": "REST Countries cca3=BRA; Wikidata Q2844 P625"
+    },
+    {
+      "id": "ZWE",
+      "label": "Harare",
+      "sub": "Zimbabwe",
+      "value": -17.82,
+      "display": "17.8° S",
+      "sourceRef": "REST Countries cca3=ZWE; Wikidata Q3921 P625"
+    },
+    {
+      "id": "MDG",
+      "label": "Antananarivo",
+      "sub": "Madagascar",
+      "value": -18.92,
+      "display": "18.9° S",
+      "sourceRef": "REST Countries cca3=MDG; Wikidata Q3915 P625"
+    },
+    {
+      "id": "NAM",
+      "label": "Windhoek",
+      "sub": "Namibia",
+      "value": -22.57,
+      "display": "22.6° S",
+      "sourceRef": "REST Countries cca3=NAM; Wikidata Q3935 P625"
+    },
+    {
+      "id": "PRY",
+      "label": "Asunción",
+      "sub": "Paraguay",
+      "value": -25.28,
+      "display": "25.3° S",
+      "sourceRef": "REST Countries cca3=PRY; Wikidata Q2933 P625"
+    },
+    {
+      "id": "MOZ",
+      "label": "Maputo",
+      "sub": "Mozambique",
+      "value": -25.95,
+      "display": "25.9° S",
+      "sourceRef": "REST Countries cca3=MOZ; Wikidata Q3889 P625"
+    },
+    {
+      "id": "CHL",
+      "label": "Santiago",
+      "sub": "Chile",
+      "value": -33.45,
+      "display": "33.5° S",
+      "sourceRef": "REST Countries cca3=CHL; Wikidata Q2887 P625"
+    },
+    {
+      "id": "ARG",
+      "label": "Buenos Aires",
+      "sub": "Argentina",
+      "value": -34.58,
+      "display": "34.6° S",
+      "sourceRef": "REST Countries cca3=ARG; Wikidata Q1486 P625"
+    },
+    {
+      "id": "URY",
+      "label": "Montevideo",
+      "sub": "Uruguay",
+      "value": -34.85,
+      "display": "34.9° S",
+      "sourceRef": "REST Countries cca3=URY; Wikidata Q1335 P625"
+    },
+    {
+      "id": "AUS",
+      "label": "Canberra",
+      "sub": "Australia",
+      "value": -35.27,
+      "display": "35.3° S",
+      "sourceRef": "REST Countries cca3=AUS; Wikidata Q3114 P625"
+    },
+    {
+      "id": "NZL",
+      "label": "Wellington",
+      "sub": "New Zealand",
+      "value": -41.3,
+      "display": "41.3° S",
+      "sourceRef": "REST Countries cca3=NZL; Wikidata Q23661 P625"
+    }
+  ]
+}
