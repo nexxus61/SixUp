@@ -41,7 +41,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SCRIPT_VERSION = "1.1.0"
+SCRIPT_VERSION = "1.2.0"
 GROUP = "group1"
 
 # --------------------------------------------------------------------------
@@ -88,6 +88,17 @@ MOUNTAIN_CONFLICT_ABS_M = 25.0    # larger than max(1 % of elevation, 25 m)
 # ISO 3166-1 alpha-3 codes that must be present in every country category.
 ANCHOR_COUNTRIES = ("CHN", "IND", "USA", "DEU", "GBR", "FRA", "TUR", "CAN")
 REPORT_COUNTRY_CHECKS = ("CHN", "DEU", "GBR", "CAN")
+REPORT_CAPITAL_CHECKS = REPORT_COUNTRY_CHECKS + ("FRA", "JPN")   # + Paris, Tokyo
+CAPITAL_ANCHORS = ANCHOR_COUNTRIES + ("JPN",)
+
+# Capital policy exceptions (ISO alpha-3 -> reason). These are policy decisions,
+# not data: the values themselves are still fetched live. Live signals (P1310
+# dispute qualifier, capital shared with / located in another country) are
+# applied in addition to this list.
+CAPITAL_POLICY_EXCLUSIONS = {
+    "ISR": "Capital not internationally recognized",
+    "NRU": "No official capital",
+}
 REPORT_MOUNTAIN_CHECKS = ("Fuji", "Matterhorn", "Vesuvius", "Ararat")
 
 DRAW_RULES = {
@@ -348,11 +359,12 @@ def run_sparql(store: RawStore, key: str, filename: str, description: str,
     return bindings, diag
 
 
-# QLever exposes the sitelink count through the dataset node: ^schema:about/wikibase:sitelinks.
-# The direct predicate (as on WDQS/Blazegraph) is tried once only if the primary path gives 0 rows.
+# Standard for all groups: on qlever.dev the direct predicate `?item wikibase:sitelinks ?n`
+# works (confirmed in the live run of 2026-12-15); ^schema:about/wikibase:sitelinks gave 0 rows.
+# The direct path is primary; the schema:about path is tried once only as a fallback.
 SITELINK_PATHS = (
-    ("schema:about path", "^schema:about/wikibase:sitelinks"),
-    ("direct wikibase:sitelinks fallback", "wikibase:sitelinks"),
+    ("direct wikibase:sitelinks", "wikibase:sitelinks"),
+    ("schema:about fallback", "^schema:about/wikibase:sitelinks"),
 )
 SITELINKS_TOKEN = "%SITELINKS%"
 
@@ -367,20 +379,20 @@ GROUP BY ?path"""
 
 def run_sparql_sitelinks(store: RawStore, key: str, filename: str, description: str,
                          template: str, usable=lambda rows: bool(rows)) -> list[dict]:
-    """Runs a query with the QLever sitelinks path first, then (once) the direct path."""
+    """Runs a query with the primary sitelinks path, then (once) the fallback path."""
     if SITELINKS_TOKEN not in template:
         raise ValueError("query template has no sitelinks token")
     attempts = []
     for i, (path_name, path) in enumerate(SITELINK_PATHS):
         query = template.replace(SITELINKS_TOKEN, path)
         attempt_key = key if i == 0 else f"{key}:fallback"
-        attempt_file = filename if i == 0 else filename.replace(".json", "-direct.json")
+        attempt_file = filename if i == 0 else filename.replace(".json", "-fallback.json")
         rows, diag = run_sparql(store, attempt_key, attempt_file,
                                 f"{description} [{path_name}]", query)
         if usable(rows):
             if i > 0:
                 store.sparql_log.append(f"{description}: primary path gave no usable rows; "
-                                        f"direct wikibase:sitelinks fallback used")
+                                        f"{path_name} used")
             return rows
         attempts.append(f"[{path_name}] {len(rows)} rows, {diag}")
     probe = ""
@@ -691,7 +703,6 @@ CAPITALS_QUERY = """SELECT ?country ?iso3 ?st ?cap ?rank ?capSitelinks
   (GROUP_CONCAT(DISTINCT STR(?cc); SEPARATOR="|") AS ?capCountries)
   (GROUP_CONCAT(DISTINCT ?otherIso; SEPARATOR="|") AS ?capitalOfIsos)
   (COUNT(DISTINCT ?disputedBy) AS ?disputedCount)
-  (COUNT(DISTINCT ?nature) AS ?natureCount)
 WHERE {
   ?country wdt:P298 ?iso3 .
   MINUS { ?country wdt:P576 ?dissolved }
@@ -701,7 +712,6 @@ WHERE {
   FILTER(?rank != wikibase:DeprecatedRank)
   MINUS { ?st pq:P582 ?endTime }
   OPTIONAL { ?st pq:P1310 ?disputedBy }
-  OPTIONAL { ?st pq:P5102 ?nature }
   OPTIONAL { ?cap wdt:P625 ?coord }
   OPTIONAL { ?cap wdt:P17 ?cc . MINUS { ?cc wdt:P576 ?ccDissolved } }
   OPTIONAL { ?cap %SITELINKS% ?capSitelinks }
@@ -736,7 +746,6 @@ def build_capitals(store: RawStore, members: dict[str, dict], sitelinks: dict[st
             "capCountries": [qid_of(x) for x in (bval(row, "capCountries") or "").split("|") if x],
             "capitalOfIsos": {x.upper() for x in (bval(row, "capitalOfIsos") or "").split("|") if x},
             "disputed": int(to_float(bval(row, "disputedCount")) or 0),
-            "nature": int(to_float(bval(row, "natureCount")) or 0),
         })
 
     exclusions: dict[str, list[str]] = {}
@@ -744,6 +753,9 @@ def build_capitals(store: RawStore, members: dict[str, dict], sitelinks: dict[st
     eligible = []
     for cca3, c in members.items():
         tag = f"{c['capitals'][0] if c['capitals'] else '(none)'} ({c['name']})"
+        if cca3 in CAPITAL_POLICY_EXCLUSIONS:
+            add_exclusion(exclusions, f"Policy exception: {CAPITAL_POLICY_EXCLUSIONS[cca3]}", tag)
+            continue
         if cca3 not in sitelinks:
             add_exclusion(exclusions, "No Wikidata match for the country", tag)
             continue
@@ -768,9 +780,20 @@ def build_capitals(store: RawStore, members: dict[str, dict], sitelinks: dict[st
             add_exclusion(exclusions, "Multiple capitals (Wikidata P36)", tag)
             continue
         s = stmts[0]
-        other_countries = {qid_to_iso.get(q) for q in s["capCountries"]} - {None, cca3}
-        if (s["disputed"] or s["nature"] or (s["capitalOfIsos"] - {cca3}) or other_countries):
-            add_exclusion(exclusions, "Internationally disputed or qualified capital", tag)
+        # Only real dispute signals; de facto / de jure qualifiers (P5102) are not a reason.
+        if any(st["disputed"] for st in stmts):
+            add_exclusion(exclusions, "Disputed capital (P1310 'statement disputed by')", tag)
+            continue
+        claimed_by = sorted(set().union(*(st["capitalOfIsos"] for st in stmts)) - {cca3})
+        if claimed_by:
+            add_exclusion(exclusions, "Disputed capital (also a capital of another country)",
+                          f"{tag} — also: {', '.join(claimed_by)}")
+            continue
+        other_countries = sorted({qid_to_iso.get(q) for st in stmts for q in st["capCountries"]}
+                                 - {None, cca3})
+        if other_countries:
+            add_exclusion(exclusions, "Disputed capital (located in another country per P17)",
+                          f"{tag} — also: {', '.join(other_countries)}")
             continue
         if not s["coords"]:
             add_exclusion(exclusions, "No Wikidata coordinate (P625)", tag)
@@ -802,7 +825,7 @@ def build_capitals(store: RawStore, members: dict[str, dict], sitelinks: dict[st
         seen.add(key)
         deduped.append(e)
 
-    chosen, forced = select_with_anchors(deduped, CAPITAL_TARGET, ANCHOR_COUNTRIES)
+    chosen, forced = select_with_anchors(deduped, CAPITAL_TARGET, CAPITAL_ANCHORS)
     items = []
     for e in chosen:
         items.append({
@@ -854,7 +877,29 @@ WHERE {{
 GROUP BY ?m ?label ?sitelinks"""
 
 
-def build_mountains(store: RawStore) -> tuple[list[dict], dict, dict]:
+def short_country_names(entries: str, qid_to_iso: dict[str, str],
+                        iso_to_name: dict[str, str]) -> tuple[list[str], int]:
+    """Maps 'iri|Wikidata label' entries to REST Countries short common names.
+
+    Returns (sorted names, number of entries that kept the Wikidata label).
+    """
+    names, unmapped = set(), 0
+    for part in entries.split("||"):
+        if "|" not in part:
+            continue
+        iri, label = part.split("|", 1)
+        iso = qid_to_iso.get(qid_of(iri.strip()))
+        short = iso_to_name.get(iso) if iso else None
+        if short:
+            names.add(short)
+        elif label.strip():
+            names.add(label.strip())
+            unmapped += 1
+    return sorted(names), unmapped
+
+
+def build_mountains(store: RawStore, qid_to_iso: dict[str, str],
+                    iso_to_name: dict[str, str]) -> tuple[list[dict], dict, dict]:
     print("Fetching mountains from QLever (single query)...", flush=True)
     rows = run_sparql_sitelinks(store, "qlever-mountains", "qlever-mountains.json",
                                 "QLever Wikidata SPARQL: mountains, volcanoes and summits (P2044)",
@@ -878,6 +923,7 @@ def build_mountains(store: RawStore) -> tuple[list[dict], dict, dict]:
         }
 
     eligible = []
+    unmapped_total = 0
     for m in by_qid.values():
         tag = m["label"]
         if re.search(r"[()]", m["label"]):
@@ -909,8 +955,8 @@ def build_mountains(store: RawStore) -> tuple[list[dict], dict, dict]:
         if elevation < MOUNTAIN_MIN_ELEVATION_M:
             add_exclusion(exclusions, f"Below {MOUNTAIN_MIN_ELEVATION_M:,} m", tag)
             continue
-        countries = sorted({p.split("|", 1)[1].strip() for p in m["countries"].split("||")
-                            if "|" in p and p.split("|", 1)[1].strip()})
+        countries, unmapped = short_country_names(m["countries"], qid_to_iso, iso_to_name)
+        unmapped_total += unmapped
         if not countries:
             add_exclusion(exclusions, "No country (P17)", tag)
             continue
@@ -935,7 +981,7 @@ def build_mountains(store: RawStore) -> tuple[list[dict], dict, dict]:
         "display": fmt_elevation(m["elevation"]),
         "sourceRef": f"Wikidata {m['qid']}",
     } for m in chosen]
-    stats = {"rows": len(rows), "eligible": len(deduped),
+    stats = {"rows": len(rows), "eligible": len(deduped), "unmappedCountries": unmapped_total,
              "minSitelinks": min((m["sitelinks"] for m in chosen), default=0)}
     return items, exclusions, stats
 
@@ -1134,9 +1180,10 @@ def find_by_label(items: list[dict], word: str) -> dict | None:
     return next((it for it in items if word in it["label"].casefold()), None)
 
 
-def country_checks(items: list[dict], members: dict[str, dict]) -> list[tuple[str, dict | None]]:
+def country_checks(items: list[dict], members: dict[str, dict],
+                   codes: tuple[str, ...] = REPORT_COUNTRY_CHECKS) -> list[tuple[str, dict | None]]:
     out = []
-    for code in REPORT_COUNTRY_CHECKS:
+    for code in codes:
         name = members.get(code, {}).get("name", code)
         out.append((f"{name} ({code})", find_by_id(items, code)))
     return out
@@ -1157,7 +1204,10 @@ def build_all(root: Path, store: RawStore, generated_at: str, warnings: list[str
     wb, wb_updated = fetch_world_bank(store, now_year - POP_YEAR_LOOKBACK, now_year)
     capital_items, capital_excl, capital_forced, capital_stats = build_capitals(
         store, members, sitelinks, qid_to_iso)
-    mountain_items, mountain_excl, mountain_stats = build_mountains(store)
+    iso_to_name = {str(c.get("cca3") or "").upper(): ((c.get("name") or {}).get("common") or "").strip()
+                   for c in raw_countries if isinstance(c, dict)}
+    iso_to_name = {k: v for k, v in iso_to_name.items() if len(k) == 3 and v}
+    mountain_items, mountain_excl, mountain_stats = build_mountains(store, qid_to_iso, iso_to_name)
 
     sections: list[tuple[dict, dict]] = []
 
@@ -1210,7 +1260,7 @@ def build_all(root: Path, store: RawStore, generated_at: str, warnings: list[str
         store.pick("rest", "qlever-countries", "qlever-capitals"), capital_items, generated_at)
     sections.append((capitals, {
         "range": CAPITAL_RANGE, "exclusions": capital_excl,
-        "checks": country_checks(capitals["items"], members),
+        "checks": country_checks(capitals["items"], members, REPORT_CAPITAL_CHECKS),
         "notes": [f"Cross-check passed for {capital_stats['eligible']} capitals; "
                   f"max difference {capital_stats['maxDiff']:.3f}°, "
                   f"mean {capital_stats['meanDiff']:.3f}°"]
@@ -1235,7 +1285,10 @@ def build_all(root: Path, store: RawStore, generated_at: str, warnings: list[str
                   f"{MOUNTAIN_CONFLICT_ABS_M:g} m)",
                   f"Query rows: {mountain_stats['rows']}; eligible: {mountain_stats['eligible']}; "
                   f"top {len(mountains['items'])} by sitelinks kept "
-                  f"(lowest kept sitelinks: {mountain_stats['minSitelinks']})"],
+                  f"(lowest kept sitelinks: {mountain_stats['minSitelinks']})",
+                  f"Country names in `sub`: REST Countries short names via ISO code; "
+                  f"{mountain_stats['unmappedCountries']} country entries had no ISO match "
+                  f"and kept the Wikidata label"],
     }))
 
     # validation
@@ -1246,7 +1299,7 @@ def build_all(root: Path, store: RawStore, generated_at: str, warnings: list[str
             if missing:
                 info["errors"].append(f"required countries missing: {', '.join(missing)}")
         elif cat["id"] == "capitals-latitude":
-            missing = [code for code in REPORT_COUNTRY_CHECKS if not find_by_id(cat["items"], code)]
+            missing = [code for code in REPORT_CAPITAL_CHECKS if not find_by_id(cat["items"], code)]
             if missing:
                 warnings.append("Capital check: no verified capital for "
                                 + ", ".join(missing) + " (see exclusions)")
