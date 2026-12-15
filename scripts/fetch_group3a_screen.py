@@ -1,0 +1,1274 @@
+#!/usr/bin/env python3
+"""SixUp - Phase 3, Group 3A (screen): verified data pool builder.
+
+Builds four categories in data/categories/:
+
+  movies-year.json         Movies: Release Year       (P577 earliest exact year, P57 director)
+  movies-runtime.json      Movies: Runtime            (P2047 in minutes, P57 director)
+  tv-series-debut.json     TV Series: Debut Year      (P580, else P577; genre + country)
+  tv-series-episodes.json  TV Series: Total Episodes  (P1113, finished series only: P582)
+
+Rules (docs/data-pipeline-standards.md):
+  * Python standard library only. Hosts: qlever.dev (Wikidata SPARQL) and gitlab.com
+    (REST Countries source file). en.wikipedia.org, www.wikidata.org and
+    query.wikidata.org are never contacted (also not through redirects).
+  * Every request: 25 s limit, at most 2 retries. HTTP 429 asking for <= 35 s is waited
+    out (N + 2 s, inside the retry budget); a longer requested wait fails fast.
+  * Sitelinks: the direct `wikibase:sitelinks` predicate is primary;
+    `^schema:about/wikibase:sitelinks` is a one-time fallback.
+  * QLever budget (30 s of query time per 60 s): one combined film query and one combined
+    series query; no global rdfs:label search (same-named rivals are found in the rows
+    already fetched); director / genre / country lookups only for the top <= 160
+    candidates by sitelinks.
+  * The pool keeps small gaps and equal values; `drawRules` tell the game engine.
+  * Fail-fast: if any fetch or validation fails, no category file is written.
+
+Usage:
+  python scripts/fetch_group3a_screen.py [--root PATH]
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import http.client
+import json
+import math
+import random
+import re
+import socket
+import statistics
+import sys
+import time
+import traceback
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+SCRIPT_VERSION = "1.0.0"
+GROUP = "group3a"
+GENERATOR = f"scripts/fetch_group3a_screen.py v{SCRIPT_VERSION}"
+
+# --------------------------------------------------------------------------
+# Network settings (fail-fast)
+# --------------------------------------------------------------------------
+HTTP_TIMEOUT_S = 25
+HTTP_MAX_RETRIES = 2
+RETRY_BACKOFF_S = (1.5, 3.0)
+RETRYABLE_HTTP_CODES = {408, 425, 429, 500, 502, 503, 504}
+RATE_LIMIT_MAX_WAIT_S = 35
+RATE_LIMIT_MARGIN_S = 2
+RETRY_IN_RE = re.compile(r"retry in\s*(\d+(?:\.\d+)?)\s*s", re.IGNORECASE)
+USER_AGENT = "SixUp-DataBuilder/1.0 (+https://github.com/nexxus61/sixup)"
+
+ALLOWED_HOSTS = frozenset({"qlever.dev", "gitlab.com"})
+BLOCKED_HOSTS = frozenset({"en.wikipedia.org", "www.wikidata.org", "query.wikidata.org"})
+
+QLEVER_URL = "https://qlever.dev/api/wikidata"
+REST_COUNTRIES_URLS = (
+    "https://gitlab.com/restcountries/restcountries/-/raw/master/"
+    "src/main/resources/countriesV3.1.json",
+    "https://gitlab.com/api/v4/projects/restcountries%2Frestcountries/repository/files/"
+    "src%2Fmain%2Fresources%2FcountriesV3.1.json/raw?ref=master",
+)
+
+SITELINK_PATHS = (
+    ("direct wikibase:sitelinks", "wikibase:sitelinks"),
+    ("schema:about fallback", "^schema:about/wikibase:sitelinks"),
+)
+SITELINKS_TOKEN = "%SITELINKS%"
+
+# --------------------------------------------------------------------------
+# Category settings
+# --------------------------------------------------------------------------
+MAX_YEAR = 2025                          # newer (or future) years are excluded
+ENRICH_LIMIT = 160                       # director / genre / country only for the top candidates
+QID_BATCH = 160                          # QIDs per VALUES query
+
+FILM_CLASS = "Q11424"                    # film
+FILM_ROW_MIN_SITELINKS = 25              # rows fetched (also used to find same-named rivals)
+MOVIE_YEAR_RANGE, MOVIE_YEAR_TARGET, MOVIE_YEAR_MIN_SITELINKS = (110, 130), 120, 45
+MOVIE_RUNTIME_RANGE, MOVIE_RUNTIME_TARGET, MOVIE_RUNTIME_MIN_SITELINKS = (100, 130), 120, 45
+RUNTIME_MIN, RUNTIME_MAX = 70, 260
+RUNTIME_CONFLICT_MIN = 10                # theatrical vs. extended cut
+
+SERIES_CLASSES = (
+    "Q5398426",  # television series
+    "Q581714",   # animated series
+    "Q1259759",  # miniseries
+)
+SERIES_ROW_MIN_SITELINKS = 20            # rows fetched (also used to find same-named rivals)
+DEBUT_RANGE, DEBUT_TARGET, DEBUT_MIN_SITELINKS = (100, 130), 120, 35
+EPISODES_RANGE, EPISODES_TARGET, EPISODES_MIN_SITELINKS = (80, 120), 100, 30
+EPISODES_MIN, EPISODES_MAX = 5, 500
+EPISODES_CONFLICT_PCT, EPISODES_CONFLICT_ABS = 2.0, 2
+
+DRAW_RULES = {
+    "movies-year": {"allowEqual": False, "minGapAbs": 1},
+    "movies-runtime": {"allowEqual": False, "minGapAbs": 5},
+    "tv-series-debut": {"allowEqual": False, "minGapAbs": 1},
+    "tv-series-episodes": {"allowEqual": False, "minGapPct": 10},
+}
+
+TIME_UNITS_TO_MIN = {
+    "http://www.wikidata.org/entity/Q7727": 1.0,         # minute
+    "http://www.wikidata.org/entity/Q25235": 60.0,       # hour
+    "http://www.wikidata.org/entity/Q11574": 1.0 / 60,   # second
+}
+RANK_PREFERRED = "http://wikiba.se/ontology#PreferredRank"
+MIN_TIME_PRECISION = 9                   # 9 = exact year
+
+YEAR_IN_NAME_RE = re.compile(r"\b(1[89]\d\d|20\d\d)\b")
+PAREN_RE = re.compile(r"[()\[\]]")
+
+# Series kinds that are not scripted series (P31 and P136 labels, English, case-folded).
+SERIES_DENY_RULES_COMMON = (
+    ("News, talk, game, award or reality programme",
+     r"\bnews\b|\btalk show\b|\bchat show\b|\blate-night\b|\bgame show\b|\bquiz\b|"
+     r"\baward|\bceremony\b|\breality\b|\bcompetition\b|\bcontest\b|\bvariety show\b"),
+)
+SERIES_DENY_RULES_EPISODES = SERIES_DENY_RULES_COMMON + (
+    ("Soap opera or telenovela (daily serial)", r"\bsoap opera\b|\btelenovela\b|\bdaily serial\b"),
+)
+# Short genre for `sub` (never "Miniseries": that would give the episode count away).
+GENRE_RULES = (
+    (r"\banime\b", "Anime"),
+    (r"\bsitcom\b|\bsituation comedy\b", "Comedy"),
+    (r"\bscience fiction\b|\bsci-fi\b", "Sci-Fi"),
+    (r"\bsuperhero\b", "Superhero"),
+    (r"\bfantasy\b", "Fantasy"),
+    (r"\bhorror\b", "Horror"),
+    (r"\bcrime\b|\bpolice\b|\bdetective\b", "Crime"),
+    (r"\bthriller\b|\bmystery\b", "Thriller"),
+    (r"\bmedical\b", "Medical Drama"),
+    (r"\blegal\b|\bcourtroom\b", "Legal Drama"),
+    (r"\bhistorical\b|\bperiod drama\b", "Historical"),
+    (r"\bwar\b", "War"),
+    (r"\bwestern\b", "Western"),
+    (r"\bdocumentary\b", "Documentary"),
+    (r"\bcomedy\b", "Comedy"),
+    (r"\banimat|\bcartoon\b", "Animation"),
+    (r"\baction\b|\badventure\b", "Action"),
+    (r"\bdrama\b", "Drama"),
+)
+GENRE_DEFAULT = "Series"
+# The only short-name override: the spec's examples write "USA" ("Drama · USA").
+COUNTRY_SHORT_OVERRIDES = {"USA": "USA"}
+
+REPORT_CHECKS = {
+    "movies-year": ("The Godfather", "Titanic", "Inception", "The Matrix", "Jurassic Park",
+                    "Spirited Away"),
+    "movies-runtime": ("The Godfather", "Titanic", "Inception", "The Matrix"),
+    "tv-series-debut": ("Breaking Bad", "Friends", "Game of Thrones", "The Simpsons",
+                        "Stranger Things", "Squid Game"),
+    "tv-series-episodes": ("Breaking Bad", "Friends", "Game of Thrones", "Lost", "Seinfeld",
+                           "Chernobyl"),
+}
+# Known traps: these must NOT be in the pool (exact name match).
+REPORT_ABSENT_CHECKS = {
+    "movies-year": ("Dune", "The Lion King", "2001: A Space Odyssey", "1917"),
+    "movies-runtime": ("Dune", "The Lion King"),
+    "tv-series-debut": ("The Office", "Shameless"),
+    "tv-series-episodes": ("The Simpsons", "One Piece", "Grey's Anatomy", "The Office"),
+}
+
+
+class FetchError(RuntimeError):
+    """A source could not be fetched or returned unusable data."""
+
+
+class DataError(RuntimeError):
+    """Fetched data does not meet the category requirements."""
+
+
+# --------------------------------------------------------------------------
+# HTTP (standard library only, host allow-list, fail-fast)
+# --------------------------------------------------------------------------
+def check_host(url: str) -> None:
+    host = (urllib.parse.urlsplit(url).hostname or "").lower()
+    if host in BLOCKED_HOSTS:
+        raise FetchError(f"Blocked host refused: {host}")
+    if host not in ALLOWED_HOSTS:
+        raise FetchError(f"Host not on the allow-list: {host or '(none)'}")
+
+
+class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: D401
+        check_host(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_OPENER = urllib.request.build_opener(_SafeRedirectHandler())
+
+
+def rate_limit_wait_s(headers, body: str) -> float | None:
+    """Seconds a 429 response asks for (Retry-After header or 'retry in Ns'), if given."""
+    value = None
+    try:
+        header = (headers.get("Retry-After") if headers is not None else None) or ""
+        value = float(header.strip()) if header.strip() else None
+    except (TypeError, ValueError, AttributeError):
+        value = None
+    match = RETRY_IN_RE.search(body or "")
+    if match:
+        value = max(value or 0.0, float(match.group(1)))
+    return value
+
+
+def http_fetch(url: str, *, accept: str = "application/json", label: str = "") -> tuple[int, bytes]:
+    """GET with a 25 s limit per attempt and at most HTTP_MAX_RETRIES retries.
+
+    HTTP 429 with a short requested wait (<= 35 s) sleeps N + 2 s and retries; a longer
+    requested wait raises FetchError at once. Returns (HTTP status, body).
+    """
+    check_host(url)
+    name = label or url
+    last_error = "unknown error"
+    for attempt in range(HTTP_MAX_RETRIES + 1):
+        started = time.monotonic()
+        try:
+            request = urllib.request.Request(url, headers={
+                "User-Agent": USER_AGENT, "Accept": accept, "Accept-Encoding": "identity"})
+            with _OPENER.open(request, timeout=HTTP_TIMEOUT_S) as response:
+                chunks = []
+                while True:
+                    if time.monotonic() - started > HTTP_TIMEOUT_S:
+                        raise TimeoutError(f"download exceeded {HTTP_TIMEOUT_S} s")
+                    chunk = response.read(65536)
+                    if not chunk:
+                        break
+                    chunks.append(chunk)
+                status = int(getattr(response, "status", 0) or 0)
+                print(f"  [ok] {name} (HTTP {status}, {time.monotonic() - started:.1f} s)", flush=True)
+                return status, b"".join(chunks)
+        except urllib.error.HTTPError as exc:
+            try:
+                body = exc.read(300).decode("utf-8", "replace").strip()
+            except Exception:  # pragma: no cover - best effort only
+                body = ""
+            last_error = f"HTTP {exc.code}" + (f"; first 300 chars: {body!r}" if body else "")
+            if exc.code not in RETRYABLE_HTTP_CODES:
+                raise FetchError(f"{name}: {last_error}") from exc
+            if exc.code == 429:
+                asked = rate_limit_wait_s(getattr(exc, "headers", None), body)
+                if asked is not None and asked > RATE_LIMIT_MAX_WAIT_S:
+                    raise FetchError(f"{name}: rate limited for {asked:g} s (> "
+                                     f"{RATE_LIMIT_MAX_WAIT_S} s), not waiting; {last_error}") from exc
+                if asked is not None and attempt < HTTP_MAX_RETRIES:
+                    wait = asked + RATE_LIMIT_MARGIN_S
+                    print(f"  [rate limit {attempt + 1}/{HTTP_MAX_RETRIES}] {name}: waiting "
+                          f"{wait:g} s ({last_error})", flush=True)
+                    time.sleep(wait)
+                    continue
+        except (urllib.error.URLError, TimeoutError, socket.timeout,
+                ConnectionError, http.client.HTTPException) as exc:
+            last_error = f"{type(exc).__name__}: {exc}"
+        if attempt < HTTP_MAX_RETRIES:
+            wait = RETRY_BACKOFF_S[min(attempt, len(RETRY_BACKOFF_S) - 1)]
+            print(f"  [retry {attempt + 1}/{HTTP_MAX_RETRIES}] {name}: {last_error}", flush=True)
+            time.sleep(wait)
+    raise FetchError(f"{name}: failed after {HTTP_MAX_RETRIES + 1} attempts ({last_error})")
+
+
+def utc_now_iso() -> str:
+    return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+# --------------------------------------------------------------------------
+# Raw store (data/raw/ is git-ignored; digests go into the JSON files and the report)
+# --------------------------------------------------------------------------
+class RawStore:
+    def __init__(self, root: Path):
+        self.dir = root / "data" / "raw" / GROUP
+        self.records: dict[str, dict] = {}
+        self.sparql_log: list[str] = []
+        self.sitelinks_path = SITELINK_PATHS[0][1]
+
+    def save(self, key: str, filename: str, url: str, data: bytes, name: str) -> None:
+        self.dir.mkdir(parents=True, exist_ok=True)
+        (self.dir / filename).write_bytes(data)
+        self.records[key] = {"name": name, "url": url, "retrievedAt": utc_now_iso(),
+                             "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
+
+    def pick(self, *prefixes: str) -> list[dict]:
+        return [dict(rec) for key, rec in self.records.items()
+                if any(key == p or key.startswith(p + ":") for p in prefixes)]
+
+
+# --------------------------------------------------------------------------
+# SPARQL helpers
+# --------------------------------------------------------------------------
+SPARQL_PREFIXES = """PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX ps: <http://www.wikidata.org/prop/statement/>
+PREFIX psv: <http://www.wikidata.org/prop/statement/value/>
+PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+"""
+
+
+def bval(row: dict, key: str) -> str | None:
+    cell = row.get(key)
+    return cell.get("value") if isinstance(cell, dict) else None
+
+
+def qid_of(uri: str | None) -> str | None:
+    if not uri:
+        return None
+    tail = uri.rsplit("/", 1)[-1]
+    return tail if re.fullmatch(r"Q\d+", tail) else None
+
+
+def to_float(text) -> float | None:
+    try:
+        value = float(text)
+    except (TypeError, ValueError):
+        return None
+    return value if math.isfinite(value) else None
+
+
+def describe_response(status: int, data: bytes) -> str:
+    text = data[:300].decode("utf-8", "replace")
+    try:
+        parsed = json.loads(data.decode("utf-8"))
+        keys = ", ".join(sorted(parsed)) if isinstance(parsed, dict) else type(parsed).__name__
+        res = parsed.get("results") if isinstance(parsed, dict) else None
+        extra = f"; results keys: {', '.join(sorted(res))}" if isinstance(res, dict) else ""
+    except ValueError:
+        keys, extra = "(not JSON)", ""
+    return f"HTTP {status}; top-level keys: {keys}{extra}; first 300 chars: {text!r}"
+
+
+def run_sparql(store: RawStore, key: str, filename: str, description: str,
+               query: str) -> tuple[list[dict], str]:
+    url = QLEVER_URL + "?" + urllib.parse.urlencode({"query": SPARQL_PREFIXES + query})
+    status, data = http_fetch(url, accept="application/sparql-results+json", label=description)
+    diag = describe_response(status, data)
+    try:
+        parsed = json.loads(data.decode("utf-8"))
+    except ValueError as exc:
+        raise FetchError(f"{description}: response is not JSON — {diag}") from exc
+    rows = (parsed.get("results") or {}).get("bindings") if isinstance(parsed, dict) else None
+    if not isinstance(rows, list):
+        raise FetchError(f"{description}: response has no results.bindings — {diag}")
+    store.save(key, filename, QLEVER_URL, data, description)
+    store.sparql_log.append(f"{description}: {len(rows)} rows (HTTP {status})")
+    return rows, diag
+
+
+def run_sparql_sitelinks(store: RawStore, key: str, filename: str, description: str,
+                         template: str) -> list[dict]:
+    """Direct wikibase:sitelinks first; ^schema:about/wikibase:sitelinks once as fallback."""
+    attempts = []
+    for i, (path_name, path) in enumerate(SITELINK_PATHS):
+        query = template.replace(SITELINKS_TOKEN, path)
+        rows, diag = run_sparql(store, f"{key}:{i}", filename.replace(".json", f"-{i}.json"),
+                                f"{description} [{path_name}]", query)
+        if rows:
+            store.sitelinks_path = path
+            if i > 0:
+                store.sparql_log.append(f"{description}: schema:about fallback used")
+            return rows
+        print(f"  [warn] {description} [{path_name}]: 0 rows — {diag}", flush=True)
+        attempts.append(f"[{path_name}] 0 rows, {diag}")
+    raise DataError(f"{description}: no usable rows with either sitelinks path. "
+                    + " || ".join(attempts))
+
+
+def values_clause(var: str, qids: list[str]) -> str:
+    return f"VALUES ?{var} {{ " + " ".join(f"wd:{q}" for q in qids) + " }"
+
+
+def parse_rdf_year(text: str | None) -> int | None:
+    """RDF (astronomical) year -> historical year (no year 0)."""
+    m = re.match(r"^\s*([+-]?)(\d{1,})-", text or "") or re.match(r"^\s*([+-]?)(\d{1,})$", text or "")
+    if not m:
+        return None
+    year = int(m.group(2)) * (-1 if m.group(1) == "-" else 1)
+    return year if year > 0 else year - 1
+
+
+def add_exclusion(exclusions: dict, reason: str, entry: str) -> None:
+    exclusions.setdefault(reason, []).append(entry)
+
+
+def name_problem(label: str, *, year_category: bool) -> str | None:
+    if not label.strip():
+        return "No English label"
+    if PAREN_RE.search(label):
+        return "Name with parentheses"
+    if year_category and YEAR_IN_NAME_RE.search(label):
+        return "Name contains a year (would give the answer away)"
+    return None
+
+
+def rival_names(items: list[dict], min_sitelinks: int) -> dict[str, list[str]]:
+    """Same English name inside the fetched rows (no extra query): qid -> rival QIDs.
+
+    Both copies are excluded (Dune 1984 / 2021, The Office UK / US): neither is "the" one.
+    """
+    by_label: dict[str, list[dict]] = {}
+    for it in items:
+        by_label.setdefault(it["label"].strip().casefold(), []).append(it)
+    out = {}
+    for group in by_label.values():
+        strong = [it for it in group if it["sitelinks"] >= min_sitelinks]
+        if len(group) > 1 and len(strong) >= 2:
+            for it in group:
+                out[it["qid"]] = sorted(o["qid"] for o in group if o["qid"] != it["qid"])
+    return out
+
+
+def first_rule_match(texts: list[str], rules) -> tuple[str, str] | None:
+    for reason, pattern in rules:
+        for text in texts:
+            if text and re.search(pattern, text.casefold()):
+                return reason, text
+    return None
+
+
+def fmt_year(year: int) -> str:
+    return str(year) if year > 0 else f"{-year} BCE"
+
+
+# --------------------------------------------------------------------------
+# Films (one combined query: earliest exact release year + runtimes)
+# --------------------------------------------------------------------------
+FILMS_QUERY = f"""# group3a:films
+SELECT ?item ?label ?sitelinks ?prop ?first ?st ?amount ?unit ?rank WHERE {{
+  {{
+    SELECT DISTINCT ?item ?sitelinks WHERE {{
+      ?item wdt:P31 wd:{FILM_CLASS} .
+      ?item {SITELINKS_TOKEN} ?sitelinks .
+      FILTER(?sitelinks >= {FILM_ROW_MIN_SITELINKS})
+    }}
+  }}
+  ?item rdfs:label ?label .
+  FILTER(LANG(?label) = "en")
+  {{
+    {{
+      SELECT ?item (MIN(?t) AS ?first) WHERE {{
+        ?item wdt:P31 wd:{FILM_CLASS} .
+        ?item {SITELINKS_TOKEN} ?sl .
+        FILTER(?sl >= {FILM_ROW_MIN_SITELINKS})
+        ?item p:P577 ?pst .
+        ?pst wikibase:rank ?prank .
+        FILTER(?prank != wikibase:DeprecatedRank)
+        ?pst psv:P577 ?tv .
+        ?tv wikibase:timeValue ?t ;
+            wikibase:timePrecision ?prec .
+        FILTER(?prec >= {MIN_TIME_PRECISION})
+      }}
+      GROUP BY ?item
+    }}
+    BIND("P577" AS ?prop)
+  }}
+  UNION
+  {{
+    ?item p:P2047 ?st .
+    ?st wikibase:rank ?rank .
+    FILTER(?rank != wikibase:DeprecatedRank)
+    ?st psv:P2047 ?qv .
+    ?qv wikibase:quantityAmount ?amount ;
+        wikibase:quantityUnit ?unit .
+    BIND("P2047" AS ?prop)
+  }}
+}}"""
+
+DIRECTORS_QUERY = """# group3a:directors
+SELECT ?item ?dir ?dirLabel ?dirLinks WHERE {{
+  {values}
+  ?item wdt:P57 ?dir .
+  ?dir rdfs:label ?dirLabel .
+  FILTER(LANG(?dirLabel) = "en")
+  OPTIONAL {{ ?dir {sitelinks} ?dirLinks }}
+}}"""
+
+
+def collect_films(rows: list[dict]) -> dict[str, dict]:
+    films: dict[str, dict] = {}
+    for row in rows:
+        qid = qid_of(bval(row, "item"))
+        label = (bval(row, "label") or "").strip()
+        links = to_float(bval(row, "sitelinks"))
+        if not qid or not label or links is None:
+            continue
+        film = films.setdefault(qid, {"qid": qid, "label": label, "sitelinks": int(links),
+                                      "year": None, "runtimes": {}})
+        if bval(row, "prop") == "P577":
+            year = parse_rdf_year(bval(row, "first"))
+            if year is not None and (film["year"] is None or year < film["year"]):
+                film["year"] = year
+        elif bval(row, "prop") == "P2047" and bval(row, "st"):
+            factor = TIME_UNITS_TO_MIN.get(bval(row, "unit") or "")
+            amount = to_float(bval(row, "amount"))
+            if factor is not None and amount is not None:
+                film["runtimes"][bval(row, "st")] = (amount * factor,
+                                                     bval(row, "rank") == RANK_PREFERRED)
+    return films
+
+
+def resolve_runtime(runtimes: dict) -> tuple[int | None, str]:
+    """Runtime in minutes, or (None, reason). All non-deprecated values must agree within 10 min."""
+    if not runtimes:
+        return None, "No runtime (P2047) in a time unit"
+    values = [m for m, _ in runtimes.values()]
+    if max(values) - min(values) > RUNTIME_CONFLICT_MIN:
+        return None, f"Runtime conflict > {RUNTIME_CONFLICT_MIN} min (e.g. theatrical vs. extended cut)"
+    preferred = [m for m, pref in runtimes.values() if pref]
+    value = int(round(statistics.median(preferred or values)))
+    if not RUNTIME_MIN <= value <= RUNTIME_MAX:
+        return None, f"Runtime outside {RUNTIME_MIN}–{RUNTIME_MAX} min"
+    return value, ""
+
+
+class DirectorResolver:
+    """P57 directors for the top candidates only (cached, batched)."""
+
+    def __init__(self, store: RawStore):
+        self.store = store
+        self.cache: dict[str, list[tuple[int, str]]] = {}
+        self.batches = 0
+
+    def lookup(self, qids: list[str]) -> None:
+        todo = [q for q in dict.fromkeys(qids) if q not in self.cache]
+        for start in range(0, len(todo), QID_BATCH):
+            batch = todo[start:start + QID_BATCH]
+            self.batches += 1
+            n = self.batches
+            rows, _ = run_sparql(self.store, f"qlever-directors:{n}", f"qlever-directors-{n}.json",
+                                 f"QLever Wikidata SPARQL: film directors P57 (batch {n}, "
+                                 f"{len(batch)} films)",
+                                 DIRECTORS_QUERY.format(values=values_clause("item", batch),
+                                                        sitelinks=self.store.sitelinks_path))
+            found: dict[str, dict[str, tuple[int, str]]] = {q: {} for q in batch}
+            for row in rows:
+                qid, d = qid_of(bval(row, "item")), qid_of(bval(row, "dir"))
+                name = (bval(row, "dirLabel") or "").strip()
+                if qid in found and d and name:
+                    found[qid][d] = (int(to_float(bval(row, "dirLinks")) or 0), name)
+            for qid, dirs in found.items():
+                self.cache[qid] = sorted(dirs.values(), key=lambda x: (-x[0], x[1]))
+
+    def sub(self, qid: str) -> str | None:
+        names = [n for _, n in self.cache.get(qid, [])]
+        return director_sub(names)
+
+
+def director_sub(names: list[str]) -> str | None:
+    """'Christopher Nolan', 'Lana & Lilly Wachowski', 'Joel Coen & Ethan Coen' (max 2)."""
+    names = [n for n in names if n and not re.search(r"\d", n)]
+    if not names:
+        return None
+    if len(names) == 1:
+        return names[0]
+    a, b = names[0], names[1]
+    a_parts, b_parts = a.split(), b.split()
+    if len(a_parts) > 1 and len(b_parts) > 1 and a_parts[-1] == b_parts[-1]:
+        joined = f"{' '.join(a_parts[:-1])} & {' '.join(b_parts[:-1])} {a_parts[-1]}"
+    else:
+        joined = f"{a} & {b}"
+    return joined if len(joined) <= 34 else a
+
+
+def select_with_enrichment(ranked: list[dict], target: int, lookup, check) -> list[dict]:
+    """Top candidates only: enrichment is fetched for at most ENRICH_LIMIT of them."""
+    pool = ranked[:max(target, ENRICH_LIMIT)][:ENRICH_LIMIT]
+    lookup([c["qid"] for c in pool])
+    chosen = []
+    for c in pool:
+        out = check(c)
+        if out is not None:
+            chosen.append(out)
+        if len(chosen) == target:
+            break
+    return chosen
+
+
+def build_movies(store: RawStore, now_year: int) -> tuple[dict, dict]:
+    print("Fetching films (P577 earliest exact year, P2047 runtime) from QLever...", flush=True)
+    rows = run_sparql_sitelinks(store, "qlever-films", "qlever-films.json",
+                                "QLever Wikidata SPARQL: films (P577 earliest exact year, P2047)",
+                                FILMS_QUERY)
+    films = collect_films(rows)
+    rivals = rival_names(list(films.values()), FILM_ROW_MIN_SITELINKS)
+    directors = DirectorResolver(store)
+    max_year = min(MAX_YEAR, now_year)
+
+    def ranked_for(min_sitelinks: int, exclusions: dict, kind: str) -> list[dict]:
+        out = []
+        for film in sorted(films.values(), key=lambda f: (-f["sitelinks"], f["label"])):
+            if film["sitelinks"] < min_sitelinks:
+                continue
+            tag = film["label"]
+            problem = name_problem(tag, year_category=(kind == "year"))
+            if problem:
+                add_exclusion(exclusions, problem, tag)
+                continue
+            if film["qid"] in rivals:
+                add_exclusion(exclusions, f"Same name as another film with ≥ {FILM_ROW_MIN_SITELINKS} "
+                                          f"sitelinks (remake / ambiguous; both excluded)",
+                              f"{tag} ({film['qid']}; also {', '.join(rivals[film['qid']])})")
+                continue
+            if kind == "year":
+                if film["year"] is None:
+                    add_exclusion(exclusions, "No exact release year (P577, precision ≥ year)", tag)
+                    continue
+                if film["year"] > max_year:
+                    add_exclusion(exclusions, f"Release year after {max_year}", f"{tag} ({film['year']})")
+                    continue
+                out.append({**film, "value": film["year"]})
+            else:
+                value, reason = resolve_runtime(film["runtimes"])
+                if value is None:
+                    add_exclusion(exclusions, reason, tag)
+                    continue
+                out.append({**film, "value": value})
+        return out
+
+    def check_director(exclusions: dict):
+        def check(c: dict) -> dict | None:
+            sub = directors.sub(c["qid"])
+            if not sub:
+                add_exclusion(exclusions, "No director (P57) with an English name", c["label"])
+                return None
+            return {**c, "sub": sub}
+        return check
+
+    results = {}
+    for cid, kind, min_sl, target in (("movies-year", "year", MOVIE_YEAR_MIN_SITELINKS, MOVIE_YEAR_TARGET),
+                                      ("movies-runtime", "runtime", MOVIE_RUNTIME_MIN_SITELINKS,
+                                       MOVIE_RUNTIME_TARGET)):
+        exclusions: dict[str, list[str]] = {}
+        ranked = ranked_for(min_sl, exclusions, kind)
+        chosen = select_with_enrichment(ranked, target, directors.lookup, check_director(exclusions))
+        items = [{
+            "id": c["qid"],
+            "label": c["label"],
+            "sub": c["sub"],
+            "value": c["value"],
+            "display": fmt_year(c["value"]) if kind == "year" else f"{c['value']} min",
+            "sourceRef": f"Wikidata {c['qid']} {'P577' if kind == 'year' else 'P2047'}",
+        } for c in chosen]
+        results[cid] = {"items": items, "exclusions": exclusions,
+                        "stats": {"rows": len(rows), "films": len(films), "eligible": len(ranked),
+                                  "minSitelinks": min((c["sitelinks"] for c in chosen), default=0)}}
+    results["_directorBatches"] = directors.batches
+    return results, films
+
+
+# --------------------------------------------------------------------------
+# TV series (one combined query: P580 / P577 / P582 / P1113)
+# --------------------------------------------------------------------------
+def series_query() -> str:
+    classes = " ".join(f"wd:{q}" for q in SERIES_CLASSES)
+    return f"""# group3a:series
+SELECT ?item ?label ?sitelinks ?prop ?st ?t ?prec ?amount ?rank WHERE {{
+  {{
+    SELECT DISTINCT ?item ?sitelinks WHERE {{
+      VALUES ?cls {{ {classes} }}
+      ?item wdt:P31/wdt:P279* ?cls .
+      ?item {SITELINKS_TOKEN} ?sitelinks .
+      FILTER(?sitelinks >= {SERIES_ROW_MIN_SITELINKS})
+    }}
+  }}
+  ?item rdfs:label ?label .
+  FILTER(LANG(?label) = "en")
+  {{
+    {{ ?item p:P580 ?st . ?st psv:P580 ?tv . BIND("P580" AS ?prop)
+       ?tv wikibase:timeValue ?t ; wikibase:timePrecision ?prec . }}
+    UNION
+    {{ ?item p:P577 ?st . ?st psv:P577 ?tv . BIND("P577" AS ?prop)
+       ?tv wikibase:timeValue ?t ; wikibase:timePrecision ?prec . }}
+    UNION
+    {{ ?item p:P582 ?st . ?st psv:P582 ?tv . BIND("P582" AS ?prop)
+       ?tv wikibase:timeValue ?t ; wikibase:timePrecision ?prec . }}
+    UNION
+    {{ ?item p:P1113 ?st . ?st psv:P1113 ?qv . BIND("P1113" AS ?prop)
+       ?qv wikibase:quantityAmount ?amount . }}
+  }}
+  ?st wikibase:rank ?rank .
+  FILTER(?rank != wikibase:DeprecatedRank)
+}}"""
+
+
+SERIES_META_QUERY = """# group3a:series-meta
+SELECT ?item ?kind ?val ?valLabel ?iso WHERE {{
+  {values}
+  {{ ?item wdt:P31 ?val . BIND("P31" AS ?kind) }}
+  UNION
+  {{ ?item wdt:P136 ?val . BIND("P136" AS ?kind) }}
+  UNION
+  {{ ?item wdt:P495 ?val . BIND("P495" AS ?kind) OPTIONAL {{ ?val wdt:P298 ?iso }} }}
+  ?val rdfs:label ?valLabel .
+  FILTER(LANG(?valLabel) = "en")
+}}"""
+
+
+def collect_series(rows: list[dict]) -> dict[str, dict]:
+    series: dict[str, dict] = {}
+    for row in rows:
+        qid = qid_of(bval(row, "item"))
+        label = (bval(row, "label") or "").strip()
+        links = to_float(bval(row, "sitelinks"))
+        st, prop = bval(row, "st"), bval(row, "prop")
+        if not qid or not label or links is None or not st or not prop:
+            continue
+        item = series.setdefault(qid, {"qid": qid, "label": label, "sitelinks": int(links),
+                                       "statements": {}})
+        item["statements"][st] = {
+            "prop": prop,
+            "year": parse_rdf_year(bval(row, "t")),
+            "precision": int(to_float(bval(row, "prec")) or 0),
+            "amount": to_float(bval(row, "amount")),
+            "preferred": bval(row, "rank") == RANK_PREFERRED,
+        }
+    return series
+
+
+def exact_years(item: dict, prop: str) -> list[int]:
+    return sorted(s["year"] for s in item["statements"].values()
+                  if s["prop"] == prop and s["year"] is not None
+                  and s["precision"] >= MIN_TIME_PRECISION)
+
+
+def resolve_debut(item: dict) -> tuple[int | None, str]:
+    for prop in ("P580", "P577"):
+        years = exact_years(item, prop)
+        if years:
+            return years[0], prop
+    return None, "No exact debut year (P580 / P577, precision ≥ year)"
+
+
+def resolve_end(item: dict, max_year: int) -> tuple[int | None, str]:
+    """End year of a FINISHED series, or (None, reason)."""
+    ends = [s for s in item["statements"].values() if s["prop"] == "P582"]
+    if not ends:
+        return None, "Ongoing or no end date (P582)"
+    years = exact_years(item, "P582")
+    if not years:
+        return None, "End date (P582) not exact to the year"
+    end = years[-1]
+    if end > max_year:
+        return None, f"Ends after {max_year} (not finished)"
+    return end, ""
+
+
+def resolve_episodes(item: dict) -> tuple[int | None, str]:
+    stmts = [s for s in item["statements"].values() if s["prop"] == "P1113" and s["amount"] is not None]
+    if not stmts:
+        return None, "No episode count (P1113)"
+    values = [s["amount"] for s in stmts]
+    hi, lo = max(values), min(values)
+    if hi - lo > max(hi * EPISODES_CONFLICT_PCT / 100.0, EPISODES_CONFLICT_ABS):
+        return None, (f"Episode count conflict > max({EPISODES_CONFLICT_PCT:g}%, "
+                      f"{EPISODES_CONFLICT_ABS} episodes)")
+    preferred = [s["amount"] for s in stmts if s["preferred"]]
+    value = int(round(statistics.median(preferred or values)))
+    if not EPISODES_MIN <= value <= EPISODES_MAX:
+        return None, f"Episode count outside {EPISODES_MIN}–{EPISODES_MAX}"
+    return value, ""
+
+
+def fetch_rest_countries(store: RawStore) -> dict[str, str]:
+    """{ISO alpha-3: REST Countries short common name}."""
+    print("Fetching REST Countries v3.1 source file (GitLab)...", flush=True)
+    errors = []
+    for url in REST_COUNTRIES_URLS:
+        try:
+            _, data = http_fetch(url, label="REST Countries countriesV3.1.json")
+            parsed = json.loads(data.decode("utf-8"))
+        except FetchError as exc:
+            errors.append(str(exc))
+            continue
+        except ValueError:
+            errors.append(f"{url}: response is not valid JSON")
+            continue
+        if not isinstance(parsed, list) or len(parsed) < 150:
+            errors.append(f"{url}: unexpected structure")
+            continue
+        store.save("rest", "rest-countries-v3.1.json", url, data,
+                   "REST Countries v3.1 source file (official GitLab repository)")
+        names = {}
+        for c in parsed:
+            if isinstance(c, dict):
+                iso = str(c.get("cca3") or "").upper()
+                name = ((c.get("name") or {}).get("common") or "").strip()
+                if len(iso) == 3 and name:
+                    names[iso] = COUNTRY_SHORT_OVERRIDES.get(iso, name)
+        return names
+    raise FetchError("REST Countries could not be fetched: " + " | ".join(errors))
+
+
+class SeriesMetaResolver:
+    """P31 classes, P136 genres and P495 countries for the top candidates only."""
+
+    def __init__(self, store: RawStore, iso_to_name: dict[str, str]):
+        self.store = store
+        self.iso_to_name = iso_to_name
+        self.cache: dict[str, dict] = {}
+        self.batches = 0
+        self.unmapped = 0
+
+    def lookup(self, qids: list[str]) -> None:
+        todo = [q for q in dict.fromkeys(qids) if q not in self.cache]
+        for start in range(0, len(todo), QID_BATCH):
+            batch = todo[start:start + QID_BATCH]
+            self.batches += 1
+            n = self.batches
+            rows, _ = run_sparql(self.store, f"qlever-series-meta:{n}", f"qlever-series-meta-{n}.json",
+                                 f"QLever Wikidata SPARQL: series classes, genres, countries "
+                                 f"(P31, P136, P495; batch {n}, {len(batch)} series)",
+                                 SERIES_META_QUERY.format(values=values_clause("item", batch)))
+            found = {q: {"P31": set(), "P136": set(), "P495": set()} for q in batch}
+            for row in rows:
+                qid, kind = qid_of(bval(row, "item")), bval(row, "kind")
+                label = (bval(row, "valLabel") or "").strip()
+                if qid not in found or kind not in ("P31", "P136", "P495") or not label:
+                    continue
+                if kind == "P495":
+                    short = self.iso_to_name.get((bval(row, "iso") or "").upper())
+                    if not short:
+                        self.unmapped += 1
+                    found[qid]["P495"].add(short or label)
+                else:
+                    found[qid][kind].add(label)
+            for qid, meta in found.items():
+                self.cache[qid] = {k: sorted(v) for k, v in meta.items()}
+
+    def get(self, qid: str) -> dict:
+        return self.cache.get(qid, {"P31": [], "P136": [], "P495": []})
+
+
+def series_genre(meta: dict) -> str:
+    """Anime (class or genre) first, then the P136 genre, then a genre-like P31 class."""
+    rules = [(g, pat) for pat, g in GENRE_RULES]
+    texts = meta["P31"] + meta["P136"]
+    if first_rule_match(texts, rules[:1]):
+        return "Anime"
+    for source in (meta["P136"], meta["P31"]):
+        hit = first_rule_match(source, rules)
+        if hit:
+            return hit[0]
+    return GENRE_DEFAULT
+
+
+def series_sub(meta: dict) -> str:
+    """'Drama · USA', 'Anime · Japan' — short genre + short country (never 'Miniseries')."""
+    genre = series_genre(meta)
+    countries = meta["P495"]
+    if len(countries) == 2 and len(" / ".join(countries)) <= 24:
+        place = " / ".join(countries)
+    else:
+        place = countries[0] if countries else ""
+    return f"{genre} · {place}" if place else genre
+
+
+def build_series(store: RawStore, now_year: int, iso_to_name: dict[str, str]) -> dict:
+    print("Fetching TV series (P580 / P577 / P582 / P1113) from QLever...", flush=True)
+    rows = run_sparql_sitelinks(store, "qlever-series", "qlever-series.json",
+                                "QLever Wikidata SPARQL: TV series (P580, P577, P582, P1113)",
+                                series_query())
+    series = collect_series(rows)
+    rivals = rival_names(list(series.values()), SERIES_ROW_MIN_SITELINKS)
+    meta = SeriesMetaResolver(store, iso_to_name)
+    max_year = min(MAX_YEAR, now_year)
+
+    def ranked_for(min_sitelinks: int, exclusions: dict, kind: str) -> list[dict]:
+        out = []
+        for item in sorted(series.values(), key=lambda s: (-s["sitelinks"], s["label"])):
+            if item["sitelinks"] < min_sitelinks:
+                continue
+            tag = item["label"]
+            problem = name_problem(tag, year_category=True)
+            if problem:
+                add_exclusion(exclusions, problem, tag)
+                continue
+            if item["qid"] in rivals:
+                add_exclusion(exclusions, f"Same name as another series with ≥ {SERIES_ROW_MIN_SITELINKS} "
+                                          f"sitelinks (adaptation / ambiguous; both excluded)",
+                              f"{tag} ({item['qid']}; also {', '.join(rivals[item['qid']])})")
+                continue
+            if kind == "debut":
+                year, how = resolve_debut(item)
+                if year is None:
+                    add_exclusion(exclusions, how, tag)
+                    continue
+                if year > max_year:
+                    add_exclusion(exclusions, f"Debut after {max_year}", f"{tag} ({year})")
+                    continue
+                out.append({**item, "value": year, "prop": how})
+            else:
+                end, reason = resolve_end(item, max_year)
+                if end is None:
+                    add_exclusion(exclusions, reason, tag)
+                    continue
+                value, reason = resolve_episodes(item)
+                if value is None:
+                    add_exclusion(exclusions, reason, tag)
+                    continue
+                out.append({**item, "value": value, "prop": "P1113"})
+        return out
+
+    def check_for(exclusions: dict, rules):
+        def check(c: dict) -> dict | None:
+            m = meta.get(c["qid"])
+            hit = first_rule_match(m["P31"] + m["P136"], rules)
+            if hit:
+                add_exclusion(exclusions, hit[0], f"{c['label']} ({hit[1]})")
+                return None
+            return {**c, "sub": series_sub(m)}
+        return check
+
+    results = {}
+    for cid, kind, min_sl, target, rules in (
+            ("tv-series-debut", "debut", DEBUT_MIN_SITELINKS, DEBUT_TARGET, SERIES_DENY_RULES_COMMON),
+            ("tv-series-episodes", "episodes", EPISODES_MIN_SITELINKS, EPISODES_TARGET,
+             SERIES_DENY_RULES_EPISODES)):
+        exclusions: dict[str, list[str]] = {}
+        ranked = ranked_for(min_sl, exclusions, kind)
+        chosen = select_with_enrichment(ranked, target, meta.lookup, check_for(exclusions, rules))
+        items = [{
+            "id": c["qid"],
+            "label": c["label"],
+            "sub": c["sub"],
+            "value": c["value"],
+            "display": fmt_year(c["value"]) if kind == "debut" else f"{c['value']} episodes",
+            "sourceRef": f"Wikidata {c['qid']} {c['prop']}" + (" + P582" if kind == "episodes" else ""),
+        } for c in chosen]
+        results[cid] = {"items": items, "exclusions": exclusions,
+                        "stats": {"rows": len(rows), "series": len(series), "eligible": len(ranked),
+                                  "minSitelinks": min((c["sitelinks"] for c in chosen), default=0)}}
+    results["_metaBatches"] = meta.batches
+    results["_unmapped"] = meta.unmapped
+    return results
+
+
+# --------------------------------------------------------------------------
+# Category files and validation
+# --------------------------------------------------------------------------
+CATEGORY_SPECS = {
+    # id: (title, prompt, unit, asc label, desc label, range)
+    "movies-year": ("Movies: Release Year", "Sort these movies by release year.", "year",
+                    "Oldest → Newest", "Newest → Oldest", MOVIE_YEAR_RANGE),
+    "movies-runtime": ("Movies: Runtime", "Sort these movies by runtime.", "min",
+                       "Shortest → Longest", "Longest → Shortest", MOVIE_RUNTIME_RANGE),
+    "tv-series-debut": ("TV Series: Debut Year", "Sort these TV series by the year they first aired.",
+                        "year", "Oldest → Newest", "Newest → Oldest", DEBUT_RANGE),
+    "tv-series-episodes": ("TV Series: Total Episodes", "Sort these TV series by total episodes.",
+                           "episodes", "Fewest episodes → Most episodes",
+                           "Most episodes → Fewest episodes", EPISODES_RANGE),
+}
+YEAR_CATEGORIES = ("movies-year", "tv-series-debut")
+
+
+def make_category(cid: str, source_note: str, sources: list[dict], items: list[dict],
+                  generated_at: str) -> dict:
+    title, prompt, unit, asc_label, desc_label, _ = CATEGORY_SPECS[cid]
+    ordered = sorted(items, key=lambda x: (x["value"], x["label"]))
+    return {
+        "id": cid,
+        "group": GROUP,
+        "title": title,
+        "prompt": prompt,
+        "unit": unit,
+        "normalSort": "asc",
+        "directions": {"asc": asc_label, "desc": desc_label},
+        "drawRules": dict(DRAW_RULES[cid]),
+        "sourceNote": source_note,
+        "sources": sources,
+        "generatedAt": generated_at,
+        "generator": GENERATOR,
+        "itemCount": len(ordered),
+        "items": ordered,
+    }
+
+
+def _walk_empty(value, path: str, errors: list[str]) -> None:
+    if value is None:
+        errors.append(f"{path}: null")
+    elif isinstance(value, str):
+        if not value.strip():
+            errors.append(f"{path}: empty text")
+    elif isinstance(value, float):
+        if not math.isfinite(value):
+            errors.append(f"{path}: not a finite number")
+    elif isinstance(value, dict):
+        if not value:
+            errors.append(f"{path}: empty object")
+        for k, v in value.items():
+            _walk_empty(v, f"{path}.{k}", errors)
+    elif isinstance(value, list):
+        if not value:
+            errors.append(f"{path}: empty list")
+        for i, v in enumerate(value):
+            _walk_empty(v, f"{path}[{i}]", errors)
+
+
+def expected_display(cid: str, value: int) -> str:
+    if cid in YEAR_CATEGORIES:
+        return fmt_year(value)
+    return f"{value} min" if cid == "movies-runtime" else f"{value} episodes"
+
+
+def validate_category(cat: dict) -> list[str]:
+    errors: list[str] = []
+    cid = cat.get("id")
+    _walk_empty(cat, cid or "category", errors)
+    if cid not in CATEGORY_SPECS:
+        return errors + [f"unknown category id: {cid}"]
+    if cat.get("normalSort") != "asc":
+        errors.append("normalSort must be 'asc'")
+    if cat.get("drawRules") != DRAW_RULES[cid]:
+        errors.append("drawRules do not match the category specification")
+    items = cat.get("items") or []
+    lo, hi = CATEGORY_SPECS[cid][5]
+    if not lo <= len(items) <= hi:
+        errors.append(f"item count {len(items)} is outside {lo}-{hi}")
+    if cat.get("itemCount") != len(items):
+        errors.append("itemCount does not match items")
+    ids, labels = set(), set()
+    for i, item in enumerate(items):
+        for key in ("id", "label", "sub", "display", "sourceRef"):
+            if not isinstance(item.get(key), str) or not item[key].strip():
+                errors.append(f"items[{i}].{key}: missing or not text")
+        value = item.get("value")
+        if isinstance(value, bool) or not isinstance(value, int):
+            errors.append(f"items[{i}].value: must be a whole number")
+            continue
+        label, sub = str(item.get("label", "")), str(item.get("sub", ""))
+        if item.get("display") != expected_display(cid, value):
+            errors.append(f"items[{i}].display does not match the value")
+        if PAREN_RE.search(label):
+            errors.append(f"items[{i}].label contains parentheses: {label}")
+        if cid in YEAR_CATEGORIES:
+            if not 1800 <= value <= MAX_YEAR:
+                errors.append(f"items[{i}].value outside 1800..{MAX_YEAR}: {value}")
+            if YEAR_IN_NAME_RE.search(label):
+                errors.append(f"items[{i}].label contains a year: {label}")
+        if cid == "movies-runtime" and not RUNTIME_MIN <= value <= RUNTIME_MAX:
+            errors.append(f"items[{i}].value outside {RUNTIME_MIN}..{RUNTIME_MAX}: {value}")
+        if cid == "tv-series-episodes":
+            if not EPISODES_MIN <= value <= EPISODES_MAX:
+                errors.append(f"items[{i}].value outside {EPISODES_MIN}..{EPISODES_MAX}: {value}")
+            if "miniseries" in sub.casefold() or "mini-series" in sub.casefold():
+                errors.append(f"items[{i}].sub gives the episode count away: {sub}")
+        if re.search(r"\d", sub):
+            errors.append(f"items[{i}].sub contains digits (could give the value away): {sub}")
+        if item.get("id") in ids:
+            errors.append(f"items[{i}].id duplicated: {item.get('id')}")
+        ids.add(item.get("id"))
+        if label.casefold() in labels:
+            errors.append(f"items[{i}].label duplicated: {label}")
+        labels.add(label.casefold())
+    return errors
+
+
+# --------------------------------------------------------------------------
+# Report
+# --------------------------------------------------------------------------
+def md(text) -> str:
+    return str(text).replace("|", "\\|").replace("\n", " ")
+
+
+def item_table(items: list[dict], title: str) -> list[str]:
+    lines = [f"**{title}**", "", "| label | sub | display | sourceRef |", "|---|---|---|---|"]
+    for it in items:
+        lines.append(f"| {md(it['label'])} | {md(it['sub'])} | {md(it['display'])} | {md(it['sourceRef'])} |")
+    return lines + [""]
+
+
+def find_label(items: list[dict], name: str) -> dict | None:
+    return next((it for it in items if it["label"].casefold() == name.casefold()), None)
+
+
+def category_section(cat: dict, info: dict, rng: random.Random) -> list[str]:
+    items = cat["items"]
+    lo, hi = CATEGORY_SPECS[cat["id"]][5]
+    lines = [f"### {cat['id']} — {cat['title']}", "",
+             f"- Items: **{len(items)}** (allowed {lo}–{hi})",
+             f"- sourceNote: {cat['sourceNote']}",
+             f"- drawRules: `{json.dumps(cat['drawRules'])}`",
+             f"- normalSort: `{cat['normalSort']}` (asc: {cat['directions']['asc']}; "
+             f"desc: {cat['directions']['desc']})"]
+    lines += [f"- {n}" for n in info.get("notes", [])] + [""]
+    lines += ["**Key item check**", "", "| check | result | item |", "|---|---|---|"]
+    for name, found in info["checks"]:
+        lines.append(f"| {md(name)} | PASS | {md(found['label'])} — {md(found['sub'])} — {md(found['display'])} |"
+                     if found else f"| {md(name)} | FAIL | not in pool |")
+    lines += ["", "**Must-be-excluded check**", "", "| item | result |", "|---|---|"]
+    for name, found in info["absent"]:
+        lines.append(f"| {md(name)} | " + (f"FAIL — still in pool ({md(found['display'])})"
+                                            if found else "PASS — not in pool") + " |")
+    lines.append("")
+    if items:
+        by_value = sorted(items, key=lambda x: (x["value"], x["label"]))
+        lines += item_table(by_value[:3], "Lowest 3")
+        lines += item_table(list(reversed(by_value[-3:])), "Highest 3")
+        lines += item_table(rng.sample(items, min(6, len(items))), "Random 6 samples")
+    exclusions = info.get("exclusions") or {}
+    if exclusions:
+        lines += ["**Excluded during verification (not draw-rule related)**", ""]
+        for reason, names in sorted(exclusions.items()):
+            shown = ", ".join(names[:25]) + (f", … (+{len(names) - 25} more)" if len(names) > 25 else "")
+            lines.append(f"- {md(reason)}: {len(names)} — {md(shown)}")
+        lines.append("")
+    errors = info.get("errors") or []
+    if errors:
+        lines.append(f"**Null/broken record test: FAIL ({len(errors)} problems)**")
+        lines += [f"- {md(e)}" for e in errors[:30]]
+    else:
+        lines.append("**Null/broken record test: PASS — 0 null or broken records**")
+    return lines + [""]
+
+
+def write_report(path: Path, generated_at: str, store: RawStore, sections: list[tuple[dict, dict]],
+                 status: str, warnings: list[str], failure: str | None) -> None:
+    lines = ["# SixUp — Group 3A (Movies and TV Series) Verification Report", "",
+             f"- Status: **{status}**", f"- Generated (UTC): {generated_at}",
+             f"- Generator: {GENERATOR}",
+             "- Pool rule: no item is removed for small gaps or equal values; "
+             "the game engine applies `drawRules` when drawing cards.",
+             f"- Years: only Wikidata time precision ≥ 9 (exact year); nothing after {MAX_YEAR}.", ""]
+    if failure:
+        lines += ["## Failure", "", "```", failure.strip()[-3000:], "```", ""]
+    if warnings:
+        lines += ["## Warnings", ""] + [f"- {md(w)}" for w in warnings] + [""]
+    if sections:
+        lines += ["## Summary", "", "| category | items | allowed | drawRules | null/broken |",
+                  "|---|---|---|---|---|"]
+        for cat, info in sections:
+            lo, hi = CATEGORY_SPECS[cat["id"]][5]
+            result = "0 (PASS)" if not info.get("errors") else f"{len(info['errors'])} (FAIL)"
+            lines.append(f"| {cat['id']} | {len(cat['items'])} | {lo}–{hi} | "
+                         f"`{json.dumps(cat['drawRules'])}` | {result} |")
+        lines.append("")
+    lines += ["## Raw source digests (data/raw/ is not committed)", "",
+              "| source | retrieved (UTC) | bytes | SHA-256 |", "|---|---|---|---|"]
+    for rec in store.records.values():
+        lines.append(f"| {md(rec['name'])} | {rec['retrievedAt']} | {rec['bytes']:,} | `{rec['sha256']}` |")
+    if not store.records:
+        lines.append("| (no source was fetched) | – | – | – |")
+    lines.append("")
+    if store.sparql_log:
+        lines += ["## SPARQL attempts (QLever)", ""] + [f"- {md(e)}" for e in store.sparql_log] + [""]
+    if sections:
+        lines += ["## Categories", ""]
+        for cat, info in sections:
+            lines += category_section(cat, info, random.Random(f"{generated_at[:10]}-{cat['id']}"))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+
+
+# --------------------------------------------------------------------------
+# Main
+# --------------------------------------------------------------------------
+def build_all(store: RawStore, generated_at: str, warnings: list[str]) -> list[tuple[dict, dict]]:
+    day, now_year = generated_at[:10], int(generated_at[:4])
+    movies, _ = build_movies(store, now_year)
+    iso_to_name = fetch_rest_countries(store)
+    series = build_series(store, now_year, iso_to_name)
+
+    notes = {
+        "movies-year": (
+            f"Release year — Wikidata P577 (earliest publication date with an exact year, time "
+            f"precision ≥ 9) via QLever; director P57. Films (P31 = Q11424) with ≥ "
+            f"{MOVIE_YEAR_MIN_SITELINKS} sitelinks; names with a year, names in parentheses, "
+            f"same-named remakes (both copies) and years after {MAX_YEAR} excluded. Retrieved {day}.",
+            ["qlever-films", "qlever-directors"]),
+        "movies-runtime": (
+            f"Runtime in minutes — Wikidata P2047 via QLever (unit-converted); director P57. Films "
+            f"with ≥ {MOVIE_RUNTIME_MIN_SITELINKS} sitelinks and {RUNTIME_MIN}–{RUNTIME_MAX} min; "
+            f"films whose runtimes differ by more than {RUNTIME_CONFLICT_MIN} min (theatrical vs. "
+            f"extended cut) and same-named remakes excluded. Retrieved {day}.",
+            ["qlever-films", "qlever-directors"]),
+        "tv-series-debut": (
+            f"Debut year — Wikidata P580 (start time), else P577 (publication date), exact year "
+            f"only, via QLever; genre P136 and country of origin P495 (REST Countries short names). "
+            f"TV, animated and miniseries with ≥ {DEBUT_MIN_SITELINKS} sitelinks; news, talk, game, "
+            f"award and reality programmes, same-named adaptations (both copies) and years after "
+            f"{MAX_YEAR} excluded. Retrieved {day}.",
+            ["qlever-series", "qlever-series-meta", "rest"]),
+        "tv-series-episodes": (
+            f"Total episodes — Wikidata P1113 via QLever; finished series only (exact P582 end year "
+            f"≤ {MAX_YEAR}); ongoing series excluded. {EPISODES_MIN}–{EPISODES_MAX} episodes, ≥ "
+            f"{EPISODES_MIN_SITELINKS} sitelinks; episode counts must agree within "
+            f"max({EPISODES_CONFLICT_PCT:g}%, {EPISODES_CONFLICT_ABS}); talk, news, game, reality, "
+            f"soap opera and telenovela excluded; genre P136 and country P495. Retrieved {day}.",
+            ["qlever-series", "qlever-series-meta", "rest"]),
+    }
+    sections = []
+    for cid, result in (("movies-year", movies["movies-year"]),
+                        ("movies-runtime", movies["movies-runtime"]),
+                        ("tv-series-debut", series["tv-series-debut"]),
+                        ("tv-series-episodes", series["tv-series-episodes"])):
+        note, keys = notes[cid]
+        cat = make_category(cid, note, store.pick(*keys), result["items"], generated_at)
+        st = result["stats"]
+        checks = []
+        for name in REPORT_CHECKS[cid]:
+            found = find_label(cat["items"], name)
+            if not found:
+                warnings.append(f"{cid} check: '{name}' is not in the pool (see exclusions)")
+            checks.append((name, found))
+        absent = []
+        for name in REPORT_ABSENT_CHECKS[cid]:
+            found = find_label(cat["items"], name)
+            if found:
+                warnings.append(f"{cid} check: '{name}' must not be in the pool")
+            absent.append((name, found))
+        total = st.get("films", st.get("series"))
+        info = {"checks": checks, "absent": absent, "exclusions": result["exclusions"],
+                "notes": [f"Query rows: {st['rows']}; titles: {total}; eligible before enrichment: "
+                          f"{st['eligible']}; enrichment asked for the top ≤ {ENRICH_LIMIT} only; "
+                          f"lowest kept sitelinks: {st['minSitelinks']}"]}
+        info["errors"] = validate_category(cat)
+        sections.append((cat, info))
+    sections[0][1]["notes"].append(f"Director lookups: {movies['_directorBatches']} batch(es)")
+    sections[2][1]["notes"].append(f"Genre/country lookups: {series['_metaBatches']} batch(es); "
+                                   f"{series['_unmapped']} country entries without an ISO match "
+                                   f"kept the Wikidata label")
+    return sections
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--root", default=str(Path(__file__).resolve().parent.parent))
+    args = parser.parse_args(argv)
+    root = Path(args.root)
+    generated_at = utc_now_iso()
+    store = RawStore(root)
+    warnings: list[str] = []
+    report = root / "data" / "reports" / f"{GROUP}-report.md"
+    sections: list[tuple[dict, dict]] = []
+    try:
+        sections = build_all(store, generated_at, warnings)
+        failed = [cat["id"] for cat, info in sections if info["errors"]]
+        if failed:
+            raise DataError("Validation failed for: " + ", ".join(failed) + "; " + " | ".join(
+                f"{cat['id']}: {e}" for cat, info in sections for e in info["errors"][:5]))
+    except Exception:
+        failure = traceback.format_exc()
+        print(failure, file=sys.stderr, flush=True)
+        write_report(report, generated_at, store, sections, "FAILED — no category file was written",
+                     warnings, failure)
+        return 1
+    out_dir = root / "data" / "categories"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for cat, _ in sections:
+        (out_dir / f"{cat['id']}.json").write_text(
+            json.dumps(cat, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"Wrote data/categories/{cat['id']}.json ({cat['itemCount']} items)", flush=True)
+    status = "PASSED" if not warnings else "PASSED with warnings"
+    write_report(report, generated_at, store, sections, status, warnings, None)
+    print(f"Wrote data/reports/{GROUP}-report.md — {status}", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

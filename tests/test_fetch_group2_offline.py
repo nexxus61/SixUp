@@ -434,6 +434,7 @@ def build_fixtures() -> dict:
         14: ("Q79757", "barometer", 396, [("P575", 1643, 9)], ["measuring instrument"]),
         15: ("Q95015", "Testcola", 395, [("P575", 1886, 9)], ["soft drink", "brand"]),
         16: ("Q95016", "Testpox", 394, [("P575", 1980, 9)], ["infectious disease"]),
+        17: ("Q23702848", "Panama Papers", 393, [("P571", 2015, 11)], ["document leak", "scandal"]),
     }
     for i in range(180):
         if i in inv_specials:
@@ -777,7 +778,10 @@ class Group2OfflineTests(unittest.TestCase):
         self.assertTrue(all(it["value"] >= 1400 for it in self.category(cid)["items"]))
         labels = self.labels(cid)
         self.assertFalse({"Ancient Gizmo", "Wheel of Testing", "Future Gizmo", "Model 1900 Gadget",
-                          "COVID-19", "Bikini", "bikini", "Testcola", "Testpox"} & labels)
+                          "COVID-19", "Bikini", "bikini", "Testcola", "Testpox", "Panama Papers"} & labels)
+        self.assertIn("Not an invention or discovery: leak, scandal, journalism, dataset or archive: 1 — "
+                      "Panama Papers (document leak)", report)
+        self.assertIn("| Panama Papers | PASS — not in pool |", report)
         self.assertFalse({"penicillin", "telescope", "barometer"} & labels)
         self.assertIn("Not an invention or discovery: disease, virus or pandemic: 2 — COVID-19 (disease), "
                       "Testpox (infectious disease)", report)
@@ -866,6 +870,38 @@ class Group2OfflineTests(unittest.TestCase):
         self.assertIn("Printing press: Printing press (Q185091, 460 sitelinks) — P31: machine — dates: "
                       "P575 1440 (precision 8) — excluded — Date not exact to the year", report)
         self.assertTrue(any("# group2:trace" in c["query"] for c in fake.calls))
+
+    def test_invention_tie_break_prefers_p575_and_older_year(self):
+        key = self.g2.invention_rank_key
+        items = [{"label": "Newer gadget", "sitelinks": 80, "prop": "P575", "value": 1990},
+                 {"label": "Inception thing", "sitelinks": 80, "prop": "P571", "value": 1200},
+                 {"label": "Printing press", "sitelinks": 80, "prop": "P575", "value": 1439},
+                 {"label": "Famous thing", "sitelinks": 81, "prop": "P571", "value": 2000}]
+        self.assertEqual([it["label"] for it in sorted(items, key=key)],
+                         ["Famous thing", "Printing press", "Newer gadget", "Inception thing"])
+
+    def test_printing_press_wins_a_tie_at_the_cut_off(self):
+        # Move Printing press down so it ties with the first item below the cut-off for the
+        # last slot. By name alone "Gadget ..." would win; P575 + older year must win instead.
+        exit_code, _, _ = self.run_script("direct")
+        self.assertEqual(exit_code, 0)
+        kept = {it["id"] for it in self.category("inventions")["items"]}
+        rows = self.fixtures["invention_rows"]
+        links = {r["item"]["value"].rsplit("/", 1)[1]: int(r["sitelinks"]["value"]) for r in rows}
+        cut = min(links[q] for q in kept)
+        rival = next(r for r in rows if int(r["sitelinks"]["value"]) == cut - 1
+                     and r["label"]["value"].startswith("Gadget"))
+        rival_label = rival["label"]["value"]
+        rival["t"] = v(rdf_time(2000))                                    # newer than 1440
+        for row in rows:
+            if row["label"]["value"] == "Printing press":
+                row["sitelinks"] = v(cut - 1)
+        self.root = Path(tempfile.mkdtemp(prefix="sixup-g2-test-"))
+        exit_code, _, report = self.run_script("direct")
+        self.assertEqual(exit_code, 0, report)
+        labels = self.labels("inventions")
+        self.assertIn("Printing press", labels)
+        self.assertNotIn(rival_label, labels)
 
     def test_light_bulb_check_is_info_only(self):
         self.fixtures["invention_rows"] = [r for r in self.fixtures["invention_rows"]

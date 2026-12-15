@@ -80,7 +80,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SCRIPT_VERSION = "1.2.1"
+SCRIPT_VERSION = "1.2.2"
 GROUP = "group2"
 GENERATOR = f"scripts/fetch_group2_history_science.py v{SCRIPT_VERSION}"
 
@@ -396,6 +396,9 @@ INVENTION_DENY_RULES = (
     ("Policy or ideology", r"\bideology\b|\bpolicy\b|\bpolitical\b|\bsegregation\b|\bregime\b"),
     ("Archaeological find", r"\barchaeological\b|\bartifact\b|\bartefact\b|\bstele\b|\binscription\b"),
     ("Company or organisation", r"\bcompany\b|\benterprise\b|\borgani[sz]ation\b|\bmarketplace\b"),
+    ("Leak, scandal, journalism, dataset or archive",
+     r"\bleaks?\b|\bdocument leak\b|\bdata leak\b|\bscandal\b|\binvestigative journalism\b|"
+     r"\bjournalism\b|\bdata ?set\b|\barchives?\b|\bnews event\b"),
 )
 TECH_ROOT_CLASSES = (
     "Q39546",    # tool
@@ -1933,6 +1936,10 @@ SELECT ?item ?label ?sitelinks ?prop ?st ?t ?prec ?rank WHERE {{
 INVENTIONS_QUERY = inventions_query()
 
 
+def invention_rank_key(item: dict) -> tuple:
+    return (-item["sitelinks"], 0 if item["prop"] == "P575" else 1, item["value"], item["label"])
+
+
 def build_inventions(store: RawStore, now_year: int) -> tuple[list[dict], dict, dict]:
     print("Fetching inventions and discoveries (P575 / P571) from QLever...", flush=True)
     rows = run_sparql_sitelinks(store, "qlever-inventions", "qlever-inventions.json",
@@ -1941,6 +1948,9 @@ def build_inventions(store: RawStore, now_year: int) -> tuple[list[dict], dict, 
     exclusions: dict[str, list[str]] = {}
     eligible, used = build_year_items(rows, now_year, exclusions, prop_order=("P575", "P571"),
                                       min_year=INVENTION_MIN_YEAR)
+    # Deterministic tie-break at equal sitelinks: a direct invention/discovery date (P575)
+    # first, then the older year, then the name (Printing press, 80 sitelinks, 1439 P575).
+    eligible.sort(key=invention_rank_key)
     types = TypeResolver(store, "qlever-invention-types",
                          "QLever Wikidata SPARQL: invention classes (P31, P279)", include_subclass=True)
     defaulted = 0
@@ -2341,7 +2351,7 @@ REPORT_ABSENT_CHECKS = {
     "historical-events": ("Trojan War", "Gaza genocide",
                           "Attempted assassination of Donald Trump in Pennsylvania",
                           "Twelve-Day War", "Christchurch mosque shootings"),
-    "inventions": ("COVID-19", "Bikini"),
+    "inventions": ("COVID-19", "Bikini", "Panama Papers"),
 }
 
 
@@ -2543,7 +2553,9 @@ def build_all(root: Path, store: RawStore, generated_at: str, warnings: list[str
         "notes": [f"Rules: items with P575, a discoverer/inventor (P61), or a dated (P571) subclass "
                   f"of tool, machine or device; chemical elements, astronomical objects, taxa, "
                   f"places and people excluded; diseases, viruses, food, drink, clothing, natural "
-                  f"features, policies, archaeological finds and companies excluded; sitelinks ≥ "
+                  f"features, policies, archaeological finds, companies, leaks, scandals, journalism, "
+                  f"datasets and archives excluded; equal sitelinks: P575 first, then older year; "
+                  f"sitelinks ≥ "
                   f"{INVENTION_MIN_SITELINKS}; year ≥ {INVENTION_MIN_YEAR}",
                   f"Query rows: {in_stats['rows']}; eligible: {in_stats['eligible']}; lowest kept "
                   f"sitelinks: {in_stats['minSitelinks']}; property used: {props_text(in_stats['props'])}",
