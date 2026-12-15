@@ -23,6 +23,32 @@ Dates: Wikidata's RDF export (used by QLever) writes BCE years with
 astronomical numbering (XSD 1.1): year 0000 is 1 BCE and -0043 is 44 BCE. This
 script converts them to historical years, so 44 BCE is stored as -44.
 
+Data-trap rules added in v1.1 (see data/reports/group2-report.md of 2026-12-15):
+  * landmarks-height: heights are typed by their qualifiers (architectural /
+    unqualified / tip / statue / pedestal). A qualifier without an English label
+    is never read as "unqualified" any more (cause of the 453 m Empire State
+    Building value). A main height above the stated antenna/tip height is a
+    source conflict. Statues with several differing heights (statue vs.
+    pedestal) are excluded. Generic or shared names (e.g. "Olympiastadion")
+    are excluded.
+  * landmarks: only real structures stay (P31 must name a building, tower,
+    palace, temple, stadium, monument ...). Settlements, countries,
+    micronations, airports and spaceports are always excluded.
+  * landmarks-built: an official opening (P1619) more than 50 years after the
+    inception (P571) is treated as a later reopening (Notre-Dame 2024), so P571
+    is used; with several openings the earliest one is used.
+  * historical-events: the start year (P580) is used for multi-year events
+    that have both a start (P580) and an end (P582). Mythological events,
+    years before 776 BCE or after 2020, genocides, massacres and
+    assassination attempts, and names longer than 45 characters are excluded.
+  * inventions: diseases, viruses, food, drink, clothing, places and policies
+    are excluded; the query also covers dated subclasses of tool, machine and
+    device.
+  * Labels in these four categories start with a capital letter
+    ("penicillin" -> "Penicillin"; "iPhone" and "eBay" are kept as they are).
+  * Missing key items are traced live (classes, dates, exclusion reason) and
+    the trace is written to the report.
+
 Usage:
   python scripts/fetch_group2_history_science.py [--root PATH]
 """
@@ -47,7 +73,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SCRIPT_VERSION = "1.0.0"
+SCRIPT_VERSION = "1.1.0"
 GROUP = "group2"
 GENERATOR = f"scripts/fetch_group2_history_science.py v{SCRIPT_VERSION}"
 
@@ -88,9 +114,16 @@ LANDMARK_MIN_SITELINKS = 35
 LANDMARK_MIN_HEIGHT_M = 20
 LANDMARK_CONFLICT_PCT = 1.0              # height sources conflict when the spread is
 LANDMARK_CONFLICT_ABS_M = 2.0            # larger than max(1 % of height, 2 m)
+LANDMARK_REOPEN_GAP_YEARS = 50           # P1619 this much later than P571 = later reopening
+LANDMARK_NAME_SHARE_RATIO = 0.5          # same-named structure with >= 50 % of the sitelinks
+NAME_BATCH = 60                          # labels per name-ambiguity query
 
 EVENT_RANGE, EVENT_TARGET = (100, 130), 120
 EVENT_MIN_SITELINKS = 40
+EVENT_MIN_YEAR = -776                    # first Olympiad: earlier dates are legendary/unverifiable
+EVENT_MAX_YEAR = 2020                    # newer events are too fresh for a casual global game
+EVENT_MAX_LABEL_LEN = 45                 # longer names overflow small phone cards
+VETTING_LOOKAHEAD = 20                   # extra candidates fetched per vetting batch
 
 INVENTION_RANGE, INVENTION_TARGET = (80, 120), 100
 INVENTION_MIN_SITELINKS = 30
@@ -143,7 +176,53 @@ LANDMARK_EXCLUDED_CLASSES = (
     "Q12323",    # dam
 )
 
+# Landmark class check on the item's own P31 classes (English labels).
+# A class label counts as a "structure" when it names a kind of building or monument.
+STRUCTURE_CLASS_RE = re.compile(
+    r"\b(tower|skyscraper|high-rise|building|palace|castle|ch[aâ]teau|fortress|fort|"
+    r"fortification|citadel|kremlin|temple|church|cathedral|basilica|chapel|mosque|minaret|"
+    r"synagogue|monastery|abbey|priory|shrine|pagoda|stupa|gurdwara|mausoleum|tomb|pyramid|"
+    r"obelisk|statue|sculpture|colossus|monument|memorial|arch|gate|wall|stadium|arena|"
+    r"amphitheat\w*|theat(re|er)|opera house|concert hall|hall|lighthouse|campanile|column|"
+    r"fountain|canal|tunnel|ferris wheel|observation wheel|dome|residence|house|manor|villa|"
+    r"parliament|capitol|headquarters|hotel|station|observatory|megalith|henge|stone circle|"
+    r"structure|mast|spire)s?\b")
+# Always excluded, even when another P31 class is a structure (Sealand is also a sea fort).
+# Only class labels that do not themselves name a structure are matched ("city gate" is fine).
+LANDMARK_DENY_RULES = (
+    ("Settlement, country or micronation (P31)",
+     r"\b(city|town|village|hamlet|municipality|commune|settlement|metropolis|megacity|"
+     r"urban area|capital|sovereign state|country|city-state|micronation|enclave|province|"
+     r"region|district)\b"),
+    ("Airport or spaceport (P31)",
+     r"\b(airport|aerodrome|airfield|air base|heliport|spaceport|cosmodrome|launch site|"
+     r"launch complex|space cent(er|re))\b"),
+    ("Spacecraft (P31)", r"\b(space station|spacecraft|satellite|space probe|space telescope)\b"),
+)
+STATUE_CLASS_RE = re.compile(r"\b(statue|sculpture|colossus)\b")
+# A name without any place or proper noun ("Olympiastadion", "National Stadium").
+GENERIC_LANDMARK_NAME_RE = re.compile(
+    r"^(the\s+)?((olympic|national|central|grand|great|royal|old|new|main|city|state|"
+    r"municipal|people's)\s+)*(olympiastadion|olympiastadium|olympic stadium|stadium|"
+    r"stadion|stade|stadio|estadio|arena|tower|cathedral|mosque|church|palace|castle|museum|"
+    r"town hall|city hall|theatre|theater|opera house|station|airport|park|square|fort|"
+    r"fortress|temple|monument|memorial|bridge|gate|cemetery|market|library|university)$",
+    re.IGNORECASE)
+
+# Height statement kinds, read from the P518 / P1013 qualifier labels (first match wins).
+HEIGHT_KIND_RULES = (
+    ("statue", r"without (the )?(pedestal|base|plinth)|excluding (the )?(pedestal|base|plinth)"),
+    ("pedestal", r"pedestal|plinth|\bbase\b|foundation"),
+    ("statue", r"\bstatue\b|\bfigure\b|\bsculpture\b"),
+    ("tip", r"antenna|aerial|\btip\b|pinnacle|lightning|\bmast\b|highest point|total height|"
+            r"overall height"),
+    ("architectural", r"architectural|\broof\b|structural height|\bparapet\b"),
+    ("floor", r"floor|observation|\bdeck\b|occupied"),
+)
+UNLABELLED_QUALIFIER_RE = re.compile(r"^q\d+$")
+
 EVENT_ROOT_CLASSES = (
+    "Q1656682",   # event (broad; non-historical kinds are removed by EVENT_DENY_RULES)
     "Q13418847",  # historical event
     "Q198",       # war
     "Q350604",    # armed conflict
@@ -165,12 +244,30 @@ EVENT_ROOT_CLASSES = (
     "Q2133344",   # space mission
 )
 EVENT_EXCLUDED_CLASSES = (
-    "Q11514315",  # historical period
-    "Q6428674",   # era
-    "Q578",       # century
     "Q13406554",  # sports competition
     "Q40231",     # election
 )
+# Historical periods, eras and centuries are NOT removed in SPARQL any more: World War II
+# and the French Revolution are typed both as an event and as a period. An item is dropped
+# only when its P31 classes are periods and none of them is an event kind (see vet_event).
+PERIOD_CLASS_RE = re.compile(r"\b(historical period|period|era|age|century|centuries|decade|"
+                             r"millennium|epoch|dynasty)\b")
+# Checked on the item's P31 class labels, in order; the first match excludes the item.
+EVENT_DENY_RULES = (
+    ("Mythological or legendary event (P31)", r"\bmyth|\blegend|\bfiction|\bfolklore\b"),
+    ("Sensitive event (genocide, massacre or assassination attempt)",
+     r"\bgenocide\b|\bmassacre\b|\bassassination attempt\b|\battempted assassination\b"),
+    ("Not a historical event (sport, festival, ceremony, media, election ...)",
+     r"\bsport|\btournament\b|\bchampionship|\bolympi|\bgames\b|\bmatch\b|\bseason\b|"
+     r"\bleague\b|\bfestival\b|\bconcert\b|\baward|\bceremony\b|\bcontest\b|\bcompetition\b|"
+     r"\bpageant\b|\bexhibition\b|\bexpo\b|\bworld's fair\b|\bpremiere\b|\btelevision\b|"
+     r"\bepisode\b|\bfilm\b|\belection\b|\breferendum\b|\brecurring\b|\bannual\b|\bholiday\b|"
+     r"\bobservance\b|\bmusic\b|\bsong\b|\bparade\b|\bcarnival\b"),
+)
+# Checked on the event's own label (before any class lookup).
+SENSITIVE_EVENT_NAME_RE = re.compile(
+    r"\bgenocide\b|\bmassacre\b|\bassassination attempt\b|\battempted assassination\b",
+    re.IGNORECASE)
 
 # Short, plain-English `sub` labels. Matched (in order) against the item's
 # English label and the labels of its classes; the result never contains a
@@ -202,33 +299,85 @@ EVENT_TYPE_RULES = (
     (r"\bconference\b|\bsummit\b|\bcongress\b", "Conference"),
     (r"\bdeclaration\b|\bindependence\b", "Declaration"),
     (r"\bexpedition\b|\bvoyage\b|\bexploration\b", "Expedition"),
+    (r"\bcrisis\b", "Crisis"),
     (r"\bconflict\b", "Conflict"),
 )
 EVENT_TYPE_DEFAULT = "Historical Event"
 
+# Matched first against the English label, then against the P31/P279 class labels
+# (classify_item), so "electric guitar" is Music and "electric motor" is Electricity.
 INVENTION_FIELD_RULES = (
-    (r"\bmedic|\bdrug\b|\bvaccine|\bantibiotic|\bdisease\b|\bsurg|\bvitamin|\bhormone|"
-     r"\banesthe|\banaesthe|\bantisept|\binsulin\b|\bstethoscope\b|\bpharma", "Medicine"),
+    (r"\bmedic|\bdrug\b|\bvaccine|\bantibiotic|\bsurg|\bvitamin|\bhormone|\banesthe|"
+     r"\banaesthe|\bantisept|\binsulin\b|\bstethoscope\b|\bpharma|\bhomeopath|\btherap|"
+     r"\bx-ray|\bpasteuri", "Medicine"),
     (r"\bcomput|\bsoftware\b|\bprogramming\b|\binternet\b|\bweb\b|\balgorithm|"
-     r"\boperating system\b|\bmicroprocessor|\btransistor|\bintegrated circuit|\bemail\b", "Computing"),
+     r"\boperating system\b|\bmicroprocessor|\btransistor|\bintegrated circuit|\bemail\b|"
+     r"\bhtml\b|\bmarkup language|\bhypertext|\bprotocol\b|\bdata storage|\bhard disk|"
+     r"\bflash drive|\busb\b|\bcompact disc|\bbrowser\b|\bdigital\b", "Computing"),
     (r"\btelephone|\btelegraph|\bradio\b|\btelevision\b|\btelecommunication|\bcommunication|"
-     r"\bprinting\b|\bprinting press\b|\bpostal\b|\bmobile phone\b|\bsmartphone", "Communication"),
+     r"\bprinting\b|\bpostal\b|\bmobile phone\b|\bsmartphone|\bnewspaper|\bmorse code|"
+     r"\balphabet|\bwriting system|\bemoji|\bsign language", "Communication"),
+    (r"\bmusical instrument|\bpiano\b|\bguitar\b|\bsaxophone\b|\bviolin\b|\bsynthesi[sz]er",
+     "Music"),
+    (r"\bweapon|\bfirearm|\bgun\b|\brifle\b|\bpistol\b|\bcannon\b|\bexplosive|\bdynamite\b|"
+     r"\bbomb\b|\btank\b|\bmilitary vehicle|\barmou?red\b|\bguillotine\b|\bexecution\b",
+     "Weapons"),
+    (r"\btelescope|\bastronom|\bplanet\b|\bgalax|\bpulsar|\bbig bang\b|\bcosmolog|"
+     r"\bblack hole|\bquasar", "Astronomy"),
+    (r"\bspaceflight|\bspacecraft|\bartificial satellite|\bsatellite\b|\bspace probe|"
+     r"\bspace station", "Space"),
+    (r"\bbarometer|\bthermometer|\bmeasur|\bweighing scale|\bscale\b|\bclock\b|\bwatch\b|"
+     r"\bchronometer|\bruler\b|\bgauge\b|\bseismograph|\bcompass\b|\bmeter\b|\bunit of",
+     "Measurement"),
+    (r"\bmicroscope|\blens\b|\blenses\b|\boptic|\bglasses\b|\bspectacles\b|\bmirror\b|\blaser\b",
+     "Optics"),
+    (r"\bcamera\b|\bphotograph|\bfilm\b|\bcinema|\bphonograph|\bsound recording|\bgramophone",
+     "Media"),
+    (r"\brefrigerat|\bvacuum cleaner|\bsewing machine|\bmicrowave oven|\bwashing machine|"
+     r"\bdishwasher|\bhome appliance|\bhousehold|\bkitchen", "Household"),
+    (r"\bsteam engine|\binternal combustion|\bengine\b|\bturbine\b|\bgenerator\b|"
+     r"\bpower station\b|\bnuclear reactor\b|\bsolar cell|\bfuel\b|\benergy\b", "Energy"),
+    (r"\belectric|\bbattery\b|\blight bulb\b|\blamp\b|\bmotor\b|\binductor\b|\btransformer\b|"
+     r"\bdiode\b|\bcapacitor\b|\bresistor\b|\belectronic", "Electricity"),
     (r"\bvehicle|\baircraft\b|\baeroplane\b|\bairplane\b|\bautomobile\b|\bcar\b|\blocomotive|"
-     r"\bbicycle\b|\bengine\b|\brocket\b|\btransport|\bsteamship\b|\bhelicopter\b|\btrain\b", "Transport"),
-    (r"\bweapon|\bfirearm|\bgun\b|\bexplosive|\bdynamite\b|\bbomb\b", "Weapons"),
-    (r"\btelescope|\bastronom|\bplanet\b|\bgalax", "Astronomy"),
-    (r"\bcamera\b|\bphotograph|\bfilm\b|\bcinema|\bphonograph|\bsound recording|\bgramophone", "Media"),
-    (r"\bgene\b|\bgenetic|\bdna\b|\bprotein\b|\bcell\b|\bbiolog|\bfossil|\borganism|\bevolution\b", "Biology"),
-    (r"\bchemi|\bcompound\b|\bpolymer|\bplastic\b|\bmaterial\b|\balloy\b", "Chemistry"),
-    (r"\belectric|\bbattery\b|\blight bulb\b|\blamp\b|\bgenerator\b|\bmotor\b|\benergy\b|"
-     r"\bpower station\b|\bnuclear reactor\b", "Electricity"),
+     r"\bbicycle\b|\brocket\b|\btransport|\bsteamship\b|\bhelicopter\b|\btrain\b|\bairship\b|"
+     r"\bship\b|\bboat\b|\btraffic\b", "Transport"),
+    (r"\bgene\b|\bgenetic|\bdna\b|\bprotein\b|\bcell\b|\bbiolog|\bfossil|\borganism|"
+     r"\bevolution\b|\bnatural selection\b|\bblood\b", "Biology"),
+    (r"\bchemi|\bcompound\b|\bpolymer|\bplastic\b|\bmaterial\b|\balloy\b|\bsteel\b|\bmetal\b|"
+     r"\belectrolysis|\bperiodic table", "Chemistry"),
     (r"\bphysic|\bparticle\b|\bradiation\b|\belectromagnet|\bquantum\b|\brelativity\b|"
-     r"\bradioactiv|\belectron\b|\bneutron\b|\bproton\b", "Physics"),
+     r"\bradioactiv|\belectron\b|\bneutron\b|\bproton\b|\bphoton\b|\bboson\b|\bhadron\b|"
+     r"\bpositron\b|\bconstant\b|\bdoppler\b|\b\w+'s law\b|\blaw of\b", "Physics"),
     (r"\bmathemat|\btheorem\b|\bequation\b|\bcalculus\b|\blogarithm", "Mathematics"),
-    (r"\bmusical instrument|\bpiano\b|\bguitar\b|\bsaxophone\b", "Music"),
-    (r"\bsport|\bgame\b|\btoy\b", "Games and Sport"),
+    (r"\bsport|\bgame\b|\btoy\b|\bpuzzle\b|\bball\b|\bmartial art", "Games and Sport"),
 )
 INVENTION_FIELD_DEFAULT = "Technology"
+
+# Not inventions, technologies, tools or scientific discoveries. Checked on the label and
+# the P31/P279 class labels, in order; the first match excludes the item.
+INVENTION_DENY_RULES = (
+    ("Disease, virus or pandemic",
+     r"\bdisease\b|(?<!anti)virus\b|\bviral\b|\bpandemic\b|\bepidemic\b|\bsyndrome\b|"
+     r"\binfection\b|\binfectious\b|\bdisorder\b|\bpathogen|\bfever\b|\bhiv\b|\baids\b"),
+    ("Clothing or fashion",
+     r"\bclothing\b|\bgarment\b|\bswimsuit\b|\bswimwear\b|\bapparel\b|\bcostume\b|\bdress\b|"
+     r"\bunderwear\b|\bheadgear\b|\bfootwear\b|\bfashion\b"),
+    ("Food or drink",
+     r"\bfood\b(?! (preservation|processing|safety|science|technology))|\bdish\b|\bdrink\b|"
+     r"\bbeverage\b|\bcuisine\b|\bsnack\b|\bdessert\b|\bconfectionery\b|\bsalad\b|"
+     r"\bsandwich\b|\bsauce\b|\bcola\b"),
+    ("Place, natural feature or geologic period",
+     r"\bgeologic|\blandform\b|\batoll\b|\bisland\b|\breef\b"),
+    ("Policy or ideology", r"\bideology\b|\bpolicy\b|\bpolitical\b|\bsegregation\b|\bregime\b"),
+    ("Archaeological find", r"\barchaeological\b|\bartifact\b|\bartefact\b|\bstele\b|\binscription\b"),
+    ("Company or organisation", r"\bcompany\b|\benterprise\b|\borgani[sz]ation\b|\bmarketplace\b"),
+)
+TECH_ROOT_CLASSES = (
+    "Q39546",    # tool
+    "Q11019",    # machine
+    "Q1183543",  # device
+)
 
 PERIOD_NAME_RE = re.compile(r"\bcentury\b|\bcenturies\b|\bera\b|\bage of\b|\bperiod\b|\bdynasty\b",
                             re.IGNORECASE)
@@ -246,6 +395,7 @@ PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
 PREFIX wikibase: <http://wikiba.se/ontology#>
 PREFIX schema: <http://schema.org/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 """
 
 
@@ -346,6 +496,8 @@ class RawStore:
         self.raw_dir = raw_dir
         self.records: dict[str, dict] = {}
         self.sparql_log: list[str] = []
+        # Sitelinks path that last gave usable rows; reused by helper queries.
+        self.sitelinks_path = "wikibase:sitelinks"
 
     def save(self, key: str, filename: str, url: str, data: bytes, description: str,
              query: str | None = None) -> dict:
@@ -450,6 +602,7 @@ def run_sparql_sitelinks(store: RawStore, key: str, filename: str, description: 
         rows, diag = run_sparql(store, attempt_key, attempt_file,
                                 f"{description} [{path_name}]", query)
         if usable(rows):
+            store.sitelinks_path = path
             if i > 0:
                 store.sparql_log.append(f"{description}: primary path gave no usable rows; "
                                         f"{path_name} used")
@@ -600,6 +753,59 @@ def classify(text_parts: list[str], rules, default: str) -> str:
     return default
 
 
+def classify_item(label: str, type_labels: list[str], rules, default):
+    """Classifies by the item's own name first, then by its class labels."""
+    found = classify([label], rules, None)
+    return found if found is not None else classify(type_labels, rules, default)
+
+
+def first_rule_match(texts: list[str], rules) -> tuple[str, str] | None:
+    """(reason, matched text) for the first (reason, pattern) rule that matches any text."""
+    for reason, pattern in rules:
+        for text in texts:
+            if text and re.search(pattern, text.casefold()):
+                return reason, text
+    return None
+
+
+def capitalize_label(label: str) -> str:
+    """Upper-cases the first letter of a lower-case label.
+
+    'penicillin' -> 'Penicillin', 'atomic bombings of ...' -> 'Atomic bombings of ...'.
+    Names whose first word already has an inner capital ('iPhone', 'eBay', 'pH') are kept.
+    """
+    if not label or not label[0].islower():
+        return label
+    first_word = label.split()[0]
+    if any(ch.isupper() for ch in first_word[1:]):
+        return label
+    return label[0].upper() + label[1:]
+
+
+def sparql_en_literal(text: str) -> str:
+    return '"' + text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ") + '"@en'
+
+
+def select_vetted(ranked: list[dict], target: int, prepare, check) -> list[dict]:
+    """Walks the ranked list in batches until `target` items pass `check`.
+
+    prepare(batch) fetches whatever the checks need (classes, countries, names) for a
+    batch; check(item) returns the (possibly updated) item or None when it records an
+    exclusion. Items after the last one needed are neither chosen nor excluded.
+    """
+    chosen: list[dict] = []
+    i = 0
+    while len(chosen) < target and i < len(ranked):
+        batch = ranked[i:i + (target - len(chosen)) + VETTING_LOOKAHEAD]
+        i += len(batch)
+        prepare(batch)
+        for item in batch:
+            out = check(item)
+            if out is not None:
+                chosen.append(out)
+    return chosen[:target]
+
+
 # --------------------------------------------------------------------------
 # Shared: statements with a time value (precision and rank aware)
 # --------------------------------------------------------------------------
@@ -662,13 +868,18 @@ def resolve_year(statements: list[dict], prop_order: tuple[str, ...]) -> tuple[i
 
 
 def check_year_item(item: dict, year: int, now_year: int, exclusions: dict,
-                    min_year: int | None = None) -> bool:
+                    min_year: int | None = None, max_year: int | None = None,
+                    min_reason: str | None = None, max_reason: str | None = None) -> bool:
     label = item["label"]
     if year > now_year:
         add_exclusion(exclusions, "Date in the future", f"{label} ({year})")
         return False
     if min_year is not None and year < min_year:
-        add_exclusion(exclusions, f"Before {min_year} (ancient or undatable)", f"{label} ({fmt_year(year)})")
+        add_exclusion(exclusions, min_reason or f"Before {min_year} (ancient or undatable)",
+                      f"{label} ({fmt_year(year)})")
+        return False
+    if max_year is not None and year > max_year:
+        add_exclusion(exclusions, max_reason or f"After {max_year}", f"{label} ({fmt_year(year)})")
         return False
     return True
 
@@ -705,6 +916,45 @@ GROUP BY ?item"""
         if qid:
             out.setdefault(qid, []).extend(types)
     return out
+
+
+class TypeResolver:
+    """Cached, batched English labels of each item's classes (P31, optionally P279)."""
+
+    def __init__(self, store: RawStore, key: str, description: str, include_subclass: bool = False):
+        self.store, self.key, self.description = store, key, description
+        self.include_subclass = include_subclass
+        self.cache: dict[str, list[str]] = {}
+        self.batches = 0
+
+    def lookup(self, qids: list[str]) -> None:
+        todo = [q for q in dict.fromkeys(qids) if q and q not in self.cache]
+        link = ("{ ?item wdt:P31 ?type } UNION { ?item wdt:P279 ?type }"
+                if self.include_subclass else "?item wdt:P31 ?type .")
+        for start in range(0, len(todo), QID_BATCH):
+            batch = todo[start:start + QID_BATCH]
+            self.batches += 1
+            n = self.batches
+            query = f"""# group2:types:{self.key}
+SELECT ?item (GROUP_CONCAT(DISTINCT ?typeLabel; SEPARATOR="|") AS ?types) WHERE {{
+  {values_clause("item", batch)}
+  {link}
+  ?type rdfs:label ?typeLabel .
+  FILTER(LANG(?typeLabel) = "en")
+}}
+GROUP BY ?item"""
+            rows, _ = run_sparql(self.store, f"{self.key}:{n}", f"{self.key}-{n}.json",
+                                 f"{self.description} (batch {n}, {len(batch)} items)", query)
+            for row in rows:
+                qid = qid_of(bval(row, "item"))
+                types = [t.strip() for t in (bval(row, "types") or "").split("|") if t.strip()]
+                if qid in batch:
+                    self.cache.setdefault(qid, []).extend(types)
+        for qid in todo:
+            self.cache.setdefault(qid, [])
+
+    def get(self, qid: str) -> list[str]:
+        return self.cache.get(qid, [])
 
 
 # --------------------------------------------------------------------------
@@ -1007,8 +1257,10 @@ def landmark_subquery(min_sitelinks: int) -> str:
   OPTIONAL {{ ?item wdt:P5817 ?use . ?use rdfs:label ?useLabel . FILTER(LANG(?useLabel) = "en") }}"""
 
 
+# ?qual is selected as well as its label: a qualifier without an English label must never
+# make a statement look unqualified (that is how a stray 453 m value won for one building).
 LANDMARK_HEIGHT_QUERY = f"""# group2:landmarks-height
-SELECT ?item ?label ?sitelinks ?useLabel ?st ?amount ?unit ?rank ?qualLabel ?pit WHERE {{
+SELECT ?item ?label ?sitelinks ?useLabel ?st ?amount ?unit ?rank ?qual ?qualLabel ?pit WHERE {{
 {landmark_subquery(LANDMARK_MIN_SITELINKS)}
   ?item p:P2048 ?st .
   ?st wikibase:rank ?rank .
@@ -1039,39 +1291,81 @@ SELECT ?item ?label ?sitelinks ?useLabel ?prop ?st ?t ?prec ?rank WHERE {{
 }}"""
 
 
-def resolve_height_m(statements: list[dict]) -> tuple[float | None, str]:
-    """Main height of a structure. Returns (metres, note) or (None, exclusion reason).
+def height_kind(quals: set[str]) -> str:
+    """Kind of a height statement from its qualifier labels.
 
-    1. Main set: statements without a P518/P1013 qualifier; if there are none,
-       statements qualified as "architectural" height; otherwise all.
+    unqualified / architectural / tip / statue / pedestal / floor / other (a labelled
+    qualifier of unknown meaning) / unlabelled (only a qualifier QID, no English label).
+    """
+    if not quals:
+        return "unqualified"
+    labelled = sorted(q for q in quals if not UNLABELLED_QUALIFIER_RE.match(q))
+    if not labelled:
+        return "unlabelled"
+    text = " | ".join(labelled)
+    for kind, pattern in HEIGHT_KIND_RULES:
+        if re.search(pattern, text):
+            return kind
+    return "other"
+
+
+def height_limit(value: float) -> float:
+    return max(value * LANDMARK_CONFLICT_PCT / 100.0, LANDMARK_CONFLICT_ABS_M)
+
+
+def resolve_height_m(statements: list[dict]) -> tuple[float | None, str]:
+    """Main height of a structure. Returns (metres, basis) or (None, exclusion reason).
+
+    1. Main set, by qualifier kind: architectural height (the CTBUH standard) first,
+       else unqualified values, else other labelled qualifiers, else tip/antenna heights.
+       Statue, pedestal, floor and unlabelled-qualifier values are never the main height.
     2. If statements carry a P585 point in time, only the latest ones are kept
        (heights that changed over time are history, not conflicts).
     3. Preferred rank wins over normal rank (Wikidata's own choice).
     4. The remaining values must agree within max(1 %, 2 m).
+    5. The main height may not be above a stated tip/antenna height (inconsistent sources).
     """
     if not statements:
         return None, "No height in a length unit"
-    main = [s for s in statements if not s["quals"]]
-    note = "unqualified"
-    if not main:
-        main = [s for s in statements if any("architectural" in q for q in s["quals"])]
-        note = "architectural"
-    if not main:
-        main = list(statements)
-        note = "qualified"
+    for s in statements:
+        s.setdefault("kind", height_kind(s["quals"]))
+    by_kind: dict[str, list[dict]] = {}
+    for s in statements:
+        by_kind.setdefault(s["kind"], []).append(s)
+    for kind in ("architectural", "unqualified", "other", "tip"):
+        if by_kind.get(kind):
+            main, basis = by_kind[kind], kind
+            break
+    else:
+        return None, "No main height (only statue, pedestal, floor or unlabelled values)"
     dated = [s for s in main if s["pit"]]
     if dated:
         latest = max(s["pit"] for s in dated)
         main = [s for s in dated if s["pit"] == latest]
-        note += ", latest point in time"
+        basis += ", latest point in time"
     candidates = [s for s in main if s["preferred"]] or main
     values = [s["m"] for s in candidates]
     hi, lo = max(values), min(values)
-    limit = max(hi * LANDMARK_CONFLICT_PCT / 100.0, LANDMARK_CONFLICT_ABS_M)
-    if hi - lo > limit:
+    if hi - lo > height_limit(hi):
         return None, (f"Height source conflict > max({LANDMARK_CONFLICT_PCT:g}%, "
                       f"{LANDMARK_CONFLICT_ABS_M:g} m)")
-    return statistics.median(values), note
+    value = statistics.median(values)
+    tips = [s["m"] for s in by_kind.get("tip", [])]
+    if not basis.startswith("tip") and tips and value > max(tips) + height_limit(max(tips)):
+        return None, "Height above the stated tip/antenna height (inconsistent sources)"
+    return value, basis
+
+
+def height_trace(statements: list[dict], result: str) -> str:
+    """One line listing every height statement and the choice made (for the report)."""
+    parts = []
+    for s in sorted(statements, key=lambda x: x["m"]):
+        quals = ", ".join(sorted(s["quals"])) or "no qualifier"
+        extra = " preferred" if s["preferred"] else ""
+        if s["pit"]:
+            extra += f" @{s['pit'][0]}"
+        parts.append(f"{s['m']:,.1f} m [{s.get('kind', height_kind(s['quals']))}: {quals}]{extra}")
+    return "; ".join(parts) + f" → {result}"
 
 
 LANDMARK_COUNTRY_QUERY = """# group2:landmark-countries
@@ -1156,25 +1450,119 @@ class CountryResolver:
         for qid, names in found.items():
             self.cache[qid] = sorted(names)
 
-    def attach(self, ranked: list[dict], target: int, exclusions: dict) -> list[dict]:
-        """Adds `sub` (country names) to the best-ranked items until `target` are found."""
-        chosen: list[dict] = []
-        i = 0
-        while len(chosen) < target and i < len(ranked):
-            need = target - len(chosen)
-            batch = ranked[i:i + need + 20]
-            i += len(batch)
-            self.lookup([c["qid"] for c in batch])
-            for c in batch:
-                names = self.cache.get(c["qid"]) or []
-                if not names:
-                    add_exclusion(exclusions, "No current country (P17)", c["label"])
-                    continue
-                chosen.append({**c, "sub": " / ".join(names)})
-        return chosen[:target]
+
+LANDMARK_NAMES_QUERY = """# group2:landmark-names
+SELECT DISTINCT ?name ?other ?sitelinks WHERE {{
+  VALUES ?name {{ {names} }}
+  {{ ?other rdfs:label ?name }} UNION {{ ?other skos:altLabel ?name }}
+  ?other {sitelinks} ?sitelinks .
+  FILTER(?sitelinks >= {min_sitelinks})
+  VALUES ?root {{ {roots} }}
+  ?other wdt:P31/wdt:P279* ?root .
+}}"""
 
 
-def build_landmark_heights(store: RawStore, countries: CountryResolver) -> tuple[list[dict], dict, dict]:
+class NameResolver:
+    """Finds other well-known structures with the same English name (label or alias)."""
+
+    def __init__(self, store: RawStore):
+        self.store = store
+        self.cache: dict[str, list[tuple[str, int]]] = {}
+        self.batches = 0
+
+    def lookup(self, labels: list[str]) -> None:
+        todo = [lb for lb in dict.fromkeys(labels) if lb and lb not in self.cache]
+        roots = " ".join(f"wd:{q}" for q in LANDMARK_ROOT_CLASSES)
+        for start in range(0, len(todo), NAME_BATCH):
+            batch = todo[start:start + NAME_BATCH]
+            self.batches += 1
+            n = self.batches
+            query = LANDMARK_NAMES_QUERY.format(
+                names=" ".join(sparql_en_literal(lb) for lb in batch),
+                sitelinks=self.store.sitelinks_path, min_sitelinks=LANDMARK_MIN_SITELINKS,
+                roots=roots)
+            rows, _ = run_sparql(self.store, f"qlever-landmark-names:{n}",
+                                 f"qlever-landmark-names-{n}.json",
+                                 f"QLever Wikidata SPARQL: same-named structures (batch {n}, "
+                                 f"{len(batch)} names)", query)
+            found: dict[str, dict[str, int]] = {lb: {} for lb in batch}
+            for row in rows:
+                name = bval(row, "name")
+                other = qid_of(bval(row, "other"))
+                links = to_float(bval(row, "sitelinks"))
+                if name in found and other and links is not None:
+                    found[name][other] = max(found[name].get(other, 0), int(links))
+            for lb, others in found.items():
+                self.cache[lb] = sorted(others.items())
+
+    def rivals(self, item: dict) -> list[tuple[str, int]]:
+        floor = max(LANDMARK_MIN_SITELINKS, item["sitelinks"] * LANDMARK_NAME_SHARE_RATIO)
+        return [(q, n) for q, n in self.cache.get(item["label"], [])
+                if q != item["qid"] and n >= floor]
+
+
+def landmark_class_problem(types: list[str]) -> str | None:
+    """Exclusion reason when the P31 classes do not describe a real structure."""
+    if not types:
+        return "No class (P31) found"
+    folded = [t.casefold() for t in types]
+    non_structure = [t for t in folded if not STRUCTURE_CLASS_RE.search(t)]
+    hit = first_rule_match(non_structure, LANDMARK_DENY_RULES)
+    if hit:
+        return f"{hit[0]}"
+    if len(non_structure) == len(folded):
+        return "Not a building or monument (P31 names no structure)"
+    return None
+
+
+class LandmarkVetter:
+    """Class, name, statue and country checks for the best-ranked landmark candidates."""
+
+    def __init__(self, store: RawStore, countries: CountryResolver):
+        self.countries = countries
+        self.types = TypeResolver(store, "qlever-landmark-types",
+                                  "QLever Wikidata SPARQL: landmark classes (P31)")
+        self.names = NameResolver(store)
+
+    def prepare(self, batch: list[dict]) -> None:
+        qids = [c["qid"] for c in batch]
+        self.types.lookup(qids)
+        self.names.lookup([c["label"] for c in batch])
+        self.countries.lookup(qids)
+
+    def check(self, c: dict, exclusions: dict, *, heights: bool = False) -> dict | None:
+        label = c["label"]
+        types = self.types.get(c["qid"])
+        problem = landmark_class_problem(types)
+        if problem:
+            add_exclusion(exclusions, problem, f"{label} ({', '.join(types) or 'none'})")
+            return None
+        if GENERIC_LANDMARK_NAME_RE.match(label.strip()):
+            add_exclusion(exclusions, "Generic name without a place (ambiguous)", label)
+            return None
+        rivals = self.names.rivals(c)
+        if rivals:
+            add_exclusion(exclusions, "Ambiguous name (another well-known structure has the same name)",
+                          f"{label} (also {', '.join(q for q, _ in rivals[:3])})")
+            return None
+        if heights:
+            is_statue = c.get("statueSignal") or any(STATUE_CLASS_RE.search(t.casefold()) for t in types)
+            values = c.get("allHeights") or []
+            if is_statue and values and max(values) - min(values) > height_limit(max(values)):
+                add_exclusion(exclusions, "Statue height ambiguous (statue vs. pedestal)",
+                              f"{label} ({', '.join(f'{v:g} m' for v in sorted(set(values)))})")
+                return None
+        names = self.countries.cache.get(c["qid"]) or []
+        if not names:
+            add_exclusion(exclusions, "No current country (P17)", label)
+            return None
+        return {**c, "label": capitalize_label(label), "sub": " / ".join(names)}
+
+
+HEIGHT_TRACE_NAMES = ("Empire State Building", "Statue of Liberty", "Eiffel Tower")
+
+
+def build_landmark_heights(store: RawStore, vetter: LandmarkVetter) -> tuple[list[dict], dict, dict]:
     print("Fetching landmark heights (P2048) from QLever...", flush=True)
     rows = run_sparql_sitelinks(store, "qlever-landmarks-height", "qlever-landmarks-height.json",
                                 "QLever Wikidata SPARQL: landmark heights (P2048)", LANDMARK_HEIGHT_QUERY)
@@ -1197,14 +1585,16 @@ def build_landmark_heights(store: RawStore, countries: CountryResolver) -> tuple
             "quals": set(),
             "pit": None,
         })
-        if bval(row, "qualLabel"):
-            rec["quals"].add(bval(row, "qualLabel").casefold())
+        qual_text = bval(row, "qualLabel") or (qid_of(bval(row, "qual")) if bval(row, "qual") else None)
+        if qual_text:
+            rec["quals"].add(qual_text.casefold())
         pit = parse_rdf_date(bval(row, "pit"))
         if pit and (rec["pit"] is None or pit > rec["pit"]):
             rec["pit"] = pit
 
     exclusions: dict[str, list[str]] = {}
     notes: dict[str, int] = {}
+    traces: dict[str, str] = {}
     eligible = []
     for item in items.values():
         tag = item["label"]
@@ -1218,8 +1608,11 @@ def build_landmark_heights(store: RawStore, countries: CountryResolver) -> tuple
             factor = LENGTH_UNITS_TO_M.get(s["unit"])
             if s["amount"] is None or factor is None:
                 continue
-            stmts.append({**s, "m": s["amount"] * factor})
+            stmts.append({**s, "m": s["amount"] * factor, "kind": height_kind(s["quals"])})
         height, note = resolve_height_m(stmts)
+        if tag in HEIGHT_TRACE_NAMES:
+            traces[tag] = height_trace(stmts, f"{height:,.1f} m ({note})" if height is not None
+                                       else f"excluded: {note}")
         if height is None:
             add_exclusion(exclusions, note, tag)
             continue
@@ -1228,11 +1621,13 @@ def build_landmark_heights(store: RawStore, countries: CountryResolver) -> tuple
             add_exclusion(exclusions, f"Lower than {LANDMARK_MIN_HEIGHT_M} m", f"{tag} ({metres} m)")
             continue
         notes[note] = notes.get(note, 0) + 1
-        eligible.append({**item, "value": metres})
+        eligible.append({**item, "value": metres, "allHeights": [s["m"] for s in stmts],
+                         "statueSignal": any(s["kind"] in ("statue", "pedestal") for s in stmts)})
 
     eligible.sort(key=lambda x: (-x["sitelinks"], x["label"]))
     eligible = dedupe_by_label(eligible, exclusions)
-    chosen = countries.attach(eligible, LANDMARK_HEIGHT_TARGET, exclusions)
+    chosen = select_vetted(eligible, LANDMARK_HEIGHT_TARGET, vetter.prepare,
+                           lambda c: vetter.check(c, exclusions, heights=True))
     out = [{
         "id": c["qid"],
         "label": c["label"],
@@ -1241,16 +1636,56 @@ def build_landmark_heights(store: RawStore, countries: CountryResolver) -> tuple
         "display": f"{c['value']:,} m",
         "sourceRef": f"Wikidata {c['qid']} P2048",
     } for c in chosen]
-    stats = {"rows": len(rows), "eligible": len(eligible), "notes": notes,
+    stats = {"rows": len(rows), "eligible": len(eligible), "notes": notes, "traces": traces,
+             "rowQids": set(items),
              "minSitelinks": min((c["sitelinks"] for c in chosen), default=0)}
     return out, exclusions, stats
 
 
-def build_year_items(rows: list[dict], prop_order: tuple[str, ...], now_year: int,
-                     exclusions: dict, *, min_year: int | None = None,
+def resolve_built_year(statements: list[dict]) -> tuple[int | None, str, str]:
+    """Year completed. Returns (year, property, note) or (None, exclusion reason, "").
+
+    * Several exact official openings (P1619): the earliest one (first opening).
+    * One exact P1619 more than 50 years after the inception (P571): the opening is a
+      later reopening (Notre-Dame de Paris 2024 after the 2019 fire), so P571 is used.
+    * Otherwise P1619, else P571 (preferred rank, exact year and agreement as usual).
+    """
+    openings = sorted({y for s in statements if s["prop"] == "P1619"
+                       and s["precision"] is not None and s["precision"] >= MIN_TIME_PRECISION
+                       and (y := parse_rdf_year(s["time"])) is not None})
+    inception_years = [y for s in statements if s["prop"] == "P571"
+                       and (y := parse_rdf_year(s["time"])) is not None]
+    if len(openings) > 1:
+        return openings[0], "P1619", "earliest of several openings"
+    if openings:
+        first = openings[0]
+        if inception_years and first - min(inception_years) > LANDMARK_REOPEN_GAP_YEARS:
+            year, how = resolve_year(statements, ("P571",))
+            if year is None:
+                return None, ("Opening date is a later reopening and the inception (P571) "
+                              "has no usable exact year"), ""
+            return year, "P571", f"P1619 is > {LANDMARK_REOPEN_GAP_YEARS} years later (reopening)"
+        return first, "P1619", ""
+    year, how = resolve_year(statements, ("P1619", "P571"))
+    return (year, how, "") if year is not None else (None, how, "")
+
+
+def build_year_items(rows: list[dict], now_year: int, exclusions: dict, *,
+                     prop_order: tuple[str, ...] = (), resolver=None,
+                     min_year: int | None = None, max_year: int | None = None,
+                     min_reason: str | None = None, max_reason: str | None = None,
+                     max_label_len: int | None = None, sensitive_names: bool = False,
                      check_unfinished: bool = False, check_period: bool = False
                      ) -> tuple[list[dict], dict[str, int]]:
-    """Shared filtering for the year categories (landmarks-built, events, inventions)."""
+    """Shared filtering for the year categories (landmarks-built, events, inventions).
+
+    `resolver(statements)` returns (year, property, note) or (None, reason, "");
+    by default the properties in `prop_order` are tried in order.
+    """
+    if resolver is None:
+        def resolver(statements):
+            year, how = resolve_year(statements, prop_order)
+            return year, how, ""
     items = collect_time_statements(rows)
     eligible = []
     used_props: dict[str, int] = {}
@@ -1258,34 +1693,43 @@ def build_year_items(rows: list[dict], prop_order: tuple[str, ...], now_year: in
         tag = item["label"]
         if not check_name(tag, exclusions, year_category=True):
             continue
+        if max_label_len is not None and len(tag) > max_label_len:
+            add_exclusion(exclusions, f"Name longer than {max_label_len} characters", tag)
+            continue
         if check_period and PERIOD_NAME_RE.search(tag):
             add_exclusion(exclusions, "Long period or era (not a single event)", tag)
+            continue
+        if sensitive_names and SENSITIVE_EVENT_NAME_RE.search(tag):
+            add_exclusion(exclusions, "Sensitive event (genocide, massacre or assassination attempt)", tag)
             continue
         if check_unfinished and any(UNFINISHED_RE.search(u) for u in item["uses"]):
             add_exclusion(exclusions, "Not completed (state of use P5817)", tag)
             continue
-        year, how = resolve_year(list(item["statements"].values()), prop_order)
+        year, how, note = resolver(list(item["statements"].values()))
         if year is None:
             add_exclusion(exclusions, how, tag)
             continue
-        if not check_year_item(item, year, now_year, exclusions, min_year):
+        if not check_year_item(item, year, now_year, exclusions, min_year, max_year,
+                               min_reason, max_reason):
             continue
-        used_props[how] = used_props.get(how, 0) + 1
+        key = f"{how} ({note})" if note else how
+        used_props[key] = used_props.get(key, 0) + 1
         eligible.append({**item, "value": year, "prop": how})
     eligible.sort(key=lambda x: (-x["sitelinks"], x["label"]))
     return dedupe_by_label(eligible, exclusions), used_props
 
 
-def build_landmark_built(store: RawStore, countries: CountryResolver, now_year: int
+def build_landmark_built(store: RawStore, vetter: LandmarkVetter, now_year: int
                          ) -> tuple[list[dict], dict, dict]:
     print("Fetching landmark completion years (P1619 / P571) from QLever...", flush=True)
     rows = run_sparql_sitelinks(store, "qlever-landmarks-built", "qlever-landmarks-built.json",
                                 "QLever Wikidata SPARQL: landmark opening / inception dates (P1619, P571)",
                                 LANDMARK_BUILT_QUERY)
     exclusions: dict[str, list[str]] = {}
-    eligible, used = build_year_items(rows, ("P1619", "P571"), now_year, exclusions,
+    eligible, used = build_year_items(rows, now_year, exclusions, resolver=resolve_built_year,
                                       check_unfinished=True)
-    chosen = countries.attach(eligible, LANDMARK_BUILT_TARGET, exclusions)
+    chosen = select_vetted(eligible, LANDMARK_BUILT_TARGET, vetter.prepare,
+                           lambda c: vetter.check(c, exclusions))
     out = [{
         "id": c["qid"],
         "label": c["label"],
@@ -1295,16 +1739,17 @@ def build_landmark_built(store: RawStore, countries: CountryResolver, now_year: 
         "sourceRef": f"Wikidata {c['qid']} {c['prop']}",
     } for c in chosen]
     stats = {"rows": len(rows), "eligible": len(eligible), "props": used,
+             "rowQids": {qid_of(bval(r, "item")) for r in rows},
              "minSitelinks": min((c["sitelinks"] for c in chosen), default=0)}
     return out, exclusions, stats
 
 
 # --------------------------------------------------------------------------
-# 5) Historical events (P585 / P580, P619 for spaceflights)
+# 5) Historical events (P580 for multi-year events, else P585 / P580, P619 for spaceflights)
 # --------------------------------------------------------------------------
 def events_query() -> str:
     roots = " ".join(f"wd:{q}" for q in EVENT_ROOT_CLASSES)
-    periods = " ".join(f"wd:{q}" for q in EVENT_EXCLUDED_CLASSES)
+    excluded = " ".join(f"wd:{q}" for q in EVENT_EXCLUDED_CLASSES)
     return f"""# group2:events
 SELECT ?item ?label ?sitelinks ?prop ?st ?t ?prec ?rank WHERE {{
   {{
@@ -1315,13 +1760,15 @@ SELECT ?item ?label ?sitelinks ?prop ?st ?t ?prec ?rank WHERE {{
       FILTER(?sitelinks >= {EVENT_MIN_SITELINKS})
     }}
   }}
-  MINUS {{ VALUES ?period {{ {periods} }} ?item wdt:P31/wdt:P279* ?period . }}
+  MINUS {{ VALUES ?bad {{ {excluded} }} ?item wdt:P31/wdt:P279* ?bad . }}
   ?item rdfs:label ?label .
   FILTER(LANG(?label) = "en")
   {{
     {{ ?item p:P585 ?st . ?st psv:P585 ?tv . BIND("P585" AS ?prop) }}
     UNION
     {{ ?item p:P580 ?st . ?st psv:P580 ?tv . BIND("P580" AS ?prop) }}
+    UNION
+    {{ ?item p:P582 ?st . ?st psv:P582 ?tv . BIND("P582" AS ?prop) }}
     UNION
     {{ ?item p:P619 ?st . ?st psv:P619 ?tv . BIND("P619" AS ?prop) }}
   }}
@@ -1332,32 +1779,70 @@ SELECT ?item ?label ?sitelinks ?prop ?st ?t ?prec ?rank WHERE {{
 }}"""
 
 
+def resolve_event_year(statements: list[dict]) -> tuple[int | None, str, str]:
+    """Event year. A multi-year event (start P580 and end P582) uses its START year, even
+    when it also has a point in time (Vietnam War: 1955, not 1975). Other events use
+    P585, then P580, then P619 (launch date of spaceflights)."""
+    props = {s["prop"] for s in statements}
+    multi_year = "P580" in props and "P582" in props
+    order = ("P580", "P585", "P619") if multi_year else ("P585", "P580", "P619")
+    year, how = resolve_year(statements, order)
+    if year is None:
+        return None, how, ""
+    return year, how, "start of multi-year event" if multi_year and how == "P580" else ""
+
+
+def event_class_problem(types: list[str]) -> str | None:
+    folded = [t.casefold() for t in types]
+    hit = first_rule_match(folded, EVENT_DENY_RULES)
+    if hit:
+        return hit[0]
+    periods = [t for t in folded if PERIOD_CLASS_RE.search(t)]
+    if periods and all(classify([t], EVENT_TYPE_RULES, None) is None for t in folded):
+        return "Historical period, not a single event (P31)"
+    return None
+
+
 def build_events(store: RawStore, now_year: int) -> tuple[list[dict], dict, dict]:
-    print("Fetching historical events (P585 / P580) from QLever...", flush=True)
+    print("Fetching historical events (P580 / P582 / P585 / P619) from QLever...", flush=True)
     rows = run_sparql_sitelinks(store, "qlever-events", "qlever-events.json",
-                                "QLever Wikidata SPARQL: historical events (P585, P580, P619)",
+                                "QLever Wikidata SPARQL: historical events (P585, P580, P582, P619)",
                                 events_query())
     exclusions: dict[str, list[str]] = {}
-    eligible, used = build_year_items(rows, ("P585", "P580", "P619"), now_year, exclusions,
-                                      check_period=True)
-    chosen = eligible[:EVENT_TARGET]
-    types = fetch_type_labels(store, "qlever-event-types",
-                              "QLever Wikidata SPARQL: event classes (P31)",
-                              [c["qid"] for c in chosen]) if chosen else {}
-    out = []
+    eligible, used = build_year_items(
+        rows, now_year, exclusions, resolver=resolve_event_year, check_period=True,
+        min_year=EVENT_MIN_YEAR, max_year=EVENT_MAX_YEAR,
+        min_reason=f"Before {fmt_year(EVENT_MIN_YEAR)} (legendary or unverifiable date)",
+        max_reason=f"After {EVENT_MAX_YEAR} (too recent for the pool)",
+        max_label_len=EVENT_MAX_LABEL_LEN, sensitive_names=True)
+    types = TypeResolver(store, "qlever-event-types", "QLever Wikidata SPARQL: event classes (P31)")
     defaulted = 0
-    for c in chosen:
-        sub = classify([c["label"]] + types.get(c["qid"], []), EVENT_TYPE_RULES, EVENT_TYPE_DEFAULT)
+
+    def check(c: dict) -> dict | None:
+        nonlocal defaulted
+        classes = types.get(c["qid"])
+        problem = event_class_problem(classes)
+        if problem:
+            add_exclusion(exclusions, problem, f"{c['label']} ({', '.join(classes) or 'none'})")
+            return None
+        sub = classify_item(c["label"], classes, EVENT_TYPE_RULES, EVENT_TYPE_DEFAULT)
         defaulted += sub == EVENT_TYPE_DEFAULT
-        out.append({
-            "id": c["qid"],
-            "label": c["label"],
-            "sub": sub,
-            "value": c["value"],
-            "display": fmt_year(c["value"]),
-            "sourceRef": f"Wikidata {c['qid']} {c['prop']}",
-        })
+        return {**c, "label": capitalize_label(c["label"]), "sub": sub}
+
+    chosen = select_vetted(eligible, EVENT_TARGET,
+                           lambda batch: types.lookup([c["qid"] for c in batch]), check)
+    out = [{
+        "id": c["qid"],
+        "label": c["label"],
+        "sub": c["sub"],
+        "value": c["value"],
+        "display": fmt_year(c["value"]),
+        "sourceRef": f"Wikidata {c['qid']} {c['prop']}",
+    } for c in chosen]
     stats = {"rows": len(rows), "eligible": len(eligible), "props": used, "defaulted": defaulted,
+             "rowQids": {qid_of(bval(r, "item")) for r in rows},
+             "multiYear": sum(1 for c in chosen if c["prop"] == "P580"
+                              and any(s["prop"] == "P582" for s in c["statements"].values())),
              "minSitelinks": min((c["sitelinks"] for c in chosen), default=0)}
     return out, exclusions, stats
 
@@ -1365,11 +1850,17 @@ def build_events(store: RawStore, now_year: int) -> tuple[list[dict], dict, dict
 # --------------------------------------------------------------------------
 # 6) Inventions and discoveries (P575, or P571)
 # --------------------------------------------------------------------------
-INVENTIONS_QUERY = f"""# group2:inventions
+def inventions_query() -> str:
+    tech = " ".join(f"wd:{q}" for q in TECH_ROOT_CLASSES)
+    return f"""# group2:inventions
 SELECT ?item ?label ?sitelinks ?prop ?st ?t ?prec ?rank WHERE {{
   {{
     SELECT DISTINCT ?item ?sitelinks WHERE {{
-      {{ ?item wdt:P575 ?discovered }} UNION {{ ?item wdt:P61 ?inventor }}
+      {{ ?item wdt:P575 ?discovered }}
+      UNION
+      {{ ?item wdt:P61 ?inventor }}
+      UNION
+      {{ VALUES ?tech {{ {tech} }} ?item wdt:P279+ ?tech . ?item wdt:P571 ?inception }}
       ?item {SITELINKS_TOKEN} ?sitelinks .
       FILTER(?sitelinks >= {INVENTION_MIN_SITELINKS})
     }}
@@ -1395,35 +1886,144 @@ SELECT ?item ?label ?sitelinks ?prop ?st ?t ?prec ?rank WHERE {{
 }}"""
 
 
+INVENTIONS_QUERY = inventions_query()
+
+
 def build_inventions(store: RawStore, now_year: int) -> tuple[list[dict], dict, dict]:
     print("Fetching inventions and discoveries (P575 / P571) from QLever...", flush=True)
     rows = run_sparql_sitelinks(store, "qlever-inventions", "qlever-inventions.json",
                                 "QLever Wikidata SPARQL: inventions and discoveries (P575, P571)",
                                 INVENTIONS_QUERY)
     exclusions: dict[str, list[str]] = {}
-    eligible, used = build_year_items(rows, ("P575", "P571"), now_year, exclusions,
+    eligible, used = build_year_items(rows, now_year, exclusions, prop_order=("P575", "P571"),
                                       min_year=INVENTION_MIN_YEAR)
-    chosen = eligible[:INVENTION_TARGET]
-    types = fetch_type_labels(store, "qlever-invention-types",
-                              "QLever Wikidata SPARQL: invention classes (P31, P279)",
-                              [c["qid"] for c in chosen], include_subclass=True) if chosen else {}
-    out = []
+    types = TypeResolver(store, "qlever-invention-types",
+                         "QLever Wikidata SPARQL: invention classes (P31, P279)", include_subclass=True)
     defaulted = 0
-    for c in chosen:
-        sub = classify([c["label"]] + types.get(c["qid"], []), INVENTION_FIELD_RULES,
-                       INVENTION_FIELD_DEFAULT)
+
+    def check(c: dict) -> dict | None:
+        nonlocal defaulted
+        classes = types.get(c["qid"])
+        hit = first_rule_match([c["label"]] + classes, INVENTION_DENY_RULES)
+        if hit:
+            add_exclusion(exclusions, f"Not an invention or discovery: {hit[0].lower()}",
+                          f"{c['label']} ({hit[1]})")
+            return None
+        sub = classify_item(c["label"], classes, INVENTION_FIELD_RULES, INVENTION_FIELD_DEFAULT)
         defaulted += sub == INVENTION_FIELD_DEFAULT
-        out.append({
-            "id": c["qid"],
-            "label": c["label"],
-            "sub": sub,
-            "value": c["value"],
-            "display": fmt_year(c["value"]),
-            "sourceRef": f"Wikidata {c['qid']} {c['prop']}",
-        })
+        return {**c, "label": capitalize_label(c["label"]), "sub": sub}
+
+    chosen = select_vetted(eligible, INVENTION_TARGET,
+                           lambda batch: types.lookup([c["qid"] for c in batch]), check)
+    out = [{
+        "id": c["qid"],
+        "label": c["label"],
+        "sub": c["sub"],
+        "value": c["value"],
+        "display": fmt_year(c["value"]),
+        "sourceRef": f"Wikidata {c['qid']} {c['prop']}",
+    } for c in chosen]
     stats = {"rows": len(rows), "eligible": len(eligible), "props": used, "defaulted": defaulted,
+             "rowQids": {qid_of(bval(r, "item")) for r in rows},
              "minSitelinks": min((c["sitelinks"] for c in chosen), default=0)}
     return out, exclusions, stats
+
+
+# --------------------------------------------------------------------------
+# Missing key items: live trace (diagnostic only, never fatal)
+# --------------------------------------------------------------------------
+TRACE_QUERY = """# group2:trace
+SELECT ?name ?item ?sitelinks ?prop ?t ?prec ?rank WHERE {{
+  VALUES ?name {{ {names} }}
+  ?item rdfs:label ?name .
+  ?item {sitelinks} ?sitelinks .
+  FILTER(?sitelinks >= 20)
+  OPTIONAL {{
+    {{
+      {{ ?item p:P585 ?st . ?st psv:P585 ?tv . BIND("P585" AS ?prop) }}
+      UNION {{ ?item p:P580 ?st . ?st psv:P580 ?tv . BIND("P580" AS ?prop) }}
+      UNION {{ ?item p:P582 ?st . ?st psv:P582 ?tv . BIND("P582" AS ?prop) }}
+      UNION {{ ?item p:P619 ?st . ?st psv:P619 ?tv . BIND("P619" AS ?prop) }}
+      UNION {{ ?item p:P575 ?st . ?st psv:P575 ?tv . BIND("P575" AS ?prop) }}
+      UNION {{ ?item p:P571 ?st . ?st psv:P571 ?tv . BIND("P571" AS ?prop) }}
+      UNION {{ ?item p:P1619 ?st . ?st psv:P1619 ?tv . BIND("P1619" AS ?prop) }}
+    }}
+    ?st wikibase:rank ?rank .
+    ?tv wikibase:timeValue ?t ;
+        wikibase:timePrecision ?prec .
+  }}
+}}"""
+
+
+def name_variants(names: tuple[str, ...]) -> list[str]:
+    out = []
+    for name in names:
+        for variant in (name, name[:1].lower() + name[1:], name[:1].upper() + name[1:]):
+            if variant not in out:
+                out.append(variant)
+    return out
+
+
+def exclusion_reason_for(label: str, exclusions: dict) -> str | None:
+    for reason, entries in exclusions.items():
+        for entry in entries:
+            if entry == label or entry.startswith(label + " ("):
+                return reason
+    return None
+
+
+def trace_missing(store: RawStore, cid: str, missing: list[tuple[str, tuple[str, ...]]],
+                  exclusions: dict, row_qids: set[str]) -> list[str]:
+    """Explains, from live data, why key items are not in the pool."""
+    if not missing:
+        return []
+    names = []
+    for _, variants in missing:
+        names.extend(v for v in name_variants(variants) if v not in names)
+    try:
+        rows, _ = run_sparql(store, f"qlever-trace-{cid}", f"qlever-trace-{cid}.json",
+                             f"QLever Wikidata SPARQL: missing key item trace ({cid})",
+                             TRACE_QUERY.format(names=" ".join(sparql_en_literal(n) for n in names),
+                                                sitelinks=store.sitelinks_path))
+        found: dict[str, dict] = {}
+        for row in rows:
+            qid = qid_of(bval(row, "item"))
+            if not qid:
+                continue
+            rec = found.setdefault(qid, {"name": bval(row, "name") or "", "dates": set(),
+                                         "sitelinks": int(to_float(bval(row, "sitelinks")) or 0)})
+            prop, year = bval(row, "prop"), parse_rdf_year(bval(row, "t"))
+            if prop and year is not None:
+                rec["dates"].add((prop, year, to_int(bval(row, "prec")) or 0))
+        types = TypeResolver(store, f"qlever-trace-types-{cid}",
+                             f"QLever Wikidata SPARQL: missing key item classes ({cid})")
+        types.lookup(list(found))
+    except Exception as exc:  # diagnostics must never break the build
+        return [f"Trace failed: {exc}"]
+
+    lines = []
+    for display, variants in missing:
+        wanted = {v.casefold() for v in name_variants(variants)}
+        hits = sorted(((q, r) for q, r in found.items() if r["name"].casefold() in wanted),
+                      key=lambda x: -x[1]["sitelinks"])
+        if not hits:
+            lines.append(f"{display}: no Wikidata item with this English label and ≥ 20 sitelinks")
+            continue
+        for qid, rec in hits[:2]:
+            dates = ", ".join(f"{p} {fmt_year(y)} (precision {pr})"
+                              for p, y, pr in sorted(rec["dates"])) or "no date statements"
+            classes = ", ".join(types.get(qid)) or "none"
+            reason = exclusion_reason_for(rec["name"], exclusions)
+            if reason:
+                verdict = f"excluded — {reason}"
+            elif qid in row_qids:
+                verdict = "returned by the category query but not selected (ranked below the target)"
+            else:
+                verdict = ("not returned by the category query (its classes or date properties "
+                           "are outside the query)")
+            lines.append(f"{display}: {rec['name']} ({qid}, {rec['sitelinks']} sitelinks) — "
+                         f"P31: {classes} — dates: {dates} — {verdict}")
+    return lines
 
 
 # --------------------------------------------------------------------------
@@ -1475,6 +2075,7 @@ def _walk_empty(value, path: str, errors: list[str]) -> None:
 
 YEAR_CATEGORIES = ("landmarks-built", "historical-events", "inventions")
 INTEGER_CATEGORIES = YEAR_CATEGORIES + ("chemical-elements", "landmarks-height")
+CAPITALIZED_CATEGORIES = ("landmarks-height", "landmarks-built", "historical-events", "inventions")
 
 
 def validate_category(cat: dict, count_range: tuple[int, int]) -> list[str]:
@@ -1510,6 +2111,14 @@ def validate_category(cat: dict, count_range: tuple[int, int]) -> list[str]:
             errors.append(f"items[{i}].sub contains digits (could give the value away): {item.get('sub')}")
         if has_parentheses(str(item.get("label", ""))):
             errors.append(f"items[{i}].label contains parentheses: {item.get('label')}")
+        label = str(item.get("label", ""))
+        if cat.get("id") in CAPITALIZED_CATEGORIES and label != capitalize_label(label):
+            errors.append(f"items[{i}].label does not start with a capital letter: {label}")
+        if cat.get("id") == "historical-events":
+            if len(label) > EVENT_MAX_LABEL_LEN:
+                errors.append(f"items[{i}].label longer than {EVENT_MAX_LABEL_LEN} characters: {label}")
+            if not EVENT_MIN_YEAR <= value <= EVENT_MAX_YEAR:
+                errors.append(f"items[{i}].value outside {EVENT_MIN_YEAR}..{EVENT_MAX_YEAR}: {value}")
         if item.get("id") in ids:
             errors.append(f"items[{i}].id duplicated: {item.get('id')}")
         ids.add(item.get("id"))
@@ -1559,6 +2168,24 @@ def category_section(cat: dict, info: dict, rng: random.Random) -> list[str]:
             else:
                 lines.append(f"| {md(name)} | FAIL | not in pool |")
         lines.append("")
+
+    absent = info.get("absentChecks") or []
+    if absent:
+        lines += ["**Must-be-excluded check**", "", "| item | result |", "|---|---|"]
+        for name, found in absent:
+            lines.append(f"| {md(name)} | " + (f"FAIL — still in pool ({md(found['display'])})"
+                                                if found else "PASS — not in pool") + " |")
+        lines.append("")
+
+    traces = info.get("traces") or []
+    if traces:
+        lines += ["**Height statements of key landmarks** (height choice; class, name and statue "
+                  "checks come after it)", ""] + [f"- {md(t)}" for t in traces] + [""]
+
+    missing = info.get("missingTrace") or []
+    if missing:
+        lines += ["**Missing key item trace (live Wikidata via QLever)**", ""]
+        lines += [f"- {md(t)}" for t in missing] + [""]
 
     if items:
         lines += item_table(by_value[:3], "Lowest 3")
@@ -1639,22 +2266,34 @@ REPORT_CHECKS = {
     "solar-system-bodies": (("Sun", ("Sun",)), ("Earth", ("Earth",)), ("Jupiter", ("Jupiter",)),
                             ("Moon", ("Moon",)), ("Titan", ("Titan",)), ("Pluto", ("Pluto",))),
     "landmarks-height": (("Eiffel Tower", ("Eiffel Tower",)), ("Burj Khalifa", ("Burj Khalifa",)),
-                         ("Statue of Liberty", ("Statue of Liberty",)),
                          ("Empire State Building", ("Empire State Building",)),
                          ("Big Ben", ("Big Ben", "Elizabeth Tower")),
                          ("Leaning Tower of Pisa", ("Leaning Tower of Pisa", "Tower of Pisa"))),
     "landmarks-built": (("Eiffel Tower", ("Eiffel Tower",)), ("Burj Khalifa", ("Burj Khalifa",)),
                         ("Statue of Liberty", ("Statue of Liberty",)),
                         ("Empire State Building", ("Empire State Building",)),
-                        ("Sydney Opera House", ("Sydney Opera House",))),
+                        ("Sydney Opera House", ("Sydney Opera House",)),
+                        ("Notre-Dame de Paris", ("Notre-Dame de Paris",))),
     "historical-events": (("Moon Landing", ("Apollo 11", "Moon landing")),
                           ("Fall of the Berlin Wall", ("Fall of the Berlin Wall",)),
                           ("French Revolution", ("French Revolution",)),
                           ("World War II", ("World War II",)),
+                          ("Vietnam War", ("Vietnam War",)),
                           ("Treaty of Versailles", ("Treaty of Versailles",))),
     "inventions": (("Penicillin", ("Penicillin",)), ("Telephone", ("Telephone",)),
                    ("Telescope", ("Telescope",)), ("World Wide Web", ("World Wide Web",)),
-                   ("Printing press", ("Printing press",)), ("Light bulb", ("light bulb",))),
+                   ("Printing press", ("Printing press",)),
+                   ("Light bulb", ("Light bulb", "Incandescent light bulb"))),
+}
+
+# Known data traps of the 2026-12-15 run: these must NOT be in the pool (exact name match).
+REPORT_ABSENT_CHECKS = {
+    "landmarks-height": ("Statue of Liberty", "Olympiastadion"),
+    "landmarks-built": ("Homs", "Principality of Sealand", "Dong Hoi Airport"),
+    "historical-events": ("Trojan War", "Gaza genocide",
+                          "Attempted assassination of Donald Trump in Pennsylvania",
+                          "Twelve-Day War"),
+    "inventions": ("COVID-19", "Bikini"),
 }
 
 
@@ -1678,6 +2317,23 @@ def key_checks(cat: dict, warnings: list[str]) -> list[tuple[str, dict | None]]:
             warnings.append(f"{cat['id']} check: '{display}' is not in the pool (see exclusions)")
         out.append((display, found))
     return out
+
+
+def absent_checks(cat: dict, warnings: list[str]) -> list[tuple[str, dict | None]]:
+    out = []
+    for name in REPORT_ABSENT_CHECKS.get(cat["id"], ()):
+        found = next((it for it in cat["items"] if it["label"].casefold() == name.casefold()), None)
+        if found:
+            warnings.append(f"{cat['id']} check: '{name}' must not be in the pool")
+        out.append((name, found))
+    return out
+
+
+def missing_key_trace(store: RawStore, cat: dict, checks: list[tuple[str, dict | None]],
+                      exclusions: dict, row_qids: set[str]) -> list[str]:
+    names = dict(REPORT_CHECKS.get(cat["id"], ()))
+    missing = [(display, names[display]) for display, found in checks if not found]
+    return trace_missing(store, cat["id"], missing, exclusions, row_qids)
 
 
 def props_text(props: dict[str, int]) -> str:
@@ -1735,38 +2391,57 @@ def build_all(root: Path, store: RawStore, generated_at: str, warnings: list[str
 
     # 3) + 4) landmarks
     countries = CountryResolver(store, fetch_rest_countries(store))
-    lh_items, lh_excl, lh_stats = build_landmark_heights(store, countries)
+    vetter = LandmarkVetter(store, countries)
+    landmark_rules = (f"Rules: real structures only — P31 must name a building, tower, palace, "
+                      f"temple, church, stadium, statue, monument or similar; settlements, countries, "
+                      f"micronations, airports and spaceports always excluded; bridges and dams, "
+                      f"demolished or unfinished structures excluded; generic or shared names "
+                      f"excluded; sitelinks ≥ {LANDMARK_MIN_SITELINKS}; no parentheses")
+    lh_items, lh_excl, lh_stats = build_landmark_heights(store, vetter)
     heights = make_category(
         "landmarks-height", "World Landmarks: Height", "Sort these landmarks by height.", "m", "asc",
         "Shortest → Tallest", "Tallest → Shortest",
-        f"Height in metres — Wikidata P2048 via QLever (unit-converted; sources must agree within "
-        f"max({LANDMARK_CONFLICT_PCT:g}%, {LANDMARK_CONFLICT_ABS_M:g} m)); country names from REST "
-        f"Countries. Retrieved {day}.",
-        store.pick("qlever-landmarks-height", "rest", "qlever-landmark-countries"), lh_items, generated_at)
+        f"Height in metres — Wikidata P2048 via QLever (unit-converted): architectural height "
+        f"first, else the unqualified value; antenna/tip only when nothing else exists; sources "
+        f"must agree within max({LANDMARK_CONFLICT_PCT:g}%, {LANDMARK_CONFLICT_ABS_M:g} m); statues "
+        f"with unclear statue/pedestal heights excluded; country names from REST Countries. "
+        f"Retrieved {day}.",
+        store.pick("qlever-landmarks-height", "rest", "qlever-landmark-countries",
+                   "qlever-landmark-types", "qlever-landmark-names"), lh_items, generated_at)
+    lh_checks = key_checks(heights, warnings)
     sections.append((heights, {
-        "range": LANDMARK_HEIGHT_RANGE, "exclusions": lh_excl, "checks": key_checks(heights, warnings),
-        "notes": [f"Rules: buildings, towers, statues, monuments and other structures (bridges and "
-                  f"dams excluded, demolished or unfinished excluded); sitelinks ≥ "
-                  f"{LANDMARK_MIN_SITELINKS}; height ≥ {LANDMARK_MIN_HEIGHT_M} m; no parentheses",
-                  "Height choice: unqualified values first (else 'architectural'), latest P585 point "
-                  "in time, preferred rank over normal rank",
+        "range": LANDMARK_HEIGHT_RANGE, "exclusions": lh_excl, "checks": lh_checks,
+        "absentChecks": absent_checks(heights, warnings),
+        "traces": [f"{name}: {line}" for name, line in sorted(lh_stats["traces"].items())],
+        "missingTrace": missing_key_trace(store, heights, lh_checks, lh_excl, lh_stats["rowQids"]),
+        "notes": [landmark_rules + f"; height ≥ {LANDMARK_MIN_HEIGHT_M} m",
+                  "Height choice: architectural (CTBUH) → unqualified → other labelled qualifier → "
+                  "antenna/tip; statue, pedestal, floor and unlabelled-qualifier values are never the "
+                  "main height; latest P585 point in time; preferred rank over normal rank; a main "
+                  "height above the stated tip height is a conflict",
                   f"Query rows: {lh_stats['rows']}; eligible: {lh_stats['eligible']}; lowest kept "
                   f"sitelinks: {lh_stats['minSitelinks']}; height basis: "
                   + props_text(lh_stats["notes"])],
     }))
 
-    lb_items, lb_excl, lb_stats = build_landmark_built(store, countries, now_year)
+    lb_items, lb_excl, lb_stats = build_landmark_built(store, vetter, now_year)
     built = make_category(
         "landmarks-built", "World Landmarks: Year Completed",
         "Sort these landmarks by the year they were completed.", "year", "asc",
         "Oldest → Newest", "Newest → Oldest",
-        f"Year completed — Wikidata P1619 (official opening) or P571 (inception) via QLever; only "
-        f"exact years (time precision ≥ 9), no decade or century estimates. Retrieved {day}.",
-        store.pick("qlever-landmarks-built", "rest", "qlever-landmark-countries"), lb_items, generated_at)
+        f"Year completed — Wikidata P1619 (official opening) or P571 (inception) via QLever; with "
+        f"several openings the first one is used, and an opening more than "
+        f"{LANDMARK_REOPEN_GAP_YEARS} years after the inception counts as a later reopening (P571 "
+        f"used); only exact years (time precision ≥ 9), no decade or century estimates. "
+        f"Retrieved {day}.",
+        store.pick("qlever-landmarks-built", "rest", "qlever-landmark-countries",
+                   "qlever-landmark-types", "qlever-landmark-names"), lb_items, generated_at)
+    lb_checks = key_checks(built, warnings)
     sections.append((built, {
-        "range": LANDMARK_BUILT_RANGE, "exclusions": lb_excl, "checks": key_checks(built, warnings),
-        "notes": [f"Rules: same landmark classes as heights; sitelinks ≥ {LANDMARK_MIN_SITELINKS}; "
-                  "exact year only; name must not contain a year",
+        "range": LANDMARK_BUILT_RANGE, "exclusions": lb_excl, "checks": lb_checks,
+        "absentChecks": absent_checks(built, warnings),
+        "missingTrace": missing_key_trace(store, built, lb_checks, lb_excl, lb_stats["rowQids"]),
+        "notes": [landmark_rules + "; exact year only; name must not contain a year",
                   f"Query rows: {lb_stats['rows']}; eligible: {lb_stats['eligible']}; lowest kept "
                   f"sitelinks: {lb_stats['minSitelinks']}; property used: {props_text(lb_stats['props'])}",
                   f"Country names: REST Countries short names via ISO code; {countries.unmapped} "
@@ -1778,17 +2453,26 @@ def build_all(root: Path, store: RawStore, generated_at: str, warnings: list[str
     events = make_category(
         "historical-events", "Historical Events", "Sort these events by the year they happened.",
         "year", "asc", "Earliest → Most recent", "Most recent → Earliest",
-        f"Year — Wikidata P585 (point in time), else P580 (start time; P619 launch date for "
-        f"spaceflights) via QLever; only exact years (time precision ≥ 9); periods and eras "
-        f"excluded. Retrieved {day}.",
+        f"Year — Wikidata via QLever. Start year used for multi-year events (P580 when both a "
+        f"start P580 and an end P582 exist); otherwise P585 (point in time), else P580, else P619 "
+        f"(launch date for spaceflights). Only exact years (time precision ≥ 9) from "
+        f"{fmt_year(EVENT_MIN_YEAR)} to {EVENT_MAX_YEAR}. Retrieved {day}.",
         store.pick("qlever-events", "qlever-event-types"), ev_items, generated_at)
+    ev_checks = key_checks(events, warnings)
     sections.append((events, {
-        "range": EVENT_RANGE, "exclusions": ev_excl, "checks": key_checks(events, warnings),
+        "range": EVENT_RANGE, "exclusions": ev_excl, "checks": ev_checks,
+        "absentChecks": absent_checks(events, warnings),
+        "missingTrace": missing_key_trace(store, events, ev_checks, ev_excl, ev_stats["rowQids"]),
         "notes": [f"Rules: wars, battles, revolutions, treaties, disasters, spaceflights and other "
-                  f"historical events; historical periods, eras, centuries, sports competitions and "
-                  f"elections excluded; sitelinks ≥ {EVENT_MIN_SITELINKS}",
+                  f"historical events; items that are only periods, eras or centuries excluded "
+                  f"(an event that is also typed as a period stays); sports, festivals, ceremonies "
+                  f"and elections excluded; mythological or legendary events and years before "
+                  f"{fmt_year(EVENT_MIN_YEAR)} excluded; events after {EVENT_MAX_YEAR}, genocides, "
+                  f"massacres and assassination attempts excluded; names longer than "
+                  f"{EVENT_MAX_LABEL_LEN} characters excluded; sitelinks ≥ {EVENT_MIN_SITELINKS}",
                   f"Query rows: {ev_stats['rows']}; eligible: {ev_stats['eligible']}; lowest kept "
                   f"sitelinks: {ev_stats['minSitelinks']}; property used: {props_text(ev_stats['props'])}",
+                  f"Multi-year events in the pool shown with their start year: {ev_stats['multiYear']}",
                   f"`sub` falls back to '{EVENT_TYPE_DEFAULT}' for {ev_stats['defaulted']} items"],
     }))
 
@@ -1801,10 +2485,15 @@ def build_all(root: Path, store: RawStore, generated_at: str, warnings: list[str
         f"Year — Wikidata P575 (time of discovery or invention), else P571 (inception) via QLever; "
         f"only exact years (time precision ≥ 9) from {INVENTION_MIN_YEAR} on. Retrieved {day}.",
         store.pick("qlever-inventions", "qlever-invention-types"), in_items, generated_at)
+    in_checks = key_checks(inventions, warnings)
     sections.append((inventions, {
-        "range": INVENTION_RANGE, "exclusions": in_excl, "checks": key_checks(inventions, warnings),
-        "notes": [f"Rules: items with P575 or a discoverer/inventor (P61); chemical elements, "
-                  f"astronomical objects, taxa, places and people excluded; sitelinks ≥ "
+        "range": INVENTION_RANGE, "exclusions": in_excl, "checks": in_checks,
+        "absentChecks": absent_checks(inventions, warnings),
+        "missingTrace": missing_key_trace(store, inventions, in_checks, in_excl, in_stats["rowQids"]),
+        "notes": [f"Rules: items with P575, a discoverer/inventor (P61), or a dated (P571) subclass "
+                  f"of tool, machine or device; chemical elements, astronomical objects, taxa, "
+                  f"places and people excluded; diseases, viruses, food, drink, clothing, natural "
+                  f"features, policies, archaeological finds and companies excluded; sitelinks ≥ "
                   f"{INVENTION_MIN_SITELINKS}; year ≥ {INVENTION_MIN_YEAR}",
                   f"Query rows: {in_stats['rows']}; eligible: {in_stats['eligible']}; lowest kept "
                   f"sitelinks: {in_stats['minSitelinks']}; property used: {props_text(in_stats['props'])}",
