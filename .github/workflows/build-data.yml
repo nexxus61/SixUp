@@ -13,7 +13,8 @@ on:
           - group2
           - group3a
           - group3b
-          # group4 - group5 will be added here later
+          - group4a
+          # group4b - group5 will be added here later
 
 permissions:
   contents: write
@@ -45,6 +46,7 @@ jobs:
             group2) script="scripts/fetch_group2_history_science.py" ;;
             group3a) script="scripts/fetch_group3a_screen.py" ;;
             group3b) script="scripts/fetch_group3b_culture.py" ;;
+            group4a) script="scripts/fetch_group4a_world.py" ;;
             *) echo "::error::Unknown group: $GROUP"; exit 1 ;;
           esac
           if [ ! -f "$script" ]; then

@@ -35,6 +35,10 @@ MINUTE, HOUR = WD + "Q7727", WD + "Q25235"
 
 FILM_CLASS_QIDS = {"film": "Q11424", "animated feature film": "Q202866", "anime film": "Q20650540",
                    "short film": "Q24862"}
+# Stage-1 index classes: the fake returns a series only if its class is in the query's VALUES ?cls.
+SERIES_INDEX_CLASS = {"television series": "Q5398426", "animated series": "Q581714",
+                      "miniseries": "Q1259759", "anime television series": "Q63952888",
+                      "animated television series": "Q117467246"}
 CATEGORY_IDS = ["movies-runtime", "movies-year", "tv-series-debut", "tv-series-episodes"]
 EXPECTED = {
     "movies-year": ((110, 130), {"allowEqual": False, "minGapAbs": 1}, "Oldest → Newest", "Newest → Oldest"),
@@ -149,7 +153,8 @@ def build_fixtures() -> dict:
             r = {"series": iri(qid), "prop": v(prop), "st": v(f"{qid}-{st}"), "rank": v(NORMAL)}
             r.update(extra)
             statements.append(r)
-        fx["series"][qid] = {"label": label, "sl": sl, "statements": statements}
+        index_cls = next((SERIES_INDEX_CLASS[c] for c in p31 if c in SERIES_INDEX_CLASS), "Q5398426")
+        fx["series"][qid] = {"label": label, "sl": sl, "statements": statements, "cls": index_cls}
         if start is not None:
             row(start_prop, "s", t=v(rdf_time(start)), prec=v(start_prec))
         for n, again in enumerate(extra_starts):                       # revived after a cancellation
@@ -164,8 +169,8 @@ def build_fixtures() -> dict:
     series("Q1079", "Breaking Bad", 500, 2008, 2013, [62], genres=("crime drama", "thriller"))
     series("Q79784", "Friends", 490, 1994, 2004, [236], genres=("sitcom",))
     series("Q23572", "Game of Thrones", 480, 2011, 2019, [73], genres=("fantasy", "drama"))
-    series("Q886", "The Simpsons", 470, 1989, None, [790], p31=("animated series",),
-           genres=("animated sitcom",))                                                  # ongoing
+    series("Q886", "The Simpsons", 470, 1989, None, [790], p31=("animated television series",),
+           genres=("animated sitcom",))                       # ongoing; only P31 Q117467246
     series("Q20012345", "Stranger Things", 460, 2016, 2025, [42], genres=("science fiction",))
     series("Q107350000", "Squid Game", 450, 2021, 2025, [22], genres=("thriller", "survival drama"),
            countries=(("South Korea", "KOR"),))
@@ -296,8 +301,10 @@ class FakeNetwork:
                     for q, f in self.fx["films"].items() for _ in f["classes"] for text, lang in f["labels"]]
             return 200, self._sparql(rows if supported else [])
         if "# group3a:series-index" in query:
+            m_cls = re.search(r"VALUES \?cls \{([^}]*)\}", query)
+            classes = set(re.findall(r"wd:(Q\d+)", m_cls.group(1))) if m_cls else set()
             rows = [{"series": iri(q), "sl": v(it["sl"]), "label": lv(it["label"])}
-                    for q, it in self.fx["series"].items()]
+                    for q, it in self.fx["series"].items() if it["cls"] in classes]
             return 200, self._sparql(rows if supported else [])
         raise AssertionError("unexpected query: " + query[:200])
 
@@ -524,6 +531,24 @@ class Group3AOfflineTests(unittest.TestCase):
                       report)
         self.assertIn("News, talk, game, award or reality programme: 2", report)
         self.assertIn("Debut after 2025: 1 — Future Series (2027)", report)
+
+    def test_animated_television_series_class_in_stage_one(self):
+        """The Simpsons has only P31 Q117467246 (animated television series)."""
+        self.assertIn("Q117467246", self.g3.SERIES_CLASSES)
+        exit_code, fake, report = self.run_script("direct")
+        self.assertEqual(exit_code, 0, report)
+        index = next(c["query"] for c in fake.calls if "# group3a:series-index\n" in c["query"])
+        self.assertIn("wd:Q117467246", index)
+        simpsons = self.item("tv-series-debut", "The Simpsons")
+        self.assertEqual((simpsons["value"], simpsons["sub"], simpsons["sourceRef"]),
+                         (1989, "Comedy · USA", "Wikidata Q886 P580"))   # P136 animated sitcom
+        # Without the class the stage-1 index never sees it (the live-run regression).
+        self.g3.SERIES_INDEX_QUERY = self.g3.SERIES_INDEX_QUERY.replace(" wd:Q117467246", "")
+        shutil.rmtree(self.root / "data", ignore_errors=True)
+        _, fake, _ = self.run_script("direct")
+        index = next(c["query"] for c in fake.calls if "# group3a:series-index\n" in c["query"])
+        self.assertNotIn("Q117467246", index)
+        self.assertNotIn("The Simpsons", self.labels("tv-series-debut"))
 
     def test_tv_series_episodes_only_finished_series(self):
         exit_code, _, report = self.run_script("direct")

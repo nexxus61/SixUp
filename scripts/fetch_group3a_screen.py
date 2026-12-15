@@ -50,7 +50,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SCRIPT_VERSION = "1.4.0"
+SCRIPT_VERSION = "1.4.1"
 GROUP = "group3a"
 GENERATOR = f"scripts/fetch_group3a_screen.py v{SCRIPT_VERSION}"
 
@@ -113,6 +113,7 @@ SERIES_CLASSES = (
     "Q581714",   # animated series
     "Q1259759",  # miniseries
     "Q63952888", # anime television series (direct P31: no subclass path in the light index)
+    "Q117467246",  # animated television series (The Simpsons, Family Guy: direct P31 only)
 )
 SERIES_ROW_MIN_SITELINKS = 20            # series index floor (also used to find same-named rivals)
 SERIES_DETAIL_MIN_SITELINKS = 30         # stage 2 only for series with >= 30 sitelinks ...
