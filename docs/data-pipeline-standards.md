@@ -14,6 +14,13 @@ These rules apply to every `scripts/fetch_groupN_*.py` script (group1–group5).
 - Send `Accept: application/sparql-results+json` and the standard `query` parameter.
 - When `results.bindings` is missing or 0 rows come back, report the HTTP status,
   the top-level JSON keys and the first 300 raw characters.
+- **Query budget:** qlever.dev allows 30 s of query time per 60 s, per client. Never
+  run a global `rdfs:label` / alias search over all of Wikidata; find shared or
+  generic names in the rows already fetched or with a local pattern.
+- Send `P31` and other enrichment queries only for the top candidates by sitelinks
+  (≤ 150 QIDs, i.e. one batch), never for every row.
+- HTTP 429 with `Please retry in Ns` or `Retry-After: N`: if N ≤ 35, wait N + 2 s and
+  retry (within the 2-retry budget); if the wait is longer, fail fast.
 
 ## Network
 

@@ -49,6 +49,13 @@ Data-trap rules added in v1.1 (see data/reports/group2-report.md of 2026-12-15):
   * Missing key items are traced live (classes, dates, exclusion reason) and
     the trace is written to the report.
 
+QLever query budget (v1.2): qlever.dev allows 30 s of query time per 60 s.
+  * No global rdfs:label search: shared names are found among rows already
+    fetched, generic names by a local pattern.
+  * Class (P31) lookups go only to the top candidates (solar: 150, one batch).
+  * HTTP 429 asking for <= 35 s is waited out (N + 2 s, within the retry
+    budget); a longer requested wait fails fast.
+
 Usage:
   python scripts/fetch_group2_history_science.py [--root PATH]
 """
@@ -73,7 +80,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SCRIPT_VERSION = "1.1.0"
+SCRIPT_VERSION = "1.2.0"
 GROUP = "group2"
 GENERATOR = f"scripts/fetch_group2_history_science.py v{SCRIPT_VERSION}"
 
@@ -84,6 +91,12 @@ HTTP_TIMEOUT_S = 25
 HTTP_MAX_RETRIES = 2
 RETRY_BACKOFF_S = (1.5, 3.0)
 RETRYABLE_HTTP_CODES = {408, 425, 429, 500, 502, 503, 504}
+# QLever allows 30 s of query time per 60 s window. A 429 that asks for a short wait
+# ("Please retry in 15s" or Retry-After: 15) is honoured with N + 2 s; a longer wait
+# (e.g. an hourly quota) fails fast. Waits still use the HTTP_MAX_RETRIES budget.
+RATE_LIMIT_MAX_WAIT_S = 35
+RATE_LIMIT_MARGIN_S = 2
+RETRY_IN_RE = re.compile(r"retry in\s*(\d+(?:\.\d+)?)\s*s", re.IGNORECASE)
 USER_AGENT = "SixUp-DataBuilder/1.0 (+https://github.com/nexxus61/sixup)"
 
 ALLOWED_HOSTS = frozenset({"qlever.dev", "pubchem.ncbi.nlm.nih.gov", "gitlab.com"})
@@ -107,6 +120,7 @@ ELEMENT_MAX_ATOMIC_NUMBER = 103          # Z >= 104: superheavy synthetic elemen
 SOLAR_RANGE, SOLAR_TARGET = (35, 50), 45
 SOLAR_MIN_SITELINKS = 30
 SOLAR_CONFLICT_PCT = 5.0                 # diameter sources conflict above this spread
+SOLAR_TYPE_CANDIDATES = 150              # P31 asked only for the best-known bodies (one batch)
 
 LANDMARK_HEIGHT_RANGE, LANDMARK_HEIGHT_TARGET = (100, 130), 120
 LANDMARK_BUILT_RANGE, LANDMARK_BUILT_TARGET = (100, 130), 120
@@ -116,7 +130,6 @@ LANDMARK_CONFLICT_PCT = 1.0              # height sources conflict when the spre
 LANDMARK_CONFLICT_ABS_M = 2.0            # larger than max(1 % of height, 2 m)
 LANDMARK_REOPEN_GAP_YEARS = 50           # P1619 this much later than P571 = later reopening
 LANDMARK_NAME_SHARE_RATIO = 0.5          # same-named structure with >= 50 % of the sitelinks
-NAME_BATCH = 60                          # labels per name-ambiguity query
 
 EVENT_RANGE, EVENT_TARGET = (100, 130), 120
 EVENT_MIN_SITELINKS = 40
@@ -200,13 +213,17 @@ LANDMARK_DENY_RULES = (
     ("Spacecraft (P31)", r"\b(space station|spacecraft|satellite|space probe|space telescope)\b"),
 )
 STATUE_CLASS_RE = re.compile(r"\b(statue|sculpture|colossus)\b")
-# A name without any place or proper noun ("Olympiastadion", "National Stadium").
+# A name without any place or proper noun ("Olympiastadion", "National Stadium",
+# "City Hall", "Central Station", "Grand Mosque"): checked locally, no extra query.
 GENERIC_LANDMARK_NAME_RE = re.compile(
     r"^(the\s+)?((olympic|national|central|grand|great|royal|old|new|main|city|state|"
-    r"municipal|people's)\s+)*(olympiastadion|olympiastadium|olympic stadium|stadium|"
-    r"stadion|stade|stadio|estadio|arena|tower|cathedral|mosque|church|palace|castle|museum|"
-    r"town hall|city hall|theatre|theater|opera house|station|airport|park|square|fort|"
-    r"fortress|temple|monument|memorial|bridge|gate|cemetery|market|library|university)$",
+    r"municipal|metropolitan|people's|sports|railway|train|bus)\s+)*(olympiastadion|"
+    r"olympiastadium|olympic stadium|stadium|stadion|stade|stadio|estadio|arena|tower|"
+    r"cathedral|mosque|church|palace|castle|museum|town hall|city hall|hall|theatre|theater|"
+    r"opera house|concert hall|station|airport|park|square|fort|fortress|temple|monument|"
+    r"memorial|bridge|gate|cemetery|market|library|university|parliament|parliament house|"
+    r"national assembly|convention cent(er|re)|exhibition cent(er|re)|harbou?r|port|zoo|"
+    r"observatory|lighthouse|hospital|mall)$",
     re.IGNORECASE)
 
 # Height statement kinds, read from the P518 / P1013 qualifier labels (first match wins).
@@ -395,7 +412,6 @@ PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
 PREFIX wikibase: <http://wikiba.se/ontology#>
 PREFIX schema: <http://schema.org/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 """
 
 
@@ -432,9 +448,25 @@ def http_get(url: str, *, accept: str = "application/json", label: str = "") -> 
     return http_fetch(url, accept=accept, label=label)[1]
 
 
+def rate_limit_wait_s(headers, body: str) -> float | None:
+    """Seconds a 429 response asks us to wait (Retry-After header or 'retry in Ns'), if given."""
+    value = None
+    try:
+        header = (headers.get("Retry-After") if headers is not None else None) or ""
+        value = float(header.strip()) if header.strip() else None
+    except (TypeError, ValueError, AttributeError):
+        value = None                       # an HTTP-date Retry-After is not used
+    match = RETRY_IN_RE.search(body or "")
+    if match:
+        value = max(value or 0.0, float(match.group(1)))
+    return value
+
+
 def http_fetch(url: str, *, accept: str = "application/json", label: str = "") -> tuple[int, bytes]:
     """GET with a 25 s limit per attempt and at most HTTP_MAX_RETRIES retries.
 
+    HTTP 429 with a short requested wait (≤ RATE_LIMIT_MAX_WAIT_S) sleeps N + 2 s and
+    retries; a 429 asking for a longer wait raises FetchError at once (fail-fast).
     Returns (HTTP status code, response body).
     """
     check_host(url)
@@ -471,6 +503,17 @@ def http_fetch(url: str, *, accept: str = "application/json", label: str = "") -
             last_error = f"HTTP {exc.code}" + (f"; first 300 chars: {body!r}" if body else "")
             if exc.code not in RETRYABLE_HTTP_CODES:
                 raise FetchError(f"{name}: {last_error}") from exc
+            if exc.code == 429:
+                asked = rate_limit_wait_s(getattr(exc, "headers", None), body)
+                if asked is not None and asked > RATE_LIMIT_MAX_WAIT_S:
+                    raise FetchError(f"{name}: rate limited for {asked:g} s (> "
+                                     f"{RATE_LIMIT_MAX_WAIT_S} s), not waiting; {last_error}") from exc
+                if asked is not None and attempt < HTTP_MAX_RETRIES:
+                    wait = asked + RATE_LIMIT_MARGIN_S
+                    print(f"  [rate limit {attempt + 1}/{HTTP_MAX_RETRIES}] {name}: waiting "
+                          f"{wait:g} s ({last_error})", flush=True)
+                    time.sleep(wait)
+                    continue
         except (urllib.error.URLError, TimeoutError, socket.timeout,
                 ConnectionError, http.client.HTTPException) as exc:
             last_error = f"{type(exc).__name__}: {exc}"
@@ -1203,11 +1246,16 @@ def build_solar(store: RawStore) -> tuple[list[dict], dict, list, dict]:
         measured.append({**body, "id": body["qid"], "diameter": diameter,
                          "parent": parent, "parentLabel": parent_label})
 
+    # P31 is asked only for the best-known candidates (one batch, ≤ QID_BATCH): the pool keeps
+    # 45 bodies, so classifying all ~1,400 bodies cost 10 queries of QLever's time budget.
+    measured.sort(key=lambda x: (-x["sitelinks"], x["label"]))
+    late_anchors = [b for b in measured[SOLAR_TYPE_CANDIDATES:] if b["qid"] in SOLAR_ANCHORS]
+    candidates = measured[:SOLAR_TYPE_CANDIDATES - len(late_anchors)] + late_anchors
     types = fetch_type_labels(store, "qlever-solar-types",
                               "QLever Wikidata SPARQL: solar body classes (P31)",
-                              [b["qid"] for b in measured]) if measured else {}
+                              [b["qid"] for b in candidates]) if candidates else {}
     eligible = []
-    for b in measured:
+    for b in candidates:
         kind = solar_body_type(b["qid"], b["parent"], b["parentLabel"], types.get(b["qid"], []))
         if not kind or not b["parentLabel"]:
             add_exclusion(exclusions, "No clear body type (not a star, planet, dwarf planet, "
@@ -1230,7 +1278,8 @@ def build_solar(store: RawStore) -> tuple[list[dict], dict, list, dict]:
         "display": fmt_km(b["value"]),
         "sourceRef": f"Wikidata {b['qid']} P2386/P2120",
     } for b in chosen]
-    stats = {"rows": len(rows), "eligible": len(eligible),
+    stats = {"rows": len(rows), "eligible": len(eligible), "measured": len(measured),
+             "classified": len(candidates),
              "derived": [b["label"] for b in chosen if b["label"] in derived],
              "minSitelinks": min((b["sitelinks"] for b in chosen), default=0)}
     return items, exclusions, forced, stats
@@ -1451,54 +1500,27 @@ class CountryResolver:
             self.cache[qid] = sorted(names)
 
 
-LANDMARK_NAMES_QUERY = """# group2:landmark-names
-SELECT DISTINCT ?name ?other ?sitelinks WHERE {{
-  VALUES ?name {{ {names} }}
-  {{ ?other rdfs:label ?name }} UNION {{ ?other skos:altLabel ?name }}
-  ?other {sitelinks} ?sitelinks .
-  FILTER(?sitelinks >= {min_sitelinks})
-  VALUES ?root {{ {roots} }}
-  ?other wdt:P31/wdt:P279* ?root .
-}}"""
+class NameIndex:
+    """Same-named structures among the rows a category query already returned.
 
+    No extra SPARQL: a global rdfs:label search over all of Wikidata cost ~25 s of
+    QLever's 30 s-per-60 s budget and caused HTTP 429. Lower-ranked copies are still
+    removed by dedupe_by_label; this index excludes a name when another copy is about
+    as well known (>= LANDMARK_NAME_SHARE_RATIO of the sitelinks), so neither is "the" one.
+    """
 
-class NameResolver:
-    """Finds other well-known structures with the same English name (label or alias)."""
+    def __init__(self):
+        self.by_label: dict[str, dict[str, int]] = {}
 
-    def __init__(self, store: RawStore):
-        self.store = store
-        self.cache: dict[str, list[tuple[str, int]]] = {}
-        self.batches = 0
-
-    def lookup(self, labels: list[str]) -> None:
-        todo = [lb for lb in dict.fromkeys(labels) if lb and lb not in self.cache]
-        roots = " ".join(f"wd:{q}" for q in LANDMARK_ROOT_CLASSES)
-        for start in range(0, len(todo), NAME_BATCH):
-            batch = todo[start:start + NAME_BATCH]
-            self.batches += 1
-            n = self.batches
-            query = LANDMARK_NAMES_QUERY.format(
-                names=" ".join(sparql_en_literal(lb) for lb in batch),
-                sitelinks=self.store.sitelinks_path, min_sitelinks=LANDMARK_MIN_SITELINKS,
-                roots=roots)
-            rows, _ = run_sparql(self.store, f"qlever-landmark-names:{n}",
-                                 f"qlever-landmark-names-{n}.json",
-                                 f"QLever Wikidata SPARQL: same-named structures (batch {n}, "
-                                 f"{len(batch)} names)", query)
-            found: dict[str, dict[str, int]] = {lb: {} for lb in batch}
-            for row in rows:
-                name = bval(row, "name")
-                other = qid_of(bval(row, "other"))
-                links = to_float(bval(row, "sitelinks"))
-                if name in found and other and links is not None:
-                    found[name][other] = max(found[name].get(other, 0), int(links))
-            for lb, others in found.items():
-                self.cache[lb] = sorted(others.items())
+    def add(self, items) -> None:
+        for it in items:
+            entry = self.by_label.setdefault(it["label"].strip().casefold(), {})
+            entry[it["qid"]] = max(entry.get(it["qid"], 0), int(it["sitelinks"]))
 
     def rivals(self, item: dict) -> list[tuple[str, int]]:
         floor = max(LANDMARK_MIN_SITELINKS, item["sitelinks"] * LANDMARK_NAME_SHARE_RATIO)
-        return [(q, n) for q, n in self.cache.get(item["label"], [])
-                if q != item["qid"] and n >= floor]
+        others = self.by_label.get(item["label"].strip().casefold(), {})
+        return sorted((q, n) for q, n in others.items() if q != item["qid"] and n >= floor)
 
 
 def landmark_class_problem(types: list[str]) -> str | None:
@@ -1522,12 +1544,11 @@ class LandmarkVetter:
         self.countries = countries
         self.types = TypeResolver(store, "qlever-landmark-types",
                                   "QLever Wikidata SPARQL: landmark classes (P31)")
-        self.names = NameResolver(store)
+        self.names = NameIndex()
 
     def prepare(self, batch: list[dict]) -> None:
         qids = [c["qid"] for c in batch]
         self.types.lookup(qids)
-        self.names.lookup([c["label"] for c in batch])
         self.countries.lookup(qids)
 
     def check(self, c: dict, exclusions: dict, *, heights: bool = False) -> dict | None:
@@ -1542,7 +1563,8 @@ class LandmarkVetter:
             return None
         rivals = self.names.rivals(c)
         if rivals:
-            add_exclusion(exclusions, "Ambiguous name (another well-known structure has the same name)",
+            add_exclusion(exclusions, "Ambiguous name (another well-known structure in the results "
+                                      "has the same name)",
                           f"{label} (also {', '.join(q for q, _ in rivals[:3])})")
             return None
         if heights:
@@ -1626,6 +1648,7 @@ def build_landmark_heights(store: RawStore, vetter: LandmarkVetter) -> tuple[lis
 
     eligible.sort(key=lambda x: (-x["sitelinks"], x["label"]))
     eligible = dedupe_by_label(eligible, exclusions)
+    vetter.names.add(items.values())
     chosen = select_vetted(eligible, LANDMARK_HEIGHT_TARGET, vetter.prepare,
                            lambda c: vetter.check(c, exclusions, heights=True))
     out = [{
@@ -1728,6 +1751,9 @@ def build_landmark_built(store: RawStore, vetter: LandmarkVetter, now_year: int
     exclusions: dict[str, list[str]] = {}
     eligible, used = build_year_items(rows, now_year, exclusions, resolver=resolve_built_year,
                                       check_unfinished=True)
+    vetter.names.add({"qid": qid_of(bval(r, "item")), "label": bval(r, "label") or "",
+                      "sitelinks": to_float(bval(r, "sitelinks")) or 0}
+                     for r in rows if qid_of(bval(r, "item")) and bval(r, "label"))
     chosen = select_vetted(eligible, LANDMARK_BUILT_TARGET, vetter.prepare,
                            lambda c: vetter.check(c, exclusions))
     out = [{
@@ -2382,7 +2408,9 @@ def build_all(root: Path, store: RawStore, generated_at: str, warnings: list[str
         "notes": [f"Rules: the Sun, bodies orbiting the Sun and their moons (P397); sitelinks ≥ "
                   f"{SOLAR_MIN_SITELINKS}; unqualified values give the mean; if only equatorial and "
                   f"polar values exist, mean = (2 × equatorial + polar) / 3",
-                  f"Query rows: {so_stats['rows']}; eligible: {so_stats['eligible']}; lowest kept "
+                  f"Query rows: {so_stats['rows']}; bodies with a usable diameter: "
+                  f"{so_stats['measured']}; classified (P31, top by sitelinks): "
+                  f"{so_stats['classified']}; eligible: {so_stats['eligible']}; lowest kept "
                   f"sitelinks: {so_stats['minSitelinks']}",
                   "Mean derived from equatorial/polar values: "
                   + (", ".join(so_stats["derived"]) or "none")]
@@ -2407,7 +2435,7 @@ def build_all(root: Path, store: RawStore, generated_at: str, warnings: list[str
         f"with unclear statue/pedestal heights excluded; country names from REST Countries. "
         f"Retrieved {day}.",
         store.pick("qlever-landmarks-height", "rest", "qlever-landmark-countries",
-                   "qlever-landmark-types", "qlever-landmark-names"), lh_items, generated_at)
+                   "qlever-landmark-types"), lh_items, generated_at)
     lh_checks = key_checks(heights, warnings)
     sections.append((heights, {
         "range": LANDMARK_HEIGHT_RANGE, "exclusions": lh_excl, "checks": lh_checks,
@@ -2435,7 +2463,7 @@ def build_all(root: Path, store: RawStore, generated_at: str, warnings: list[str
         f"used); only exact years (time precision ≥ 9), no decade or century estimates. "
         f"Retrieved {day}.",
         store.pick("qlever-landmarks-built", "rest", "qlever-landmark-countries",
-                   "qlever-landmark-types", "qlever-landmark-names"), lb_items, generated_at)
+                   "qlever-landmark-types"), lb_items, generated_at)
     lb_checks = key_checks(built, warnings)
     sections.append((built, {
         "range": LANDMARK_BUILT_RANGE, "exclusions": lb_excl, "checks": lb_checks,
