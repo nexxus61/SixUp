@@ -18,25 +18,25 @@
     {
       "name": "QLever Wikidata SPARQL: inventions and discoveries (P575, P571) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:44:43Z",
+      "retrievedAt": "2026-12-15T18:50:48Z",
       "bytes": 667048,
-      "sha256": "081841a6d6440776aa0e5ee4a73cd2f50b8340a5bed862ee1484b32b1a9f47cd",
+      "sha256": "0733703d0d8df43e5e14f4e35f462b3d3c49b5cf081865d4e46e19fa4a9abc2b",
       "rawFile": "data/raw/qlever-inventions.json",
       "querySha256": "3a3d77212cf7bbb3602ef12dcb8692f1414ad13ec1e6133faef539482ac7a97f"
     },
     {
-      "name": "QLever Wikidata SPARQL: invention classes (P31, P279) (batch 1, 120 items)",
+      "name": "QLever Wikidata SPARQL: invention classes (P31, P279) (batch 1, 140 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:44:43Z",
-      "bytes": 20200,
-      "sha256": "40231c25f96b7e8ccdfd39e2071b7f5af26e1765a6beb3cfd440448c3e605291",
+      "retrievedAt": "2026-12-15T18:50:49Z",
+      "bytes": 23432,
+      "sha256": "8241e5b76aaa334a49fe0cd67506f487d5d7f8da4ab7eb329c6073a7f7570450",
       "rawFile": "data/raw/qlever-invention-types-1.json",
-      "querySha256": "c0b7d5f1c1463d898c84582914b67e21e22c8d74851e23c838715486a298c6a7"
+      "querySha256": "86022783238e961e895241822d9d9e7a7b0547782aab4780b6fb72a237f75fc0"
     }
   ],
-  "generatedAt": "2026-12-15T18:43:32Z",
-  "generator": "scripts/fetch_group2_history_science.py v1.2.0",
-  "itemCount": 100,
+  "generatedAt": "2026-12-15T18:50:22Z",
+  "generator": "scripts/fetch_group2_history_science.py v1.2.1",
+  "itemCount": 120,
   "items": [
     {
       "id": "Q124072",
@@ -111,6 +111,14 @@
       "sourceRef": "Wikidata Q37129 P575"
     },
     {
+      "id": "Q159683",
+      "label": "Citric acid",
+      "sub": "Chemistry",
+      "value": 1784,
+      "display": "1784",
+      "sourceRef": "Wikidata Q159683 P575"
+    },
+    {
       "id": "Q64403",
       "label": "Electrolysis",
       "sub": "Chemistry",
@@ -143,6 +151,14 @@
       "sourceRef": "Wikidata Q81058 P575"
     },
     {
+      "id": "Q133036",
+      "label": "Lithography",
+      "sub": "Communication",
+      "value": 1796,
+      "display": "1796",
+      "sourceRef": "Wikidata Q133036 P575"
+    },
+    {
       "id": "Q267298",
       "label": "Battery",
       "sub": "Electricity",
@@ -157,6 +173,14 @@
       "value": 1804,
       "display": "1804",
       "sourceRef": "Wikidata Q81225 P575"
+    },
+    {
+      "id": "Q171043",
+      "label": "Steam locomotive",
+      "sub": "Transport",
+      "value": 1814,
+      "display": "1814",
+      "sourceRef": "Wikidata Q171043 P575"
     },
     {
       "id": "Q43177",
@@ -199,6 +223,22 @@
       "sourceRef": "Wikidata Q79838 P571"
     },
     {
+      "id": "Q26185",
+      "label": "Quaternary",
+      "sub": "Technology",
+      "value": 1829,
+      "display": "1829",
+      "sourceRef": "Wikidata Q26185 P575"
+    },
+    {
+      "id": "Q988780",
+      "label": "Electromagnetic induction",
+      "sub": "Physics",
+      "value": 1831,
+      "display": "1831",
+      "sourceRef": "Wikidata Q988780 P575"
+    },
+    {
       "id": "Q5325",
       "label": "Inductor",
       "sub": "Electricity",
@@ -221,6 +261,14 @@
       "value": 1834,
       "display": "1834",
       "sourceRef": "Wikidata Q72313 P575"
+    },
+    {
+      "id": "Q169973",
+      "label": "Coriolis force",
+      "sub": "Physics",
+      "value": 1835,
+      "display": "1835",
+      "sourceRef": "Wikidata Q169973 P575"
     },
     {
       "id": "Q193692",
@@ -285,6 +333,14 @@
       "value": 1852,
       "display": "1852",
       "sourceRef": "Wikidata Q133585 P575"
+    },
+    {
+      "id": "Q483400",
+      "label": "Gyroscope",
+      "sub": "Measurement",
+      "value": 1852,
+      "display": "1852",
+      "sourceRef": "Wikidata Q483400 P575"
     },
     {
       "id": "Q37828",
@@ -423,6 +479,14 @@
       "sourceRef": "Wikidata Q12969754 P575"
     },
     {
+      "id": "Q49833",
+      "label": "Wind turbine",
+      "sub": "Energy",
+      "value": 1887,
+      "display": "1887",
+      "sourceRef": "Wikidata Q49833 P575"
+    },
+    {
       "id": "Q160137",
       "label": "Ballpoint pen",
       "sub": "Technology",
@@ -447,6 +511,22 @@
       "sourceRef": "Wikidata Q5372 P575"
     },
     {
+      "id": "Q15003",
+      "label": "Escalator",
+      "sub": "Transport",
+      "value": 1891,
+      "display": "1891",
+      "sourceRef": "Wikidata Q15003 P571"
+    },
+    {
+      "id": "Q101761",
+      "label": "Zipper",
+      "sub": "Technology",
+      "value": 1893,
+      "display": "1893",
+      "sourceRef": "Wikidata Q101761 P575"
+    },
+    {
       "id": "Q872",
       "label": "Radio",
       "sub": "Communication",
@@ -469,6 +549,14 @@
       "value": 1897,
       "display": "1897",
       "sourceRef": "Wikidata Q2225 P575"
+    },
+    {
+      "id": "Q131246",
+      "label": "Oedipus complex",
+      "sub": "Technology",
+      "value": 1899,
+      "display": "1899",
+      "sourceRef": "Wikidata Q131246 P575"
     },
     {
       "id": "Q11656",
@@ -509,6 +597,14 @@
       "value": 1903,
       "display": "1903",
       "sourceRef": "Wikidata Q197 P575"
+    },
+    {
+      "id": "Q35875",
+      "label": "Mass–energy equivalence",
+      "sub": "Energy",
+      "value": 1905,
+      "display": "1905",
+      "sourceRef": "Wikidata Q35875 P575"
     },
     {
       "id": "Q11455",
@@ -575,12 +671,28 @@
       "sourceRef": "Wikidata Q12190 P575"
     },
     {
+      "id": "Q80863",
+      "label": "Adenosine triphosphate",
+      "sub": "Chemistry",
+      "value": 1929,
+      "display": "1929",
+      "sourceRef": "Wikidata Q80863 P575"
+    },
+    {
       "id": "Q323",
       "label": "Big Bang",
       "sub": "Astronomy",
       "value": 1931,
       "display": "1931",
       "sourceRef": "Wikidata Q323 P575"
+    },
+    {
+      "id": "Q132560",
+      "label": "Electron microscope",
+      "sub": "Optics",
+      "value": 1931,
+      "display": "1931",
+      "sourceRef": "Wikidata Q132560 P575"
     },
     {
       "id": "Q78987",
@@ -695,6 +807,22 @@
       "sourceRef": "Wikidata Q7987 P571"
     },
     {
+      "id": "Q15605",
+      "label": "Cosmic microwave background",
+      "sub": "Astronomy",
+      "value": 1964,
+      "display": "1964",
+      "sourceRef": "Wikidata Q15605 P575"
+    },
+    {
+      "id": "Q5293",
+      "label": "Floppy disk",
+      "sub": "Computing",
+      "value": 1964,
+      "display": "1964",
+      "sourceRef": "Wikidata Q5293 P571"
+    },
+    {
       "id": "Q4360",
       "label": "Pulsar",
       "sub": "Astronomy",
@@ -717,6 +845,22 @@
       "value": 1971,
       "display": "1971",
       "sourceRef": "Wikidata Q9158 P575"
+    },
+    {
+      "id": "Q5297",
+      "label": "Microprocessor",
+      "sub": "Computing",
+      "value": 1971,
+      "display": "1971",
+      "sourceRef": "Wikidata Q5297 P575"
+    },
+    {
+      "id": "Q8076",
+      "label": "Video game console",
+      "sub": "Games and Sport",
+      "value": 1972,
+      "display": "1972",
+      "sourceRef": "Wikidata Q8076 P575"
     },
     {
       "id": "Q17517",
@@ -831,12 +975,28 @@
       "sourceRef": "Wikidata Q9479 P571"
     },
     {
+      "id": "Q47770",
+      "label": "Blu-ray Disc",
+      "sub": "Optics",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q47770 P571"
+    },
+    {
       "id": "Q402",
       "label": "Higgs boson",
       "sub": "Physics",
       "value": 2012,
       "display": "2012",
       "sourceRef": "Wikidata Q402 P575"
+    },
+    {
+      "id": "Q23702848",
+      "label": "Panama Papers",
+      "sub": "Technology",
+      "value": 2015,
+      "display": "2015",
+      "sourceRef": "Wikidata Q23702848 P575"
     }
   ]
 }

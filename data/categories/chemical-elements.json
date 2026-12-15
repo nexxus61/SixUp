@@ -18,7 +18,7 @@
     {
       "name": "PubChem PUG REST periodic table (official NCBI API)",
       "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/JSON",
-      "retrievedAt": "2026-12-15T18:43:32Z",
+      "retrievedAt": "2026-12-15T18:50:22Z",
       "bytes": 44490,
       "sha256": "6abc1932a117fccc4c61bf9cdbcf96a0355beac82cddba82bd436e6ce4aee72a",
       "rawFile": "data/raw/pubchem-periodictable.json"
@@ -26,15 +26,15 @@
     {
       "name": "QLever Wikidata SPARQL: chemical elements (P1086) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:43:34Z",
+      "retrievedAt": "2026-12-15T18:50:23Z",
       "bytes": 1267171,
-      "sha256": "5dccb735db5ad0d145e5686773a6ff600a5f99a7ba90a1972929afbc1f4fb92e",
+      "sha256": "2862e47ec24691049d5c7c4c4f663c03c9a6e9af7cc84d1d32cfcb9340e44403",
       "rawFile": "data/raw/qlever-elements.json",
       "querySha256": "a66612af0335c867d783bfb420a4cb6b5e848900f485fa47bbf58c2a9145ae8c"
     }
   ],
-  "generatedAt": "2026-12-15T18:43:32Z",
-  "generator": "scripts/fetch_group2_history_science.py v1.2.0",
+  "generatedAt": "2026-12-15T18:50:22Z",
+  "generator": "scripts/fetch_group2_history_science.py v1.2.1",
   "itemCount": 80,
   "items": [
     {

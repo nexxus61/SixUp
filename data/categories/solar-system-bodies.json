@@ -18,24 +18,24 @@
     {
       "name": "QLever Wikidata SPARQL: solar system bodies (P2386, P2120) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:43:43Z",
+      "retrievedAt": "2026-12-15T18:50:30Z",
       "bytes": 1190381,
-      "sha256": "de9fb45d716f037621e5ab7a99e93e7e992c505a46a41b94b793edad94a07da6",
+      "sha256": "92343be0424f13e4ee82ebf9e3b5a7878c5a9cde232e818690bf812425588a5c",
       "rawFile": "data/raw/qlever-solar-bodies.json",
       "querySha256": "d29a90cce1501a87afaa40061903dd006cd9c81d4b87065df557cbc690027762"
     },
     {
       "name": "QLever Wikidata SPARQL: solar body classes (P31) (batch 1, 150 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:43:44Z",
+      "retrievedAt": "2026-12-15T18:50:30Z",
       "bytes": 20681,
-      "sha256": "578f9ac52910f7c40bb40cde9ed3882a2f6b071b867d61c01190cf79fd373116",
+      "sha256": "21cb820e85de82ec60d5c9dae3ae3c98d4a7437583cc9adaab01082c46d6ae29",
       "rawFile": "data/raw/qlever-solar-types-1.json",
       "querySha256": "90f5fccf8ea4c4202916a2edc19da147fabaac8aa277cc33d324037b1173d62f"
     }
   ],
-  "generatedAt": "2026-12-15T18:43:32Z",
-  "generator": "scripts/fetch_group2_history_science.py v1.2.0",
+  "generatedAt": "2026-12-15T18:50:22Z",
+  "generator": "scripts/fetch_group2_history_science.py v1.2.1",
   "itemCount": 45,
   "items": [
     {

@@ -18,16 +18,16 @@
     {
       "name": "QLever Wikidata SPARQL: landmark heights (P2048) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:43:49Z",
+      "retrievedAt": "2026-12-15T18:50:33Z",
       "bytes": 242785,
-      "sha256": "8814363a21c378da3692c397e64dd5681aaaabe2be731dc978e4655f5b6c62f2",
+      "sha256": "79494bb99f780aca02634880ee611c88f1d49f28bf34ae4317cfed99bea7383e",
       "rawFile": "data/raw/qlever-landmarks-height.json",
       "querySha256": "8cf78f727ce967f63f34aac7351b852310a708186b39174a237831bbce500ccf"
     },
     {
       "name": "REST Countries v3.1 source file (official GitLab repository)",
       "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
-      "retrievedAt": "2026-12-15T18:43:44Z",
+      "retrievedAt": "2026-12-15T18:50:31Z",
       "bytes": 1475287,
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "rawFile": "data/raw/rest-countries-v3.1.json"
@@ -35,24 +35,24 @@
     {
       "name": "QLever Wikidata SPARQL: landmark countries P17 (batch 1, 140 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:43:51Z",
-      "bytes": 33789,
-      "sha256": "c1b246dd69b3beca1de4582376c9889c051dcf49d82f3687ad8af557ffbecdec",
+      "retrievedAt": "2026-12-15T18:50:34Z",
+      "bytes": 33749,
+      "sha256": "172b70f19c8ec8f8e507d4caefeb35e47198672da2f7f6ce3cf515a5010c45b3",
       "rawFile": "data/raw/qlever-landmark-countries-1.json",
-      "querySha256": "88e833a92df4a096abf9facc35e523f752211d464c85565df3d1c8ab926db646"
+      "querySha256": "6168161916224202095171fe58c108e45477b7a50cfe3426f279d5f870cdd41f"
     },
     {
       "name": "QLever Wikidata SPARQL: landmark classes (P31) (batch 1, 140 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:43:50Z",
-      "bytes": 21168,
-      "sha256": "2023584b13d864c46281dd67cc151b5a86ffcb090a57e47981c391d4a4177b7e",
+      "retrievedAt": "2026-12-15T18:50:33Z",
+      "bytes": 21154,
+      "sha256": "396d66a8c993ba9f5545e2e624821367dd77954aab8f004ddf7a32a16fbc6904",
       "rawFile": "data/raw/qlever-landmark-types-1.json",
-      "querySha256": "ec5c4a62b9d4884c2f4253d0b4eccfcdc141343d2b689ac0608ef18f12cf6cd4"
+      "querySha256": "5ba47bfebc44e5e994af3d3ae458398d0f0889f421b39df2a243845eb8640a96"
     }
   ],
-  "generatedAt": "2026-12-15T18:43:32Z",
-  "generator": "scripts/fetch_group2_history_science.py v1.2.0",
+  "generatedAt": "2026-12-15T18:50:22Z",
+  "generator": "scripts/fetch_group2_history_science.py v1.2.1",
   "itemCount": 120,
   "items": [
     {
@@ -470,6 +470,14 @@
       "value": 77,
       "display": "77 m",
       "sourceRef": "Wikidata Q330385 P2048"
+    },
+    {
+      "id": "Q215208",
+      "label": "Church of the Savior on Blood",
+      "sub": "Russia",
+      "value": 81,
+      "display": "81 m",
+      "sourceRef": "Wikidata Q215208 P2048"
     },
     {
       "id": "Q206823",
@@ -926,14 +934,6 @@
       "value": 452,
       "display": "452 m",
       "sourceRef": "Wikidata Q83063 P2048"
-    },
-    {
-      "id": "Q9188",
-      "label": "Empire State Building",
-      "sub": "United States",
-      "value": 453,
-      "display": "453 m",
-      "sourceRef": "Wikidata Q9188 P2048"
     },
     {
       "id": "Q223207",

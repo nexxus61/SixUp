@@ -18,24 +18,24 @@
     {
       "name": "QLever Wikidata SPARQL: historical events (P585, P580, P582, P619) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:44:03Z",
+      "retrievedAt": "2026-12-15T18:50:44Z",
       "bytes": 1378159,
-      "sha256": "b2aaa4f2c70b4fad80d87e33e7246179ddf729c2bb8ebf0969780c19f57c3b68",
+      "sha256": "0e41e0a6e339ccfe3a08f68050ce1db1a7e6213105a9a07d6a36abb23029f1e8",
       "rawFile": "data/raw/qlever-events.json",
       "querySha256": "ea6fbc9da9789f37ead44f0cfc9db640e1c395be74db23c0eee94c41da3d14b1"
     },
     {
       "name": "QLever Wikidata SPARQL: event classes (P31) (batch 1, 140 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T18:44:04Z",
-      "bytes": 18738,
-      "sha256": "5a7e11db99e47b696e716c89b260655cc72f3eafc8fc5a3a1dada9410226aaa2",
+      "retrievedAt": "2026-12-15T18:50:44Z",
+      "bytes": 18728,
+      "sha256": "b26380d1d572fe8de7e81d46db9fbb1f92b632448ac475011f875145c2644c2a",
       "rawFile": "data/raw/qlever-event-types-1.json",
-      "querySha256": "527c97113afb34f057bac04b3fe7df43554e6bb9b76c71316268d1b5122956ac"
+      "querySha256": "3748b673b716472c3b922890cba97e7a9e3e757d353093655a9ecf4329a2006c"
     }
   ],
-  "generatedAt": "2026-12-15T18:43:32Z",
-  "generator": "scripts/fetch_group2_history_science.py v1.2.0",
+  "generatedAt": "2026-12-15T18:50:22Z",
+  "generator": "scripts/fetch_group2_history_science.py v1.2.1",
   "itemCount": 120,
   "items": [
     {
@@ -383,6 +383,14 @@
       "sourceRef": "Wikidata Q178687 P580"
     },
     {
+      "id": "Q170850",
+      "label": "Anglo-Zanzibar War",
+      "sub": "War",
+      "value": 1896,
+      "display": "1896",
+      "sourceRef": "Wikidata Q170850 P580"
+    },
+    {
       "id": "Q12583",
       "label": "Spanish–American War",
       "sub": "War",
@@ -623,6 +631,14 @@
       "sourceRef": "Wikidata Q488 P585"
     },
     {
+      "id": "Q154182",
+      "label": "Battle of Berlin",
+      "sub": "Battle",
+      "value": 1945,
+      "display": "1945",
+      "sourceRef": "Wikidata Q154182 P580"
+    },
+    {
       "id": "Q171328",
       "label": "Charter of the United Nations",
       "sub": "Treaty",
@@ -759,6 +775,14 @@
       "sourceRef": "Wikidata Q43653 P619"
     },
     {
+      "id": "Q51402",
+      "label": "Stonewall riots",
+      "sub": "Protest",
+      "value": 1969,
+      "display": "1969",
+      "sourceRef": "Wikidata Q51402 P580"
+    },
+    {
       "id": "Q170170",
       "label": "Ramsar Convention",
       "sub": "Treaty",
@@ -879,14 +903,6 @@
       "sourceRef": "Wikidata Q47359 P585"
     },
     {
-      "id": "Q10806",
-      "label": "September 11 attacks",
-      "sub": "Historical Event",
-      "value": 2001,
-      "display": "2001",
-      "sourceRef": "Wikidata Q10806 P585"
-    },
-    {
       "id": "Q545449",
       "label": "Iraq War",
       "sub": "War",
@@ -967,14 +983,6 @@
       "sourceRef": "Wikidata Q15860072 P580"
     },
     {
-      "id": "Q18718876",
-      "label": "Charlie Hebdo shooting",
-      "sub": "Terrorist Attack",
-      "value": 2015,
-      "display": "2015",
-      "sourceRef": "Wikidata Q18718876 P585"
-    },
-    {
       "id": "Q21707860",
       "label": "Paris Agreement",
       "sub": "Treaty",
@@ -989,14 +997,6 @@
       "value": 2019,
       "display": "2019",
       "sourceRef": "Wikidata Q81068910 P580"
-    },
-    {
-      "id": "Q62066211",
-      "label": "Christchurch mosque shootings",
-      "sub": "Terrorist Attack",
-      "value": 2019,
-      "display": "2019",
-      "sourceRef": "Wikidata Q62066211 P585"
     }
   ]
 }
