@@ -1,0 +1,878 @@
+{
+  "id": "paintings-year",
+  "group": "group3b",
+  "title": "Famous Paintings: Year Created",
+  "prompt": "Sort these paintings by the year they were made.",
+  "unit": "year",
+  "normalSort": "asc",
+  "directions": {
+    "asc": "Oldest → Newest",
+    "desc": "Newest → Oldest"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapAbs": 1
+  },
+  "sourceNote": "Year created — Wikidata P571 (inception, exact year) via QLever; paintings (P31 = Q3305213) with ≥ 25 sitelinks; artist (P170) required. Paintings whose P571 values differ by more than 2 years, generic or shared titles, names in parentheses excluded; 1300–2025. Retrieved 2026-12-15.",
+  "sources": [
+    {
+      "name": "QLever Wikidata SPARQL: Famous Paintings: Year Created (P571 earliest exact year) [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T19:27:06Z",
+      "sha256": "e5a20cc26fa9985fc56d0bb62a48873f19b6e257701e51d3fc24339ebcc5ed6d",
+      "bytes": 130594
+    },
+    {
+      "name": "QLever Wikidata SPARQL: paintings-year classes and artist (P170) (batch 1, 126 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T19:27:13Z",
+      "sha256": "e859fc70bc1913ee2999e34d31aa9c24fdee53ac78f54654687e5f6a15c324b4",
+      "bytes": 132808
+    }
+  ],
+  "generatedAt": "2026-12-15T19:25:51Z",
+  "generator": "scripts/fetch_group3b_culture.py v1.0.0",
+  "itemCount": 105,
+  "items": [
+    {
+      "id": "Q734834",
+      "label": "Ghent Altarpiece",
+      "sub": "Jan van Eyck & Hubert van Eyck",
+      "value": 1432,
+      "display": "1432",
+      "sourceRef": "Wikidata Q734834 P571"
+    },
+    {
+      "id": "Q220859",
+      "label": "Arnolfini Portrait",
+      "sub": "Jan van Eyck",
+      "value": 1434,
+      "display": "1434",
+      "sourceRef": "Wikidata Q220859 P571"
+    },
+    {
+      "id": "Q568847",
+      "label": "The Descent from the Cross",
+      "sub": "Rogier van der Weyden",
+      "value": 1435,
+      "display": "1435",
+      "sourceRef": "Wikidata Q568847 P571"
+    },
+    {
+      "id": "Q1059211",
+      "label": "The Baptism of Christ",
+      "sub": "Leonardo da Vinci",
+      "value": 1472,
+      "display": "1472",
+      "sourceRef": "Wikidata Q1059211 P571"
+    },
+    {
+      "id": "Q698015",
+      "label": "Madonna of the Carnation",
+      "sub": "Leonardo da Vinci",
+      "value": 1475,
+      "display": "1475",
+      "sourceRef": "Wikidata Q698015 P571"
+    },
+    {
+      "id": "Q546297",
+      "label": "Lamentation of Christ",
+      "sub": "Andrea Mantegna",
+      "value": 1483,
+      "display": "1483",
+      "sourceRef": "Wikidata Q546297 P571"
+    },
+    {
+      "id": "Q2338404",
+      "label": "Portrait of a Musician",
+      "sub": "Leonardo da Vinci",
+      "value": 1485,
+      "display": "1485",
+      "sourceRef": "Wikidata Q2338404 P571"
+    },
+    {
+      "id": "Q2293953",
+      "label": "Venus and Mars",
+      "sub": "Sandro Botticelli",
+      "value": 1485,
+      "display": "1485",
+      "sourceRef": "Wikidata Q2293953 P571"
+    },
+    {
+      "id": "Q474338",
+      "label": "Lady with an Ermine",
+      "sub": "Leonardo da Vinci",
+      "value": 1490,
+      "display": "1490",
+      "sourceRef": "Wikidata Q474338 P571"
+    },
+    {
+      "id": "Q1327676",
+      "label": "Madonna Litta",
+      "sub": "Leonardo da Vinci",
+      "value": 1490,
+      "display": "1490",
+      "sourceRef": "Wikidata Q1327676 P571"
+    },
+    {
+      "id": "Q656434",
+      "label": "La Belle Ferronnière",
+      "sub": "Leonardo da Vinci",
+      "value": 1495,
+      "display": "1495",
+      "sourceRef": "Wikidata Q656434 P571"
+    },
+    {
+      "id": "Q2546309",
+      "label": "Self-Portrait with Fur-Trimmed Robe",
+      "sub": "Albrecht Dürer",
+      "value": 1500,
+      "display": "1500",
+      "sourceRef": "Wikidata Q2546309 P571"
+    },
+    {
+      "id": "Q2030685",
+      "label": "The Marriage of the Virgin",
+      "sub": "Raphael",
+      "value": 1504,
+      "display": "1504",
+      "sourceRef": "Wikidata Q2030685 P571"
+    },
+    {
+      "id": "Q1212937",
+      "label": "The Ambassadors",
+      "sub": "Hans Holbein the Younger",
+      "value": 1533,
+      "display": "1533",
+      "sourceRef": "Wikidata Q1212937 P571"
+    },
+    {
+      "id": "Q727875",
+      "label": "Venus of Urbino",
+      "sub": "Titian",
+      "value": 1538,
+      "display": "1538",
+      "sourceRef": "Wikidata Q727875 P571"
+    },
+    {
+      "id": "Q644856",
+      "label": "The Triumph of Death",
+      "sub": "Pieter Bruegel the Elder",
+      "value": 1562,
+      "display": "1562",
+      "sourceRef": "Wikidata Q644856 P571"
+    },
+    {
+      "id": "Q500985",
+      "label": "The Hunters in the Snow",
+      "sub": "Pieter Bruegel the Elder",
+      "value": 1565,
+      "display": "1565",
+      "sourceRef": "Wikidata Q500985 P571"
+    },
+    {
+      "id": "Q1192570",
+      "label": "The Blind Leading the Blind",
+      "sub": "Pieter Bruegel the Elder",
+      "value": 1568,
+      "display": "1568",
+      "sourceRef": "Wikidata Q1192570 P571"
+    },
+    {
+      "id": "Q1122842",
+      "label": "The Magpie on the Gallows",
+      "sub": "Pieter Bruegel the Elder",
+      "value": 1568,
+      "display": "1568",
+      "sourceRef": "Wikidata Q1122842 P571"
+    },
+    {
+      "id": "Q603751",
+      "label": "The Peasant Wedding",
+      "sub": "Pieter Bruegel the Elder",
+      "value": 1568,
+      "display": "1568",
+      "sourceRef": "Wikidata Q603751 P571"
+    },
+    {
+      "id": "Q94802",
+      "label": "The Burial of the Count of Orgaz",
+      "sub": "El Greco",
+      "value": 1586,
+      "display": "1586",
+      "sourceRef": "Wikidata Q94802 P571"
+    },
+    {
+      "id": "Q2293936",
+      "label": "Self-Portrait as Bacchus",
+      "sub": "Caravaggio",
+      "value": 1595,
+      "display": "1595",
+      "sourceRef": "Wikidata Q2293936 P571"
+    },
+    {
+      "id": "Q883994",
+      "label": "View of Toledo",
+      "sub": "El Greco",
+      "value": 1596,
+      "display": "1596",
+      "sourceRef": "Wikidata Q883994 P571"
+    },
+    {
+      "id": "Q2011510",
+      "label": "Bacchus",
+      "sub": "Caravaggio",
+      "value": 1598,
+      "display": "1598",
+      "sourceRef": "Wikidata Q2011510 P571"
+    },
+    {
+      "id": "Q2470123",
+      "label": "Judith Beheading Holofernes",
+      "sub": "Caravaggio",
+      "value": 1598,
+      "display": "1598",
+      "sourceRef": "Wikidata Q2470123 P571"
+    },
+    {
+      "id": "Q969377",
+      "label": "The Calling of Saint Matthew",
+      "sub": "Caravaggio",
+      "value": 1600,
+      "display": "1600",
+      "sourceRef": "Wikidata Q969377 P571"
+    },
+    {
+      "id": "Q318947",
+      "label": "Supper at Emmaus",
+      "sub": "Caravaggio",
+      "value": 1601,
+      "display": "1601",
+      "sourceRef": "Wikidata Q318947 P571"
+    },
+    {
+      "id": "Q2727560",
+      "label": "The Beheading of Saint John the Baptist",
+      "sub": "Caravaggio",
+      "value": 1608,
+      "display": "1608",
+      "sourceRef": "Wikidata Q2727560 P571"
+    },
+    {
+      "id": "Q661378",
+      "label": "The Anatomy Lesson of Dr. Nicolaes Tulp",
+      "sub": "Rembrandt",
+      "value": 1632,
+      "display": "1632",
+      "sourceRef": "Wikidata Q661378 P571"
+    },
+    {
+      "id": "Q2246489",
+      "label": "The Storm on the Sea of Galilee",
+      "sub": "Rembrandt",
+      "value": 1633,
+      "display": "1633",
+      "sourceRef": "Wikidata Q2246489 P571"
+    },
+    {
+      "id": "Q1133420",
+      "label": "The Surrender of Breda",
+      "sub": "Diego Velázquez",
+      "value": 1634,
+      "display": "1634",
+      "sourceRef": "Wikidata Q1133420 P571"
+    },
+    {
+      "id": "Q1167932",
+      "label": "Belshazzar's Feast",
+      "sub": "Rembrandt",
+      "value": 1636,
+      "display": "1636",
+      "sourceRef": "Wikidata Q1167932 P571"
+    },
+    {
+      "id": "Q219831",
+      "label": "The Night Watch",
+      "sub": "Rembrandt",
+      "value": 1642,
+      "display": "1642",
+      "sourceRef": "Wikidata Q219831 P571"
+    },
+    {
+      "id": "Q275349",
+      "label": "Rokeby Venus",
+      "sub": "Diego Velázquez",
+      "value": 1644,
+      "display": "1644",
+      "sourceRef": "Wikidata Q275349 P571"
+    },
+    {
+      "id": "Q208758",
+      "label": "Las Meninas",
+      "sub": "Diego Velázquez",
+      "value": 1656,
+      "display": "1656",
+      "sourceRef": "Wikidata Q208758 P571"
+    },
+    {
+      "id": "Q586035",
+      "label": "The Little Street",
+      "sub": "Johannes Vermeer",
+      "value": 1658,
+      "display": "1658",
+      "sourceRef": "Wikidata Q586035 P571"
+    },
+    {
+      "id": "Q167605",
+      "label": "The Milkmaid",
+      "sub": "Johannes Vermeer",
+      "value": 1660,
+      "display": "1660",
+      "sourceRef": "Wikidata Q167605 P571"
+    },
+    {
+      "id": "Q544315",
+      "label": "The Astronomer",
+      "sub": "Johannes Vermeer",
+      "value": 1664,
+      "display": "1664",
+      "sourceRef": "Wikidata Q544315 P571"
+    },
+    {
+      "id": "Q185372",
+      "label": "Girl with a Pearl Earring",
+      "sub": "Johannes Vermeer",
+      "value": 1665,
+      "display": "1665",
+      "sourceRef": "Wikidata Q185372 P571"
+    },
+    {
+      "id": "Q969367",
+      "label": "Woman Holding a Balance",
+      "sub": "Johannes Vermeer",
+      "value": 1665,
+      "display": "1665",
+      "sourceRef": "Wikidata Q969367 P571"
+    },
+    {
+      "id": "Q1651874",
+      "label": "A Philosopher Lecturing on the Orrery",
+      "sub": "Joseph Wright of Derby",
+      "value": 1766,
+      "display": "1766",
+      "sourceRef": "Wikidata Q1651874 P571"
+    },
+    {
+      "id": "Q1167796",
+      "label": "An Experiment on a Bird in the Air Pump",
+      "sub": "Joseph Wright of Derby",
+      "value": 1768,
+      "display": "1768",
+      "sourceRef": "Wikidata Q1167796 P571"
+    },
+    {
+      "id": "Q2629423",
+      "label": "A Young Girl Reading",
+      "sub": "Jean-Honoré Fragonard",
+      "value": 1770,
+      "display": "1770",
+      "sourceRef": "Wikidata Q2629423 P571"
+    },
+    {
+      "id": "Q604761",
+      "label": "The Blue Boy",
+      "sub": "Thomas Gainsborough",
+      "value": 1770,
+      "display": "1770",
+      "sourceRef": "Wikidata Q604761 P571"
+    },
+    {
+      "id": "Q476458",
+      "label": "The Oath of the Horatii",
+      "sub": "Jacques-Louis David",
+      "value": 1784,
+      "display": "1784",
+      "sourceRef": "Wikidata Q476458 P571"
+    },
+    {
+      "id": "Q1752990",
+      "label": "The Death of Socrates",
+      "sub": "Jacques-Louis David",
+      "value": 1787,
+      "display": "1787",
+      "sourceRef": "Wikidata Q1752990 P571"
+    },
+    {
+      "id": "Q636537",
+      "label": "The Death of Marat",
+      "sub": "Jacques-Louis David",
+      "value": 1793,
+      "display": "1793",
+      "sourceRef": "Wikidata Q636537 P571"
+    },
+    {
+      "id": "Q920030",
+      "label": "Charles IV of Spain and His Family",
+      "sub": "Francisco Goya",
+      "value": 1800,
+      "display": "1800",
+      "sourceRef": "Wikidata Q920030 P571"
+    },
+    {
+      "id": "Q2735507",
+      "label": "The Clothed Maja",
+      "sub": "Francisco Goya",
+      "value": 1800,
+      "display": "1800",
+      "sourceRef": "Wikidata Q2735507 P571"
+    },
+    {
+      "id": "Q1231009",
+      "label": "The Coronation of Napoleon",
+      "sub": "Jacques-Louis David",
+      "value": 1807,
+      "display": "1807",
+      "sourceRef": "Wikidata Q1231009 P571"
+    },
+    {
+      "id": "Q1978815",
+      "label": "Grande Odalisque",
+      "sub": "Jean-Auguste-Dominique Ingres",
+      "value": 1814,
+      "display": "1814",
+      "sourceRef": "Wikidata Q1978815 P571"
+    },
+    {
+      "id": "Q311243",
+      "label": "Wanderer above the Sea younes non non non ci je ne le connais plus je t envoie moi",
+      "sub": "Caspar David Friedrich",
+      "value": 1817,
+      "display": "1817",
+      "sourceRef": "Wikidata Q311243 P571"
+    },
+    {
+      "id": "Q1150997",
+      "label": "Saturn Devouring His Son",
+      "sub": "Francisco Goya",
+      "value": 1819,
+      "display": "1819",
+      "sourceRef": "Wikidata Q1150997 P571"
+    },
+    {
+      "id": "Q212616",
+      "label": "The Raft of the Medusa",
+      "sub": "Théodore Géricault",
+      "value": 1819,
+      "display": "1819",
+      "sourceRef": "Wikidata Q212616 P571"
+    },
+    {
+      "id": "Q2366825",
+      "label": "The Hay Wain",
+      "sub": "John Constable",
+      "value": 1821,
+      "display": "1821",
+      "sourceRef": "Wikidata Q2366825 P571"
+    },
+    {
+      "id": "Q2354251",
+      "label": "The Barque of Dante",
+      "sub": "Eugène Delacroix",
+      "value": 1822,
+      "display": "1822",
+      "sourceRef": "Wikidata Q2354251 P571"
+    },
+    {
+      "id": "Q2290433",
+      "label": "The Massacre at Chios",
+      "sub": "Eugène Delacroix",
+      "value": 1824,
+      "display": "1824",
+      "sourceRef": "Wikidata Q2290433 P571"
+    },
+    {
+      "id": "Q1133821",
+      "label": "Death of Sardanapalus",
+      "sub": "Eugène Delacroix",
+      "value": 1827,
+      "display": "1827",
+      "sourceRef": "Wikidata Q1133821 P571"
+    },
+    {
+      "id": "Q29530",
+      "label": "Liberty Leading the People",
+      "sub": "Eugène Delacroix",
+      "value": 1830,
+      "display": "1830",
+      "sourceRef": "Wikidata Q29530 P571"
+    },
+    {
+      "id": "Q2521909",
+      "label": "The Last Day of Pompeii",
+      "sub": "Karl Bryullov",
+      "value": 1833,
+      "display": "1833",
+      "sourceRef": "Wikidata Q2521909 P571"
+    },
+    {
+      "id": "Q540488",
+      "label": "A Burial at Ornans",
+      "sub": "Gustave Courbet",
+      "value": 1850,
+      "display": "1850",
+      "sourceRef": "Wikidata Q540488 P571"
+    },
+    {
+      "id": "Q1070896",
+      "label": "The Ninth Wave",
+      "sub": "Ivan Aivazovsky",
+      "value": 1850,
+      "display": "1850",
+      "sourceRef": "Wikidata Q1070896 P571"
+    },
+    {
+      "id": "Q1065493",
+      "label": "Ophelia",
+      "sub": "John Everett Millais",
+      "value": 1851,
+      "display": "1851",
+      "sourceRef": "Wikidata Q1065493 P571"
+    },
+    {
+      "id": "Q1167178",
+      "label": "The Painter's Studio",
+      "sub": "Gustave Courbet",
+      "value": 1855,
+      "display": "1855",
+      "sourceRef": "Wikidata Q1167178 P571"
+    },
+    {
+      "id": "Q1215604",
+      "label": "The Source",
+      "sub": "Jean-Auguste-Dominique Ingres",
+      "value": 1856,
+      "display": "1856",
+      "sourceRef": "Wikidata Q1215604 P571"
+    },
+    {
+      "id": "Q2027662",
+      "label": "The Turkish Bath",
+      "sub": "Jean-Auguste-Dominique Ingres",
+      "value": 1862,
+      "display": "1862",
+      "sourceRef": "Wikidata Q2027662 P571"
+    },
+    {
+      "id": "Q152509",
+      "label": "Luncheon on the Grass",
+      "sub": "Édouard Manet",
+      "value": 1863,
+      "display": "1863",
+      "sourceRef": "Wikidata Q152509 P571"
+    },
+    {
+      "id": "Q737062",
+      "label": "Olympia",
+      "sub": "Édouard Manet",
+      "value": 1863,
+      "display": "1863",
+      "sourceRef": "Wikidata Q737062 P571"
+    },
+    {
+      "id": "Q334138",
+      "label": "L'Origine du monde",
+      "sub": "Gustave Courbet",
+      "value": 1866,
+      "display": "1866",
+      "sourceRef": "Wikidata Q334138 P571"
+    },
+    {
+      "id": "Q326503",
+      "label": "The Sleepers",
+      "sub": "Gustave Courbet",
+      "value": 1866,
+      "display": "1866",
+      "sourceRef": "Wikidata Q326503 P571"
+    },
+    {
+      "id": "Q775407",
+      "label": "The Balcony",
+      "sub": "Édouard Manet",
+      "value": 1868,
+      "display": "1868",
+      "sourceRef": "Wikidata Q775407 P571"
+    },
+    {
+      "id": "Q175628",
+      "label": "Barge Haulers on the Volga",
+      "sub": "Ilya Repin",
+      "value": 1870,
+      "display": "1870",
+      "sourceRef": "Wikidata Q175628 P571"
+    },
+    {
+      "id": "Q687182",
+      "label": "Whistler's Mother",
+      "sub": "James McNeill Whistler",
+      "value": 1871,
+      "display": "1871",
+      "sourceRef": "Wikidata Q687182 P571"
+    },
+    {
+      "id": "Q328523",
+      "label": "Impression, Sunrise",
+      "sub": "Claude Monet",
+      "value": 1872,
+      "display": "1872",
+      "sourceRef": "Wikidata Q328523 P571"
+    },
+    {
+      "id": "Q1239950",
+      "label": "L'Absinthe",
+      "sub": "Edgar Degas",
+      "value": 1875,
+      "display": "1875",
+      "sourceRef": "Wikidata Q1239950 P571"
+    },
+    {
+      "id": "Q683274",
+      "label": "Bal du moulin de la Galette",
+      "sub": "Pierre-Auguste Renoir",
+      "value": 1876,
+      "display": "1876",
+      "sourceRef": "Wikidata Q683274 P571"
+    },
+    {
+      "id": "Q1245354",
+      "label": "A Bar at the Folies-Bergère",
+      "sub": "Édouard Manet",
+      "value": 1882,
+      "display": "1882",
+      "sourceRef": "Wikidata Q1245354 P571"
+    },
+    {
+      "id": "Q1217003",
+      "label": "Portrait of an Unknown Woman",
+      "sub": "Ivan Kramskoi",
+      "value": 1883,
+      "display": "1883",
+      "sourceRef": "Wikidata Q1217003 P571"
+    },
+    {
+      "id": "Q1044742",
+      "label": "A Sunday Afternoon on the Island of La Grande Jatte",
+      "sub": "Georges Seurat",
+      "value": 1884,
+      "display": "1884",
+      "sourceRef": "Wikidata Q1044742 P571"
+    },
+    {
+      "id": "Q2664039",
+      "label": "Madame X",
+      "sub": "John Singer Sargent",
+      "value": 1884,
+      "display": "1884",
+      "sourceRef": "Wikidata Q2664039 P571"
+    },
+    {
+      "id": "Q154469",
+      "label": "The Potato Eaters",
+      "sub": "Vincent van Gogh",
+      "value": 1885,
+      "display": "1885",
+      "sourceRef": "Wikidata Q154469 P571"
+    },
+    {
+      "id": "Q1025704",
+      "label": "Café Terrace at Night",
+      "sub": "Vincent van Gogh",
+      "value": 1888,
+      "display": "1888",
+      "sourceRef": "Wikidata Q1025704 P571"
+    },
+    {
+      "id": "Q1464531",
+      "label": "Starry Night Over the Rhône",
+      "sub": "Vincent van Gogh",
+      "value": 1888,
+      "display": "1888",
+      "sourceRef": "Wikidata Q1464531 P571"
+    },
+    {
+      "id": "Q14866847",
+      "label": "Sunset at Montmajour",
+      "sub": "Vincent van Gogh",
+      "value": 1888,
+      "display": "1888",
+      "sourceRef": "Wikidata Q14866847 P571"
+    },
+    {
+      "id": "Q674846",
+      "label": "The Night Café",
+      "sub": "Vincent van Gogh",
+      "value": 1888,
+      "display": "1888",
+      "sourceRef": "Wikidata Q674846 P571"
+    },
+    {
+      "id": "Q1926628",
+      "label": "The Red Vineyard",
+      "sub": "Vincent van Gogh",
+      "value": 1888,
+      "display": "1888",
+      "sourceRef": "Wikidata Q1926628 P571"
+    },
+    {
+      "id": "Q2200610",
+      "label": "The Yellow House",
+      "sub": "Vincent van Gogh",
+      "value": 1888,
+      "display": "1888",
+      "sourceRef": "Wikidata Q2200610 P571"
+    },
+    {
+      "id": "Q2282256",
+      "label": "Irises",
+      "sub": "Vincent van Gogh",
+      "value": 1889,
+      "display": "1889",
+      "sourceRef": "Wikidata Q2282256 P571"
+    },
+    {
+      "id": "Q2666439",
+      "label": "Morning in a Pine Forest",
+      "sub": "Ivan Shishkin",
+      "value": 1889,
+      "display": "1889",
+      "sourceRef": "Wikidata Q2666439 P571"
+    },
+    {
+      "id": "Q45585",
+      "label": "The Starry Night",
+      "sub": "Vincent van Gogh",
+      "value": 1889,
+      "display": "1889",
+      "sourceRef": "Wikidata Q45585 P571"
+    },
+    {
+      "id": "Q500951",
+      "label": "The Yellow Christ",
+      "sub": "Paul Gauguin",
+      "value": 1889,
+      "display": "1889",
+      "sourceRef": "Wikidata Q500951 P571"
+    },
+    {
+      "id": "Q500554",
+      "label": "At Eternity's Gate",
+      "sub": "Vincent van Gogh",
+      "value": 1890,
+      "display": "1890",
+      "sourceRef": "Wikidata Q500554 P571"
+    },
+    {
+      "id": "Q1213917",
+      "label": "The Church at Auvers",
+      "sub": "Vincent van Gogh",
+      "value": 1890,
+      "display": "1890",
+      "sourceRef": "Wikidata Q1213917 P571"
+    },
+    {
+      "id": "Q634122",
+      "label": "Wheatfield with Crows",
+      "sub": "Vincent van Gogh",
+      "value": 1890,
+      "display": "1890",
+      "sourceRef": "Wikidata Q634122 P571"
+    },
+    {
+      "id": "Q3869871",
+      "label": "When Will You Marry?",
+      "sub": "Paul Gauguin",
+      "value": 1892,
+      "display": "1892",
+      "sourceRef": "Wikidata Q3869871 P571"
+    },
+    {
+      "id": "Q1219263",
+      "label": "The Sleeping Gypsy",
+      "sub": "Henri Rousseau",
+      "value": 1897,
+      "display": "1897",
+      "sourceRef": "Wikidata Q1219263 P571"
+    },
+    {
+      "id": "Q471289",
+      "label": "The Wounded Angel",
+      "sub": "Hugo Simberg",
+      "value": 1903,
+      "display": "1903",
+      "sourceRef": "Wikidata Q471289 P571"
+    },
+    {
+      "id": "Q910199",
+      "label": "Les Demoiselles d'Avignon",
+      "sub": "Pablo Picasso",
+      "value": 1907,
+      "display": "1907",
+      "sourceRef": "Wikidata Q910199 P571"
+    },
+    {
+      "id": "Q354396",
+      "label": "Portrait of Adele Bloch-Bauer I",
+      "sub": "Gustav Klimt",
+      "value": 1907,
+      "display": "1907",
+      "sourceRef": "Wikidata Q354396 P571"
+    },
+    {
+      "id": "Q1061035",
+      "label": "The Treachery of Images",
+      "sub": "René Magritte",
+      "value": 1929,
+      "display": "1929",
+      "sourceRef": "Wikidata Q1061035 P571"
+    },
+    {
+      "id": "Q464782",
+      "label": "American Gothic",
+      "sub": "Grant Wood",
+      "value": 1930,
+      "display": "1930",
+      "sourceRef": "Wikidata Q464782 P571"
+    },
+    {
+      "id": "Q25729",
+      "label": "The Persistence of Memory",
+      "sub": "Salvador Dalí",
+      "value": 1931,
+      "display": "1931",
+      "sourceRef": "Wikidata Q25729 P571"
+    },
+    {
+      "id": "Q175036",
+      "label": "Guernica",
+      "sub": "Pablo Picasso",
+      "value": 1937,
+      "display": "1937",
+      "sourceRef": "Wikidata Q175036 P571"
+    },
+    {
+      "id": "Q83872",
+      "label": "Nighthawks",
+      "sub": "Edward Hopper",
+      "value": 1942,
+      "display": "1942",
+      "sourceRef": "Wikidata Q83872 P571"
+    },
+    {
+      "id": "Q2697937",
+      "label": "Campbell's Soup Cans",
+      "sub": "Andy Warhol",
+      "value": 1962,
+      "display": "1962",
+      "sourceRef": "Wikidata Q2697937 P571"
+    }
+  ]
+}

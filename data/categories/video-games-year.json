@@ -1,0 +1,998 @@
+{
+  "id": "video-games-year",
+  "group": "group3b",
+  "title": "Video Games: Release Year",
+  "prompt": "Sort these video games by release year.",
+  "unit": "year",
+  "normalSort": "asc",
+  "directions": {
+    "asc": "Oldest → Newest",
+    "desc": "Newest → Oldest"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapAbs": 1
+  },
+  "sourceNote": "Release year — Wikidata P577 (earliest publication date with an exact year) via QLever; video games (P31 = Q7889) with ≥ 35 sitelinks; sub = developer (P178), else publisher (P123). Names with a 4-digit number, names in parentheses and same-named remakes (rival ≥ 25 sitelinks and ≥ 40%: both copies) excluded; 1950–2025. Retrieved 2026-12-15.",
+  "sources": [
+    {
+      "name": "QLever Wikidata SPARQL: Video Games: Release Year (P577 earliest exact year) [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T19:25:54Z",
+      "sha256": "8637ba98c3992ce37298be0144b5e7c73477ebfdbe4010509a573217bc0c4578",
+      "bytes": 791521
+    },
+    {
+      "name": "QLever Wikidata SPARQL: video-games-year classes and developer (P178), else publisher (P123) (batch 1, 160 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T19:26:01Z",
+      "sha256": "ca143955701ba833361c524e2041a9fe2d1f17dc8b37652c148880034ac38e15",
+      "bytes": 344169
+    }
+  ],
+  "generatedAt": "2026-12-15T19:25:51Z",
+  "generator": "scripts/fetch_group3b_culture.py v1.0.0",
+  "itemCount": 120,
+  "items": [
+    {
+      "id": "Q216293",
+      "label": "Pong",
+      "sub": "Atari, Inc.",
+      "value": 1972,
+      "display": "1972",
+      "sourceRef": "Wikidata Q216293 P577"
+    },
+    {
+      "id": "Q220665",
+      "label": "Space Invaders",
+      "sub": "Taito",
+      "value": 1978,
+      "display": "1978",
+      "sourceRef": "Wikidata Q220665 P577"
+    },
+    {
+      "id": "Q173626",
+      "label": "Pac-Man",
+      "sub": "Namco",
+      "value": 1980,
+      "display": "1980",
+      "sourceRef": "Wikidata Q173626 P577"
+    },
+    {
+      "id": "Q12384",
+      "label": "Donkey Kong",
+      "sub": "Nintendo",
+      "value": 1981,
+      "display": "1981",
+      "sourceRef": "Wikidata Q12384 P577"
+    },
+    {
+      "id": "Q11168",
+      "label": "Super Mario Bros.",
+      "sub": "Nintendo Entertainment Analysis & Development",
+      "value": 1985,
+      "display": "1985",
+      "sourceRef": "Wikidata Q11168 P577"
+    },
+    {
+      "id": "Q12395",
+      "label": "The Legend of Zelda",
+      "sub": "Nintendo",
+      "value": 1986,
+      "display": "1986",
+      "sourceRef": "Wikidata Q12395 P577"
+    },
+    {
+      "id": "Q639619",
+      "label": "Super Mario Bros. 3",
+      "sub": "Nintendo Entertainment Analysis & Development",
+      "value": 1988,
+      "display": "1988",
+      "sourceRef": "Wikidata Q639619 P577"
+    },
+    {
+      "id": "Q853143",
+      "label": "Super Mario World",
+      "sub": "Nintendo Entertainment Analysis & Development",
+      "value": 1990,
+      "display": "1990",
+      "sourceRef": "Wikidata Q853143 P577"
+    },
+    {
+      "id": "Q368286",
+      "label": "Civilization",
+      "sub": "MicroProse",
+      "value": 1991,
+      "display": "1991",
+      "sourceRef": "Wikidata Q368286 P577"
+    },
+    {
+      "id": "Q220960",
+      "label": "Diablo",
+      "sub": "Blizzard North",
+      "value": 1996,
+      "display": "1996",
+      "sourceRef": "Wikidata Q220960 P577"
+    },
+    {
+      "id": "Q217423",
+      "label": "Quake",
+      "sub": "id Software",
+      "value": 1996,
+      "display": "1996",
+      "sourceRef": "Wikidata Q217423 P577"
+    },
+    {
+      "id": "Q216995",
+      "label": "Super Mario 64",
+      "sub": "Nintendo Entertainment Analysis & Development",
+      "value": 1996,
+      "display": "1996",
+      "sourceRef": "Wikidata Q216995 P577"
+    },
+    {
+      "id": "Q207786",
+      "label": "Tamagotchi",
+      "sub": "Bandai",
+      "value": 1996,
+      "display": "1996",
+      "sourceRef": "Wikidata Q207786 P577"
+    },
+    {
+      "id": "Q220767",
+      "label": "Age of Empires",
+      "sub": "Ensemble Studios",
+      "value": 1997,
+      "display": "1997",
+      "sourceRef": "Wikidata Q220767 P577"
+    },
+    {
+      "id": "Q60102",
+      "label": "Fallout",
+      "sub": "Black Isle Studios",
+      "value": 1997,
+      "display": "1997",
+      "sourceRef": "Wikidata Q60102 P577"
+    },
+    {
+      "id": "Q214232",
+      "label": "Final Fantasy VII",
+      "sub": "Square",
+      "value": 1997,
+      "display": "1997",
+      "sourceRef": "Wikidata Q214232 P577"
+    },
+    {
+      "id": "Q94501",
+      "label": "Grand Theft Auto",
+      "sub": "Rockstar North",
+      "value": 1998,
+      "display": "1998",
+      "sourceRef": "Wikidata Q94501 P577"
+    },
+    {
+      "id": "Q279744",
+      "label": "Half-Life",
+      "sub": "Valve Corporation",
+      "value": 1998,
+      "display": "1998",
+      "sourceRef": "Wikidata Q279744 P577"
+    },
+    {
+      "id": "Q6582527",
+      "label": "Metal Gear Solid",
+      "sub": "Konami",
+      "value": 1998,
+      "display": "1998",
+      "sourceRef": "Wikidata Q6582527 P577"
+    },
+    {
+      "id": "Q165929",
+      "label": "StarCraft",
+      "sub": "Blizzard Entertainment",
+      "value": 1998,
+      "display": "1998",
+      "sourceRef": "Wikidata Q165929 P577"
+    },
+    {
+      "id": "Q34852",
+      "label": "Age of Empires II: The Age of Kings",
+      "sub": "Ensemble Studios",
+      "value": 1999,
+      "display": "1999",
+      "sourceRef": "Wikidata Q34852 P577"
+    },
+    {
+      "id": "Q163628",
+      "label": "Counter-Strike",
+      "sub": "Valve Corporation",
+      "value": 1999,
+      "display": "1999",
+      "sourceRef": "Wikidata Q163628 P577"
+    },
+    {
+      "id": "Q245006",
+      "label": "Final Fantasy VIII",
+      "sub": "Square",
+      "value": 1999,
+      "display": "1999",
+      "sourceRef": "Wikidata Q245006 P577"
+    },
+    {
+      "id": "Q94460",
+      "label": "Grand Theft Auto 2",
+      "sub": "Rockstar North",
+      "value": 1999,
+      "display": "1999",
+      "sourceRef": "Wikidata Q94460 P577"
+    },
+    {
+      "id": "Q244033",
+      "label": "Diablo II",
+      "sub": "Blizzard North",
+      "value": 2000,
+      "display": "2000",
+      "sourceRef": "Wikidata Q244033 P577"
+    },
+    {
+      "id": "Q184816",
+      "label": "The Sims",
+      "sub": "Maxis",
+      "value": 2000,
+      "display": "2000",
+      "sourceRef": "Wikidata Q184816 P577"
+    },
+    {
+      "id": "Q223381",
+      "label": "Final Fantasy X",
+      "sub": "Square",
+      "value": 2001,
+      "display": "2001",
+      "sourceRef": "Wikidata Q223381 P577"
+    },
+    {
+      "id": "Q149106",
+      "label": "Grand Theft Auto III",
+      "sub": "Rockstar North",
+      "value": 2001,
+      "display": "2001",
+      "sourceRef": "Wikidata Q149106 P577"
+    },
+    {
+      "id": "Q276217",
+      "label": "Halo: Combat Evolved",
+      "sub": "Bungie & Gearbox Software",
+      "value": 2001,
+      "display": "2001",
+      "sourceRef": "Wikidata Q276217 P577"
+    },
+    {
+      "id": "Q1175156",
+      "label": "Max Payne",
+      "sub": "Remedy Entertainment",
+      "value": 2001,
+      "display": "2001",
+      "sourceRef": "Wikidata Q1175156 P577"
+    },
+    {
+      "id": "Q187732",
+      "label": "RuneScape",
+      "sub": "Jagex",
+      "value": 2001,
+      "display": "2001",
+      "sourceRef": "Wikidata Q187732 P577"
+    },
+    {
+      "id": "Q271062",
+      "label": "Age of Mythology",
+      "sub": "Ensemble Studios & SkyBox Labs",
+      "value": 2002,
+      "display": "2002",
+      "sourceRef": "Wikidata Q271062 P577"
+    },
+    {
+      "id": "Q94671",
+      "label": "Grand Theft Auto: Vice City",
+      "sub": "Rockstar North",
+      "value": 2002,
+      "display": "2002",
+      "sourceRef": "Wikidata Q94671 P577"
+    },
+    {
+      "id": "Q213217",
+      "label": "Mafia",
+      "sub": "2K Czech",
+      "value": 2002,
+      "display": "2002",
+      "sourceRef": "Wikidata Q213217 P577"
+    },
+    {
+      "id": "Q207948",
+      "label": "Warcraft III: Reign of Chaos",
+      "sub": "Blizzard Entertainment",
+      "value": 2002,
+      "display": "2002",
+      "sourceRef": "Wikidata Q207948 P577"
+    },
+    {
+      "id": "Q211096",
+      "label": "Call of Duty",
+      "sub": "Infinity Ward",
+      "value": 2003,
+      "display": "2003",
+      "sourceRef": "Wikidata Q211096 P577"
+    },
+    {
+      "id": "Q106827",
+      "label": "Second Life",
+      "sub": "Linden Lab",
+      "value": 2003,
+      "display": "2003",
+      "sourceRef": "Wikidata Q106827 P577"
+    },
+    {
+      "id": "Q337865",
+      "label": "Far Cry",
+      "sub": "Crytek",
+      "value": 2004,
+      "display": "2004",
+      "sourceRef": "Wikidata Q337865 P577"
+    },
+    {
+      "id": "Q83265",
+      "label": "Grand Theft Auto: San Andreas",
+      "sub": "Rockstar North",
+      "value": 2004,
+      "display": "2004",
+      "sourceRef": "Wikidata Q83265 P577"
+    },
+    {
+      "id": "Q193581",
+      "label": "Half-Life 2",
+      "sub": "Valve Corporation",
+      "value": 2004,
+      "display": "2004",
+      "sourceRef": "Wikidata Q193581 P577"
+    },
+    {
+      "id": "Q182771",
+      "label": "The Sims 2",
+      "sub": "Maxis",
+      "value": 2004,
+      "display": "2004",
+      "sourceRef": "Wikidata Q182771 P577"
+    },
+    {
+      "id": "Q170331",
+      "label": "Travian",
+      "sub": "Travian Games",
+      "value": 2004,
+      "display": "2004",
+      "sourceRef": "Wikidata Q170331 P577"
+    },
+    {
+      "id": "Q131007",
+      "label": "World of Warcraft",
+      "sub": "Blizzard Entertainment",
+      "value": 2004,
+      "display": "2004",
+      "sourceRef": "Wikidata Q131007 P577"
+    },
+    {
+      "id": "Q34869",
+      "label": "Age of Empires III",
+      "sub": "Ensemble Studios & Glu Mobile",
+      "value": 2005,
+      "display": "2005",
+      "sourceRef": "Wikidata Q34869 P577"
+    },
+    {
+      "id": "Q210298",
+      "label": "Call of Duty 2",
+      "sub": "Infinity Ward & Aspyr",
+      "value": 2005,
+      "display": "2005",
+      "sourceRef": "Wikidata Q210298 P577"
+    },
+    {
+      "id": "Q2377",
+      "label": "Civilization IV",
+      "sub": "Firaxis Games & Soren Johnson",
+      "value": 2005,
+      "display": "2005",
+      "sourceRef": "Wikidata Q2377 P577"
+    },
+    {
+      "id": "Q94778",
+      "label": "Grand Theft Auto: Liberty City Stories",
+      "sub": "Rockstar Leeds",
+      "value": 2005,
+      "display": "2005",
+      "sourceRef": "Wikidata Q94778 P577"
+    },
+    {
+      "id": "Q308961",
+      "label": "Call of Duty 3",
+      "sub": "Treyarch & Exakt Entertainment",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q308961 P577"
+    },
+    {
+      "id": "Q94640",
+      "label": "Grand Theft Auto: Vice City Stories",
+      "sub": "Rockstar Leeds",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q94640 P577"
+    },
+    {
+      "id": "Q219795",
+      "label": "Need for Speed: Carbon",
+      "sub": "EA Vancouver",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q219795 P577"
+    },
+    {
+      "id": "Q692989",
+      "label": "Roblox",
+      "sub": "Roblox Corporation",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q692989 P577"
+    },
+    {
+      "id": "Q49607",
+      "label": "The Elder Scrolls IV: Oblivion",
+      "sub": "Bethesda Game Studios",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q49607 P577"
+    },
+    {
+      "id": "Q71936",
+      "label": "Wii Sports",
+      "sub": "Nintendo Entertainment Analysis & Development",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q71936 P577"
+    },
+    {
+      "id": "Q200864",
+      "label": "Assassin's Creed",
+      "sub": "Ubisoft Montreal",
+      "value": 2007,
+      "display": "2007",
+      "sourceRef": "Wikidata Q200864 P577"
+    },
+    {
+      "id": "Q57270",
+      "label": "BioShock",
+      "sub": "Irrational Games",
+      "value": 2007,
+      "display": "2007",
+      "sourceRef": "Wikidata Q57270 P577"
+    },
+    {
+      "id": "Q76255",
+      "label": "Call of Duty 4: Modern Warfare",
+      "sub": "Infinity Ward & Treyarch",
+      "value": 2007,
+      "display": "2007",
+      "sourceRef": "Wikidata Q76255 P577"
+    },
+    {
+      "id": "Q274897",
+      "label": "Portal",
+      "sub": "Valve Corporation",
+      "value": 2007,
+      "display": "2007",
+      "sourceRef": "Wikidata Q274897 P577"
+    },
+    {
+      "id": "Q215861",
+      "label": "S.T.A.L.K.E.R.: Shadow of Chernobyl",
+      "sub": "GSC Game World",
+      "value": 2007,
+      "display": "2007",
+      "sourceRef": "Wikidata Q215861 P577"
+    },
+    {
+      "id": "Q382108",
+      "label": "Team Fortress 2",
+      "sub": "Valve Corporation",
+      "value": 2007,
+      "display": "2007",
+      "sourceRef": "Wikidata Q382108 P577"
+    },
+    {
+      "id": "Q207797",
+      "label": "Call of Duty: World at War",
+      "sub": "Treyarch & Arkane Studios",
+      "value": 2008,
+      "display": "2008",
+      "sourceRef": "Wikidata Q207797 P577"
+    },
+    {
+      "id": "Q221164",
+      "label": "Fallout 3",
+      "sub": "Bethesda Game Studios",
+      "value": 2008,
+      "display": "2008",
+      "sourceRef": "Wikidata Q221164 P577"
+    },
+    {
+      "id": "Q94797",
+      "label": "Grand Theft Auto IV",
+      "sub": "Rockstar North",
+      "value": 2008,
+      "display": "2008",
+      "sourceRef": "Wikidata Q94797 P577"
+    },
+    {
+      "id": "Q323981",
+      "label": "Left 4 Dead",
+      "sub": "Valve Corporation",
+      "value": 2008,
+      "display": "2008",
+      "sourceRef": "Wikidata Q323981 P577"
+    },
+    {
+      "id": "Q210844",
+      "label": "Spore",
+      "sub": "Maxis",
+      "value": 2008,
+      "display": "2008",
+      "sourceRef": "Wikidata Q210844 P577"
+    },
+    {
+      "id": "Q4558721",
+      "label": "Angry Birds",
+      "sub": "Rovio Entertainment",
+      "value": 2009,
+      "display": "2009",
+      "sourceRef": "Wikidata Q4558721 P577"
+    },
+    {
+      "id": "Q211735",
+      "label": "Assassin's Creed II",
+      "sub": "Ubisoft Montreal",
+      "value": 2009,
+      "display": "2009",
+      "sourceRef": "Wikidata Q211735 P577"
+    },
+    {
+      "id": "Q486351",
+      "label": "Call of Duty: Modern Warfare 2",
+      "sub": "Infinity Ward & Aspyr",
+      "value": 2009,
+      "display": "2009",
+      "sourceRef": "Wikidata Q486351 P577"
+    },
+    {
+      "id": "Q223341",
+      "label": "League of Legends",
+      "sub": "Riot Games",
+      "value": 2009,
+      "display": "2009",
+      "sourceRef": "Wikidata Q223341 P577"
+    },
+    {
+      "id": "Q49740",
+      "label": "Minecraft",
+      "sub": "Microsoft & Mojang Studios",
+      "value": 2009,
+      "display": "2009",
+      "sourceRef": "Wikidata Q49740 P577"
+    },
+    {
+      "id": "Q379128",
+      "label": "Plants vs. Zombies",
+      "sub": "PopCap Games",
+      "value": 2009,
+      "display": "2009",
+      "sourceRef": "Wikidata Q379128 P577"
+    },
+    {
+      "id": "Q185482",
+      "label": "The Sims 3",
+      "sub": "Maxis & EA Mobile",
+      "value": 2009,
+      "display": "2009",
+      "sourceRef": "Wikidata Q185482 P577"
+    },
+    {
+      "id": "Q677351",
+      "label": "Assassin's Creed: Brotherhood",
+      "sub": "Ubisoft Montreal",
+      "value": 2010,
+      "display": "2010",
+      "sourceRef": "Wikidata Q677351 P577"
+    },
+    {
+      "id": "Q207986",
+      "label": "Call of Duty: Black Ops",
+      "sub": "Treyarch",
+      "value": 2010,
+      "display": "2010",
+      "sourceRef": "Wikidata Q207986 P577"
+    },
+    {
+      "id": "Q59154",
+      "label": "Mafia II",
+      "sub": "2K Czech",
+      "value": 2010,
+      "display": "2010",
+      "sourceRef": "Wikidata Q59154 P577"
+    },
+    {
+      "id": "Q548203",
+      "label": "Red Dead Redemption",
+      "sub": "Rockstar San Diego",
+      "value": 2010,
+      "display": "2010",
+      "sourceRef": "Wikidata Q548203 P577"
+    },
+    {
+      "id": "Q590342",
+      "label": "World of Tanks",
+      "sub": "Wargaming",
+      "value": 2010,
+      "display": "2010",
+      "sourceRef": "Wikidata Q590342 P577"
+    },
+    {
+      "id": "Q791454",
+      "label": "Battlefield 3",
+      "sub": "DICE",
+      "value": 2011,
+      "display": "2011",
+      "sourceRef": "Wikidata Q791454 P577"
+    },
+    {
+      "id": "Q486233",
+      "label": "Call of Duty: Modern Warfare 3",
+      "sub": "Infinity Ward & Treyarch",
+      "value": 2011,
+      "display": "2011",
+      "sourceRef": "Wikidata Q486233 P577"
+    },
+    {
+      "id": "Q279446",
+      "label": "Portal 2",
+      "sub": "Valve Corporation",
+      "value": 2011,
+      "display": "2011",
+      "sourceRef": "Wikidata Q279446 P577"
+    },
+    {
+      "id": "Q332697",
+      "label": "Terraria",
+      "sub": "505 Games & Re-Logic",
+      "value": 2011,
+      "display": "2011",
+      "sourceRef": "Wikidata Q332697 P577"
+    },
+    {
+      "id": "Q323862",
+      "label": "The Elder Scrolls V: Skyrim",
+      "sub": "Bethesda Game Studios",
+      "value": 2011,
+      "display": "2011",
+      "sourceRef": "Wikidata Q323862 P577"
+    },
+    {
+      "id": "Q380918",
+      "label": "Call of Duty: Black Ops II",
+      "sub": "Treyarch",
+      "value": 2012,
+      "display": "2012",
+      "sourceRef": "Wikidata Q380918 P577"
+    },
+    {
+      "id": "Q8768018",
+      "label": "Candy Crush Saga",
+      "sub": "King",
+      "value": 2012,
+      "display": "2012",
+      "sourceRef": "Wikidata Q8768018 P577"
+    },
+    {
+      "id": "Q13399098",
+      "label": "Clash of Clans",
+      "sub": "Supercell",
+      "value": 2012,
+      "display": "2012",
+      "sourceRef": "Wikidata Q13399098 P577"
+    },
+    {
+      "id": "Q842146",
+      "label": "Counter-Strike: Global Offensive",
+      "sub": "Valve Corporation",
+      "value": 2012,
+      "display": "2012",
+      "sourceRef": "Wikidata Q842146 P577"
+    },
+    {
+      "id": "Q244030",
+      "label": "Diablo III",
+      "sub": "Blizzard Entertainment",
+      "value": 2012,
+      "display": "2012",
+      "sourceRef": "Wikidata Q244030 P577"
+    },
+    {
+      "id": "Q2632206",
+      "label": "Euro Truck Simulator 2",
+      "sub": "SCS Software",
+      "value": 2012,
+      "display": "2012",
+      "sourceRef": "Wikidata Q2632206 P577"
+    },
+    {
+      "id": "Q796529",
+      "label": "Far Cry 3",
+      "sub": "Massive Entertainment",
+      "value": 2012,
+      "display": "2012",
+      "sourceRef": "Wikidata Q796529 P577"
+    },
+    {
+      "id": "Q9176944",
+      "label": "Subway Surfers",
+      "sub": "Kiloo & SYBO Games",
+      "value": 2012,
+      "display": "2012",
+      "sourceRef": "Wikidata Q9176944 P577"
+    },
+    {
+      "id": "Q4052939",
+      "label": "War Thunder",
+      "sub": "Gaijin Entertainment",
+      "value": 2012,
+      "display": "2012",
+      "sourceRef": "Wikidata Q4052939 P577"
+    },
+    {
+      "id": "Q6052688",
+      "label": "Assassin's Creed IV: Black Flag",
+      "sub": "Ubisoft Montreal",
+      "value": 2013,
+      "display": "2013",
+      "sourceRef": "Wikidata Q6052688 P577"
+    },
+    {
+      "id": "Q12147068",
+      "label": "Call of Duty: Ghosts",
+      "sub": "Infinity Ward",
+      "value": 2013,
+      "display": "2013",
+      "sourceRef": "Wikidata Q12147068 P577"
+    },
+    {
+      "id": "Q771541",
+      "label": "Dota 2",
+      "sub": "Valve Corporation",
+      "value": 2013,
+      "display": "2013",
+      "sourceRef": "Wikidata Q771541 P577"
+    },
+    {
+      "id": "Q17452",
+      "label": "Grand Theft Auto V",
+      "sub": "Rockstar North",
+      "value": 2013,
+      "display": "2013",
+      "sourceRef": "Wikidata Q17452 P577"
+    },
+    {
+      "id": "Q1986744",
+      "label": "The Last of Us",
+      "sub": "Naughty Dog",
+      "value": 2013,
+      "display": "2013",
+      "sourceRef": "Wikidata Q1986744 P577"
+    },
+    {
+      "id": "Q16743064",
+      "label": "Call of Duty: Advanced Warfare",
+      "sub": "Sledgehammer Games",
+      "value": 2014,
+      "display": "2014",
+      "sourceRef": "Wikidata Q16743064 P577"
+    },
+    {
+      "id": "Q15992359",
+      "label": "Far Cry 4",
+      "sub": "Ubisoft Montreal",
+      "value": 2014,
+      "display": "2014",
+      "sourceRef": "Wikidata Q15992359 P577"
+    },
+    {
+      "id": "Q12579896",
+      "label": "The Sims 4",
+      "sub": "Maxis & The Sims Studio",
+      "value": 2014,
+      "display": "2014",
+      "sourceRef": "Wikidata Q12579896 P577"
+    },
+    {
+      "id": "Q20012932",
+      "label": "Agar.io",
+      "sub": "Matheus Valadares",
+      "value": 2015,
+      "display": "2015",
+      "sourceRef": "Wikidata Q20012932 P577"
+    },
+    {
+      "id": "Q10493813",
+      "label": "Fallout 4",
+      "sub": "Bethesda Game Studios",
+      "value": 2015,
+      "display": "2015",
+      "sourceRef": "Wikidata Q10493813 P577"
+    },
+    {
+      "id": "Q4267401",
+      "label": "The Witcher 3: Wild Hunt",
+      "sub": "CD Projekt RED",
+      "value": 2015,
+      "display": "2015",
+      "sourceRef": "Wikidata Q4267401 P577"
+    },
+    {
+      "id": "Q21039924",
+      "label": "Undertale",
+      "sub": "Toby Fox & 8-4",
+      "value": 2015,
+      "display": "2015",
+      "sourceRef": "Wikidata Q21039924 P577"
+    },
+    {
+      "id": "Q22095476",
+      "label": "Clash Royale",
+      "sub": "Supercell",
+      "value": 2016,
+      "display": "2016",
+      "sourceRef": "Wikidata Q22095476 P577"
+    },
+    {
+      "id": "Q15712701",
+      "label": "Hearts of Iron IV",
+      "sub": "Paradox Development Studio",
+      "value": 2016,
+      "display": "2016",
+      "sourceRef": "Wikidata Q15712701 P577"
+    },
+    {
+      "id": "Q20966579",
+      "label": "Pokémon Go",
+      "sub": "Niantic Games Team & Scopely",
+      "value": 2016,
+      "display": "2016",
+      "sourceRef": "Wikidata Q20966579 P577"
+    },
+    {
+      "id": "Q23013817",
+      "label": "Stardew Valley",
+      "sub": "Eric Barone & ConcernedApe LLC",
+      "value": 2016,
+      "display": "2016",
+      "sourceRef": "Wikidata Q23013817 P577"
+    },
+    {
+      "id": "Q349375",
+      "label": "Fortnite",
+      "sub": "Epic Games",
+      "value": 2017,
+      "display": "2017",
+      "sourceRef": "Wikidata Q349375 P577"
+    },
+    {
+      "id": "Q20155528",
+      "label": "Horizon Zero Dawn",
+      "sub": "Sony Interactive Entertainment",
+      "value": 2017,
+      "display": "2017",
+      "sourceRef": "Wikidata Q20155528 P577"
+    },
+    {
+      "id": "Q28937399",
+      "label": "PUBG: Battlegrounds",
+      "sub": "PUBG Studios",
+      "value": 2017,
+      "display": "2017",
+      "sourceRef": "Wikidata Q28937399 P577"
+    },
+    {
+      "id": "Q17185964",
+      "label": "The Legend of Zelda: Breath of the Wild",
+      "sub": "Monolith Soft Inc.",
+      "value": 2017,
+      "display": "2017",
+      "sourceRef": "Wikidata Q17185964 P577"
+    },
+    {
+      "id": "Q96417649",
+      "label": "Among Us",
+      "sub": "InnerSloth",
+      "value": 2018,
+      "display": "2018",
+      "sourceRef": "Wikidata Q96417649 P577"
+    },
+    {
+      "id": "Q30330493",
+      "label": "Brawl Stars",
+      "sub": "Supercell",
+      "value": 2018,
+      "display": "2018",
+      "sourceRef": "Wikidata Q30330493 P577"
+    },
+    {
+      "id": "Q30015130",
+      "label": "Far Cry 5",
+      "sub": "Ubisoft Montreal",
+      "value": 2018,
+      "display": "2018",
+      "sourceRef": "Wikidata Q30015130 P577"
+    },
+    {
+      "id": "Q27438121",
+      "label": "Red Dead Redemption 2",
+      "sub": "Rockstar San Diego",
+      "value": 2018,
+      "display": "2018",
+      "sourceRef": "Wikidata Q27438121 P577"
+    },
+    {
+      "id": "Q61478103",
+      "label": "Apex Legends",
+      "sub": "Respawn Entertainment",
+      "value": 2019,
+      "display": "2019",
+      "sourceRef": "Wikidata Q61478103 P577"
+    },
+    {
+      "id": "Q65059474",
+      "label": "Genshin Impact",
+      "sub": "miHoYo",
+      "value": 2020,
+      "display": "2020",
+      "sourceRef": "Wikidata Q65059474 P577"
+    },
+    {
+      "id": "Q27950674",
+      "label": "The Last of Us Part II",
+      "sub": "Naughty Dog",
+      "value": 2020,
+      "display": "2020",
+      "sourceRef": "Wikidata Q27950674 P577"
+    },
+    {
+      "id": "Q86919275",
+      "label": "Valorant",
+      "sub": "Riot Games",
+      "value": 2020,
+      "display": "2020",
+      "sourceRef": "Wikidata Q86919275 P577"
+    },
+    {
+      "id": "Q110367996",
+      "label": "Wordle",
+      "sub": "Josh Wardle",
+      "value": 2021,
+      "display": "2021",
+      "sourceRef": "Wikidata Q110367996 P577"
+    },
+    {
+      "id": "Q64826862",
+      "label": "Elden Ring",
+      "sub": "FromSoftware",
+      "value": 2022,
+      "display": "2022",
+      "sourceRef": "Wikidata Q64826862 P577"
+    }
+  ]
+}

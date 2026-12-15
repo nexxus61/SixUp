@@ -1,0 +1,998 @@
+{
+  "id": "books-year",
+  "group": "group3b",
+  "title": "Famous Books: First Published",
+  "prompt": "Sort these books by first publication year.",
+  "unit": "year",
+  "normalSort": "asc",
+  "directions": {
+    "asc": "Oldest → Newest",
+    "desc": "Newest → Oldest"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapAbs": 1
+  },
+  "sourceNote": "First published — Wikidata P577 (earliest exact year) via QLever; literary works, novels and written works with ≥ 40 sitelinks; author (P50) required. Religious texts, encyclopedias, periodicals, manga, comics and book series excluded; names with a 4-digit number or parentheses excluded; 1450–2025. Retrieved 2026-12-15.",
+  "sources": [
+    {
+      "name": "QLever Wikidata SPARQL: Famous Books: First Published (P577 earliest exact year) [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T19:26:13Z",
+      "sha256": "9ae0e84e531e3936cc6ccfe4d914ec5d5a14b9b711bf8614d829e1d9386d2200",
+      "bytes": 636404
+    },
+    {
+      "name": "QLever Wikidata SPARQL: books-year classes and author (P50) (batch 1, 160 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T19:26:18Z",
+      "sha256": "1154cd3720d9552f15bfbb63efdf6af7ca6be094d1ca9a19060d41099166ade3",
+      "bytes": 190312
+    }
+  ],
+  "generatedAt": "2026-12-15T19:25:51Z",
+  "generator": "scripts/fetch_group3b_culture.py v1.0.0",
+  "itemCount": 120,
+  "items": [
+    {
+      "id": "Q131719",
+      "label": "The Prince",
+      "sub": "Niccolò Machiavelli",
+      "value": 1532,
+      "display": "1532",
+      "sourceRef": "Wikidata Q131719 P577"
+    },
+    {
+      "id": "Q70784",
+      "label": "Journey to the West",
+      "sub": "Wu Cheng'en",
+      "value": 1592,
+      "display": "1592",
+      "sourceRef": "Wikidata Q70784 P577"
+    },
+    {
+      "id": "Q206400",
+      "label": "The Merchant of Venice",
+      "sub": "William Shakespeare",
+      "value": 1600,
+      "display": "1600",
+      "sourceRef": "Wikidata Q206400 P577"
+    },
+    {
+      "id": "Q480",
+      "label": "Don Quixote",
+      "sub": "Miguel de Cervantes",
+      "value": 1605,
+      "display": "1605",
+      "sourceRef": "Wikidata Q480 P577"
+    },
+    {
+      "id": "Q193034",
+      "label": "Leviathan",
+      "sub": "Thomas Hobbes",
+      "value": 1651,
+      "display": "1651",
+      "sourceRef": "Wikidata Q193034 P577"
+    },
+    {
+      "id": "Q28754",
+      "label": "Paradise Lost",
+      "sub": "John Milton",
+      "value": 1667,
+      "display": "1667",
+      "sourceRef": "Wikidata Q28754 P577"
+    },
+    {
+      "id": "Q205921",
+      "label": "Philosophiæ Naturalis Principia Mathematica",
+      "sub": "Isaac Newton",
+      "value": 1687,
+      "display": "1687",
+      "sourceRef": "Wikidata Q205921 P577"
+    },
+    {
+      "id": "Q483034",
+      "label": "Robinson Crusoe",
+      "sub": "Daniel Defoe",
+      "value": 1719,
+      "display": "1719",
+      "sourceRef": "Wikidata Q483034 P577"
+    },
+    {
+      "id": "Q181488",
+      "label": "Gulliver's Travels",
+      "sub": "Jonathan Swift",
+      "value": 1726,
+      "display": "1726",
+      "sourceRef": "Wikidata Q181488 P577"
+    },
+    {
+      "id": "Q447",
+      "label": "Encyclopédie",
+      "sub": "Voltaire",
+      "value": 1751,
+      "display": "1751",
+      "sourceRef": "Wikidata Q447 P577"
+    },
+    {
+      "id": "Q215894",
+      "label": "Candide",
+      "sub": "Voltaire",
+      "value": 1759,
+      "display": "1759",
+      "sourceRef": "Wikidata Q215894 P577"
+    },
+    {
+      "id": "Q151883",
+      "label": "The Sorrows of Young Werther",
+      "sub": "Johann Wolfgang von Goethe",
+      "value": 1774,
+      "display": "1774",
+      "sourceRef": "Wikidata Q151883 P577"
+    },
+    {
+      "id": "Q233562",
+      "label": "The Wealth of Nations",
+      "sub": "Adam Smith",
+      "value": 1776,
+      "display": "1776",
+      "sourceRef": "Wikidata Q233562 P577"
+    },
+    {
+      "id": "Q220002",
+      "label": "Critique of Pure Reason",
+      "sub": "Immanuel Kant",
+      "value": 1781,
+      "display": "1781",
+      "sourceRef": "Wikidata Q220002 P577"
+    },
+    {
+      "id": "Q8265",
+      "label": "Dream of the Red Chamber",
+      "sub": "Cao Xueqin",
+      "value": 1792,
+      "display": "1792",
+      "sourceRef": "Wikidata Q8265 P577"
+    },
+    {
+      "id": "Q11829",
+      "label": "Hansel and Gretel",
+      "sub": "Brothers Grimm & Jacob Grimm",
+      "value": 1812,
+      "display": "1812",
+      "sourceRef": "Wikidata Q11829 P577"
+    },
+    {
+      "id": "Q11831",
+      "label": "Snow White",
+      "sub": "Brothers Grimm",
+      "value": 1812,
+      "display": "1812",
+      "sourceRef": "Wikidata Q11831 P577"
+    },
+    {
+      "id": "Q170583",
+      "label": "Pride and Prejudice",
+      "sub": "Jane Austen",
+      "value": 1813,
+      "display": "1813",
+      "sourceRef": "Wikidata Q170583 P577"
+    },
+    {
+      "id": "Q150827",
+      "label": "Frankenstein; or, The Modern Prometheus",
+      "sub": "Mary Shelley",
+      "value": 1818,
+      "display": "1818",
+      "sourceRef": "Wikidata Q150827 P577"
+    },
+    {
+      "id": "Q50948",
+      "label": "Eugene Onegin",
+      "sub": "Alexander Pushkin",
+      "value": 1825,
+      "display": "1825",
+      "sourceRef": "Wikidata Q50948 P577"
+    },
+    {
+      "id": "Q191380",
+      "label": "The Hunchback of Notre Dame",
+      "sub": "Victor Hugo",
+      "value": 1831,
+      "display": "1831",
+      "sourceRef": "Wikidata Q191380 P577"
+    },
+    {
+      "id": "Q130924",
+      "label": "Kalevala",
+      "sub": "Elias Lönnrot",
+      "value": 1835,
+      "display": "1835",
+      "sourceRef": "Wikidata Q130924 P577"
+    },
+    {
+      "id": "Q240617",
+      "label": "Père Goriot",
+      "sub": "Honoré de Balzac",
+      "value": 1835,
+      "display": "1835",
+      "sourceRef": "Wikidata Q240617 P577"
+    },
+    {
+      "id": "Q11866",
+      "label": "The Emperor's New Clothes",
+      "sub": "Hans Christian Andersen",
+      "value": 1837,
+      "display": "1837",
+      "sourceRef": "Wikidata Q11866 P577"
+    },
+    {
+      "id": "Q11859",
+      "label": "The Little Mermaid",
+      "sub": "Hans Christian Andersen",
+      "value": 1837,
+      "display": "1837",
+      "sourceRef": "Wikidata Q11859 P577"
+    },
+    {
+      "id": "Q164974",
+      "label": "Oliver Twist",
+      "sub": "Charles Dickens",
+      "value": 1839,
+      "display": "1839",
+      "sourceRef": "Wikidata Q164974 P577"
+    },
+    {
+      "id": "Q647379",
+      "label": "Dead Souls",
+      "sub": "Nikolai Gogol",
+      "value": 1842,
+      "display": "1842",
+      "sourceRef": "Wikidata Q647379 P577"
+    },
+    {
+      "id": "Q62879",
+      "label": "A Christmas Carol",
+      "sub": "Charles Dickens",
+      "value": 1843,
+      "display": "1843",
+      "sourceRef": "Wikidata Q62879 P577"
+    },
+    {
+      "id": "Q11880",
+      "label": "The Snow Queen",
+      "sub": "Hans Christian Andersen",
+      "value": 1844,
+      "display": "1844",
+      "sourceRef": "Wikidata Q11880 P577"
+    },
+    {
+      "id": "Q140527",
+      "label": "The Three Musketeers",
+      "sub": "Alexandre Dumas",
+      "value": 1844,
+      "display": "1844",
+      "sourceRef": "Wikidata Q140527 P577"
+    },
+    {
+      "id": "Q191838",
+      "label": "The Count of Monte Cristo",
+      "sub": "Alexandre Dumas",
+      "value": 1845,
+      "display": "1845",
+      "sourceRef": "Wikidata Q191838 P577"
+    },
+    {
+      "id": "Q22726",
+      "label": "The Raven",
+      "sub": "Edgar Allan Poe",
+      "value": 1845,
+      "display": "1845",
+      "sourceRef": "Wikidata Q22726 P577"
+    },
+    {
+      "id": "Q182961",
+      "label": "Jane Eyre",
+      "sub": "Charlotte Brontë",
+      "value": 1847,
+      "display": "1847",
+      "sourceRef": "Wikidata Q182961 P577"
+    },
+    {
+      "id": "Q202975",
+      "label": "Wuthering Heights",
+      "sub": "Emily Brontë",
+      "value": 1847,
+      "display": "1847",
+      "sourceRef": "Wikidata Q202975 P577"
+    },
+    {
+      "id": "Q40591",
+      "label": "The Communist Manifesto",
+      "sub": "Karl Marx & Friedrich Engels",
+      "value": 1848,
+      "display": "1848",
+      "sourceRef": "Wikidata Q40591 P577"
+    },
+    {
+      "id": "Q189811",
+      "label": "David Copperfield",
+      "sub": "Charles Dickens",
+      "value": 1850,
+      "display": "1850",
+      "sourceRef": "Wikidata Q189811 P577"
+    },
+    {
+      "id": "Q174596",
+      "label": "Moby-Dick",
+      "sub": "Herman Melville",
+      "value": 1851,
+      "display": "1851",
+      "sourceRef": "Wikidata Q174596 P577"
+    },
+    {
+      "id": "Q2222",
+      "label": "Uncle Tom's Cabin",
+      "sub": "Harriet Beecher Stowe",
+      "value": 1852,
+      "display": "1852",
+      "sourceRef": "Wikidata Q2222 P577"
+    },
+    {
+      "id": "Q193417",
+      "label": "Madame Bovary",
+      "sub": "Gustave Flaubert",
+      "value": 1857,
+      "display": "1857",
+      "sourceRef": "Wikidata Q193417 P577"
+    },
+    {
+      "id": "Q308918",
+      "label": "A Tale of Two Cities",
+      "sub": "Charles Dickens",
+      "value": 1859,
+      "display": "1859",
+      "sourceRef": "Wikidata Q308918 P577"
+    },
+    {
+      "id": "Q20124",
+      "label": "On the Origin of Species",
+      "sub": "Charles Darwin",
+      "value": 1859,
+      "display": "1859",
+      "sourceRef": "Wikidata Q20124 P577"
+    },
+    {
+      "id": "Q219552",
+      "label": "Great Expectations",
+      "sub": "Charles Dickens",
+      "value": 1861,
+      "display": "1861",
+      "sourceRef": "Wikidata Q219552 P577"
+    },
+    {
+      "id": "Q180736",
+      "label": "Les Misérables",
+      "sub": "Victor Hugo",
+      "value": 1862,
+      "display": "1862",
+      "sourceRef": "Wikidata Q180736 P577"
+    },
+    {
+      "id": "Q219457",
+      "label": "A Journey to the Centre of the Earth",
+      "sub": "Jules Verne",
+      "value": 1864,
+      "display": "1864",
+      "sourceRef": "Wikidata Q219457 P577"
+    },
+    {
+      "id": "Q92640",
+      "label": "Alice's Adventures in Wonderland",
+      "sub": "Lewis Carroll",
+      "value": 1865,
+      "display": "1865",
+      "sourceRef": "Wikidata Q92640 P577"
+    },
+    {
+      "id": "Q165318",
+      "label": "Crime and Punishment",
+      "sub": "Fyodor Dostoyevsky",
+      "value": 1866,
+      "display": "1866",
+      "sourceRef": "Wikidata Q165318 P577"
+    },
+    {
+      "id": "Q58784",
+      "label": "Capital: A Critique of Political Economy",
+      "sub": "Karl Marx",
+      "value": 1867,
+      "display": "1867",
+      "sourceRef": "Wikidata Q58784 P577"
+    },
+    {
+      "id": "Q210784",
+      "label": "The Idiot",
+      "sub": "Fyodor Dostoyevsky",
+      "value": 1869,
+      "display": "1869",
+      "sourceRef": "Wikidata Q210784 P577"
+    },
+    {
+      "id": "Q183565",
+      "label": "Twenty Thousand Leagues Under the Sea",
+      "sub": "Jules Verne",
+      "value": 1869,
+      "display": "1869",
+      "sourceRef": "Wikidata Q183565 P577"
+    },
+    {
+      "id": "Q161531",
+      "label": "War and Peace",
+      "sub": "Leo Tolstoy",
+      "value": 1869,
+      "display": "1869",
+      "sourceRef": "Wikidata Q161531 P577"
+    },
+    {
+      "id": "Q220331",
+      "label": "Through the Looking-Glass",
+      "sub": "Lewis Carroll",
+      "value": 1871,
+      "display": "1871",
+      "sourceRef": "Wikidata Q220331 P577"
+    },
+    {
+      "id": "Q1219561",
+      "label": "Around the World in Eighty Days",
+      "sub": "Jules Verne",
+      "value": 1872,
+      "display": "1872",
+      "sourceRef": "Wikidata Q1219561 P577"
+    },
+    {
+      "id": "Q326914",
+      "label": "The Adventures of Tom Sawyer",
+      "sub": "Mark Twain",
+      "value": 1876,
+      "display": "1876",
+      "sourceRef": "Wikidata Q326914 P577"
+    },
+    {
+      "id": "Q147787",
+      "label": "Anna Karenina",
+      "sub": "Leo Tolstoy",
+      "value": 1877,
+      "display": "1877",
+      "sourceRef": "Wikidata Q147787 P577"
+    },
+    {
+      "id": "Q183157",
+      "label": "The Brothers Karamazov",
+      "sub": "Fyodor Dostoyevsky",
+      "value": 1880,
+      "display": "1880",
+      "sourceRef": "Wikidata Q183157 P577"
+    },
+    {
+      "id": "Q8065468",
+      "label": "The Adventures of Pinocchio",
+      "sub": "Carlo Collodi",
+      "value": 1883,
+      "display": "1883",
+      "sourceRef": "Wikidata Q8065468 P577"
+    },
+    {
+      "id": "Q185118",
+      "label": "Treasure Island",
+      "sub": "Robert Louis Stevenson",
+      "value": 1883,
+      "display": "1883",
+      "sourceRef": "Wikidata Q185118 P577"
+    },
+    {
+      "id": "Q215410",
+      "label": "Adventures of Huckleberry Finn",
+      "sub": "Mark Twain",
+      "value": 1884,
+      "display": "1884",
+      "sourceRef": "Wikidata Q215410 P577"
+    },
+    {
+      "id": "Q199774",
+      "label": "Thus Spoke Zarathustra",
+      "sub": "Friedrich Nietzsche",
+      "value": 1885,
+      "display": "1885",
+      "sourceRef": "Wikidata Q199774 P577"
+    },
+    {
+      "id": "Q217352",
+      "label": "Strange Case of Dr Jekyll and Mr Hyde",
+      "sub": "Robert Louis Stevenson",
+      "value": 1886,
+      "display": "1886",
+      "sourceRef": "Wikidata Q217352 P577"
+    },
+    {
+      "id": "Q223131",
+      "label": "A Study in Scarlet",
+      "sub": "Arthur Conan Doyle",
+      "value": 1887,
+      "display": "1887",
+      "sourceRef": "Wikidata Q223131 P577"
+    },
+    {
+      "id": "Q82464",
+      "label": "The Picture of Dorian Gray",
+      "sub": "Oscar Wilde",
+      "value": 1890,
+      "display": "1890",
+      "sourceRef": "Wikidata Q82464 P577"
+    },
+    {
+      "id": "Q189509",
+      "label": "The Jungle Book",
+      "sub": "Rudyard Kipling",
+      "value": 1894,
+      "display": "1894",
+      "sourceRef": "Wikidata Q189509 P577"
+    },
+    {
+      "id": "Q41542",
+      "label": "Dracula",
+      "sub": "Bram Stoker",
+      "value": 1897,
+      "display": "1897",
+      "sourceRef": "Wikidata Q41542 P577"
+    },
+    {
+      "id": "Q213019",
+      "label": "The War of the Worlds",
+      "sub": "H. G. Wells",
+      "value": 1897,
+      "display": "1897",
+      "sourceRef": "Wikidata Q213019 P577"
+    },
+    {
+      "id": "Q130295",
+      "label": "The Wonderful Wizard of Oz",
+      "sub": "L. Frank Baum",
+      "value": 1900,
+      "display": "1900",
+      "sourceRef": "Wikidata Q130295 P577"
+    },
+    {
+      "id": "Q45192",
+      "label": "The Hound of the Baskervilles",
+      "sub": "Arthur Conan Doyle",
+      "value": 1902,
+      "display": "1902",
+      "sourceRef": "Wikidata Q45192 P577"
+    },
+    {
+      "id": "Q26193",
+      "label": "The Protocols of the Elders of Zion",
+      "sub": "Matvei Golovinski",
+      "value": 1903,
+      "display": "1903",
+      "sourceRef": "Wikidata Q26193 P577"
+    },
+    {
+      "id": "Q184222",
+      "label": "The Metamorphosis",
+      "sub": "Franz Kafka",
+      "value": 1915,
+      "display": "1915",
+      "sourceRef": "Wikidata Q184222 P577"
+    },
+    {
+      "id": "Q457289",
+      "label": "Siddhartha",
+      "sub": "Hermann Hesse",
+      "value": 1922,
+      "display": "1922",
+      "sourceRef": "Wikidata Q457289 P577"
+    },
+    {
+      "id": "Q6511",
+      "label": "Ulysses",
+      "sub": "James Joyce",
+      "value": 1922,
+      "display": "1922",
+      "sourceRef": "Wikidata Q6511 P577"
+    },
+    {
+      "id": "Q48244",
+      "label": "Mein Kampf",
+      "sub": "Hitler",
+      "value": 1925,
+      "display": "1925",
+      "sourceRef": "Wikidata Q48244 P577"
+    },
+    {
+      "id": "Q214371",
+      "label": "The Great Gatsby",
+      "sub": "F. Scott Fitzgerald",
+      "value": 1925,
+      "display": "1925",
+      "sourceRef": "Wikidata Q214371 P577"
+    },
+    {
+      "id": "Q36097",
+      "label": "The Trial",
+      "sub": "Franz Kafka",
+      "value": 1925,
+      "display": "1925",
+      "sourceRef": "Wikidata Q36097 P577"
+    },
+    {
+      "id": "Q207332",
+      "label": "All Quiet on the Western Front",
+      "sub": "Erich Maria Remarque",
+      "value": 1928,
+      "display": "1928",
+      "sourceRef": "Wikidata Q207332 P577"
+    },
+    {
+      "id": "Q188538",
+      "label": "The Master and Margarita",
+      "sub": "Mikhail Bulgakov",
+      "value": 1928,
+      "display": "1928",
+      "sourceRef": "Wikidata Q188538 P577"
+    },
+    {
+      "id": "Q191949",
+      "label": "Brave New World",
+      "sub": "Aldous Huxley",
+      "value": 1932,
+      "display": "1932",
+      "sourceRef": "Wikidata Q191949 P577"
+    },
+    {
+      "id": "Q2870",
+      "label": "Gone with the Wind",
+      "sub": "Margaret Mitchell",
+      "value": 1936,
+      "display": "1936",
+      "sourceRef": "Wikidata Q2870 P577"
+    },
+    {
+      "id": "Q457977",
+      "label": "Of Mice and Men",
+      "sub": "John Steinbeck",
+      "value": 1937,
+      "display": "1937",
+      "sourceRef": "Wikidata Q457977 P577"
+    },
+    {
+      "id": "Q74287",
+      "label": "The Hobbit",
+      "sub": "J. R. R. Tolkien",
+      "value": 1937,
+      "display": "1937",
+      "sourceRef": "Wikidata Q74287 P577"
+    },
+    {
+      "id": "Q215983",
+      "label": "The Grapes of Wrath",
+      "sub": "John Steinbeck",
+      "value": 1939,
+      "display": "1939",
+      "sourceRef": "Wikidata Q215983 P577"
+    },
+    {
+      "id": "Q200920",
+      "label": "For Whom the Bell Tolls",
+      "sub": "Ernest Hemingway",
+      "value": 1940,
+      "display": "1940",
+      "sourceRef": "Wikidata Q200920 P577"
+    },
+    {
+      "id": "Q7813",
+      "label": "Universal Declaration of Human Rights",
+      "sub": "United Nations Universal Declaration of Human Rights Drafting Committee",
+      "value": 1940,
+      "display": "1940",
+      "sourceRef": "Wikidata Q7813 P577"
+    },
+    {
+      "id": "Q163297",
+      "label": "The Stranger",
+      "sub": "Albert Camus",
+      "value": 1942,
+      "display": "1942",
+      "sourceRef": "Wikidata Q163297 P577"
+    },
+    {
+      "id": "Q25338",
+      "label": "The Little Prince",
+      "sub": "Antoine de Saint-Exupéry",
+      "value": 1943,
+      "display": "1943",
+      "sourceRef": "Wikidata Q25338 P577"
+    },
+    {
+      "id": "Q1396889",
+      "label": "Animal Farm",
+      "sub": "George Orwell",
+      "value": 1945,
+      "display": "1945",
+      "sourceRef": "Wikidata Q1396889 P577"
+    },
+    {
+      "id": "Q6911",
+      "label": "Diary of Anne Frank",
+      "sub": "Anne Frank",
+      "value": 1947,
+      "display": "1947",
+      "sourceRef": "Wikidata Q6911 P577"
+    },
+    {
+      "id": "Q320372",
+      "label": "The Plague",
+      "sub": "Albert Camus",
+      "value": 1947,
+      "display": "1947",
+      "sourceRef": "Wikidata Q320372 P577"
+    },
+    {
+      "id": "Q477108",
+      "label": "Constitution of India",
+      "sub": "Parliament of India",
+      "value": 1949,
+      "display": "1949",
+      "sourceRef": "Wikidata Q477108 P577"
+    },
+    {
+      "id": "Q208460",
+      "label": "Nineteen Eighty-Four",
+      "sub": "George Orwell",
+      "value": 1949,
+      "display": "1949",
+      "sourceRef": "Wikidata Q208460 P577"
+    },
+    {
+      "id": "Q183883",
+      "label": "The Catcher in the Rye",
+      "sub": "J. D. Salinger",
+      "value": 1951,
+      "display": "1951",
+      "sourceRef": "Wikidata Q183883 P577"
+    },
+    {
+      "id": "Q45735",
+      "label": "Charlotte's Web",
+      "sub": "E. B. White",
+      "value": 1952,
+      "display": "1952",
+      "sourceRef": "Wikidata Q45735 P577"
+    },
+    {
+      "id": "Q26505",
+      "label": "The Old Man and the Sea",
+      "sub": "Ernest Hemingway",
+      "value": 1952,
+      "display": "1952",
+      "sourceRef": "Wikidata Q26505 P577"
+    },
+    {
+      "id": "Q19871",
+      "label": "Waiting for Godot",
+      "sub": "Samuel Beckett",
+      "value": 1952,
+      "display": "1952",
+      "sourceRef": "Wikidata Q19871 P577"
+    },
+    {
+      "id": "Q202009",
+      "label": "Fahrenheit 451",
+      "sub": "Ray Bradbury",
+      "value": 1953,
+      "display": "1953",
+      "sourceRef": "Wikidata Q202009 P577"
+    },
+    {
+      "id": "Q271764",
+      "label": "Lord of the Flies",
+      "sub": "William Golding",
+      "value": 1954,
+      "display": "1954",
+      "sourceRef": "Wikidata Q271764 P577"
+    },
+    {
+      "id": "Q208002",
+      "label": "The Fellowship of the Ring",
+      "sub": "J. R. R. Tolkien",
+      "value": 1954,
+      "display": "1954",
+      "sourceRef": "Wikidata Q208002 P577"
+    },
+    {
+      "id": "Q127149",
+      "label": "Lolita",
+      "sub": "Vladimir Nabokov",
+      "value": 1955,
+      "display": "1955",
+      "sourceRef": "Wikidata Q127149 P577"
+    },
+    {
+      "id": "Q212340",
+      "label": "To Kill a Mockingbird",
+      "sub": "Harper Lee",
+      "value": 1960,
+      "display": "1960",
+      "sourceRef": "Wikidata Q212340 P577"
+    },
+    {
+      "id": "Q190192",
+      "label": "Dune",
+      "sub": "Frank Herbert",
+      "value": 1965,
+      "display": "1965",
+      "sourceRef": "Wikidata Q190192 P577"
+    },
+    {
+      "id": "Q457862",
+      "label": "International Covenant on Economic, Social and Cultural Rights",
+      "sub": "United Nations General Assembly",
+      "value": 1967,
+      "display": "1967",
+      "sourceRef": "Wikidata Q457862 P577"
+    },
+    {
+      "id": "Q178869",
+      "label": "One Hundred Years of Solitude",
+      "sub": "Gabriel García Márquez",
+      "value": 1967,
+      "display": "1967",
+      "sourceRef": "Wikidata Q178869 P577"
+    },
+    {
+      "id": "Q369944",
+      "label": "The Gulag Archipelago",
+      "sub": "Aleksandr Solzhenitsyn",
+      "value": 1973,
+      "display": "1973",
+      "sourceRef": "Wikidata Q369944 P577"
+    },
+    {
+      "id": "Q79762",
+      "label": "The Silmarillion",
+      "sub": "J. R. R. Tolkien",
+      "value": 1977,
+      "display": "1977",
+      "sourceRef": "Wikidata Q79762 P577"
+    },
+    {
+      "id": "Q277072",
+      "label": "Convention on the Elimination of All Forms of Discrimination against Women",
+      "sub": "United Nations General Assembly",
+      "value": 1979,
+      "display": "1979",
+      "sourceRef": "Wikidata Q277072 P577"
+    },
+    {
+      "id": "Q172850",
+      "label": "The Name of the Rose",
+      "sub": "Umberto Eco",
+      "value": 1980,
+      "display": "1980",
+      "sourceRef": "Wikidata Q172850 P577"
+    },
+    {
+      "id": "Q471726",
+      "label": "A Brief History of Time",
+      "sub": "Stephen Hawking",
+      "value": 1988,
+      "display": "1988",
+      "sourceRef": "Wikidata Q471726 P577"
+    },
+    {
+      "id": "Q179021",
+      "label": "The Alchemist",
+      "sub": "Paulo Coelho",
+      "value": 1988,
+      "display": "1988",
+      "sourceRef": "Wikidata Q179021 P577"
+    },
+    {
+      "id": "Q191288",
+      "label": "The Satanic Verses",
+      "sub": "Salman Rushdie",
+      "value": 1988,
+      "display": "1988",
+      "sourceRef": "Wikidata Q191288 P577"
+    },
+    {
+      "id": "Q1751870",
+      "label": "A Game of Thrones",
+      "sub": "George R. R. Martin",
+      "value": 1996,
+      "display": "1996",
+      "sourceRef": "Wikidata Q1751870 P577"
+    },
+    {
+      "id": "Q43361",
+      "label": "Harry Potter and the Philosopher's Stone",
+      "sub": "J. K. Rowling",
+      "value": 1997,
+      "display": "1997",
+      "sourceRef": "Wikidata Q43361 P577"
+    },
+    {
+      "id": "Q47209",
+      "label": "Harry Potter and the Chamber of Secrets",
+      "sub": "J. K. Rowling",
+      "value": 1998,
+      "display": "1998",
+      "sourceRef": "Wikidata Q47209 P577"
+    },
+    {
+      "id": "Q47598",
+      "label": "Harry Potter and the Prisoner of Azkaban",
+      "sub": "J. K. Rowling",
+      "value": 1999,
+      "display": "1999",
+      "sourceRef": "Wikidata Q47598 P577"
+    },
+    {
+      "id": "Q182502",
+      "label": "Angels & Demons",
+      "sub": "Dan Brown",
+      "value": 2000,
+      "display": "2000",
+      "sourceRef": "Wikidata Q182502 P577"
+    },
+    {
+      "id": "Q46751",
+      "label": "Harry Potter and the Goblet of Fire",
+      "sub": "J. K. Rowling",
+      "value": 2000,
+      "display": "2000",
+      "sourceRef": "Wikidata Q46751 P577"
+    },
+    {
+      "id": "Q80817",
+      "label": "Harry Potter and the Order of the Phoenix",
+      "sub": "J. K. Rowling",
+      "value": 2003,
+      "display": "2003",
+      "sourceRef": "Wikidata Q80817 P577"
+    },
+    {
+      "id": "Q81689",
+      "label": "The Da Vinci Code",
+      "sub": "Dan Brown",
+      "value": 2003,
+      "display": "2003",
+      "sourceRef": "Wikidata Q81689 P577"
+    },
+    {
+      "id": "Q637839",
+      "label": "The Kite Runner",
+      "sub": "Khaled Hosseini",
+      "value": 2003,
+      "display": "2003",
+      "sourceRef": "Wikidata Q637839 P577"
+    },
+    {
+      "id": "Q46887",
+      "label": "Harry Potter and the Half-Blood Prince",
+      "sub": "J. K. Rowling",
+      "value": 2005,
+      "display": "2005",
+      "sourceRef": "Wikidata Q46887 P577"
+    },
+    {
+      "id": "Q189378",
+      "label": "Twilight",
+      "sub": "Stephenie Meyer",
+      "value": 2005,
+      "display": "2005",
+      "sourceRef": "Wikidata Q189378 P577"
+    }
+  ]
+}
