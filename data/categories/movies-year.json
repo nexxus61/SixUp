@@ -1,0 +1,1005 @@
+{
+  "id": "movies-year",
+  "group": "group3a",
+  "title": "Movies: Release Year",
+  "prompt": "Sort these movies by release year.",
+  "unit": "year",
+  "normalSort": "asc",
+  "directions": {
+    "asc": "Oldest → Newest",
+    "desc": "Newest → Oldest"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapAbs": 1
+  },
+  "sourceNote": "Release year — Wikidata P577 (earliest publication date with an exact year, time precision ≥ 9) via QLever; director P57. Films (P31 = Q11424) with ≥ 45 sitelinks; names with a year, names in parentheses, same-named remakes (both copies) and years after 2025 excluded. Retrieved 2026-12-15.",
+  "sources": [
+    {
+      "name": "QLever Wikidata SPARQL: films (P577 earliest exact year, P2047) [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T19:07:22Z",
+      "sha256": "41fcf0660882dbb08f9a9932bfa47d78802629c26bf239085d53390b206031f8",
+      "bytes": 5437611
+    },
+    {
+      "name": "QLever Wikidata SPARQL: film directors P57 (batch 1, 160 films)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T19:07:23Z",
+      "sha256": "4d5d785b1e8b202655624f6900360af2ae642e4473b9dde9508c1d96411d1e36",
+      "bytes": 54019
+    },
+    {
+      "name": "QLever Wikidata SPARQL: film directors P57 (batch 2, 4 films)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T19:07:24Z",
+      "sha256": "230ec4c4f466648bdff862c59773aec36583513a59911ee4c42e260c507455cb",
+      "bytes": 1062
+    }
+  ],
+  "generatedAt": "2026-12-15T19:07:16Z",
+  "generator": "scripts/fetch_group3a_screen.py v1.0.0",
+  "itemCount": 120,
+  "items": [
+    {
+      "id": "Q152350",
+      "label": "Battleship Potemkin",
+      "sub": "Sergei Eisenstein",
+      "value": 1925,
+      "display": "1925",
+      "sourceRef": "Wikidata Q152350 P577"
+    },
+    {
+      "id": "Q151599",
+      "label": "Metropolis",
+      "sub": "Fritz Lang",
+      "value": 1927,
+      "display": "1927",
+      "sourceRef": "Wikidata Q151599 P577"
+    },
+    {
+      "id": "Q204212",
+      "label": "Rebecca",
+      "sub": "Alfred Hitchcock",
+      "value": 1940,
+      "display": "1940",
+      "sourceRef": "Wikidata Q204212 P577"
+    },
+    {
+      "id": "Q109116",
+      "label": "The Great Dictator",
+      "sub": "Charlie Chaplin",
+      "value": 1940,
+      "display": "1940",
+      "sourceRef": "Wikidata Q109116 P577"
+    },
+    {
+      "id": "Q132689",
+      "label": "Casablanca",
+      "sub": "Michael Curtiz",
+      "value": 1942,
+      "display": "1942",
+      "sourceRef": "Wikidata Q132689 P577"
+    },
+    {
+      "id": "Q842306",
+      "label": "Saludos Amigos",
+      "sub": "Wilfred Jackson & Hamilton Luske",
+      "value": 1942,
+      "display": "1942",
+      "sourceRef": "Wikidata Q842306 P577"
+    },
+    {
+      "id": "Q736731",
+      "label": "The Three Caballeros",
+      "sub": "Clyde Geronimi & Jack Kinney",
+      "value": 1944,
+      "display": "1944",
+      "sourceRef": "Wikidata Q736731 P577"
+    },
+    {
+      "id": "Q204191",
+      "label": "It's a Wonderful Life",
+      "sub": "Frank Capra",
+      "value": 1946,
+      "display": "1946",
+      "sourceRef": "Wikidata Q204191 P577"
+    },
+    {
+      "id": "Q853718",
+      "label": "Fun and Fancy Free",
+      "sub": "Hamilton Luske & Jack Kinney",
+      "value": 1947,
+      "display": "1947",
+      "sourceRef": "Wikidata Q853718 P577"
+    },
+    {
+      "id": "Q172837",
+      "label": "Bicycle Thieves",
+      "sub": "Vittorio De Sica",
+      "value": 1948,
+      "display": "1948",
+      "sourceRef": "Wikidata Q172837 P577"
+    },
+    {
+      "id": "Q869741",
+      "label": "Melody Time",
+      "sub": "Wilfred Jackson & Clyde Geronimi",
+      "value": 1948,
+      "display": "1948",
+      "sourceRef": "Wikidata Q869741 P577"
+    },
+    {
+      "id": "Q271830",
+      "label": "The Third Man",
+      "sub": "Carol Reed",
+      "value": 1949,
+      "display": "1949",
+      "sourceRef": "Wikidata Q271830 P577"
+    },
+    {
+      "id": "Q200299",
+      "label": "All About Eve",
+      "sub": "Joseph L. Mankiewicz",
+      "value": 1950,
+      "display": "1950",
+      "sourceRef": "Wikidata Q200299 P577"
+    },
+    {
+      "id": "Q135465",
+      "label": "Rashomon",
+      "sub": "Akira Kurosawa",
+      "value": 1950,
+      "display": "1950",
+      "sourceRef": "Wikidata Q135465 P577"
+    },
+    {
+      "id": "Q201293",
+      "label": "Roman Holiday",
+      "sub": "William Wyler",
+      "value": 1953,
+      "display": "1953",
+      "sourceRef": "Wikidata Q201293 P577"
+    },
+    {
+      "id": "Q211372",
+      "label": "On the Waterfront",
+      "sub": "Elia Kazan",
+      "value": 1954,
+      "display": "1954",
+      "sourceRef": "Wikidata Q211372 P577"
+    },
+    {
+      "id": "Q189540",
+      "label": "Seven Samurai",
+      "sub": "Akira Kurosawa",
+      "value": 1954,
+      "display": "1954",
+      "sourceRef": "Wikidata Q189540 P577"
+    },
+    {
+      "id": "Q188718",
+      "label": "The Bridge on the River Kwai",
+      "sub": "David Lean",
+      "value": 1957,
+      "display": "1957",
+      "sourceRef": "Wikidata Q188718 P577"
+    },
+    {
+      "id": "Q217189",
+      "label": "The Seventh Seal",
+      "sub": "Ingmar Bergman",
+      "value": 1957,
+      "display": "1957",
+      "sourceRef": "Wikidata Q217189 P577"
+    },
+    {
+      "id": "Q202548",
+      "label": "Vertigo",
+      "sub": "Alfred Hitchcock",
+      "value": 1958,
+      "display": "1958",
+      "sourceRef": "Wikidata Q202548 P577"
+    },
+    {
+      "id": "Q18407",
+      "label": "La Dolce Vita",
+      "sub": "Federico Fellini",
+      "value": 1960,
+      "display": "1960",
+      "sourceRef": "Wikidata Q18407 P577"
+    },
+    {
+      "id": "Q108297",
+      "label": "Spartacus",
+      "sub": "Stanley Kubrick",
+      "value": 1960,
+      "display": "1960",
+      "sourceRef": "Wikidata Q108297 P577"
+    },
+    {
+      "id": "Q102754",
+      "label": "Dr. No",
+      "sub": "Terence Young",
+      "value": 1962,
+      "display": "1962",
+      "sourceRef": "Wikidata Q102754 P577"
+    },
+    {
+      "id": "Q228186",
+      "label": "Lawrence of Arabia",
+      "sub": "David Lean",
+      "value": 1962,
+      "display": "1962",
+      "sourceRef": "Wikidata Q228186 P577"
+    },
+    {
+      "id": "Q12018",
+      "label": "8½",
+      "sub": "Federico Fellini",
+      "value": 1963,
+      "display": "1963",
+      "sourceRef": "Wikidata Q12018 P577"
+    },
+    {
+      "id": "Q106571",
+      "label": "From Russia with Love",
+      "sub": "Terence Young",
+      "value": 1963,
+      "display": "1963",
+      "sourceRef": "Wikidata Q106571 P577"
+    },
+    {
+      "id": "Q76479",
+      "label": "A Fistful of Dollars",
+      "sub": "Sergio Leone & Monte Hellman",
+      "value": 1964,
+      "display": "1964",
+      "sourceRef": "Wikidata Q76479 P577"
+    },
+    {
+      "id": "Q201215",
+      "label": "My Fair Lady",
+      "sub": "George Cukor",
+      "value": 1964,
+      "display": "1964",
+      "sourceRef": "Wikidata Q201215 P577"
+    },
+    {
+      "id": "Q153677",
+      "label": "For a Few Dollars More",
+      "sub": "Sergio Leone",
+      "value": 1965,
+      "display": "1965",
+      "sourceRef": "Wikidata Q153677 P577"
+    },
+    {
+      "id": "Q60072",
+      "label": "The Sound of Music",
+      "sub": "Robert Wise",
+      "value": 1965,
+      "display": "1965",
+      "sourceRef": "Wikidata Q60072 P577"
+    },
+    {
+      "id": "Q41483",
+      "label": "The Good, the Bad and the Ugly",
+      "sub": "Sergio Leone",
+      "value": 1966,
+      "display": "1966",
+      "sourceRef": "Wikidata Q41483 P577"
+    },
+    {
+      "id": "Q644987",
+      "label": "Chinatown",
+      "sub": "Roman Polanski",
+      "value": 1974,
+      "display": "1974",
+      "sourceRef": "Wikidata Q644987 P577"
+    },
+    {
+      "id": "Q189505",
+      "label": "Jaws",
+      "sub": "Steven Spielberg",
+      "value": 1975,
+      "display": "1975",
+      "sourceRef": "Wikidata Q189505 P577"
+    },
+    {
+      "id": "Q193577",
+      "label": "Kramer vs. Kramer",
+      "sub": "Robert Benton",
+      "value": 1979,
+      "display": "1979",
+      "sourceRef": "Wikidata Q193577 P577"
+    },
+    {
+      "id": "Q174284",
+      "label": "Raiders of the Lost Ark",
+      "sub": "Steven Spielberg",
+      "value": 1981,
+      "display": "1981",
+      "sourceRef": "Wikidata Q174284 P577"
+    },
+    {
+      "id": "Q184843",
+      "label": "Blade Runner",
+      "sub": "Ridley Scott",
+      "value": 1982,
+      "display": "1982",
+      "sourceRef": "Wikidata Q184843 P577"
+    },
+    {
+      "id": "Q11621",
+      "label": "E.T. the Extra-Terrestrial",
+      "sub": "Steven Spielberg",
+      "value": 1982,
+      "display": "1982",
+      "sourceRef": "Wikidata Q11621 P577"
+    },
+    {
+      "id": "Q244963",
+      "label": "First Blood",
+      "sub": "Ted Kotcheff",
+      "value": 1982,
+      "display": "1982",
+      "sourceRef": "Wikidata Q244963 P577"
+    },
+    {
+      "id": "Q179215",
+      "label": "Indiana Jones and the Temple of Doom",
+      "sub": "Steven Spielberg",
+      "value": 1984,
+      "display": "1984",
+      "sourceRef": "Wikidata Q179215 P577"
+    },
+    {
+      "id": "Q212775",
+      "label": "The Last Emperor",
+      "sub": "Bernardo Bertolucci",
+      "value": 1987,
+      "display": "1987",
+      "sourceRef": "Wikidata Q212775 P577"
+    },
+    {
+      "id": "Q185658",
+      "label": "Indiana Jones and the Last Crusade",
+      "sub": "Steven Spielberg",
+      "value": 1989,
+      "display": "1989",
+      "sourceRef": "Wikidata Q185658 P577"
+    },
+    {
+      "id": "Q133654",
+      "label": "The Silence of the Lambs",
+      "sub": "Jonathan Demme",
+      "value": 1991,
+      "display": "1991",
+      "sourceRef": "Wikidata Q133654 P577"
+    },
+    {
+      "id": "Q488655",
+      "label": "Groundhog Day",
+      "sub": "Harold Ramis",
+      "value": 1993,
+      "display": "1993",
+      "sourceRef": "Wikidata Q488655 P577"
+    },
+    {
+      "id": "Q483941",
+      "label": "Schindler's List",
+      "sub": "Steven Spielberg",
+      "value": 1993,
+      "display": "1993",
+      "sourceRef": "Wikidata Q483941 P577"
+    },
+    {
+      "id": "Q484675",
+      "label": "Léon: The Professional",
+      "sub": "Luc Besson",
+      "value": 1994,
+      "display": "1994",
+      "sourceRef": "Wikidata Q484675 P577"
+    },
+    {
+      "id": "Q132351",
+      "label": "The Usual Suspects",
+      "sub": "Bryan Singer",
+      "value": 1995,
+      "display": "1995",
+      "sourceRef": "Wikidata Q132351 P577"
+    },
+    {
+      "id": "Q19355",
+      "label": "Life Is Beautiful",
+      "sub": "Roberto Benigni",
+      "value": 1997,
+      "display": "1997",
+      "sourceRef": "Wikidata Q19355 P577"
+    },
+    {
+      "id": "Q106506",
+      "label": "The Fifth Element",
+      "sub": "Luc Besson",
+      "value": 1997,
+      "display": "1997",
+      "sourceRef": "Wikidata Q106506 P577"
+    },
+    {
+      "id": "Q200873",
+      "label": "The Lost World: Jurassic Park",
+      "sub": "Steven Spielberg",
+      "value": 1997,
+      "display": "1997",
+      "sourceRef": "Wikidata Q200873 P577"
+    },
+    {
+      "id": "Q208572",
+      "label": "American History X",
+      "sub": "Tony Kaye",
+      "value": 1998,
+      "display": "1998",
+      "sourceRef": "Wikidata Q208572 P577"
+    },
+    {
+      "id": "Q165817",
+      "label": "Saving Private Ryan",
+      "sub": "Steven Spielberg",
+      "value": 1998,
+      "display": "1998",
+      "sourceRef": "Wikidata Q165817 P577"
+    },
+    {
+      "id": "Q209481",
+      "label": "Eyes Wide Shut",
+      "sub": "Stanley Kubrick",
+      "value": 1999,
+      "display": "1999",
+      "sourceRef": "Wikidata Q209481 P577"
+    },
+    {
+      "id": "Q165713",
+      "label": "Star Wars: Episode I – The Phantom Menace",
+      "sub": "George Lucas",
+      "value": 1999,
+      "display": "1999",
+      "sourceRef": "Wikidata Q165713 P577"
+    },
+    {
+      "id": "Q183063",
+      "label": "The Sixth Sense",
+      "sub": "M. Night Shyamalan",
+      "value": 1999,
+      "display": "1999",
+      "sourceRef": "Wikidata Q183063 P577"
+    },
+    {
+      "id": "Q213411",
+      "label": "Cast Away",
+      "sub": "Robert Zemeckis",
+      "value": 2000,
+      "display": "2000",
+      "sourceRef": "Wikidata Q213411 P577"
+    },
+    {
+      "id": "Q273978",
+      "label": "Crouching Tiger, Hidden Dragon",
+      "sub": "Ang Lee",
+      "value": 2000,
+      "display": "2000",
+      "sourceRef": "Wikidata Q273978 P577"
+    },
+    {
+      "id": "Q487181",
+      "label": "Requiem for a Dream",
+      "sub": "Darren Aronofsky",
+      "value": 2000,
+      "display": "2000",
+      "sourceRef": "Wikidata Q487181 P577"
+    },
+    {
+      "id": "Q484048",
+      "label": "Amélie",
+      "sub": "Jean-Pierre Jeunet",
+      "value": 2001,
+      "display": "2001",
+      "sourceRef": "Wikidata Q484048 P577"
+    },
+    {
+      "id": "Q272608",
+      "label": "Mulholland Drive",
+      "sub": "David Lynch",
+      "value": 2001,
+      "display": "2001",
+      "sourceRef": "Wikidata Q272608 P577"
+    },
+    {
+      "id": "Q155476",
+      "label": "The Fast and the Furious",
+      "sub": "Rob Cohen",
+      "value": 2001,
+      "display": "2001",
+      "sourceRef": "Wikidata Q155476 P577"
+    },
+    {
+      "id": "Q220741",
+      "label": "City of God",
+      "sub": "Fernando Meirelles & Kátia Lund",
+      "value": 2002,
+      "display": "2002",
+      "sourceRef": "Wikidata Q220741 P577"
+    },
+    {
+      "id": "Q484442",
+      "label": "Spider-Man",
+      "sub": "Sam Raimi",
+      "value": 2002,
+      "display": "2002",
+      "sourceRef": "Wikidata Q484442 P577"
+    },
+    {
+      "id": "Q181069",
+      "label": "Star Wars: Episode II – Attack of the Clones",
+      "sub": "George Lucas",
+      "value": 2002,
+      "display": "2002",
+      "sourceRef": "Wikidata Q181069 P577"
+    },
+    {
+      "id": "Q105624",
+      "label": "The Bourne Identity",
+      "sub": "Doug Liman",
+      "value": 2002,
+      "display": "2002",
+      "sourceRef": "Wikidata Q105624 P577"
+    },
+    {
+      "id": "Q150804",
+      "label": "The Pianist",
+      "sub": "Roman Polanski",
+      "value": 2002,
+      "display": "2002",
+      "sourceRef": "Wikidata Q150804 P577"
+    },
+    {
+      "id": "Q107270",
+      "label": "Lost in Translation",
+      "sub": "Sofia Coppola",
+      "value": 2003,
+      "display": "2003",
+      "sourceRef": "Wikidata Q107270 P577"
+    },
+    {
+      "id": "Q190588",
+      "label": "Love Actually",
+      "sub": "Richard Curtis",
+      "value": 2003,
+      "display": "2003",
+      "sourceRef": "Wikidata Q190588 P577"
+    },
+    {
+      "id": "Q475693",
+      "label": "Oldboy",
+      "sub": "Park Chan-wook",
+      "value": 2003,
+      "display": "2003",
+      "sourceRef": "Wikidata Q475693 P577"
+    },
+    {
+      "id": "Q486239",
+      "label": "Saw",
+      "sub": "James Wan",
+      "value": 2003,
+      "display": "2003",
+      "sourceRef": "Wikidata Q486239 P577"
+    },
+    {
+      "id": "Q207130",
+      "label": "The Last Samurai",
+      "sub": "Edward Zwick",
+      "value": 2003,
+      "display": "2003",
+      "sourceRef": "Wikidata Q207130 P577"
+    },
+    {
+      "id": "Q152857",
+      "label": "Downfall",
+      "sub": "Oliver Hirschbiegel",
+      "value": 2004,
+      "display": "2004",
+      "sourceRef": "Wikidata Q152857 P577"
+    },
+    {
+      "id": "Q190145",
+      "label": "Spider-Man 2",
+      "sub": "Sam Raimi",
+      "value": 2004,
+      "display": "2004",
+      "sourceRef": "Wikidata Q190145 P577"
+    },
+    {
+      "id": "Q14320",
+      "label": "The Day After Tomorrow",
+      "sub": "Roland Emmerich",
+      "value": 2004,
+      "display": "2004",
+      "sourceRef": "Wikidata Q14320 P577"
+    },
+    {
+      "id": "Q160618",
+      "label": "Brokeback Mountain",
+      "sub": "Ang Lee",
+      "value": 2005,
+      "display": "2005",
+      "sourceRef": "Wikidata Q160618 P577"
+    },
+    {
+      "id": "Q218235",
+      "label": "Charlie and the Chocolate Factory",
+      "sub": "Tim Burton",
+      "value": 2005,
+      "display": "2005",
+      "sourceRef": "Wikidata Q218235 P577"
+    },
+    {
+      "id": "Q42051",
+      "label": "Star Wars: Episode III – Revenge of the Sith",
+      "sub": "George Lucas",
+      "value": 2005,
+      "display": "2005",
+      "sourceRef": "Wikidata Q42051 P577"
+    },
+    {
+      "id": "Q5890",
+      "label": "V for Vendetta",
+      "sub": "James McTeigue",
+      "value": 2005,
+      "display": "2005",
+      "sourceRef": "Wikidata Q5890 P577"
+    },
+    {
+      "id": "Q188035",
+      "label": "Apocalypto",
+      "sub": "Mel Gibson",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q188035 P577"
+    },
+    {
+      "id": "Q74958",
+      "label": "Blood Diamond",
+      "sub": "Edward Zwick",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q74958 P577"
+    },
+    {
+      "id": "Q186323",
+      "label": "Borat",
+      "sub": "Larry Charles",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q186323 P577"
+    },
+    {
+      "id": "Q213208",
+      "label": "The Fast and the Furious: Tokyo Drift",
+      "sub": "Justin Lin",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q213208 P577"
+    },
+    {
+      "id": "Q153882",
+      "label": "The Lives of Others",
+      "sub": "Florian Henckel von Donnersmarck",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q153882 P577"
+    },
+    {
+      "id": "Q131390",
+      "label": "300",
+      "sub": "Zack Snyder",
+      "value": 2007,
+      "display": "2007",
+      "sourceRef": "Wikidata Q131390 P577"
+    },
+    {
+      "id": "Q212689",
+      "label": "I Am Legend",
+      "sub": "Francis Lawrence",
+      "value": 2007,
+      "display": "2007",
+      "sourceRef": "Wikidata Q212689 P577"
+    },
+    {
+      "id": "Q182212",
+      "label": "Spider-Man 3",
+      "sub": "Sam Raimi",
+      "value": 2007,
+      "display": "2007",
+      "sourceRef": "Wikidata Q182212 P577"
+    },
+    {
+      "id": "Q181540",
+      "label": "Quantum of Solace",
+      "sub": "Marc Forster",
+      "value": 2008,
+      "display": "2008",
+      "sourceRef": "Wikidata Q181540 P577"
+    },
+    {
+      "id": "Q160071",
+      "label": "Twilight",
+      "sub": "Catherine Hardwicke",
+      "value": 2008,
+      "display": "2008",
+      "sourceRef": "Wikidata Q160071 P577"
+    },
+    {
+      "id": "Q229633",
+      "label": "3 Idiots",
+      "sub": "Rajkumar Hirani",
+      "value": 2009,
+      "display": "2009",
+      "sourceRef": "Wikidata Q229633 P577"
+    },
+    {
+      "id": "Q200396",
+      "label": "Sherlock Holmes",
+      "sub": "Guy Ritchie",
+      "value": 2009,
+      "display": "2009",
+      "sourceRef": "Wikidata Q200396 P577"
+    },
+    {
+      "id": "Q180214",
+      "label": "Black Swan",
+      "sub": "Darren Aronofsky",
+      "value": 2010,
+      "display": "2010",
+      "sourceRef": "Wikidata Q180214 P577"
+    },
+    {
+      "id": "Q205028",
+      "label": "Iron Man 2",
+      "sub": "Jon Favreau",
+      "value": 2010,
+      "display": "2010",
+      "sourceRef": "Wikidata Q205028 P577"
+    },
+    {
+      "id": "Q210364",
+      "label": "Shutter Island",
+      "sub": "Martin Scorsese",
+      "value": 2010,
+      "display": "2010",
+      "sourceRef": "Wikidata Q210364 P577"
+    },
+    {
+      "id": "Q185888",
+      "label": "The Social Network",
+      "sub": "David Fincher",
+      "value": 2010,
+      "display": "2010",
+      "sourceRef": "Wikidata Q185888 P577"
+    },
+    {
+      "id": "Q206124",
+      "label": "Midnight in Paris",
+      "sub": "Woody Allen",
+      "value": 2011,
+      "display": "2011",
+      "sourceRef": "Wikidata Q206124 P577"
+    },
+    {
+      "id": "Q243643",
+      "label": "Sherlock Holmes: A Game of Shadows",
+      "sub": "Guy Ritchie",
+      "value": 2011,
+      "display": "2011",
+      "sourceRef": "Wikidata Q243643 P577"
+    },
+    {
+      "id": "Q595",
+      "label": "The Intouchables",
+      "sub": "Éric Toledano & Olivier Nakache",
+      "value": 2011,
+      "display": "2011",
+      "sourceRef": "Wikidata Q595 P577"
+    },
+    {
+      "id": "Q571032",
+      "label": "Django Unchained",
+      "sub": "Quentin Tarantino",
+      "value": 2012,
+      "display": "2012",
+      "sourceRef": "Wikidata Q571032 P577"
+    },
+    {
+      "id": "Q229808",
+      "label": "The Amazing Spider-Man",
+      "sub": "Marc Webb",
+      "value": 2012,
+      "display": "2012",
+      "sourceRef": "Wikidata Q229808 P577"
+    },
+    {
+      "id": "Q209538",
+      "label": "Iron Man 3",
+      "sub": "Shane Black",
+      "value": 2013,
+      "display": "2013",
+      "sourceRef": "Wikidata Q209538 P577"
+    },
+    {
+      "id": "Q15624215",
+      "label": "Lucy",
+      "sub": "Luc Besson",
+      "value": 2014,
+      "display": "2014",
+      "sourceRef": "Wikidata Q15624215 P577"
+    },
+    {
+      "id": "Q172271",
+      "label": "Maleficent",
+      "sub": "Robert Stromberg",
+      "value": 2014,
+      "display": "2014",
+      "sourceRef": "Wikidata Q172271 P577"
+    },
+    {
+      "id": "Q3521099",
+      "label": "The Grand Budapest Hotel",
+      "sub": "Wes Anderson",
+      "value": 2014,
+      "display": "2014",
+      "sourceRef": "Wikidata Q3521099 P577"
+    },
+    {
+      "id": "Q14918344",
+      "label": "The Imitation Game",
+      "sub": "Morten Tyldum",
+      "value": 2014,
+      "display": "2014",
+      "sourceRef": "Wikidata Q14918344 P577"
+    },
+    {
+      "id": "Q15079318",
+      "label": "The Theory of Everything",
+      "sub": "James Marsh",
+      "value": 2014,
+      "display": "2014",
+      "sourceRef": "Wikidata Q15079318 P577"
+    },
+    {
+      "id": "Q15648198",
+      "label": "Whiplash",
+      "sub": "Damien Chazelle",
+      "value": 2014,
+      "display": "2014",
+      "sourceRef": "Wikidata Q15648198 P577"
+    },
+    {
+      "id": "Q1757288",
+      "label": "Mad Max: Fury Road",
+      "sub": "George Miller",
+      "value": 2015,
+      "display": "2015",
+      "sourceRef": "Wikidata Q1757288 P577"
+    },
+    {
+      "id": "Q18602670",
+      "label": "Spectre",
+      "sub": "Sam Mendes",
+      "value": 2015,
+      "display": "2015",
+      "sourceRef": "Wikidata Q18602670 P577"
+    },
+    {
+      "id": "Q20382729",
+      "label": "Arrival",
+      "sub": "Denis Villeneuve",
+      "value": 2016,
+      "display": "2016",
+      "sourceRef": "Wikidata Q20382729 P577"
+    },
+    {
+      "id": "Q19347291",
+      "label": "Deadpool",
+      "sub": "Tim Miller",
+      "value": 2016,
+      "display": "2016",
+      "sourceRef": "Wikidata Q19347291 P577"
+    },
+    {
+      "id": "Q18199330",
+      "label": "Fantastic Beasts and Where to Find Them",
+      "sub": "David Yates",
+      "value": 2016,
+      "display": "2016",
+      "sourceRef": "Wikidata Q18199330 P577"
+    },
+    {
+      "id": "Q25136757",
+      "label": "Call Me by Your Name",
+      "sub": "Luca Guadagnino",
+      "value": 2017,
+      "display": "2017",
+      "sourceRef": "Wikidata Q25136757 P577"
+    },
+    {
+      "id": "Q22957393",
+      "label": "Ant-Man and the Wasp",
+      "sub": "Peyton Reed",
+      "value": 2018,
+      "display": "2018",
+      "sourceRef": "Wikidata Q22957393 P577"
+    },
+    {
+      "id": "Q22998395",
+      "label": "Aquaman",
+      "sub": "James Wan",
+      "value": 2018,
+      "display": "2018",
+      "sourceRef": "Wikidata Q22998395 P577"
+    },
+    {
+      "id": "Q27894574",
+      "label": "Bohemian Rhapsody",
+      "sub": "Bryan Singer",
+      "value": 2018,
+      "display": "2018",
+      "sourceRef": "Wikidata Q27894574 P577"
+    },
+    {
+      "id": "Q27188178",
+      "label": "Aladdin",
+      "sub": "Guy Ritchie",
+      "value": 2019,
+      "display": "2019",
+      "sourceRef": "Wikidata Q27188178 P577"
+    },
+    {
+      "id": "Q23781155",
+      "label": "Avengers: Endgame",
+      "sub": "Anthony & Joe Russo",
+      "value": 2019,
+      "display": "2019",
+      "sourceRef": "Wikidata Q23781155 P577"
+    },
+    {
+      "id": "Q42759035",
+      "label": "Joker",
+      "sub": "Todd Phillips",
+      "value": 2019,
+      "display": "2019",
+      "sourceRef": "Wikidata Q42759035 P577"
+    },
+    {
+      "id": "Q61448040",
+      "label": "Parasite",
+      "sub": "Bong Joon-ho",
+      "value": 2019,
+      "display": "2019",
+      "sourceRef": "Wikidata Q61448040 P577"
+    },
+    {
+      "id": "Q21534241",
+      "label": "No Time to Die",
+      "sub": "Cary Joji Fukunaga",
+      "value": 2021,
+      "display": "2021",
+      "sourceRef": "Wikidata Q21534241 P577"
+    },
+    {
+      "id": "Q55436290",
+      "label": "Barbie",
+      "sub": "Greta Gerwig",
+      "value": 2023,
+      "display": "2023",
+      "sourceRef": "Wikidata Q55436290 P577"
+    }
+  ]
+}

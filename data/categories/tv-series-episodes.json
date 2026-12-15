@@ -1,0 +1,852 @@
+{
+  "id": "tv-series-episodes",
+  "group": "group3a",
+  "title": "TV Series: Total Episodes",
+  "prompt": "Sort these TV series by total episodes.",
+  "unit": "episodes",
+  "normalSort": "asc",
+  "directions": {
+    "asc": "Fewest episodes → Most episodes",
+    "desc": "Most episodes → Fewest episodes"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapPct": 10
+  },
+  "sourceNote": "Total episodes — Wikidata P1113 via QLever; finished series only (exact P582 end year ≤ 2025); ongoing series excluded. 5–500 episodes, ≥ 30 sitelinks; episode counts must agree within max(2%, 2); talk, news, game, reality, soap opera and telenovela excluded; genre P136 and country P495. Retrieved 2026-12-15.",
+  "sources": [
+    {
+      "name": "REST Countries v3.1 source file (official GitLab repository)",
+      "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
+      "retrievedAt": "2026-12-15T19:07:24Z",
+      "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
+      "bytes": 1475287
+    },
+    {
+      "name": "QLever Wikidata SPARQL: TV series (P580, P577, P582, P1113) [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T19:07:41Z",
+      "sha256": "af6d914df0ac074152f7f74c7e57627147bd31d633733142cae2260c1a0afec5",
+      "bytes": 3286372
+    },
+    {
+      "name": "QLever Wikidata SPARQL: series classes, genres, countries (P31, P136, P495; batch 1, 160 series)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T19:08:00Z",
+      "sha256": "f4b87989d827fcd30968e5247f12562d39c881703025a127f05204ef4505216d",
+      "bytes": 239067
+    },
+    {
+      "name": "QLever Wikidata SPARQL: series classes, genres, countries (P31, P136, P495; batch 2, 34 series)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-15T19:08:45Z",
+      "sha256": "9be2e27bc6054461913a9a01682dfd6e73f8bd3c60c70e17553e6f71d7d5cd9d",
+      "bytes": 49313
+    }
+  ],
+  "generatedAt": "2026-12-15T19:07:16Z",
+  "generator": "scripts/fetch_group3a_screen.py v1.0.0",
+  "itemCount": 100,
+  "items": [
+    {
+      "id": "Q48741246",
+      "label": "Chernobyl",
+      "sub": "Historical · USA / United Kingdom",
+      "value": 5,
+      "display": "5 episodes",
+      "sourceRef": "Wikidata Q48741246 P1113 + P582"
+    },
+    {
+      "id": "Q65980217",
+      "label": "WandaVision",
+      "sub": "Superhero · USA",
+      "value": 9,
+      "display": "9 episodes",
+      "sourceRef": "Wikidata Q65980217 P1113 + P582"
+    },
+    {
+      "id": "Q208048",
+      "label": "Band of Brothers",
+      "sub": "Historical · USA",
+      "value": 10,
+      "display": "10 episodes",
+      "sourceRef": "Wikidata Q208048 P1113 + P582"
+    },
+    {
+      "id": "Q64349029",
+      "label": "Loki",
+      "sub": "Superhero · USA",
+      "value": 12,
+      "display": "12 episodes",
+      "sourceRef": "Wikidata Q64349029 P1113 + P582"
+    },
+    {
+      "id": "Q192837",
+      "label": "Sherlock",
+      "sub": "Crime · United Kingdom",
+      "value": 13,
+      "display": "13 episodes",
+      "sourceRef": "Wikidata Q192837 P1113 + P582"
+    },
+    {
+      "id": "Q484020",
+      "label": "Mr. Bean",
+      "sub": "Comedy · United Kingdom",
+      "value": 14,
+      "display": "14 episodes",
+      "sourceRef": "Wikidata Q484020 P1113 + P582"
+    },
+    {
+      "id": "Q2668662",
+      "label": "Father of the Pride",
+      "sub": "Comedy · USA",
+      "value": 15,
+      "display": "15 episodes",
+      "sourceRef": "Wikidata Q2668662 P1113 + P582"
+    },
+    {
+      "id": "Q65258113",
+      "label": "Crash Landing on You",
+      "sub": "Comedy · South Korea",
+      "value": 16,
+      "display": "16 episodes",
+      "sourceRef": "Wikidata Q65258113 P1113 + P582"
+    },
+    {
+      "id": "Q18652415",
+      "label": "Descendants of the Sun",
+      "sub": "Comedy · South Korea",
+      "value": 16,
+      "display": "16 episodes",
+      "sourceRef": "Wikidata Q18652415 P1113 + P582"
+    },
+    {
+      "id": "Q24859151",
+      "label": "Guardian: The Lonely and Great God",
+      "sub": "Fantasy · South Korea",
+      "value": 16,
+      "display": "16 episodes",
+      "sourceRef": "Wikidata Q24859151 P1113 + P582"
+    },
+    {
+      "id": "Q79997183",
+      "label": "It's Okay to Not Be Okay",
+      "sub": "Drama · South Korea",
+      "value": 16,
+      "display": "16 episodes",
+      "sourceRef": "Wikidata Q79997183 P1113 + P582"
+    },
+    {
+      "id": "Q65272745",
+      "label": "True Beauty",
+      "sub": "Comedy · South Korea",
+      "value": 16,
+      "display": "16 episodes",
+      "sourceRef": "Wikidata Q65272745 P1113 + P582"
+    },
+    {
+      "id": "Q106582931",
+      "label": "Squid Game",
+      "sub": "Thriller · South Korea",
+      "value": 22,
+      "display": "22 episodes",
+      "sourceRef": "Wikidata Q106582931 P1113 + P582"
+    },
+    {
+      "id": "Q101244908",
+      "label": "Cowboy Bebop",
+      "sub": "Anime · Japan",
+      "value": 26,
+      "display": "26 episodes",
+      "sourceRef": "Wikidata Q101244908 P1113 + P582"
+    },
+    {
+      "id": "Q662",
+      "label": "Neon Genesis Evangelion",
+      "sub": "Anime · Japan",
+      "value": 26,
+      "display": "26 episodes",
+      "sourceRef": "Wikidata Q662 P1113 + P582"
+    },
+    {
+      "id": "Q20642206",
+      "label": "Narcos",
+      "sub": "Crime · USA",
+      "value": 30,
+      "display": "30 episodes",
+      "sourceRef": "Wikidata Q20642206 P1113 + P582"
+    },
+    {
+      "id": "Q55632932",
+      "label": "Sex Education",
+      "sub": "Comedy · United Kingdom",
+      "value": 32,
+      "display": "32 episodes",
+      "sourceRef": "Wikidata Q55632932 P1113 + P582"
+    },
+    {
+      "id": "Q14944179",
+      "label": "Peaky Blinders",
+      "sub": "Crime · United Kingdom",
+      "value": 36,
+      "display": "36 episodes",
+      "sourceRef": "Wikidata Q14944179 P1113 + P582"
+    },
+    {
+      "id": "Q17572811",
+      "label": "Westworld",
+      "sub": "Sci-Fi · USA",
+      "value": 36,
+      "display": "36 episodes",
+      "sourceRef": "Wikidata Q17572811 P1113 + P582"
+    },
+    {
+      "id": "Q104750296",
+      "label": "Go, Dog. Go!",
+      "sub": "Comedy · Canada / USA",
+      "value": 40,
+      "display": "40 episodes",
+      "sourceRef": "Wikidata Q104750296 P1113 + P582"
+    },
+    {
+      "id": "Q550555",
+      "label": "Gravity Falls",
+      "sub": "Fantasy · USA",
+      "value": 40,
+      "display": "40 episodes",
+      "sourceRef": "Wikidata Q550555 P1113 + P582"
+    },
+    {
+      "id": "Q19798734",
+      "label": "Stranger Things",
+      "sub": "Sci-Fi · USA",
+      "value": 42,
+      "display": "42 episodes",
+      "sourceRef": "Wikidata Q19798734 P1113 + P582"
+    },
+    {
+      "id": "Q18844729",
+      "label": "Mr. Robot",
+      "sub": "Thriller · USA",
+      "value": 45,
+      "display": "45 episodes",
+      "sourceRef": "Wikidata Q18844729 P1113 + P582"
+    },
+    {
+      "id": "Q85987403",
+      "label": "The Penthouse: War in Life",
+      "sub": "Crime · South Korea",
+      "value": 48,
+      "display": "48 episodes",
+      "sourceRef": "Wikidata Q85987403 P1113 + P582"
+    },
+    {
+      "id": "Q21546165",
+      "label": "Servant of the People",
+      "sub": "Comedy · Ukraine",
+      "value": 51,
+      "display": "51 episodes",
+      "sourceRef": "Wikidata Q21546165 P1113 + P582"
+    },
+    {
+      "id": "Q83071",
+      "label": "Downton Abbey",
+      "sub": "Historical · United Kingdom",
+      "value": 52,
+      "display": "52 episodes",
+      "sourceRef": "Wikidata Q83071 P1113 + P582"
+    },
+    {
+      "id": "Q20707362",
+      "label": "The Crown",
+      "sub": "Historical · USA / United Kingdom",
+      "value": 60,
+      "display": "60 episodes",
+      "sourceRef": "Wikidata Q20707362 P1113 + P582"
+    },
+    {
+      "id": "Q4533",
+      "label": "Victorious",
+      "sub": "Comedy · USA",
+      "value": 60,
+      "display": "60 episodes",
+      "sourceRef": "Wikidata Q4533 P1113 + P582"
+    },
+    {
+      "id": "Q1079",
+      "label": "Breaking Bad",
+      "sub": "Crime · USA",
+      "value": 62,
+      "display": "62 episodes",
+      "sourceRef": "Wikidata Q1079 P1113 + P582"
+    },
+    {
+      "id": "Q14925221",
+      "label": "Better Call Saul",
+      "sub": "Crime · USA",
+      "value": 63,
+      "display": "63 episodes",
+      "sourceRef": "Wikidata Q14925221 P1113 + P582"
+    },
+    {
+      "id": "Q838588",
+      "label": "The Adventures of Jimmy Neutron, Boy Genius",
+      "sub": "Comedy · USA",
+      "value": 64,
+      "display": "64 episodes",
+      "sourceRef": "Wikidata Q838588 P1113 + P582"
+    },
+    {
+      "id": "Q1176076",
+      "label": "Merlin",
+      "sub": "Fantasy · United Kingdom",
+      "value": 65,
+      "display": "65 episodes",
+      "sourceRef": "Wikidata Q1176076 P1113 + P582"
+    },
+    {
+      "id": "Q23572",
+      "label": "Game of Thrones",
+      "sub": "Fantasy · USA",
+      "value": 73,
+      "display": "73 episodes",
+      "sourceRef": "Wikidata Q23572 P1113 + P582"
+    },
+    {
+      "id": "Q83401",
+      "label": "Heroes",
+      "sub": "Sci-Fi · USA",
+      "value": 77,
+      "display": "77 episodes",
+      "sourceRef": "Wikidata Q83401 P1113 + P582"
+    },
+    {
+      "id": "Q1077",
+      "label": "Star Trek: The Original Series",
+      "sub": "Sci-Fi · USA",
+      "value": 79,
+      "display": "79 episodes",
+      "sourceRef": "Wikidata Q1077 P1113 + P582"
+    },
+    {
+      "id": "Q8172269",
+      "label": "Liv and Maddie",
+      "sub": "Comedy · USA",
+      "value": 80,
+      "display": "80 episodes",
+      "sourceRef": "Wikidata Q8172269 P1113 + P582"
+    },
+    {
+      "id": "Q323335",
+      "label": "The Penguins of Madagascar",
+      "sub": "Comedy · USA",
+      "value": 80,
+      "display": "80 episodes",
+      "sourceRef": "Wikidata Q323335 P1113 + P582"
+    },
+    {
+      "id": "Q23628",
+      "label": "The Sopranos",
+      "sub": "Crime · USA",
+      "value": 86,
+      "display": "86 episodes",
+      "sourceRef": "Wikidata Q23628 P1113 + P582"
+    },
+    {
+      "id": "Q2579463",
+      "label": "Vikings",
+      "sub": "Historical · Canada / Ireland",
+      "value": 89,
+      "display": "89 episodes",
+      "sourceRef": "Wikidata Q2579463 P1113 + P582"
+    },
+    {
+      "id": "Q80044",
+      "label": "Prison Break",
+      "sub": "Crime · USA",
+      "value": 90,
+      "display": "90 episodes",
+      "sourceRef": "Wikidata Q80044 P1113 + P582"
+    },
+    {
+      "id": "Q223977",
+      "label": "Mad Men",
+      "sub": "Drama · USA",
+      "value": 92,
+      "display": "92 episodes",
+      "sourceRef": "Wikidata Q223977 P1113 + P582"
+    },
+    {
+      "id": "Q35791",
+      "label": "Sex and the City",
+      "sub": "Comedy · USA",
+      "value": 94,
+      "display": "94 episodes",
+      "sourceRef": "Wikidata Q35791 P1113 + P582"
+    },
+    {
+      "id": "Q23577",
+      "label": "Dexter",
+      "sub": "Crime · USA",
+      "value": 96,
+      "display": "96 episodes",
+      "sourceRef": "Wikidata Q23577 P1113 + P582"
+    },
+    {
+      "id": "Q126631",
+      "label": "Hannah Montana",
+      "sub": "Comedy · USA",
+      "value": 98,
+      "display": "98 episodes",
+      "sourceRef": "Wikidata Q126631 P1113 + P582"
+    },
+    {
+      "id": "Q3815",
+      "label": "Fringe",
+      "sub": "Sci-Fi · Canada / USA",
+      "value": 100,
+      "display": "100 episodes",
+      "sourceRef": "Wikidata Q3815 P1113 + P582"
+    },
+    {
+      "id": "Q264221",
+      "label": "ALF",
+      "sub": "Comedy · USA",
+      "value": 102,
+      "display": "102 episodes",
+      "sourceRef": "Wikidata Q264221 P1113 + P582"
+    },
+    {
+      "id": "Q184342",
+      "label": "Wizards of Waverly Place",
+      "sub": "Comedy · USA",
+      "value": 106,
+      "display": "106 episodes",
+      "sourceRef": "Wikidata Q184342 P1113 + P582"
+    },
+    {
+      "id": "Q7615342",
+      "label": "Steven Universe",
+      "sub": "Sci-Fi · USA",
+      "value": 108,
+      "display": "108 episodes",
+      "sourceRef": "Wikidata Q7615342 P1113 + P582"
+    },
+    {
+      "id": "Q152178",
+      "label": "Glee",
+      "sub": "Comedy · USA",
+      "value": 121,
+      "display": "121 episodes",
+      "sourceRef": "Wikidata Q152178 P1113 + P582"
+    },
+    {
+      "id": "Q199853",
+      "label": "Gossip Girl",
+      "sub": "Drama · USA",
+      "value": 121,
+      "display": "121 episodes",
+      "sourceRef": "Wikidata Q199853 P1113 + P582"
+    },
+    {
+      "id": "Q23567",
+      "label": "Lost",
+      "sub": "Sci-Fi · USA",
+      "value": 121,
+      "display": "121 episodes",
+      "sourceRef": "Wikidata Q23567 P1113 + P582"
+    },
+    {
+      "id": "Q189068",
+      "label": "Monk",
+      "sub": "Crime · USA",
+      "value": 125,
+      "display": "125 episodes",
+      "sourceRef": "Wikidata Q189068 P1113 + P582"
+    },
+    {
+      "id": "Q370185",
+      "label": "Suits",
+      "sub": "Legal Drama · USA",
+      "value": 134,
+      "display": "134 episodes",
+      "sourceRef": "Wikidata Q370185 P1113 + P582"
+    },
+    {
+      "id": "Q38497",
+      "label": "Xena: Warrior Princess",
+      "sub": "Fantasy · USA",
+      "value": 134,
+      "display": "134 episodes",
+      "sourceRef": "Wikidata Q38497 P1113 + P582"
+    },
+    {
+      "id": "Q23001951",
+      "label": "Riverdale",
+      "sub": "Drama · USA",
+      "value": 137,
+      "display": "137 episodes",
+      "sourceRef": "Wikidata Q23001951 P1113 + P582"
+    },
+    {
+      "id": "Q183513",
+      "label": "Buffy the Vampire Slayer",
+      "sub": "Fantasy · USA",
+      "value": 144,
+      "display": "144 episodes",
+      "sourceRef": "Wikidata Q183513 P1113 + P582"
+    },
+    {
+      "id": "Q73622",
+      "label": "Futurama",
+      "sub": "Sci-Fi · USA",
+      "value": 151,
+      "display": "151 episodes",
+      "sourceRef": "Wikidata Q73622 P1113 + P582"
+    },
+    {
+      "id": "Q204228",
+      "label": "The Mentalist",
+      "sub": "Crime · USA",
+      "value": 151,
+      "display": "151 episodes",
+      "sourceRef": "Wikidata Q204228 P1113 + P582"
+    },
+    {
+      "id": "Q13417244",
+      "label": "Brooklyn Nine-Nine",
+      "sub": "Comedy · USA",
+      "value": 153,
+      "display": "153 episodes",
+      "sourceRef": "Wikidata Q13417244 P1113 + P582"
+    },
+    {
+      "id": "Q193462",
+      "label": "Gilmore Girls",
+      "sub": "Comedy · USA",
+      "value": 153,
+      "display": "153 episodes",
+      "sourceRef": "Wikidata Q193462 P1113 + P582"
+    },
+    {
+      "id": "Q32450",
+      "label": "Pretty Little Liars",
+      "sub": "Thriller · USA",
+      "value": 160,
+      "display": "160 episodes",
+      "sourceRef": "Wikidata Q32450 P1113 + P582"
+    },
+    {
+      "id": "Q201358",
+      "label": "The Flintstones",
+      "sub": "Comedy · USA",
+      "value": 166,
+      "display": "166 episodes",
+      "sourceRef": "Wikidata Q201358 P1113 + P582"
+    },
+    {
+      "id": "Q552314",
+      "label": "Arrow",
+      "sub": "Sci-Fi · USA",
+      "value": 170,
+      "display": "170 episodes",
+      "sourceRef": "Wikidata Q552314 P1113 + P582"
+    },
+    {
+      "id": "Q28537",
+      "label": "The Vampire Diaries",
+      "sub": "Fantasy · USA",
+      "value": 171,
+      "display": "171 episodes",
+      "sourceRef": "Wikidata Q28537 P1113 + P582"
+    },
+    {
+      "id": "Q331031",
+      "label": "Dora the Explorer",
+      "sub": "Action · USA",
+      "value": 172,
+      "display": "172 episodes",
+      "sourceRef": "Wikidata Q331031 P1113 + P582"
+    },
+    {
+      "id": "Q39037",
+      "label": "The Fairly OddParents",
+      "sub": "Fantasy · Canada / USA",
+      "value": 172,
+      "display": "172 episodes",
+      "sourceRef": "Wikidata Q39037 P1113 + P582"
+    },
+    {
+      "id": "Q386880",
+      "label": "Castle",
+      "sub": "Crime · USA",
+      "value": 173,
+      "display": "173 episodes",
+      "sourceRef": "Wikidata Q386880 P1113 + P582"
+    },
+    {
+      "id": "Q486844",
+      "label": "MythBusters",
+      "sub": "Series · Australia / USA",
+      "value": 173,
+      "display": "173 episodes",
+      "sourceRef": "Wikidata Q486844 P1113 + P582"
+    },
+    {
+      "id": "Q23558",
+      "label": "House M.D.",
+      "sub": "Medical Drama · USA",
+      "value": 177,
+      "display": "177 episodes",
+      "sourceRef": "Wikidata Q23558 P1113 + P582"
+    },
+    {
+      "id": "Q232737",
+      "label": "The Walking Dead",
+      "sub": "Horror · USA",
+      "value": 177,
+      "display": "177 episodes",
+      "sourceRef": "Wikidata Q232737 P1113 + P582"
+    },
+    {
+      "id": "Q162371",
+      "label": "Charmed",
+      "sub": "Fantasy · USA",
+      "value": 178,
+      "display": "178 episodes",
+      "sourceRef": "Wikidata Q162371 P1113 + P582"
+    },
+    {
+      "id": "Q16290",
+      "label": "Star Trek: The Next Generation",
+      "sub": "Sci-Fi · USA",
+      "value": 178,
+      "display": "178 episodes",
+      "sourceRef": "Wikidata Q16290 P1113 + P582"
+    },
+    {
+      "id": "Q23733",
+      "label": "Seinfeld",
+      "sub": "Comedy · USA",
+      "value": 180,
+      "display": "180 episodes",
+      "sourceRef": "Wikidata Q23733 P1113 + P582"
+    },
+    {
+      "id": "Q15711398",
+      "label": "The Flash",
+      "sub": "Sci-Fi · USA",
+      "value": 184,
+      "display": "184 episodes",
+      "sourceRef": "Wikidata Q15711398 P1113 + P582"
+    },
+    {
+      "id": "Q477959",
+      "label": "Shaun the Sheep",
+      "sub": "Comedy · United Kingdom",
+      "value": 188,
+      "display": "188 episodes",
+      "sourceRef": "Wikidata Q477959 P1113 + P582"
+    },
+    {
+      "id": "Q56194",
+      "label": "24",
+      "sub": "Crime · USA",
+      "value": 192,
+      "display": "192 episodes",
+      "sourceRef": "Wikidata Q56194 P1113 + P582"
+    },
+    {
+      "id": "Q208072",
+      "label": "That '70s Show",
+      "sub": "Comedy · USA",
+      "value": 200,
+      "display": "200 episodes",
+      "sourceRef": "Wikidata Q208072 P1113 + P582"
+    },
+    {
+      "id": "Q147235",
+      "label": "How I Met Your Mother",
+      "sub": "Comedy · USA",
+      "value": 208,
+      "display": "208 episodes",
+      "sourceRef": "Wikidata Q147235 P1113 + P582"
+    },
+    {
+      "id": "Q77522",
+      "label": "Winx Club",
+      "sub": "Fantasy · Italy / USA",
+      "value": 208,
+      "display": "208 episodes",
+      "sourceRef": "Wikidata Q77522 P1113 + P582"
+    },
+    {
+      "id": "Q187462",
+      "label": "Stargate SG-1",
+      "sub": "Sci-Fi · Canada / USA",
+      "value": 213,
+      "display": "213 episodes",
+      "sourceRef": "Wikidata Q187462 P1113 + P582"
+    },
+    {
+      "id": "Q180228",
+      "label": "Smallville",
+      "sub": "Sci-Fi · USA",
+      "value": 217,
+      "display": "217 episodes",
+      "sourceRef": "Wikidata Q180228 P1113 + P582"
+    },
+    {
+      "id": "Q2744",
+      "label": "The X-Files",
+      "sub": "Sci-Fi · USA",
+      "value": 218,
+      "display": "218 episodes",
+      "sourceRef": "Wikidata Q2744 P1113 + P582"
+    },
+    {
+      "id": "Q5415",
+      "label": "My Little Pony: Friendship Is Magic",
+      "sub": "Fantasy · Canada / USA",
+      "value": 222,
+      "display": "222 episodes",
+      "sourceRef": "Wikidata Q5415 P1113 + P582"
+    },
+    {
+      "id": "Q79784",
+      "label": "Friends",
+      "sub": "Comedy · USA",
+      "value": 236,
+      "display": "236 episodes",
+      "sourceRef": "Wikidata Q79784 P1113 + P582"
+    },
+    {
+      "id": "Q906186",
+      "label": "The Amazing World of Gumball",
+      "sub": "Comedy · USA / United Kingdom",
+      "value": 240,
+      "display": "240 episodes",
+      "sourceRef": "Wikidata Q906186 P1113 + P582"
+    },
+    {
+      "id": "Q207803",
+      "label": "Bones",
+      "sub": "Horror · USA",
+      "value": 246,
+      "display": "246 episodes",
+      "sourceRef": "Wikidata Q207803 P1113 + P582"
+    },
+    {
+      "id": "Q16756",
+      "label": "Modern Family",
+      "sub": "Comedy · USA",
+      "value": 250,
+      "display": "250 episodes",
+      "sourceRef": "Wikidata Q16756 P1113 + P582"
+    },
+    {
+      "id": "Q82617",
+      "label": "Regular Show",
+      "sub": "Sci-Fi · USA",
+      "value": 261,
+      "display": "261 episodes",
+      "sourceRef": "Wikidata Q82617 P1113 + P582"
+    },
+    {
+      "id": "Q189267",
+      "label": "Two and a Half Men",
+      "sub": "Comedy · USA",
+      "value": 262,
+      "display": "262 episodes",
+      "sourceRef": "Wikidata Q189267 P1113 + P582"
+    },
+    {
+      "id": "Q213588",
+      "label": "Barney & Friends",
+      "sub": "Series · USA",
+      "value": 268,
+      "display": "268 episodes",
+      "sourceRef": "Wikidata Q213588 P1113 + P582"
+    },
+    {
+      "id": "Q53093",
+      "label": "Adventure Time",
+      "sub": "Fantasy · USA",
+      "value": 278,
+      "display": "278 episodes",
+      "sourceRef": "Wikidata Q53093 P1113 + P582"
+    },
+    {
+      "id": "Q8539",
+      "label": "The Big Bang Theory",
+      "sub": "Comedy · USA",
+      "value": 279,
+      "display": "279 episodes",
+      "sourceRef": "Wikidata Q8539 P1113 + P582"
+    },
+    {
+      "id": "Q1323981",
+      "label": "El Chavo del 8",
+      "sub": "Comedy · Mexico",
+      "value": 290,
+      "display": "290 episodes",
+      "sourceRef": "Wikidata Q1323981 P1113 + P582"
+    },
+    {
+      "id": "Q477916",
+      "label": "Dragon Ball Z",
+      "sub": "Anime · Japan",
+      "value": 291,
+      "display": "291 episodes",
+      "sourceRef": "Wikidata Q477916 P1113 + P582"
+    },
+    {
+      "id": "Q888360",
+      "label": "Bob the Builder",
+      "sub": "Comedy · United Kingdom",
+      "value": 298,
+      "display": "298 episodes",
+      "sourceRef": "Wikidata Q888360 P1113 + P582"
+    },
+    {
+      "id": "Q130585",
+      "label": "Supernatural",
+      "sub": "Fantasy · Canada / USA",
+      "value": 327,
+      "display": "327 episodes",
+      "sourceRef": "Wikidata Q130585 P1113 + P582"
+    },
+    {
+      "id": "Q207375",
+      "label": "ER",
+      "sub": "Medical Drama · USA",
+      "value": 331,
+      "display": "331 episodes",
+      "sourceRef": "Wikidata Q207375 P1113 + P582"
+    },
+    {
+      "id": "Q117396",
+      "label": "CSI: Crime Scene Investigation",
+      "sub": "Crime · USA",
+      "value": 337,
+      "display": "337 episodes",
+      "sourceRef": "Wikidata Q117396 P1113 + P582"
+    },
+    {
+      "id": "Q41403",
+      "label": "Teletubbies",
+      "sub": "Series · United Kingdom",
+      "value": 425,
+      "display": "425 episodes",
+      "sourceRef": "Wikidata Q41403 P1113 + P582"
+    },
+    {
+      "id": "Q5930",
+      "label": "Family Guy",
+      "sub": "Comedy · USA",
+      "value": 461,
+      "display": "461 episodes",
+      "sourceRef": "Wikidata Q5930 P1113 + P582"
+    }
+  ]
+}
