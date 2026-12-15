@@ -1,17 +1,14 @@
 # SixUp — Group 3B (Games, Books, Albums and Paintings) Verification Report
 
 - Status: **PASSED with warnings**
-- Generated (UTC): 2026-12-15T19:25:51Z
-- Generator: scripts/fetch_group3b_culture.py v1.0.0
+- Generated (UTC): 2026-12-15T19:37:17Z
+- Generator: scripts/fetch_group3b_culture.py v1.1.0
 - Pool rule: no item is removed for small gaps or equal values; the game engine applies `drawRules` when drawing cards.
 - Years: only Wikidata time precision ≥ 9 (exact year); nothing after 2025. Labels: @en preferred, @mul accepted.
 
 ## Warnings
 
-- video-games-year check: 'Tetris' is not in the pool (see exclusions)
-- books-year check: 'Frankenstein' is not in the pool (see exclusions)
 - albums-year check: 'Rumours' is not in the pool (see exclusions)
-- paintings-year check: 'The Scream' is not in the pool (see exclusions)
 - paintings-year check: 'The Last Supper' is not in the pool (see exclusions)
 
 ## Summary
@@ -20,67 +17,60 @@
 |---|---|---|---|---|
 | video-games-year | 120 | 100–130 | `{"allowEqual": false, "minGapAbs": 1}` | 0 (PASS) |
 | books-year | 120 | 100–130 | `{"allowEqual": false, "minGapAbs": 1}` | 0 (PASS) |
-| albums-year | 120 | 100–130 | `{"allowEqual": false, "minGapAbs": 1}` | 0 (PASS) |
+| albums-year | 111 | 100–130 | `{"allowEqual": false, "minGapAbs": 1}` | 0 (PASS) |
 | paintings-year | 105 | 90–120 | `{"allowEqual": false, "minGapAbs": 1}` | 0 (PASS) |
 
 ## Raw source digests (data/raw/ is not committed)
 
 | source | retrieved (UTC) | bytes | SHA-256 |
 |---|---|---|---|
-| QLever Wikidata SPARQL: Video Games: Release Year (P577 earliest exact year) [direct wikibase:sitelinks] | 2026-12-15T19:25:54Z | 791,521 | `8637ba98c3992ce37298be0144b5e7c73477ebfdbe4010509a573217bc0c4578` |
-| QLever Wikidata SPARQL: video-games-year classes and developer (P178), else publisher (P123) (batch 1, 160 items) | 2026-12-15T19:26:01Z | 344,169 | `ca143955701ba833361c524e2041a9fe2d1f17dc8b37652c148880034ac38e15` |
-| QLever Wikidata SPARQL: missing key item trace (video-games-year) | 2026-12-15T19:26:10Z | 2,229 | `4071df4706e8b8e3482e3d187851eea81b34fadc7d6ee13551b0cdaa9b61cfdb` |
-| QLever Wikidata SPARQL: Famous Books: First Published (P577 earliest exact year) [direct wikibase:sitelinks] | 2026-12-15T19:26:13Z | 636,404 | `9ae0e84e531e3936cc6ccfe4d914ec5d5a14b9b711bf8614d829e1d9386d2200` |
-| QLever Wikidata SPARQL: books-year classes and author (P50) (batch 1, 160 items) | 2026-12-15T19:26:18Z | 190,312 | `1154cd3720d9552f15bfbb63efdf6af7ca6be094d1ca9a19060d41099166ade3` |
-| QLever Wikidata SPARQL: missing key item trace (books-year) | 2026-12-15T19:26:24Z | 2,875 | `9ff4e31990ca3c069a2661bff39666b47038b952423bd223ae5ef54b708fa398` |
-| QLever Wikidata SPARQL: Iconic Albums: Release Year (P577 earliest exact year) [direct wikibase:sitelinks] | 2026-12-15T19:26:26Z | 1,149,554 | `cb257cb4898ebb873814a03435cb6d4e7ad0ed12face369fdc919421fb89614c` |
-| QLever Wikidata SPARQL: albums-year classes and performer (P175) (batch 1, 160 items) | 2026-12-15T19:26:31Z | 156,752 | `6696f1550046968f31e7c0be830f0abf259181a22e7967de6e1385f67f017bf6` |
-| QLever Wikidata SPARQL: missing key item trace (albums-year) | 2026-12-15T19:26:38Z | 726 | `8a5e801d206e3f4e17d1bcd5ed0d16ff661590814feb8bb4da8efd4f61356d36` |
-| QLever Wikidata SPARQL: Famous Paintings: Year Created (P571 earliest exact year) [direct wikibase:sitelinks] | 2026-12-15T19:27:06Z | 130,594 | `e5a20cc26fa9985fc56d0bb62a48873f19b6e257701e51d3fc24339ebcc5ed6d` |
-| QLever Wikidata SPARQL: paintings-year classes and artist (P170) (batch 1, 126 items) | 2026-12-15T19:27:13Z | 132,808 | `e859fc70bc1913ee2999e34d31aa9c24fdee53ac78f54654687e5f6a15c324b4` |
-| QLever Wikidata SPARQL: missing key item trace (paintings-year) | 2026-12-15T19:27:24Z | 1,985 | `336a09ae5235a0565716b62dd95d6fb8bccb5c4bbab104224510fa3b17c6ac21` |
+| QLever Wikidata SPARQL: Video Games: Release Year (P577 earliest exact year) [direct wikibase:sitelinks] | 2026-12-15T19:37:19Z | 791,521 | `1ccd61672f05e79e8791af7cb0a82e75cd1829395b10aa1d1bba66ce07479bb8` |
+| QLever Wikidata SPARQL: video-games-year classes and developer (P178), else publisher (P123) (batch 1, 160 items) | 2026-12-15T19:37:23Z | 344,169 | `cb786f6ce9af2ce08a581ef100328b1ee5100f0c6ec1ba0859a0a8bf48e0403e` |
+| QLever Wikidata SPARQL: Famous Books: First Published (P577 earliest exact year) [direct wikibase:sitelinks] | 2026-12-15T19:37:25Z | 636,404 | `0dc8aa53b5ba4c5c68e54337ed3bd9a1a32a32f89d8ec12a7aa1bb7ac85f33f6` |
+| QLever Wikidata SPARQL: books-year classes and author (P50) (batch 1, 160 items) | 2026-12-15T19:37:29Z | 190,312 | `009efbaccfc04a2c4ae3ef90aa9fb5ab4730d372c134e567235edb682d9d6c2a` |
+| QLever Wikidata SPARQL: Iconic Albums: Release Year (P577 earliest exact year) [direct wikibase:sitelinks] | 2026-12-15T19:37:31Z | 1,149,554 | `51df894fbef78f1fa3461f9758d210db0f174992f1c80ae933297644c62a84e7` |
+| QLever Wikidata SPARQL: albums-year classes and performer (P175) (batch 1, 110 items) | 2026-12-15T19:37:34Z | 108,794 | `8cffb6267dd4de9593ad8fef2933bba4b0d78688e9f54ea196d7725d7470b90d` |
+| QLever Wikidata SPARQL: albums-year classes and performer (P175) (batch 2, 110 items) | 2026-12-15T19:37:37Z | 106,600 | `bb70400186e717a408c4e8c4b2934ffd749fca8ee1867dc103d96e11dc55c4a7` |
+| QLever Wikidata SPARQL: missing key item trace (albums-year) | 2026-12-15T19:37:45Z | 726 | `e879ee61977940725bb26d4481f857383eae3c2e07272f74e207d36f58b891e2` |
+| QLever Wikidata SPARQL: Famous Paintings: Year Created (P571 earliest exact year) [direct wikibase:sitelinks] | 2026-12-15T19:37:46Z | 131,543 | `4c284aea806169b10eaaa8c87e009774340755853e71117926eafde6d6db804d` |
+| QLever Wikidata SPARQL: paintings-year classes and artist (P170) (batch 1, 126 items) | 2026-12-15T19:37:50Z | 132,808 | `5e1541877fc68b1a07375f7bee1d258006f327bbde95f893e5c8bacefbb1dbee` |
+| QLever Wikidata SPARQL: missing key item trace (paintings-year) | 2026-12-15T19:37:53Z | 1,679 | `0e3942fdd55c0dde546c8c0e5fff183f1f0cb577148dd3bbe84bc48deb0a96b2` |
 
 ## SPARQL attempts (QLever)
 
 - QLever Wikidata SPARQL: Video Games: Release Year (P577 earliest exact year) [direct wikibase:sitelinks]: 1703 rows (HTTP 200)
 - QLever Wikidata SPARQL: video-games-year classes and developer (P178), else publisher (P123) (batch 1, 160 items): 989 rows (HTTP 200)
-- QLever Wikidata SPARQL: missing key item trace (video-games-year): 7 rows (HTTP 200)
 - QLever Wikidata SPARQL: Famous Books: First Published (P577 earliest exact year) [direct wikibase:sitelinks]: 1366 rows (HTTP 200)
 - QLever Wikidata SPARQL: books-year classes and author (P50) (batch 1, 160 items): 547 rows (HTTP 200)
-- QLever Wikidata SPARQL: missing key item trace (books-year): 9 rows (HTTP 200)
 - QLever Wikidata SPARQL: Iconic Albums: Release Year (P577 earliest exact year) [direct wikibase:sitelinks]: 2491 rows (HTTP 200)
-- QLever Wikidata SPARQL: albums-year classes and performer (P175) (batch 1, 160 items): 458 rows (HTTP 200)
+- QLever Wikidata SPARQL: albums-year classes and performer (P175) (batch 1, 110 items): 318 rows (HTTP 200)
+- QLever Wikidata SPARQL: albums-year classes and performer (P175) (batch 2, 110 items): 311 rows (HTTP 200)
 - QLever Wikidata SPARQL: missing key item trace (albums-year): 2 rows (HTTP 200)
-- QLever Wikidata SPARQL: Famous Paintings: Year Created (P571 earliest exact year) [direct wikibase:sitelinks]: 279 rows (HTTP 200)
+- QLever Wikidata SPARQL: Famous Paintings: Year Created (P571 earliest exact year) [direct wikibase:sitelinks]: 281 rows (HTTP 200)
 - QLever Wikidata SPARQL: paintings-year classes and artist (P170) (batch 1, 126 items): 382 rows (HTTP 200)
-- QLever Wikidata SPARQL: missing key item trace (paintings-year): 6 rows (HTTP 200)
+- QLever Wikidata SPARQL: missing key item trace (paintings-year): 5 rows (HTTP 200)
 
 ## Categories
 
 ### video-games-year — Video Games: Release Year
 
 - Items: **120** (allowed 100–130)
-- sourceNote: Release year — Wikidata P577 (earliest publication date with an exact year) via QLever; video games (P31 = Q7889) with ≥ 35 sitelinks; sub = developer (P178), else publisher (P123). Names with a 4-digit number, names in parentheses and same-named remakes (rival ≥ 25 sitelinks and ≥ 40%: both copies) excluded; 1950–2025. Retrieved 2026-12-15.
+- sourceNote: Release year — Wikidata P577 (earliest publication date with an exact year) via QLever; video games (P31 = Q7889) with ≥ 35 sitelinks; sub = developer (P178), else publisher (P123). Names with a 4-digit number, names in parentheses and same-named remakes (rival ≥ 25 sitelinks and ≥ 40%: both copies), expansions and pure game series excluded (a series that is also an arcade game stays); 1950–2025. Retrieved 2026-12-15.
 - drawRules: `{"allowEqual": false, "minGapAbs": 1}`
 - normalSort: `asc` (asc: Oldest → Newest; desc: Newest → Oldest)
-- Query rows: 1703; works: 945; eligible before enrichment: 295; classes and developer (P178), else publisher (P123) asked for the top ≤ 160 only (1 batch); lowest kept sitelinks: 43
+- Query rows: 1703; works: 945; eligible before enrichment: 295; classes and developer (P178), else publisher (P123) asked for the top ≤ 160 only (160 asked, 1 batch(es)); lowest kept sitelinks: 43
 
 **Key item check**
 
 | check | result | item |
 |---|---|---|
 | Minecraft | PASS | Minecraft — Microsoft & Mojang Studios — 2009 |
-| Tetris | FAIL | not in pool |
+| Tetris | PASS | Tetris — Alexey Pajitnov — 1985 |
 | Super Mario Bros. | PASS | Super Mario Bros. — Nintendo Entertainment Analysis & Development — 1985 |
 | Grand Theft Auto V | PASS | Grand Theft Auto V — Rockstar North — 2013 |
 | The Legend of Zelda: Breath of the Wild | PASS | The Legend of Zelda: Breath of the Wild — Monolith Soft Inc. — 2017 |
 | Half-Life | PASS | Half-Life — Valve Corporation — 1998 |
 | Portal | PASS | Portal — Valve Corporation — 2007 |
-
-**Missing key item trace (live Wikidata via QLever)**
-
-- Tetris: Q71910, 95 sitelinks — label language: mul — P31: NP-complete game, arcade video game machine, esports discipline, video game, video game series — excluded — Expansion, add-on or series
-- Tetris: Q104044312, 24 sitelinks — label language: en, mul — P31: film — excluded — Expansion, add-on or series
 
 **Must-be-excluded check**
 
@@ -110,17 +100,16 @@
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
-| Grand Theft Auto III | Rockstar North | 2001 | Wikidata Q149106 P577 |
-| Horizon Zero Dawn | Sony Interactive Entertainment | 2017 | Wikidata Q20155528 P577 |
-| Fallout 4 | Bethesda Game Studios | 2015 | Wikidata Q10493813 P577 |
+| Final Fantasy X | Square | 2001 | Wikidata Q223381 P577 |
+| Fortnite | Epic Games | 2017 | Wikidata Q349375 P577 |
+| Agar.io | Matheus Valadares | 2015 | Wikidata Q20012932 P577 |
 | The Legend of Zelda: Breath of the Wild | Monolith Soft Inc. | 2017 | Wikidata Q17185964 P577 |
 | Genshin Impact | miHoYo | 2020 | Wikidata Q65059474 P577 |
-| Grand Theft Auto IV | Rockstar North | 2008 | Wikidata Q94797 P577 |
+| Fallout 3 | Bethesda Game Studios | 2008 | Wikidata Q221164 P577 |
 
 **Excluded during verification (not draw-rule related)**
 
 - After 2025: 1 — Grand Theft Auto VI (2026)
-- Expansion, add-on or series: 1 — Tetris (video game series)
 - Name contains a year (would give the answer away): 3 — Cyberpunk 2077, 2048, Metro 2033
 - Same name as another work with ≥ 25 sitelinks and ≥ 40% of its sitelinks (remake / ambiguous): 12 — Doom (Q189784; also Q513867), Resident Evil 4 (Q275950; also Q112231148), Need for Speed: Most Wanted (Q220365; also Q1880781), Overwatch (Q18515944; also Q73163646), God of War (Q817369; also Q18345138), God of War (Q18345138; also Q817369), Resident Evil (Q1248594; also Q622336), Tomb Raider (Q317620; also Q1757876), Resident Evil 2 (Q733992; also Q54920200), Sonic the Hedgehog (Q37123; also Q1068669), Tomb Raider (Q1757876; also Q317620), Doom (Q513867; also Q189784)
 
@@ -132,7 +121,7 @@
 - sourceNote: First published — Wikidata P577 (earliest exact year) via QLever; literary works, novels and written works with ≥ 40 sitelinks; author (P50) required. Religious texts, encyclopedias, periodicals, manga, comics and book series excluded; names with a 4-digit number or parentheses excluded; 1450–2025. Retrieved 2026-12-15.
 - drawRules: `{"allowEqual": false, "minGapAbs": 1}`
 - normalSort: `asc` (asc: Oldest → Newest; desc: Newest → Oldest)
-- Query rows: 1366; works: 1130; eligible before enrichment: 343; classes and author (P50) asked for the top ≤ 160 only (1 batch); lowest kept sitelinks: 59
+- Query rows: 1366; works: 1130; eligible before enrichment: 343; classes and author (P50) asked for the top ≤ 160 only (160 asked, 1 batch(es)); lowest kept sitelinks: 59
 
 **Key item check**
 
@@ -140,16 +129,11 @@
 |---|---|---|
 | Pride and Prejudice | PASS | Pride and Prejudice — Jane Austen — 1813 |
 | Don Quixote | PASS | Don Quixote — Miguel de Cervantes — 1605 |
-| Frankenstein | FAIL | not in pool |
+| Frankenstein | PASS | Frankenstein; or, The Modern Prometheus — Mary Shelley — 1818 |
 | The Great Gatsby | PASS | The Great Gatsby — F. Scott Fitzgerald — 1925 |
 | The Hobbit | PASS | The Hobbit — J. R. R. Tolkien — 1937 |
 | Harry Potter and the Philosopher's Stone | PASS | Harry Potter and the Philosopher's Stone — J. K. Rowling — 1997 |
 | Crime and Punishment | PASS | Crime and Punishment — Fyodor Dostoyevsky — 1866 |
-
-**Missing key item trace (live Wikidata via QLever)**
-
-- Frankenstein: Q546829, 50 sitelinks — label language: en, mul — P31: film — not returned by the category query (class, exact date or sitelinks)
-- Frankenstein: Q223889, 41 sitelinks — label language: en — P31: Wikimedia disambiguation page — not returned by the category query (class, exact date or sitelinks)
 
 **Must-be-excluded check**
 
@@ -199,11 +183,12 @@
 
 ### albums-year — Iconic Albums: Release Year
 
-- Items: **120** (allowed 100–130)
-- sourceNote: Release year — Wikidata P577 (earliest exact year) via QLever; studio albums and albums with ≥ 30 sitelinks; performer (P175) required. Compilation, live, soundtrack, single and EP releases, names with a 4-digit number or parentheses and same-named albums (rival ≥ 20 sitelinks and ≥ 40%: both copies) excluded; 1950–2025. Retrieved 2026-12-15.
+- Items: **111** (allowed 100–130)
+- sourceNote: Release year — Wikidata P577 (earliest exact year) via QLever; studio albums and albums with ≥ 30 sitelinks; performer (P175) required. Compilation, live, soundtrack, single and EP releases, names with a 4-digit number or parentheses and same-named albums (rival ≥ 20 sitelinks and ≥ 40%: both copies) excluded; at most 3 albums per artist (by sitelinks); 1950–2025. Retrieved 2026-12-15.
 - drawRules: `{"allowEqual": false, "minGapAbs": 1}`
 - normalSort: `asc` (asc: Oldest → Newest; desc: Newest → Oldest)
-- Query rows: 2491; works: 1723; eligible before enrichment: 399; classes and performer (P175) asked for the top ≤ 160 only (1 batch); lowest kept sitelinks: 39
+- Query rows: 2491; works: 1723; eligible before enrichment: 399; classes and performer (P175) asked for the top ≤ 220 only (220 asked, 2 batch(es)); lowest kept sitelinks: 35
+- Artist limit: at most 3 albums per artist (by sitelinks); 107 albums skipped by the limit
 
 **Key item check**
 
@@ -233,31 +218,32 @@
 | label | sub | display | sourceRef |
 |---|---|---|---|
 | Please Please Me | The Beatles | 1963 | Wikidata Q181826 P577 |
-| With the Beatles | The Beatles | 1963 | Wikidata Q182389 P577 |
-| A Hard Day's Night | The Beatles | 1964 | Wikidata Q182518 P577 |
+| Pet Sounds | The Beach Boys | 1966 | Wikidata Q212863 P577 |
+| Are You Experienced | The Jimi Hendrix Experience | 1967 | Wikidata Q640397 P577 |
 
 **Highest 3**
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
 | Mayhem | Lady Gaga | 2025 | Wikidata Q131919251 P577 |
-| Chromatica | Lady Gaga | 2020 | Wikidata Q86919359 P577 |
-| Reputation | Taylor Swift | 2017 | Wikidata Q37814092 P577 |
+| Future Nostalgia | Dua Lipa | 2020 | Wikidata Q76962209 P577 |
+| When We All Fall Asleep, Where Do We Go? | Billie Eillish | 2019 | Wikidata Q61157315 P577 |
 
 **Random 6 samples**
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
-| Atom Heart Mother | Pink Floyd | 1970 | Wikidata Q210122 P577 |
-| The Division Bell | Pink Floyd | 1994 | Wikidata Q208521 P577 |
 | Back in Black | AC/DC | 1980 | Wikidata Q155715 P577 |
-| Ride the Lightning | Metallica | 1984 | Wikidata Q190989 P577 |
-| A Saucerful of Secrets | Pink Floyd | 1968 | Wikidata Q207661 P577 |
-| News of the World | Queen | 1977 | Wikidata Q309021 P577 |
+| Music of the Sun | Rihanna | 2005 | Wikidata Q208676 P577 |
+| Herzeleid | Rammstein | 1995 | Wikidata Q213063 P577 |
+| Kid A | Radiohead | 2000 | Wikidata Q220726 P577 |
+| Led Zeppelin IV | Led Zeppelin & Ian Stewart | 1971 | Wikidata Q201940 P577 |
+| Nevermind | Nirvana | 1991 | Wikidata Q17444 P577 |
 
 **Excluded during verification (not draw-rule related)**
 
-- Compilation, live, soundtrack, single or EP: 1 — The Fame Monster (extended play)
+- Artist limit (max 3 albums per artist, by sitelinks): 107 — The Beatles (The Beatles), Let It Be (The Beatles), A Hard Day's Night (The Beatles), Revolver (The Beatles), With the Beatles (The Beatles), Help! (The Beatles), Rubber Soul (The Beatles), Yellow Submarine (The Beatles), Beatles for Sale (The Beatles), News of the World (Queen), Queen II (Queen), A Day at the Races (Queen), The Game (Queen), Jazz (Queen), Magical Mystery Tour (The Beatles), The Monsterican Dream (Lordi), A Thousand Suns (Linkin Park), Metallica (Metallica), The Works (Queen), ...And Justice for All (Metallica), A Kind of Magic (Queen), Artpop (Lady Gaga), Hot Space (Queen), The Piper at the Gates of Dawn (Pink Floyd), Led Zeppelin III (Led Zeppelin), … (+82 more)
+- Compilation, live, soundtrack, single or EP: 2 — The Fame Monster (extended play), Beyoncé (video album)
 - Name contains a year (would give the answer away): 2 — 1989, Is There Anybody Out There? The Wall Live 1980–81
 - Name with parentheses: 3 — Animals (Pink Floyd album), LOL <(^^,)>, (What's the Story) Morning Glory?
 - Same name as another work with ≥ 20 sitelinks and ≥ 40% of its sitelinks (remake / ambiguous): 8 — Queen (Q193490; also Q52866322), Folklore (Q97620733; also Q845703), Red (Q858750; also Q928448), Blackout (Q192755; also Q170176), X (Q208332; also Q16623588), Greatest Hits (Q157719; also Q429435, Q722680, Q847697), David Bowie (Q1753009; also Q1648283), Infinite (Q676125; also Q28021286, Q845178)
@@ -267,17 +253,17 @@
 ### paintings-year — Famous Paintings: Year Created
 
 - Items: **105** (allowed 90–120)
-- sourceNote: Year created — Wikidata P571 (inception, exact year) via QLever; paintings (P31 = Q3305213) with ≥ 25 sitelinks; artist (P170) required. Paintings whose P571 values differ by more than 2 years, generic or shared titles, names in parentheses excluded; 1300–2025. Retrieved 2026-12-15.
+- sourceNote: Year created — Wikidata P571 (inception, exact year) via QLever; paintings, frescos and murals (P31 = Q3305213 / Q134194 / Q219423) with ≥ 25 sitelinks; artist (P170) required. Paintings whose P571 values differ by more than 2 years, generic or shared titles, names in parentheses excluded; 1300–2025. Retrieved 2026-12-15.
 - drawRules: `{"allowEqual": false, "minGapAbs": 1}`
 - normalSort: `asc` (asc: Oldest → Newest; desc: Newest → Oldest)
-- Query rows: 279; works: 267; eligible before enrichment: 126; classes and artist (P170) asked for the top ≤ 160 only (1 batch); lowest kept sitelinks: 26
+- Query rows: 281; works: 269; eligible before enrichment: 126; classes and artist (P170) asked for the top ≤ 160 only (126 asked, 1 batch(es)); lowest kept sitelinks: 26
 
 **Key item check**
 
 | check | result | item |
 |---|---|---|
 | The Starry Night | PASS | The Starry Night — Vincent van Gogh — 1889 |
-| The Scream | FAIL | not in pool |
+| Las Meninas | PASS | Las Meninas — Diego Velázquez — 1656 |
 | Guernica | PASS | Guernica — Pablo Picasso — 1937 |
 | Girl with a Pearl Earring | PASS | Girl with a Pearl Earring — Johannes Vermeer — 1665 |
 | The Persistence of Memory | PASS | The Persistence of Memory — Salvador Dalí — 1931 |
@@ -286,7 +272,6 @@
 
 **Missing key item trace (live Wikidata via QLever)**
 
-- The Scream: Q471379, 80 sitelinks — label language: en — P31: group of paintings — not returned by the category query (class, exact date or sitelinks)
 - The Last Supper: Q128910, 89 sitelinks — label language: en — P31: fresco painting, wall painting, work of art — not returned by the category query (class, exact date or sitelinks)
 - The Last Supper: Q398723, 25 sitelinks — label language: en — P31: Wikimedia disambiguation page — not returned by the category query (class, exact date or sitelinks)
 
@@ -331,6 +316,6 @@
 - Name contains a year (would give the answer away): 3 — The Third of May 1808, Ivan the Terrible and his son Ivan on November 16, 1581, The Second of May 1808
 - Name with parentheses: 1 — Black Square (1915)
 - Same name as another work with ≥ 20 sitelinks and ≥ 40% of its sitelinks (remake / ambiguous): 5 — The Birth of Venus (Q151047; also Q1283024), The Kiss (Q698487; also Q1195035), The Birth of Venus (Q1283024; also Q1212861, Q151047), The Kiss (Q1195035; also Q698487), Danaë (Q2294441; also Q1445107)
-- Year disputed (P571 values differ by more than 2 years): 3 — Salvator Mundi (1490–1500), Netherlandish Proverbs (1551–1559), Return of the Prodigal Son (1665–1668)
+- Year disputed (P571 values differ by more than 2 years): 4 — Salvator Mundi (1490–1500), Netherlandish Proverbs (1551–1559), Return of the Prodigal Son (1665–1668), My God, Help Me to Survive This Deadly Love (1990–2009)
 
 **Null/broken record test: PASS — 0 null or broken records**

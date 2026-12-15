@@ -13,25 +13,25 @@
     "allowEqual": false,
     "minGapAbs": 1
   },
-  "sourceNote": "Year created — Wikidata P571 (inception, exact year) via QLever; paintings (P31 = Q3305213) with ≥ 25 sitelinks; artist (P170) required. Paintings whose P571 values differ by more than 2 years, generic or shared titles, names in parentheses excluded; 1300–2025. Retrieved 2026-12-15.",
+  "sourceNote": "Year created — Wikidata P571 (inception, exact year) via QLever; paintings, frescos and murals (P31 = Q3305213 / Q134194 / Q219423) with ≥ 25 sitelinks; artist (P170) required. Paintings whose P571 values differ by more than 2 years, generic or shared titles, names in parentheses excluded; 1300–2025. Retrieved 2026-12-15.",
   "sources": [
     {
       "name": "QLever Wikidata SPARQL: Famous Paintings: Year Created (P571 earliest exact year) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:27:06Z",
-      "sha256": "e5a20cc26fa9985fc56d0bb62a48873f19b6e257701e51d3fc24339ebcc5ed6d",
-      "bytes": 130594
+      "retrievedAt": "2026-12-15T19:37:46Z",
+      "sha256": "4c284aea806169b10eaaa8c87e009774340755853e71117926eafde6d6db804d",
+      "bytes": 131543
     },
     {
       "name": "QLever Wikidata SPARQL: paintings-year classes and artist (P170) (batch 1, 126 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:27:13Z",
-      "sha256": "e859fc70bc1913ee2999e34d31aa9c24fdee53ac78f54654687e5f6a15c324b4",
+      "retrievedAt": "2026-12-15T19:37:50Z",
+      "sha256": "5e1541877fc68b1a07375f7bee1d258006f327bbde95f893e5c8bacefbb1dbee",
       "bytes": 132808
     }
   ],
-  "generatedAt": "2026-12-15T19:25:51Z",
-  "generator": "scripts/fetch_group3b_culture.py v1.0.0",
+  "generatedAt": "2026-12-15T19:37:17Z",
+  "generator": "scripts/fetch_group3b_culture.py v1.1.0",
   "itemCount": 105,
   "items": [
     {

@@ -18,20 +18,20 @@
     {
       "name": "QLever Wikidata SPARQL: Famous Books: First Published (P577 earliest exact year) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:26:13Z",
-      "sha256": "9ae0e84e531e3936cc6ccfe4d914ec5d5a14b9b711bf8614d829e1d9386d2200",
+      "retrievedAt": "2026-12-15T19:37:25Z",
+      "sha256": "0dc8aa53b5ba4c5c68e54337ed3bd9a1a32a32f89d8ec12a7aa1bb7ac85f33f6",
       "bytes": 636404
     },
     {
       "name": "QLever Wikidata SPARQL: books-year classes and author (P50) (batch 1, 160 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:26:18Z",
-      "sha256": "1154cd3720d9552f15bfbb63efdf6af7ca6be094d1ca9a19060d41099166ade3",
+      "retrievedAt": "2026-12-15T19:37:29Z",
+      "sha256": "009efbaccfc04a2c4ae3ef90aa9fb5ab4730d372c134e567235edb682d9d6c2a",
       "bytes": 190312
     }
   ],
-  "generatedAt": "2026-12-15T19:25:51Z",
-  "generator": "scripts/fetch_group3b_culture.py v1.0.0",
+  "generatedAt": "2026-12-15T19:37:17Z",
+  "generator": "scripts/fetch_group3b_culture.py v1.1.0",
   "itemCount": 120,
   "items": [
     {
