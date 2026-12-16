@@ -18,97 +18,97 @@
     {
       "name": "QLever Wikidata SPARQL: subclasses of Q483110 (stadium, stage 0)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:02:52Z",
-      "sha256": "f3ec98768a4e2c22c1f45264fbe7a642d6270c9d4e8adfca806adb1bd96a3095",
+      "retrievedAt": "2026-12-16T07:23:01Z",
+      "sha256": "8313af5de821dab6bdf00c491d63cb7c77f06a2890442eac6b5c10012aca0972",
       "bytes": 3955
     },
     {
       "name": "QLever Wikidata SPARQL: stadium index (QID, sitelinks, label) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:02:52Z",
-      "sha256": "3a9e5f991590ac212b3ec9b484e3019275f9f1c4ce92e2c5b8e387303ad57264",
+      "retrievedAt": "2026-12-16T07:23:02Z",
+      "sha256": "aca49089fa8efdd13539b27325839603d7f50870e9f8a2b2799f2c59fec7b47b",
       "bytes": 79991
     },
     {
       "name": "QLever Wikidata SPARQL: stadium P1083 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:02:53Z",
-      "sha256": "836a67022ee48d2ebc13e8146248160641162f9bbc49c95b93500c55921248fd",
+      "retrievedAt": "2026-12-16T07:23:03Z",
+      "sha256": "054ef3d67d3537085a47586a2e9c1617c8c327f76c3d1b825fa8f93eff0d92c2",
       "bytes": 61558
     },
     {
       "name": "QLever Wikidata SPARQL: stadium P1083 (batch 2, 80 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:02:54Z",
-      "sha256": "5cd346147aad47bd8df5c20b6bb49d8d870aae6bbbe042decc866aba4e040e21",
-      "bytes": 36807
+      "retrievedAt": "2026-12-16T07:23:04Z",
+      "sha256": "28c3126711606a42e4ab474e89c5e8cd258e3a4f7506646fc528d090c57dcd06",
+      "bytes": 36808
     },
     {
       "name": "QLever Wikidata SPARQL: stadium P576 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:02:54Z",
-      "sha256": "cdb8b1ddcd1b50d75c6bb850f049c4a1fd999d5cb1d565fc69d782257b444523",
+      "retrievedAt": "2026-12-16T07:23:04Z",
+      "sha256": "0908e010608eec6bae4906db8b684c42262b2d4cf27964c69ab39fa83e6aaac4",
       "bytes": 488
     },
     {
       "name": "QLever Wikidata SPARQL: stadium P576 (batch 2, 59 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:02:54Z",
-      "sha256": "71789d9f344e433a28910ace6801be3807431d0acfb5436a68c1c50aee823caa",
-      "bytes": 304
+      "retrievedAt": "2026-12-16T07:23:05Z",
+      "sha256": "08fda04f4f5930e2f24f5d6876e9f3f7626c70b2d11bf00fdf7040e1f7126b5f",
+      "bytes": 306
     },
     {
       "name": "QLever Wikidata SPARQL: stadium P5817 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:02:55Z",
-      "sha256": "9910ded24be23e18e3758f61ea7e1a21599ba071b8c0fb2f02f3a823d84db7d1",
-      "bytes": 583
+      "retrievedAt": "2026-12-16T07:23:05Z",
+      "sha256": "c58c1100578c489e37617be4578adcb599518c7d5f84ce873d26eb3756e5bd28",
+      "bytes": 584
     },
     {
       "name": "QLever Wikidata SPARQL: stadium P5817 (batch 2, 59 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:02:55Z",
-      "sha256": "55d9942ec6411bd45408fbc8054aa7fda3a0604586065b585e27da86be37f386",
-      "bytes": 560
+      "retrievedAt": "2026-12-16T07:23:06Z",
+      "sha256": "194f4be7b5999ddf0b67be01e4481fd26f698dd4954ab408d12beb0135d3c67b",
+      "bytes": 561
     },
     {
       "name": "QLever Wikidata SPARQL: stadium P31 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:02:56Z",
-      "sha256": "4203ac88ddef72a71fda9767fb57b9b37b2a3138fa0dbca735563c37d7325528",
-      "bytes": 44639
+      "retrievedAt": "2026-12-16T07:23:08Z",
+      "sha256": "87fda3624659aa4297563b6d898eb821184f392546d6f44d8b95d916011f46dd",
+      "bytes": 45078
     },
     {
       "name": "QLever Wikidata SPARQL: stadium P31 (batch 2, 59 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:02:57Z",
-      "sha256": "b457ec3000e29610ee723b1331fbc9a0030b4fc06f70dfb5e0e263b8b0a92175",
-      "bytes": 21522
+      "retrievedAt": "2026-12-16T07:23:08Z",
+      "sha256": "e64315930538fcb4840472f4f12afad8655d081c89e4dc021a0ce85c7f6548f8",
+      "bytes": 21102
     },
     {
       "name": "QLever Wikidata SPARQL: stadium P17 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:02:57Z",
-      "sha256": "93a9669be295a432d03a7cc7a676009d2b22b3ae86b59bd97a779ecb60c70479",
-      "bytes": 29456
+      "retrievedAt": "2026-12-16T07:23:09Z",
+      "sha256": "fd17017ef7c6e147fd1eeb336b0c47fbe36777bd27ab9822041333aac741414d",
+      "bytes": 29459
     },
     {
       "name": "QLever Wikidata SPARQL: stadium P17 (batch 2, 59 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:02:58Z",
-      "sha256": "3daa8b35381c07ae138eefa9a7f2588a947e19f1b64f07731b6c9abdab042619",
-      "bytes": 14534
+      "retrievedAt": "2026-12-16T07:23:10Z",
+      "sha256": "0ed8545cbbb27212e5522da26e9ddc4f545e15dc2f153d42e28d68e061d9ab65",
+      "bytes": 14529
     },
     {
       "name": "REST Countries v3.1 source file (official GitLab repository)",
       "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
-      "retrievedAt": "2026-12-16T07:02:51Z",
+      "retrievedAt": "2026-12-16T07:23:00Z",
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "bytes": 1475287
     }
   ],
-  "generatedAt": "2026-12-16T07:02:51Z",
-  "generator": "scripts/fetch_group4b_places_music.py v1.1.0",
+  "generatedAt": "2026-12-16T07:23:00Z",
+  "generator": "scripts/fetch_group4b_places_music.py v1.1.1",
   "itemCount": 110,
   "items": [
     {
@@ -352,14 +352,6 @@
       "sourceRef": "Wikidata Q641527 P1083"
     },
     {
-      "id": "Q641448",
-      "label": "Arena Pantaloneta",
-      "sub": "Brazil",
-      "value": 42968,
-      "display": "42,968 seats",
-      "sourceRef": "Wikidata Q641448 P1083"
-    },
-    {
       "id": "Q187087",
       "label": "Mbombela Stadium",
       "sub": "South Africa",
@@ -398,6 +390,14 @@
       "value": 44918,
       "display": "44,918 seats",
       "sourceRef": "Wikidata Q4439099 P1083"
+    },
+    {
+      "id": "Q1343986",
+      "label": "Arena das Dunas",
+      "sub": "Brazil",
+      "value": 45000,
+      "display": "45,000 seats",
+      "sourceRef": "Wikidata Q1343986 P1083"
     },
     {
       "id": "Q4439101",

@@ -18,97 +18,97 @@
     {
       "name": "QLever Wikidata SPARQL: subclasses of Q12280 (bridge, stage 0)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:02:59Z",
-      "sha256": "c6cfcf502864696b226cdb1181a258813802ffba72f005e10e1349eeb29e1238",
+      "retrievedAt": "2026-12-16T07:23:12Z",
+      "sha256": "9960834bcae7d218fa06ee9ddd1499681cb529b48fb590b3d8cd0ee32535ec0c",
       "bytes": 21340
     },
     {
       "name": "QLever Wikidata SPARQL: bridge index (QID, sitelinks, label) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:01Z",
-      "sha256": "a071b83285b4d758719508188020b2067dfc339296753ec7489d95122bb1d945",
+      "retrievedAt": "2026-12-16T07:23:14Z",
+      "sha256": "fc816088fcbd825b301688af9bc4b17d1fa932f35143ec140d2ced601a3d0d29",
       "bytes": 195754
     },
     {
       "name": "QLever Wikidata SPARQL: bridge P2043 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:01Z",
-      "sha256": "1bd2f2b4a8af03912878b3f60d2c46c858f0c9cb995db5073ad66ab8f7f4db61",
-      "bytes": 51380
+      "retrievedAt": "2026-12-16T07:23:15Z",
+      "sha256": "66306ea5304286c1bd1af5fa87260890d70f7823fe9b100d1e0659a7cf6386c1",
+      "bytes": 51381
     },
     {
       "name": "QLever Wikidata SPARQL: bridge P2043 (batch 2, 80 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:02Z",
-      "sha256": "416155e2b8f2f061f7adc8fe7a5a2e1c2df1e686e963d027918dd07c2a27a3d6",
-      "bytes": 32185
+      "retrievedAt": "2026-12-16T07:23:15Z",
+      "sha256": "9604d4b86ef4a7ffa11649992184b90641b8351f9b5a8f180e4ef3f531726530",
+      "bytes": 32186
     },
     {
       "name": "QLever Wikidata SPARQL: bridge P576 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:02Z",
-      "sha256": "cd66685ba7d655a2f405f071abe755e5c1ef939d74d457a586fd38dfacf86584",
-      "bytes": 674
+      "retrievedAt": "2026-12-16T07:23:16Z",
+      "sha256": "e3f8191050d63331cca17773618eb943ae7af6e4339ff8428342b2fffaa2ae5e",
+      "bytes": 675
     },
     {
       "name": "QLever Wikidata SPARQL: bridge P576 (batch 2, 45 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:03Z",
-      "sha256": "dc32783dde20447ff0e289e246c331f748de9bddbc3b2f525003575998efcbe7",
+      "retrievedAt": "2026-12-16T07:23:16Z",
+      "sha256": "72b5dd2607ef11f5cdda54099eea8ddf45f16ffcb7f148108d1b06554edc41de",
       "bytes": 121
     },
     {
       "name": "QLever Wikidata SPARQL: bridge P5817 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:03Z",
-      "sha256": "7a4c3ec85de1291fe1fa958e41bb1d7168d1a7d45357d57a50d4cfd05413dfdb",
-      "bytes": 1202
+      "retrievedAt": "2026-12-16T07:23:18Z",
+      "sha256": "9f6041094f71ff239f509526276be5db1ff6853cfb3cb869f058a4d5b6613567",
+      "bytes": 1203
     },
     {
       "name": "QLever Wikidata SPARQL: bridge P5817 (batch 2, 45 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:03Z",
-      "sha256": "0ca153ae216c8e355a545fb65d21f8a82c9b29f8c8ddd1c6352374aee2e8eea1",
+      "retrievedAt": "2026-12-16T07:23:18Z",
+      "sha256": "9167511ccbbf58bd741b55156f7dc58da3bfdb53df69b3ffa21b80d485fe4be3",
       "bytes": 766
     },
     {
       "name": "QLever Wikidata SPARQL: bridge P31 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:04Z",
-      "sha256": "02674ce56bda49e520c778553d5c9f85027c0dd09f7883c5ee9078dcc42d3cb3",
+      "retrievedAt": "2026-12-16T07:23:19Z",
+      "sha256": "fb049575d1a54e6b81adc72e3fbb4f70a543ecfbe3c0f7dd999f34fd9c11e998",
       "bytes": 93668
     },
     {
       "name": "QLever Wikidata SPARQL: bridge P31 (batch 2, 45 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:04Z",
-      "sha256": "90d9fa7ed8201078366a83c548e76ed13baa62bbd7813f06de6d5997fe228e67",
+      "retrievedAt": "2026-12-16T07:23:19Z",
+      "sha256": "5cb732db11dcb2deda41b5ed4e5b9d2aee7e6cef21f4df47cd4c23162bddc44b",
       "bytes": 25433
     },
     {
       "name": "QLever Wikidata SPARQL: bridge P17 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:05Z",
-      "sha256": "91bb834de88eebb0b3d830d473ce67a8f08dc21c72006f0c32d101a982858c51",
+      "retrievedAt": "2026-12-16T07:23:20Z",
+      "sha256": "dcb13b7f94f4a3f0989e43949e281a93d87bfaffa72b462d664d3d7f36f416fe",
       "bytes": 32354
     },
     {
       "name": "QLever Wikidata SPARQL: bridge P17 (batch 2, 45 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:06Z",
-      "sha256": "b0de23e935d7b8d0b61360e96f97fa88b3d1ebf1656e0f21c4015312fb6c67f9",
+      "retrievedAt": "2026-12-16T07:23:21Z",
+      "sha256": "affaa199516007749068225f0cb27a68f322f9a7568716a0ddc1fe456c75b245",
       "bytes": 11640
     },
     {
       "name": "REST Countries v3.1 source file (official GitLab repository)",
       "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
-      "retrievedAt": "2026-12-16T07:02:51Z",
+      "retrievedAt": "2026-12-16T07:23:00Z",
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "bytes": 1475287
     }
   ],
-  "generatedAt": "2026-12-16T07:02:51Z",
-  "generator": "scripts/fetch_group4b_places_music.py v1.1.0",
+  "generatedAt": "2026-12-16T07:23:00Z",
+  "generator": "scripts/fetch_group4b_places_music.py v1.1.1",
   "itemCount": 100,
   "items": [
     {

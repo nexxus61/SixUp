@@ -18,69 +18,69 @@
     {
       "name": "QLever Wikidata SPARQL: subclasses of Q23442 (island, stage 0)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:08Z",
-      "sha256": "d61fab4b1874e0f6564a2870471aeea305658d7ac851d5a5afaf238eaab1d81f",
+      "retrievedAt": "2026-12-16T07:23:21Z",
+      "sha256": "2962918e3dbbdca0fbdc3596c89b5ddc00b3feb266125bbe3e6515854f55b6c6",
       "bytes": 6445
     },
     {
       "name": "QLever Wikidata SPARQL: island index (QID, sitelinks, label) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:09Z",
-      "sha256": "a7acbb893e8617c1a43cc43fbb1032fe0828c456e4ce0539fd5a7be6b8801612",
+      "retrievedAt": "2026-12-16T07:23:22Z",
+      "sha256": "ede4e21860fe84edd4faf0061b4dc526ff09c8378b5b9e8cd3848218878cf018",
       "bytes": 86789
     },
     {
       "name": "QLever Wikidata SPARQL: island P2046 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:09Z",
-      "sha256": "2d772b86c42768d4d9926de23a851d68049a5c9b1162777a9eb971d127c34b48",
+      "retrievedAt": "2026-12-16T07:23:23Z",
+      "sha256": "b636cf0efe2f2a099df74ca2601346475b6047c1fdd88cdfb6822dc1fe399786",
       "bytes": 60358
     },
     {
       "name": "QLever Wikidata SPARQL: island P2046 (batch 2, 80 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:10Z",
-      "sha256": "1ab626a3785653e81f4d2a404e3b24ad2528514515dcd11447c824172aa4c776",
+      "retrievedAt": "2026-12-16T07:23:24Z",
+      "sha256": "18bec5782aff118cad622ad5c7a94ab53b910b795c182e5f1ad385a897b57069",
       "bytes": 41607
     },
     {
       "name": "QLever Wikidata SPARQL: island P31 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:12Z",
-      "sha256": "bcaf8afe81c3f8061ae3f8acbd05d53122fae99af447897d6a58d60676b4556a",
+      "retrievedAt": "2026-12-16T07:23:24Z",
+      "sha256": "8c769a5670a78af3799b8fb367266e2f3b4813d15e48c328640578fe1390ecb1",
       "bytes": 40021
     },
     {
       "name": "QLever Wikidata SPARQL: island P31 (batch 2, 52 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:13Z",
-      "sha256": "72f1f8035b161daba381e26f534576cfcaa4e08913cdd2787f4374756ab01e0b",
+      "retrievedAt": "2026-12-16T07:23:25Z",
+      "sha256": "6b287ae845d5a87b398418c340db0efef1e5184a1356b5e62e903fd3f2aa1f36",
       "bytes": 18781
     },
     {
       "name": "QLever Wikidata SPARQL: island P17 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:13Z",
-      "sha256": "bec889888793dce72da509ad646f2557b9cb94c9705f2a8831401eeb36eeb869",
+      "retrievedAt": "2026-12-16T07:23:26Z",
+      "sha256": "a98c523cb9bc703732e3e98b25be24b07f9e60a445352db85fd01afd1160ace8",
       "bytes": 30679
     },
     {
       "name": "QLever Wikidata SPARQL: island P17 (batch 2, 52 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:14Z",
-      "sha256": "9bd7b0eb7a5541372c336c7720310a23a498df44ead9e94be3369f3e6055983a",
+      "retrievedAt": "2026-12-16T07:23:26Z",
+      "sha256": "47f039eac25ac9db885bf05dd963e4d1a83489b9e48fb1178260968812ec276c",
       "bytes": 13486
     },
     {
       "name": "REST Countries v3.1 source file (official GitLab repository)",
       "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
-      "retrievedAt": "2026-12-16T07:02:51Z",
+      "retrievedAt": "2026-12-16T07:23:00Z",
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "bytes": 1475287
     }
   ],
-  "generatedAt": "2026-12-16T07:02:51Z",
-  "generator": "scripts/fetch_group4b_places_music.py v1.1.0",
+  "generatedAt": "2026-12-16T07:23:00Z",
+  "generator": "scripts/fetch_group4b_places_music.py v1.1.1",
   "itemCount": 120,
   "items": [
     {

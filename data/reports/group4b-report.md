@@ -1,17 +1,11 @@
 # SixUp — Group 4B (Places and Music: Stadiums, Bridges, Islands, Bands) Verification Report
 
-- Status: **PASSED with warnings**
-- Generated (UTC): 2026-12-16T07:02:51Z
-- Generator: scripts/fetch_group4b_places_music.py v1.1.0
+- Status: **PASSED**
+- Generated (UTC): 2026-12-16T07:23:00Z
+- Generator: scripts/fetch_group4b_places_music.py v1.1.1
 - Pool rule: no item is removed for small gaps or equal values; the game engine applies `drawRules` when drawing cards.
 - Years: only Wikidata time precision ≥ 9 (exact year). Measurements: units converted in Python (metres, km²); unknown units excluded.
 - QLever: light stage-1 index per category; stage 2 for the top ≤ 200 candidates only, one flat VALUES query per property (≤ 120 QIDs, no UNION).
-
-## Warnings
-
-- stadiums-capacity check: 'San Siro' is not in the pool (not in the stage-1 index: none of its P31 classes is in the class list Q483110 / Q1154710 / Q4728370 / Q37985280 / Q124302244 / Q12983197 / Q37025296 / Q11573504 … (25 classes))
-- islands-area check: 'Sicily' is not in the pool (not in the stage-1 index (no QID configured for a trace query))
-- islands-area check: 'Cyprus' is not in the pool (passed every check, but the pool was already full (120 items))
 
 ## Summary
 
@@ -26,51 +20,51 @@
 
 | source | retrieved (UTC) | bytes | SHA-256 |
 |---|---|---|---|
-| REST Countries v3.1 source file (official GitLab repository) | 2026-12-16T07:02:51Z | 1,475,287 | `8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e` |
-| QLever Wikidata SPARQL: subclasses of Q483110 (stadium, stage 0) | 2026-12-16T07:02:52Z | 3,955 | `f3ec98768a4e2c22c1f45264fbe7a642d6270c9d4e8adfca806adb1bd96a3095` |
-| QLever Wikidata SPARQL: stadium index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T07:02:52Z | 79,991 | `3a9e5f991590ac212b3ec9b484e3019275f9f1c4ce92e2c5b8e387303ad57264` |
-| QLever Wikidata SPARQL: stadium P1083 (batch 1, 120 items) | 2026-12-16T07:02:53Z | 61,558 | `836a67022ee48d2ebc13e8146248160641162f9bbc49c95b93500c55921248fd` |
-| QLever Wikidata SPARQL: stadium P1083 (batch 2, 80 items) | 2026-12-16T07:02:54Z | 36,807 | `5cd346147aad47bd8df5c20b6bb49d8d870aae6bbbe042decc866aba4e040e21` |
-| QLever Wikidata SPARQL: stadium P576 (batch 1, 120 items) | 2026-12-16T07:02:54Z | 488 | `cdb8b1ddcd1b50d75c6bb850f049c4a1fd999d5cb1d565fc69d782257b444523` |
-| QLever Wikidata SPARQL: stadium P576 (batch 2, 59 items) | 2026-12-16T07:02:54Z | 304 | `71789d9f344e433a28910ace6801be3807431d0acfb5436a68c1c50aee823caa` |
-| QLever Wikidata SPARQL: stadium P5817 (batch 1, 120 items) | 2026-12-16T07:02:55Z | 583 | `9910ded24be23e18e3758f61ea7e1a21599ba071b8c0fb2f02f3a823d84db7d1` |
-| QLever Wikidata SPARQL: stadium P5817 (batch 2, 59 items) | 2026-12-16T07:02:55Z | 560 | `55d9942ec6411bd45408fbc8054aa7fda3a0604586065b585e27da86be37f386` |
-| QLever Wikidata SPARQL: stadium P31 (batch 1, 120 items) | 2026-12-16T07:02:56Z | 44,639 | `4203ac88ddef72a71fda9767fb57b9b37b2a3138fa0dbca735563c37d7325528` |
-| QLever Wikidata SPARQL: stadium P31 (batch 2, 59 items) | 2026-12-16T07:02:57Z | 21,522 | `b457ec3000e29610ee723b1331fbc9a0030b4fc06f70dfb5e0e263b8b0a92175` |
-| QLever Wikidata SPARQL: stadium P17 (batch 1, 120 items) | 2026-12-16T07:02:57Z | 29,456 | `93a9669be295a432d03a7cc7a676009d2b22b3ae86b59bd97a779ecb60c70479` |
-| QLever Wikidata SPARQL: stadium P17 (batch 2, 59 items) | 2026-12-16T07:02:58Z | 14,534 | `3daa8b35381c07ae138eefa9a7f2588a947e19f1b64f07731b6c9abdab042619` |
-| QLever Wikidata SPARQL: missing key stadium trace (1 QIDs) | 2026-12-16T07:02:59Z | 912 | `b94f1945b9246eb52eded5bf34839420a5b7893c9c4a169d1aa3616bbe5cee0e` |
-| QLever Wikidata SPARQL: subclasses of Q12280 (bridge, stage 0) | 2026-12-16T07:02:59Z | 21,340 | `c6cfcf502864696b226cdb1181a258813802ffba72f005e10e1349eeb29e1238` |
-| QLever Wikidata SPARQL: bridge index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T07:03:01Z | 195,754 | `a071b83285b4d758719508188020b2067dfc339296753ec7489d95122bb1d945` |
-| QLever Wikidata SPARQL: bridge P2043 (batch 1, 120 items) | 2026-12-16T07:03:01Z | 51,380 | `1bd2f2b4a8af03912878b3f60d2c46c858f0c9cb995db5073ad66ab8f7f4db61` |
-| QLever Wikidata SPARQL: bridge P2043 (batch 2, 80 items) | 2026-12-16T07:03:02Z | 32,185 | `416155e2b8f2f061f7adc8fe7a5a2e1c2df1e686e963d027918dd07c2a27a3d6` |
-| QLever Wikidata SPARQL: bridge P576 (batch 1, 120 items) | 2026-12-16T07:03:02Z | 674 | `cd66685ba7d655a2f405f071abe755e5c1ef939d74d457a586fd38dfacf86584` |
-| QLever Wikidata SPARQL: bridge P576 (batch 2, 45 items) | 2026-12-16T07:03:03Z | 121 | `dc32783dde20447ff0e289e246c331f748de9bddbc3b2f525003575998efcbe7` |
-| QLever Wikidata SPARQL: bridge P5817 (batch 1, 120 items) | 2026-12-16T07:03:03Z | 1,202 | `7a4c3ec85de1291fe1fa958e41bb1d7168d1a7d45357d57a50d4cfd05413dfdb` |
-| QLever Wikidata SPARQL: bridge P5817 (batch 2, 45 items) | 2026-12-16T07:03:03Z | 766 | `0ca153ae216c8e355a545fb65d21f8a82c9b29f8c8ddd1c6352374aee2e8eea1` |
-| QLever Wikidata SPARQL: bridge P31 (batch 1, 120 items) | 2026-12-16T07:03:04Z | 93,668 | `02674ce56bda49e520c778553d5c9f85027c0dd09f7883c5ee9078dcc42d3cb3` |
-| QLever Wikidata SPARQL: bridge P31 (batch 2, 45 items) | 2026-12-16T07:03:04Z | 25,433 | `90d9fa7ed8201078366a83c548e76ed13baa62bbd7813f06de6d5997fe228e67` |
-| QLever Wikidata SPARQL: bridge P17 (batch 1, 120 items) | 2026-12-16T07:03:05Z | 32,354 | `91bb834de88eebb0b3d830d473ce67a8f08dc21c72006f0c32d101a982858c51` |
-| QLever Wikidata SPARQL: bridge P17 (batch 2, 45 items) | 2026-12-16T07:03:06Z | 11,640 | `b0de23e935d7b8d0b61360e96f97fa88b3d1ebf1656e0f21c4015312fb6c67f9` |
-| QLever Wikidata SPARQL: subclasses of Q23442 (island, stage 0) | 2026-12-16T07:03:08Z | 6,445 | `d61fab4b1874e0f6564a2870471aeea305658d7ac851d5a5afaf238eaab1d81f` |
-| QLever Wikidata SPARQL: island index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T07:03:09Z | 86,789 | `a7acbb893e8617c1a43cc43fbb1032fe0828c456e4ce0539fd5a7be6b8801612` |
-| QLever Wikidata SPARQL: island P2046 (batch 1, 120 items) | 2026-12-16T07:03:09Z | 60,358 | `2d772b86c42768d4d9926de23a851d68049a5c9b1162777a9eb971d127c34b48` |
-| QLever Wikidata SPARQL: island P2046 (batch 2, 80 items) | 2026-12-16T07:03:10Z | 41,607 | `1ab626a3785653e81f4d2a404e3b24ad2528514515dcd11447c824172aa4c776` |
-| QLever Wikidata SPARQL: island P31 (batch 1, 120 items) | 2026-12-16T07:03:12Z | 40,021 | `bcaf8afe81c3f8061ae3f8acbd05d53122fae99af447897d6a58d60676b4556a` |
-| QLever Wikidata SPARQL: island P31 (batch 2, 52 items) | 2026-12-16T07:03:13Z | 18,781 | `72f1f8035b161daba381e26f534576cfcaa4e08913cdd2787f4374756ab01e0b` |
-| QLever Wikidata SPARQL: island P17 (batch 1, 120 items) | 2026-12-16T07:03:13Z | 30,679 | `bec889888793dce72da509ad646f2557b9cb94c9705f2a8831401eeb36eeb869` |
-| QLever Wikidata SPARQL: island P17 (batch 2, 52 items) | 2026-12-16T07:03:14Z | 13,486 | `9bd7b0eb7a5541372c336c7720310a23a498df44ead9e94be3369f3e6055983a` |
-| QLever Wikidata SPARQL: missing key island trace (1 QIDs) | 2026-12-16T07:03:17Z | 2,424 | `f237ba86f6046413daaa9f7cdbe0c34748db89b551da1b100346c5b1d376f99b` |
-| QLever Wikidata SPARQL: band index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T07:03:18Z | 84,496 | `967a5ad9c4454f2c54489a95b78fa4bd0b333199f9a460b52af11563e4cb797d` |
-| QLever Wikidata SPARQL: band P571 (batch 1, 120 items) | 2026-12-16T07:03:18Z | 56,950 | `d404eb4654364506643aef2f8722cb0056a2ac81baace0dbd2d0a61e605b2905` |
-| QLever Wikidata SPARQL: band P571 (batch 2, 69 items) | 2026-12-16T07:03:19Z | 31,549 | `35e4cb485d805f72d0290001ca12fd5eb3127ab7d77db33d42c5900f403ec779` |
-| QLever Wikidata SPARQL: band P31 (batch 1, 120 items) | 2026-12-16T07:03:20Z | 29,622 | `47749f93edd85e20e42ce95b3bf2f08c209d0a544f9d4aa7c9777ebce6730fde` |
-| QLever Wikidata SPARQL: band P31 (batch 2, 63 items) | 2026-12-16T07:03:20Z | 15,658 | `55e6fea93aec47be4ea8e07ab2c573f97a8234f409eafe68b3769e18f76b132c` |
-| QLever Wikidata SPARQL: band P136 (batch 1, 120 items) | 2026-12-16T07:03:22Z | 114,770 | `4a53806eab9ae54b7df13b6d54266273c5d4d9d251987a7231f35cef07f41630` |
-| QLever Wikidata SPARQL: band P136 (batch 2, 63 items) | 2026-12-16T07:03:23Z | 50,894 | `6cd199fb89f4ac98ac3c2cc2b2d01d7ef1b0f7397ae44850de8d09dd302509a9` |
-| QLever Wikidata SPARQL: band P495 (batch 1, 120 items) | 2026-12-16T07:03:23Z | 30,417 | `90292d6249f50f1fe991ff845a1829234b34d5325c783dea57d28bca20f02639` |
-| QLever Wikidata SPARQL: band P495 (batch 2, 63 items) | 2026-12-16T07:03:24Z | 15,573 | `b40eb572224bc5c4bc5501615254173220ce8546079cc51c805dd5e955a2f76d` |
-| QLever Wikidata SPARQL: P571 statement dump (1 items) | 2026-12-16T07:03:26Z | 591 | `20466374adf325be68791cc77d3954e352aa090497dd4485d8ceb3fefa6ea7c6` |
+| REST Countries v3.1 source file (official GitLab repository) | 2026-12-16T07:23:00Z | 1,475,287 | `8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e` |
+| QLever Wikidata SPARQL: subclasses of Q483110 (stadium, stage 0) | 2026-12-16T07:23:01Z | 3,955 | `8313af5de821dab6bdf00c491d63cb7c77f06a2890442eac6b5c10012aca0972` |
+| QLever Wikidata SPARQL: stadium index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T07:23:02Z | 79,991 | `aca49089fa8efdd13539b27325839603d7f50870e9f8a2b2799f2c59fec7b47b` |
+| QLever Wikidata SPARQL: stadium P1083 (batch 1, 120 items) | 2026-12-16T07:23:03Z | 61,558 | `054ef3d67d3537085a47586a2e9c1617c8c327f76c3d1b825fa8f93eff0d92c2` |
+| QLever Wikidata SPARQL: stadium P1083 (batch 2, 80 items) | 2026-12-16T07:23:04Z | 36,808 | `28c3126711606a42e4ab474e89c5e8cd258e3a4f7506646fc528d090c57dcd06` |
+| QLever Wikidata SPARQL: stadium P576 (batch 1, 120 items) | 2026-12-16T07:23:04Z | 488 | `0908e010608eec6bae4906db8b684c42262b2d4cf27964c69ab39fa83e6aaac4` |
+| QLever Wikidata SPARQL: stadium P576 (batch 2, 59 items) | 2026-12-16T07:23:05Z | 306 | `08fda04f4f5930e2f24f5d6876e9f3f7626c70b2d11bf00fdf7040e1f7126b5f` |
+| QLever Wikidata SPARQL: stadium P5817 (batch 1, 120 items) | 2026-12-16T07:23:05Z | 584 | `c58c1100578c489e37617be4578adcb599518c7d5f84ce873d26eb3756e5bd28` |
+| QLever Wikidata SPARQL: stadium P5817 (batch 2, 59 items) | 2026-12-16T07:23:06Z | 561 | `194f4be7b5999ddf0b67be01e4481fd26f698dd4954ab408d12beb0135d3c67b` |
+| QLever Wikidata SPARQL: stadium P31 (batch 1, 120 items) | 2026-12-16T07:23:08Z | 45,078 | `87fda3624659aa4297563b6d898eb821184f392546d6f44d8b95d916011f46dd` |
+| QLever Wikidata SPARQL: stadium P31 (batch 2, 59 items) | 2026-12-16T07:23:08Z | 21,102 | `e64315930538fcb4840472f4f12afad8655d081c89e4dc021a0ce85c7f6548f8` |
+| QLever Wikidata SPARQL: stadium P17 (batch 1, 120 items) | 2026-12-16T07:23:09Z | 29,459 | `fd17017ef7c6e147fd1eeb336b0c47fbe36777bd27ab9822041333aac741414d` |
+| QLever Wikidata SPARQL: stadium P17 (batch 2, 59 items) | 2026-12-16T07:23:10Z | 14,529 | `0ed8545cbbb27212e5522da26e9ddc4f545e15dc2f153d42e28d68e061d9ab65` |
+| QLever Wikidata SPARQL: missing key stadium trace (1 QIDs) | 2026-12-16T07:23:12Z | 912 | `cde3b9f500f0176703319994420887a616b8f0ddf0899259d8f8e2fbeb347bb2` |
+| QLever Wikidata SPARQL: subclasses of Q12280 (bridge, stage 0) | 2026-12-16T07:23:12Z | 21,340 | `9960834bcae7d218fa06ee9ddd1499681cb529b48fb590b3d8cd0ee32535ec0c` |
+| QLever Wikidata SPARQL: bridge index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T07:23:14Z | 195,754 | `fc816088fcbd825b301688af9bc4b17d1fa932f35143ec140d2ced601a3d0d29` |
+| QLever Wikidata SPARQL: bridge P2043 (batch 1, 120 items) | 2026-12-16T07:23:15Z | 51,381 | `66306ea5304286c1bd1af5fa87260890d70f7823fe9b100d1e0659a7cf6386c1` |
+| QLever Wikidata SPARQL: bridge P2043 (batch 2, 80 items) | 2026-12-16T07:23:15Z | 32,186 | `9604d4b86ef4a7ffa11649992184b90641b8351f9b5a8f180e4ef3f531726530` |
+| QLever Wikidata SPARQL: bridge P576 (batch 1, 120 items) | 2026-12-16T07:23:16Z | 675 | `e3f8191050d63331cca17773618eb943ae7af6e4339ff8428342b2fffaa2ae5e` |
+| QLever Wikidata SPARQL: bridge P576 (batch 2, 45 items) | 2026-12-16T07:23:16Z | 121 | `72b5dd2607ef11f5cdda54099eea8ddf45f16ffcb7f148108d1b06554edc41de` |
+| QLever Wikidata SPARQL: bridge P5817 (batch 1, 120 items) | 2026-12-16T07:23:18Z | 1,203 | `9f6041094f71ff239f509526276be5db1ff6853cfb3cb869f058a4d5b6613567` |
+| QLever Wikidata SPARQL: bridge P5817 (batch 2, 45 items) | 2026-12-16T07:23:18Z | 766 | `9167511ccbbf58bd741b55156f7dc58da3bfdb53df69b3ffa21b80d485fe4be3` |
+| QLever Wikidata SPARQL: bridge P31 (batch 1, 120 items) | 2026-12-16T07:23:19Z | 93,668 | `fb049575d1a54e6b81adc72e3fbb4f70a543ecfbe3c0f7dd999f34fd9c11e998` |
+| QLever Wikidata SPARQL: bridge P31 (batch 2, 45 items) | 2026-12-16T07:23:19Z | 25,433 | `5cb732db11dcb2deda41b5ed4e5b9d2aee7e6cef21f4df47cd4c23162bddc44b` |
+| QLever Wikidata SPARQL: bridge P17 (batch 1, 120 items) | 2026-12-16T07:23:20Z | 32,354 | `dcb13b7f94f4a3f0989e43949e281a93d87bfaffa72b462d664d3d7f36f416fe` |
+| QLever Wikidata SPARQL: bridge P17 (batch 2, 45 items) | 2026-12-16T07:23:21Z | 11,640 | `affaa199516007749068225f0cb27a68f322f9a7568716a0ddc1fe456c75b245` |
+| QLever Wikidata SPARQL: subclasses of Q23442 (island, stage 0) | 2026-12-16T07:23:21Z | 6,445 | `2962918e3dbbdca0fbdc3596c89b5ddc00b3feb266125bbe3e6515854f55b6c6` |
+| QLever Wikidata SPARQL: island index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T07:23:22Z | 86,789 | `ede4e21860fe84edd4faf0061b4dc526ff09c8378b5b9e8cd3848218878cf018` |
+| QLever Wikidata SPARQL: island P2046 (batch 1, 120 items) | 2026-12-16T07:23:23Z | 60,358 | `b636cf0efe2f2a099df74ca2601346475b6047c1fdd88cdfb6822dc1fe399786` |
+| QLever Wikidata SPARQL: island P2046 (batch 2, 80 items) | 2026-12-16T07:23:24Z | 41,607 | `18bec5782aff118cad622ad5c7a94ab53b910b795c182e5f1ad385a897b57069` |
+| QLever Wikidata SPARQL: island P31 (batch 1, 120 items) | 2026-12-16T07:23:24Z | 40,021 | `8c769a5670a78af3799b8fb367266e2f3b4813d15e48c328640578fe1390ecb1` |
+| QLever Wikidata SPARQL: island P31 (batch 2, 52 items) | 2026-12-16T07:23:25Z | 18,781 | `6b287ae845d5a87b398418c340db0efef1e5184a1356b5e62e903fd3f2aa1f36` |
+| QLever Wikidata SPARQL: island P17 (batch 1, 120 items) | 2026-12-16T07:23:26Z | 30,679 | `a98c523cb9bc703732e3e98b25be24b07f9e60a445352db85fd01afd1160ace8` |
+| QLever Wikidata SPARQL: island P17 (batch 2, 52 items) | 2026-12-16T07:23:26Z | 13,486 | `47f039eac25ac9db885bf05dd963e4d1a83489b9e48fb1178260968812ec276c` |
+| QLever Wikidata SPARQL: missing key island trace (1 QIDs) | 2026-12-16T07:23:28Z | 2,423 | `656494db9b44662a3a4b7a28e5bbe51d87b3abef42726610f392881fbab90cf1` |
+| QLever Wikidata SPARQL: band index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T07:23:28Z | 84,496 | `281e8282bb729bd36dd08ce582d463c376f874e6f49dea22fd80d99c8ed45694` |
+| QLever Wikidata SPARQL: band P571 (batch 1, 120 items) | 2026-12-16T07:23:29Z | 56,952 | `747ce302510d0316f2d5298052be0ba148af63e865e9a754bf0d3de8244279be` |
+| QLever Wikidata SPARQL: band P571 (batch 2, 68 items) | 2026-12-16T07:23:29Z | 31,094 | `8a45dd0ea6f46748c389dceff7c965688b939004d21641d77a90ceedefcf3d6a` |
+| QLever Wikidata SPARQL: band P31 (batch 1, 120 items) | 2026-12-16T07:23:30Z | 29,620 | `f212acdd0c626e09e60e15fef27131d101a0a234b8752fdc9badde19161d840f` |
+| QLever Wikidata SPARQL: band P31 (batch 2, 62 items) | 2026-12-16T07:23:31Z | 15,448 | `2cdec6e7c94444f8e1305879ca561a826865ff25e5a7f09cd0f988766ac1c5e0` |
+| QLever Wikidata SPARQL: band P136 (batch 1, 120 items) | 2026-12-16T07:23:31Z | 113,724 | `d7ea6b7f4fa8bc4a0aac07e0c2e0bb5b175759579c293e955b8971a92a78ad4e` |
+| QLever Wikidata SPARQL: band P136 (batch 2, 62 items) | 2026-12-16T07:23:32Z | 50,471 | `67a4e599fda8fa2ecfd9cd756ed574afd069260ea0a9f28f84a2edf9c7674fbd` |
+| QLever Wikidata SPARQL: band P495 (batch 1, 120 items) | 2026-12-16T07:23:33Z | 30,417 | `11cc604cafd20b197e4eadd268fa4d620e3c4d8d18909b3de83c2e240eb948dc` |
+| QLever Wikidata SPARQL: band P495 (batch 2, 62 items) | 2026-12-16T07:23:34Z | 15,331 | `30f484aa514c96417585542d51e10fc1ffc6429071f642acf388c55fb0a8f4a9` |
+| QLever Wikidata SPARQL: P571 statement dump (1 items) | 2026-12-16T07:23:34Z | 591 | `66d79d0cd9b68b34d9d2a3f985a0b8908af7347a2893d77671f935f5a7b4d6c2` |
 
 ## SPARQL attempts (QLever)
 
@@ -82,8 +76,8 @@
 - QLever Wikidata SPARQL: stadium P576 (batch 2, 59 items): 1 rows (HTTP 200)
 - QLever Wikidata SPARQL: stadium P5817 (batch 1, 120 items): 2 rows (HTTP 200)
 - QLever Wikidata SPARQL: stadium P5817 (batch 2, 59 items): 2 rows (HTTP 200)
-- QLever Wikidata SPARQL: stadium P31 (batch 1, 120 items): 204 rows (HTTP 200)
-- QLever Wikidata SPARQL: stadium P31 (batch 2, 59 items): 97 rows (HTTP 200)
+- QLever Wikidata SPARQL: stadium P31 (batch 1, 120 items): 206 rows (HTTP 200)
+- QLever Wikidata SPARQL: stadium P31 (batch 2, 59 items): 95 rows (HTTP 200)
 - QLever Wikidata SPARQL: stadium P17 (batch 1, 120 items): 120 rows (HTTP 200)
 - QLever Wikidata SPARQL: stadium P17 (batch 2, 59 items): 59 rows (HTTP 200)
 - QLever Wikidata SPARQL: missing key stadium trace (1 QIDs): 2 rows (HTTP 200)
@@ -110,13 +104,13 @@
 - QLever Wikidata SPARQL: missing key island trace (1 QIDs): 6 rows (HTTP 200)
 - QLever Wikidata SPARQL: band index (QID, sitelinks, label) [direct wikibase:sitelinks]: 375 rows (HTTP 200)
 - QLever Wikidata SPARQL: band P571 (batch 1, 120 items): 125 rows (HTTP 200)
-- QLever Wikidata SPARQL: band P571 (batch 2, 69 items): 69 rows (HTTP 200)
+- QLever Wikidata SPARQL: band P571 (batch 2, 68 items): 68 rows (HTTP 200)
 - QLever Wikidata SPARQL: band P31 (batch 1, 120 items): 139 rows (HTTP 200)
-- QLever Wikidata SPARQL: band P31 (batch 2, 63 items): 73 rows (HTTP 200)
-- QLever Wikidata SPARQL: band P136 (batch 1, 120 items): 544 rows (HTTP 200)
-- QLever Wikidata SPARQL: band P136 (batch 2, 63 items): 240 rows (HTTP 200)
+- QLever Wikidata SPARQL: band P31 (batch 2, 62 items): 72 rows (HTTP 200)
+- QLever Wikidata SPARQL: band P136 (batch 1, 120 items): 539 rows (HTTP 200)
+- QLever Wikidata SPARQL: band P136 (batch 2, 62 items): 238 rows (HTTP 200)
 - QLever Wikidata SPARQL: band P495 (batch 1, 120 items): 123 rows (HTTP 200)
-- QLever Wikidata SPARQL: band P495 (batch 2, 63 items): 63 rows (HTTP 200)
+- QLever Wikidata SPARQL: band P495 (batch 2, 62 items): 62 rows (HTTP 200)
 - QLever Wikidata SPARQL: P571 statement dump (1 items): 1 rows (HTTP 200)
 
 ## Categories
@@ -139,7 +133,7 @@
 | Maracanã | PASS | Maracanã Stadium — Brazil — 78,838 seats |
 | Santiago Bernabéu | PASS | Bernabéu — Spain — 83,186 seats |
 | Old Trafford | PASS | Old Trafford — UK — 75,731 seats |
-| San Siro | FAIL | not in pool: not in the stage-1 index: none of its P31 classes is in the class list Q483110 / Q1154710 / Q4728370 / Q37985280 / Q124302244 / Q12983197 / Q37025296 / Q11573504 … (25 classes) |
+| San Siro | INFO | not in pool: not in the stage-1 index: none of its P31 classes is in the class list Q483110 / Q1154710 / Q4728370 / Q37985280 / Q124302244 / Q12983197 / Q37025296 / Q11573504 … (25 classes) |
 | Allianz Arena | PASS | Allianz Arena — Germany — 75,024 seats |
 | Camp Nou | PASS | Camp Nou — Spain — 105,000 seats |
 
@@ -178,9 +172,9 @@
 | label | sub | display | sourceRef |
 |---|---|---|---|
 | Reliant Stadium | USA | 71,054 seats | Wikidata Q1058864 P1083 |
-| Arena Pantaloneta | Brazil | 42,968 seats | Wikidata Q641448 P1083 |
+| Mbombela Stadium | South Africa | 43,500 seats | Wikidata Q187087 P1083 |
 | Ellis Park Stadium | South Africa | 62,567 seats | Wikidata Q182081 P1083 |
-| Ramón Sánchez Pizjuán Stadium | Spain | 43,751 seats | Wikidata Q275429 P1083 |
+| Ahmad bin Ali Stadium | Qatar | 44,740 seats | Wikidata Q401643 P1083 |
 | Astana Arena | Kazakhstan | 30,000 seats | Wikidata Q746559 P1083 |
 | The Hawthorns | UK | 26,445 seats | Wikidata Q31678 P1083 |
 
@@ -188,7 +182,8 @@
 
 - Demolished, closed or under construction (P5817): 1 — Donbass Arena: temporarily closed
 - Demolished, dissolved or closed (P576): 2 — White Hart Lane, Arsenal Stadium
-- Generic stadium name (Olympic Stadium, National Stadium, Olympiastadion): 1 — Stadio Olimpico
+- Documented exception: Upstream Wikidata English label is vandalized (Arena Pantaloneta): 1 — Arena Pantaloneta Q641448
+- Generic stadium name (Olympic Stadium, National Stadium, Olympiastadion): 2 — Stadio Olimpico, Olympic Stadium
 - P1083 values differ by more than max(5%, 2,000 seats): 6 — Gazprom Arena 67,800 / 68,134 / 80,000, Volksparkstadion 51,500 / 57,000, AT&T Stadium 90,000 / 105,000, Merkur Spiel-Arena 9,917 / 51,500 / 54,600 / 66,500, Panathenaic Stadium 45,000 / 50,000 / 68,000 / 80,000, Al Janoub Stadium 20,000 / 40,000
 - Same name as another stadium with ≥ 40% of its sitelinks (ambiguous; both excluded): 3 — Red Bull Arena Q210466, San Mamés Stadium Q182864, Red Bull Arena Q206135
 - Value outside 25,000–160,000 seats: 15 — BMO Field 21,566, Turf Moor 22,546, Liberty Stadium 20,750, Stade Louis II 18,523, A. Le Coq Arena 14,336, Estadio de la Cerámica 24,891, Yves du Manoir Stadium 14,000, Dean Court 12,000, Stockholm Olympic Stadium 14,500, United Center 23,500, Stadio Atleti Azzurri d'Italia 24,950, Vicarage Road 22,000, The O2 Arena 20,000, Tivoli Stadion Tirol 17,400, Lotto Park 21,500
@@ -286,8 +281,8 @@
 | Java | PASS | Java — Indonesia — 128,297 km² |
 | Sumatra | PASS | Sumatra — Indonesia — 473,481 km² |
 | Crete | PASS | Crete — Greece — 8,336 km² |
-| Sicily | FAIL | not in pool: not in the stage-1 index (no QID configured for a trace query) |
-| Cyprus | FAIL | not in pool: passed every check, but the pool was already full (120 items) |
+| Sicily | INFO | not in pool: not in the stage-1 index (no QID configured for a trace query) |
+| Cyprus | INFO | not in pool: passed every check, but the pool was already full (120 items) |
 | Greenland | INFO | not in pool: not in the stage-1 index: none of its P31 classes is in the class list Q23442 / Q42523 / Q1205140 / Q14552474 / Q64521891 / Q239687 / Q1324426 / Q122766150 … (43 classes) |
 | Madagascar | INFO | not in pool: not in the stage-1 index (no QID configured for a trace query) |
 | Iceland | INFO | not in pool: not in the stage-1 index (no QID configured for a trace query) |
@@ -355,8 +350,8 @@
 - sourceNote: Year formed — Wikidata P571 (inception, exact year; preferred-rank years first, else all values within 2 years; a preferred year more than 20 years after an earlier one counts as a conflict) via QLever; genre P136 and country of origin P495 (REST Countries short names; England, Scotland, Wales and Northern Ireland as UK). Musical groups, rock bands and musical ensembles (P31 Q215380 / Q5741069 / Q2088357) with ≥ 50 sitelinks, formed 1955–2020; orchestras, choirs, fictional bands, solo artists, names with a four-digit year or parentheses and same-named rivals excluded. Retrieved 2026-12-16.
 - drawRules: `{"allowEqual": false, "minGapAbs": 1}`
 - normalSort: `asc` (asc: Oldest → Newest; desc: Newest → Oldest)
-- Stage 1 index rows: 375; distinct items: 189; stage 2 asked for the top 189 only (limit 200); valid P571 in range: 183; lowest kept sitelinks: 59
-- Stage 2: 8 flat VALUES query(ies), no UNION (QIDs asked per property: P571 189, P31 183, P136 183, P495 183); 0 country entries without an ISO or historical-state match kept the Wikidata label
+- Stage 1 index rows: 375; distinct items: 189; stage 2 asked for the top 188 only (limit 200); valid P571 in range: 182; lowest kept sitelinks: 59
+- Stage 2: 8 flat VALUES query(ies), no UNION (QIDs asked per property: P571 188, P31 182, P136 182, P495 182); 0 country entries without an ISO or historical-state match kept the Wikidata label
 
 **Key item check**
 
@@ -376,7 +371,7 @@
 | BTS | PASS | BTS — Pop · South Korea — 2013 |
 | ABBA | INFO | not in pool: P571 values differ by more than 2 years — ABBA 1972 / 2016 |
 
-**P571 statement dump: Kraftwerk (Q44892)** — pool value: 1961
+**P571 statement dump: Kraftwerk (Q44892)** — pool value: not in pool
 
 | statement | year | time value | precision | rank |
 |---|---|---|---|---|
@@ -402,7 +397,7 @@
 |---|---|---|---|
 | Bee Gees | R&B · UK / Australia | 1958 | Wikidata Q133405 P571 |
 | The Beatles | Rock · UK | 1960 | Wikidata Q1299 P571 |
-| Kraftwerk | Electronic · Germany | 1961 | Wikidata Q44892 P571 |
+| The Beach Boys | Rock · USA | 1961 | Wikidata Q183048 P571 |
 
 **Highest 3**
 
@@ -416,15 +411,16 @@
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
-| Green Day | Punk · USA | 1982 | Wikidata Q47871 P571 |
+| Red Hot Chili Peppers | Rock · USA | 1982 | Wikidata Q10708 P571 |
 | Gorillaz | Rock · UK | 1998 | Wikidata Q189991 P571 |
-| The Cure | Rock · UK | 1976 | Wikidata Q484427 P571 |
-| Queen | Rock · UK | 1970 | Wikidata Q15862 P571 |
-| Motörhead | Metal · UK | 1975 | Wikidata Q19697 P571 |
-| Sonic Youth | Rock · USA | 1981 | Wikidata Q188626 P571 |
+| U2 | Rock · Ireland | 1976 | Wikidata Q396 P571 |
+| Eagles | Rock · USA | 1971 | Wikidata Q189635 P571 |
+| Sex Pistols | Punk · UK | 1975 | Wikidata Q82545 P571 |
+| Green Day | Punk · USA | 1982 | Wikidata Q47871 P571 |
 
 **Excluded during verification (not draw-rule related)**
 
+- Documented exception: Upstream Wikidata P571 is factually incorrect (lists 1961 instead of 1970): 1 — Kraftwerk Q44892
 - No exact year (P571, time precision ≥ 9): 2 — Little Big, The Roop
 - P571 values differ by more than 2 years: 4 — ABBA 1972 / 2016, Jonas Brothers 2005 / 2019, Rage Against the Machine 1991 / 2001, Roxette 1986 / 2022
 

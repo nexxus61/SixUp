@@ -18,76 +18,76 @@
     {
       "name": "QLever Wikidata SPARQL: band index (QID, sitelinks, label) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:18Z",
-      "sha256": "967a5ad9c4454f2c54489a95b78fa4bd0b333199f9a460b52af11563e4cb797d",
+      "retrievedAt": "2026-12-16T07:23:28Z",
+      "sha256": "281e8282bb729bd36dd08ce582d463c376f874e6f49dea22fd80d99c8ed45694",
       "bytes": 84496
     },
     {
       "name": "QLever Wikidata SPARQL: band P571 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:18Z",
-      "sha256": "d404eb4654364506643aef2f8722cb0056a2ac81baace0dbd2d0a61e605b2905",
-      "bytes": 56950
+      "retrievedAt": "2026-12-16T07:23:29Z",
+      "sha256": "747ce302510d0316f2d5298052be0ba148af63e865e9a754bf0d3de8244279be",
+      "bytes": 56952
     },
     {
-      "name": "QLever Wikidata SPARQL: band P571 (batch 2, 69 items)",
+      "name": "QLever Wikidata SPARQL: band P571 (batch 2, 68 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:19Z",
-      "sha256": "35e4cb485d805f72d0290001ca12fd5eb3127ab7d77db33d42c5900f403ec779",
-      "bytes": 31549
+      "retrievedAt": "2026-12-16T07:23:29Z",
+      "sha256": "8a45dd0ea6f46748c389dceff7c965688b939004d21641d77a90ceedefcf3d6a",
+      "bytes": 31094
     },
     {
       "name": "QLever Wikidata SPARQL: band P31 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:20Z",
-      "sha256": "47749f93edd85e20e42ce95b3bf2f08c209d0a544f9d4aa7c9777ebce6730fde",
-      "bytes": 29622
+      "retrievedAt": "2026-12-16T07:23:30Z",
+      "sha256": "f212acdd0c626e09e60e15fef27131d101a0a234b8752fdc9badde19161d840f",
+      "bytes": 29620
     },
     {
-      "name": "QLever Wikidata SPARQL: band P31 (batch 2, 63 items)",
+      "name": "QLever Wikidata SPARQL: band P31 (batch 2, 62 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:20Z",
-      "sha256": "55e6fea93aec47be4ea8e07ab2c573f97a8234f409eafe68b3769e18f76b132c",
-      "bytes": 15658
+      "retrievedAt": "2026-12-16T07:23:31Z",
+      "sha256": "2cdec6e7c94444f8e1305879ca561a826865ff25e5a7f09cd0f988766ac1c5e0",
+      "bytes": 15448
     },
     {
       "name": "QLever Wikidata SPARQL: band P136 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:22Z",
-      "sha256": "4a53806eab9ae54b7df13b6d54266273c5d4d9d251987a7231f35cef07f41630",
-      "bytes": 114770
+      "retrievedAt": "2026-12-16T07:23:31Z",
+      "sha256": "d7ea6b7f4fa8bc4a0aac07e0c2e0bb5b175759579c293e955b8971a92a78ad4e",
+      "bytes": 113724
     },
     {
-      "name": "QLever Wikidata SPARQL: band P136 (batch 2, 63 items)",
+      "name": "QLever Wikidata SPARQL: band P136 (batch 2, 62 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:23Z",
-      "sha256": "6cd199fb89f4ac98ac3c2cc2b2d01d7ef1b0f7397ae44850de8d09dd302509a9",
-      "bytes": 50894
+      "retrievedAt": "2026-12-16T07:23:32Z",
+      "sha256": "67a4e599fda8fa2ecfd9cd756ed574afd069260ea0a9f28f84a2edf9c7674fbd",
+      "bytes": 50471
     },
     {
       "name": "QLever Wikidata SPARQL: band P495 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:23Z",
-      "sha256": "90292d6249f50f1fe991ff845a1829234b34d5325c783dea57d28bca20f02639",
+      "retrievedAt": "2026-12-16T07:23:33Z",
+      "sha256": "11cc604cafd20b197e4eadd268fa4d620e3c4d8d18909b3de83c2e240eb948dc",
       "bytes": 30417
     },
     {
-      "name": "QLever Wikidata SPARQL: band P495 (batch 2, 63 items)",
+      "name": "QLever Wikidata SPARQL: band P495 (batch 2, 62 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T07:03:24Z",
-      "sha256": "b40eb572224bc5c4bc5501615254173220ce8546079cc51c805dd5e955a2f76d",
-      "bytes": 15573
+      "retrievedAt": "2026-12-16T07:23:34Z",
+      "sha256": "30f484aa514c96417585542d51e10fc1ffc6429071f642acf388c55fb0a8f4a9",
+      "bytes": 15331
     },
     {
       "name": "REST Countries v3.1 source file (official GitLab repository)",
       "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
-      "retrievedAt": "2026-12-16T07:02:51Z",
+      "retrievedAt": "2026-12-16T07:23:00Z",
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "bytes": 1475287
     }
   ],
-  "generatedAt": "2026-12-16T07:02:51Z",
-  "generator": "scripts/fetch_group4b_places_music.py v1.1.0",
+  "generatedAt": "2026-12-16T07:23:00Z",
+  "generator": "scripts/fetch_group4b_places_music.py v1.1.1",
   "itemCount": 120,
   "items": [
     {
@@ -105,14 +105,6 @@
       "value": 1960,
       "display": "1960",
       "sourceRef": "Wikidata Q1299 P571"
-    },
-    {
-      "id": "Q44892",
-      "label": "Kraftwerk",
-      "sub": "Electronic · Germany",
-      "value": 1961,
-      "display": "1961",
-      "sourceRef": "Wikidata Q44892 P571"
     },
     {
       "id": "Q183048",
@@ -801,6 +793,14 @@
       "value": 1994,
       "display": "1994",
       "sourceRef": "Wikidata Q45165 P571"
+    },
+    {
+      "id": "Q485679",
+      "label": "The Rasmus",
+      "sub": "Rock · Finland",
+      "value": 1994,
+      "display": "1994",
+      "sourceRef": "Wikidata Q485679 P571"
     },
     {
       "id": "Q134541",
