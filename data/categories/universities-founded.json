@@ -18,76 +18,76 @@
     {
       "name": "QLever Wikidata SPARQL: university index (QID, sitelinks, label) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:05:31Z",
-      "sha256": "cf582d5f26aca89f0421ff996c9bb14a4afdc2decb89cf3dbe329f2213331f71",
-      "bytes": 122034
+      "retrievedAt": "2026-12-16T06:41:02Z",
+      "sha256": "91e691302cfaaf7046a80d076fcd97cef3d27272ef676c097be27f11eac50131",
+      "bytes": 122035
     },
     {
       "name": "QLever Wikidata SPARQL: university P571 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:05:32Z",
-      "sha256": "8ae7973a087733a858147dd238a969e3cb29d2d9a863d8b739cac67d4e2619ba",
-      "bytes": 60234
+      "retrievedAt": "2026-12-16T06:41:03Z",
+      "sha256": "f439adc5b848a07b5d43d465a00fc149b93d07098dc5e135fde1d11c17fecd22",
+      "bytes": 60235
     },
     {
       "name": "QLever Wikidata SPARQL: university P571 (batch 2, 80 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:05:32Z",
-      "sha256": "2fb7fd3d9fe557065ecb602840c8ff1c9d812b50a7fcf330982451794698a060",
-      "bytes": 38392
+      "retrievedAt": "2026-12-16T06:41:04Z",
+      "sha256": "64093def45239afd80ce2c6b382c0844b17f71f831202b929e48909e7f69c9d8",
+      "bytes": 38393
     },
     {
       "name": "QLever Wikidata SPARQL: university P576 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:05:33Z",
-      "sha256": "f46e7838fccdd0ea6d317db03a384d93d751bfbbb94f3ef0ee9fe3b5ece85848",
+      "retrievedAt": "2026-12-16T06:41:05Z",
+      "sha256": "e9081e2a922c30b23f40e7377e1abc2fbe7121bbe0ac8f3413470a3920936b1f",
       "bytes": 122
     },
     {
       "name": "QLever Wikidata SPARQL: university P576 (batch 2, 75 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:05:33Z",
-      "sha256": "371ffc5f76d56d3bfdc1a493a83fa3b2d348a3d542653a5cdfec874c36b1d806",
-      "bytes": 305
+      "retrievedAt": "2026-12-16T06:41:05Z",
+      "sha256": "f7672f551a143ac3d7dca57d7e6685594580fbc619ed7189c15392adfdf8f3ae",
+      "bytes": 306
     },
     {
       "name": "QLever Wikidata SPARQL: university P31 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:05:34Z",
-      "sha256": "e62b525ea79b0cb79e085d61d019cfd3576316cb0bb86ffbc7fe21b63fd1f5d1",
-      "bytes": 87437
+      "retrievedAt": "2026-12-16T06:41:06Z",
+      "sha256": "bc707ae84b6ba5876c556334273183acfb42e89abe55aec06a800d4f08092d6e",
+      "bytes": 87438
     },
     {
       "name": "QLever Wikidata SPARQL: university P31 (batch 2, 75 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:05:34Z",
-      "sha256": "db6a16b4e548e40e0ae4c17ac7660b1c940fc94895b7d20c5451f0d20b680933",
+      "retrievedAt": "2026-12-16T06:41:06Z",
+      "sha256": "be2d3e563cc14f93b5cdf6dba65afda93b69f91dcf858e6eeb21df4f07f0a542",
       "bytes": 45821
     },
     {
       "name": "QLever Wikidata SPARQL: university P17 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:05:35Z",
-      "sha256": "62d5cdcbe4dfeb260602734e1f81a4e08a1440ff2b2ba278a74505b6ec6caa2b",
-      "bytes": 31555
+      "retrievedAt": "2026-12-16T06:41:07Z",
+      "sha256": "48204312879aec63a27a84b520f0c0dd7a48177f17f0d348e1bd0ead96ccea04",
+      "bytes": 31556
     },
     {
       "name": "QLever Wikidata SPARQL: university P17 (batch 2, 75 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:05:35Z",
-      "sha256": "9b12a7b974118a939c9db78f0fe94a04190d74deac893656dd0824b7157b6266",
+      "retrievedAt": "2026-12-16T06:41:08Z",
+      "sha256": "e7418986c6d42d4511f37371db655bf98b8f2f8c2de606ceb128303c009dfdd3",
       "bytes": 18549
     },
     {
       "name": "REST Countries v3.1 source file (official GitLab repository)",
       "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
-      "retrievedAt": "2026-12-16T06:05:23Z",
+      "retrievedAt": "2026-12-16T06:40:47Z",
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "bytes": 1475287
     }
   ],
-  "generatedAt": "2026-12-16T06:05:23Z",
-  "generator": "scripts/fetch_group4a_world.py v1.1.0",
+  "generatedAt": "2026-12-16T06:40:47Z",
+  "generator": "scripts/fetch_group4a_world.py v1.2.0",
   "itemCount": 120,
   "items": [
     {
@@ -885,7 +885,7 @@
     {
       "id": "Q1633799",
       "label": "Baku State University",
-      "sub": "Azerbaijan / Russia",
+      "sub": "Azerbaijan",
       "value": 1919,
       "display": "1919",
       "sourceRef": "Wikidata Q1633799 P571"
@@ -981,7 +981,7 @@
     {
       "id": "Q173959",
       "label": "Al-Azhar University",
-      "sub": "Egypt / Turkey",
+      "sub": "Egypt",
       "value": 1961,
       "display": "1961",
       "sourceRef": "Wikidata Q173959 P571"

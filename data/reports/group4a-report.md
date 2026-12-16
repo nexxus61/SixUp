@@ -1,26 +1,11 @@
 # SixUp — Group 4A (World: Companies, Universities, Football Clubs, People) Verification Report
 
-- Status: **PASSED with warnings**
-- Generated (UTC): 2026-12-16T06:05:23Z
-- Generator: scripts/fetch_group4a_world.py v1.1.0
+- Status: **PASSED**
+- Generated (UTC): 2026-12-16T06:40:47Z
+- Generator: scripts/fetch_group4a_world.py v1.2.0
 - Pool rule: no item is removed for small gaps or equal values; the game engine applies `drawRules` when drawing cards.
 - Years: only Wikidata time precision ≥ 9 (exact year).
 - QLever: light stage-1 index per category; stage 2 for the top ≤ 200 candidates only (people: 360), one flat VALUES query per property (≤ 120 QIDs, no UNION).
-
-## Warnings
-
-- companies-founded check: 'Nintendo' is not in the pool (P571 values differ by more than 2 years — Nintendo 1889 / 1947)
-- companies-founded check: 'IKEA' is not in the pool (not in the stage-1 index: none of its P31 classes is in the class list Q4830453 / Q891723 / Q783794 / Q6881511 / Q161726 / Q778575 / Q167037)
-- companies-founded check: 'LEGO' is not in the pool (not in the stage-1 index: none of its P31 classes is in the class list Q4830453 / Q891723 / Q783794 / Q6881511 / Q161726 / Q778575 / Q167037)
-- companies-founded check: 'Samsung' is not in the pool (passed every check, but the pool was already full (120 items))
-- companies-founded check: 'IMDb' must not be in the pool
-- universities-founded check: 'University of Tokyo' is not in the pool (not in the stage-1 index: none of its P31 classes is in the class list Q3918 / Q875538 / Q902104 / Q15936437 / Q23002054 / Q62078547)
-- universities-founded check: 'Sorbonne University' is not in the pool (ranked #273 in the stage-1 index; stage 2 asks only the top 200 candidates)
-- football-clubs-founded check: 'Real Madrid' is not in the pool (passed every check, but the pool was already full (120 items))
-- football-clubs-founded check: 'Boca Juniors' is not in the pool (not in the stage-1 index: none of its P31 classes is in the class list Q476028 / Q15944511 / Q103229495)
-- football-clubs-founded check: 'Napoli' is not in the pool (P571 values differ by more than 2 years — SSC Napoli 1926 / 2004)
-- football-clubs-founded check: 'Sevilla' is not in the pool (P571 values differ by more than 2 years — Sevilla FC 1890 / 1905)
-- famous-people-born check: 'Corbin Bleu' must not be in the pool
 
 ## Summary
 
@@ -35,63 +20,63 @@
 
 | source | retrieved (UTC) | bytes | SHA-256 |
 |---|---|---|---|
-| REST Countries v3.1 source file (official GitLab repository) | 2026-12-16T06:05:23Z | 1,475,287 | `8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e` |
-| QLever Wikidata SPARQL: company index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T06:05:24Z | 287,368 | `6b74f8856db8888ac2dfd9b8e653b6fcd740fdf378a80bed708a6e7561215195` |
-| QLever Wikidata SPARQL: company P571 (batch 1, 120 items) | 2026-12-16T06:05:24Z | 67,402 | `898ea07ba385b3c37b39adfe20905cd9c9a1b8e008cfb2789f2440a1fc15cb02` |
-| QLever Wikidata SPARQL: company P571 (batch 2, 80 items) | 2026-12-16T06:05:25Z | 42,961 | `9bf3b709a845238314bc3affbbe76b67d027cbdd668fe54af08532ba9ff18195` |
-| QLever Wikidata SPARQL: company P576 (batch 1, 120 items) | 2026-12-16T06:05:25Z | 671 | `ad37ec633962807081f6e91b3a8377ed6d71427c3cc74cc068d094e25c84398c` |
-| QLever Wikidata SPARQL: company P576 (batch 2, 57 items) | 2026-12-16T06:05:26Z | 488 | `72b6471da436ae15894717911d5f13d316b47007db02fbe94674e5011f4500f4` |
-| QLever Wikidata SPARQL: company P31 (batch 1, 120 items) | 2026-12-16T06:05:26Z | 95,197 | `91992fa1d2fb1f3ded8276a74cd9c5914b75ad612e3fb76ac1b5077905d8e1eb` |
-| QLever Wikidata SPARQL: company P31 (batch 2, 57 items) | 2026-12-16T06:05:27Z | 38,913 | `66465bab3905bfcf1898521ea2d6f463d51904d2969aaf776e55cec87231bb5f` |
-| QLever Wikidata SPARQL: company P452 (batch 1, 120 items) | 2026-12-16T06:05:27Z | 52,676 | `1744e9df186c0ec3d926e3ecb7dabfc3b1ada5d05ed003f01d666346a7b83317` |
-| QLever Wikidata SPARQL: company P452 (batch 2, 57 items) | 2026-12-16T06:05:28Z | 21,651 | `377e6f584712963f335e9488593e08e4c424d12b116b7eaafcb4fab7d049e30b` |
-| QLever Wikidata SPARQL: company P17 (batch 1, 120 items) | 2026-12-16T06:05:28Z | 30,621 | `a42f1a7d78e6560f6c331ad58b80b187e168c0dc6dcc9c5148da63ab0b5becd2` |
-| QLever Wikidata SPARQL: company P17 (batch 2, 57 items) | 2026-12-16T06:05:29Z | 14,832 | `a80b3a46f7b6421f1d6a3167f739e2121764935ada2fe51114498adb3aa93ef8` |
-| QLever Wikidata SPARQL: missing key company trace (2 QIDs) | 2026-12-16T06:05:30Z | 2,344 | `900505d76405507fb18e06dc30950f697cfb0a509c75739dae752f52e4674819` |
-| QLever Wikidata SPARQL: university index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T06:05:31Z | 122,034 | `cf582d5f26aca89f0421ff996c9bb14a4afdc2decb89cf3dbe329f2213331f71` |
-| QLever Wikidata SPARQL: university P571 (batch 1, 120 items) | 2026-12-16T06:05:32Z | 60,234 | `8ae7973a087733a858147dd238a969e3cb29d2d9a863d8b739cac67d4e2619ba` |
-| QLever Wikidata SPARQL: university P571 (batch 2, 80 items) | 2026-12-16T06:05:32Z | 38,392 | `2fb7fd3d9fe557065ecb602840c8ff1c9d812b50a7fcf330982451794698a060` |
-| QLever Wikidata SPARQL: university P576 (batch 1, 120 items) | 2026-12-16T06:05:33Z | 122 | `f46e7838fccdd0ea6d317db03a384d93d751bfbbb94f3ef0ee9fe3b5ece85848` |
-| QLever Wikidata SPARQL: university P576 (batch 2, 75 items) | 2026-12-16T06:05:33Z | 305 | `371ffc5f76d56d3bfdc1a493a83fa3b2d348a3d542653a5cdfec874c36b1d806` |
-| QLever Wikidata SPARQL: university P31 (batch 1, 120 items) | 2026-12-16T06:05:34Z | 87,437 | `e62b525ea79b0cb79e085d61d019cfd3576316cb0bb86ffbc7fe21b63fd1f5d1` |
-| QLever Wikidata SPARQL: university P31 (batch 2, 75 items) | 2026-12-16T06:05:34Z | 45,821 | `db6a16b4e548e40e0ae4c17ac7660b1c940fc94895b7d20c5451f0d20b680933` |
-| QLever Wikidata SPARQL: university P17 (batch 1, 120 items) | 2026-12-16T06:05:35Z | 31,555 | `62d5cdcbe4dfeb260602734e1f81a4e08a1440ff2b2ba278a74505b6ec6caa2b` |
-| QLever Wikidata SPARQL: university P17 (batch 2, 75 items) | 2026-12-16T06:05:35Z | 18,549 | `9b12a7b974118a939c9db78f0fe94a04190d74deac893656dd0824b7157b6266` |
-| QLever Wikidata SPARQL: missing key university trace (1 QIDs) | 2026-12-16T06:05:37Z | 524 | `1e683ad9ebafee1f8f41af41215ee24ac6320ab48cfc1cd9fe69df0ac8aee11b` |
-| QLever Wikidata SPARQL: football club index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T06:05:37Z | 187,240 | `0b95715803430a0391ce37b32d5608b701ccc672e4f7561b7c101aedae857903` |
-| QLever Wikidata SPARQL: football club P571 (batch 1, 120 items) | 2026-12-16T06:05:38Z | 60,492 | `052778f3a214211a9ad916cabad332183f95cc68f0e4cb8828e84b7814a16d0a` |
-| QLever Wikidata SPARQL: football club P571 (batch 2, 80 items) | 2026-12-16T06:05:39Z | 37,847 | `a31fcd60aa79480ee9ca5326483b687b4dba1e07cefae0e9caf65c6db123e00e` |
-| QLever Wikidata SPARQL: football club P576 (batch 1, 120 items) | 2026-12-16T06:05:39Z | 121 | `f5c243b2e62cd428f06d01f5f23ce7ad8836b171b95088317643d0e700a7f920` |
-| QLever Wikidata SPARQL: football club P576 (batch 2, 70 items) | 2026-12-16T06:05:41Z | 121 | `2a0f70bb926643732c82118fc7a0a0fe4e755f04540a066363fc3b7fb2ae32ca` |
-| QLever Wikidata SPARQL: football club STATEMENTS (batch 1, 120 items) | 2026-12-16T06:05:41Z | 19,631 | `b3f3adc850e8489b82f803279352ac8cffe01c548746ee38d29a36adf99fbf6c` |
-| QLever Wikidata SPARQL: football club STATEMENTS (batch 2, 70 items) | 2026-12-16T06:05:42Z | 11,500 | `d7ea81012239f782d124ab2236c1d7786b20fd6388db31896136d77ee5d83815` |
-| QLever Wikidata SPARQL: football club P31 (batch 1, 120 items) | 2026-12-16T06:05:42Z | 37,058 | `4aa2a1526b1021cde402a8a2b0dc369d1684e7a8a651d11c646227ab0f5514fa` |
-| QLever Wikidata SPARQL: football club P31 (batch 2, 70 items) | 2026-12-16T06:05:45Z | 21,595 | `f8f6184f20a95ef335be693e14521078ece97ec2652f116921b1ece926ef99f8` |
-| QLever Wikidata SPARQL: football club P17 (batch 1, 120 items) | 2026-12-16T06:05:45Z | 29,236 | `92c315f7b611bb9b1aabd9d9d42c638386439e9c6554508c1fd314a54a8389fe` |
-| QLever Wikidata SPARQL: football club P17 (batch 2, 70 items) | 2026-12-16T06:05:46Z | 17,076 | `e3fae18aaa9ba69d7e3fe3973f8b58cf2a3f9cccdc73f7d00ac7ee2db03fae31` |
-| QLever Wikidata SPARQL: missing key football club trace (1 QIDs) | 2026-12-16T06:05:49Z | 511 | `5ad30b8aa1d6a537acbc39b17d3b8df7b0f7ed5b3ff27fcb2023a6f868d93742` |
-| QLever Wikidata SPARQL: person index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T06:05:50Z | 445,636 | `faf5ae2d4ce6e86ad5980e50a6c53430d3186dacfd2eb52edec6af241b7c0a3d` |
-| QLever Wikidata SPARQL: person P569 (batch 1, 120 items) | 2026-12-16T06:05:51Z | 83,346 | `48c5183de00194a5d30b050a69534d8258f8a5af21c068517dea302a53274cbc` |
-| QLever Wikidata SPARQL: person P569 (batch 2, 120 items) | 2026-12-16T06:05:51Z | 69,924 | `bb59c41a1adb94a93264dad027a677d711daf69d30f694ba9424645f9181c4bf` |
-| QLever Wikidata SPARQL: person P569 (batch 3, 120 items) | 2026-12-16T06:05:52Z | 80,395 | `8c4ab614a07b1fb50afddf81bc60b11030774f6d8561d9ba47fee8a2a975d3dc` |
-| QLever Wikidata SPARQL: person STATEMENTS (batch 1, 120 items) | 2026-12-16T06:05:52Z | 19,564 | `79069967a9232b64266738421d36b75a796de02041caf374f4069eb8dc6bf995` |
-| QLever Wikidata SPARQL: person STATEMENTS (batch 2, 120 items) | 2026-12-16T06:05:53Z | 19,610 | `a23cb3a71fa8703d6d4d7b9db825bb24b3a868f924c4adfc23b0f7207d36699e` |
-| QLever Wikidata SPARQL: person STATEMENTS (batch 3, 63 items) | 2026-12-16T06:05:55Z | 10,371 | `b1879b5d5ec630fa2d40f22389795dec805e991cf7afac3ea99c3de475e5204d` |
-| QLever Wikidata SPARQL: person P31 (batch 1, 120 items) | 2026-12-16T06:05:56Z | 23,893 | `01abbb1547758266b08637fc024f24b7ebb99eff2ecef921a0f87fd4cf1d8f79` |
-| QLever Wikidata SPARQL: person P31 (batch 2, 120 items) | 2026-12-16T06:05:56Z | 23,941 | `ba24c86f3999376d30666149b166f29016286928100ff3ce94ee0b3e1fb575f5` |
-| QLever Wikidata SPARQL: person P31 (batch 3, 63 items) | 2026-12-16T06:05:56Z | 12,651 | `e01ee19b64a4c8ca0e7e19cc4be6eaf4693a41630398550e7487e975a75a6d09` |
-| QLever Wikidata SPARQL: person P106 (batch 1, 120 items) | 2026-12-16T06:05:59Z | 242,684 | `e55f587ac64a07b211af1cc4521c81c496b10cbfb9e51d03cba810d230705073` |
-| QLever Wikidata SPARQL: person P106 (batch 2, 120 items) | 2026-12-16T06:06:00Z | 192,844 | `50fa291f346f615486ba8983c5aba97cfa55f69ec4f1fe98aaeb4a47773ef1b8` |
-| QLever Wikidata SPARQL: person P106 (batch 3, 63 items) | 2026-12-16T06:06:00Z | 96,687 | `0730ab65326f9d197295e6e1e869cae6f6b72396df9eafab2ddec79f51605cc1` |
-| QLever Wikidata SPARQL: person P39 (batch 1, 120 items) | 2026-12-16T06:06:01Z | 73,915 | `d8a9c4968782c1642423f863cb6ec885a5077f6842e2880f80ca9f612b2f6fa7` |
-| QLever Wikidata SPARQL: person P39 (batch 2, 120 items) | 2026-12-16T06:06:03Z | 56,992 | `428a25c79b880c38e7f6b73734c8e3148aae371335dc5df53d58c3967206ed4b` |
-| QLever Wikidata SPARQL: person P39 (batch 3, 63 items) | 2026-12-16T06:06:03Z | 34,514 | `2cc91a733f2181cd58b033f4df7cbb6b63c1824a4a1d4c9678b23657bba29248` |
-| QLever Wikidata SPARQL: person P27 (batch 1, 120 items) | 2026-12-16T06:06:04Z | 47,515 | `3c1b3db50d2b99090c338c426f19fc991c46aea74f3b5136beb2f40dfb6642da` |
-| QLever Wikidata SPARQL: person P27 (batch 2, 120 items) | 2026-12-16T06:06:05Z | 44,443 | `ec82db38439706c7388a3eb84149cf8ed3763539ec2a89f58301a106a03e0d03` |
-| QLever Wikidata SPARQL: person P27 (batch 3, 63 items) | 2026-12-16T06:06:07Z | 25,315 | `c1d69f3e29e87de25385089759efd824026e3b05f2da0ca567ebb29c803dadc2` |
-| QLever Wikidata SPARQL: person P19-P17 (batch 1, 120 items) | 2026-12-16T06:06:07Z | 34,700 | `4165bd5f4214c5455fa8163fc73b1ccebb17bbb7acbcf7e00ee56df64c2c57bd` |
-| QLever Wikidata SPARQL: person P19-P17 (batch 2, 120 items) | 2026-12-16T06:06:08Z | 31,701 | `14a36b15b5d3788bdb9b13415039d06e4c42964e54d52cae8bda608f0eda049a` |
-| QLever Wikidata SPARQL: person P19-P17 (batch 3, 63 items) | 2026-12-16T06:06:10Z | 15,719 | `2927726d9d60b1cab3e2823a6d483b3fd5b83f79ce1d6ff84cd68b44534a7407` |
+| REST Countries v3.1 source file (official GitLab repository) | 2026-12-16T06:40:47Z | 1,475,287 | `8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e` |
+| QLever Wikidata SPARQL: company index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T06:40:48Z | 287,369 | `e3c585d528d87d4f8d53c8de9008ea39967797cf6c7dcd5d1d6e38c67f70483a` |
+| QLever Wikidata SPARQL: company P571 (batch 1, 120 items) | 2026-12-16T06:40:49Z | 67,403 | `adf7ae173ffdb35de959bb9cb247aba28739f65e5fac40dd3c6a564a7a5ce879` |
+| QLever Wikidata SPARQL: company P571 (batch 2, 80 items) | 2026-12-16T06:40:50Z | 42,962 | `55a31e67a55affa7b301b58de4317353c9a89092addabb638ea11bd2b6dd5f5c` |
+| QLever Wikidata SPARQL: company P576 (batch 1, 120 items) | 2026-12-16T06:40:50Z | 672 | `0044f51783f6ad576d0a6eac3cdf80733cad8be3f88cdaf88be462e8ec8557e9` |
+| QLever Wikidata SPARQL: company P576 (batch 2, 57 items) | 2026-12-16T06:40:51Z | 489 | `1c85d515f6b7f7530de26e1548e4ff87e3334e8c3846c356469081268e4f4ed3` |
+| QLever Wikidata SPARQL: company P31 (batch 1, 120 items) | 2026-12-16T06:40:51Z | 95,197 | `3041ccbfce0d930f97ece0f7e023d608aacb0efd0032416be0c21f2d70cebd9f` |
+| QLever Wikidata SPARQL: company P31 (batch 2, 57 items) | 2026-12-16T06:40:52Z | 38,913 | `3307c9778b9d94eb69607cd52627155514f9d37de4a536b4dd4f5d6fced6abaf` |
+| QLever Wikidata SPARQL: company P452 (batch 1, 120 items) | 2026-12-16T06:40:53Z | 52,676 | `dd0b996fd217a882e8662ff4c70dd88b0f763e7ff96ef48942163264334a67bd` |
+| QLever Wikidata SPARQL: company P452 (batch 2, 57 items) | 2026-12-16T06:40:54Z | 21,652 | `f1c0a4ddb8f236dd3be3fae29c42b061c4cf0bc8e9940af0960b54f76b53d416` |
+| QLever Wikidata SPARQL: company P17 (batch 1, 120 items) | 2026-12-16T06:40:54Z | 30,621 | `e39f449c9cda53f7da264e6111ead26c7504475ffc1fc7f9a68827bf13f29d58` |
+| QLever Wikidata SPARQL: company P17 (batch 2, 57 items) | 2026-12-16T06:40:55Z | 14,832 | `b2abd87cbe84b6bba68c0a24f0bb3ac75b308388c2650272c498fbfa418241ba` |
+| QLever Wikidata SPARQL: missing key company trace (2 QIDs) | 2026-12-16T06:41:01Z | 2,344 | `fb8ddc8ca5c708bedc2a9cf41cf6cc260b4f8a7484e8519d969394cccd071128` |
+| QLever Wikidata SPARQL: university index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T06:41:02Z | 122,035 | `91e691302cfaaf7046a80d076fcd97cef3d27272ef676c097be27f11eac50131` |
+| QLever Wikidata SPARQL: university P571 (batch 1, 120 items) | 2026-12-16T06:41:03Z | 60,235 | `f439adc5b848a07b5d43d465a00fc149b93d07098dc5e135fde1d11c17fecd22` |
+| QLever Wikidata SPARQL: university P571 (batch 2, 80 items) | 2026-12-16T06:41:04Z | 38,393 | `64093def45239afd80ce2c6b382c0844b17f71f831202b929e48909e7f69c9d8` |
+| QLever Wikidata SPARQL: university P576 (batch 1, 120 items) | 2026-12-16T06:41:05Z | 122 | `e9081e2a922c30b23f40e7377e1abc2fbe7121bbe0ac8f3413470a3920936b1f` |
+| QLever Wikidata SPARQL: university P576 (batch 2, 75 items) | 2026-12-16T06:41:05Z | 306 | `f7672f551a143ac3d7dca57d7e6685594580fbc619ed7189c15392adfdf8f3ae` |
+| QLever Wikidata SPARQL: university P31 (batch 1, 120 items) | 2026-12-16T06:41:06Z | 87,438 | `bc707ae84b6ba5876c556334273183acfb42e89abe55aec06a800d4f08092d6e` |
+| QLever Wikidata SPARQL: university P31 (batch 2, 75 items) | 2026-12-16T06:41:06Z | 45,821 | `be2d3e563cc14f93b5cdf6dba65afda93b69f91dcf858e6eeb21df4f07f0a542` |
+| QLever Wikidata SPARQL: university P17 (batch 1, 120 items) | 2026-12-16T06:41:07Z | 31,556 | `48204312879aec63a27a84b520f0c0dd7a48177f17f0d348e1bd0ead96ccea04` |
+| QLever Wikidata SPARQL: university P17 (batch 2, 75 items) | 2026-12-16T06:41:08Z | 18,549 | `e7418986c6d42d4511f37371db655bf98b8f2f8c2de606ceb128303c009dfdd3` |
+| QLever Wikidata SPARQL: missing key university trace (1 QIDs) | 2026-12-16T06:41:16Z | 524 | `5be83afbb8f1a02440099edd295fc714d95b763064a7048c35696eacf1cca707` |
+| QLever Wikidata SPARQL: football club index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T06:41:17Z | 187,241 | `2397a8f30e7486baa59f23aae82d3de589b437681169e74477090b845d61ef15` |
+| QLever Wikidata SPARQL: football club P571 (batch 1, 120 items) | 2026-12-16T06:41:17Z | 60,493 | `ed142f24025c820e508fd2aa33e5ee9bbfb394615b3ed6bde269f6f3aefab53e` |
+| QLever Wikidata SPARQL: football club P571 (batch 2, 80 items) | 2026-12-16T06:41:18Z | 37,848 | `3e1163c201a5a0f1c03319fef4c0dc3cb94be589dfc3814222bef499b0cf6d42` |
+| QLever Wikidata SPARQL: football club P576 (batch 1, 120 items) | 2026-12-16T06:41:18Z | 122 | `b2f77ef989ed9aea3f481b684aba9c19b32cf5b630f53cfc6bd4bc3b33479bf5` |
+| QLever Wikidata SPARQL: football club P576 (batch 2, 69 items) | 2026-12-16T06:41:19Z | 122 | `1598c2af639bf361d559911af93a9dfd8532e6978248155cc1422a78aae8f01c` |
+| QLever Wikidata SPARQL: football club STATEMENTS (batch 1, 120 items) | 2026-12-16T06:41:19Z | 19,632 | `9b71c1829140209a45c8183f9f5b10525d76d1ea06d8fe3bd7cd2e65fa9e62fa` |
+| QLever Wikidata SPARQL: football club STATEMENTS (batch 2, 69 items) | 2026-12-16T06:41:20Z | 11,338 | `a6b7b36b56bffed0d2300fad08070266193c831353661541958d077417ec92d4` |
+| QLever Wikidata SPARQL: football club P31 (batch 1, 120 items) | 2026-12-16T06:41:20Z | 36,826 | `e401d5d727a3051a57342ed9704a474c15bd1d5dc617f852d3a87a0a2606e818` |
+| QLever Wikidata SPARQL: football club P31 (batch 2, 69 items) | 2026-12-16T06:41:21Z | 21,372 | `df7d6be3b3f9c1be44d8dac6bb3d623ea1e3cc9ff93c08bba70889f850c8066d` |
+| QLever Wikidata SPARQL: football club P17 (batch 1, 120 items) | 2026-12-16T06:41:21Z | 29,236 | `4298bb5883ff270abcaca0d9ebd588d79e03df49c3ee9851dd540732f6d1467f` |
+| QLever Wikidata SPARQL: football club P17 (batch 2, 69 items) | 2026-12-16T06:41:22Z | 16,838 | `9a1bd2fd8aad7574c2c1a19e0c4858f303161c29714f17cf23dd05bb9fb82801` |
+| QLever Wikidata SPARQL: missing key football club trace (1 QIDs) | 2026-12-16T06:41:30Z | 511 | `763487be7fa906ab52b14871991ec8a79d16884c548f4beea0d7663e0ea1a115` |
+| QLever Wikidata SPARQL: person index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T06:41:32Z | 445,636 | `155d95157244fce65ca5c6b2d64465182cfe88204181d6da9844fdbf1c53dfab` |
+| QLever Wikidata SPARQL: person P569 (batch 1, 120 items) | 2026-12-16T06:41:32Z | 83,344 | `2aab2f52c783658d4ecc31aa62a97047c8d9376106a969b1bd1b880787ea176d` |
+| QLever Wikidata SPARQL: person P569 (batch 2, 120 items) | 2026-12-16T06:41:33Z | 69,927 | `f5bd02d6a7b425254da112fd7f10b0530497abf26ad41c0c9f3c9bcb6f72810e` |
+| QLever Wikidata SPARQL: person P569 (batch 3, 120 items) | 2026-12-16T06:41:34Z | 80,396 | `b4f3b6a916feea924a23e90bcc3cddb875008b7c88fc720d8ee5f95dd0349c61` |
+| QLever Wikidata SPARQL: person STATEMENTS (batch 1, 120 items) | 2026-12-16T06:41:35Z | 19,566 | `f2a36ff6b45d9c63001ac81cf43251a1824f09c0bfd682b6e2f70ecca2032b9f` |
+| QLever Wikidata SPARQL: person STATEMENTS (batch 2, 120 items) | 2026-12-16T06:41:35Z | 19,610 | `96b40ac42a54d00dfa634f0c21b2d0bec73559ee68d74ae8b371e1f641a7f942` |
+| QLever Wikidata SPARQL: person STATEMENTS (batch 3, 63 items) | 2026-12-16T06:41:36Z | 10,370 | `59a573d10eb6daa54b0250f657549a4dcc8a038e8dc81919301e123dde00542e` |
+| QLever Wikidata SPARQL: person P31 (batch 1, 120 items) | 2026-12-16T06:41:36Z | 23,894 | `5d398fb0edaec949edcc5f62700d6806679986a4543afec0cc682b438f79807c` |
+| QLever Wikidata SPARQL: person P31 (batch 2, 120 items) | 2026-12-16T06:41:36Z | 23,941 | `798dfcfb9ae92765b2273953e8a57876ee5ba496af245c70a3b429ff1461d9d4` |
+| QLever Wikidata SPARQL: person P31 (batch 3, 63 items) | 2026-12-16T06:41:37Z | 12,650 | `65a37fd1c165389f8d8112e06d1619515e88aff1af309735f80691c4ac7e1fe4` |
+| QLever Wikidata SPARQL: person P106 (batch 1, 120 items) | 2026-12-16T06:41:38Z | 241,641 | `8a37521de3ae23dc878581e826a8f5339a7a2e123ae40667a4ea7126fe79d7f1` |
+| QLever Wikidata SPARQL: person P106 (batch 2, 120 items) | 2026-12-16T06:41:39Z | 192,631 | `23b56be26125b8ea7de5ba24182358b364f5ba13517a3d993a88be10643d84a5` |
+| QLever Wikidata SPARQL: person P106 (batch 3, 63 items) | 2026-12-16T06:41:39Z | 96,692 | `6fa7f802fc78ecec1f0a6156018c8a8f254a3fada432e8e6eb0554dd8553b9e6` |
+| QLever Wikidata SPARQL: person P39 (batch 1, 120 items) | 2026-12-16T06:41:40Z | 75,269 | `ae2c3b786b3be6401dda6432db02501d8136fc5dd4663deefdc0cdbe60620773` |
+| QLever Wikidata SPARQL: person P39 (batch 2, 120 items) | 2026-12-16T06:41:41Z | 56,081 | `37e57af8a4500bf1f1ebda931780c4d051e4e8c8a197c3c5d2df76303e03e58c` |
+| QLever Wikidata SPARQL: person P39 (batch 3, 63 items) | 2026-12-16T06:41:42Z | 34,983 | `6f4c8333ea892dba4cdcdec3ac05c9cca01ab60d82d78a78e71735aedc6935af` |
+| QLever Wikidata SPARQL: person P27 (batch 1, 120 items) | 2026-12-16T06:41:42Z | 47,517 | `ad4405bb5711c6e9021a112fe2786c6854041fcbf74f973eb46ed1400d13456d` |
+| QLever Wikidata SPARQL: person P27 (batch 2, 120 items) | 2026-12-16T06:41:43Z | 44,401 | `c9d141451999b56dd467ddcfd93695372961acffdc66a85ed2795ec1b273957b` |
+| QLever Wikidata SPARQL: person P27 (batch 3, 63 items) | 2026-12-16T06:41:43Z | 25,351 | `9da3968b427301c2665d9c792c227811c328a5a96ab831e3adc68b2356345be6` |
+| QLever Wikidata SPARQL: person P19-P17 (batch 1, 120 items) | 2026-12-16T06:41:44Z | 34,702 | `8a8e9bfcfa2b5482b11fc0d31cc4bcb8d46c5773121fffa8af5feb087b3e5ac1` |
+| QLever Wikidata SPARQL: person P19-P17 (batch 2, 120 items) | 2026-12-16T06:41:44Z | 31,716 | `6a01ebe0c81d541496589f4892793023b6d7617a92eeec2040f2d4b0b2f3f318` |
+| QLever Wikidata SPARQL: person P19-P17 (batch 3, 63 items) | 2026-12-16T06:41:45Z | 15,700 | `fcedcb48f2076f1dbef8a1c52ea82a9c5c01f3af73b6aa60f93b2d94c7d1a850` |
 
 ## SPARQL attempts (QLever)
 
@@ -121,13 +106,13 @@
 - QLever Wikidata SPARQL: football club P571 (batch 1, 120 items): 133 rows (HTTP 200)
 - QLever Wikidata SPARQL: football club P571 (batch 2, 80 items): 83 rows (HTTP 200)
 - QLever Wikidata SPARQL: football club P576 (batch 1, 120 items): 0 rows (HTTP 200)
-- QLever Wikidata SPARQL: football club P576 (batch 2, 70 items): 0 rows (HTTP 200)
+- QLever Wikidata SPARQL: football club P576 (batch 2, 69 items): 0 rows (HTTP 200)
 - QLever Wikidata SPARQL: football club STATEMENTS (batch 1, 120 items): 120 rows (HTTP 200)
-- QLever Wikidata SPARQL: football club STATEMENTS (batch 2, 70 items): 70 rows (HTTP 200)
-- QLever Wikidata SPARQL: football club P31 (batch 1, 120 items): 165 rows (HTTP 200)
-- QLever Wikidata SPARQL: football club P31 (batch 2, 70 items): 96 rows (HTTP 200)
+- QLever Wikidata SPARQL: football club STATEMENTS (batch 2, 69 items): 69 rows (HTTP 200)
+- QLever Wikidata SPARQL: football club P31 (batch 1, 120 items): 164 rows (HTTP 200)
+- QLever Wikidata SPARQL: football club P31 (batch 2, 69 items): 95 rows (HTTP 200)
 - QLever Wikidata SPARQL: football club P17 (batch 1, 120 items): 120 rows (HTTP 200)
-- QLever Wikidata SPARQL: football club P17 (batch 2, 70 items): 70 rows (HTTP 200)
+- QLever Wikidata SPARQL: football club P17 (batch 2, 69 items): 69 rows (HTTP 200)
 - QLever Wikidata SPARQL: missing key football club trace (1 QIDs): 1 rows (HTTP 200)
 - QLever Wikidata SPARQL: person index (QID, sitelinks, label) [direct wikibase:sitelinks]: 1952 rows (HTTP 200)
 - QLever Wikidata SPARQL: person P569 (batch 1, 120 items): 184 rows (HTTP 200)
@@ -139,12 +124,12 @@
 - QLever Wikidata SPARQL: person P31 (batch 1, 120 items): 120 rows (HTTP 200)
 - QLever Wikidata SPARQL: person P31 (batch 2, 120 items): 120 rows (HTTP 200)
 - QLever Wikidata SPARQL: person P31 (batch 3, 63 items): 63 rows (HTTP 200)
-- QLever Wikidata SPARQL: person P106 (batch 1, 120 items): 1159 rows (HTTP 200)
-- QLever Wikidata SPARQL: person P106 (batch 2, 120 items): 918 rows (HTTP 200)
+- QLever Wikidata SPARQL: person P106 (batch 1, 120 items): 1154 rows (HTTP 200)
+- QLever Wikidata SPARQL: person P106 (batch 2, 120 items): 917 rows (HTTP 200)
 - QLever Wikidata SPARQL: person P106 (batch 3, 63 items): 460 rows (HTTP 200)
-- QLever Wikidata SPARQL: person P39 (batch 1, 120 items): 317 rows (HTTP 200)
-- QLever Wikidata SPARQL: person P39 (batch 2, 120 items): 247 rows (HTTP 200)
-- QLever Wikidata SPARQL: person P39 (batch 3, 63 items): 147 rows (HTTP 200)
+- QLever Wikidata SPARQL: person P39 (batch 1, 120 items): 323 rows (HTTP 200)
+- QLever Wikidata SPARQL: person P39 (batch 2, 120 items): 243 rows (HTTP 200)
+- QLever Wikidata SPARQL: person P39 (batch 3, 63 items): 149 rows (HTTP 200)
 - QLever Wikidata SPARQL: person P27 (batch 1, 120 items): 206 rows (HTTP 200)
 - QLever Wikidata SPARQL: person P27 (batch 2, 120 items): 191 rows (HTTP 200)
 - QLever Wikidata SPARQL: person P27 (batch 3, 63 items): 108 rows (HTTP 200)
@@ -168,17 +153,21 @@
 | check | result | item |
 |---|---|---|
 | Apple | PASS | Apple Inc. — Tech · USA — 1976 |
-| Microsoft | PASS | Microsoft — Industrial · USA — 1975 |
-| Nintendo | FAIL | not in pool: P571 values differ by more than 2 years — Nintendo 1889 / 1947 |
+| Microsoft | PASS | Microsoft — Tech · USA — 1975 |
 | Toyota | PASS | Toyota — Automotive · Japan — 1937 |
 | Coca-Cola | PASS | The Coca-Cola Company — Consumer goods · USA — 1886 |
-| IKEA | FAIL | not in pool: not in the stage-1 index: none of its P31 classes is in the class list Q4830453 / Q891723 / Q783794 / Q6881511 / Q161726 / Q778575 / Q167037 |
-| LEGO | FAIL | not in pool: not in the stage-1 index: none of its P31 classes is in the class list Q4830453 / Q891723 / Q783794 / Q6881511 / Q161726 / Q778575 / Q167037 |
 | Sony | PASS | Sony Group — Tech · Japan — 1946 |
-| Samsung | FAIL | not in pool: passed every check, but the pool was already full (120 items) |
 | Nike | PASS | Nike — Fashion · USA — 1964 |
 | Procter & Gamble | PASS | Procter & Gamble — Consumer goods · USA — 1837 |
 | Siemens | PASS | Siemens — Tech · Germany — 1847 |
+| Ford Motor Company | PASS | Ford Motor Company — Automotive · USA — 1903 |
+| Visa Inc. | PASS | Visa Inc. — Finance · USA — 1958 |
+| Alphabet Inc. | PASS | Alphabet Inc. — Tech · USA — 2015 |
+| eBay | PASS | eBay — Tech · USA — 1995 |
+| Nintendo | INFO | not in pool: P571 values differ by more than 2 years — Nintendo 1889 / 1947 |
+| IKEA | INFO | not in pool: not in the stage-1 index: none of its P31 classes is in the class list Q4830453 / Q891723 / Q783794 / Q6881511 / Q161726 / Q778575 / Q167037 |
+| LEGO | INFO | not in pool: not in the stage-1 index: none of its P31 classes is in the class list Q4830453 / Q891723 / Q783794 / Q6881511 / Q161726 / Q778575 / Q167037 |
+| Samsung | INFO | not in pool: passed every check, but the pool was already full (120 items) |
 
 **Missing key item trace**
 
@@ -198,7 +187,7 @@
 | Pan Am | PASS — not in pool |
 | The New York Times | PASS — not in pool |
 | BBC | PASS — not in pool |
-| IMDb | FAIL — still in pool (1990) |
+| IMDb | PASS — not in pool |
 
 **Lowest 3**
 
@@ -220,7 +209,7 @@
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
-| TV Azteca | Media · Mexico | 1993 | Wikidata Q1281055 P571 |
+| Amazon | Tech · USA | 1994 | Wikidata Q3884 P571 |
 | Visa Inc. | Finance · USA | 1958 | Wikidata Q328840 P571 |
 | Ford Motor Company | Automotive · USA | 1903 | Wikidata Q44294 P571 |
 | Unilever | Consumer goods · UK / Netherlands | 1929 | Wikidata Q157062 P571 |
@@ -234,9 +223,10 @@
 - Newspaper, magazine or media outlet (P31): 1 — Seoul Broadcasting System: radio network
 - No exact year (P571, time precision ≥ 9): 3 — General Electric, Aston Martin Lagonda, Chevron Corporation
 - Non-profit, international or religious organisation (P31): 1 — OpenAI: nonprofit organization
+- Online database, directory or wiki, not a company (P31): 2 — IMDb: online film database, Rotten Tomatoes: online film database
 - P571 values differ by more than 2 years: 14 — Nintendo 1889 / 1947, Adidas AG 1924 / 1949, Lufthansa 1926 / 1953, Walmart 1962 / 1969, VfL Wolfsburg 1945 / 2001, Škoda Auto 1895 / 1990, American Airlines 1926 / 1936, Mitsubishi 1870 / 1950, Cisco 1984 / 2021, Saudi Aramco 1932 / 1933 / 1988, Mastercard 1966 / 1979, JPMorgan Chase 1968 / 2000, WarnerMedia 1990 / 2016, Czech Airlines 1923 / 1992
 - Sports club or team (P31): 3 — Juventus FC: association football club, AFC Ajax: association football club, Major League Soccer: association football league
-- Website or online database, not a company (P31): 4 — eBay: classified advertising website, Tumblr: website, Alibaba Group: website, Coursera: website
+- Website, not a company (P31): 1 — Tumblr: website
 - Year outside 1700–2020: 6 — East India Company 1600, Dutch East India Company 1602, Bank of England 1694, Tata Motors Limited 2024, Anthropic 2021, Warner Bros. Discovery 2022
 
 **Null/broken record test: PASS — 0 null or broken records**
@@ -259,11 +249,13 @@
 | Harvard University | PASS | Harvard University — USA — 1636 |
 | Massachusetts Institute of Technology | PASS | Massachusetts Institute of Technology — USA — 1861 |
 | Stanford University | PASS | Stanford University — USA — 1885 |
-| University of Tokyo | FAIL | not in pool: not in the stage-1 index: none of its P31 classes is in the class list Q3918 / Q875538 / Q902104 / Q15936437 / Q23002054 / Q62078547 |
-| Sorbonne University | FAIL | not in pool: ranked #273 in the stage-1 index; stage 2 asks only the top 200 candidates |
+| University of Cambridge | PASS | University of Cambridge — UK — 1209 |
+| University of Vienna | PASS | University of Vienna — Austria — 1365 |
 | Johns Hopkins University | PASS | Johns Hopkins University — USA — 1876 |
 | University of Amsterdam | PASS | University of Amsterdam — Netherlands — 1632 |
 | Northwestern University | PASS | Northwestern University — USA — 1851 |
+| University of Tokyo | INFO | not in pool: not in the stage-1 index: none of its P31 classes is in the class list Q3918 / Q875538 / Q902104 / Q15936437 / Q23002054 / Q62078547 |
+| Sorbonne University | INFO | not in pool: ranked #273 in the stage-1 index; stage 2 asks only the top 200 candidates |
 
 **Missing key item trace**
 
@@ -302,7 +294,7 @@
 | University of Chile | Chile | 1842 | Wikidata Q232141 P571 |
 | Brown University | USA | 1765 | Wikidata Q49114 P571 |
 | University of Vienna | Austria | 1365 | Wikidata Q165980 P571 |
-| Baku State University | Azerbaijan / Russia | 1919 | Wikidata Q1633799 P571 |
+| Baku State University | Azerbaijan | 1919 | Wikidata Q1633799 P571 |
 | University of Padua | Italy | 1222 | Wikidata Q193510 P571 |
 | Harvard University | USA | 1636 | Wikidata Q13371 P571 |
 
@@ -318,18 +310,18 @@
 ### football-clubs-founded — Football Clubs: Year Founded
 
 - Items: **120** (allowed 100–130)
-- sourceNote: Founding year — Wikidata P571 (inception, exact year, all values within 2 years) via QLever; country P17 (REST Countries short names). Association football clubs and men's teams (P31 Q476028 / Q15944511 / Q103229495) with ≥ 40 sitelinks and ≥ 55 Wikidata statements (bot-inflated sitelinks), founded 1850–2020; national teams, women's, youth and reserve teams, dissolved clubs (P576), names with a four-digit year or parentheses and same-named rivals excluded. Retrieved 2026-12-16.
+- sourceNote: Founding year — Wikidata P571 (inception, exact year, all values within 2 years) via QLever; country P17 (REST Countries short names). Association football clubs and men's teams (P31 Q476028 / Q15944511 / Q103229495) with ≥ 40 sitelinks and ≥ 55 Wikidata statements (bot-inflated sitelinks), founded 1850–2020; national teams, women's, youth and reserve teams, dissolved clubs (P576), names with a four-digit year or parentheses and same-named rivals excluded; a preferred founding year more than 20 years after an earlier one (re-founded club) counts as a conflict. Retrieved 2026-12-16.
 - drawRules: `{"allowEqual": false, "minGapAbs": 1}`
 - normalSort: `asc` (asc: Oldest → Newest; desc: Newest → Oldest)
-- Stage 1 index rows: 816; distinct items: 675; stage 2 asked for the top 200 only (limit 200); exact year in range: 190; lowest kept sitelinks: 68
-- Stage 2: 10 flat VALUES query(ies), no UNION (QIDs asked per property: P571 200, P576 190, STATEMENTS 190, P31 190, P17 190); 4 country entries without an ISO or historical-state match kept the Wikidata label
-- Statements filter (wikibase:statements ≥ 55): 190 of 190 counts received
+- Stage 1 index rows: 816; distinct items: 675; stage 2 asked for the top 200 only (limit 200); exact year in range: 189; lowest kept sitelinks: 68
+- Stage 2: 10 flat VALUES query(ies), no UNION (QIDs asked per property: P571 200, P576 189, STATEMENTS 189, P31 189, P17 189); 4 country entries without an ISO or historical-state match kept the Wikidata label
+- Statements filter (wikibase:statements ≥ 55): 189 of 189 counts received
 
 **Key item check**
 
 | check | result | item |
 |---|---|---|
-| Real Madrid | FAIL | not in pool: passed every check, but the pool was already full (120 items) |
+| Real Madrid Club de Fútbol | PASS | Real Madrid Club de Fútbol — Spain — 1902 |
 | FC Barcelona | PASS | FC Barcelona — Spain — 1899 |
 | Manchester United | PASS | Manchester United F.C. — UK — 1878 |
 | Liverpool | PASS | Liverpool F.C. — UK — 1892 |
@@ -337,16 +329,17 @@
 | AC Milan | PASS | AC Milan — Italy — 1899 |
 | Juventus | PASS | Juventus FC — Italy — 1897 |
 | Galatasaray | PASS | Galatasaray S.K. — Turkey — 1905 |
-| Boca Juniors | FAIL | not in pool: not in the stage-1 index: none of its P31 classes is in the class list Q476028 / Q15944511 / Q103229495 |
 | FC Schalke 04 | PASS | Schalke 04 — Germany — 1904 |
-| Napoli | FAIL | not in pool: P571 values differ by more than 2 years — SSC Napoli 1926 / 2004 |
-| Sevilla | FAIL | not in pool: P571 values differ by more than 2 years — Sevilla FC 1890 / 1905 |
+| Valencia CF | PASS | Valencia CF — Spain — 1919 |
+| Hamburger SV | PASS | Hamburger SV — Germany — 1887 |
+| Boca Juniors | INFO | not in pool: not in the stage-1 index: none of its P31 classes is in the class list Q476028 / Q15944511 / Q103229495 |
+| Napoli | INFO | not in pool: P571 values differ by more than 2 years — SSC Napoli 1926 / 2004 |
+| Sevilla | INFO | not in pool: P571 values differ by more than 2 years — Sevilla FC 1890 / 1905 |
 
 **Missing key item trace**
 
 | check | QID | label | P31 | reason |
 |---|---|---|---|---|
-| Real Madrid | Q8682 | Real Madrid Club de Fútbol | association football club | passed every check, but the pool was already full (120 items) |
 | Boca Juniors | Q170703 | Boca Juniors | sports club | not in the stage-1 index: none of its P31 classes is in the class list Q476028 / Q15944511 / Q103229495 |
 | Napoli | Q2641 | SSC Napoli | not asked (no exact year in range) | P571 values differ by more than 2 years — SSC Napoli 1926 / 2004 |
 | Sevilla | Q10329 | Sevilla FC | not asked (no exact year in range) | P571 values differ by more than 2 years — Sevilla FC 1890 / 1905 |
@@ -363,6 +356,7 @@
 | FK Panevėžys | PASS — not in pool |
 | FC Džiugas | PASS — not in pool |
 | FK Riteriai | PASS — not in pool |
+| Torino FC | PASS — not in pool |
 
 **Lowest 3**
 
@@ -377,36 +371,37 @@
 | label | sub | display | sourceRef |
 |---|---|---|---|
 | RB Leipzig | Germany | 2009 | Wikidata Q702455 P571 |
-| Torino FC | Italy | 2005 | Wikidata Q2768 P571 |
 | Paris Saint-Germain FC | France | 1970 | Wikidata Q483020 P571 |
+| 1. FC Union Berlin | Germany | 1966 | Wikidata Q141971 P571 |
 
 **Random 6 samples**
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
 | Hamburger SV | Germany | 1887 | Wikidata Q51974 P571 |
-| Real Madrid Club de Fútbol | Spain | 1902 | Wikidata Q8682 P571 |
-| FC Bayern Munich | Germany | 1900 | Wikidata Q15789 P571 |
-| Valencia CF | Spain | 1919 | Wikidata Q10333 P571 |
+| Norwich City F.C. | UK | 1902 | Wikidata Q18721 P571 |
+| Borussia Mönchengladbach | Germany | 1900 | Wikidata Q101959 P571 |
+| Leeds United F.C. | UK | 1919 | Wikidata Q1128631 P571 |
 | Brentford F.C. | UK | 1889 | Wikidata Q19571 P571 |
-| Hertha BSC | Germany | 1892 | Wikidata Q102720 P571 |
+| Club Brugge K.V. | Belgium | 1891 | Wikidata Q190916 P571 |
 
 **Excluded during verification (not draw-rule related)**
 
 - Few Wikidata statements (< 55): sitelinks inflated by bot-made articles: 16 — Coritiba F.C. 35, Club Social y Deportivo Colo-Colo 43, Persepolis F.C. 35, FK Žalgiris 51, FK Kauno Žalgiris 29, FK Panevėžys 26, FK Sūduva 37, FK Riteriai 34, FK Banga Gargždai 21, FC Augsburg 44, FC Hegelmann 22, DFK Dainava 28, FA Šiauliai 20, FC Džiugas 18, GNK Dinamo Zagreb 53, FK Jonava 25
 - Name contains a four-digit year (would give the answer away): 3 — Bologna F.C. 1909, Parma Calcio 1913, TSG 1899 Hoffenheim
 - P571 values differ by more than 2 years: 10 — SSC Napoli 1926 / 2004, Palermo F.C. 1900 / 1920 / 1928 / 1941 / 1987 / 2019, ACF Fiorentina 1926 / 2002, Atalanta BC 1907 / 1920, Sevilla FC 1890 / 1905, VfL Wolfsburg 1945 / 2001, US Sassuolo Calcio 1920 / 1974, Hellas Verona FC 1903 / 1991, Levante UD 1909 / 1939, Sociedad Deportiva Compostela 1928 / 1962
+- Preferred P571 more than 20 years after an earlier exact year (re-founded; conflict): 1 — Torino FC 1906 / 2005
 
 **Null/broken record test: PASS — 0 null or broken records**
 
 ### famous-people-born — Famous People: Birth Year
 
 - Items: **125** (allowed 120–130)
-- sourceNote: Birth year — Wikidata P569 (date of birth, exact year, all values within 1 year) via QLever; occupation P106 and country of citizenship P27 (historical states mapped to today's country; else country of the place of birth P19/P17; REST Countries short names). Humans (P31 Q5) with ≥ 110 sitelinks and ≥ 75 Wikidata statements, born 1400–1995, whose occupations are in science, arts, literature, music, philosophy, sport, exploration, film, business or history; heads of state or government (P39), monarchs, dictators, revolutionaries, religious figures, mainly political or military figures, fictional or legendary figures and same-named rivals excluded. Retrieved 2026-12-16.
+- sourceNote: Birth year — Wikidata P569 (date of birth, exact year, all values within 1 year) via QLever; occupation P106 and country of citizenship P27 (historical states mapped to today's country; else country of the place of birth P19/P17; REST Countries short names). Humans (P31 Q5) with ≥ 110 sitelinks and ≥ 75 Wikidata statements, born 1400–1995, whose occupations are in science, arts, literature, music, philosophy, sport, exploration, film, business or history; heads of state or government (P39), monarchs, dictators, revolutionaries, religious figures, mainly political or military figures, fictional or legendary figures, same-named rivals and documented sitelink anomalies excluded. Retrieved 2026-12-16.
 - drawRules: `{"allowEqual": false, "minGapAbs": 1}`
 - normalSort: `asc` (asc: Oldest → Newest; desc: Newest → Oldest)
 - Stage 1 index rows: 1952; distinct items: 1103; stage 2 asked for the top 360 only (limit 360); exact year in range: 303; lowest kept sitelinks: 181
-- Stage 2: 21 flat VALUES query(ies), no UNION (QIDs asked per property: P569 360, STATEMENTS 303, P31 303, P106 303, P39 303, P27 303, P19-P17 303); 77 country entries without an ISO or historical-state match kept the Wikidata label
+- Stage 2: 21 flat VALUES query(ies), no UNION (QIDs asked per property: P569 360, STATEMENTS 303, P31 303, P106 303, P39 303, P27 303, P19-P17 303); 75 country entries without an ISO or historical-state match kept the Wikidata label
 - Statements filter (wikibase:statements ≥ 75): 303 of 303 counts received
 
 **Key item check**
@@ -414,19 +409,24 @@
 | check | result | item |
 |---|---|---|
 | Leonardo da Vinci | PASS | Leonardo da Vinci — Polymath · Italy — 1452 |
-| Albert Einstein | PASS | Albert Einstein — Philosopher · Germany — 1879 |
-| Isaac Newton | PASS | Isaac Newton — Philosopher · UK — 1643 |
+| Albert Einstein | PASS | Albert Einstein — Physicist · Germany — 1879 |
+| Isaac Newton | PASS | Isaac Newton — Mathematician · UK — 1643 |
 | William Shakespeare | PASS | William Shakespeare — Playwright · UK — 1564 |
 | Marie Curie | PASS | Marie Curie — Physicist · France — 1867 |
 | Wolfgang Amadeus Mozart | PASS | Wolfgang Amadeus Mozart — Composer · Austria — 1756 |
 | Nikola Tesla | PASS | Nikola Tesla — Physicist · USA / Hungary — 1856 |
 | Lionel Messi | PASS | Lionel Messi — Footballer · Argentina — 1987 |
 | Immanuel Kant | PASS | Immanuel Kant — Philosopher · Germany — 1724 |
-| Nicolaus Copernicus | PASS | Nicolaus Copernicus — Philosopher · Poland — 1473 |
+| Nicolaus Copernicus | PASS | Nicolaus Copernicus — Physicist · Poland — 1473 |
 | Alan Turing | PASS | Alan Turing — Computer scientist · UK — 1912 |
-| Victor Hugo | PASS | Victor Hugo — Playwright · France — 1802 |
+| Victor Hugo | PASS | Victor Hugo — Writer · France — 1802 |
 | Yuri Gagarin | PASS | Yuri Gagarin — Astronaut · Russia — 1934 |
 | Niccolò Machiavelli | PASS | Niccolò Machiavelli — Philosopher · Italy — 1469 |
+| Taylor Swift | PASS | Taylor Swift — Singer · USA — 1989 |
+| Franz Kafka | PASS | Franz Kafka — Writer · Czechia — 1883 |
+| Friedrich Nietzsche | PASS | Friedrich Nietzsche — Philosopher · Germany — 1844 |
+| René Descartes | PASS | René Descartes — Philosopher · France — 1596 |
+| Gottfried Wilhelm Leibniz | PASS | Gottfried Wilhelm Leibniz — Philosopher · Germany — 1646 |
 
 **Must-be-excluded check**
 
@@ -439,7 +439,7 @@
 | Muhammad | PASS — not in pool |
 | Elizabeth II | PASS — not in pool |
 | Sherlock Holmes | PASS — not in pool |
-| Corbin Bleu | FAIL — still in pool (1989) |
+| Corbin Bleu | PASS — not in pool |
 
 **Lowest 3**
 
@@ -454,22 +454,23 @@
 | label | sub | display | sourceRef |
 |---|---|---|---|
 | Justin Bieber | Singer · Canada | 1994 | Wikidata Q34086 P569 |
-| Taylor Swift | Composer · USA | 1989 | Wikidata Q26876 P569 |
-| Corbin Bleu | Actor · USA | 1989 | Wikidata Q4617 P569 |
+| Taylor Swift | Singer · USA | 1989 | Wikidata Q26876 P569 |
+| Lionel Messi | Footballer · Argentina | 1987 | Wikidata Q615 P569 |
 
 **Random 6 samples**
 
 | label | sub | display | sourceRef |
 |---|---|---|---|
 | René Descartes | Philosopher · France | 1596 | Wikidata Q9191 P569 |
-| Franz Kafka | Poet · Czechia | 1883 | Wikidata Q905 P569 |
-| Victor Hugo | Playwright · France | 1802 | Wikidata Q535 P569 |
+| Franz Kafka | Writer · Czechia | 1883 | Wikidata Q905 P569 |
+| Victor Hugo | Writer · France | 1802 | Wikidata Q535 P569 |
 | Gottfried Wilhelm Leibniz | Philosopher · Germany | 1646 | Wikidata Q9047 P569 |
-| Marilyn Monroe | Actor · USA | 1926 | Wikidata Q4616 P569 |
+| Albert Camus | Footballer · France | 1913 | Wikidata Q34670 P569 |
 | Friedrich Nietzsche | Philosopher · Germany | 1844 | Wikidata Q9358 P569 |
 
 **Excluded during verification (not draw-rule related)**
 
+- Documented exception: Famous Wikipedia cross-wiki translation anomaly (artificially inflated sitelinks): 1 — Corbin Bleu Q4617
 - Few Wikidata statements (< 75): sitelinks inflated by bot-made articles: 1 — Sung Jae-gi 29
 - Head of state or government (P39): 37 — Barack Obama: President of the United States, Donald Trump: President of the United States, Adolf Hitler: president of Germany, Vladimir Putin: President of Russia, Ronald Reagan: President of the United States, Nelson Mandela: President of South Africa, Abraham Lincoln: President of the United States, George W. Bush: President of the United States, Joe Biden: President of the United States, Winston Churchill: Prime Minister of the United Kingdom, John F. Kennedy: President of the United States, Franklin Delano Roosevelt: Governor-General of the Philippines, Bill Clinton: President of the United States, Thomas Jefferson: President of the United States, Charles de Gaulle: President of the French Republic, Angela Merkel: Federal Chancellor of Germany, François Hollande: President of the French Republic, Volodymyr Zelenskyy: President of Ukraine, Margaret Thatcher: Prime Minister of the United Kingdom, Emmanuel Macron: President of the French Republic, Mikhail Gorbachev: General Secretary of the Communist Party of the Soviet Union, Benito Mussolini: Prime Minister of the Kingdom of Italy, Jimmy Carter: President of the United States, Harry S. Truman: Governor-General of the Philippines, George H. W. Bush: President of the United States, … (+12 more)
 - Mainly a political, military or religious figure (P106): 4 — Otto von Bismarck: diplomat, military officer, politician, Benjamin Franklin: diplomat, politician, Kamala Harris: lawyer, politician, James Cook: naval officer

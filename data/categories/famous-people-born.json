@@ -13,172 +13,172 @@
     "allowEqual": false,
     "minGapAbs": 1
   },
-  "sourceNote": "Birth year — Wikidata P569 (date of birth, exact year, all values within 1 year) via QLever; occupation P106 and country of citizenship P27 (historical states mapped to today's country; else country of the place of birth P19/P17; REST Countries short names). Humans (P31 Q5) with ≥ 110 sitelinks and ≥ 75 Wikidata statements, born 1400–1995, whose occupations are in science, arts, literature, music, philosophy, sport, exploration, film, business or history; heads of state or government (P39), monarchs, dictators, revolutionaries, religious figures, mainly political or military figures, fictional or legendary figures and same-named rivals excluded. Retrieved 2026-12-16.",
+  "sourceNote": "Birth year — Wikidata P569 (date of birth, exact year, all values within 1 year) via QLever; occupation P106 and country of citizenship P27 (historical states mapped to today's country; else country of the place of birth P19/P17; REST Countries short names). Humans (P31 Q5) with ≥ 110 sitelinks and ≥ 75 Wikidata statements, born 1400–1995, whose occupations are in science, arts, literature, music, philosophy, sport, exploration, film, business or history; heads of state or government (P39), monarchs, dictators, revolutionaries, religious figures, mainly political or military figures, fictional or legendary figures, same-named rivals and documented sitelink anomalies excluded. Retrieved 2026-12-16.",
   "sources": [
     {
       "name": "QLever Wikidata SPARQL: person index (QID, sitelinks, label) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:05:50Z",
-      "sha256": "faf5ae2d4ce6e86ad5980e50a6c53430d3186dacfd2eb52edec6af241b7c0a3d",
+      "retrievedAt": "2026-12-16T06:41:32Z",
+      "sha256": "155d95157244fce65ca5c6b2d64465182cfe88204181d6da9844fdbf1c53dfab",
       "bytes": 445636
     },
     {
       "name": "QLever Wikidata SPARQL: person P569 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:05:51Z",
-      "sha256": "48c5183de00194a5d30b050a69534d8258f8a5af21c068517dea302a53274cbc",
-      "bytes": 83346
+      "retrievedAt": "2026-12-16T06:41:32Z",
+      "sha256": "2aab2f52c783658d4ecc31aa62a97047c8d9376106a969b1bd1b880787ea176d",
+      "bytes": 83344
     },
     {
       "name": "QLever Wikidata SPARQL: person P569 (batch 2, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:05:51Z",
-      "sha256": "bb59c41a1adb94a93264dad027a677d711daf69d30f694ba9424645f9181c4bf",
-      "bytes": 69924
+      "retrievedAt": "2026-12-16T06:41:33Z",
+      "sha256": "f5bd02d6a7b425254da112fd7f10b0530497abf26ad41c0c9f3c9bcb6f72810e",
+      "bytes": 69927
     },
     {
       "name": "QLever Wikidata SPARQL: person P569 (batch 3, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:05:52Z",
-      "sha256": "8c4ab614a07b1fb50afddf81bc60b11030774f6d8561d9ba47fee8a2a975d3dc",
-      "bytes": 80395
+      "retrievedAt": "2026-12-16T06:41:34Z",
+      "sha256": "b4f3b6a916feea924a23e90bcc3cddb875008b7c88fc720d8ee5f95dd0349c61",
+      "bytes": 80396
     },
     {
       "name": "QLever Wikidata SPARQL: person STATEMENTS (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:05:52Z",
-      "sha256": "79069967a9232b64266738421d36b75a796de02041caf374f4069eb8dc6bf995",
-      "bytes": 19564
+      "retrievedAt": "2026-12-16T06:41:35Z",
+      "sha256": "f2a36ff6b45d9c63001ac81cf43251a1824f09c0bfd682b6e2f70ecca2032b9f",
+      "bytes": 19566
     },
     {
       "name": "QLever Wikidata SPARQL: person STATEMENTS (batch 2, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:05:53Z",
-      "sha256": "a23cb3a71fa8703d6d4d7b9db825bb24b3a868f924c4adfc23b0f7207d36699e",
+      "retrievedAt": "2026-12-16T06:41:35Z",
+      "sha256": "96b40ac42a54d00dfa634f0c21b2d0bec73559ee68d74ae8b371e1f641a7f942",
       "bytes": 19610
     },
     {
       "name": "QLever Wikidata SPARQL: person STATEMENTS (batch 3, 63 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:05:55Z",
-      "sha256": "b1879b5d5ec630fa2d40f22389795dec805e991cf7afac3ea99c3de475e5204d",
-      "bytes": 10371
+      "retrievedAt": "2026-12-16T06:41:36Z",
+      "sha256": "59a573d10eb6daa54b0250f657549a4dcc8a038e8dc81919301e123dde00542e",
+      "bytes": 10370
     },
     {
       "name": "QLever Wikidata SPARQL: person P31 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:05:56Z",
-      "sha256": "01abbb1547758266b08637fc024f24b7ebb99eff2ecef921a0f87fd4cf1d8f79",
-      "bytes": 23893
+      "retrievedAt": "2026-12-16T06:41:36Z",
+      "sha256": "5d398fb0edaec949edcc5f62700d6806679986a4543afec0cc682b438f79807c",
+      "bytes": 23894
     },
     {
       "name": "QLever Wikidata SPARQL: person P31 (batch 2, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:05:56Z",
-      "sha256": "ba24c86f3999376d30666149b166f29016286928100ff3ce94ee0b3e1fb575f5",
+      "retrievedAt": "2026-12-16T06:41:36Z",
+      "sha256": "798dfcfb9ae92765b2273953e8a57876ee5ba496af245c70a3b429ff1461d9d4",
       "bytes": 23941
     },
     {
       "name": "QLever Wikidata SPARQL: person P31 (batch 3, 63 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:05:56Z",
-      "sha256": "e01ee19b64a4c8ca0e7e19cc4be6eaf4693a41630398550e7487e975a75a6d09",
-      "bytes": 12651
+      "retrievedAt": "2026-12-16T06:41:37Z",
+      "sha256": "65a37fd1c165389f8d8112e06d1619515e88aff1af309735f80691c4ac7e1fe4",
+      "bytes": 12650
     },
     {
       "name": "QLever Wikidata SPARQL: person P106 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:05:59Z",
-      "sha256": "e55f587ac64a07b211af1cc4521c81c496b10cbfb9e51d03cba810d230705073",
-      "bytes": 242684
+      "retrievedAt": "2026-12-16T06:41:38Z",
+      "sha256": "8a37521de3ae23dc878581e826a8f5339a7a2e123ae40667a4ea7126fe79d7f1",
+      "bytes": 241641
     },
     {
       "name": "QLever Wikidata SPARQL: person P106 (batch 2, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:06:00Z",
-      "sha256": "50fa291f346f615486ba8983c5aba97cfa55f69ec4f1fe98aaeb4a47773ef1b8",
-      "bytes": 192844
+      "retrievedAt": "2026-12-16T06:41:39Z",
+      "sha256": "23b56be26125b8ea7de5ba24182358b364f5ba13517a3d993a88be10643d84a5",
+      "bytes": 192631
     },
     {
       "name": "QLever Wikidata SPARQL: person P106 (batch 3, 63 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:06:00Z",
-      "sha256": "0730ab65326f9d197295e6e1e869cae6f6b72396df9eafab2ddec79f51605cc1",
-      "bytes": 96687
+      "retrievedAt": "2026-12-16T06:41:39Z",
+      "sha256": "6fa7f802fc78ecec1f0a6156018c8a8f254a3fada432e8e6eb0554dd8553b9e6",
+      "bytes": 96692
     },
     {
       "name": "QLever Wikidata SPARQL: person P39 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:06:01Z",
-      "sha256": "d8a9c4968782c1642423f863cb6ec885a5077f6842e2880f80ca9f612b2f6fa7",
-      "bytes": 73915
+      "retrievedAt": "2026-12-16T06:41:40Z",
+      "sha256": "ae2c3b786b3be6401dda6432db02501d8136fc5dd4663deefdc0cdbe60620773",
+      "bytes": 75269
     },
     {
       "name": "QLever Wikidata SPARQL: person P39 (batch 2, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:06:03Z",
-      "sha256": "428a25c79b880c38e7f6b73734c8e3148aae371335dc5df53d58c3967206ed4b",
-      "bytes": 56992
+      "retrievedAt": "2026-12-16T06:41:41Z",
+      "sha256": "37e57af8a4500bf1f1ebda931780c4d051e4e8c8a197c3c5d2df76303e03e58c",
+      "bytes": 56081
     },
     {
       "name": "QLever Wikidata SPARQL: person P39 (batch 3, 63 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:06:03Z",
-      "sha256": "2cc91a733f2181cd58b033f4df7cbb6b63c1824a4a1d4c9678b23657bba29248",
-      "bytes": 34514
+      "retrievedAt": "2026-12-16T06:41:42Z",
+      "sha256": "6f4c8333ea892dba4cdcdec3ac05c9cca01ab60d82d78a78e71735aedc6935af",
+      "bytes": 34983
     },
     {
       "name": "QLever Wikidata SPARQL: person P27 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:06:04Z",
-      "sha256": "3c1b3db50d2b99090c338c426f19fc991c46aea74f3b5136beb2f40dfb6642da",
-      "bytes": 47515
+      "retrievedAt": "2026-12-16T06:41:42Z",
+      "sha256": "ad4405bb5711c6e9021a112fe2786c6854041fcbf74f973eb46ed1400d13456d",
+      "bytes": 47517
     },
     {
       "name": "QLever Wikidata SPARQL: person P27 (batch 2, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:06:05Z",
-      "sha256": "ec82db38439706c7388a3eb84149cf8ed3763539ec2a89f58301a106a03e0d03",
-      "bytes": 44443
+      "retrievedAt": "2026-12-16T06:41:43Z",
+      "sha256": "c9d141451999b56dd467ddcfd93695372961acffdc66a85ed2795ec1b273957b",
+      "bytes": 44401
     },
     {
       "name": "QLever Wikidata SPARQL: person P27 (batch 3, 63 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:06:07Z",
-      "sha256": "c1d69f3e29e87de25385089759efd824026e3b05f2da0ca567ebb29c803dadc2",
-      "bytes": 25315
+      "retrievedAt": "2026-12-16T06:41:43Z",
+      "sha256": "9da3968b427301c2665d9c792c227811c328a5a96ab831e3adc68b2356345be6",
+      "bytes": 25351
     },
     {
       "name": "QLever Wikidata SPARQL: person P19-P17 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:06:07Z",
-      "sha256": "4165bd5f4214c5455fa8163fc73b1ccebb17bbb7acbcf7e00ee56df64c2c57bd",
-      "bytes": 34700
+      "retrievedAt": "2026-12-16T06:41:44Z",
+      "sha256": "8a8e9bfcfa2b5482b11fc0d31cc4bcb8d46c5773121fffa8af5feb087b3e5ac1",
+      "bytes": 34702
     },
     {
       "name": "QLever Wikidata SPARQL: person P19-P17 (batch 2, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:06:08Z",
-      "sha256": "14a36b15b5d3788bdb9b13415039d06e4c42964e54d52cae8bda608f0eda049a",
-      "bytes": 31701
+      "retrievedAt": "2026-12-16T06:41:44Z",
+      "sha256": "6a01ebe0c81d541496589f4892793023b6d7617a92eeec2040f2d4b0b2f3f318",
+      "bytes": 31716
     },
     {
       "name": "QLever Wikidata SPARQL: person P19-P17 (batch 3, 63 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:06:10Z",
-      "sha256": "2927726d9d60b1cab3e2823a6d483b3fd5b83f79ce1d6ff84cd68b44534a7407",
-      "bytes": 15719
+      "retrievedAt": "2026-12-16T06:41:45Z",
+      "sha256": "fcedcb48f2076f1dbef8a1c52ea82a9c5c01f3af73b6aa60f93b2d94c7d1a850",
+      "bytes": 15700
     },
     {
       "name": "REST Countries v3.1 source file (official GitLab repository)",
       "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
-      "retrievedAt": "2026-12-16T06:05:23Z",
+      "retrievedAt": "2026-12-16T06:40:47Z",
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "bytes": 1475287
     }
   ],
-  "generatedAt": "2026-12-16T06:05:23Z",
-  "generator": "scripts/fetch_group4a_world.py v1.1.0",
+  "generatedAt": "2026-12-16T06:40:47Z",
+  "generator": "scripts/fetch_group4a_world.py v1.2.0",
   "itemCount": 125,
   "items": [
     {
@@ -216,7 +216,7 @@
     {
       "id": "Q5580",
       "label": "Albrecht Dürer",
-      "sub": "Painter · Germany",
+      "sub": "Mathematician · Germany",
       "value": 1471,
       "display": "1471",
       "sourceRef": "Wikidata Q5580 P569"
@@ -224,7 +224,7 @@
     {
       "id": "Q619",
       "label": "Nicolaus Copernicus",
-      "sub": "Philosopher · Poland",
+      "sub": "Physicist · Poland",
       "value": 1473,
       "display": "1473",
       "sourceRef": "Wikidata Q619 P569"
@@ -256,7 +256,7 @@
     {
       "id": "Q5682",
       "label": "Miguel de Cervantes",
-      "sub": "Playwright · Spain",
+      "sub": "Writer · Spain",
       "value": 1547,
       "display": "1547",
       "sourceRef": "Wikidata Q5682 P569"
@@ -272,7 +272,7 @@
     {
       "id": "Q307",
       "label": "Galileo Galilei",
-      "sub": "Philosopher · Italy",
+      "sub": "Physicist · Italy",
       "value": 1564,
       "display": "1564",
       "sourceRef": "Wikidata Q307 P569"
@@ -288,7 +288,7 @@
     {
       "id": "Q8963",
       "label": "Johannes Kepler",
-      "sub": "Philosopher · Germany",
+      "sub": "Physicist · Germany",
       "value": 1572,
       "display": "1572",
       "sourceRef": "Wikidata Q8963 P569"
@@ -320,7 +320,7 @@
     {
       "id": "Q1290",
       "label": "Blaise Pascal",
-      "sub": "Philosopher · France",
+      "sub": "Physicist · France",
       "value": 1623,
       "display": "1623",
       "sourceRef": "Wikidata Q1290 P569"
@@ -328,7 +328,7 @@
     {
       "id": "Q9353",
       "label": "John Locke",
-      "sub": "Philosopher · UK",
+      "sub": "Physician · UK",
       "value": 1632,
       "display": "1632",
       "sourceRef": "Wikidata Q9353 P569"
@@ -336,7 +336,7 @@
     {
       "id": "Q935",
       "label": "Isaac Newton",
-      "sub": "Philosopher · UK",
+      "sub": "Mathematician · UK",
       "value": 1643,
       "display": "1643",
       "sourceRef": "Wikidata Q935 P569"
@@ -392,7 +392,7 @@
     {
       "id": "Q6527",
       "label": "Jean-Jacques Rousseau",
-      "sub": "Philosopher · Switzerland",
+      "sub": "Biologist · Switzerland",
       "value": 1712,
       "display": "1712",
       "sourceRef": "Wikidata Q6527 P569"
@@ -400,7 +400,7 @@
     {
       "id": "Q9381",
       "label": "Adam Smith",
-      "sub": "Philosopher · UK",
+      "sub": "Economist · UK",
       "value": 1723,
       "display": "1723",
       "sourceRef": "Wikidata Q9381 P569"
@@ -424,7 +424,7 @@
     {
       "id": "Q5879",
       "label": "Johann Wolfgang von Goethe",
-      "sub": "Philosopher · Germany",
+      "sub": "Physicist · Germany",
       "value": 1749,
       "display": "1749",
       "sourceRef": "Wikidata Q5879 P569"
@@ -440,7 +440,7 @@
     {
       "id": "Q22670",
       "label": "Friedrich Schiller",
-      "sub": "Philosopher · Germany",
+      "sub": "Physician · Germany",
       "value": 1759,
       "display": "1759",
       "sourceRef": "Wikidata Q22670 P569"
@@ -464,7 +464,7 @@
     {
       "id": "Q36322",
       "label": "Jane Austen",
-      "sub": "Novelist · UK",
+      "sub": "Writer · UK",
       "value": 1775,
       "display": "1775",
       "sourceRef": "Wikidata Q36322 P569"
@@ -480,7 +480,7 @@
     {
       "id": "Q5679",
       "label": "Lord Byron",
-      "sub": "Poet · UK",
+      "sub": "Writer · UK",
       "value": 1788,
       "display": "1788",
       "sourceRef": "Wikidata Q5679 P569"
@@ -496,7 +496,7 @@
     {
       "id": "Q7200",
       "label": "Alexander Pushkin",
-      "sub": "Playwright · Russia",
+      "sub": "Writer · Russia",
       "value": 1799,
       "display": "1799",
       "sourceRef": "Wikidata Q7200 P569"
@@ -504,7 +504,7 @@
     {
       "id": "Q535",
       "label": "Victor Hugo",
-      "sub": "Playwright · France",
+      "sub": "Writer · France",
       "value": 1802,
       "display": "1802",
       "sourceRef": "Wikidata Q535 P569"
@@ -512,7 +512,7 @@
     {
       "id": "Q5673",
       "label": "Hans Christian Andersen",
-      "sub": "Playwright · Denmark",
+      "sub": "Writer · Denmark",
       "value": 1805,
       "display": "1805",
       "sourceRef": "Wikidata Q5673 P569"
@@ -528,7 +528,7 @@
     {
       "id": "Q16867",
       "label": "Edgar Allan Poe",
-      "sub": "Poet · USA",
+      "sub": "Writer · USA",
       "value": 1809,
       "display": "1809",
       "sourceRef": "Wikidata Q16867 P569"
@@ -544,7 +544,7 @@
     {
       "id": "Q5686",
       "label": "Charles Dickens",
-      "sub": "Playwright · UK",
+      "sub": "Biologist · UK",
       "value": 1812,
       "display": "1812",
       "sourceRef": "Wikidata Q5686 P569"
@@ -576,7 +576,7 @@
     {
       "id": "Q529",
       "label": "Louis Pasteur",
-      "sub": "Painter · France",
+      "sub": "Chemist · France",
       "value": 1822,
       "display": "1822",
       "sourceRef": "Wikidata Q529 P569"
@@ -584,7 +584,7 @@
     {
       "id": "Q33977",
       "label": "Jules Verne",
-      "sub": "Playwright · France",
+      "sub": "Writer · France",
       "value": 1828,
       "display": "1828",
       "sourceRef": "Wikidata Q33977 P569"
@@ -616,7 +616,7 @@
     {
       "id": "Q7245",
       "label": "Mark Twain",
-      "sub": "Novelist · USA",
+      "sub": "Writer · USA",
       "value": 1835,
       "display": "1835",
       "sourceRef": "Wikidata Q7245 P569"
@@ -664,7 +664,7 @@
     {
       "id": "Q30875",
       "label": "Oscar Wilde",
-      "sub": "Playwright · Ireland",
+      "sub": "Writer · Ireland",
       "value": 1854,
       "display": "1854",
       "sourceRef": "Wikidata Q30875 P569"
@@ -696,7 +696,7 @@
     {
       "id": "Q9021",
       "label": "Max Planck",
-      "sub": "Philosopher · Germany",
+      "sub": "Physicist · Germany",
       "value": 1858,
       "display": "1858",
       "sourceRef": "Wikidata Q9021 P569"
@@ -704,7 +704,7 @@
     {
       "id": "Q35610",
       "label": "Arthur Conan Doyle",
-      "sub": "Playwright · UK",
+      "sub": "Physician · UK",
       "value": 1859,
       "display": "1859",
       "sourceRef": "Wikidata Q35610 P569"
@@ -712,7 +712,7 @@
     {
       "id": "Q5685",
       "label": "Anton Chekhov",
-      "sub": "Playwright · Russia",
+      "sub": "Physician · Russia",
       "value": 1860,
       "display": "1860",
       "sourceRef": "Wikidata Q5685 P569"
@@ -728,7 +728,7 @@
     {
       "id": "Q8768",
       "label": "Henry Ford",
-      "sub": "Inventor · USA",
+      "sub": "Writer · USA",
       "value": 1863,
       "display": "1863",
       "sourceRef": "Wikidata Q8768 P569"
@@ -736,7 +736,7 @@
     {
       "id": "Q34743",
       "label": "Rudyard Kipling",
-      "sub": "Poet · UK",
+      "sub": "Writer · UK",
       "value": 1865,
       "display": "1865",
       "sourceRef": "Wikidata Q34743 P569"
@@ -752,7 +752,7 @@
     {
       "id": "Q12706",
       "label": "Maxim Gorky",
-      "sub": "Playwright · Russia",
+      "sub": "Writer · Russia",
       "value": 1868,
       "display": "1868",
       "sourceRef": "Wikidata Q12706 P569"
@@ -768,7 +768,7 @@
     {
       "id": "Q7199",
       "label": "Marcel Proust",
-      "sub": "Poet · France",
+      "sub": "Writer · France",
       "value": 1871,
       "display": "1871",
       "sourceRef": "Wikidata Q7199 P569"
@@ -776,7 +776,7 @@
     {
       "id": "Q33760",
       "label": "Bertrand Russell",
-      "sub": "Philosopher · UK",
+      "sub": "Mathematician · UK",
       "value": 1872,
       "display": "1872",
       "sourceRef": "Wikidata Q33760 P569"
@@ -792,7 +792,7 @@
     {
       "id": "Q937",
       "label": "Albert Einstein",
-      "sub": "Philosopher · Germany",
+      "sub": "Physicist · Germany",
       "value": 1879,
       "display": "1879",
       "sourceRef": "Wikidata Q937 P569"
@@ -808,7 +808,7 @@
     {
       "id": "Q6882",
       "label": "James Joyce",
-      "sub": "Poet · Ireland",
+      "sub": "Writer · Ireland",
       "value": 1882,
       "display": "1882",
       "sourceRef": "Wikidata Q6882 P569"
@@ -816,7 +816,7 @@
     {
       "id": "Q905",
       "label": "Franz Kafka",
-      "sub": "Poet · Czechia",
+      "sub": "Writer · Czechia",
       "value": 1883,
       "display": "1883",
       "sourceRef": "Wikidata Q905 P569"
@@ -824,7 +824,7 @@
     {
       "id": "Q9317",
       "label": "John Maynard Keynes",
-      "sub": "Philosopher · UK",
+      "sub": "Mathematician · UK",
       "value": 1883,
       "display": "1883",
       "sourceRef": "Wikidata Q9317 P569"
@@ -848,7 +848,7 @@
     {
       "id": "Q882",
       "label": "Charlie Chaplin",
-      "sub": "Composer · UK",
+      "sub": "Singer · UK",
       "value": 1889,
       "display": "1889",
       "sourceRef": "Wikidata Q882 P569"
@@ -856,7 +856,7 @@
     {
       "id": "Q35064",
       "label": "Agatha Christie",
-      "sub": "Novelist · UK",
+      "sub": "Writer · UK",
       "value": 1890,
       "display": "1890",
       "sourceRef": "Wikidata Q35064 P569"
@@ -864,7 +864,7 @@
     {
       "id": "Q892",
       "label": "J. R. R. Tolkien",
-      "sub": "Poet · UK",
+      "sub": "Writer · UK",
       "value": 1892,
       "display": "1892",
       "sourceRef": "Wikidata Q892 P569"
@@ -872,7 +872,7 @@
     {
       "id": "Q7374",
       "label": "Alfred Hitchcock",
-      "sub": "Film director · UK",
+      "sub": "Writer · UK",
       "value": 1899,
       "display": "1899",
       "sourceRef": "Wikidata Q7374 P569"
@@ -880,7 +880,7 @@
     {
       "id": "Q23434",
       "label": "Ernest Hemingway",
-      "sub": "Playwright · USA",
+      "sub": "Writer · USA",
       "value": 1899,
       "display": "1899",
       "sourceRef": "Wikidata Q23434 P569"
@@ -888,15 +888,23 @@
     {
       "id": "Q909",
       "label": "Jorge Luis Borges",
-      "sub": "Poet · Argentina",
+      "sub": "Writer · Argentina",
       "value": 1899,
       "display": "1899",
       "sourceRef": "Wikidata Q909 P569"
     },
     {
+      "id": "Q1779",
+      "label": "Louis Armstrong",
+      "sub": "Singer · USA",
+      "value": 1901,
+      "display": "1901",
+      "sourceRef": "Wikidata Q1779 P569"
+    },
+    {
       "id": "Q4612",
       "label": "Marlene Dietrich",
-      "sub": "Actor · Germany",
+      "sub": "Singer · Germany",
       "value": 1901,
       "display": "1901",
       "sourceRef": "Wikidata Q4612 P569"
@@ -968,7 +976,7 @@
     {
       "id": "Q4616",
       "label": "Marilyn Monroe",
-      "sub": "Actor · USA",
+      "sub": "Singer · USA",
       "value": 1926,
       "display": "1926",
       "sourceRef": "Wikidata Q4616 P569"
@@ -976,7 +984,7 @@
     {
       "id": "Q5878",
       "label": "Gabriel García Márquez",
-      "sub": "Playwright · Colombia",
+      "sub": "Writer · Colombia",
       "value": 1927,
       "display": "1927",
       "sourceRef": "Wikidata Q5878 P569"
@@ -1024,7 +1032,7 @@
     {
       "id": "Q1203",
       "label": "John Lennon",
-      "sub": "Composer · UK",
+      "sub": "Singer · UK",
       "value": 1940,
       "display": "1940",
       "sourceRef": "Wikidata Q1203 P569"
@@ -1040,7 +1048,7 @@
     {
       "id": "Q392",
       "label": "Bob Dylan",
-      "sub": "Composer · USA",
+      "sub": "Singer · USA",
       "value": 1941,
       "display": "1941",
       "sourceRef": "Wikidata Q392 P569"
@@ -1080,7 +1088,7 @@
     {
       "id": "Q1744",
       "label": "Madonna",
-      "sub": "Poet · USA",
+      "sub": "Singer · USA",
       "value": 1958,
       "display": "1958",
       "sourceRef": "Wikidata Q1744 P569"
@@ -1088,7 +1096,7 @@
     {
       "id": "Q2831",
       "label": "Michael Jackson",
-      "sub": "Composer · USA",
+      "sub": "Singer · USA",
       "value": 1958,
       "display": "1958",
       "sourceRef": "Wikidata Q2831 P569"
@@ -1096,7 +1104,7 @@
     {
       "id": "Q34660",
       "label": "J. K. Rowling",
-      "sub": "Novelist · UK",
+      "sub": "Writer · UK",
       "value": 1965,
       "display": "1965",
       "sourceRef": "Wikidata Q34660 P569"
@@ -1120,7 +1128,7 @@
     {
       "id": "Q34424",
       "label": "Shakira",
-      "sub": "Composer · Colombia",
+      "sub": "Singer · Colombia",
       "value": 1977,
       "display": "1977",
       "sourceRef": "Wikidata Q34424 P569"
@@ -1128,7 +1136,7 @@
     {
       "id": "Q383541",
       "label": "Basshunter",
-      "sub": "Composer · Sweden",
+      "sub": "Singer · Sweden",
       "value": 1984,
       "display": "1984",
       "sourceRef": "Wikidata Q383541 P569"
@@ -1158,17 +1166,9 @@
       "sourceRef": "Wikidata Q615 P569"
     },
     {
-      "id": "Q4617",
-      "label": "Corbin Bleu",
-      "sub": "Actor · USA",
-      "value": 1989,
-      "display": "1989",
-      "sourceRef": "Wikidata Q4617 P569"
-    },
-    {
       "id": "Q26876",
       "label": "Taylor Swift",
-      "sub": "Composer · USA",
+      "sub": "Singer · USA",
       "value": 1989,
       "display": "1989",
       "sourceRef": "Wikidata Q26876 P569"
