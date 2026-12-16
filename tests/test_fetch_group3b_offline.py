@@ -129,6 +129,17 @@ def build_fixtures() -> dict:
     work(b, "Q2000300", "Test Manga", 400, 1997, creators=[("Test Mangaka", 20)], classes=["manga series"])
     work(b, "Q1067", "Divine Comedy", 395, 1321, creators=[("Dante Alighieri", 120)])        # before 1450
     work(b, "Q2000301", "Authorless Book", 390, 1900, creators=[])
+    # UN human rights texts (pool audit): out by class; real novels with similar words stay
+    work(b, "Q7813", "Universal Declaration of Human Rights", 389, 1948,
+         creators=[("United Nations General Assembly", 60)],
+         classes=["declaration", "United Nations General Assembly resolution", "written work"])
+    work(b, "Q457862", "International Covenant on Economic, Social and Cultural Rights", 388, 1966,
+         creators=[("United Nations General Assembly", 60)],
+         classes=["international treaty", "human rights treaty", "covenant"])
+    work(b, "Q277072", "Convention on the Elimination of All Forms of Discrimination against Women", 387, 1979,
+         creators=[("United Nations General Assembly", 60)], classes=["convention", "legal document"])
+    work(b, "Q2000310", "The Charterhouse of Testa", 386, 1839, creators=[("Test Stendhal", 40)],
+         classes=["novel", "literary work"])
     for i in range(200):
         work(b, f"Q{2100000 + i}", f"Book {code(i)}", 300 - i, rnd.randint(1500, 2020),
              creators=[(f"Writer {code(i)}", 10)], classes=["novel"])
@@ -181,6 +192,8 @@ def build_fixtures() -> dict:
     work(p, "Q2000506", "Disputed Panel", 385, 1500, 1510, creators=[("Old Master", 30)])    # > 2 years
     work(p, "Q2000507", "Anonymous Panel", 380, 1550, creators=[("anonymous", 40)])
     work(p, "Q2000508", "Early Fresco", 375, 1250, creators=[("Giotto", 100)])
+    work(p, "Q311243", "Wanderer above the Sea younes non non non ci je ne le connais plus je t envoie moi",
+         372, 1818, creators=[("Caspar David Friedrich", 120)])                    # vandalized label
     for i in range(150):
         work(p, f"Q{2300000 + i}", f"Painting {code(i)}", 300 - i, rnd.randint(1400, 1990),
              creators=[(f"Painter {code(i)}", 10)])
@@ -375,6 +388,31 @@ class Group3BOfflineTests(unittest.TestCase):
         self.assertIn("Before 1450: 1 — Divine Comedy (1321)", report)
         self.assertIn("No author (P50) with an @en/@mul name: 1 — Authorless Book", report)
 
+    def test_books_exclude_treaties_declarations_and_legal_texts(self):
+        exit_code, _, report = self.run_script("direct")
+        self.assertEqual(exit_code, 0, report)
+        cid = "books-year"
+        ids = {it["id"] for it in self.category(cid)["items"]}
+        self.assertFalse({"Q7813", "Q457862", "Q277072"} & ids)
+        self.assertIn("International treaty, declaration or legal text: 3 — ", report)
+        for entry in ("Universal Declaration of Human Rights (", "International Covenant on Economic, Social and "
+                      "Cultural Rights (", "Convention on the Elimination of All Forms of Discrimination against "
+                      "Women ("):
+            self.assertIn(entry, report)
+        charter = self.item(cid, "The Charterhouse of Testa")                     # a real novel stays
+        self.assertEqual((charter["value"], charter["sub"]), (1839, "Test Stendhal"))
+        for cid_check in ("Pride and Prejudice", "The Great Gatsby", "The Hobbit"):
+            self.item(cid, cid_check)
+        self.assertIn("treaties, declarations or other legal texts excluded", self.category(cid)["sourceNote"])
+        rules = self.g3.CATEGORIES[cid]["deny"]
+        for cls in ("treaty", "international treaty", "human rights treaty", "charter", "declaration",
+                    "constitution", "statute", "legislation", "covenant", "convention",
+                    "United Nations General Assembly resolution", "legal document"):
+            self.assertEqual(self.g3.class_problem([cls], rules)[0],
+                             "International treaty, declaration or legal text", cls)
+        for cls in ("novel", "literary work", "written work", "short story collection", "poem", "play"):
+            self.assertIsNone(self.g3.class_problem([cls], rules), cls)
+
     def test_albums(self):
         exit_code, _, report = self.run_script("direct")
         self.assertEqual(exit_code, 0, report)
@@ -416,6 +454,11 @@ class Group3BOfflineTests(unittest.TestCase):
                       report)
         self.assertIn("No artist (P170) with an @en/@mul name: 1 — Anonymous Panel", report)
         self.assertIn("Water Lilies (Q2000504; also Q2000505)", report)
+        self.assertNotIn("Q311243", {it["id"] for it in self.category(cid)["items"]})   # vandalized label
+        self.assertIn("Documented exception: Upstream Wikidata English label is vandalized: 1 — "
+                      "Q311243 ('Wanderer above the Sea younes non non no…')", report)
+        self.assertNotIn("younes", json.dumps(self.category(cid)))
+        self.assertIn("documented exceptions (Q311243: vandalized English label)", self.category(cid)["sourceNote"])
 
     def test_missing_key_item_is_traced(self):
         self.fixtures["meta"]["Q74287"]["P50"] = []                                # The Hobbit: no author

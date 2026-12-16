@@ -20,6 +20,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 SCRIPT = REPO / "scripts" / "validate_data_pool.py"
+WORKFLOW = REPO / ".github" / "workflows" / "build-data.yml"
 IDS = ("alpha-height", "beta-year", "gamma-area")
 
 
@@ -136,7 +137,7 @@ class ValidateDataPoolTests(unittest.TestCase):
     def test_schema_drift_is_listed_and_blocks_manifest(self):
         self.pool["beta-year"]["note"] = "extra top-level key"
         self.pool["gamma-area"]["items"][0]["extra"] = 1
-        self.pool["gamma-area"]["sources"][0]["rawFile"] = "raw.json"
+        self.pool["gamma-area"]["sources"][0]["cacheKey"] = "raw.json"
         self.pool["alpha-height"]["directions"] = {"asc": "Up", "desc": "Down", "up": "x"}
         code, report = self.run_main()
         self.assertEqual(code, 1)
@@ -146,7 +147,7 @@ class ValidateDataPoolTests(unittest.TestCase):
                       schema)
         self.assertIn("item keys: 1 file(s) differ", schema)
         self.assertIn("extra extra:number", schema)
-        self.assertIn("sources entries: 1 file(s) differ from the shape used by 2 file(s) (extra rawFile:string) — "
+        self.assertIn("sources entries: 1 file(s) differ from the shape used by 2 file(s) (extra cacheKey:string) — "
                       "gamma-area", schema)
         self.assertIn("directions: 1 file(s) differ", schema)
         self.assertIn("FAIL: 1;", report)                       # directions also fail the header check
@@ -154,11 +155,51 @@ class ValidateDataPoolTests(unittest.TestCase):
         self.assertIn("Status: **FAILED**", report)
 
     def test_schema_only_status(self):
-        self.pool["gamma-area"]["sources"][0]["rawFile"] = "raw.json"
+        self.pool["gamma-area"]["sources"][0]["cacheKey"] = "raw.json"
         code, report = self.run_main()
         self.assertEqual(code, 1)
         self.assertIn("Status: **NOT CLEAN — 0 FAIL, but schema differences (manifest blocked)**", report)
         self.assertFalse(self.manifest.exists())
+
+    def test_optional_source_fields_are_accepted_other_differences_are_not(self):
+        # Group 1-2 style: extra tracking fields on some entries, even mixed inside one file
+        alpha = self.pool["alpha-height"]["sources"]
+        alpha[0].update({"querySha256": "1" * 64, "rawFile": "data/raw/alpha.json"})
+        alpha.append({**alpha[0], "name": "second"})
+        del alpha[1]["querySha256"]
+        self.pool["beta-year"]["sources"][0]["rawFile"] = "data/raw/beta.json"
+        code, report = self.run_main()
+        self.assertEqual(code, 0, report)
+        self.assertTrue(self.manifest.exists())
+        self.assertIn("PASS — all 3 files share one schema", report)
+        self.assertIn("INFO — optional `sources` tracking fields (querySha256, rawFile) in 2 file(s), accepted: "
+                      "alpha-height, beta-year", report)
+        self.assertIn("`sources` entries must carry the core fields (name, url, retrievedAt, sha256, bytes)", report)
+        # any other difference is still caught
+        self.manifest.unlink()
+        self.pool["gamma-area"]["sources"][0]["debug"] = "x"                       # unknown sources field
+        self.pool["gamma-area"]["items"][0]["note"] = "x"                          # unknown item field
+        self.pool["beta-year"]["sources"][0]["rawFile"] = 7                        # optional field, wrong type
+        code, report = self.run_main()
+        self.assertEqual(code, 1)
+        self.assertFalse(self.manifest.exists())
+        schema = report.split("## Schema", 1)[1].split("## FAIL", 1)[0]
+        self.assertIn("extra debug:string", schema)
+        self.assertIn("extra rawFile:number", schema)
+        self.assertIn("item keys: 1 file(s) differ", schema)
+        self.assertIn("extra note:string", schema)
+        self.assertNotIn("querySha256", schema.split("INFO", 1)[0])
+
+    def test_missing_source_core_field_fails(self):
+        for cid in IDS:                                                           # even when all files agree
+            del self.pool[cid]["sources"][0]["sha256"]
+        self.pool["gamma-area"]["sources"][0]["url"] = " "
+        code, report = self.run_main()
+        self.assertEqual(code, 1)
+        self.assertFalse(self.manifest.exists())
+        self.assertIn("alpha-height: `sources` entry #1 lacks core field(s) sha256 (required: name, url, "
+                      "retrievedAt, sha256, bytes)", report)
+        self.assertIn("gamma-area: `sources` entry #1 lacks core field(s) url, sha256", report)
 
     def test_value_types_int_and_float_are_one_schema_type(self):
         self.pool["gamma-area"]["items"][0]["value"] = 10.5
@@ -245,6 +286,18 @@ class ValidateDataPoolTests(unittest.TestCase):
             self.assertLessEqual(abs(number - value), tolerance, text)
         number, tolerance = parse("$2.80B")
         self.assertGreater(abs(number - 2.9e9), tolerance)
+
+    # -- workflow ---------------------------------------------------------------------
+    def test_workflow_offers_audit(self):
+        text = WORKFLOW.read_text(encoding="utf-8")
+        self.assertRegex(text, r"(?m)^\s*- audit\s*$")
+        self.assertIn('audit) script="scripts/validate_data_pool.py"', text)
+        self.assertIn("report=data/reports/pool-audit-report.md", text)
+        self.assertIn("files=data/reports/pool-audit-report.md data/manifest.json", text)
+        self.assertIn("files=data/categories/*.json data/reports/*.md", text)        # groups unchanged
+        self.assertIn('python -u "$SCRIPT"', text)                                    # non-zero exit fails the job
+        self.assertIn('cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"', text)
+        self.assertIn('git push origin "HEAD:${GITHUB_REF_NAME}"', text)
 
     # -- real pool --------------------------------------------------------------------
     def test_real_pool_inventory_and_records(self):

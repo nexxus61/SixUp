@@ -44,7 +44,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SCRIPT_VERSION = "1.1.0"
+SCRIPT_VERSION = "1.2.0"
 GROUP = "group3b"
 GENERATOR = f"scripts/fetch_group3b_culture.py v{SCRIPT_VERSION}"
 
@@ -113,6 +113,11 @@ CATEGORIES = {
                                                   r"\bjournal\b|\bnewsletter\b"),
             ("Manga, comic or book series", r"\bmanga\b|\bcomic|\bgraphic novel\b|\bseries\b|"
                                             r"\bfranchise\b"),
+            # UN human rights texts reached the pool through "written work" (pool audit, v1.2.0).
+            ("International treaty, declaration or legal text",
+             r"\btreat(?:y|ies)\b|\bcharter\b|\bdeclaration\b|\bconstitution\b|\bstatute\b|"
+             r"\blegislation\b|\bcovenant\b|\bconvention\b|\bgeneral assembly resolution\b|"
+             r"\blegal (?:document|instrument|text)\b|\bhuman rights instrument\b"),
         ),
         "conflictYears": None, "generic": None,
         "checks": ("Pride and Prejudice", "Don Quixote",
@@ -145,6 +150,8 @@ CATEGORIES = {
         "rowMin": 20, "poolMin": 25, "range": (90, 120), "target": 105,
         "rivalMin": 20, "creators": ("P170",), "creatorName": "artist (P170)",
         "deny": (), "conflictYears": 2, "generic": GENERIC_PAINTING_RE,
+        # Documented exceptions, decided in stage 1 by QID (found by the pool audit).
+        "documented": {"Q311243": "Upstream Wikidata English label is vandalized"},
         # The Scream (Q471379) is a group of four versions, not one dated painting.
         "checks": ("The Starry Night", "Las Meninas", "Guernica", "Girl with a Pearl Earring",
                    "The Persistence of Memory", "The Last Supper", "American Gothic"),
@@ -634,6 +641,11 @@ def build_category(store: RawStore, cid: str, now_year: int) -> dict:
         if item["sitelinks"] < cfg["poolMin"]:
             continue
         tag = item["label"]
+        documented = cfg.get("documented", {}).get(item["qid"])
+        if documented:
+            short = tag if len(tag) <= 40 else tag[:40].rstrip() + "…"
+            add_exclusion(exclusions, f"Documented exception: {documented}", f"{item['qid']} ({short!r})")
+            continue
         problem = name_problem(tag, year_category=True)
         if problem:
             add_exclusion(exclusions, problem, tag)
@@ -938,7 +950,8 @@ SOURCE_NOTES = {
                         "{lo}–{hi}. Retrieved {day}.",
     "books-year": "First published — Wikidata P577 (earliest exact year) via QLever; literary works, novels "
                   "and written works with ≥ {poolMin} sitelinks; author (P50) required. Religious texts, "
-                  "encyclopedias, periodicals, manga, comics and book series excluded; names with a 4-digit "
+                  "encyclopedias, periodicals, manga, comics, book series and treaties, declarations or other legal "
+                  "texts excluded; names with a 4-digit "
                   "number or parentheses excluded; {lo}–{hi}. Retrieved {day}.",
     "albums-year": "Release year — Wikidata P577 (earliest exact year) via QLever; studio albums and albums "
                    "with ≥ {poolMin} sitelinks; performer (P175) required. Compilation, live, soundtrack, "
@@ -949,7 +962,8 @@ SOURCE_NOTES = {
     "paintings-year": "Year created — Wikidata P571 (inception, exact year) via QLever; paintings, "
                       "frescos and murals (P31 = Q3305213 / Q134194 / Q219423) with ≥ {poolMin} sitelinks; artist (P170) required. Paintings whose "
                       "P571 values differ by more than 2 years, generic or shared titles, names in "
-                      "parentheses excluded; {lo}–{hi}. Retrieved {day}.",
+                      "parentheses and documented exceptions (Q311243: vandalized English label) excluded; "
+                      "{lo}–{hi}. Retrieved {day}.",
 }
 
 

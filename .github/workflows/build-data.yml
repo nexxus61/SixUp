@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       group:
-        description: "Data group to build"
+        description: "Data group to build, or audit (read-only pool audit + data/manifest.json)"
         required: true
         type: choice
         default: group1
@@ -16,6 +16,7 @@ on:
           - group4a
           - group4b
           - group5a
+          - audit
 
 permissions:
   contents: write
@@ -50,13 +51,21 @@ jobs:
             group4a) script="scripts/fetch_group4a_world.py" ;;
             group4b) script="scripts/fetch_group4b_places_music.py" ;;
             group5a) script="scripts/fetch_group5a_economy_tech.py" ;;
+            audit) script="scripts/validate_data_pool.py" ;;
             *) echo "::error::Unknown group: $GROUP"; exit 1 ;;
           esac
           if [ ! -f "$script" ]; then
             echo "::error::Script not found: $script"; exit 1
           fi
           echo "script=$script" >> "$GITHUB_OUTPUT"
-          echo "report=data/reports/${GROUP}-report.md" >> "$GITHUB_OUTPUT"
+          if [ "$GROUP" = "audit" ]; then
+            # Read-only audit of data/categories: only the audit report and the manifest change.
+            echo "report=data/reports/pool-audit-report.md" >> "$GITHUB_OUTPUT"
+            echo "files=data/reports/pool-audit-report.md data/manifest.json" >> "$GITHUB_OUTPUT"
+          else
+            echo "report=data/reports/${GROUP}-report.md" >> "$GITHUB_OUTPUT"
+            echo "files=data/categories/*.json data/reports/*.md" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Build and verify data
         env:
@@ -64,6 +73,8 @@ jobs:
           REPORT: ${{ steps.resolve.outputs.report }}
         run: |
           # Remove the previous report so a failed run never shows stale results.
+          # A non-zero exit (audit: any FAIL or schema difference) fails the job, and the
+          # commit step below is then skipped.
           rm -f "$REPORT"
           python -u "$SCRIPT"
 
@@ -80,12 +91,20 @@ jobs:
           fi
 
       - name: Commit and push generated data
+        env:
+          FILES: ${{ steps.resolve.outputs.files }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898728+github-actions[bot]@users.noreply.github.com"
 
           shopt -s nullglob
-          files=(data/categories/*.json data/reports/*.md)
+          read -r -a patterns <<< "$FILES"
+          files=()
+          for pattern in "${patterns[@]}"; do
+            for f in $pattern; do
+              [ -f "$f" ] && files+=("$f")
+            done
+          done
           if [ ${#files[@]} -eq 0 ]; then
             echo "No generated files found; nothing to commit."
             exit 0
