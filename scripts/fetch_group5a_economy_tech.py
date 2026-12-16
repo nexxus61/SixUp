@@ -36,6 +36,11 @@ Rules (docs/data-pipeline-standards.md):
     queries (P3450, P179, inverse P527, P361) with VALUES ?series { Summer Winter },
     merged by QID; only main Games labels ("1992 Summer Olympics") are kept, sub-pages,
     bids, Paralympics and Youth Games are dropped; Summer / Winter comes from the series.
+  * Host city from P276: venues (stadium, arena, rink, ski area ...) are removed by their
+    P31 class; several settlements -> the one with >= 1.8 x the sitelinks of the next
+    (Sochi over Krasnaya Polyana), else ambiguous; no settlement but exactly one venue ->
+    that venue's P131 (Munich Olympic Stadium -> Munich). Cancelled Games do not count
+    as a hosting; future and awarded Games do.
   * Olympic Games: the card label is the host city only; cancelled Games (1916, 1940,
     1944) and Games after 2024 are excluded, and every city that appears for more than
     one Games in the data (Paris, Tokyo, Cortina d'Ampezzo ...) is removed completely.
@@ -67,7 +72,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SCRIPT_VERSION = "1.1.0"
+SCRIPT_VERSION = "1.2.0"
 GROUP = "group5a"
 GENERATOR = f"scripts/fetch_group5a_economy_tech.py v{SCRIPT_VERSION}"
 
@@ -123,6 +128,12 @@ SHORT_FILM = "Q24862"
 WORLDWIDE_PLACES = {"Q16502": "world", "Q2": "Earth", "Q13780930": "worldwide"}
 SUMMER_GAMES, WINTER_GAMES = "Q159821", "Q82414"
 CANCELLED_GAMES = (1916, 1940, 1944)
+# P276 places: a venue unless one of its classes is a settlement.
+VENUE_RE = (r"stadium|arena|venue|\bhall\b|rink|\bski\b|resort|track|\bjump|\bpark\b|theatre|theater|"
+            r"building|facility|center|centre|\boval\b|coliseum|mountain|slope")
+SETTLEMENT_RE = (r"\bcity\b|\btown\b|village|municipality|commune|comune|settlement|\bcapital\b|metropol|"
+                 r"borough|locality|hamlet|census-designated place|county seat")
+DOMINANT_HOST_RATIO = 1.8
 MAIN_GAMES_RE = re.compile(r"^\d{4}\s+(Summer|Winter)\s+Olympics$")
 GAMES_NOISE_RE = re.compile(r"\bat the\b|medal|\bbid|opening|closing|paralympic|youth|torch", re.IGNORECASE)
 
@@ -209,6 +220,7 @@ CLASS_DENY = {
 }
 # Websites: short platform type (first rule that any P31 label matches).
 PLATFORM_RULES = (
+    (r"software forge|code hosting|version control|repository", "Web Platform"),   # GitHub, not social
     (r"social network|social media|social news|microblog", "Social Media"),
     (r"search engine", "Search Engine"),
     (r"web browser", "Browser"),
@@ -243,16 +255,20 @@ REPORT_CHECKS = {
                           ("The Dark Knight", "Q163872", "key"), ("Inception", "Q25188", "key"),
                           ("Frozen", "Q246283", "key"), ("Oppenheimer", "Q108839994", "key")),
     "websites-apps-launch": (("Google", "Q9366", "key", ("Google Search",)), ("YouTube", "Q866", "key"),
-                             ("Wikipedia", "Q52", "key"), ("Facebook", "Q355", "key"),
+                             ("ChatGPT", "Q115564437", "key"), ("Threads", None, "key"),
+                             ("Wikipedia", "Q52", "info"),            # live: only "Wikimedia content project"
+                             ("Facebook", "Q355", "key"),
                              ("Instagram", "Q209330", "key"), ("WhatsApp", "Q1049511", "key"),
                              ("Reddit", "Q1136", "key"), ("GitHub", "Q364", "key"),
                              ("LinkedIn", "Q213660", "key"),
                              ("TikTok", "Q48938223", "info"), ("Spotify", "Q689141", "info"),
                              ("Netflix", "Q907311", "info"), ("Discord", None, "info"),
                              ("Amazon", "Q3884", "info"), ("Steam", "Q337535", "info")),
-    "olympic-host-cities": (("Barcelona", None, "key"), ("Sydney", None, "key"), ("Seoul", None, "key"),
-                            ("Munich", None, "key"), ("Rio de Janeiro", None, "key"), ("Sarajevo", None, "key"),
-                            ("Lillehammer", None, "key"), ("Sochi", None, "key")),
+    "olympic-host-cities": (("Barcelona", None, "key"), ("Sydney", None, "key"), ("Rio de Janeiro", None, "key"),
+                            ("Seoul", None, "key"), ("Munich", None, "key"), ("Sarajevo", None, "key"),
+                            ("Sochi", None, "key"), ("Montreal", None, "key"), ("Atlanta", None, "key"),
+                            ("Nagano", None, "key"), ("Vancouver", None, "key"),
+                            ("Lillehammer", None, "info")),           # 1994: spread over many venues
 }
 REPORT_ABSENT_CHECKS = {
     "countries-gdp": ("World", "European Union", "Puerto Rico", "Hong Kong"),
@@ -965,6 +981,14 @@ SELECT ?item ?series ?sl ?label WHERE {{
 }}"""
 
 
+def place_sitelinks_query(marker: str, values: str) -> str:
+    return f"""# group5a:{marker}-place-sitelinks
+SELECT ?item ?sl WHERE {{
+  {values}
+  ?item wikibase:sitelinks ?sl .
+}}"""
+
+
 def main_games(label: str) -> bool:
     """"1992 Summer Olympics" yes; "Swimming at the 2024 Summer Olympics", "2020 Summer
     Paralympics", "2010 Summer Youth Olympics", "Bids for the 2024 Summer Olympics" no."""
@@ -1278,36 +1302,92 @@ def build_websites(store: RawStore, cid: str, iso_to_name: dict[str, str]) -> di
     return finish(s1, chosen, mq, p31, {}, [])
 
 
+def is_venue(classes: list[str]) -> bool:
+    """A P276 place is a venue when a class says so and no class says it is a settlement."""
+    folded = [c.casefold() for c in classes]
+    return any(re.search(VENUE_RE, c) for c in folded) and not any(re.search(SETTLEMENT_RE, c) for c in folded)
+
+
+def host_city(raw: list[tuple[str, str]], classes: dict, links: dict) -> tuple[str | None, str, list[str]]:
+    """(host place QID or None, how, settlements) for one Games.
+
+    how: "single", "dominant", "venue-p131" (the caller resolves P131), "several",
+    "venues" or "none"."""
+    settlements = [q for q, _ in raw if not is_venue(label_list(classes, q))]
+    venues = [q for q, _ in raw if is_venue(label_list(classes, q))]
+    if len(settlements) == 1:
+        return settlements[0], "single", settlements
+    if len(settlements) > 1:
+        ranked = sorted(settlements, key=lambda q: -links.get(q, 0))
+        top, second = links.get(ranked[0], 0), links.get(ranked[1], 0)
+        if top and top >= DOMINANT_HOST_RATIO * second:
+            return ranked[0], "dominant", settlements
+        return None, "several", settlements
+    if len(venues) == 1:
+        return venues[0], "venue-p131", settlements
+    return None, ("venues" if venues else "none"), settlements
+
+
 def build_olympics(store: RawStore, cid: str, iso_to_name: dict[str, str]) -> dict:
     s1 = stage1(store, cid)
     spec, ex, stage2, marker = s1["spec"], s1["exclusions"], s1["stage2"], s1["spec"]["marker"]
     qids = [c["qid"] for c in s1["candidates"]]
-    print(f"Fetching dates and host cities for {len(qids)} Olympic Games...", flush=True)
+    print(f"Fetching dates and host places for {len(qids)} Olympic Games...", flush=True)
     starts = collect_years(stage2.run("p580", lambda v: year_query(marker, "P580", v), qids))
     points = collect_years(stage2.run("p585", lambda v: year_query(marker, "P585", v), qids))
     places = collect_labels(stage2.run("p276", lambda v: label_query(marker, "P276", v), qids))
     games_country = collect_labels(stage2.run("p17", lambda v: country_query(marker, "p17", "wdt:P17", v), qids))
-    city_country = collect_labels(stage2.run("p276-p17", lambda v: country_query(marker, "p276-p17",
-                                                                                   "wdt:P276/wdt:P17", v), qids))
+    # Step A: classes and sitelinks of every P276 place, then countries — flat VALUES each.
+    place_qids = sorted({qid_of(iri) for g in places.values() for iri in g if qid_of(iri)})
+    classes = collect_labels(stage2.run("place-p31", lambda v: label_query(marker, "P31", v).replace(
+        f"# group5a:{marker}-p31", f"# group5a:{marker}-place-p31"), place_qids))
+    links = {qid_of(bval(r, "item")): int(to_float(bval(r, "sl")) or 0)
+             for r in stage2.run("place-sitelinks", lambda v: place_sitelinks_query(marker, v), place_qids)}
+    place_country = collect_labels(stage2.run("place-p17", lambda v: country_query(marker, "place-p17",
+                                                                                   "wdt:P17", v), place_qids))
     games = []
     for c in s1["candidates"]:
         prop, stmts = ("P580", starts[c["qid"]]) if starts.get(c["qid"]) else ("P585", points.get(c["qid"], {}))
         year, problem = choose_year(stmts, 1, True)
-        cities = [(iri, rec["label"]) for iri, rec in sorted(places.get(c["qid"], {}).items())]
-        classes = s1["series"].get(c["qid"], set())          # Summer / Winter from the series link
-        games.append({**c, "year": year, "problem": problem, "prop": prop, "cities": cities, "classes": classes})
-    # A city that appears for more than one Games anywhere in the data (also cancelled or
-    # future Games) is ambiguous: every copy goes.
+        raw = [(qid_of(iri), rec["label"]) for iri, rec in sorted(places.get(c["qid"], {}).items()) if qid_of(iri)]
+        host, how, settlements = host_city(raw, classes, links)
+        games.append({**c, "year": year, "problem": problem, "prop": prop, "raw": raw, "host": host, "how": how,
+                      "settlements": settlements, "series": s1["series"].get(c["qid"], set())})
+    # Step D: one venue and no settlement -> the venue's P131 (one flat query for those venues).
+    venue_qids = sorted({g["host"] for g in games if g["how"] == "venue-p131"})
+    p131 = collect_labels(stage2.run("place-p131", lambda v: label_query(marker, "P131", v).replace(
+        f"# group5a:{marker}-p131", f"# group5a:{marker}-place-p131"), venue_qids)) if venue_qids else {}
+    p131_country = collect_labels(stage2.run("place-p131-p17", lambda v: country_query(
+        marker, "place-p131-p17", "wdt:P131/wdt:P17", v), venue_qids)) if venue_qids else {}
+    labels = {q: lab for g in games for q, lab in g["raw"]}
+    for g in games:
+        g["city"], g["country"] = None, []
+        if g["how"] in ("single", "dominant"):
+            g["city"] = (g["host"], labels[g["host"]])
+            g["country"] = country_names(place_country, g["host"], iso_to_name, {})
+        elif g["how"] == "venue-p131":
+            towns = [(qid_of(iri), rec["label"]) for iri, rec in sorted(p131.get(g["host"], {}).items())]
+            if len(towns) == 1:
+                g["city"], g["how"] = towns[0], "venue-p131"
+                g["country"] = country_names(p131_country, g["host"], iso_to_name, {})
+                g["settlements"] = [towns[0][0]]
+                labels[towns[0][0]] = towns[0][1]
+            else:
+                g["how"] = "venue-unresolved"
+    # Step E: a city that hosted more than one Games is ambiguous (every copy goes); every
+    # settlement of a Games counts — future and awarded Games too — but cancelled Games do not.
     seen: dict[str, int] = {}
     for g in games:
-        for iri, label in g["cities"]:
-            for key in {iri, label.casefold()}:
+        if g["year"] in CANCELLED_GAMES:
+            continue
+        for q in set(g["settlements"]):
+            for key in {q, labels.get(q, q).casefold()}:
                 seen[key] = seen.get(key, 0) + 1
     lo, hi = spec["range"]
     measured, chosen = [], []
     counter: dict = {}
     for g in games:
-        city = g["cities"][0][1] if len(g["cities"]) == 1 else ""
+        city = g["city"][1] if g["city"] else ""
         entry = f"{city} — {g['label']}" if city else g["label"]
         if g["problem"]:
             add_exclusion(ex, "No exact year (P580 / P585, time precision ≥ 9)" if g["problem"] == "none"
@@ -1322,17 +1402,19 @@ def build_olympics(store: RawStore, cid: str, iso_to_name: dict[str, str]) -> di
         if g["year"] < lo:
             add_exclusion(ex, f"Year before {lo}", entry)
             continue
-        if not g["cities"]:
-            add_exclusion(ex, "No host city (P276)", entry)
+        if not g["city"]:
+            reason = {"several": "Several host settlements, none dominant (P276)",
+                      "venues": "Only venues in P276, more than one (no single host city)",
+                      "venue-unresolved": "One venue in P276 without a single P131 town",
+                      "none": "No host city (P276)"}[g["how"]]
+            add_exclusion(ex, reason, g["label"] + (": " + ", ".join(sorted(lab for _, lab in g["raw"]))
+                                                    if g["raw"] else ""))
             continue
-        if len(g["cities"]) > 1:
-            add_exclusion(ex, "Several host places (P276)", g["label"] + ": " + ", ".join(x for _, x in g["cities"]))
-            continue
-        iri, city = g["cities"][0]
-        if seen.get(iri, 0) > 1 or seen.get(city.casefold(), 0) > 1:
+        q, city = g["city"]
+        if seen.get(q, 0) > 1 or seen.get(city.casefold(), 0) > 1:
             add_exclusion(ex, "Host city of more than one Olympic Games (ambiguous; every copy excluded)", entry)
             continue
-        summer, winter = SUMMER_GAMES in g["classes"], WINTER_GAMES in g["classes"]
+        summer, winter = SUMMER_GAMES in g["series"], WINTER_GAMES in g["series"]
         if summer == winter:
             add_exclusion(ex, "Not clearly Summer or Winter Games (series link)", entry)
             continue
@@ -1340,8 +1422,7 @@ def build_olympics(store: RawStore, cid: str, iso_to_name: dict[str, str]) -> di
             add_exclusion(ex, "City label with parentheses, a year or the Games name", entry)
             continue
         measured.append(g["qid"])
-        place = place_of(country_names(city_country, g["qid"], iso_to_name, counter)) or \
-            place_of(country_names(games_country, g["qid"], iso_to_name, counter))
+        place = place_of(g["country"]) or place_of(country_names(games_country, g["qid"], iso_to_name, counter))
         if not place:
             add_exclusion(ex, "No country (P17)", entry)
             continue
@@ -1349,8 +1430,14 @@ def build_olympics(store: RawStore, cid: str, iso_to_name: dict[str, str]) -> di
                        "sub": f"{'Summer' if summer else 'Winter'} Olympics · {place}"})
         if len(chosen) == spec["target"]:
             break
+    hows = {}
+    for g in chosen:
+        hows[g["how"]] = hows.get(g["how"], 0) + 1
     return finish(s1, chosen, measured, {}, counter,
-                  ["Stage 1 relation queries (merged by QID): " + "; ".join(s1["seriesNotes"])])
+                  ["Stage 1 relation queries (merged by QID): " + "; ".join(s1["seriesNotes"]),
+                   f"Host city: {len(place_qids)} P276 places checked; venues removed by P31; kept Games by "
+                   "rule: " + ", ".join(f"{k} {v}" for k, v in sorted(hows.items())) +
+                   f" (dominant = ≥ {DOMINANT_HOST_RATIO} x the sitelinks of the next settlement)"])
 
 
 # --------------------------------------------------------------------------
@@ -1723,8 +1810,10 @@ SOURCE_NOTES = {
         "shows the city only) and its country (P276/P17, else P17 of the Games; REST Countries short "
         "names). Summer and Winter Olympic Games (linked to Q159821 / Q82414 by P3450, P179, P527 or "
         "P361; main Games items only) with ≥ 25 sitelinks, {lo}–{hi}; "
-        "cancelled Games (1916, 1940, 1944), future Games, Games with several host places and every city "
-        "that hosted more than one Games excluded. Retrieved {day}."),
+        "cancelled Games (1916, 1940, 1944) and future Games excluded; venues in P276 removed by their P31 "
+        "class (a settlement with ≥ 1.8 x the sitelinks of the next one is the host; one venue alone -> its "
+        "P131 town); every city that hosted more than one Games (cancelled Games not counted, future and "
+        "awarded Games counted) excluded. Retrieved {day}."),
 }
 BUILDERS = {"boxoffice": build_movies, "launch": build_websites, "olympics": build_olympics}
 

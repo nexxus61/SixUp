@@ -82,7 +82,7 @@ def hq(text: str) -> str:
 # --------------------------------------------------------------------------
 def build_fixtures() -> dict:
     rnd = random.Random(5)
-    fx: dict = {"rest": [], "wb": {GDP: [], PCAP: []}, "movies": {}, "websites": {}, "olympics": {},
+    fx: dict = {"rest": [], "wb": {GDP: [], PCAP: []}, "movies": {}, "websites": {}, "olympics": {}, "places": {},
                 "directors": {}, "subclasses": {}}
 
     # -- REST Countries + World Bank ---------------------------------------------------
@@ -198,7 +198,10 @@ def build_fixtures() -> dict:
     site("Q209330", "Instagram", 396, 2010, p31=("social networking service", "mobile app"), cls="Q3220391")
     site("Q1049511", "WhatsApp", 395, 2009, p31=("instant messaging client", "mobile app"), cls="Q9910010")
     site("Q1136", "Reddit", 394, 2005, p31=("social news website", "website"))
-    site("Q364", "GitHub", 393, 2008, p31=("software forge", "website"), cls="Q9910006")
+    site("Q364", "GitHub", 393, 2008, p31=("software forge", "social networking service", "website"),
+         cls="Q9910006")                                   # live: tagged Social Media before the fix
+    site("Q115564437", "ChatGPT", 369, 2022, p31=("chatbot", "web application"))
+    site("Q9500126", "Threads", 368, 2023, p31=("social networking service", "mobile app"), cls="Q3220391")
     site("Q213660", "LinkedIn", 392, 2003, p31=("social networking service",), cls="Q3220391")
     site("Q48938223", "TikTok", 391, 2016, p31=("video sharing platform", "mobile app"), cls="Q620615")
     site("Q689141", "Spotify", 390, None, p577=(2008,), p31=("online streaming service",), cls="Q9910001")
@@ -230,18 +233,33 @@ def build_fixtures() -> dict:
         site(f"Q{9600000 + i}", f"Site {code(i)}", 299 - i, rnd.randint(1995, 2022), p31=kinds[i % 7])
 
     # -- Olympic Games -----------------------------------------------------------------
-    def games(year, kind, cities, *, country=None, city_country=None, sl=None, label=None, rel=None):
+    def place(name, classes=("city",), sl=150, country=None, p131=None):
+        qid = f"Q{8700000 + zlib.crc32(name.encode()) % 90000}"
+        fx["places"][qid] = {"label": name, "classes": list(classes), "sl": sl,
+                             "country": [country] if country else [], "p131": p131}
+        return qid, name
+
+    host_sl = {"Sochi": 150, "Krasnaya Polyana": 40, "Turin": 180, "Sestriere": 60, "Vancouver": 200,
+               "Whistler": 90, "Melbourne": 200, "Stockholm": 190}
+    host_cls = {"Krasnaya Polyana": ("urban-type settlement",), "Sestriere": ("comune",),
+                "Whistler": ("resort municipality",)}              # a settlement despite "resort"
+    city_cty = {"Helsinki": ("Finland", "FIN"), "Garmisch-Partenkirchen": ("Germany", "DEU")}   # cancelled 1940
+
+    def games(year, kind, cities, *, country=None, city_country=None, sl=None, label=None, rel=None, venues=()):
         qid = f"Q{8800000 + year * 2 + (kind == 'Winter')}"
         cls = SUMMER if kind == "Summer" else WINTER
         # Summer Games via P3450, Winter Games via P179, some also via P361 (merged by QID);
         # nothing via P527, so that relation query comes back empty.
         rel = rel if rel is not None else (("P3450",) if kind == "Summer" else ("P179",)) + \
             (("P361",) if year % 12 == 0 else ())
+        p276 = [place(n, host_cls.get(n, ("city",)), host_sl.get(n, 150), city_cty.get(n, city_country))
+                for n in cities]
+        p276 += [place(n, vcls, 30, city_country, p131) for n, vcls, p131 in venues]
         fx["olympics"][qid] = {
             "labels": [(label or f"{year} {kind} Olympics", "en")], "sl": sl or (200 - (2024 - year) // 2),
             "P580": [(year, 11, NORMAL)], "P585": [], "cls": cls, "rel": list(rel),
             "P31": [("Q1656682", "event")],
-            "P276": [(f"Q{8700000 + zlib.crc32(c.encode()) % 90000}", c) for c in cities],
+            "P276": p276,
             "countries": [country] if country else [], "cityCountries": [city_country] if city_country else []}
 
     def c(name, iso):
@@ -252,29 +270,39 @@ def build_fixtures() -> dict:
     summer = [(1896, ["Athens"], c("Greece", "GRC")), (1900, ["Paris"], fra), (1904, ["St. Louis"], usa),
               (1908, ["London"], uk), (1912, ["Stockholm"], c("Sweden", "SWE")), (1916, ["Berlin"], ger),
               (1920, ["Antwerp"], c("Belgium", "BEL")), (1924, ["Paris"], fra), (1928, ["Amsterdam"], c("Netherlands", "NLD")),
-              (1932, ["Los Angeles"], usa), (1936, ["Berlin"], ger), (1940, ["Tokyo"], jpn), (1944, ["London"], uk),
-              (1948, ["London"], uk), (1952, ["Helsinki"], c("Finland", "FIN")), (1956, ["Melbourne"], c("Australia", "AUS")),
+              (1932, ["Los Angeles"], usa), (1936, ["Berlin"], ger), (1940, ["Tokyo", "Helsinki"], jpn),
+              (1944, ["London"], uk),
+              (1948, ["London"], uk), (1952, ["Helsinki"], c("Finland", "FIN")), (1956, ["Melbourne", "Stockholm"], c("Australia", "AUS")),
               (1960, ["Rome"], ita), (1964, ["Tokyo"], jpn), (1968, ["Mexico City"], c("Mexico", "MEX")),
-              (1972, ["Munich"], ger), (1976, ["Montreal"], c("Canada", "CAN")), (1980, ["Moscow"], c("Russia", "RUS")),
+              (1972, [], ger), (1976, ["Montreal"], c("Canada", "CAN")), (1980, ["Moscow"], c("Russia", "RUS")),
               (1984, ["Los Angeles"], usa), (1988, ["Seoul"], c("South Korea", "KOR")), (1992, ["Barcelona"], c("Spain", "ESP")),
               (1996, ["Atlanta"], usa), (2000, ["Sydney"], c("Australia", "AUS")), (2004, ["Athens"], c("Greece", "GRC")),
               (2008, ["Beijing"], c("China", "CHN")), (2012, ["London"], uk), (2016, ["Rio de Janeiro"], c("Brazil", "BRA")),
               (2020, ["Tokyo"], jpn), (2024, ["Paris"], fra), (2028, ["Los Angeles"], usa)]
     winter = [(1924, ["Chamonix"], fra), (1928, ["St. Moritz"], c("Switzerland", "CHE")),
-              (1932, ["Lake Placid"], usa), (1936, ["Garmisch-Partenkirchen"], ger), (1940, ["Sapporo"], jpn),
+              (1932, ["Lake Placid"], usa), (1936, ["Garmisch-Partenkirchen"], ger),
+              (1940, ["Sapporo", "Garmisch-Partenkirchen"], jpn),
               (1944, ["Cortina d'Ampezzo"], ita), (1948, ["St. Moritz"], c("Switzerland", "CHE")),
               (1952, ["Oslo"], c("Norway", "NOR")), (1956, ["Cortina d'Ampezzo"], ita),
               (1960, ["Squaw Valley"], usa), (1964, ["Innsbruck"], c("Austria", "AUT")), (1968, ["Grenoble"], fra),
               (1972, ["Sapporo"], jpn), (1976, ["Innsbruck"], c("Austria", "AUT")), (1980, ["Lake Placid"], usa),
               (1984, ["Sarajevo"], c("Bosnia and Herzegovina", "BIH")), (1988, ["Calgary"], c("Canada", "CAN")),
-              (1992, ["Albertville"], fra), (1994, ["Lillehammer"], c("Norway", "NOR")), (1998, ["Nagano"], jpn),
-              (2002, ["Salt Lake City"], usa), (2006, ["Turin"], ita), (2010, ["Vancouver"], c("Canada", "CAN")),
-              (2014, ["Sochi"], c("Russia", "RUS")), (2018, ["PyeongChang"], c("South Korea", "KOR")),
-              (2022, ["Beijing"], c("China", "CHN")), (2026, ["Milan", "Cortina d'Ampezzo"], ita)]
+              (1992, ["Albertville"], fra), (1994, [], c("Norway", "NOR")), (1998, ["Nagano"], jpn),
+              (2002, ["Salt Lake City"], usa), (2006, ["Turin", "Sestriere"], ita),
+              (2010, ["Vancouver", "Whistler"], c("Canada", "CAN")),
+              (2014, ["Sochi", "Krasnaya Polyana"], c("Russia", "RUS")), (2018, ["PyeongChang"], c("South Korea", "KOR")),
+              (2022, ["Beijing"], c("China", "CHN")), (2026, ["Milan", "Cortina d'Ampezzo"], ita),
+              (2034, ["Salt Lake City"], usa)]
+    venues = {  # (name, P31 classes, P131 town)
+        (1972, "Summer"): [("Munich Olympic Stadium", ("stadium",), (("Q8799101", "Munich"), ("Germany", "DEU")))],
+        (2000, "Summer"): [("Stadium Australia", ("stadium",), None)],
+        (1994, "Winter"): [("Lysgårdsbakken", ("ski jumping hill",), None), ("Håkons Hall", ("indoor arena",), None),
+                           ("Hamar Olympic Hall", ("speed skating oval",), None)],
+    }
     for year, cities, country_ in summer:
-        games(year, "Summer", cities, city_country=country_, country=country_)
+        games(year, "Summer", cities, city_country=country_, country=country_, venues=venues.get((year, "Summer"), ()))
     for year, cities, country_ in winter:
-        games(year, "Winter", cities, city_country=country_,
+        games(year, "Winter", cities, city_country=country_, venues=venues.get((year, "Winter"), ()),
               country=("Yugoslavia", "") if year == 1984 else country_)          # games P17: historical
     games(1992, "Summer", ["Barcelona"], city_country=("Spain", "ESP"), country=("Spain", "ESP"),
           rel=("P361",))                                                         # only via P361
@@ -378,6 +406,22 @@ class FakeNetwork:
         if tag == "p576":
             return 200, self._sparql([{"item": iri(q), "end": v("2019-01-01T00:00:00Z")}
                                       for q in values if data[q].get("ended")])
+        if tag.startswith("place-"):            # olympics: the P276 places (and P131 towns of venues)
+            places = self.fx["places"]
+            if tag == "place-p31":
+                rows = [{"item": iri(q), "val": iri(hq(t)), "valLabel": lv(t)} for q in values for t in places[q]["classes"]]
+            elif tag == "place-sitelinks":
+                rows = [{"item": iri(q), "sl": v(places[q]["sl"])} for q in values]
+            elif tag == "place-p131":
+                rows = [{"item": iri(q), "val": iri(places[q]["p131"][0][0]), "valLabel": lv(places[q]["p131"][0][1])}
+                        for q in values if places[q]["p131"]]
+            else:                                # place-p17 / place-p131-p17
+                rows = []
+                for q in values:
+                    src = places[q]["country"] if tag == "place-p17" else (
+                        [places[q]["p131"][1]] if places[q]["p131"] else [])
+                    rows += [{"item": iri(q), "val": iri(hq(n)), "valLabel": lv(n), "iso": v(i)} for n, i in src]
+            return 200, self._sparql(rows)
         if tag in ("p31", "p276"):
             rows = [{"item": iri(q), "val": iri(qid), "valLabel": lv(text)}
                     for q in values for qid, text in data[q][tag.upper()]]
@@ -638,7 +682,10 @@ class Group5AOfflineTests(unittest.TestCase):
         self.assertIn("Stage 0: 5 subclass(es) added (online streaming service Q9910001, online shop Q9910003, "
                       "online encyclopedia Q9910005, software forge Q9910006, instant messaging client Q9910010); "
                       "3 not used", report)
-        self.assertItem(cid, "GitHub", 2008, "2008", "Web Platform")              # software forge subclass
+        self.assertItem(cid, "GitHub", 2008, "2008", "Web Platform")              # software forge, not social
+        self.assertItem(cid, "Facebook", 2004, "2004", "Social Media")
+        self.assertItem(cid, "ChatGPT", 2022, "2022", "Web Platform")
+        self.assertItem(cid, "Threads", 2023, "2023", "Social Media")
         self.assertIn("| Wikipedia | PASS | Wikipedia — Web Platform — 2001 |", report)
         self.assertItem(cid, "Reddit", 2005, "2005", "Social Media")              # social news: not a newspaper
         self.assertIn("| Discord | PASS |", report)
@@ -647,38 +694,97 @@ class Group5AOfflineTests(unittest.TestCase):
         _, report = self.ok_run()
         cid = "olympic-host-cities"
         data = self.category(cid)
-        self.assertEqual(data["itemCount"], 31)
+        self.assertEqual(data["itemCount"], 29)
         self.assertItem(cid, "Barcelona", 1992, "1992", "Summer Olympics · Spain")   # only via P361
-        self.assertItem(cid, "Lillehammer", 1994, "1994", "Winter Olympics · Norway")
         self.assertItem(cid, "Sarajevo", 1984, "1984", "Winter Olympics · Bosnia and Herzegovina")  # city country
-        self.assertItem(cid, "Munich", 1972, "1972", "Summer Olympics · Germany")
-        self.assertItem(cid, "Sochi", 2014, "2014", "Winter Olympics · Russia")
+        self.assertItem(cid, "Seoul", 1988, "1988", "Summer Olympics · South Korea")
         for it in data["items"]:                                         # the card never names the Games
             self.assertNotIn("Olympic", it["label"])
             self.assertIsNone(re.search(r"\d", it["label"]), it["label"])
             self.assertRegex(it["sourceRef"], r"^Wikidata Q\d+ P580$")
         repeated = {"Paris", "London", "Tokyo", "Los Angeles", "Athens", "Beijing", "St. Moritz", "Lake Placid",
-                    "Innsbruck", "Cortina d'Ampezzo", "Berlin", "Sapporo", "Milan"}
+                    "Innsbruck", "Cortina d'Ampezzo", "Salt Lake City", "Stockholm", "Milan"}
         self.assertFalse(repeated & self.labels(cid))
-        self.assertIn("Cancelled Games (1916, 1940, 1944): 5 — London — 1944 Summer Olympics, Cortina d'Ampezzo "
-                      "— 1944 Winter Olympics, Tokyo — 1940 Summer Olympics, Sapporo — 1940 Winter Olympics, "
-                      "Berlin — 1916 Summer Olympics", report)
-        self.assertIn("Future Games (after 2024): 2 — Los Angeles — 2028 Summer Olympics, 2026 Winter Olympics",
-                      report)
+        self.assertIn("Future Games (after 2024): 3 — Salt Lake City — 2034 Winter Olympics, Los Angeles — 2028 "
+                      "Summer Olympics, 2026 Winter Olympics", report)
         dup = re.search(r"Host city of more than one Olympic Games \(ambiguous; every copy excluded\): (\d+) — "
                         r"([^\n]*)", report)
-        for entry in ("Paris — 1900 Summer Olympics", "Paris — 2024 Summer Olympics", "Tokyo — 1964 Summer Olympics",
-                      "Tokyo — 2020 Summer Olympics", "Cortina d'Ampezzo — 1956 Winter Olympics",
-                      "Berlin — 1936 Summer Olympics", "Sapporo — 1972 Winter Olympics"):
+        for entry in ("Paris — 1900 Summer Olympics", "Tokyo — 1964 Summer Olympics", "Cortina d'Ampezzo — 1956 "
+                      "Winter Olympics", "Salt Lake City — 2002 Winter Olympics", "Stockholm — 1912 Summer Olympics"):
             self.assertIn(entry, dup.group(2))
         self.assertIn("| Paris | PASS — not in pool |", report)
         self.assertIn("Not a main Games item (sub-page, results, bid, Paralympics or Youth Games): 6 — "
                       "Swimming at the 2024 Summer Olympics, Turkey at the 1992 Summer Olympics, 2024 Summer "
                       "Olympics medal table, Bids for the 2024 Summer Olympics, 2020 Summer Paralympics, 2010 "
                       "Summer Youth Olympics", report)
-        self.assertNotIn("Swimming", "".join(self.labels(cid)))
         winter = [it for it in data["items"] if it["sub"].startswith("Winter")]
         self.assertTrue(winter and all(self.fixtures["olympics"][it["id"]]["cls"] == WINTER for it in winter))
+
+    def test_venues_are_removed_and_dominant_host_wins(self):
+        fake, report = self.ok_run()
+        cid = "olympic-host-cities"
+        self.assertItem(cid, "Sydney", 2000, "2000", "Summer Olympics · Australia")      # + Stadium Australia
+        self.assertItem(cid, "Sochi", 2014, "2014", "Winter Olympics · Russia")          # 150 vs 40 sitelinks
+        self.assertItem(cid, "Turin", 2006, "2006", "Winter Olympics · Italy")           # 180 vs 60
+        self.assertItem(cid, "Vancouver", 2010, "2010", "Winter Olympics · Canada")      # 200 vs 90 (resort town)
+        self.assertNotIn("Krasnaya Polyana", self.labels(cid))
+        self.assertNotIn("Melbourne", self.labels(cid))                                  # 200 vs 190: not dominant
+        self.assertIn("Several host settlements, none dominant (P276): 1 — 1956 Summer Olympics: Melbourne, "
+                      "Stockholm", report)
+        self.assertNotIn("Lillehammer", self.labels(cid))                                # three venues, no town
+        self.assertIn("Only venues in P276, more than one (no single host city): 1 — 1994 Winter Olympics: ", report)
+        self.assertIn("| Lillehammer | INFO | not in pool", report)
+        places = [c for c in fake.calls if c.get("marker") == "olympics" and c.get("tag", "").startswith("place-")]
+        self.assertEqual(sorted({c["tag"] for c in places}),
+                         ["place-p131", "place-p131-p17", "place-p17", "place-p31", "place-sitelinks"])
+        for c in places:
+            self.assertNotIn("UNION", c["query"])
+            self.assertIn("VALUES ?item", c["query"])
+            self.assertLessEqual(len(c["values"]), 120)
+        sitelinks = next(c for c in places if c["tag"] == "place-sitelinks")["query"]
+        self.assertIn("?item wikibase:sitelinks ?sl .", sitelinks)
+        self.assertRegex(report, r"Host city: \d+ P276 places checked; venues removed by P31; kept Games by rule: "
+                                 r"dominant 3, single \d+, venue-p131 1")
+
+    def test_single_venue_falls_back_to_its_p131_town(self):
+        fake, report = self.ok_run()
+        self.assertItem("olympic-host-cities", "Munich", 1972, "1972", "Summer Olympics · Germany")
+        p131 = [c for c in fake.calls if c.get("tag") == "place-p131"]
+        self.assertEqual(len(p131), 1)
+        stadium = next(q for q, e in self.fixtures["places"].items() if e["label"] == "Munich Olympic Stadium")
+        self.assertEqual(p131[0]["values"], [stadium])                    # only the single-venue Games ask
+        self.assertIn("?item wdt:P131 ?val .", p131[0]["query"])
+
+    def test_cancelled_games_do_not_count_as_a_hosting(self):
+        _, report = self.ok_run()
+        cid = "olympic-host-cities"
+        self.assertItem(cid, "Berlin", 1936, "1936", "Summer Olympics · Germany")        # 1916 cancelled
+        self.assertItem(cid, "Helsinki", 1952, "1952", "Summer Olympics · Finland")      # 1940 cancelled
+        self.assertItem(cid, "Sapporo", 1972, "1972", "Winter Olympics · Japan")         # 1940 cancelled
+        self.assertItem(cid, "Garmisch-Partenkirchen", 1936, "1936", "Winter Olympics · Germany")
+        self.assertIn("Cancelled Games (1916, 1940, 1944): 5 — London — 1944 Summer Olympics, Cortina d'Ampezzo "
+                      "— 1944 Winter Olympics, 1940 Summer Olympics, 1940 Winter Olympics, Berlin — 1916 Summer "
+                      "Olympics", report)
+        self.assertNotIn("Berlin — 1936", report)
+
+    def test_helpers_for_host_places(self):
+        g5 = self.g5
+        self.assertTrue(g5.is_venue(["stadium"]))
+        self.assertTrue(g5.is_venue(["ski jumping hill"]))
+        self.assertFalse(g5.is_venue(["city"]))
+        self.assertFalse(g5.is_venue(["resort municipality"]))           # a settlement class wins
+        self.assertFalse(g5.is_venue([]))
+        classes = {"Q1": {"a": {"label": "city"}}, "Q2": {"b": {"label": "urban-type settlement"}},
+                   "Q3": {"c": {"label": "stadium"}}, "Q4": {"d": {"label": "indoor arena"}}}
+        self.assertEqual(g5.host_city([("Q1", "Sochi"), ("Q2", "Krasnaya Polyana")], classes, {"Q1": 150, "Q2": 40}),
+                         ("Q1", "dominant", ["Q1", "Q2"]))
+        self.assertEqual(g5.host_city([("Q1", "A"), ("Q2", "B")], classes, {"Q1": 150, "Q2": 90})[1], "several")
+        self.assertEqual(g5.host_city([("Q1", "A"), ("Q3", "S")], classes, {})[:2], ("Q1", "single"))
+        self.assertEqual(g5.host_city([("Q3", "S")], classes, {})[:2], ("Q3", "venue-p131"))
+        self.assertEqual(g5.host_city([("Q3", "S"), ("Q4", "H")], classes, {})[:2], (None, "venues"))
+        self.assertEqual(g5.host_city([], classes, {})[:2], (None, "none"))
+        self.assertEqual(g5.platform_of(["software forge", "social networking service"]), "Web Platform")
+        self.assertEqual(g5.platform_of(["social networking service"]), "Social Media")
 
     def test_all_four_relation_queries_empty_fails(self):
         for e in self.fixtures["olympics"].values():
@@ -687,13 +793,6 @@ class Group5AOfflineTests(unittest.TestCase):
         self.assertEqual(exit_code, 1)
         self.assertEqual(self.category_files(), [])
         self.assertIn("all four relation queries (P3450, P179, P527, P361) returned 0 rows", report)
-
-    def test_games_with_several_host_places_are_excluded(self):
-        self.fixtures["olympics"]["Q8803912"]["P276"].append(("Q8799999", "Stockholm Equestrian"))   # 1956 Summer
-        self.fixtures["olympics"]["Q8803912"]["sl"] = 999
-        _, report = self.ok_run()
-        self.assertNotIn("Melbourne", self.labels("olympic-host-cities"))
-        self.assertIn("Several host places (P276): 1 — 1956 Summer Olympics: Melbourne, Stockholm Equestrian", report)
 
     # -- Failures and traces -----------------------------------------------------------
     def test_missing_key_items_are_traced(self):
