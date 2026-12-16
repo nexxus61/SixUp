@@ -18,90 +18,90 @@
     {
       "name": "QLever Wikidata SPARQL: company index (QID, sitelinks, label) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:40:48Z",
-      "sha256": "e3c585d528d87d4f8d53c8de9008ea39967797cf6c7dcd5d1d6e38c67f70483a",
-      "bytes": 287369
+      "retrievedAt": "2026-12-16T07:01:36Z",
+      "sha256": "7fc2c346bf3b7bf5b1e0130d7c5747ace9870d813460cd9379030cfc31d066e8",
+      "bytes": 287368
     },
     {
       "name": "QLever Wikidata SPARQL: company P571 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:40:49Z",
-      "sha256": "adf7ae173ffdb35de959bb9cb247aba28739f65e5fac40dd3c6a564a7a5ce879",
+      "retrievedAt": "2026-12-16T07:01:37Z",
+      "sha256": "6e5684f78f7c133a65026f3801b981e5d1bb848933d260ef4e09db250e376895",
       "bytes": 67403
     },
     {
       "name": "QLever Wikidata SPARQL: company P571 (batch 2, 80 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:40:50Z",
-      "sha256": "55a31e67a55affa7b301b58de4317353c9a89092addabb638ea11bd2b6dd5f5c",
-      "bytes": 42962
+      "retrievedAt": "2026-12-16T07:01:37Z",
+      "sha256": "53b23ce2a11c9c7be4c76ec180868dad6992e178d49fed9408dc4dad9f59d2eb",
+      "bytes": 42961
     },
     {
       "name": "QLever Wikidata SPARQL: company P576 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:40:50Z",
-      "sha256": "0044f51783f6ad576d0a6eac3cdf80733cad8be3f88cdaf88be462e8ec8557e9",
-      "bytes": 672
+      "retrievedAt": "2026-12-16T07:01:38Z",
+      "sha256": "0e27d7d1d0f1f304030f12d7221f51fe4754d18c7001f58ca57fdef1793da01f",
+      "bytes": 671
     },
     {
       "name": "QLever Wikidata SPARQL: company P576 (batch 2, 57 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:40:51Z",
-      "sha256": "1c85d515f6b7f7530de26e1548e4ff87e3334e8c3846c356469081268e4f4ed3",
-      "bytes": 489
+      "retrievedAt": "2026-12-16T07:01:38Z",
+      "sha256": "72b6471da436ae15894717911d5f13d316b47007db02fbe94674e5011f4500f4",
+      "bytes": 488
     },
     {
       "name": "QLever Wikidata SPARQL: company P31 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:40:51Z",
-      "sha256": "3041ccbfce0d930f97ece0f7e023d608aacb0efd0032416be0c21f2d70cebd9f",
+      "retrievedAt": "2026-12-16T07:01:39Z",
+      "sha256": "91992fa1d2fb1f3ded8276a74cd9c5914b75ad612e3fb76ac1b5077905d8e1eb",
       "bytes": 95197
     },
     {
       "name": "QLever Wikidata SPARQL: company P31 (batch 2, 57 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:40:52Z",
-      "sha256": "3307c9778b9d94eb69607cd52627155514f9d37de4a536b4dd4f5d6fced6abaf",
+      "retrievedAt": "2026-12-16T07:01:39Z",
+      "sha256": "93f481bcbe88dc3a6003947f6ebbe7f392215ee5915a198a406e879c6c826c35",
       "bytes": 38913
     },
     {
       "name": "QLever Wikidata SPARQL: company P452 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:40:53Z",
-      "sha256": "dd0b996fd217a882e8662ff4c70dd88b0f763e7ff96ef48942163264334a67bd",
+      "retrievedAt": "2026-12-16T07:01:40Z",
+      "sha256": "aae368ffc30f41811f58adbe9d974d636217e32aff4c23d9d01816ec69a317d1",
       "bytes": 52676
     },
     {
       "name": "QLever Wikidata SPARQL: company P452 (batch 2, 57 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:40:54Z",
-      "sha256": "f1c0a4ddb8f236dd3be3fae29c42b061c4cf0bc8e9940af0960b54f76b53d416",
-      "bytes": 21652
+      "retrievedAt": "2026-12-16T07:01:41Z",
+      "sha256": "dbe0947b15a8a4a9ca4df54271971098e36cdaa0b0d5110e77d91e2bb61a6180",
+      "bytes": 21651
     },
     {
       "name": "QLever Wikidata SPARQL: company P17 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:40:54Z",
-      "sha256": "e39f449c9cda53f7da264e6111ead26c7504475ffc1fc7f9a68827bf13f29d58",
+      "retrievedAt": "2026-12-16T07:01:42Z",
+      "sha256": "d801c8965fabf4d01e7e15e774f4f6fe16a20c6c7c99828cbfb556d9a304de58",
       "bytes": 30621
     },
     {
       "name": "QLever Wikidata SPARQL: company P17 (batch 2, 57 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:40:55Z",
-      "sha256": "b2abd87cbe84b6bba68c0a24f0bb3ac75b308388c2650272c498fbfa418241ba",
+      "retrievedAt": "2026-12-16T07:01:42Z",
+      "sha256": "fa61b8472fc1d8fcfc3037dac3d4967df81553a7b383e42e45846d7a1cbf6230",
       "bytes": 14832
     },
     {
       "name": "REST Countries v3.1 source file (official GitLab repository)",
       "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
-      "retrievedAt": "2026-12-16T06:40:47Z",
+      "retrievedAt": "2026-12-16T07:01:34Z",
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "bytes": 1475287
     }
   ],
-  "generatedAt": "2026-12-16T06:40:47Z",
-  "generator": "scripts/fetch_group4a_world.py v1.2.0",
+  "generatedAt": "2026-12-16T07:01:34Z",
+  "generator": "scripts/fetch_group4a_world.py v1.2.1",
   "itemCount": 120,
   "items": [
     {

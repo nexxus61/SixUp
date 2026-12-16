@@ -18,167 +18,167 @@
     {
       "name": "QLever Wikidata SPARQL: person index (QID, sitelinks, label) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:32Z",
-      "sha256": "155d95157244fce65ca5c6b2d64465182cfe88204181d6da9844fdbf1c53dfab",
+      "retrievedAt": "2026-12-16T07:02:15Z",
+      "sha256": "17fe9c6e2187680ea47983711d21f0b926f81043e5f79ee4337e6c5cf8178dd2",
       "bytes": 445636
     },
     {
       "name": "QLever Wikidata SPARQL: person P569 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:32Z",
-      "sha256": "2aab2f52c783658d4ecc31aa62a97047c8d9376106a969b1bd1b880787ea176d",
-      "bytes": 83344
+      "retrievedAt": "2026-12-16T07:02:16Z",
+      "sha256": "885e0e0e7aa924bbfa57bfbdb6f85110db9ab8943fc80e2e21ed06b3c27d6716",
+      "bytes": 83343
     },
     {
       "name": "QLever Wikidata SPARQL: person P569 (batch 2, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:33Z",
-      "sha256": "f5bd02d6a7b425254da112fd7f10b0530497abf26ad41c0c9f3c9bcb6f72810e",
+      "retrievedAt": "2026-12-16T07:02:18Z",
+      "sha256": "58b082fce258b5ae2a0332e3eb48d05e0020c68db6fa561be63a96b740ce1ea4",
       "bytes": 69927
     },
     {
       "name": "QLever Wikidata SPARQL: person P569 (batch 3, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:34Z",
-      "sha256": "b4f3b6a916feea924a23e90bcc3cddb875008b7c88fc720d8ee5f95dd0349c61",
-      "bytes": 80396
+      "retrievedAt": "2026-12-16T07:02:18Z",
+      "sha256": "08940d0d6e9dfafc4b89ddbee657b1b1783c9f80899a82d22eb94be6d09b2571",
+      "bytes": 80395
     },
     {
       "name": "QLever Wikidata SPARQL: person STATEMENTS (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:35Z",
-      "sha256": "f2a36ff6b45d9c63001ac81cf43251a1824f09c0bfd682b6e2f70ecca2032b9f",
-      "bytes": 19566
+      "retrievedAt": "2026-12-16T07:02:19Z",
+      "sha256": "1754b07a8e23fd41885a53cf99ec8fef3a1fc3ca33f9407ea54fcb4fda1da77f",
+      "bytes": 19565
     },
     {
       "name": "QLever Wikidata SPARQL: person STATEMENTS (batch 2, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:35Z",
-      "sha256": "96b40ac42a54d00dfa634f0c21b2d0bec73559ee68d74ae8b371e1f641a7f942",
+      "retrievedAt": "2026-12-16T07:02:19Z",
+      "sha256": "605d6fa5098f26c103ede77deda9137ae14fedab17b8b5e3f81668cab2f9e640",
       "bytes": 19610
     },
     {
       "name": "QLever Wikidata SPARQL: person STATEMENTS (batch 3, 63 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:36Z",
-      "sha256": "59a573d10eb6daa54b0250f657549a4dcc8a038e8dc81919301e123dde00542e",
+      "retrievedAt": "2026-12-16T07:02:20Z",
+      "sha256": "174d569d54b1f431a4b0637d248f9451cce533d9df299571aca0f0288da66fae",
       "bytes": 10370
     },
     {
       "name": "QLever Wikidata SPARQL: person P31 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:36Z",
-      "sha256": "5d398fb0edaec949edcc5f62700d6806679986a4543afec0cc682b438f79807c",
+      "retrievedAt": "2026-12-16T07:02:20Z",
+      "sha256": "01747961114d6e012fe3c40646a4b8ecb6d93eff4f8f51ab2e854e35f9de4c9f",
       "bytes": 23894
     },
     {
       "name": "QLever Wikidata SPARQL: person P31 (batch 2, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:36Z",
-      "sha256": "798dfcfb9ae92765b2273953e8a57876ee5ba496af245c70a3b429ff1461d9d4",
+      "retrievedAt": "2026-12-16T07:02:21Z",
+      "sha256": "84b51d6bac48e809a8b20a1d25417dd682a746c2db4644ab3fbdfbe8c066e343",
       "bytes": 23941
     },
     {
       "name": "QLever Wikidata SPARQL: person P31 (batch 3, 63 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:37Z",
-      "sha256": "65a37fd1c165389f8d8112e06d1619515e88aff1af309735f80691c4ac7e1fe4",
-      "bytes": 12650
+      "retrievedAt": "2026-12-16T07:02:21Z",
+      "sha256": "7b5a12db962666b9f68c46fc679f25ad8ede8ea741bb405437aa35e51195206d",
+      "bytes": 12649
     },
     {
       "name": "QLever Wikidata SPARQL: person P106 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:38Z",
-      "sha256": "8a37521de3ae23dc878581e826a8f5339a7a2e123ae40667a4ea7126fe79d7f1",
-      "bytes": 241641
+      "retrievedAt": "2026-12-16T07:02:22Z",
+      "sha256": "2da26df2402760dc2cecb87fcc03b2b8150c4987f597464c3685b140e12956c9",
+      "bytes": 241640
     },
     {
       "name": "QLever Wikidata SPARQL: person P106 (batch 2, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:39Z",
-      "sha256": "23b56be26125b8ea7de5ba24182358b364f5ba13517a3d993a88be10643d84a5",
-      "bytes": 192631
+      "retrievedAt": "2026-12-16T07:02:23Z",
+      "sha256": "bded895146d4a9628c3392c2a85dad9ea078841e6bccdd89fec353915b19cbed",
+      "bytes": 192630
     },
     {
       "name": "QLever Wikidata SPARQL: person P106 (batch 3, 63 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:39Z",
-      "sha256": "6fa7f802fc78ecec1f0a6156018c8a8f254a3fada432e8e6eb0554dd8553b9e6",
+      "retrievedAt": "2026-12-16T07:02:24Z",
+      "sha256": "f4e498ee0d8d01d0ac1129d9adb1f889279223d53cbca2a8e25436c139983641",
       "bytes": 96692
     },
     {
       "name": "QLever Wikidata SPARQL: person P39 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:40Z",
-      "sha256": "ae2c3b786b3be6401dda6432db02501d8136fc5dd4663deefdc0cdbe60620773",
+      "retrievedAt": "2026-12-16T07:02:24Z",
+      "sha256": "d0cbcbe4efc5c6d3f3afe19e3bc1745e7cf12406266651180f46e77720579702",
       "bytes": 75269
     },
     {
       "name": "QLever Wikidata SPARQL: person P39 (batch 2, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:41Z",
-      "sha256": "37e57af8a4500bf1f1ebda931780c4d051e4e8c8a197c3c5d2df76303e03e58c",
-      "bytes": 56081
+      "retrievedAt": "2026-12-16T07:02:25Z",
+      "sha256": "bb6c9a946842978af6cda6d999dcac67adf63de7abe54cc23d8325af5804ea36",
+      "bytes": 56080
     },
     {
       "name": "QLever Wikidata SPARQL: person P39 (batch 3, 63 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:42Z",
-      "sha256": "6f4c8333ea892dba4cdcdec3ac05c9cca01ab60d82d78a78e71735aedc6935af",
+      "retrievedAt": "2026-12-16T07:02:26Z",
+      "sha256": "bc13e523e420c1a0490ff46876c65aff5157fc307a2772ec50be2c6044857e68",
       "bytes": 34983
     },
     {
       "name": "QLever Wikidata SPARQL: person P27 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:42Z",
-      "sha256": "ad4405bb5711c6e9021a112fe2786c6854041fcbf74f973eb46ed1400d13456d",
-      "bytes": 47517
+      "retrievedAt": "2026-12-16T07:02:26Z",
+      "sha256": "394ea23e31eb94832b26eeea7a1b9974a39364076c489d6c0a616536123f7c8d",
+      "bytes": 47516
     },
     {
       "name": "QLever Wikidata SPARQL: person P27 (batch 2, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:43Z",
-      "sha256": "c9d141451999b56dd467ddcfd93695372961acffdc66a85ed2795ec1b273957b",
+      "retrievedAt": "2026-12-16T07:02:27Z",
+      "sha256": "48abb8e91fb200a1febae3ccf8227cd948b4ad023c887330ac4f769bd3ee7924",
       "bytes": 44401
     },
     {
       "name": "QLever Wikidata SPARQL: person P27 (batch 3, 63 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:43Z",
-      "sha256": "9da3968b427301c2665d9c792c227811c328a5a96ab831e3adc68b2356345be6",
+      "retrievedAt": "2026-12-16T07:02:27Z",
+      "sha256": "c2dadb70b447a0fd1303e3bbc92a9fd552de40f64bf491612745ef3bc77e5fe0",
       "bytes": 25351
     },
     {
       "name": "QLever Wikidata SPARQL: person P19-P17 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:44Z",
-      "sha256": "8a8e9bfcfa2b5482b11fc0d31cc4bcb8d46c5773121fffa8af5feb087b3e5ac1",
-      "bytes": 34702
+      "retrievedAt": "2026-12-16T07:02:28Z",
+      "sha256": "e33d768d02950a63170a58263ef3a1638b07524594b93491216936219efcec4a",
+      "bytes": 34701
     },
     {
       "name": "QLever Wikidata SPARQL: person P19-P17 (batch 2, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:44Z",
-      "sha256": "6a01ebe0c81d541496589f4892793023b6d7617a92eeec2040f2d4b0b2f3f318",
-      "bytes": 31716
+      "retrievedAt": "2026-12-16T07:02:28Z",
+      "sha256": "0d6160a557bfcab9f35d2df964305ba9866400419bc959a381443f4bae4b413b",
+      "bytes": 31715
     },
     {
       "name": "QLever Wikidata SPARQL: person P19-P17 (batch 3, 63 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:45Z",
-      "sha256": "fcedcb48f2076f1dbef8a1c52ea82a9c5c01f3af73b6aa60f93b2d94c7d1a850",
-      "bytes": 15700
+      "retrievedAt": "2026-12-16T07:02:29Z",
+      "sha256": "d3f86c682473d85d4eab82c69fbbd62e198e3ad7c804b31d2e9255680fccaffa",
+      "bytes": 15699
     },
     {
       "name": "REST Countries v3.1 source file (official GitLab repository)",
       "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
-      "retrievedAt": "2026-12-16T06:40:47Z",
+      "retrievedAt": "2026-12-16T07:01:34Z",
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "bytes": 1475287
     }
   ],
-  "generatedAt": "2026-12-16T06:40:47Z",
-  "generator": "scripts/fetch_group4a_world.py v1.2.0",
+  "generatedAt": "2026-12-16T07:01:34Z",
+  "generator": "scripts/fetch_group4a_world.py v1.2.1",
   "itemCount": 125,
   "items": [
     {
@@ -832,7 +832,7 @@
     {
       "id": "Q7085",
       "label": "Niels Bohr",
-      "sub": "Footballer · Denmark",
+      "sub": "Physicist · Denmark",
       "value": 1885,
       "display": "1885",
       "sourceRef": "Wikidata Q7085 P569"
@@ -968,7 +968,7 @@
     {
       "id": "Q34670",
       "label": "Albert Camus",
-      "sub": "Footballer · France",
+      "sub": "Philosopher · France",
       "value": 1913,
       "display": "1913",
       "sourceRef": "Wikidata Q34670 P569"

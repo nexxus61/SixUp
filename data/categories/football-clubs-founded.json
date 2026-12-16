@@ -18,90 +18,90 @@
     {
       "name": "QLever Wikidata SPARQL: football club index (QID, sitelinks, label) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:17Z",
-      "sha256": "2397a8f30e7486baa59f23aae82d3de589b437681169e74477090b845d61ef15",
+      "retrievedAt": "2026-12-16T07:01:58Z",
+      "sha256": "593f55775643a21d609fbeaa797b497558231a244d087ecf06b4d266399cf8e4",
       "bytes": 187241
     },
     {
       "name": "QLever Wikidata SPARQL: football club P571 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:17Z",
-      "sha256": "ed142f24025c820e508fd2aa33e5ee9bbfb394615b3ed6bde269f6f3aefab53e",
+      "retrievedAt": "2026-12-16T07:01:59Z",
+      "sha256": "857d932e69639ae9b02450ad6f00d2dbac074b787564923dec1098611663a598",
       "bytes": 60493
     },
     {
       "name": "QLever Wikidata SPARQL: football club P571 (batch 2, 80 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:18Z",
-      "sha256": "3e1163c201a5a0f1c03319fef4c0dc3cb94be589dfc3814222bef499b0cf6d42",
+      "retrievedAt": "2026-12-16T07:02:00Z",
+      "sha256": "f7e3c0df1455058341f487b8b0d9617503ae76a22af7bd41476086f40171c9ae",
       "bytes": 37848
     },
     {
       "name": "QLever Wikidata SPARQL: football club P576 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:18Z",
-      "sha256": "b2f77ef989ed9aea3f481b684aba9c19b32cf5b630f53cfc6bd4bc3b33479bf5",
+      "retrievedAt": "2026-12-16T07:02:00Z",
+      "sha256": "bee49769fa35eec6a0eb9a8a1a59c49992b91286eb33bf7a4a1e62d3d750df58",
       "bytes": 122
     },
     {
       "name": "QLever Wikidata SPARQL: football club P576 (batch 2, 69 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:19Z",
-      "sha256": "1598c2af639bf361d559911af93a9dfd8532e6978248155cc1422a78aae8f01c",
+      "retrievedAt": "2026-12-16T07:02:01Z",
+      "sha256": "74798f289d427f4f97dad0713e0437feb6f519fdc59f0e15fd642ae6af138a53",
       "bytes": 122
     },
     {
       "name": "QLever Wikidata SPARQL: football club STATEMENTS (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:19Z",
-      "sha256": "9b71c1829140209a45c8183f9f5b10525d76d1ea06d8fe3bd7cd2e65fa9e62fa",
-      "bytes": 19632
+      "retrievedAt": "2026-12-16T07:02:01Z",
+      "sha256": "77daf73ee217dbf8a741d6d8b3c85f635127756209aac88a86f257e58970bb20",
+      "bytes": 19633
     },
     {
       "name": "QLever Wikidata SPARQL: football club STATEMENTS (batch 2, 69 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:20Z",
-      "sha256": "a6b7b36b56bffed0d2300fad08070266193c831353661541958d077417ec92d4",
-      "bytes": 11338
+      "retrievedAt": "2026-12-16T07:02:02Z",
+      "sha256": "13036f373a5dd9df554ee099cfdaab818584c6fa218aab0dff1914f59c54c990",
+      "bytes": 11339
     },
     {
       "name": "QLever Wikidata SPARQL: football club P31 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:20Z",
-      "sha256": "e401d5d727a3051a57342ed9704a474c15bd1d5dc617f852d3a87a0a2606e818",
-      "bytes": 36826
+      "retrievedAt": "2026-12-16T07:02:03Z",
+      "sha256": "dcec527b648e7fad0d563fa83f2acd3f4356a73e79120b1ff3ab93c9b3633153",
+      "bytes": 36827
     },
     {
       "name": "QLever Wikidata SPARQL: football club P31 (batch 2, 69 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:21Z",
-      "sha256": "df7d6be3b3f9c1be44d8dac6bb3d623ea1e3cc9ff93c08bba70889f850c8066d",
-      "bytes": 21372
+      "retrievedAt": "2026-12-16T07:02:04Z",
+      "sha256": "562a88575ab3b896b788ca50bc6f2eb564a9d10a15572adf3cb97620f9da12b1",
+      "bytes": 21373
     },
     {
       "name": "QLever Wikidata SPARQL: football club P17 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:21Z",
-      "sha256": "4298bb5883ff270abcaca0d9ebd588d79e03df49c3ee9851dd540732f6d1467f",
-      "bytes": 29236
+      "retrievedAt": "2026-12-16T07:02:05Z",
+      "sha256": "dfda94be2b4560d07b0ee2e09ffa7cf6e0eee07352b23ca9bbc78b649308ad0a",
+      "bytes": 29237
     },
     {
       "name": "QLever Wikidata SPARQL: football club P17 (batch 2, 69 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:22Z",
-      "sha256": "9a1bd2fd8aad7574c2c1a19e0c4858f303161c29714f17cf23dd05bb9fb82801",
-      "bytes": 16838
+      "retrievedAt": "2026-12-16T07:02:06Z",
+      "sha256": "3c1f4931374806e48425af53d5f7774e63afa869fe891871d66b66f7d50aab05",
+      "bytes": 16839
     },
     {
       "name": "REST Countries v3.1 source file (official GitLab repository)",
       "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
-      "retrievedAt": "2026-12-16T06:40:47Z",
+      "retrievedAt": "2026-12-16T07:01:34Z",
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "bytes": 1475287
     }
   ],
-  "generatedAt": "2026-12-16T06:40:47Z",
-  "generator": "scripts/fetch_group4a_world.py v1.2.0",
+  "generatedAt": "2026-12-16T07:01:34Z",
+  "generator": "scripts/fetch_group4a_world.py v1.2.1",
   "itemCount": 120,
   "items": [
     {

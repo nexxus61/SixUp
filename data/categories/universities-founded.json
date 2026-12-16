@@ -18,76 +18,76 @@
     {
       "name": "QLever Wikidata SPARQL: university index (QID, sitelinks, label) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:02Z",
-      "sha256": "91e691302cfaaf7046a80d076fcd97cef3d27272ef676c097be27f11eac50131",
-      "bytes": 122035
+      "retrievedAt": "2026-12-16T07:01:45Z",
+      "sha256": "9f084a597ee072835048bff0aa420dc2da060421f35a1315d916430928d852a8",
+      "bytes": 122034
     },
     {
       "name": "QLever Wikidata SPARQL: university P571 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:03Z",
-      "sha256": "f439adc5b848a07b5d43d465a00fc149b93d07098dc5e135fde1d11c17fecd22",
-      "bytes": 60235
+      "retrievedAt": "2026-12-16T07:01:46Z",
+      "sha256": "9f82b1fd4b098d6bac96d22ff2fb21ad154c470b883549526fb8a3ec0ca0d76f",
+      "bytes": 60234
     },
     {
       "name": "QLever Wikidata SPARQL: university P571 (batch 2, 80 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:04Z",
-      "sha256": "64093def45239afd80ce2c6b382c0844b17f71f831202b929e48909e7f69c9d8",
-      "bytes": 38393
+      "retrievedAt": "2026-12-16T07:01:46Z",
+      "sha256": "a59013ac05cbccb53d23a304a0a941697025e8b58b930adda92bfb55ec5a94ae",
+      "bytes": 38392
     },
     {
       "name": "QLever Wikidata SPARQL: university P576 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:05Z",
-      "sha256": "e9081e2a922c30b23f40e7377e1abc2fbe7121bbe0ac8f3413470a3920936b1f",
+      "retrievedAt": "2026-12-16T07:01:47Z",
+      "sha256": "1598c2af639bf361d559911af93a9dfd8532e6978248155cc1422a78aae8f01c",
       "bytes": 122
     },
     {
       "name": "QLever Wikidata SPARQL: university P576 (batch 2, 75 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:05Z",
-      "sha256": "f7672f551a143ac3d7dca57d7e6685594580fbc619ed7189c15392adfdf8f3ae",
-      "bytes": 306
+      "retrievedAt": "2026-12-16T07:01:47Z",
+      "sha256": "626764f9b40c3c01917195aad06224cc0ed4205ef99a496a7fa3aa6d7e5e2214",
+      "bytes": 305
     },
     {
       "name": "QLever Wikidata SPARQL: university P31 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:06Z",
-      "sha256": "bc707ae84b6ba5876c556334273183acfb42e89abe55aec06a800d4f08092d6e",
-      "bytes": 87438
+      "retrievedAt": "2026-12-16T07:01:48Z",
+      "sha256": "b29717438bdd2ba8e46dfb207eb16378b4400a6467338c84b69ab1597bea8a1b",
+      "bytes": 87437
     },
     {
       "name": "QLever Wikidata SPARQL: university P31 (batch 2, 75 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:06Z",
-      "sha256": "be2d3e563cc14f93b5cdf6dba65afda93b69f91dcf858e6eeb21df4f07f0a542",
+      "retrievedAt": "2026-12-16T07:01:48Z",
+      "sha256": "13697971b32342826b24a1df18b05122fae650e25d22c1db1bec883852f91fe3",
       "bytes": 45821
     },
     {
       "name": "QLever Wikidata SPARQL: university P17 (batch 1, 120 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:07Z",
-      "sha256": "48204312879aec63a27a84b520f0c0dd7a48177f17f0d348e1bd0ead96ccea04",
-      "bytes": 31556
+      "retrievedAt": "2026-12-16T07:01:49Z",
+      "sha256": "ced74c4e733368eaab9b34690a9aa353674c6aa1d19add9df4aa16ae25a626d9",
+      "bytes": 31555
     },
     {
       "name": "QLever Wikidata SPARQL: university P17 (batch 2, 75 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-16T06:41:08Z",
-      "sha256": "e7418986c6d42d4511f37371db655bf98b8f2f8c2de606ceb128303c009dfdd3",
+      "retrievedAt": "2026-12-16T07:01:50Z",
+      "sha256": "84748f69e0b59825699c26bd7fb9f868d731710ef028c353ec9be17a8ae502a8",
       "bytes": 18549
     },
     {
       "name": "REST Countries v3.1 source file (official GitLab repository)",
       "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
-      "retrievedAt": "2026-12-16T06:40:47Z",
+      "retrievedAt": "2026-12-16T07:01:34Z",
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "bytes": 1475287
     }
   ],
-  "generatedAt": "2026-12-16T06:40:47Z",
-  "generator": "scripts/fetch_group4a_world.py v1.2.0",
+  "generatedAt": "2026-12-16T07:01:34Z",
+  "generator": "scripts/fetch_group4a_world.py v1.2.1",
   "itemCount": 120,
   "items": [
     {

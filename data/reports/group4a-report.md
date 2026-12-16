@@ -1,8 +1,8 @@
 # SixUp — Group 4A (World: Companies, Universities, Football Clubs, People) Verification Report
 
 - Status: **PASSED**
-- Generated (UTC): 2026-12-16T06:40:47Z
-- Generator: scripts/fetch_group4a_world.py v1.2.0
+- Generated (UTC): 2026-12-16T07:01:34Z
+- Generator: scripts/fetch_group4a_world.py v1.2.1
 - Pool rule: no item is removed for small gaps or equal values; the game engine applies `drawRules` when drawing cards.
 - Years: only Wikidata time precision ≥ 9 (exact year).
 - QLever: light stage-1 index per category; stage 2 for the top ≤ 200 candidates only (people: 360), one flat VALUES query per property (≤ 120 QIDs, no UNION).
@@ -20,63 +20,63 @@
 
 | source | retrieved (UTC) | bytes | SHA-256 |
 |---|---|---|---|
-| REST Countries v3.1 source file (official GitLab repository) | 2026-12-16T06:40:47Z | 1,475,287 | `8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e` |
-| QLever Wikidata SPARQL: company index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T06:40:48Z | 287,369 | `e3c585d528d87d4f8d53c8de9008ea39967797cf6c7dcd5d1d6e38c67f70483a` |
-| QLever Wikidata SPARQL: company P571 (batch 1, 120 items) | 2026-12-16T06:40:49Z | 67,403 | `adf7ae173ffdb35de959bb9cb247aba28739f65e5fac40dd3c6a564a7a5ce879` |
-| QLever Wikidata SPARQL: company P571 (batch 2, 80 items) | 2026-12-16T06:40:50Z | 42,962 | `55a31e67a55affa7b301b58de4317353c9a89092addabb638ea11bd2b6dd5f5c` |
-| QLever Wikidata SPARQL: company P576 (batch 1, 120 items) | 2026-12-16T06:40:50Z | 672 | `0044f51783f6ad576d0a6eac3cdf80733cad8be3f88cdaf88be462e8ec8557e9` |
-| QLever Wikidata SPARQL: company P576 (batch 2, 57 items) | 2026-12-16T06:40:51Z | 489 | `1c85d515f6b7f7530de26e1548e4ff87e3334e8c3846c356469081268e4f4ed3` |
-| QLever Wikidata SPARQL: company P31 (batch 1, 120 items) | 2026-12-16T06:40:51Z | 95,197 | `3041ccbfce0d930f97ece0f7e023d608aacb0efd0032416be0c21f2d70cebd9f` |
-| QLever Wikidata SPARQL: company P31 (batch 2, 57 items) | 2026-12-16T06:40:52Z | 38,913 | `3307c9778b9d94eb69607cd52627155514f9d37de4a536b4dd4f5d6fced6abaf` |
-| QLever Wikidata SPARQL: company P452 (batch 1, 120 items) | 2026-12-16T06:40:53Z | 52,676 | `dd0b996fd217a882e8662ff4c70dd88b0f763e7ff96ef48942163264334a67bd` |
-| QLever Wikidata SPARQL: company P452 (batch 2, 57 items) | 2026-12-16T06:40:54Z | 21,652 | `f1c0a4ddb8f236dd3be3fae29c42b061c4cf0bc8e9940af0960b54f76b53d416` |
-| QLever Wikidata SPARQL: company P17 (batch 1, 120 items) | 2026-12-16T06:40:54Z | 30,621 | `e39f449c9cda53f7da264e6111ead26c7504475ffc1fc7f9a68827bf13f29d58` |
-| QLever Wikidata SPARQL: company P17 (batch 2, 57 items) | 2026-12-16T06:40:55Z | 14,832 | `b2abd87cbe84b6bba68c0a24f0bb3ac75b308388c2650272c498fbfa418241ba` |
-| QLever Wikidata SPARQL: missing key company trace (2 QIDs) | 2026-12-16T06:41:01Z | 2,344 | `fb8ddc8ca5c708bedc2a9cf41cf6cc260b4f8a7484e8519d969394cccd071128` |
-| QLever Wikidata SPARQL: university index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T06:41:02Z | 122,035 | `91e691302cfaaf7046a80d076fcd97cef3d27272ef676c097be27f11eac50131` |
-| QLever Wikidata SPARQL: university P571 (batch 1, 120 items) | 2026-12-16T06:41:03Z | 60,235 | `f439adc5b848a07b5d43d465a00fc149b93d07098dc5e135fde1d11c17fecd22` |
-| QLever Wikidata SPARQL: university P571 (batch 2, 80 items) | 2026-12-16T06:41:04Z | 38,393 | `64093def45239afd80ce2c6b382c0844b17f71f831202b929e48909e7f69c9d8` |
-| QLever Wikidata SPARQL: university P576 (batch 1, 120 items) | 2026-12-16T06:41:05Z | 122 | `e9081e2a922c30b23f40e7377e1abc2fbe7121bbe0ac8f3413470a3920936b1f` |
-| QLever Wikidata SPARQL: university P576 (batch 2, 75 items) | 2026-12-16T06:41:05Z | 306 | `f7672f551a143ac3d7dca57d7e6685594580fbc619ed7189c15392adfdf8f3ae` |
-| QLever Wikidata SPARQL: university P31 (batch 1, 120 items) | 2026-12-16T06:41:06Z | 87,438 | `bc707ae84b6ba5876c556334273183acfb42e89abe55aec06a800d4f08092d6e` |
-| QLever Wikidata SPARQL: university P31 (batch 2, 75 items) | 2026-12-16T06:41:06Z | 45,821 | `be2d3e563cc14f93b5cdf6dba65afda93b69f91dcf858e6eeb21df4f07f0a542` |
-| QLever Wikidata SPARQL: university P17 (batch 1, 120 items) | 2026-12-16T06:41:07Z | 31,556 | `48204312879aec63a27a84b520f0c0dd7a48177f17f0d348e1bd0ead96ccea04` |
-| QLever Wikidata SPARQL: university P17 (batch 2, 75 items) | 2026-12-16T06:41:08Z | 18,549 | `e7418986c6d42d4511f37371db655bf98b8f2f8c2de606ceb128303c009dfdd3` |
-| QLever Wikidata SPARQL: missing key university trace (1 QIDs) | 2026-12-16T06:41:16Z | 524 | `5be83afbb8f1a02440099edd295fc714d95b763064a7048c35696eacf1cca707` |
-| QLever Wikidata SPARQL: football club index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T06:41:17Z | 187,241 | `2397a8f30e7486baa59f23aae82d3de589b437681169e74477090b845d61ef15` |
-| QLever Wikidata SPARQL: football club P571 (batch 1, 120 items) | 2026-12-16T06:41:17Z | 60,493 | `ed142f24025c820e508fd2aa33e5ee9bbfb394615b3ed6bde269f6f3aefab53e` |
-| QLever Wikidata SPARQL: football club P571 (batch 2, 80 items) | 2026-12-16T06:41:18Z | 37,848 | `3e1163c201a5a0f1c03319fef4c0dc3cb94be589dfc3814222bef499b0cf6d42` |
-| QLever Wikidata SPARQL: football club P576 (batch 1, 120 items) | 2026-12-16T06:41:18Z | 122 | `b2f77ef989ed9aea3f481b684aba9c19b32cf5b630f53cfc6bd4bc3b33479bf5` |
-| QLever Wikidata SPARQL: football club P576 (batch 2, 69 items) | 2026-12-16T06:41:19Z | 122 | `1598c2af639bf361d559911af93a9dfd8532e6978248155cc1422a78aae8f01c` |
-| QLever Wikidata SPARQL: football club STATEMENTS (batch 1, 120 items) | 2026-12-16T06:41:19Z | 19,632 | `9b71c1829140209a45c8183f9f5b10525d76d1ea06d8fe3bd7cd2e65fa9e62fa` |
-| QLever Wikidata SPARQL: football club STATEMENTS (batch 2, 69 items) | 2026-12-16T06:41:20Z | 11,338 | `a6b7b36b56bffed0d2300fad08070266193c831353661541958d077417ec92d4` |
-| QLever Wikidata SPARQL: football club P31 (batch 1, 120 items) | 2026-12-16T06:41:20Z | 36,826 | `e401d5d727a3051a57342ed9704a474c15bd1d5dc617f852d3a87a0a2606e818` |
-| QLever Wikidata SPARQL: football club P31 (batch 2, 69 items) | 2026-12-16T06:41:21Z | 21,372 | `df7d6be3b3f9c1be44d8dac6bb3d623ea1e3cc9ff93c08bba70889f850c8066d` |
-| QLever Wikidata SPARQL: football club P17 (batch 1, 120 items) | 2026-12-16T06:41:21Z | 29,236 | `4298bb5883ff270abcaca0d9ebd588d79e03df49c3ee9851dd540732f6d1467f` |
-| QLever Wikidata SPARQL: football club P17 (batch 2, 69 items) | 2026-12-16T06:41:22Z | 16,838 | `9a1bd2fd8aad7574c2c1a19e0c4858f303161c29714f17cf23dd05bb9fb82801` |
-| QLever Wikidata SPARQL: missing key football club trace (1 QIDs) | 2026-12-16T06:41:30Z | 511 | `763487be7fa906ab52b14871991ec8a79d16884c548f4beea0d7663e0ea1a115` |
-| QLever Wikidata SPARQL: person index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T06:41:32Z | 445,636 | `155d95157244fce65ca5c6b2d64465182cfe88204181d6da9844fdbf1c53dfab` |
-| QLever Wikidata SPARQL: person P569 (batch 1, 120 items) | 2026-12-16T06:41:32Z | 83,344 | `2aab2f52c783658d4ecc31aa62a97047c8d9376106a969b1bd1b880787ea176d` |
-| QLever Wikidata SPARQL: person P569 (batch 2, 120 items) | 2026-12-16T06:41:33Z | 69,927 | `f5bd02d6a7b425254da112fd7f10b0530497abf26ad41c0c9f3c9bcb6f72810e` |
-| QLever Wikidata SPARQL: person P569 (batch 3, 120 items) | 2026-12-16T06:41:34Z | 80,396 | `b4f3b6a916feea924a23e90bcc3cddb875008b7c88fc720d8ee5f95dd0349c61` |
-| QLever Wikidata SPARQL: person STATEMENTS (batch 1, 120 items) | 2026-12-16T06:41:35Z | 19,566 | `f2a36ff6b45d9c63001ac81cf43251a1824f09c0bfd682b6e2f70ecca2032b9f` |
-| QLever Wikidata SPARQL: person STATEMENTS (batch 2, 120 items) | 2026-12-16T06:41:35Z | 19,610 | `96b40ac42a54d00dfa634f0c21b2d0bec73559ee68d74ae8b371e1f641a7f942` |
-| QLever Wikidata SPARQL: person STATEMENTS (batch 3, 63 items) | 2026-12-16T06:41:36Z | 10,370 | `59a573d10eb6daa54b0250f657549a4dcc8a038e8dc81919301e123dde00542e` |
-| QLever Wikidata SPARQL: person P31 (batch 1, 120 items) | 2026-12-16T06:41:36Z | 23,894 | `5d398fb0edaec949edcc5f62700d6806679986a4543afec0cc682b438f79807c` |
-| QLever Wikidata SPARQL: person P31 (batch 2, 120 items) | 2026-12-16T06:41:36Z | 23,941 | `798dfcfb9ae92765b2273953e8a57876ee5ba496af245c70a3b429ff1461d9d4` |
-| QLever Wikidata SPARQL: person P31 (batch 3, 63 items) | 2026-12-16T06:41:37Z | 12,650 | `65a37fd1c165389f8d8112e06d1619515e88aff1af309735f80691c4ac7e1fe4` |
-| QLever Wikidata SPARQL: person P106 (batch 1, 120 items) | 2026-12-16T06:41:38Z | 241,641 | `8a37521de3ae23dc878581e826a8f5339a7a2e123ae40667a4ea7126fe79d7f1` |
-| QLever Wikidata SPARQL: person P106 (batch 2, 120 items) | 2026-12-16T06:41:39Z | 192,631 | `23b56be26125b8ea7de5ba24182358b364f5ba13517a3d993a88be10643d84a5` |
-| QLever Wikidata SPARQL: person P106 (batch 3, 63 items) | 2026-12-16T06:41:39Z | 96,692 | `6fa7f802fc78ecec1f0a6156018c8a8f254a3fada432e8e6eb0554dd8553b9e6` |
-| QLever Wikidata SPARQL: person P39 (batch 1, 120 items) | 2026-12-16T06:41:40Z | 75,269 | `ae2c3b786b3be6401dda6432db02501d8136fc5dd4663deefdc0cdbe60620773` |
-| QLever Wikidata SPARQL: person P39 (batch 2, 120 items) | 2026-12-16T06:41:41Z | 56,081 | `37e57af8a4500bf1f1ebda931780c4d051e4e8c8a197c3c5d2df76303e03e58c` |
-| QLever Wikidata SPARQL: person P39 (batch 3, 63 items) | 2026-12-16T06:41:42Z | 34,983 | `6f4c8333ea892dba4cdcdec3ac05c9cca01ab60d82d78a78e71735aedc6935af` |
-| QLever Wikidata SPARQL: person P27 (batch 1, 120 items) | 2026-12-16T06:41:42Z | 47,517 | `ad4405bb5711c6e9021a112fe2786c6854041fcbf74f973eb46ed1400d13456d` |
-| QLever Wikidata SPARQL: person P27 (batch 2, 120 items) | 2026-12-16T06:41:43Z | 44,401 | `c9d141451999b56dd467ddcfd93695372961acffdc66a85ed2795ec1b273957b` |
-| QLever Wikidata SPARQL: person P27 (batch 3, 63 items) | 2026-12-16T06:41:43Z | 25,351 | `9da3968b427301c2665d9c792c227811c328a5a96ab831e3adc68b2356345be6` |
-| QLever Wikidata SPARQL: person P19-P17 (batch 1, 120 items) | 2026-12-16T06:41:44Z | 34,702 | `8a8e9bfcfa2b5482b11fc0d31cc4bcb8d46c5773121fffa8af5feb087b3e5ac1` |
-| QLever Wikidata SPARQL: person P19-P17 (batch 2, 120 items) | 2026-12-16T06:41:44Z | 31,716 | `6a01ebe0c81d541496589f4892793023b6d7617a92eeec2040f2d4b0b2f3f318` |
-| QLever Wikidata SPARQL: person P19-P17 (batch 3, 63 items) | 2026-12-16T06:41:45Z | 15,700 | `fcedcb48f2076f1dbef8a1c52ea82a9c5c01f3af73b6aa60f93b2d94c7d1a850` |
+| REST Countries v3.1 source file (official GitLab repository) | 2026-12-16T07:01:34Z | 1,475,287 | `8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e` |
+| QLever Wikidata SPARQL: company index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T07:01:36Z | 287,368 | `7fc2c346bf3b7bf5b1e0130d7c5747ace9870d813460cd9379030cfc31d066e8` |
+| QLever Wikidata SPARQL: company P571 (batch 1, 120 items) | 2026-12-16T07:01:37Z | 67,403 | `6e5684f78f7c133a65026f3801b981e5d1bb848933d260ef4e09db250e376895` |
+| QLever Wikidata SPARQL: company P571 (batch 2, 80 items) | 2026-12-16T07:01:37Z | 42,961 | `53b23ce2a11c9c7be4c76ec180868dad6992e178d49fed9408dc4dad9f59d2eb` |
+| QLever Wikidata SPARQL: company P576 (batch 1, 120 items) | 2026-12-16T07:01:38Z | 671 | `0e27d7d1d0f1f304030f12d7221f51fe4754d18c7001f58ca57fdef1793da01f` |
+| QLever Wikidata SPARQL: company P576 (batch 2, 57 items) | 2026-12-16T07:01:38Z | 488 | `72b6471da436ae15894717911d5f13d316b47007db02fbe94674e5011f4500f4` |
+| QLever Wikidata SPARQL: company P31 (batch 1, 120 items) | 2026-12-16T07:01:39Z | 95,197 | `91992fa1d2fb1f3ded8276a74cd9c5914b75ad612e3fb76ac1b5077905d8e1eb` |
+| QLever Wikidata SPARQL: company P31 (batch 2, 57 items) | 2026-12-16T07:01:39Z | 38,913 | `93f481bcbe88dc3a6003947f6ebbe7f392215ee5915a198a406e879c6c826c35` |
+| QLever Wikidata SPARQL: company P452 (batch 1, 120 items) | 2026-12-16T07:01:40Z | 52,676 | `aae368ffc30f41811f58adbe9d974d636217e32aff4c23d9d01816ec69a317d1` |
+| QLever Wikidata SPARQL: company P452 (batch 2, 57 items) | 2026-12-16T07:01:41Z | 21,651 | `dbe0947b15a8a4a9ca4df54271971098e36cdaa0b0d5110e77d91e2bb61a6180` |
+| QLever Wikidata SPARQL: company P17 (batch 1, 120 items) | 2026-12-16T07:01:42Z | 30,621 | `d801c8965fabf4d01e7e15e774f4f6fe16a20c6c7c99828cbfb556d9a304de58` |
+| QLever Wikidata SPARQL: company P17 (batch 2, 57 items) | 2026-12-16T07:01:42Z | 14,832 | `fa61b8472fc1d8fcfc3037dac3d4967df81553a7b383e42e45846d7a1cbf6230` |
+| QLever Wikidata SPARQL: missing key company trace (2 QIDs) | 2026-12-16T07:01:44Z | 2,344 | `c10ed6ae33653fdff248a5c9732e5f96187849562da12d35a6e29f7bcb75a17f` |
+| QLever Wikidata SPARQL: university index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T07:01:45Z | 122,034 | `9f084a597ee072835048bff0aa420dc2da060421f35a1315d916430928d852a8` |
+| QLever Wikidata SPARQL: university P571 (batch 1, 120 items) | 2026-12-16T07:01:46Z | 60,234 | `9f82b1fd4b098d6bac96d22ff2fb21ad154c470b883549526fb8a3ec0ca0d76f` |
+| QLever Wikidata SPARQL: university P571 (batch 2, 80 items) | 2026-12-16T07:01:46Z | 38,392 | `a59013ac05cbccb53d23a304a0a941697025e8b58b930adda92bfb55ec5a94ae` |
+| QLever Wikidata SPARQL: university P576 (batch 1, 120 items) | 2026-12-16T07:01:47Z | 122 | `1598c2af639bf361d559911af93a9dfd8532e6978248155cc1422a78aae8f01c` |
+| QLever Wikidata SPARQL: university P576 (batch 2, 75 items) | 2026-12-16T07:01:47Z | 305 | `626764f9b40c3c01917195aad06224cc0ed4205ef99a496a7fa3aa6d7e5e2214` |
+| QLever Wikidata SPARQL: university P31 (batch 1, 120 items) | 2026-12-16T07:01:48Z | 87,437 | `b29717438bdd2ba8e46dfb207eb16378b4400a6467338c84b69ab1597bea8a1b` |
+| QLever Wikidata SPARQL: university P31 (batch 2, 75 items) | 2026-12-16T07:01:48Z | 45,821 | `13697971b32342826b24a1df18b05122fae650e25d22c1db1bec883852f91fe3` |
+| QLever Wikidata SPARQL: university P17 (batch 1, 120 items) | 2026-12-16T07:01:49Z | 31,555 | `ced74c4e733368eaab9b34690a9aa353674c6aa1d19add9df4aa16ae25a626d9` |
+| QLever Wikidata SPARQL: university P17 (batch 2, 75 items) | 2026-12-16T07:01:50Z | 18,549 | `84748f69e0b59825699c26bd7fb9f868d731710ef028c353ec9be17a8ae502a8` |
+| QLever Wikidata SPARQL: missing key university trace (1 QIDs) | 2026-12-16T07:01:57Z | 524 | `e29f583546e8bfe3a53c7c2200178ac3aafe00b1585a0977fafc842591ca8d16` |
+| QLever Wikidata SPARQL: football club index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T07:01:58Z | 187,241 | `593f55775643a21d609fbeaa797b497558231a244d087ecf06b4d266399cf8e4` |
+| QLever Wikidata SPARQL: football club P571 (batch 1, 120 items) | 2026-12-16T07:01:59Z | 60,493 | `857d932e69639ae9b02450ad6f00d2dbac074b787564923dec1098611663a598` |
+| QLever Wikidata SPARQL: football club P571 (batch 2, 80 items) | 2026-12-16T07:02:00Z | 37,848 | `f7e3c0df1455058341f487b8b0d9617503ae76a22af7bd41476086f40171c9ae` |
+| QLever Wikidata SPARQL: football club P576 (batch 1, 120 items) | 2026-12-16T07:02:00Z | 122 | `bee49769fa35eec6a0eb9a8a1a59c49992b91286eb33bf7a4a1e62d3d750df58` |
+| QLever Wikidata SPARQL: football club P576 (batch 2, 69 items) | 2026-12-16T07:02:01Z | 122 | `74798f289d427f4f97dad0713e0437feb6f519fdc59f0e15fd642ae6af138a53` |
+| QLever Wikidata SPARQL: football club STATEMENTS (batch 1, 120 items) | 2026-12-16T07:02:01Z | 19,633 | `77daf73ee217dbf8a741d6d8b3c85f635127756209aac88a86f257e58970bb20` |
+| QLever Wikidata SPARQL: football club STATEMENTS (batch 2, 69 items) | 2026-12-16T07:02:02Z | 11,339 | `13036f373a5dd9df554ee099cfdaab818584c6fa218aab0dff1914f59c54c990` |
+| QLever Wikidata SPARQL: football club P31 (batch 1, 120 items) | 2026-12-16T07:02:03Z | 36,827 | `dcec527b648e7fad0d563fa83f2acd3f4356a73e79120b1ff3ab93c9b3633153` |
+| QLever Wikidata SPARQL: football club P31 (batch 2, 69 items) | 2026-12-16T07:02:04Z | 21,373 | `562a88575ab3b896b788ca50bc6f2eb564a9d10a15572adf3cb97620f9da12b1` |
+| QLever Wikidata SPARQL: football club P17 (batch 1, 120 items) | 2026-12-16T07:02:05Z | 29,237 | `dfda94be2b4560d07b0ee2e09ffa7cf6e0eee07352b23ca9bbc78b649308ad0a` |
+| QLever Wikidata SPARQL: football club P17 (batch 2, 69 items) | 2026-12-16T07:02:06Z | 16,839 | `3c1f4931374806e48425af53d5f7774e63afa869fe891871d66b66f7d50aab05` |
+| QLever Wikidata SPARQL: missing key football club trace (1 QIDs) | 2026-12-16T07:02:14Z | 511 | `f437f21b77a1097f045af717609908d1b2b5af7e9012f7009d630f57f62411ab` |
+| QLever Wikidata SPARQL: person index (QID, sitelinks, label) [direct wikibase:sitelinks] | 2026-12-16T07:02:15Z | 445,636 | `17fe9c6e2187680ea47983711d21f0b926f81043e5f79ee4337e6c5cf8178dd2` |
+| QLever Wikidata SPARQL: person P569 (batch 1, 120 items) | 2026-12-16T07:02:16Z | 83,343 | `885e0e0e7aa924bbfa57bfbdb6f85110db9ab8943fc80e2e21ed06b3c27d6716` |
+| QLever Wikidata SPARQL: person P569 (batch 2, 120 items) | 2026-12-16T07:02:18Z | 69,927 | `58b082fce258b5ae2a0332e3eb48d05e0020c68db6fa561be63a96b740ce1ea4` |
+| QLever Wikidata SPARQL: person P569 (batch 3, 120 items) | 2026-12-16T07:02:18Z | 80,395 | `08940d0d6e9dfafc4b89ddbee657b1b1783c9f80899a82d22eb94be6d09b2571` |
+| QLever Wikidata SPARQL: person STATEMENTS (batch 1, 120 items) | 2026-12-16T07:02:19Z | 19,565 | `1754b07a8e23fd41885a53cf99ec8fef3a1fc3ca33f9407ea54fcb4fda1da77f` |
+| QLever Wikidata SPARQL: person STATEMENTS (batch 2, 120 items) | 2026-12-16T07:02:19Z | 19,610 | `605d6fa5098f26c103ede77deda9137ae14fedab17b8b5e3f81668cab2f9e640` |
+| QLever Wikidata SPARQL: person STATEMENTS (batch 3, 63 items) | 2026-12-16T07:02:20Z | 10,370 | `174d569d54b1f431a4b0637d248f9451cce533d9df299571aca0f0288da66fae` |
+| QLever Wikidata SPARQL: person P31 (batch 1, 120 items) | 2026-12-16T07:02:20Z | 23,894 | `01747961114d6e012fe3c40646a4b8ecb6d93eff4f8f51ab2e854e35f9de4c9f` |
+| QLever Wikidata SPARQL: person P31 (batch 2, 120 items) | 2026-12-16T07:02:21Z | 23,941 | `84b51d6bac48e809a8b20a1d25417dd682a746c2db4644ab3fbdfbe8c066e343` |
+| QLever Wikidata SPARQL: person P31 (batch 3, 63 items) | 2026-12-16T07:02:21Z | 12,649 | `7b5a12db962666b9f68c46fc679f25ad8ede8ea741bb405437aa35e51195206d` |
+| QLever Wikidata SPARQL: person P106 (batch 1, 120 items) | 2026-12-16T07:02:22Z | 241,640 | `2da26df2402760dc2cecb87fcc03b2b8150c4987f597464c3685b140e12956c9` |
+| QLever Wikidata SPARQL: person P106 (batch 2, 120 items) | 2026-12-16T07:02:23Z | 192,630 | `bded895146d4a9628c3392c2a85dad9ea078841e6bccdd89fec353915b19cbed` |
+| QLever Wikidata SPARQL: person P106 (batch 3, 63 items) | 2026-12-16T07:02:24Z | 96,692 | `f4e498ee0d8d01d0ac1129d9adb1f889279223d53cbca2a8e25436c139983641` |
+| QLever Wikidata SPARQL: person P39 (batch 1, 120 items) | 2026-12-16T07:02:24Z | 75,269 | `d0cbcbe4efc5c6d3f3afe19e3bc1745e7cf12406266651180f46e77720579702` |
+| QLever Wikidata SPARQL: person P39 (batch 2, 120 items) | 2026-12-16T07:02:25Z | 56,080 | `bb6c9a946842978af6cda6d999dcac67adf63de7abe54cc23d8325af5804ea36` |
+| QLever Wikidata SPARQL: person P39 (batch 3, 63 items) | 2026-12-16T07:02:26Z | 34,983 | `bc13e523e420c1a0490ff46876c65aff5157fc307a2772ec50be2c6044857e68` |
+| QLever Wikidata SPARQL: person P27 (batch 1, 120 items) | 2026-12-16T07:02:26Z | 47,516 | `394ea23e31eb94832b26eeea7a1b9974a39364076c489d6c0a616536123f7c8d` |
+| QLever Wikidata SPARQL: person P27 (batch 2, 120 items) | 2026-12-16T07:02:27Z | 44,401 | `48abb8e91fb200a1febae3ccf8227cd948b4ad023c887330ac4f769bd3ee7924` |
+| QLever Wikidata SPARQL: person P27 (batch 3, 63 items) | 2026-12-16T07:02:27Z | 25,351 | `c2dadb70b447a0fd1303e3bbc92a9fd552de40f64bf491612745ef3bc77e5fe0` |
+| QLever Wikidata SPARQL: person P19-P17 (batch 1, 120 items) | 2026-12-16T07:02:28Z | 34,701 | `e33d768d02950a63170a58263ef3a1638b07524594b93491216936219efcec4a` |
+| QLever Wikidata SPARQL: person P19-P17 (batch 2, 120 items) | 2026-12-16T07:02:28Z | 31,715 | `0d6160a557bfcab9f35d2df964305ba9866400419bc959a381443f4bae4b413b` |
+| QLever Wikidata SPARQL: person P19-P17 (batch 3, 63 items) | 2026-12-16T07:02:29Z | 15,699 | `d3f86c682473d85d4eab82c69fbbd62e198e3ad7c804b31d2e9255680fccaffa` |
 
 ## SPARQL attempts (QLever)
 
@@ -465,7 +465,7 @@
 | Franz Kafka | Writer · Czechia | 1883 | Wikidata Q905 P569 |
 | Victor Hugo | Writer · France | 1802 | Wikidata Q535 P569 |
 | Gottfried Wilhelm Leibniz | Philosopher · Germany | 1646 | Wikidata Q9047 P569 |
-| Albert Camus | Footballer · France | 1913 | Wikidata Q34670 P569 |
+| Albert Camus | Philosopher · France | 1913 | Wikidata Q34670 P569 |
 | Friedrich Nietzsche | Philosopher · Germany | 1844 | Wikidata Q9358 P569 |
 
 **Excluded during verification (not draw-rule related)**
