@@ -41,7 +41,8 @@ These rules apply to every `scripts/fetch_groupN_*.py` script (group1–group5).
   `api.worldbank.org` (World Bank Open Data API) and `data.sec.gov` (official SEC EDGAR
   XBRL API).
 - SEC fair access: every `data.sec.gov` request sends a descriptive `User-Agent`
-  (`SixUpDataPipeline/1.0 (sixup-data@users.noreply.github.com)`).
+  (`SixUpProject contact@nexxus61.github.io`: plain "Name email" form, no parentheses or
+  version), and `Accept-Encoding: gzip, deflate` (answers unpacked with the standard library).
 - SEC fair access: wait at least 0.15 s between SEC requests (≤ 10 requests per second).
 - Raw downloads go to `data/raw/` (git-ignored); SHA-256 and retrieval time are
   written to the category JSON (`sources`) and the report.
