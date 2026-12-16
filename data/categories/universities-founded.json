@@ -1,0 +1,1054 @@
+{
+  "id": "universities-founded",
+  "group": "group4a",
+  "title": "World Universities: Year Founded",
+  "prompt": "Sort these universities by the year they were founded.",
+  "unit": "year",
+  "normalSort": "asc",
+  "directions": {
+    "asc": "Oldest → Newest",
+    "desc": "Newest → Oldest"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapAbs": 1
+  },
+  "sourceNote": "Founding year — Wikidata P571 (inception, exact year; preferred-rank years first, else all values within 2 years) via QLever; country P17 (REST Countries short names). Universities (P31 Q3918 / Q875538 / Q902104 / Q15936437 / Q23002054 / Q62078547) with ≥ 40 sitelinks, founded 1000–2020; closed universities (P576), faculties, departments, schools, pure research institutes and university systems, names with a year or parentheses and same-named rivals excluded. Retrieved 2026-12-16.",
+  "sources": [
+    {
+      "name": "QLever Wikidata SPARQL: university index (QID, sitelinks, label) [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:31Z",
+      "sha256": "cf582d5f26aca89f0421ff996c9bb14a4afdc2decb89cf3dbe329f2213331f71",
+      "bytes": 122034
+    },
+    {
+      "name": "QLever Wikidata SPARQL: university P571 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:32Z",
+      "sha256": "8ae7973a087733a858147dd238a969e3cb29d2d9a863d8b739cac67d4e2619ba",
+      "bytes": 60234
+    },
+    {
+      "name": "QLever Wikidata SPARQL: university P571 (batch 2, 80 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:32Z",
+      "sha256": "2fb7fd3d9fe557065ecb602840c8ff1c9d812b50a7fcf330982451794698a060",
+      "bytes": 38392
+    },
+    {
+      "name": "QLever Wikidata SPARQL: university P576 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:33Z",
+      "sha256": "f46e7838fccdd0ea6d317db03a384d93d751bfbbb94f3ef0ee9fe3b5ece85848",
+      "bytes": 122
+    },
+    {
+      "name": "QLever Wikidata SPARQL: university P576 (batch 2, 75 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:33Z",
+      "sha256": "371ffc5f76d56d3bfdc1a493a83fa3b2d348a3d542653a5cdfec874c36b1d806",
+      "bytes": 305
+    },
+    {
+      "name": "QLever Wikidata SPARQL: university P31 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:34Z",
+      "sha256": "e62b525ea79b0cb79e085d61d019cfd3576316cb0bb86ffbc7fe21b63fd1f5d1",
+      "bytes": 87437
+    },
+    {
+      "name": "QLever Wikidata SPARQL: university P31 (batch 2, 75 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:34Z",
+      "sha256": "db6a16b4e548e40e0ae4c17ac7660b1c940fc94895b7d20c5451f0d20b680933",
+      "bytes": 45821
+    },
+    {
+      "name": "QLever Wikidata SPARQL: university P17 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:35Z",
+      "sha256": "62d5cdcbe4dfeb260602734e1f81a4e08a1440ff2b2ba278a74505b6ec6caa2b",
+      "bytes": 31555
+    },
+    {
+      "name": "QLever Wikidata SPARQL: university P17 (batch 2, 75 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:35Z",
+      "sha256": "9b12a7b974118a939c9db78f0fe94a04190d74deac893656dd0824b7157b6266",
+      "bytes": 18549
+    },
+    {
+      "name": "REST Countries v3.1 source file (official GitLab repository)",
+      "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
+      "retrievedAt": "2026-12-16T06:05:23Z",
+      "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
+      "bytes": 1475287
+    }
+  ],
+  "generatedAt": "2026-12-16T06:05:23Z",
+  "generator": "scripts/fetch_group4a_world.py v1.1.0",
+  "itemCount": 120,
+  "items": [
+    {
+      "id": "Q131262",
+      "label": "University of Bologna",
+      "sub": "Italy",
+      "value": 1088,
+      "display": "1088",
+      "sourceRef": "Wikidata Q131262 P571"
+    },
+    {
+      "id": "Q34433",
+      "label": "University of Oxford",
+      "sub": "UK",
+      "value": 1096,
+      "display": "1096",
+      "sourceRef": "Wikidata Q34433 P571"
+    },
+    {
+      "id": "Q35794",
+      "label": "University of Cambridge",
+      "sub": "UK",
+      "value": 1209,
+      "display": "1209",
+      "sourceRef": "Wikidata Q35794 P571"
+    },
+    {
+      "id": "Q308963",
+      "label": "University of Salamanca",
+      "sub": "Spain",
+      "value": 1218,
+      "display": "1218",
+      "sourceRef": "Wikidata Q308963 P571"
+    },
+    {
+      "id": "Q193510",
+      "label": "University of Padua",
+      "sub": "Italy",
+      "value": 1222,
+      "display": "1222",
+      "sourceRef": "Wikidata Q193510 P571"
+    },
+    {
+      "id": "Q368643",
+      "label": "University of Coimbra",
+      "sub": "Portugal",
+      "value": 1290,
+      "display": "1290",
+      "sourceRef": "Wikidata Q368643 P571"
+    },
+    {
+      "id": "Q209344",
+      "label": "Sapienza University of Rome",
+      "sub": "Italy",
+      "value": 1303,
+      "display": "1303",
+      "sourceRef": "Wikidata Q209344 P571"
+    },
+    {
+      "id": "Q31519",
+      "label": "Charles University",
+      "sub": "Czechia",
+      "value": 1348,
+      "display": "1348",
+      "sourceRef": "Wikidata Q31519 P571"
+    },
+    {
+      "id": "Q189441",
+      "label": "Jagiellonian University",
+      "sub": "Poland",
+      "value": 1364,
+      "display": "1364",
+      "sourceRef": "Wikidata Q189441 P571"
+    },
+    {
+      "id": "Q165980",
+      "label": "University of Vienna",
+      "sub": "Austria",
+      "value": 1365,
+      "display": "1365",
+      "sourceRef": "Wikidata Q165980 P571"
+    },
+    {
+      "id": "Q151510",
+      "label": "Heidelberg University",
+      "sub": "Germany",
+      "value": 1386,
+      "display": "1386",
+      "sourceRef": "Wikidata Q151510 P571"
+    },
+    {
+      "id": "Q54096",
+      "label": "University of Cologne",
+      "sub": "Germany",
+      "value": 1388,
+      "display": "1388",
+      "sourceRef": "Wikidata Q54096 P571"
+    },
+    {
+      "id": "Q154804",
+      "label": "Leipzig University",
+      "sub": "Germany",
+      "value": 1409,
+      "display": "1409",
+      "sourceRef": "Wikidata Q154804 P571"
+    },
+    {
+      "id": "Q216273",
+      "label": "University of St Andrews",
+      "sub": "UK",
+      "value": 1413,
+      "display": "1413",
+      "sourceRef": "Wikidata Q216273 P571"
+    },
+    {
+      "id": "Q192775",
+      "label": "University of Glasgow",
+      "sub": "UK",
+      "value": 1451,
+      "display": "1451",
+      "sourceRef": "Wikidata Q192775 P571"
+    },
+    {
+      "id": "Q55044",
+      "label": "LMU Munich",
+      "sub": "Germany",
+      "value": 1472,
+      "display": "1472",
+      "sourceRef": "Wikidata Q55044 P571"
+    },
+    {
+      "id": "Q153978",
+      "label": "University of Tübingen",
+      "sub": "Germany",
+      "value": 1477,
+      "display": "1477",
+      "sourceRef": "Wikidata Q153978 P571"
+    },
+    {
+      "id": "Q185246",
+      "label": "Uppsala University",
+      "sub": "Sweden",
+      "value": 1477,
+      "display": "1477",
+      "sourceRef": "Wikidata Q185246 P571"
+    },
+    {
+      "id": "Q186285",
+      "label": "University of Copenhagen",
+      "sub": "Denmark",
+      "value": 1479,
+      "display": "1479",
+      "sourceRef": "Wikidata Q186285 P571"
+    },
+    {
+      "id": "Q503473",
+      "label": "University of Geneva",
+      "sub": "Switzerland",
+      "value": 1559,
+      "display": "1559",
+      "sourceRef": "Wikidata Q503473 P571"
+    },
+    {
+      "id": "Q156598",
+      "label": "Leiden University",
+      "sub": "Netherlands",
+      "value": 1575,
+      "display": "1575",
+      "sourceRef": "Wikidata Q156598 P571"
+    },
+    {
+      "id": "Q160302",
+      "label": "University of Edinburgh",
+      "sub": "UK",
+      "value": 1583,
+      "display": "1583",
+      "sourceRef": "Wikidata Q160302 P571"
+    },
+    {
+      "id": "Q850730",
+      "label": "University of Groningen",
+      "sub": "Netherlands",
+      "value": 1614,
+      "display": "1614",
+      "sourceRef": "Wikidata Q850730 P571"
+    },
+    {
+      "id": "Q214341",
+      "label": "University of Amsterdam",
+      "sub": "Netherlands",
+      "value": 1632,
+      "display": "1632",
+      "sourceRef": "Wikidata Q214341 P571"
+    },
+    {
+      "id": "Q204181",
+      "label": "University of Tartu",
+      "sub": "Estonia",
+      "value": 1632,
+      "display": "1632",
+      "sourceRef": "Wikidata Q204181 P571"
+    },
+    {
+      "id": "Q13371",
+      "label": "Harvard University",
+      "sub": "USA",
+      "value": 1636,
+      "display": "1636",
+      "sourceRef": "Wikidata Q13371 P571"
+    },
+    {
+      "id": "Q221653",
+      "label": "Utrecht University",
+      "sub": "Netherlands",
+      "value": 1636,
+      "display": "1636",
+      "sourceRef": "Wikidata Q221653 P571"
+    },
+    {
+      "id": "Q28695",
+      "label": "University of Helsinki",
+      "sub": "Finland",
+      "value": 1640,
+      "display": "1640",
+      "sourceRef": "Wikidata Q28695 P571"
+    },
+    {
+      "id": "Q218506",
+      "label": "Lund University",
+      "sub": "Sweden",
+      "value": 1666,
+      "display": "1666",
+      "sourceRef": "Wikidata Q218506 P571"
+    },
+    {
+      "id": "Q49112",
+      "label": "Yale University",
+      "sub": "USA",
+      "value": 1701,
+      "display": "1701",
+      "sourceRef": "Wikidata Q49112 P571"
+    },
+    {
+      "id": "Q27621",
+      "label": "Saint Petersburg State University",
+      "sub": "Russia",
+      "value": 1724,
+      "display": "1724",
+      "sourceRef": "Wikidata Q27621 P571"
+    },
+    {
+      "id": "Q152838",
+      "label": "University of Göttingen",
+      "sub": "Germany",
+      "value": 1734,
+      "display": "1734",
+      "sourceRef": "Wikidata Q152838 P571"
+    },
+    {
+      "id": "Q49117",
+      "label": "University of Pennsylvania",
+      "sub": "USA",
+      "value": 1740,
+      "display": "1740",
+      "sourceRef": "Wikidata Q49117 P571"
+    },
+    {
+      "id": "Q21578",
+      "label": "Princeton University",
+      "sub": "USA",
+      "value": 1746,
+      "display": "1746",
+      "sourceRef": "Wikidata Q21578 P571"
+    },
+    {
+      "id": "Q49088",
+      "label": "Columbia University",
+      "sub": "USA",
+      "value": 1754,
+      "display": "1754",
+      "sourceRef": "Wikidata Q49088 P571"
+    },
+    {
+      "id": "Q13164",
+      "label": "Lomonosov Moscow State University",
+      "sub": "Russia",
+      "value": 1755,
+      "display": "1755",
+      "sourceRef": "Wikidata Q13164 P571"
+    },
+    {
+      "id": "Q49114",
+      "label": "Brown University",
+      "sub": "USA",
+      "value": 1765,
+      "display": "1765",
+      "sourceRef": "Wikidata Q49114 P571"
+    },
+    {
+      "id": "Q49116",
+      "label": "Dartmouth College",
+      "sub": "USA",
+      "value": 1769,
+      "display": "1769",
+      "sourceRef": "Wikidata Q49116 P571"
+    },
+    {
+      "id": "Q235034",
+      "label": "University of Pittsburgh",
+      "sub": "USA",
+      "value": 1787,
+      "display": "1787",
+      "sourceRef": "Wikidata Q235034 P571"
+    },
+    {
+      "id": "Q333886",
+      "label": "Georgetown University",
+      "sub": "USA",
+      "value": 1789,
+      "display": "1789",
+      "sourceRef": "Wikidata Q333886 P571"
+    },
+    {
+      "id": "Q192334",
+      "label": "University of North Carolina at Chapel Hill",
+      "sub": "USA",
+      "value": 1789,
+      "display": "1789",
+      "sourceRef": "Wikidata Q192334 P571"
+    },
+    {
+      "id": "Q152087",
+      "label": "Humboldt-Universität zu Berlin",
+      "sub": "Germany",
+      "value": 1809,
+      "display": "1809",
+      "sourceRef": "Wikidata Q152087 P571"
+    },
+    {
+      "id": "Q219564",
+      "label": "Karolinska Institutet",
+      "sub": "Sweden",
+      "value": 1810,
+      "display": "1810",
+      "sourceRef": "Wikidata Q219564 P571"
+    },
+    {
+      "id": "Q486156",
+      "label": "University of Oslo",
+      "sub": "Norway",
+      "value": 1811,
+      "display": "1811",
+      "sourceRef": "Wikidata Q486156 P571"
+    },
+    {
+      "id": "Q144488",
+      "label": "University of Warsaw",
+      "sub": "Poland",
+      "value": 1816,
+      "display": "1816",
+      "sourceRef": "Wikidata Q144488 P571"
+    },
+    {
+      "id": "Q230492",
+      "label": "University of Michigan",
+      "sub": "USA",
+      "value": 1817,
+      "display": "1817",
+      "sourceRef": "Wikidata Q230492 P571"
+    },
+    {
+      "id": "Q152171",
+      "label": "University of Bonn",
+      "sub": "Germany",
+      "value": 1818,
+      "display": "1818",
+      "sourceRef": "Wikidata Q152171 P571"
+    },
+    {
+      "id": "Q213439",
+      "label": "University of Virginia",
+      "sub": "USA",
+      "value": 1819,
+      "display": "1819",
+      "sourceRef": "Wikidata Q213439 P571"
+    },
+    {
+      "id": "Q1079140",
+      "label": "Indiana University Bloomington",
+      "sub": "USA",
+      "value": 1820,
+      "display": "1820",
+      "sourceRef": "Wikidata Q1079140 P571"
+    },
+    {
+      "id": "Q201492",
+      "label": "McGill University",
+      "sub": "Canada",
+      "value": 1821,
+      "display": "1821",
+      "sourceRef": "Wikidata Q201492 P571"
+    },
+    {
+      "id": "Q194223",
+      "label": "University of Buenos Aires",
+      "sub": "Argentina",
+      "value": 1821,
+      "display": "1821",
+      "sourceRef": "Wikidata Q194223 P571"
+    },
+    {
+      "id": "Q230899",
+      "label": "University of Manchester",
+      "sub": "UK",
+      "value": 1824,
+      "display": "1824",
+      "sourceRef": "Wikidata Q230899 P571"
+    },
+    {
+      "id": "Q180865",
+      "label": "University of Toronto",
+      "sub": "Canada",
+      "value": 1827,
+      "display": "1827",
+      "sourceRef": "Wikidata Q180865 P571"
+    },
+    {
+      "id": "Q951305",
+      "label": "University of Cape Town",
+      "sub": "South Africa",
+      "value": 1829,
+      "display": "1829",
+      "sourceRef": "Wikidata Q951305 P571"
+    },
+    {
+      "id": "Q49210",
+      "label": "New York University",
+      "sub": "USA",
+      "value": 1831,
+      "display": "1831",
+      "sourceRef": "Wikidata Q49210 P571"
+    },
+    {
+      "id": "Q458393",
+      "label": "Durham University",
+      "sub": "UK",
+      "value": 1832,
+      "display": "1832",
+      "sourceRef": "Wikidata Q458393 P571"
+    },
+    {
+      "id": "Q206702",
+      "label": "University of Zurich",
+      "sub": "Switzerland",
+      "value": 1833,
+      "display": "1833",
+      "sourceRef": "Wikidata Q206702 P571"
+    },
+    {
+      "id": "Q84151",
+      "label": "Taras Shevchenko National University of Kyiv",
+      "sub": "Ukraine",
+      "value": 1834,
+      "display": "1834",
+      "sourceRef": "Wikidata Q84151 P571"
+    },
+    {
+      "id": "Q170027",
+      "label": "University of London",
+      "sub": "UK",
+      "value": 1836,
+      "display": "1836",
+      "sourceRef": "Wikidata Q170027 P571"
+    },
+    {
+      "id": "Q168751",
+      "label": "Duke University",
+      "sub": "USA",
+      "value": 1838,
+      "display": "1838",
+      "sourceRef": "Wikidata Q168751 P571"
+    },
+    {
+      "id": "Q219615",
+      "label": "University of Barcelona",
+      "sub": "Spain",
+      "value": 1842,
+      "display": "1842",
+      "sourceRef": "Wikidata Q219615 P571"
+    },
+    {
+      "id": "Q232141",
+      "label": "University of Chile",
+      "sub": "Chile",
+      "value": 1842,
+      "display": "1842",
+      "sourceRef": "Wikidata Q232141 P571"
+    },
+    {
+      "id": "Q178848",
+      "label": "University of Notre Dame",
+      "sub": "USA",
+      "value": 1842,
+      "display": "1842",
+      "sourceRef": "Wikidata Q178848 P571"
+    },
+    {
+      "id": "Q838330",
+      "label": "University of Wisconsin–Madison",
+      "sub": "USA",
+      "value": 1848,
+      "display": "1848",
+      "sourceRef": "Wikidata Q838330 P571"
+    },
+    {
+      "id": "Q487556",
+      "label": "University of Sydney",
+      "sub": "Australia",
+      "value": 1850,
+      "display": "1850",
+      "sourceRef": "Wikidata Q487556 P571"
+    },
+    {
+      "id": "Q309350",
+      "label": "Northwestern University",
+      "sub": "USA",
+      "value": 1851,
+      "display": "1851",
+      "sourceRef": "Wikidata Q309350 P571"
+    },
+    {
+      "id": "Q238101",
+      "label": "University of Minnesota",
+      "sub": "USA",
+      "value": 1851,
+      "display": "1851",
+      "sourceRef": "Wikidata Q238101 P571"
+    },
+    {
+      "id": "Q319078",
+      "label": "University of Melbourne",
+      "sub": "Australia",
+      "value": 1853,
+      "display": "1853",
+      "sourceRef": "Wikidata Q319078 P571"
+    },
+    {
+      "id": "Q11942",
+      "label": "ETH Zurich",
+      "sub": "Switzerland",
+      "value": 1855,
+      "display": "1855",
+      "sourceRef": "Wikidata Q11942 P571"
+    },
+    {
+      "id": "Q1145306",
+      "label": "University of Calcutta",
+      "sub": "India",
+      "value": 1857,
+      "display": "1857",
+      "sourceRef": "Wikidata Q1145306 P571"
+    },
+    {
+      "id": "Q49108",
+      "label": "Massachusetts Institute of Technology",
+      "sub": "USA",
+      "value": 1861,
+      "display": "1861",
+      "sourceRef": "Wikidata Q49108 P571"
+    },
+    {
+      "id": "Q219563",
+      "label": "University of Washington",
+      "sub": "USA",
+      "value": 1861,
+      "display": "1861",
+      "sourceRef": "Wikidata Q219563 P571"
+    },
+    {
+      "id": "Q49115",
+      "label": "Cornell University",
+      "sub": "USA",
+      "value": 1865,
+      "display": "1865",
+      "sourceRef": "Wikidata Q49115 P571"
+    },
+    {
+      "id": "Q157808",
+      "label": "Technical University of Munich",
+      "sub": "Germany",
+      "value": 1868,
+      "display": "1868",
+      "sourceRef": "Wikidata Q157808 P571"
+    },
+    {
+      "id": "Q168756",
+      "label": "University of California, Berkeley",
+      "sub": "USA",
+      "value": 1868,
+      "display": "1868",
+      "sourceRef": "Wikidata Q168756 P571"
+    },
+    {
+      "id": "Q49110",
+      "label": "Boston University",
+      "sub": "USA",
+      "value": 1869,
+      "display": "1869",
+      "sourceRef": "Wikidata Q49110 P571"
+    },
+    {
+      "id": "Q309331",
+      "label": "Ohio State University",
+      "sub": "USA",
+      "value": 1870,
+      "display": "1870",
+      "sourceRef": "Wikidata Q309331 P571"
+    },
+    {
+      "id": "Q859363",
+      "label": "Paris Institute of Political Studies",
+      "sub": "France",
+      "value": 1872,
+      "display": "1872",
+      "sourceRef": "Wikidata Q859363 P571"
+    },
+    {
+      "id": "Q193727",
+      "label": "Johns Hopkins University",
+      "sub": "USA",
+      "value": 1876,
+      "display": "1876",
+      "sourceRef": "Wikidata Q193727 P571"
+    },
+    {
+      "id": "Q221645",
+      "label": "Stockholm University",
+      "sub": "Sweden",
+      "value": 1878,
+      "display": "1878",
+      "sourceRef": "Wikidata Q221645 P571"
+    },
+    {
+      "id": "Q4614",
+      "label": "University of Southern California",
+      "sub": "USA",
+      "value": 1880,
+      "display": "1880",
+      "sourceRef": "Wikidata Q4614 P571"
+    },
+    {
+      "id": "Q41506",
+      "label": "Stanford University",
+      "sub": "USA",
+      "value": 1885,
+      "display": "1885",
+      "sourceRef": "Wikidata Q41506 P571"
+    },
+    {
+      "id": "Q131252",
+      "label": "University of Chicago",
+      "sub": "USA",
+      "value": 1890,
+      "display": "1890",
+      "sourceRef": "Wikidata Q131252 P571"
+    },
+    {
+      "id": "Q161562",
+      "label": "California Institute of Technology",
+      "sub": "USA",
+      "value": 1891,
+      "display": "1891",
+      "sourceRef": "Wikidata Q161562 P571"
+    },
+    {
+      "id": "Q174570",
+      "label": "London School of Economics and Political Science",
+      "sub": "UK",
+      "value": 1895,
+      "display": "1895",
+      "sourceRef": "Wikidata Q174570 P571"
+    },
+    {
+      "id": "Q336264",
+      "label": "Kyoto University",
+      "sub": "Japan",
+      "value": 1897,
+      "display": "1897",
+      "sourceRef": "Wikidata Q336264 P571"
+    },
+    {
+      "id": "Q16952",
+      "label": "Peking University",
+      "sub": "China",
+      "value": 1898,
+      "display": "1898",
+      "sourceRef": "Wikidata Q16952 P571"
+    },
+    {
+      "id": "Q223429",
+      "label": "University of Birmingham",
+      "sub": "UK",
+      "value": 1900,
+      "display": "1900",
+      "sourceRef": "Wikidata Q223429 P571"
+    },
+    {
+      "id": "Q495015",
+      "label": "Fudan University",
+      "sub": "China",
+      "value": 1905,
+      "display": "1905",
+      "sourceRef": "Wikidata Q495015 P571"
+    },
+    {
+      "id": "Q738236",
+      "label": "National University of Singapore",
+      "sub": "Singapore",
+      "value": 1905,
+      "display": "1905",
+      "sourceRef": "Wikidata Q738236 P571"
+    },
+    {
+      "id": "Q189022",
+      "label": "Imperial College London",
+      "sub": "UK",
+      "value": 1907,
+      "display": "1907",
+      "sourceRef": "Wikidata Q189022 P571"
+    },
+    {
+      "id": "Q194445",
+      "label": "Cairo University",
+      "sub": "Egypt",
+      "value": 1908,
+      "display": "1908",
+      "sourceRef": "Wikidata Q194445 P571"
+    },
+    {
+      "id": "Q391028",
+      "label": "University of British Columbia",
+      "sub": "Canada",
+      "value": 1908,
+      "display": "1908",
+      "sourceRef": "Wikidata Q391028 P571"
+    },
+    {
+      "id": "Q459506",
+      "label": "University of Bristol",
+      "sub": "UK",
+      "value": 1909,
+      "display": "1909",
+      "sourceRef": "Wikidata Q459506 P571"
+    },
+    {
+      "id": "Q222738",
+      "label": "National Autonomous University of Mexico",
+      "sub": "Mexico",
+      "value": 1910,
+      "display": "1910",
+      "sourceRef": "Wikidata Q222738 P571"
+    },
+    {
+      "id": "Q16955",
+      "label": "Tsinghua University",
+      "sub": "China",
+      "value": 1911,
+      "display": "1911",
+      "sourceRef": "Wikidata Q16955 P571"
+    },
+    {
+      "id": "Q50662",
+      "label": "Goethe University Frankfurt",
+      "sub": "Germany",
+      "value": 1914,
+      "display": "1914",
+      "sourceRef": "Wikidata Q50662 P571"
+    },
+    {
+      "id": "Q683580",
+      "label": "Nanjing University",
+      "sub": "China",
+      "value": 1915,
+      "display": "1915",
+      "sourceRef": "Wikidata Q683580 P571"
+    },
+    {
+      "id": "Q174158",
+      "label": "Hebrew University of Jerusalem",
+      "sub": "Israel",
+      "value": 1918,
+      "display": "1918",
+      "sourceRef": "Wikidata Q174158 P571"
+    },
+    {
+      "id": "Q1633799",
+      "label": "Baku State University",
+      "sub": "Azerbaijan / Russia",
+      "value": 1919,
+      "display": "1919",
+      "sourceRef": "Wikidata Q1633799 P571"
+    },
+    {
+      "id": "Q174710",
+      "label": "University of California, Los Angeles",
+      "sub": "USA",
+      "value": 1919,
+      "display": "1919",
+      "sourceRef": "Wikidata Q174710 P571"
+    },
+    {
+      "id": "Q156725",
+      "label": "University of Hamburg",
+      "sub": "Germany",
+      "value": 1919,
+      "display": "1919",
+      "sourceRef": "Wikidata Q156725 P571"
+    },
+    {
+      "id": "Q665105",
+      "label": "University of Delhi",
+      "sub": "India",
+      "value": 1922,
+      "display": "1922",
+      "sourceRef": "Wikidata Q665105 P571"
+    },
+    {
+      "id": "Q132140",
+      "label": "Federal University of Minas Gerais",
+      "sub": "Brazil",
+      "value": 1927,
+      "display": "1927",
+      "sourceRef": "Wikidata Q132140 P571"
+    },
+    {
+      "id": "Q39913",
+      "label": "Seoul National University",
+      "sub": "South Korea",
+      "value": 1946,
+      "display": "1946",
+      "sourceRef": "Wikidata Q39913 P571"
+    },
+    {
+      "id": "Q127990",
+      "label": "Australian National University",
+      "sub": "Australia",
+      "value": 1947,
+      "display": "1947",
+      "sourceRef": "Wikidata Q127990 P571"
+    },
+    {
+      "id": "Q38779",
+      "label": "University of the Bío-Bío",
+      "sub": "Chile",
+      "value": 1947,
+      "display": "1947",
+      "sourceRef": "Wikidata Q38779 P571"
+    },
+    {
+      "id": "Q153006",
+      "label": "Freie Universität Berlin",
+      "sub": "Germany",
+      "value": 1948,
+      "display": "1948",
+      "sourceRef": "Wikidata Q153006 P571"
+    },
+    {
+      "id": "Q923610",
+      "label": "Pontifícia Universidade Católica de Minas Gerais",
+      "sub": "Brazil",
+      "value": 1958,
+      "display": "1958",
+      "sourceRef": "Wikidata Q923610 P571"
+    },
+    {
+      "id": "Q849751",
+      "label": "York University",
+      "sub": "Canada",
+      "value": 1959,
+      "display": "1959",
+      "sourceRef": "Wikidata Q849751 P571"
+    },
+    {
+      "id": "Q7894375",
+      "label": "Universidade Federal de Goiás",
+      "sub": "Brazil",
+      "value": 1960,
+      "display": "1960",
+      "sourceRef": "Wikidata Q7894375 P571"
+    },
+    {
+      "id": "Q173959",
+      "label": "Al-Azhar University",
+      "sub": "Egypt / Turkey",
+      "value": 1961,
+      "display": "1961",
+      "sourceRef": "Wikidata Q173959 P571"
+    },
+    {
+      "id": "Q207460",
+      "label": "American Film Institute",
+      "sub": "USA",
+      "value": 1967,
+      "display": "1967",
+      "sourceRef": "Wikidata Q207460 P571"
+    },
+    {
+      "id": "Q219694",
+      "label": "Complutense University of Madrid",
+      "sub": "Spain",
+      "value": 1970,
+      "display": "1970",
+      "sourceRef": "Wikidata Q219694 P571"
+    },
+    {
+      "id": "Q2495760",
+      "label": "State University of Minas Gerais",
+      "sub": "Brazil",
+      "value": 1989,
+      "display": "1989",
+      "sourceRef": "Wikidata Q2495760 P571"
+    },
+    {
+      "id": "Q757391",
+      "label": "Central European University",
+      "sub": "Austria",
+      "value": 1991,
+      "display": "1991",
+      "sourceRef": "Wikidata Q757391 P571"
+    },
+    {
+      "id": "Q721064",
+      "label": "Nanyang Technological University",
+      "sub": "Singapore",
+      "value": 1991,
+      "display": "1991",
+      "sourceRef": "Wikidata Q721064 P571"
+    },
+    {
+      "id": "Q186638",
+      "label": "University of Versailles Saint-Quentin-en-Yvelines",
+      "sub": "France",
+      "value": 1991,
+      "display": "1991",
+      "sourceRef": "Wikidata Q186638 P571"
+    },
+    {
+      "id": "Q633782",
+      "label": "University of Pula",
+      "sub": "Croatia",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q633782 P571"
+    },
+    {
+      "id": "Q109409389",
+      "label": "Paris-Saclay University",
+      "sub": "France",
+      "value": 2019,
+      "display": "2019",
+      "sourceRef": "Wikidata Q109409389 P571"
+    }
+  ]
+}

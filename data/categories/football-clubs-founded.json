@@ -1,0 +1,1068 @@
+{
+  "id": "football-clubs-founded",
+  "group": "group4a",
+  "title": "Football Clubs: Year Founded",
+  "prompt": "Sort these football clubs by the year they were founded.",
+  "unit": "year",
+  "normalSort": "asc",
+  "directions": {
+    "asc": "Oldest → Newest",
+    "desc": "Newest → Oldest"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapAbs": 1
+  },
+  "sourceNote": "Founding year — Wikidata P571 (inception, exact year, all values within 2 years) via QLever; country P17 (REST Countries short names). Association football clubs and men's teams (P31 Q476028 / Q15944511 / Q103229495) with ≥ 40 sitelinks and ≥ 55 Wikidata statements (bot-inflated sitelinks), founded 1850–2020; national teams, women's, youth and reserve teams, dissolved clubs (P576), names with a four-digit year or parentheses and same-named rivals excluded. Retrieved 2026-12-16.",
+  "sources": [
+    {
+      "name": "QLever Wikidata SPARQL: football club index (QID, sitelinks, label) [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:37Z",
+      "sha256": "0b95715803430a0391ce37b32d5608b701ccc672e4f7561b7c101aedae857903",
+      "bytes": 187240
+    },
+    {
+      "name": "QLever Wikidata SPARQL: football club P571 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:38Z",
+      "sha256": "052778f3a214211a9ad916cabad332183f95cc68f0e4cb8828e84b7814a16d0a",
+      "bytes": 60492
+    },
+    {
+      "name": "QLever Wikidata SPARQL: football club P571 (batch 2, 80 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:39Z",
+      "sha256": "a31fcd60aa79480ee9ca5326483b687b4dba1e07cefae0e9caf65c6db123e00e",
+      "bytes": 37847
+    },
+    {
+      "name": "QLever Wikidata SPARQL: football club P576 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:39Z",
+      "sha256": "f5c243b2e62cd428f06d01f5f23ce7ad8836b171b95088317643d0e700a7f920",
+      "bytes": 121
+    },
+    {
+      "name": "QLever Wikidata SPARQL: football club P576 (batch 2, 70 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:41Z",
+      "sha256": "2a0f70bb926643732c82118fc7a0a0fe4e755f04540a066363fc3b7fb2ae32ca",
+      "bytes": 121
+    },
+    {
+      "name": "QLever Wikidata SPARQL: football club STATEMENTS (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:41Z",
+      "sha256": "b3f3adc850e8489b82f803279352ac8cffe01c548746ee38d29a36adf99fbf6c",
+      "bytes": 19631
+    },
+    {
+      "name": "QLever Wikidata SPARQL: football club STATEMENTS (batch 2, 70 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:42Z",
+      "sha256": "d7ea81012239f782d124ab2236c1d7786b20fd6388db31896136d77ee5d83815",
+      "bytes": 11500
+    },
+    {
+      "name": "QLever Wikidata SPARQL: football club P31 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:42Z",
+      "sha256": "4aa2a1526b1021cde402a8a2b0dc369d1684e7a8a651d11c646227ab0f5514fa",
+      "bytes": 37058
+    },
+    {
+      "name": "QLever Wikidata SPARQL: football club P31 (batch 2, 70 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:45Z",
+      "sha256": "f8f6184f20a95ef335be693e14521078ece97ec2652f116921b1ece926ef99f8",
+      "bytes": 21595
+    },
+    {
+      "name": "QLever Wikidata SPARQL: football club P17 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:45Z",
+      "sha256": "92c315f7b611bb9b1aabd9d9d42c638386439e9c6554508c1fd314a54a8389fe",
+      "bytes": 29236
+    },
+    {
+      "name": "QLever Wikidata SPARQL: football club P17 (batch 2, 70 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:46Z",
+      "sha256": "e3fae18aaa9ba69d7e3fe3973f8b58cf2a3f9cccdc73f7d00ac7ee2db03fae31",
+      "bytes": 17076
+    },
+    {
+      "name": "REST Countries v3.1 source file (official GitLab repository)",
+      "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
+      "retrievedAt": "2026-12-16T06:05:23Z",
+      "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
+      "bytes": 1475287
+    }
+  ],
+  "generatedAt": "2026-12-16T06:05:23Z",
+  "generator": "scripts/fetch_group4a_world.py v1.1.0",
+  "itemCount": 120,
+  "items": [
+    {
+      "id": "Q18736",
+      "label": "Stoke City F.C.",
+      "sub": "UK",
+      "value": 1863,
+      "display": "1863",
+      "sourceRef": "Wikidata Q18736 P571"
+    },
+    {
+      "id": "Q19490",
+      "label": "Nottingham Forest F.C.",
+      "sub": "UK",
+      "value": 1865,
+      "display": "1865",
+      "sourceRef": "Wikidata Q19490 P571"
+    },
+    {
+      "id": "Q18729",
+      "label": "Reading F.C.",
+      "sub": "UK",
+      "value": 1871,
+      "display": "1871",
+      "sourceRef": "Wikidata Q18729 P571"
+    },
+    {
+      "id": "Q19597",
+      "label": "Rangers F.C.",
+      "sub": "UK",
+      "value": 1872,
+      "display": "1872",
+      "sourceRef": "Wikidata Q19597 P571"
+    },
+    {
+      "id": "Q18711",
+      "label": "Aston Villa F.C.",
+      "sub": "UK",
+      "value": 1874,
+      "display": "1874",
+      "sourceRef": "Wikidata Q18711 P571"
+    },
+    {
+      "id": "Q19451",
+      "label": "Bolton Wanderers F.C.",
+      "sub": "UK",
+      "value": 1874,
+      "display": "1874",
+      "sourceRef": "Wikidata Q19451 P571"
+    },
+    {
+      "id": "Q19444",
+      "label": "Birmingham City F.C.",
+      "sub": "UK",
+      "value": 1875,
+      "display": "1875",
+      "sourceRef": "Wikidata Q19444 P571"
+    },
+    {
+      "id": "Q19446",
+      "label": "Blackburn Rovers F.C.",
+      "sub": "UK",
+      "value": 1875,
+      "display": "1875",
+      "sourceRef": "Wikidata Q19446 P571"
+    },
+    {
+      "id": "Q18661",
+      "label": "Middlesbrough F.C.",
+      "sub": "UK",
+      "value": 1876,
+      "display": "1876",
+      "sourceRef": "Wikidata Q18661 P571"
+    },
+    {
+      "id": "Q19500",
+      "label": "Wolverhampton Wanderers F.C.",
+      "sub": "UK",
+      "value": 1877,
+      "display": "1877",
+      "sourceRef": "Wikidata Q19500 P571"
+    },
+    {
+      "id": "Q5794",
+      "label": "Everton F.C.",
+      "sub": "UK",
+      "value": 1878,
+      "display": "1878",
+      "sourceRef": "Wikidata Q5794 P571"
+    },
+    {
+      "id": "Q9653",
+      "label": "Ipswich Town F.C.",
+      "sub": "UK",
+      "value": 1878,
+      "display": "1878",
+      "sourceRef": "Wikidata Q9653 P571"
+    },
+    {
+      "id": "Q18656",
+      "label": "Manchester United F.C.",
+      "sub": "UK",
+      "value": 1878,
+      "display": "1878",
+      "sourceRef": "Wikidata Q18656 P571"
+    },
+    {
+      "id": "Q18744",
+      "label": "West Bromwich Albion F.C.",
+      "sub": "UK",
+      "value": 1878,
+      "display": "1878",
+      "sourceRef": "Wikidata Q18744 P571"
+    },
+    {
+      "id": "Q18708",
+      "label": "Fulham F.C.",
+      "sub": "UK",
+      "value": 1879,
+      "display": "1879",
+      "sourceRef": "Wikidata Q18708 P571"
+    },
+    {
+      "id": "Q18739",
+      "label": "Sunderland A.F.C.",
+      "sub": "UK",
+      "value": 1879,
+      "display": "1879",
+      "sourceRef": "Wikidata Q18739 P571"
+    },
+    {
+      "id": "Q172476",
+      "label": "FC Girondins de Bordeaux",
+      "sub": "France",
+      "value": 1881,
+      "display": "1881",
+      "sourceRef": "Wikidata Q172476 P571"
+    },
+    {
+      "id": "Q2714",
+      "label": "Watford F.C.",
+      "sub": "UK",
+      "value": 1881,
+      "display": "1881",
+      "sourceRef": "Wikidata Q2714 P571"
+    },
+    {
+      "id": "Q19458",
+      "label": "Burnley F.C.",
+      "sub": "UK",
+      "value": 1882,
+      "display": "1882",
+      "sourceRef": "Wikidata Q19458 P571"
+    },
+    {
+      "id": "Q18723",
+      "label": "Queens Park Rangers F.C.",
+      "sub": "UK",
+      "value": 1882,
+      "display": "1882",
+      "sourceRef": "Wikidata Q18723 P571"
+    },
+    {
+      "id": "Q18741",
+      "label": "Tottenham Hotspur F.C.",
+      "sub": "UK",
+      "value": 1882,
+      "display": "1882",
+      "sourceRef": "Wikidata Q18741 P571"
+    },
+    {
+      "id": "Q19481",
+      "label": "Leicester City F.C.",
+      "sub": "UK",
+      "value": 1884,
+      "display": "1884",
+      "sourceRef": "Wikidata Q19481 P571"
+    },
+    {
+      "id": "Q18732",
+      "label": "Southampton F.C.",
+      "sub": "UK",
+      "value": 1885,
+      "display": "1885",
+      "sourceRef": "Wikidata Q18732 P571"
+    },
+    {
+      "id": "Q9617",
+      "label": "Arsenal F.C.",
+      "sub": "UK",
+      "value": 1886,
+      "display": "1886",
+      "sourceRef": "Wikidata Q9617 P571"
+    },
+    {
+      "id": "Q19593",
+      "label": "Celtic F.C.",
+      "sub": "UK",
+      "value": 1887,
+      "display": "1887",
+      "sourceRef": "Wikidata Q19593 P571"
+    },
+    {
+      "id": "Q18640",
+      "label": "Club de Gimnasia y Esgrima La Plata",
+      "sub": "Argentina",
+      "value": 1887,
+      "display": "1887",
+      "sourceRef": "Wikidata Q18640 P571"
+    },
+    {
+      "id": "Q51974",
+      "label": "Hamburger SV",
+      "sub": "Germany",
+      "value": 1887,
+      "display": "1887",
+      "sourceRef": "Wikidata Q51974 P571"
+    },
+    {
+      "id": "Q19571",
+      "label": "Brentford F.C.",
+      "sub": "UK",
+      "value": 1889,
+      "display": "1889",
+      "sourceRef": "Wikidata Q19571 P571"
+    },
+    {
+      "id": "Q190916",
+      "label": "Club Brugge K.V.",
+      "sub": "Belgium",
+      "value": 1891,
+      "display": "1891",
+      "sourceRef": "Wikidata Q190916 P571"
+    },
+    {
+      "id": "Q102720",
+      "label": "Hertha BSC",
+      "sub": "Germany",
+      "value": 1892,
+      "display": "1892",
+      "sourceRef": "Wikidata Q102720 P571"
+    },
+    {
+      "id": "Q1130849",
+      "label": "Liverpool F.C.",
+      "sub": "UK",
+      "value": 1892,
+      "display": "1892",
+      "sourceRef": "Wikidata Q1130849 P571"
+    },
+    {
+      "id": "Q18716",
+      "label": "Newcastle United F.C.",
+      "sub": "UK",
+      "value": 1892,
+      "display": "1892",
+      "sourceRef": "Wikidata Q18716 P571"
+    },
+    {
+      "id": "Q189671",
+      "label": "FC Basel",
+      "sub": "Switzerland",
+      "value": 1893,
+      "display": "1893",
+      "sourceRef": "Wikidata Q189671 P571"
+    },
+    {
+      "id": "Q128446",
+      "label": "FC Porto",
+      "sub": "Portugal",
+      "value": 1893,
+      "display": "1893",
+      "sourceRef": "Wikidata Q128446 P571"
+    },
+    {
+      "id": "Q2074",
+      "label": "Genoa CFC",
+      "sub": "Italy",
+      "value": 1893,
+      "display": "1893",
+      "sourceRef": "Wikidata Q2074 P571"
+    },
+    {
+      "id": "Q4512",
+      "label": "VfB Stuttgart",
+      "sub": "Germany",
+      "value": 1893,
+      "display": "1893",
+      "sourceRef": "Wikidata Q4512 P571"
+    },
+    {
+      "id": "Q50602",
+      "label": "Manchester City F.C.",
+      "sub": "UK",
+      "value": 1894,
+      "display": "1894",
+      "sourceRef": "Wikidata Q50602 P571"
+    },
+    {
+      "id": "Q17479",
+      "label": "Clube de Regatas do Flamengo",
+      "sub": "Brazil",
+      "value": 1895,
+      "display": "1895",
+      "sourceRef": "Wikidata Q17479 P571"
+    },
+    {
+      "id": "Q18747",
+      "label": "West Ham United F.C.",
+      "sub": "UK",
+      "value": 1895,
+      "display": "1895",
+      "sourceRef": "Wikidata Q18747 P571"
+    },
+    {
+      "id": "Q33748",
+      "label": "Hannover 96",
+      "sub": "Germany",
+      "value": 1896,
+      "display": "1896",
+      "sourceRef": "Wikidata Q33748 P571"
+    },
+    {
+      "id": "Q2798",
+      "label": "Udinese Calcio",
+      "sub": "Italy",
+      "value": 1896,
+      "display": "1896",
+      "sourceRef": "Wikidata Q2798 P571"
+    },
+    {
+      "id": "Q1422",
+      "label": "Juventus FC",
+      "sub": "Italy",
+      "value": 1897,
+      "display": "1897",
+      "sourceRef": "Wikidata Q1422 P571"
+    },
+    {
+      "id": "Q8687",
+      "label": "Athletic Club",
+      "sub": "Spain",
+      "value": 1898,
+      "display": "1898",
+      "sourceRef": "Wikidata Q8687 P571"
+    },
+    {
+      "id": "Q1543",
+      "label": "AC Milan",
+      "sub": "Italy",
+      "value": 1899,
+      "display": "1899",
+      "sourceRef": "Wikidata Q1543 P571"
+    },
+    {
+      "id": "Q19568",
+      "label": "AFC Bournemouth",
+      "sub": "UK",
+      "value": 1899,
+      "display": "1899",
+      "sourceRef": "Wikidata Q19568 P571"
+    },
+    {
+      "id": "Q18662",
+      "label": "Cardiff City F.C.",
+      "sub": "UK",
+      "value": 1899,
+      "display": "1899",
+      "sourceRef": "Wikidata Q18662 P571"
+    },
+    {
+      "id": "Q499616",
+      "label": "Club Nacional de Football",
+      "sub": "Uruguay",
+      "value": 1899,
+      "display": "1899",
+      "sourceRef": "Wikidata Q499616 P571"
+    },
+    {
+      "id": "Q38245",
+      "label": "Eintracht Frankfurt",
+      "sub": "Germany",
+      "value": 1899,
+      "display": "1899",
+      "sourceRef": "Wikidata Q38245 P571"
+    },
+    {
+      "id": "Q7156",
+      "label": "FC Barcelona",
+      "sub": "Spain",
+      "value": 1899,
+      "display": "1899",
+      "sourceRef": "Wikidata Q7156 P571"
+    },
+    {
+      "id": "Q132885",
+      "label": "Olympique de Marseille",
+      "sub": "France",
+      "value": 1899,
+      "display": "1899",
+      "sourceRef": "Wikidata Q132885 P571"
+    },
+    {
+      "id": "Q51976",
+      "label": "SV Werder Bremen",
+      "sub": "Germany",
+      "value": 1899,
+      "display": "1899",
+      "sourceRef": "Wikidata Q51976 P571"
+    },
+    {
+      "id": "Q81888",
+      "label": "AFC Ajax",
+      "sub": "Netherlands",
+      "value": 1900,
+      "display": "1900",
+      "sourceRef": "Wikidata Q81888 P571"
+    },
+    {
+      "id": "Q101959",
+      "label": "Borussia Mönchengladbach",
+      "sub": "Germany",
+      "value": 1900,
+      "display": "1900",
+      "sourceRef": "Wikidata Q101959 P571"
+    },
+    {
+      "id": "Q15789",
+      "label": "FC Bayern Munich",
+      "sub": "Germany",
+      "value": 1900,
+      "display": "1900",
+      "sourceRef": "Wikidata Q15789 P571"
+    },
+    {
+      "id": "Q8780",
+      "label": "RCD Espanyol de Barcelona",
+      "sub": "Spain",
+      "value": 1900,
+      "display": "1900",
+      "sourceRef": "Wikidata Q8780 P571"
+    },
+    {
+      "id": "Q2609",
+      "label": "SS Lazio",
+      "sub": "Italy",
+      "value": 1900,
+      "display": "1900",
+      "sourceRef": "Wikidata Q2609 P571"
+    },
+    {
+      "id": "Q19453",
+      "label": "Brighton & Hove Albion F.C.",
+      "sub": "UK",
+      "value": 1901,
+      "display": "1901",
+      "sourceRef": "Wikidata Q19453 P571"
+    },
+    {
+      "id": "Q15799",
+      "label": "Club Atlético River Plate",
+      "sub": "Argentina",
+      "value": 1901,
+      "display": "1901",
+      "sourceRef": "Wikidata Q15799 P571"
+    },
+    {
+      "id": "Q80987",
+      "label": "Fluminense F.C.",
+      "sub": "Brazil",
+      "value": 1902,
+      "display": "1902",
+      "sourceRef": "Wikidata Q80987 P571"
+    },
+    {
+      "id": "Q18721",
+      "label": "Norwich City F.C.",
+      "sub": "UK",
+      "value": 1902,
+      "display": "1902",
+      "sourceRef": "Wikidata Q18721 P571"
+    },
+    {
+      "id": "Q8682",
+      "label": "Real Madrid Club de Fútbol",
+      "sub": "Spain",
+      "value": 1902,
+      "display": "1902",
+      "sourceRef": "Wikidata Q8682 P571"
+    },
+    {
+      "id": "Q8701",
+      "label": "Atlético Madrid",
+      "sub": "Spain",
+      "value": 1903,
+      "display": "1903",
+      "sourceRef": "Wikidata Q8701 P571"
+    },
+    {
+      "id": "Q172567",
+      "label": "Beşiktaş J.K.",
+      "sub": "Turkey",
+      "value": 1903,
+      "display": "1903",
+      "sourceRef": "Wikidata Q172567 P571"
+    },
+    {
+      "id": "Q104761",
+      "label": "Bayer 04 Leverkusen",
+      "sub": "Germany",
+      "value": 1904,
+      "display": "1904",
+      "sourceRef": "Wikidata Q104761 P571"
+    },
+    {
+      "id": "Q19477",
+      "label": "Hull City A.F.C.",
+      "sub": "UK",
+      "value": 1904,
+      "display": "1904",
+      "sourceRef": "Wikidata Q19477 P571"
+    },
+    {
+      "id": "Q131499",
+      "label": "S.L. Benfica",
+      "sub": "Portugal",
+      "value": 1904,
+      "display": "1904",
+      "sourceRef": "Wikidata Q131499 P571"
+    },
+    {
+      "id": "Q106394",
+      "label": "SC Freiburg",
+      "sub": "Germany",
+      "value": 1904,
+      "display": "1904",
+      "sourceRef": "Wikidata Q106394 P571"
+    },
+    {
+      "id": "Q32494",
+      "label": "Schalke 04",
+      "sub": "Germany",
+      "value": 1904,
+      "display": "1904",
+      "sourceRef": "Wikidata Q32494 P571"
+    },
+    {
+      "id": "Q9616",
+      "label": "Chelsea F.C.",
+      "sub": "UK",
+      "value": 1905,
+      "display": "1905",
+      "sourceRef": "Wikidata Q9616 P571"
+    },
+    {
+      "id": "Q19467",
+      "label": "Crystal Palace F.C.",
+      "sub": "UK",
+      "value": 1905,
+      "display": "1905",
+      "sourceRef": "Wikidata Q19467 P571"
+    },
+    {
+      "id": "Q495299",
+      "label": "Galatasaray S.K.",
+      "sub": "Turkey",
+      "value": 1905,
+      "display": "1905",
+      "sourceRef": "Wikidata Q495299 P571"
+    },
+    {
+      "id": "Q8760",
+      "label": "Deportivo de A Coruña",
+      "sub": "Spain",
+      "value": 1906,
+      "display": "1906",
+      "sourceRef": "Wikidata Q8760 P571"
+    },
+    {
+      "id": "Q75729",
+      "label": "Sporting CP",
+      "sub": "Portugal",
+      "value": 1906,
+      "display": "1906",
+      "sourceRef": "Wikidata Q75729 P571"
+    },
+    {
+      "id": "Q6601875",
+      "label": "Fenerbahçe Istanbul",
+      "sub": "Turkey",
+      "value": 1907,
+      "display": "1907",
+      "sourceRef": "Wikidata Q6601875 P571"
+    },
+    {
+      "id": "Q8723",
+      "label": "Real Betis Balompié",
+      "sub": "Spain",
+      "value": 1907,
+      "display": "1907",
+      "sourceRef": "Wikidata Q8723 P571"
+    },
+    {
+      "id": "Q134241",
+      "label": "Feyenoord Rotterdam",
+      "sub": "Netherlands",
+      "value": 1908,
+      "display": "1908",
+      "sourceRef": "Wikidata Q134241 P571"
+    },
+    {
+      "id": "Q631",
+      "label": "Inter Milan",
+      "sub": "Italy",
+      "value": 1908,
+      "display": "1908",
+      "sourceRef": "Wikidata Q631 P571"
+    },
+    {
+      "id": "Q4122219",
+      "label": "Panathinaikos F.C.",
+      "sub": "Greece",
+      "value": 1908,
+      "display": "1908",
+      "sourceRef": "Wikidata Q4122219 P571"
+    },
+    {
+      "id": "Q187528",
+      "label": "R.S.C. Anderlecht",
+      "sub": "Belgium",
+      "value": 1908,
+      "display": "1908",
+      "sourceRef": "Wikidata Q187528 P571"
+    },
+    {
+      "id": "Q41420",
+      "label": "Borussia Dortmund",
+      "sub": "Germany",
+      "value": 1909,
+      "display": "1909",
+      "sourceRef": "Wikidata Q41420 P571"
+    },
+    {
+      "id": "Q10315",
+      "label": "Real Sociedad",
+      "sub": "Spain",
+      "value": 1909,
+      "display": "1909",
+      "sourceRef": "Wikidata Q10315 P571"
+    },
+    {
+      "id": "Q35933",
+      "label": "S.C. Corinthians Paulista",
+      "sub": "Brazil",
+      "value": 1910,
+      "display": "1910",
+      "sourceRef": "Wikidata Q35933 P571"
+    },
+    {
+      "id": "Q176371",
+      "label": "PFC CSKA Moscow",
+      "sub": "Russia",
+      "value": 1911,
+      "display": "1911",
+      "sourceRef": "Wikidata Q176371 P571"
+    },
+    {
+      "id": "Q80955",
+      "label": "Santos F.C.",
+      "sub": "Brazil",
+      "value": 1912,
+      "display": "1912",
+      "sourceRef": "Wikidata Q80955 P571"
+    },
+    {
+      "id": "Q18659",
+      "label": "Swansea City A.F.C.",
+      "sub": "UK",
+      "value": 1912,
+      "display": "1912",
+      "sourceRef": "Wikidata Q18659 P571"
+    },
+    {
+      "id": "Q11938",
+      "label": "PSV Eindhoven",
+      "sub": "Netherlands",
+      "value": 1913,
+      "display": "1913",
+      "sourceRef": "Wikidata Q11938 P571"
+    },
+    {
+      "id": "Q80964",
+      "label": "Sociedade Esportiva Palmeiras",
+      "sub": "Brazil",
+      "value": 1914,
+      "display": "1914",
+      "sourceRef": "Wikidata Q80964 P571"
+    },
+    {
+      "id": "Q8835",
+      "label": "RCD Mallorca",
+      "sub": "Spain",
+      "value": 1916,
+      "display": "1916",
+      "sourceRef": "Wikidata Q8835 P571"
+    },
+    {
+      "id": "Q1128631",
+      "label": "Leeds United F.C.",
+      "sub": "UK",
+      "value": 1919,
+      "display": "1919",
+      "sourceRef": "Wikidata Q1128631 P571"
+    },
+    {
+      "id": "Q10333",
+      "label": "Valencia CF",
+      "sub": "Spain",
+      "value": 1919,
+      "display": "1919",
+      "sourceRef": "Wikidata Q10333 P571"
+    },
+    {
+      "id": "Q1900",
+      "label": "Cagliari Calcio",
+      "sub": "Italy",
+      "value": 1920,
+      "display": "1920",
+      "sourceRef": "Wikidata Q1900 P571"
+    },
+    {
+      "id": "Q10286",
+      "label": "Club Atlético Osasuna",
+      "sub": "Spain",
+      "value": 1920,
+      "display": "1920",
+      "sourceRef": "Wikidata Q10286 P571"
+    },
+    {
+      "id": "Q29112",
+      "label": "Spartak Moscow",
+      "sub": "Russia",
+      "value": 1922,
+      "display": "1922",
+      "sourceRef": "Wikidata Q29112 P571"
+    },
+    {
+      "id": "Q17497",
+      "label": "FC Dinamo Moscow",
+      "sub": "Russia",
+      "value": 1923,
+      "display": "1923",
+      "sourceRef": "Wikidata Q17497 P571"
+    },
+    {
+      "id": "Q29115",
+      "label": "FC Lokomotiv Moscow",
+      "sub": "Russia",
+      "value": 1923,
+      "display": "1923",
+      "sourceRef": "Wikidata Q29115 P571"
+    },
+    {
+      "id": "Q8749",
+      "label": "RC Celta de Vigo",
+      "sub": "Spain",
+      "value": 1923,
+      "display": "1923",
+      "sourceRef": "Wikidata Q8749 P571"
+    },
+    {
+      "id": "Q12297",
+      "label": "Villarreal CF",
+      "sub": "Spain",
+      "value": 1923,
+      "display": "1923",
+      "sourceRef": "Wikidata Q12297 P571"
+    },
+    {
+      "id": "Q180305",
+      "label": "AS Monaco FC",
+      "sub": "Monaco",
+      "value": 1924,
+      "display": "1924",
+      "sourceRef": "Wikidata Q180305 P571"
+    },
+    {
+      "id": "Q10300",
+      "label": "Rayo Vallecano",
+      "sub": "Spain",
+      "value": 1924,
+      "display": "1924",
+      "sourceRef": "Wikidata Q10300 P571"
+    },
+    {
+      "id": "Q29108",
+      "label": "FC Zenit Saint Petersburg",
+      "sub": "Russia",
+      "value": 1925,
+      "display": "1925",
+      "sourceRef": "Wikidata Q29108 P571"
+    },
+    {
+      "id": "Q19628",
+      "label": "Olympiacos F.C.",
+      "sub": "Greece",
+      "value": 1925,
+      "display": "1925",
+      "sourceRef": "Wikidata Q19628 P571"
+    },
+    {
+      "id": "Q2739",
+      "label": "AS Roma",
+      "sub": "Italy",
+      "value": 1927,
+      "display": "1927",
+      "sourceRef": "Wikidata Q2739 P571"
+    },
+    {
+      "id": "Q179075",
+      "label": "FC Dynamo Kyiv",
+      "sub": "Ukraine",
+      "value": 1927,
+      "display": "1927",
+      "sourceRef": "Wikidata Q179075 P571"
+    },
+    {
+      "id": "Q38568",
+      "label": "São Paulo FC",
+      "sub": "Brazil",
+      "value": 1930,
+      "display": "1930",
+      "sourceRef": "Wikidata Q38568 P571"
+    },
+    {
+      "id": "Q18750",
+      "label": "Wigan Athletic F.C.",
+      "sub": "UK",
+      "value": 1932,
+      "display": "1932",
+      "sourceRef": "Wikidata Q18750 P571"
+    },
+    {
+      "id": "Q172969",
+      "label": "FC Shakhtar Donetsk",
+      "sub": "Ukraine",
+      "value": 1936,
+      "display": "1936",
+      "sourceRef": "Wikidata Q172969 P571"
+    },
+    {
+      "id": "Q19516",
+      "label": "Lille OSC",
+      "sub": "France",
+      "value": 1944,
+      "display": "1944",
+      "sourceRef": "Wikidata Q19516 P571"
+    },
+    {
+      "id": "Q173009",
+      "label": "FK Crvena zvezda",
+      "sub": "Serbia",
+      "value": 1945,
+      "display": "1945",
+      "sourceRef": "Wikidata Q173009 P571"
+    },
+    {
+      "id": "Q1457",
+      "label": "U.C. Sampdoria",
+      "sub": "Italy",
+      "value": 1946,
+      "display": "1946",
+      "sourceRef": "Wikidata Q1457 P571"
+    },
+    {
+      "id": "Q179658",
+      "label": "FCSB",
+      "sub": "Romania",
+      "value": 1947,
+      "display": "1947",
+      "sourceRef": "Wikidata Q179658 P571"
+    },
+    {
+      "id": "Q104770",
+      "label": "1. FC Köln",
+      "sub": "Germany",
+      "value": 1948,
+      "display": "1948",
+      "sourceRef": "Wikidata Q104770 P571"
+    },
+    {
+      "id": "Q714581",
+      "label": "Nea Salamis Famagusta FC",
+      "sub": "Cyprus",
+      "value": 1948,
+      "display": "1948",
+      "sourceRef": "Wikidata Q714581 P571"
+    },
+    {
+      "id": "Q704",
+      "label": "Olympique Lyonnais",
+      "sub": "France",
+      "value": 1950,
+      "display": "1950",
+      "sourceRef": "Wikidata Q704 P571"
+    },
+    {
+      "id": "Q482764",
+      "label": "Al-Nassr",
+      "sub": "Saudi Arabia",
+      "value": 1955,
+      "display": "1955",
+      "sourceRef": "Wikidata Q482764 P571"
+    },
+    {
+      "id": "Q170040",
+      "label": "Rubin Kazan",
+      "sub": "Russia",
+      "value": 1958,
+      "display": "1958",
+      "sourceRef": "Wikidata Q170040 P571"
+    },
+    {
+      "id": "Q19603",
+      "label": "FC Twente",
+      "sub": "Netherlands",
+      "value": 1965,
+      "display": "1965",
+      "sourceRef": "Wikidata Q19603 P571"
+    },
+    {
+      "id": "Q141971",
+      "label": "1. FC Union Berlin",
+      "sub": "Germany",
+      "value": 1966,
+      "display": "1966",
+      "sourceRef": "Wikidata Q141971 P571"
+    },
+    {
+      "id": "Q483020",
+      "label": "Paris Saint-Germain FC",
+      "sub": "France",
+      "value": 1970,
+      "display": "1970",
+      "sourceRef": "Wikidata Q483020 P571"
+    },
+    {
+      "id": "Q2768",
+      "label": "Torino FC",
+      "sub": "Italy",
+      "value": 2005,
+      "display": "2005",
+      "sourceRef": "Wikidata Q2768 P571"
+    },
+    {
+      "id": "Q702455",
+      "label": "RB Leipzig",
+      "sub": "Germany",
+      "value": 2009,
+      "display": "2009",
+      "sourceRef": "Wikidata Q702455 P571"
+    }
+  ]
+}

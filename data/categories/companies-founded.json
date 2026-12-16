@@ -1,0 +1,1068 @@
+{
+  "id": "companies-founded",
+  "group": "group4a",
+  "title": "Famous Companies: Year Founded",
+  "prompt": "Sort these companies by the year they were founded.",
+  "unit": "year",
+  "normalSort": "asc",
+  "directions": {
+    "asc": "Oldest → Newest",
+    "desc": "Newest → Oldest"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapAbs": 1
+  },
+  "sourceNote": "Founding year — Wikidata P571 (inception, exact year; preferred-rank years first, else all values within 2 years) via QLever; sector P452 and country P17 (REST Countries short names). Businesses, companies, public companies, enterprises, multinationals, conglomerates and corporations (P31 Q4830453 / Q783794 / Q891723 / Q6881511 / Q161726 / Q778575 / Q167037) with ≥ 45 sitelinks, founded 1700–2020; dissolved companies (P576), government bodies, universities, sports clubs, political parties, newspapers and other media outlets, websites and online databases, names with a year or parentheses and same-named rivals excluded. Retrieved 2026-12-16.",
+  "sources": [
+    {
+      "name": "QLever Wikidata SPARQL: company index (QID, sitelinks, label) [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:24Z",
+      "sha256": "6b74f8856db8888ac2dfd9b8e653b6fcd740fdf378a80bed708a6e7561215195",
+      "bytes": 287368
+    },
+    {
+      "name": "QLever Wikidata SPARQL: company P571 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:24Z",
+      "sha256": "898ea07ba385b3c37b39adfe20905cd9c9a1b8e008cfb2789f2440a1fc15cb02",
+      "bytes": 67402
+    },
+    {
+      "name": "QLever Wikidata SPARQL: company P571 (batch 2, 80 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:25Z",
+      "sha256": "9bf3b709a845238314bc3affbbe76b67d027cbdd668fe54af08532ba9ff18195",
+      "bytes": 42961
+    },
+    {
+      "name": "QLever Wikidata SPARQL: company P576 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:25Z",
+      "sha256": "ad37ec633962807081f6e91b3a8377ed6d71427c3cc74cc068d094e25c84398c",
+      "bytes": 671
+    },
+    {
+      "name": "QLever Wikidata SPARQL: company P576 (batch 2, 57 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:26Z",
+      "sha256": "72b6471da436ae15894717911d5f13d316b47007db02fbe94674e5011f4500f4",
+      "bytes": 488
+    },
+    {
+      "name": "QLever Wikidata SPARQL: company P31 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:26Z",
+      "sha256": "91992fa1d2fb1f3ded8276a74cd9c5914b75ad612e3fb76ac1b5077905d8e1eb",
+      "bytes": 95197
+    },
+    {
+      "name": "QLever Wikidata SPARQL: company P31 (batch 2, 57 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:27Z",
+      "sha256": "66465bab3905bfcf1898521ea2d6f463d51904d2969aaf776e55cec87231bb5f",
+      "bytes": 38913
+    },
+    {
+      "name": "QLever Wikidata SPARQL: company P452 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:27Z",
+      "sha256": "1744e9df186c0ec3d926e3ecb7dabfc3b1ada5d05ed003f01d666346a7b83317",
+      "bytes": 52676
+    },
+    {
+      "name": "QLever Wikidata SPARQL: company P452 (batch 2, 57 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:28Z",
+      "sha256": "377e6f584712963f335e9488593e08e4c424d12b116b7eaafcb4fab7d049e30b",
+      "bytes": 21651
+    },
+    {
+      "name": "QLever Wikidata SPARQL: company P17 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:28Z",
+      "sha256": "a42f1a7d78e6560f6c331ad58b80b187e168c0dc6dcc9c5148da63ab0b5becd2",
+      "bytes": 30621
+    },
+    {
+      "name": "QLever Wikidata SPARQL: company P17 (batch 2, 57 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:29Z",
+      "sha256": "a80b3a46f7b6421f1d6a3167f739e2121764935ada2fe51114498adb3aa93ef8",
+      "bytes": 14832
+    },
+    {
+      "name": "REST Countries v3.1 source file (official GitLab repository)",
+      "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
+      "retrievedAt": "2026-12-16T06:05:23Z",
+      "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
+      "bytes": 1475287
+    }
+  ],
+  "generatedAt": "2026-12-16T06:05:23Z",
+  "generator": "scripts/fetch_group4a_world.py v1.1.0",
+  "itemCount": 120,
+  "items": [
+    {
+      "id": "Q194297",
+      "label": "Guinness",
+      "sub": "Ireland",
+      "value": 1759,
+      "display": "1759",
+      "sourceRef": "Wikidata Q194297 P571"
+    },
+    {
+      "id": "Q212405",
+      "label": "Procter & Gamble",
+      "sub": "Consumer goods · USA",
+      "value": 1837,
+      "display": "1837",
+      "sourceRef": "Wikidata Q212405 P571"
+    },
+    {
+      "id": "Q81230",
+      "label": "Siemens",
+      "sub": "Tech · Germany",
+      "value": 1847,
+      "display": "1847",
+      "sourceRef": "Wikidata Q81230 P571"
+    },
+    {
+      "id": "Q206921",
+      "label": "Pfizer",
+      "sub": "Pharma · USA",
+      "value": 1849,
+      "display": "1849",
+      "sourceRef": "Wikidata Q206921 P571"
+    },
+    {
+      "id": "Q152051",
+      "label": "Bayer",
+      "sub": "Pharma · Germany",
+      "value": 1863,
+      "display": "1863",
+      "sourceRef": "Wikidata Q152051 P571"
+    },
+    {
+      "id": "Q1418",
+      "label": "Nokia",
+      "sub": "Industrial · Finland",
+      "value": 1865,
+      "display": "1865",
+      "sourceRef": "Wikidata Q1418 P571"
+    },
+    {
+      "id": "Q160746",
+      "label": "Nestlé",
+      "sub": "Food · Switzerland",
+      "value": 1866,
+      "display": "1866",
+      "sourceRef": "Wikidata Q160746 P571"
+    },
+    {
+      "id": "Q66048",
+      "label": "Deutsche Bank",
+      "sub": "Insurance · Germany",
+      "value": 1870,
+      "display": "1870",
+      "sourceRef": "Wikidata Q66048 P571"
+    },
+    {
+      "id": "Q49125",
+      "label": "Toshiba",
+      "sub": "Tech · Japan",
+      "value": 1875,
+      "display": "1875",
+      "sourceRef": "Wikidata Q49125 P571"
+    },
+    {
+      "id": "Q486269",
+      "label": "Kodak",
+      "sub": "Chemicals · USA",
+      "value": 1880,
+      "display": "1880",
+      "sourceRef": "Wikidata Q486269 P571"
+    },
+    {
+      "id": "Q156238",
+      "label": "ExxonMobil",
+      "sub": "Energy · USA",
+      "value": 1882,
+      "display": "1882",
+      "sourceRef": "Wikidata Q156238 P571"
+    },
+    {
+      "id": "Q234021",
+      "label": "Robert Bosch",
+      "sub": "Tech · Germany",
+      "value": 1886,
+      "display": "1886",
+      "sourceRef": "Wikidata Q234021 P571"
+    },
+    {
+      "id": "Q3295867",
+      "label": "The Coca-Cola Company",
+      "sub": "Consumer goods · USA",
+      "value": 1886,
+      "display": "1886",
+      "sourceRef": "Wikidata Q3295867 P571"
+    },
+    {
+      "id": "Q154950",
+      "label": "Shell",
+      "sub": "Energy · UK",
+      "value": 1890,
+      "display": "1890",
+      "sourceRef": "Wikidata Q154950 P571"
+    },
+    {
+      "id": "Q170416",
+      "label": "Koninklijke Philips NV",
+      "sub": "Tech · Netherlands",
+      "value": 1891,
+      "display": "1891",
+      "sourceRef": "Wikidata Q170416 P571"
+    },
+    {
+      "id": "Q218115",
+      "label": "Chanel",
+      "sub": "Fashion · France",
+      "value": 1899,
+      "display": "1899",
+      "sourceRef": "Wikidata Q218115 P571"
+    },
+    {
+      "id": "Q27597",
+      "label": "Fiat",
+      "sub": "Automotive · Italy",
+      "value": 1899,
+      "display": "1899",
+      "sourceRef": "Wikidata Q27597 P571"
+    },
+    {
+      "id": "Q44294",
+      "label": "Ford Motor Company",
+      "sub": "Automotive · USA",
+      "value": 1903,
+      "display": "1903",
+      "sourceRef": "Wikidata Q44294 P571"
+    },
+    {
+      "id": "Q62288",
+      "label": "Rolex",
+      "sub": "Construction · Switzerland",
+      "value": 1905,
+      "display": "1905",
+      "sourceRef": "Wikidata Q62288 P571"
+    },
+    {
+      "id": "Q81965",
+      "label": "General Motors",
+      "sub": "Automotive · USA",
+      "value": 1908,
+      "display": "1908",
+      "sourceRef": "Wikidata Q81965 P571"
+    },
+    {
+      "id": "Q23317",
+      "label": "Audi AG",
+      "sub": "Automotive · Germany",
+      "value": 1909,
+      "display": "1909",
+      "sourceRef": "Wikidata Q23317 P571"
+    },
+    {
+      "id": "Q152057",
+      "label": "BP",
+      "sub": "Energy · UK",
+      "value": 1909,
+      "display": "1909",
+      "sourceRef": "Wikidata Q152057 P571"
+    },
+    {
+      "id": "Q181642",
+      "label": "Suzuki Motor Corporation",
+      "sub": "Automotive · Japan",
+      "value": 1909,
+      "display": "1909",
+      "sourceRef": "Wikidata Q181642 P571"
+    },
+    {
+      "id": "Q26921",
+      "label": "Alfa Romeo",
+      "sub": "Automotive · Italy",
+      "value": 1910,
+      "display": "1910",
+      "sourceRef": "Wikidata Q26921 P571"
+    },
+    {
+      "id": "Q37156",
+      "label": "IBM",
+      "sub": "Tech · USA",
+      "value": 1911,
+      "display": "1911",
+      "sourceRef": "Wikidata Q37156 P571"
+    },
+    {
+      "id": "Q193136",
+      "label": "Prada",
+      "sub": "Fashion · Italy",
+      "value": 1913,
+      "display": "1913",
+      "sourceRef": "Wikidata Q193136 P571"
+    },
+    {
+      "id": "Q35962",
+      "label": "Maserati",
+      "sub": "Automotive · Italy",
+      "value": 1914,
+      "display": "1914",
+      "sourceRef": "Wikidata Q35962 P571"
+    },
+    {
+      "id": "Q26678",
+      "label": "BMW",
+      "sub": "Automotive · Germany",
+      "value": 1916,
+      "display": "1916",
+      "sourceRef": "Wikidata Q26678 P571"
+    },
+    {
+      "id": "Q66",
+      "label": "Boeing",
+      "sub": "Aerospace · USA",
+      "value": 1916,
+      "display": "1916",
+      "sourceRef": "Wikidata Q66 P571"
+    },
+    {
+      "id": "Q1218180",
+      "label": "Nikon",
+      "sub": "Japan",
+      "value": 1917,
+      "display": "1917",
+      "sourceRef": "Wikidata Q1218180 P571"
+    },
+    {
+      "id": "Q53247",
+      "label": "Panasonic Holdings Corporation",
+      "sub": "Tech · Japan",
+      "value": 1918,
+      "display": "1918",
+      "sourceRef": "Wikidata Q53247 P571"
+    },
+    {
+      "id": "Q8766",
+      "label": "British Airways",
+      "sub": "UK",
+      "value": 1919,
+      "display": "1919",
+      "sourceRef": "Wikidata Q8766 P571"
+    },
+    {
+      "id": "Q35996",
+      "label": "Mazda",
+      "sub": "Automotive · Japan",
+      "value": 1920,
+      "display": "1920",
+      "sourceRef": "Wikidata Q35996 P571"
+    },
+    {
+      "id": "Q178516",
+      "label": "Gucci",
+      "sub": "Fashion · Italy",
+      "value": 1921,
+      "display": "1921",
+      "sourceRef": "Wikidata Q178516 P571"
+    },
+    {
+      "id": "Q58707",
+      "label": "Aeroflot",
+      "sub": "Airline · Russia",
+      "value": 1923,
+      "display": "1923",
+      "sourceRef": "Wikidata Q58707 P571"
+    },
+    {
+      "id": "Q7414",
+      "label": "The Walt Disney Company",
+      "sub": "Media · USA",
+      "value": 1923,
+      "display": "1923",
+      "sourceRef": "Wikidata Q7414 P571"
+    },
+    {
+      "id": "Q179200",
+      "label": "Metro-Goldwyn-Mayer",
+      "sub": "Media · USA",
+      "value": 1924,
+      "display": "1924",
+      "sourceRef": "Wikidata Q179200 P571"
+    },
+    {
+      "id": "Q154037",
+      "label": "TotalEnergies",
+      "sub": "Energy · France",
+      "value": 1924,
+      "display": "1924",
+      "sourceRef": "Wikidata Q154037 P571"
+    },
+    {
+      "id": "Q188920",
+      "label": "Delta Air Lines",
+      "sub": "Airline · USA",
+      "value": 1925,
+      "display": "1925",
+      "sourceRef": "Wikidata Q188920 P571"
+    },
+    {
+      "id": "Q36008",
+      "label": "Mercedes-Benz",
+      "sub": "Automotive · Germany",
+      "value": 1926,
+      "display": "1926",
+      "sourceRef": "Wikidata Q36008 P571"
+    },
+    {
+      "id": "Q174769",
+      "label": "United Airlines",
+      "sub": "Airline · USA",
+      "value": 1926,
+      "display": "1926",
+      "sourceRef": "Wikidata Q174769 P571"
+    },
+    {
+      "id": "Q163810",
+      "label": "AB Volvo",
+      "sub": "Automotive · Sweden",
+      "value": 1927,
+      "display": "1927",
+      "sourceRef": "Wikidata Q163810 P571"
+    },
+    {
+      "id": "Q157062",
+      "label": "Unilever",
+      "sub": "Consumer goods · UK / Netherlands",
+      "value": 1929,
+      "display": "1929",
+      "sourceRef": "Wikidata Q157062 P571"
+    },
+    {
+      "id": "Q524757",
+      "label": "KFC",
+      "sub": "Restaurants · USA",
+      "value": 1930,
+      "display": "1930",
+      "sourceRef": "Wikidata Q524757 P571"
+    },
+    {
+      "id": "Q40993",
+      "label": "Porsche",
+      "sub": "Automotive · Germany",
+      "value": 1931,
+      "display": "1931",
+      "sourceRef": "Wikidata Q40993 P571"
+    },
+    {
+      "id": "Q20165",
+      "label": "Nissan",
+      "sub": "Automotive · Japan",
+      "value": 1933,
+      "display": "1933",
+      "sourceRef": "Wikidata Q20165 P571"
+    },
+    {
+      "id": "Q4548",
+      "label": "Turkish Airlines",
+      "sub": "Turkey",
+      "value": 1933,
+      "display": "1933",
+      "sourceRef": "Wikidata Q4548 P571"
+    },
+    {
+      "id": "Q38903",
+      "label": "Universal Music Group",
+      "sub": "Media · USA",
+      "value": 1934,
+      "display": "1934",
+      "sourceRef": "Wikidata Q38903 P571"
+    },
+    {
+      "id": "Q185339",
+      "label": "Air Canada",
+      "sub": "Airline · Canada",
+      "value": 1937,
+      "display": "1937",
+      "sourceRef": "Wikidata Q185339 P571"
+    },
+    {
+      "id": "Q62621",
+      "label": "Canon Inc.",
+      "sub": "Tech · Japan",
+      "value": 1937,
+      "display": "1937",
+      "sourceRef": "Wikidata Q62621 P571"
+    },
+    {
+      "id": "Q53268",
+      "label": "Toyota",
+      "sub": "Automotive · Japan",
+      "value": 1937,
+      "display": "1937",
+      "sourceRef": "Wikidata Q53268 P571"
+    },
+    {
+      "id": "Q156578",
+      "label": "Volkswagen Group",
+      "sub": "Automotive · Germany",
+      "value": 1937,
+      "display": "1937",
+      "sourceRef": "Wikidata Q156578 P571"
+    },
+    {
+      "id": "Q80978",
+      "label": "Hewlett-Packard",
+      "sub": "Tech · USA",
+      "value": 1939,
+      "display": "1939",
+      "sourceRef": "Wikidata Q80978 P571"
+    },
+    {
+      "id": "Q213271",
+      "label": "Baku Metro",
+      "sub": "Azerbaijan",
+      "value": 1940,
+      "display": "1940",
+      "sourceRef": "Wikidata Q213271 P571"
+    },
+    {
+      "id": "Q38076",
+      "label": "McDonald's",
+      "sub": "Restaurants · USA",
+      "value": 1940,
+      "display": "1940",
+      "sourceRef": "Wikidata Q38076 P571"
+    },
+    {
+      "id": "Q30113",
+      "label": "Jeep",
+      "sub": "Automotive · USA",
+      "value": 1941,
+      "display": "1941",
+      "sourceRef": "Wikidata Q30113 P571"
+    },
+    {
+      "id": "Q35349",
+      "label": "Kia",
+      "sub": "Automotive · South Korea",
+      "value": 1944,
+      "display": "1944",
+      "sourceRef": "Wikidata Q35349 P571"
+    },
+    {
+      "id": "Q584601",
+      "label": "Baskin-Robbins",
+      "sub": "USA",
+      "value": 1945,
+      "display": "1945",
+      "sourceRef": "Wikidata Q584601 P571"
+    },
+    {
+      "id": "Q187854",
+      "label": "Scandinavian Airlines",
+      "sub": "Airline · Denmark / Norway",
+      "value": 1946,
+      "display": "1946",
+      "sourceRef": "Wikidata Q187854 P571"
+    },
+    {
+      "id": "Q41187",
+      "label": "Sony Group",
+      "sub": "Tech · Japan",
+      "value": 1946,
+      "display": "1946",
+      "sourceRef": "Wikidata Q41187 P571"
+    },
+    {
+      "id": "Q27586",
+      "label": "Ferrari",
+      "sub": "Automotive · Italy",
+      "value": 1947,
+      "display": "1947",
+      "sourceRef": "Wikidata Q27586 P571"
+    },
+    {
+      "id": "Q188326",
+      "label": "H&M",
+      "sub": "Fashion · Sweden",
+      "value": 1947,
+      "display": "1947",
+      "sourceRef": "Wikidata Q188326 P571"
+    },
+    {
+      "id": "Q136778",
+      "label": "LG Group",
+      "sub": "Conglomerate · South Korea",
+      "value": 1947,
+      "display": "1947",
+      "sourceRef": "Wikidata Q136778 P571"
+    },
+    {
+      "id": "Q9584",
+      "label": "Honda",
+      "sub": "Industrial · Japan",
+      "value": 1948,
+      "display": "1948",
+      "sourceRef": "Wikidata Q9584 P571"
+    },
+    {
+      "id": "Q35886",
+      "label": "Lamborghini",
+      "sub": "Automotive · Italy",
+      "value": 1948,
+      "display": "1948",
+      "sourceRef": "Wikidata Q35886 P571"
+    },
+    {
+      "id": "Q157064",
+      "label": "Puma",
+      "sub": "Fashion · Germany",
+      "value": 1948,
+      "display": "1948",
+      "sourceRef": "Wikidata Q157064 P571"
+    },
+    {
+      "id": "Q1538507",
+      "label": "Jack in the Box",
+      "sub": "Restaurants · USA",
+      "value": 1951,
+      "display": "1951",
+      "sourceRef": "Wikidata Q1538507 P571"
+    },
+    {
+      "id": "Q35339",
+      "label": "WWE",
+      "sub": "USA",
+      "value": 1952,
+      "display": "1952",
+      "sourceRef": "Wikidata Q35339 P571"
+    },
+    {
+      "id": "Q158888",
+      "label": "Yamaha Motor Company",
+      "sub": "Industrial · Japan",
+      "value": 1955,
+      "display": "1955",
+      "sourceRef": "Wikidata Q158888 P571"
+    },
+    {
+      "id": "Q328840",
+      "label": "Visa Inc.",
+      "sub": "Finance · USA",
+      "value": 1958,
+      "display": "1958",
+      "sourceRef": "Wikidata Q328840 P571"
+    },
+    {
+      "id": "Q122741",
+      "label": "Sega",
+      "sub": "Video games · Japan",
+      "value": 1960,
+      "display": "1960",
+      "sourceRef": "Wikidata Q122741 P571"
+    },
+    {
+      "id": "Q334800",
+      "label": "PepsiCo",
+      "sub": "Consumer goods · USA / Belgium",
+      "value": 1961,
+      "display": "1961",
+      "sourceRef": "Wikidata Q334800 P571"
+    },
+    {
+      "id": "Q483915",
+      "label": "Nike",
+      "sub": "Fashion · USA",
+      "value": 1964,
+      "display": "1964",
+      "sourceRef": "Wikidata Q483915 P571"
+    },
+    {
+      "id": "Q32245",
+      "label": "Singapore Airlines",
+      "sub": "Airline · Singapore",
+      "value": 1964,
+      "display": "1964",
+      "sourceRef": "Wikidata Q32245 P571"
+    },
+    {
+      "id": "Q188822",
+      "label": "Asian Development Bank",
+      "sub": "Philippines",
+      "value": 1966,
+      "display": "1966",
+      "sourceRef": "Wikidata Q188822 P571"
+    },
+    {
+      "id": "Q55931",
+      "label": "Hyundai Motor Company",
+      "sub": "Automotive · Germany / South Korea",
+      "value": 1967,
+      "display": "1967",
+      "sourceRef": "Wikidata Q55931 P571"
+    },
+    {
+      "id": "Q248",
+      "label": "Intel",
+      "sub": "Tech · USA",
+      "value": 1968,
+      "display": "1968",
+      "sourceRef": "Wikidata Q248 P571"
+    },
+    {
+      "id": "Q128896",
+      "label": "AMD",
+      "sub": "Tech · USA",
+      "value": 1969,
+      "display": "1969",
+      "sourceRef": "Wikidata Q128896 P571"
+    },
+    {
+      "id": "Q67",
+      "label": "Airbus Commercial Aircraft",
+      "sub": "Aerospace · France",
+      "value": 1969,
+      "display": "1969",
+      "sourceRef": "Wikidata Q67 P571"
+    },
+    {
+      "id": "Q308952",
+      "label": "Malaysia Airlines",
+      "sub": "Malaysia",
+      "value": 1972,
+      "display": "1972",
+      "sourceRef": "Wikidata Q308952 P571"
+    },
+    {
+      "id": "Q552581",
+      "label": "SAP",
+      "sub": "Tech · Germany",
+      "value": 1972,
+      "display": "1972",
+      "sourceRef": "Wikidata Q552581 P571"
+    },
+    {
+      "id": "Q47099",
+      "label": "Grupo Televisa",
+      "sub": "Media · Mexico",
+      "value": 1973,
+      "display": "1973",
+      "sourceRef": "Wikidata Q47099 P571"
+    },
+    {
+      "id": "Q2283",
+      "label": "Microsoft",
+      "sub": "Industrial · USA",
+      "value": 1975,
+      "display": "1975",
+      "sourceRef": "Wikidata Q2283 P571"
+    },
+    {
+      "id": "Q312",
+      "label": "Apple Inc.",
+      "sub": "Tech · USA",
+      "value": 1976,
+      "display": "1976",
+      "sourceRef": "Wikidata Q312 P571"
+    },
+    {
+      "id": "Q19900",
+      "label": "Oracle Corporation",
+      "sub": "Tech · USA",
+      "value": 1977,
+      "display": "1977",
+      "sourceRef": "Wikidata Q19900 P571"
+    },
+    {
+      "id": "Q35907",
+      "label": "Land Rover",
+      "sub": "Automotive · UK",
+      "value": 1978,
+      "display": "1978",
+      "sourceRef": "Wikidata Q35907 P571"
+    },
+    {
+      "id": "Q11463",
+      "label": "Adobe",
+      "sub": "Tech · USA",
+      "value": 1982,
+      "display": "1982",
+      "sourceRef": "Wikidata Q11463 P571"
+    },
+    {
+      "id": "Q173941",
+      "label": "Electronic Arts",
+      "sub": "Video games · USA",
+      "value": 1982,
+      "display": "1982",
+      "sourceRef": "Wikidata Q173941 P571"
+    },
+    {
+      "id": "Q4923294",
+      "label": "GMM Grammy",
+      "sub": "Media · Thailand",
+      "value": 1983,
+      "display": "1983",
+      "sourceRef": "Wikidata Q4923294 P571"
+    },
+    {
+      "id": "Q14799",
+      "label": "Lenovo",
+      "sub": "Tech · China",
+      "value": 1984,
+      "display": "1984",
+      "sourceRef": "Wikidata Q14799 P571"
+    },
+    {
+      "id": "Q26070",
+      "label": "Uniqlo",
+      "sub": "Fashion · Japan",
+      "value": 1984,
+      "display": "1984",
+      "sourceRef": "Wikidata Q26070 P571"
+    },
+    {
+      "id": "Q170614",
+      "label": "Ryanair",
+      "sub": "Ireland",
+      "value": 1985,
+      "display": "1985",
+      "sourceRef": "Wikidata Q170614 P571"
+    },
+    {
+      "id": "Q127552",
+      "label": "Pixar",
+      "sub": "Media · USA",
+      "value": 1986,
+      "display": "1986",
+      "sourceRef": "Wikidata Q127552 P571"
+    },
+    {
+      "id": "Q160120",
+      "label": "Huawei",
+      "sub": "Tech · China",
+      "value": 1987,
+      "display": "1987",
+      "sourceRef": "Wikidata Q160120 P571"
+    },
+    {
+      "id": "Q152864",
+      "label": "ASUS",
+      "sub": "Tech · Taiwan",
+      "value": 1989,
+      "display": "1989",
+      "sourceRef": "Wikidata Q152864 P571"
+    },
+    {
+      "id": "Q30873",
+      "label": "Dell Inc.",
+      "sub": "Tech · USA",
+      "value": 1989,
+      "display": "1989",
+      "sourceRef": "Wikidata Q30873 P571"
+    },
+    {
+      "id": "Q102673",
+      "label": "Gazprom",
+      "sub": "Industrial · Russia",
+      "value": 1989,
+      "display": "1989",
+      "sourceRef": "Wikidata Q102673 P571"
+    },
+    {
+      "id": "Q37312",
+      "label": "IMDb",
+      "sub": "UK",
+      "value": 1990,
+      "display": "1990",
+      "sourceRef": "Wikidata Q37312 P571"
+    },
+    {
+      "id": "Q182477",
+      "label": "Nvidia",
+      "sub": "Tech · USA",
+      "value": 1993,
+      "display": "1993",
+      "sourceRef": "Wikidata Q182477 P571"
+    },
+    {
+      "id": "Q1281055",
+      "label": "TV Azteca",
+      "sub": "Media · Mexico",
+      "value": 1993,
+      "display": "1993",
+      "sourceRef": "Wikidata Q1281055 P571"
+    },
+    {
+      "id": "Q3884",
+      "label": "Amazon",
+      "sub": "Tech · USA",
+      "value": 1994,
+      "display": "1994",
+      "sourceRef": "Wikidata Q3884 P571"
+    },
+    {
+      "id": "Q7240",
+      "label": "Lockheed Martin",
+      "sub": "Tech · USA",
+      "value": 1995,
+      "display": "1995",
+      "sourceRef": "Wikidata Q7240 P571"
+    },
+    {
+      "id": "Q186012",
+      "label": "HTC",
+      "sub": "Tech · Taiwan",
+      "value": 1997,
+      "display": "1997",
+      "sourceRef": "Wikidata Q186012 P571"
+    },
+    {
+      "id": "Q95",
+      "label": "Google",
+      "sub": "Tech · USA",
+      "value": 1998,
+      "display": "1998",
+      "sourceRef": "Wikidata Q95 P571"
+    },
+    {
+      "id": "Q27530",
+      "label": "Mercedes-Benz Group",
+      "sub": "Automotive · Germany",
+      "value": 1998,
+      "display": "1998",
+      "sourceRef": "Wikidata Q27530 P571"
+    },
+    {
+      "id": "Q105584",
+      "label": "Rotten Tomatoes",
+      "sub": "USA",
+      "value": 1998,
+      "display": "1998",
+      "sourceRef": "Wikidata Q105584 P571"
+    },
+    {
+      "id": "Q14772",
+      "label": "Baidu",
+      "sub": "Tech · China",
+      "value": 2000,
+      "display": "2000",
+      "sourceRef": "Wikidata Q14772 P571"
+    },
+    {
+      "id": "Q2308012",
+      "label": "Bugatti Automobiles S.A.S.",
+      "sub": "Automotive · France",
+      "value": 2000,
+      "display": "2000",
+      "sourceRef": "Wikidata Q2308012 P571"
+    },
+    {
+      "id": "Q5281",
+      "label": "Yandex",
+      "sub": "Tech · Russia",
+      "value": 2000,
+      "display": "2000",
+      "sourceRef": "Wikidata Q5281 P571"
+    },
+    {
+      "id": "Q193701",
+      "label": "SpaceX",
+      "sub": "USA",
+      "value": 2002,
+      "display": "2002",
+      "sourceRef": "Wikidata Q193701 P571"
+    },
+    {
+      "id": "Q478214",
+      "label": "Tesla",
+      "sub": "Automotive · USA",
+      "value": 2003,
+      "display": "2003",
+      "sourceRef": "Wikidata Q478214 P571"
+    },
+    {
+      "id": "Q380",
+      "label": "Meta Platforms",
+      "sub": "Tech · USA",
+      "value": 2004,
+      "display": "2004",
+      "sourceRef": "Wikidata Q380 P571"
+    },
+    {
+      "id": "Q2084900",
+      "label": "oppo",
+      "sub": "Tech · China",
+      "value": 2004,
+      "display": "2004",
+      "sourceRef": "Wikidata Q2084900 P571"
+    },
+    {
+      "id": "Q35476",
+      "label": "AT&T",
+      "sub": "Telecom · USA",
+      "value": 2005,
+      "display": "2005",
+      "sourceRef": "Wikidata Q35476 P571"
+    },
+    {
+      "id": "Q56760250",
+      "label": "Sony Music",
+      "sub": "Media · USA",
+      "value": 2009,
+      "display": "2009",
+      "sourceRef": "Wikidata Q56760250 P571"
+    },
+    {
+      "id": "Q780442",
+      "label": "Uber",
+      "sub": "Tech · USA",
+      "value": 2009,
+      "display": "2009",
+      "sourceRef": "Wikidata Q780442 P571"
+    },
+    {
+      "id": "Q1636958",
+      "label": "Xiaomi",
+      "sub": "Tech · China",
+      "value": 2010,
+      "display": "2010",
+      "sourceRef": "Wikidata Q1636958 P571"
+    },
+    {
+      "id": "Q20800404",
+      "label": "Alphabet Inc.",
+      "sub": "Tech · USA",
+      "value": 2015,
+      "display": "2015",
+      "sourceRef": "Wikidata Q20800404 P571"
+    },
+    {
+      "id": "Q51779763",
+      "label": "Bamboo Airways",
+      "sub": "Vietnam",
+      "value": 2018,
+      "display": "2018",
+      "sourceRef": "Wikidata Q51779763 P571"
+    },
+    {
+      "id": "Q6039733",
+      "label": "Togg",
+      "sub": "Automotive · Turkey",
+      "value": 2018,
+      "display": "2018",
+      "sourceRef": "Wikidata Q6039733 P571"
+    }
+  ]
+}

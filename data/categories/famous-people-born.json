@@ -1,0 +1,1185 @@
+{
+  "id": "famous-people-born",
+  "group": "group4a",
+  "title": "Famous People: Birth Year",
+  "prompt": "Sort these people by the year they were born.",
+  "unit": "year",
+  "normalSort": "asc",
+  "directions": {
+    "asc": "Oldest → Newest",
+    "desc": "Newest → Oldest"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapAbs": 1
+  },
+  "sourceNote": "Birth year — Wikidata P569 (date of birth, exact year, all values within 1 year) via QLever; occupation P106 and country of citizenship P27 (historical states mapped to today's country; else country of the place of birth P19/P17; REST Countries short names). Humans (P31 Q5) with ≥ 110 sitelinks and ≥ 75 Wikidata statements, born 1400–1995, whose occupations are in science, arts, literature, music, philosophy, sport, exploration, film, business or history; heads of state or government (P39), monarchs, dictators, revolutionaries, religious figures, mainly political or military figures, fictional or legendary figures and same-named rivals excluded. Retrieved 2026-12-16.",
+  "sources": [
+    {
+      "name": "QLever Wikidata SPARQL: person index (QID, sitelinks, label) [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:50Z",
+      "sha256": "faf5ae2d4ce6e86ad5980e50a6c53430d3186dacfd2eb52edec6af241b7c0a3d",
+      "bytes": 445636
+    },
+    {
+      "name": "QLever Wikidata SPARQL: person P569 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:51Z",
+      "sha256": "48c5183de00194a5d30b050a69534d8258f8a5af21c068517dea302a53274cbc",
+      "bytes": 83346
+    },
+    {
+      "name": "QLever Wikidata SPARQL: person P569 (batch 2, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:51Z",
+      "sha256": "bb59c41a1adb94a93264dad027a677d711daf69d30f694ba9424645f9181c4bf",
+      "bytes": 69924
+    },
+    {
+      "name": "QLever Wikidata SPARQL: person P569 (batch 3, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:52Z",
+      "sha256": "8c4ab614a07b1fb50afddf81bc60b11030774f6d8561d9ba47fee8a2a975d3dc",
+      "bytes": 80395
+    },
+    {
+      "name": "QLever Wikidata SPARQL: person STATEMENTS (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:52Z",
+      "sha256": "79069967a9232b64266738421d36b75a796de02041caf374f4069eb8dc6bf995",
+      "bytes": 19564
+    },
+    {
+      "name": "QLever Wikidata SPARQL: person STATEMENTS (batch 2, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:53Z",
+      "sha256": "a23cb3a71fa8703d6d4d7b9db825bb24b3a868f924c4adfc23b0f7207d36699e",
+      "bytes": 19610
+    },
+    {
+      "name": "QLever Wikidata SPARQL: person STATEMENTS (batch 3, 63 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:55Z",
+      "sha256": "b1879b5d5ec630fa2d40f22389795dec805e991cf7afac3ea99c3de475e5204d",
+      "bytes": 10371
+    },
+    {
+      "name": "QLever Wikidata SPARQL: person P31 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:56Z",
+      "sha256": "01abbb1547758266b08637fc024f24b7ebb99eff2ecef921a0f87fd4cf1d8f79",
+      "bytes": 23893
+    },
+    {
+      "name": "QLever Wikidata SPARQL: person P31 (batch 2, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:56Z",
+      "sha256": "ba24c86f3999376d30666149b166f29016286928100ff3ce94ee0b3e1fb575f5",
+      "bytes": 23941
+    },
+    {
+      "name": "QLever Wikidata SPARQL: person P31 (batch 3, 63 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:56Z",
+      "sha256": "e01ee19b64a4c8ca0e7e19cc4be6eaf4693a41630398550e7487e975a75a6d09",
+      "bytes": 12651
+    },
+    {
+      "name": "QLever Wikidata SPARQL: person P106 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:05:59Z",
+      "sha256": "e55f587ac64a07b211af1cc4521c81c496b10cbfb9e51d03cba810d230705073",
+      "bytes": 242684
+    },
+    {
+      "name": "QLever Wikidata SPARQL: person P106 (batch 2, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:06:00Z",
+      "sha256": "50fa291f346f615486ba8983c5aba97cfa55f69ec4f1fe98aaeb4a47773ef1b8",
+      "bytes": 192844
+    },
+    {
+      "name": "QLever Wikidata SPARQL: person P106 (batch 3, 63 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:06:00Z",
+      "sha256": "0730ab65326f9d197295e6e1e869cae6f6b72396df9eafab2ddec79f51605cc1",
+      "bytes": 96687
+    },
+    {
+      "name": "QLever Wikidata SPARQL: person P39 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:06:01Z",
+      "sha256": "d8a9c4968782c1642423f863cb6ec885a5077f6842e2880f80ca9f612b2f6fa7",
+      "bytes": 73915
+    },
+    {
+      "name": "QLever Wikidata SPARQL: person P39 (batch 2, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:06:03Z",
+      "sha256": "428a25c79b880c38e7f6b73734c8e3148aae371335dc5df53d58c3967206ed4b",
+      "bytes": 56992
+    },
+    {
+      "name": "QLever Wikidata SPARQL: person P39 (batch 3, 63 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:06:03Z",
+      "sha256": "2cc91a733f2181cd58b033f4df7cbb6b63c1824a4a1d4c9678b23657bba29248",
+      "bytes": 34514
+    },
+    {
+      "name": "QLever Wikidata SPARQL: person P27 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:06:04Z",
+      "sha256": "3c1b3db50d2b99090c338c426f19fc991c46aea74f3b5136beb2f40dfb6642da",
+      "bytes": 47515
+    },
+    {
+      "name": "QLever Wikidata SPARQL: person P27 (batch 2, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:06:05Z",
+      "sha256": "ec82db38439706c7388a3eb84149cf8ed3763539ec2a89f58301a106a03e0d03",
+      "bytes": 44443
+    },
+    {
+      "name": "QLever Wikidata SPARQL: person P27 (batch 3, 63 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:06:07Z",
+      "sha256": "c1d69f3e29e87de25385089759efd824026e3b05f2da0ca567ebb29c803dadc2",
+      "bytes": 25315
+    },
+    {
+      "name": "QLever Wikidata SPARQL: person P19-P17 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:06:07Z",
+      "sha256": "4165bd5f4214c5455fa8163fc73b1ccebb17bbb7acbcf7e00ee56df64c2c57bd",
+      "bytes": 34700
+    },
+    {
+      "name": "QLever Wikidata SPARQL: person P19-P17 (batch 2, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:06:08Z",
+      "sha256": "14a36b15b5d3788bdb9b13415039d06e4c42964e54d52cae8bda608f0eda049a",
+      "bytes": 31701
+    },
+    {
+      "name": "QLever Wikidata SPARQL: person P19-P17 (batch 3, 63 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T06:06:10Z",
+      "sha256": "2927726d9d60b1cab3e2823a6d483b3fd5b83f79ce1d6ff84cd68b44534a7407",
+      "bytes": 15719
+    },
+    {
+      "name": "REST Countries v3.1 source file (official GitLab repository)",
+      "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
+      "retrievedAt": "2026-12-16T06:05:23Z",
+      "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
+      "bytes": 1475287
+    }
+  ],
+  "generatedAt": "2026-12-16T06:05:23Z",
+  "generator": "scripts/fetch_group4a_world.py v1.1.0",
+  "itemCount": 125,
+  "items": [
+    {
+      "id": "Q8958",
+      "label": "Johannes Gutenberg",
+      "sub": "Inventor · Germany",
+      "value": 1400,
+      "display": "1400",
+      "sourceRef": "Wikidata Q8958 P569"
+    },
+    {
+      "id": "Q7322",
+      "label": "Christopher Columbus",
+      "sub": "Explorer · Italy",
+      "value": 1451,
+      "display": "1451",
+      "sourceRef": "Wikidata Q7322 P569"
+    },
+    {
+      "id": "Q762",
+      "label": "Leonardo da Vinci",
+      "sub": "Polymath · Italy",
+      "value": 1452,
+      "display": "1452",
+      "sourceRef": "Wikidata Q762 P569"
+    },
+    {
+      "id": "Q1399",
+      "label": "Niccolò Machiavelli",
+      "sub": "Philosopher · Italy",
+      "value": 1469,
+      "display": "1469",
+      "sourceRef": "Wikidata Q1399 P569"
+    },
+    {
+      "id": "Q5580",
+      "label": "Albrecht Dürer",
+      "sub": "Painter · Germany",
+      "value": 1471,
+      "display": "1471",
+      "sourceRef": "Wikidata Q5580 P569"
+    },
+    {
+      "id": "Q619",
+      "label": "Nicolaus Copernicus",
+      "sub": "Philosopher · Poland",
+      "value": 1473,
+      "display": "1473",
+      "sourceRef": "Wikidata Q619 P569"
+    },
+    {
+      "id": "Q5592",
+      "label": "Michelangelo",
+      "sub": "Painter · Italy",
+      "value": 1475,
+      "display": "1475",
+      "sourceRef": "Wikidata Q5592 P569"
+    },
+    {
+      "id": "Q1496",
+      "label": "Ferdinand Magellan",
+      "sub": "Explorer · Portugal",
+      "value": 1480,
+      "display": "1480",
+      "sourceRef": "Wikidata Q1496 P569"
+    },
+    {
+      "id": "Q5597",
+      "label": "Raphael",
+      "sub": "Painter · Italy",
+      "value": 1483,
+      "display": "1483",
+      "sourceRef": "Wikidata Q5597 P569"
+    },
+    {
+      "id": "Q5682",
+      "label": "Miguel de Cervantes",
+      "sub": "Playwright · Spain",
+      "value": 1547,
+      "display": "1547",
+      "sourceRef": "Wikidata Q5682 P569"
+    },
+    {
+      "id": "Q37388",
+      "label": "Francis Bacon",
+      "sub": "Philosopher · UK",
+      "value": 1561,
+      "display": "1561",
+      "sourceRef": "Wikidata Q37388 P569"
+    },
+    {
+      "id": "Q307",
+      "label": "Galileo Galilei",
+      "sub": "Philosopher · Italy",
+      "value": 1564,
+      "display": "1564",
+      "sourceRef": "Wikidata Q307 P569"
+    },
+    {
+      "id": "Q692",
+      "label": "William Shakespeare",
+      "sub": "Playwright · UK",
+      "value": 1564,
+      "display": "1564",
+      "sourceRef": "Wikidata Q692 P569"
+    },
+    {
+      "id": "Q8963",
+      "label": "Johannes Kepler",
+      "sub": "Philosopher · Germany",
+      "value": 1572,
+      "display": "1572",
+      "sourceRef": "Wikidata Q8963 P569"
+    },
+    {
+      "id": "Q9191",
+      "label": "René Descartes",
+      "sub": "Philosopher · France",
+      "value": 1596,
+      "display": "1596",
+      "sourceRef": "Wikidata Q9191 P569"
+    },
+    {
+      "id": "Q5598",
+      "label": "Rembrandt",
+      "sub": "Painter · Netherlands",
+      "value": 1606,
+      "display": "1606",
+      "sourceRef": "Wikidata Q5598 P569"
+    },
+    {
+      "id": "Q687",
+      "label": "Molière",
+      "sub": "Playwright · France",
+      "value": 1622,
+      "display": "1622",
+      "sourceRef": "Wikidata Q687 P569"
+    },
+    {
+      "id": "Q1290",
+      "label": "Blaise Pascal",
+      "sub": "Philosopher · France",
+      "value": 1623,
+      "display": "1623",
+      "sourceRef": "Wikidata Q1290 P569"
+    },
+    {
+      "id": "Q9353",
+      "label": "John Locke",
+      "sub": "Philosopher · UK",
+      "value": 1632,
+      "display": "1632",
+      "sourceRef": "Wikidata Q9353 P569"
+    },
+    {
+      "id": "Q935",
+      "label": "Isaac Newton",
+      "sub": "Philosopher · UK",
+      "value": 1643,
+      "display": "1643",
+      "sourceRef": "Wikidata Q935 P569"
+    },
+    {
+      "id": "Q5676",
+      "label": "Matsuo Bashō",
+      "sub": "Painter · Japan",
+      "value": 1644,
+      "display": "1644",
+      "sourceRef": "Wikidata Q5676 P569"
+    },
+    {
+      "id": "Q9047",
+      "label": "Gottfried Wilhelm Leibniz",
+      "sub": "Philosopher · Germany",
+      "value": 1646,
+      "display": "1646",
+      "sourceRef": "Wikidata Q9047 P569"
+    },
+    {
+      "id": "Q1339",
+      "label": "Johann Sebastian Bach",
+      "sub": "Composer · Germany",
+      "value": 1685,
+      "display": "1685",
+      "sourceRef": "Wikidata Q1339 P569"
+    },
+    {
+      "id": "Q9068",
+      "label": "Voltaire",
+      "sub": "Philosopher · France",
+      "value": 1694,
+      "display": "1694",
+      "sourceRef": "Wikidata Q9068 P569"
+    },
+    {
+      "id": "Q1043",
+      "label": "Carl Linnaeus",
+      "sub": "Biologist · Sweden",
+      "value": 1707,
+      "display": "1707",
+      "sourceRef": "Wikidata Q1043 P569"
+    },
+    {
+      "id": "Q7604",
+      "label": "Leonhard Euler",
+      "sub": "Physicist · Germany / Russia",
+      "value": 1707,
+      "display": "1707",
+      "sourceRef": "Wikidata Q7604 P569"
+    },
+    {
+      "id": "Q6527",
+      "label": "Jean-Jacques Rousseau",
+      "sub": "Philosopher · Switzerland",
+      "value": 1712,
+      "display": "1712",
+      "sourceRef": "Wikidata Q6527 P569"
+    },
+    {
+      "id": "Q9381",
+      "label": "Adam Smith",
+      "sub": "Philosopher · UK",
+      "value": 1723,
+      "display": "1723",
+      "sourceRef": "Wikidata Q9381 P569"
+    },
+    {
+      "id": "Q9312",
+      "label": "Immanuel Kant",
+      "sub": "Philosopher · Germany",
+      "value": 1724,
+      "display": "1724",
+      "sourceRef": "Wikidata Q9312 P569"
+    },
+    {
+      "id": "Q5432",
+      "label": "Francisco Goya",
+      "sub": "Painter · Spain",
+      "value": 1746,
+      "display": "1746",
+      "sourceRef": "Wikidata Q5432 P569"
+    },
+    {
+      "id": "Q5879",
+      "label": "Johann Wolfgang von Goethe",
+      "sub": "Philosopher · Germany",
+      "value": 1749,
+      "display": "1749",
+      "sourceRef": "Wikidata Q5879 P569"
+    },
+    {
+      "id": "Q254",
+      "label": "Wolfgang Amadeus Mozart",
+      "sub": "Composer · Austria",
+      "value": 1756,
+      "display": "1756",
+      "sourceRef": "Wikidata Q254 P569"
+    },
+    {
+      "id": "Q22670",
+      "label": "Friedrich Schiller",
+      "sub": "Philosopher · Germany",
+      "value": 1759,
+      "display": "1759",
+      "sourceRef": "Wikidata Q22670 P569"
+    },
+    {
+      "id": "Q9235",
+      "label": "Georg Wilhelm Friedrich Hegel",
+      "sub": "Philosopher · Germany",
+      "value": 1770,
+      "display": "1770",
+      "sourceRef": "Wikidata Q9235 P569"
+    },
+    {
+      "id": "Q255",
+      "label": "Ludwig van Beethoven",
+      "sub": "Composer · Austria",
+      "value": 1770,
+      "display": "1770",
+      "sourceRef": "Wikidata Q255 P569"
+    },
+    {
+      "id": "Q36322",
+      "label": "Jane Austen",
+      "sub": "Novelist · UK",
+      "value": 1775,
+      "display": "1775",
+      "sourceRef": "Wikidata Q36322 P569"
+    },
+    {
+      "id": "Q6722",
+      "label": "Carl Friedrich Gauss",
+      "sub": "Physicist · Germany",
+      "value": 1777,
+      "display": "1777",
+      "sourceRef": "Wikidata Q6722 P569"
+    },
+    {
+      "id": "Q5679",
+      "label": "Lord Byron",
+      "sub": "Poet · UK",
+      "value": 1788,
+      "display": "1788",
+      "sourceRef": "Wikidata Q5679 P569"
+    },
+    {
+      "id": "Q8750",
+      "label": "Michael Faraday",
+      "sub": "Physicist · UK",
+      "value": 1791,
+      "display": "1791",
+      "sourceRef": "Wikidata Q8750 P569"
+    },
+    {
+      "id": "Q7200",
+      "label": "Alexander Pushkin",
+      "sub": "Playwright · Russia",
+      "value": 1799,
+      "display": "1799",
+      "sourceRef": "Wikidata Q7200 P569"
+    },
+    {
+      "id": "Q535",
+      "label": "Victor Hugo",
+      "sub": "Playwright · France",
+      "value": 1802,
+      "display": "1802",
+      "sourceRef": "Wikidata Q535 P569"
+    },
+    {
+      "id": "Q5673",
+      "label": "Hans Christian Andersen",
+      "sub": "Playwright · Denmark",
+      "value": 1805,
+      "display": "1805",
+      "sourceRef": "Wikidata Q5673 P569"
+    },
+    {
+      "id": "Q1035",
+      "label": "Charles Darwin",
+      "sub": "Explorer · UK",
+      "value": 1809,
+      "display": "1809",
+      "sourceRef": "Wikidata Q1035 P569"
+    },
+    {
+      "id": "Q16867",
+      "label": "Edgar Allan Poe",
+      "sub": "Poet · USA",
+      "value": 1809,
+      "display": "1809",
+      "sourceRef": "Wikidata Q16867 P569"
+    },
+    {
+      "id": "Q1268",
+      "label": "Frédéric Chopin",
+      "sub": "Composer · Poland",
+      "value": 1810,
+      "display": "1810",
+      "sourceRef": "Wikidata Q1268 P569"
+    },
+    {
+      "id": "Q5686",
+      "label": "Charles Dickens",
+      "sub": "Playwright · UK",
+      "value": 1812,
+      "display": "1812",
+      "sourceRef": "Wikidata Q5686 P569"
+    },
+    {
+      "id": "Q7317",
+      "label": "Giuseppe Verdi",
+      "sub": "Composer · Italy",
+      "value": 1813,
+      "display": "1813",
+      "sourceRef": "Wikidata Q7317 P569"
+    },
+    {
+      "id": "Q1511",
+      "label": "Richard Wagner",
+      "sub": "Composer · Germany",
+      "value": 1813,
+      "display": "1813",
+      "sourceRef": "Wikidata Q1511 P569"
+    },
+    {
+      "id": "Q991",
+      "label": "Fyodor Dostoyevsky",
+      "sub": "Philosopher · Russia",
+      "value": 1821,
+      "display": "1821",
+      "sourceRef": "Wikidata Q991 P569"
+    },
+    {
+      "id": "Q529",
+      "label": "Louis Pasteur",
+      "sub": "Painter · France",
+      "value": 1822,
+      "display": "1822",
+      "sourceRef": "Wikidata Q529 P569"
+    },
+    {
+      "id": "Q33977",
+      "label": "Jules Verne",
+      "sub": "Playwright · France",
+      "value": 1828,
+      "display": "1828",
+      "sourceRef": "Wikidata Q33977 P569"
+    },
+    {
+      "id": "Q7243",
+      "label": "Leo Tolstoy",
+      "sub": "Philosopher · Russia",
+      "value": 1828,
+      "display": "1828",
+      "sourceRef": "Wikidata Q7243 P569"
+    },
+    {
+      "id": "Q23810",
+      "label": "Alfred Nobel",
+      "sub": "Chemist · Sweden",
+      "value": 1833,
+      "display": "1833",
+      "sourceRef": "Wikidata Q23810 P569"
+    },
+    {
+      "id": "Q9106",
+      "label": "Dmitri Mendeleev",
+      "sub": "Physicist · Russia",
+      "value": 1834,
+      "display": "1834",
+      "sourceRef": "Wikidata Q9106 P569"
+    },
+    {
+      "id": "Q7245",
+      "label": "Mark Twain",
+      "sub": "Novelist · USA",
+      "value": 1835,
+      "display": "1835",
+      "sourceRef": "Wikidata Q7245 P569"
+    },
+    {
+      "id": "Q7315",
+      "label": "Pyotr Ilyich Tchaikovsky",
+      "sub": "Composer · Russia",
+      "value": 1840,
+      "display": "1840",
+      "sourceRef": "Wikidata Q7315 P569"
+    },
+    {
+      "id": "Q9358",
+      "label": "Friedrich Nietzsche",
+      "sub": "Philosopher · Germany",
+      "value": 1844,
+      "display": "1844",
+      "sourceRef": "Wikidata Q9358 P569"
+    },
+    {
+      "id": "Q4605",
+      "label": "Sarah Bernhardt",
+      "sub": "Painter · France",
+      "value": 1844,
+      "display": "1844",
+      "sourceRef": "Wikidata Q4605 P569"
+    },
+    {
+      "id": "Q8743",
+      "label": "Thomas Edison",
+      "sub": "Physicist · USA",
+      "value": 1847,
+      "display": "1847",
+      "sourceRef": "Wikidata Q8743 P569"
+    },
+    {
+      "id": "Q5582",
+      "label": "Vincent van Gogh",
+      "sub": "Painter · Netherlands",
+      "value": 1853,
+      "display": "1853",
+      "sourceRef": "Wikidata Q5582 P569"
+    },
+    {
+      "id": "Q30875",
+      "label": "Oscar Wilde",
+      "sub": "Playwright · Ireland",
+      "value": 1854,
+      "display": "1854",
+      "sourceRef": "Wikidata Q30875 P569"
+    },
+    {
+      "id": "Q19185",
+      "label": "George Bernard Shaw",
+      "sub": "Playwright · Ireland",
+      "value": 1856,
+      "display": "1856",
+      "sourceRef": "Wikidata Q19185 P569"
+    },
+    {
+      "id": "Q9036",
+      "label": "Nikola Tesla",
+      "sub": "Physicist · USA / Hungary",
+      "value": 1856,
+      "display": "1856",
+      "sourceRef": "Wikidata Q9036 P569"
+    },
+    {
+      "id": "Q9215",
+      "label": "Sigmund Freud",
+      "sub": "Psychoanalyst · Austria",
+      "value": 1856,
+      "display": "1856",
+      "sourceRef": "Wikidata Q9215 P569"
+    },
+    {
+      "id": "Q9021",
+      "label": "Max Planck",
+      "sub": "Philosopher · Germany",
+      "value": 1858,
+      "display": "1858",
+      "sourceRef": "Wikidata Q9021 P569"
+    },
+    {
+      "id": "Q35610",
+      "label": "Arthur Conan Doyle",
+      "sub": "Playwright · UK",
+      "value": 1859,
+      "display": "1859",
+      "sourceRef": "Wikidata Q35610 P569"
+    },
+    {
+      "id": "Q5685",
+      "label": "Anton Chekhov",
+      "sub": "Playwright · Russia",
+      "value": 1860,
+      "display": "1860",
+      "sourceRef": "Wikidata Q5685 P569"
+    },
+    {
+      "id": "Q7241",
+      "label": "Rabindranath Tagore",
+      "sub": "Philosopher · India",
+      "value": 1861,
+      "display": "1861",
+      "sourceRef": "Wikidata Q7241 P569"
+    },
+    {
+      "id": "Q8768",
+      "label": "Henry Ford",
+      "sub": "Inventor · USA",
+      "value": 1863,
+      "display": "1863",
+      "sourceRef": "Wikidata Q8768 P569"
+    },
+    {
+      "id": "Q34743",
+      "label": "Rudyard Kipling",
+      "sub": "Poet · UK",
+      "value": 1865,
+      "display": "1865",
+      "sourceRef": "Wikidata Q34743 P569"
+    },
+    {
+      "id": "Q7186",
+      "label": "Marie Curie",
+      "sub": "Physicist · France",
+      "value": 1867,
+      "display": "1867",
+      "sourceRef": "Wikidata Q7186 P569"
+    },
+    {
+      "id": "Q12706",
+      "label": "Maxim Gorky",
+      "sub": "Playwright · Russia",
+      "value": 1868,
+      "display": "1868",
+      "sourceRef": "Wikidata Q12706 P569"
+    },
+    {
+      "id": "Q5589",
+      "label": "Henri Matisse",
+      "sub": "Painter · France",
+      "value": 1869,
+      "display": "1869",
+      "sourceRef": "Wikidata Q5589 P569"
+    },
+    {
+      "id": "Q7199",
+      "label": "Marcel Proust",
+      "sub": "Poet · France",
+      "value": 1871,
+      "display": "1871",
+      "sourceRef": "Wikidata Q7199 P569"
+    },
+    {
+      "id": "Q33760",
+      "label": "Bertrand Russell",
+      "sub": "Philosopher · UK",
+      "value": 1872,
+      "display": "1872",
+      "sourceRef": "Wikidata Q33760 P569"
+    },
+    {
+      "id": "Q926",
+      "label": "Roald Amundsen",
+      "sub": "Explorer · Norway",
+      "value": 1872,
+      "display": "1872",
+      "sourceRef": "Wikidata Q926 P569"
+    },
+    {
+      "id": "Q937",
+      "label": "Albert Einstein",
+      "sub": "Philosopher · Germany",
+      "value": 1879,
+      "display": "1879",
+      "sourceRef": "Wikidata Q937 P569"
+    },
+    {
+      "id": "Q5593",
+      "label": "Pablo Picasso",
+      "sub": "Painter · Spain",
+      "value": 1881,
+      "display": "1881",
+      "sourceRef": "Wikidata Q5593 P569"
+    },
+    {
+      "id": "Q6882",
+      "label": "James Joyce",
+      "sub": "Poet · Ireland",
+      "value": 1882,
+      "display": "1882",
+      "sourceRef": "Wikidata Q6882 P569"
+    },
+    {
+      "id": "Q905",
+      "label": "Franz Kafka",
+      "sub": "Poet · Czechia",
+      "value": 1883,
+      "display": "1883",
+      "sourceRef": "Wikidata Q905 P569"
+    },
+    {
+      "id": "Q9317",
+      "label": "John Maynard Keynes",
+      "sub": "Philosopher · UK",
+      "value": 1883,
+      "display": "1883",
+      "sourceRef": "Wikidata Q9317 P569"
+    },
+    {
+      "id": "Q7085",
+      "label": "Niels Bohr",
+      "sub": "Footballer · Denmark",
+      "value": 1885,
+      "display": "1885",
+      "sourceRef": "Wikidata Q7085 P569"
+    },
+    {
+      "id": "Q4724",
+      "label": "Le Corbusier",
+      "sub": "Painter · Switzerland",
+      "value": 1887,
+      "display": "1887",
+      "sourceRef": "Wikidata Q4724 P569"
+    },
+    {
+      "id": "Q882",
+      "label": "Charlie Chaplin",
+      "sub": "Composer · UK",
+      "value": 1889,
+      "display": "1889",
+      "sourceRef": "Wikidata Q882 P569"
+    },
+    {
+      "id": "Q35064",
+      "label": "Agatha Christie",
+      "sub": "Novelist · UK",
+      "value": 1890,
+      "display": "1890",
+      "sourceRef": "Wikidata Q35064 P569"
+    },
+    {
+      "id": "Q892",
+      "label": "J. R. R. Tolkien",
+      "sub": "Poet · UK",
+      "value": 1892,
+      "display": "1892",
+      "sourceRef": "Wikidata Q892 P569"
+    },
+    {
+      "id": "Q7374",
+      "label": "Alfred Hitchcock",
+      "sub": "Film director · UK",
+      "value": 1899,
+      "display": "1899",
+      "sourceRef": "Wikidata Q7374 P569"
+    },
+    {
+      "id": "Q23434",
+      "label": "Ernest Hemingway",
+      "sub": "Playwright · USA",
+      "value": 1899,
+      "display": "1899",
+      "sourceRef": "Wikidata Q23434 P569"
+    },
+    {
+      "id": "Q909",
+      "label": "Jorge Luis Borges",
+      "sub": "Poet · Argentina",
+      "value": 1899,
+      "display": "1899",
+      "sourceRef": "Wikidata Q909 P569"
+    },
+    {
+      "id": "Q4612",
+      "label": "Marlene Dietrich",
+      "sub": "Actor · Germany",
+      "value": 1901,
+      "display": "1901",
+      "sourceRef": "Wikidata Q4612 P569"
+    },
+    {
+      "id": "Q8704",
+      "label": "Walt Disney",
+      "sub": "Polymath · USA",
+      "value": 1901,
+      "display": "1901",
+      "sourceRef": "Wikidata Q8704 P569"
+    },
+    {
+      "id": "Q3335",
+      "label": "George Orwell",
+      "sub": "Writer · UK",
+      "value": 1903,
+      "display": "1903",
+      "sourceRef": "Wikidata Q3335 P569"
+    },
+    {
+      "id": "Q5577",
+      "label": "Salvador Dalí",
+      "sub": "Painter · Spain",
+      "value": 1904,
+      "display": "1904",
+      "sourceRef": "Wikidata Q5577 P569"
+    },
+    {
+      "id": "Q9364",
+      "label": "Jean-Paul Sartre",
+      "sub": "Philosopher · France",
+      "value": 1905,
+      "display": "1905",
+      "sourceRef": "Wikidata Q9364 P569"
+    },
+    {
+      "id": "Q5588",
+      "label": "Frida Kahlo",
+      "sub": "Painter · Mexico",
+      "value": 1907,
+      "display": "1907",
+      "sourceRef": "Wikidata Q5588 P569"
+    },
+    {
+      "id": "Q7197",
+      "label": "Simone de Beauvoir",
+      "sub": "Philosopher · France",
+      "value": 1908,
+      "display": "1908",
+      "sourceRef": "Wikidata Q7197 P569"
+    },
+    {
+      "id": "Q7251",
+      "label": "Alan Turing",
+      "sub": "Computer scientist · UK",
+      "value": 1912,
+      "display": "1912",
+      "sourceRef": "Wikidata Q7251 P569"
+    },
+    {
+      "id": "Q34670",
+      "label": "Albert Camus",
+      "sub": "Footballer · France",
+      "value": 1913,
+      "display": "1913",
+      "sourceRef": "Wikidata Q34670 P569"
+    },
+    {
+      "id": "Q4616",
+      "label": "Marilyn Monroe",
+      "sub": "Actor · USA",
+      "value": 1926,
+      "display": "1926",
+      "sourceRef": "Wikidata Q4616 P569"
+    },
+    {
+      "id": "Q5878",
+      "label": "Gabriel García Márquez",
+      "sub": "Playwright · Colombia",
+      "value": 1927,
+      "display": "1927",
+      "sourceRef": "Wikidata Q5878 P569"
+    },
+    {
+      "id": "Q5603",
+      "label": "Andy Warhol",
+      "sub": "Painter · USA",
+      "value": 1928,
+      "display": "1928",
+      "sourceRef": "Wikidata Q5603 P569"
+    },
+    {
+      "id": "Q9049",
+      "label": "Noam Chomsky",
+      "sub": "Computer scientist · USA",
+      "value": 1928,
+      "display": "1928",
+      "sourceRef": "Wikidata Q9049 P569"
+    },
+    {
+      "id": "Q1615",
+      "label": "Neil Armstrong",
+      "sub": "Astronaut · USA",
+      "value": 1930,
+      "display": "1930",
+      "sourceRef": "Wikidata Q1615 P569"
+    },
+    {
+      "id": "Q7327",
+      "label": "Yuri Gagarin",
+      "sub": "Astronaut · Russia",
+      "value": 1934,
+      "display": "1934",
+      "sourceRef": "Wikidata Q7327 P569"
+    },
+    {
+      "id": "Q303",
+      "label": "Elvis Presley",
+      "sub": "Singer · USA",
+      "value": 1935,
+      "display": "1935",
+      "sourceRef": "Wikidata Q303 P569"
+    },
+    {
+      "id": "Q1203",
+      "label": "John Lennon",
+      "sub": "Composer · UK",
+      "value": 1940,
+      "display": "1940",
+      "sourceRef": "Wikidata Q1203 P569"
+    },
+    {
+      "id": "Q12897",
+      "label": "Pelé",
+      "sub": "Footballer · Brazil",
+      "value": 1940,
+      "display": "1940",
+      "sourceRef": "Wikidata Q12897 P569"
+    },
+    {
+      "id": "Q392",
+      "label": "Bob Dylan",
+      "sub": "Composer · USA",
+      "value": 1941,
+      "display": "1941",
+      "sourceRef": "Wikidata Q392 P569"
+    },
+    {
+      "id": "Q36107",
+      "label": "Muhammad Ali",
+      "sub": "Boxer · USA",
+      "value": 1942,
+      "display": "1942",
+      "sourceRef": "Wikidata Q36107 P569"
+    },
+    {
+      "id": "Q17714",
+      "label": "Stephen Hawking",
+      "sub": "Physicist · UK",
+      "value": 1942,
+      "display": "1942",
+      "sourceRef": "Wikidata Q17714 P569"
+    },
+    {
+      "id": "Q5284",
+      "label": "Bill Gates",
+      "sub": "Computer scientist · USA",
+      "value": 1955,
+      "display": "1955",
+      "sourceRef": "Wikidata Q5284 P569"
+    },
+    {
+      "id": "Q19837",
+      "label": "Steve Jobs",
+      "sub": "Computer scientist · USA",
+      "value": 1955,
+      "display": "1955",
+      "sourceRef": "Wikidata Q19837 P569"
+    },
+    {
+      "id": "Q1744",
+      "label": "Madonna",
+      "sub": "Poet · USA",
+      "value": 1958,
+      "display": "1958",
+      "sourceRef": "Wikidata Q1744 P569"
+    },
+    {
+      "id": "Q2831",
+      "label": "Michael Jackson",
+      "sub": "Composer · USA",
+      "value": 1958,
+      "display": "1958",
+      "sourceRef": "Wikidata Q2831 P569"
+    },
+    {
+      "id": "Q34660",
+      "label": "J. K. Rowling",
+      "sub": "Novelist · UK",
+      "value": 1965,
+      "display": "1965",
+      "sourceRef": "Wikidata Q34660 P569"
+    },
+    {
+      "id": "Q181",
+      "label": "Jimmy Wales",
+      "sub": "Computer scientist · USA",
+      "value": 1966,
+      "display": "1966",
+      "sourceRef": "Wikidata Q181 P569"
+    },
+    {
+      "id": "Q317521",
+      "label": "Elon Musk",
+      "sub": "Engineer · South Africa",
+      "value": 1971,
+      "display": "1971",
+      "sourceRef": "Wikidata Q317521 P569"
+    },
+    {
+      "id": "Q34424",
+      "label": "Shakira",
+      "sub": "Composer · Colombia",
+      "value": 1977,
+      "display": "1977",
+      "sourceRef": "Wikidata Q34424 P569"
+    },
+    {
+      "id": "Q383541",
+      "label": "Basshunter",
+      "sub": "Composer · Sweden",
+      "value": 1984,
+      "display": "1984",
+      "sourceRef": "Wikidata Q383541 P569"
+    },
+    {
+      "id": "Q11571",
+      "label": "Cristiano Ronaldo",
+      "sub": "Footballer · Portugal",
+      "value": 1985,
+      "display": "1985",
+      "sourceRef": "Wikidata Q11571 P569"
+    },
+    {
+      "id": "Q19848",
+      "label": "Lady Gaga",
+      "sub": "Singer · USA",
+      "value": 1986,
+      "display": "1986",
+      "sourceRef": "Wikidata Q19848 P569"
+    },
+    {
+      "id": "Q615",
+      "label": "Lionel Messi",
+      "sub": "Footballer · Argentina",
+      "value": 1987,
+      "display": "1987",
+      "sourceRef": "Wikidata Q615 P569"
+    },
+    {
+      "id": "Q4617",
+      "label": "Corbin Bleu",
+      "sub": "Actor · USA",
+      "value": 1989,
+      "display": "1989",
+      "sourceRef": "Wikidata Q4617 P569"
+    },
+    {
+      "id": "Q26876",
+      "label": "Taylor Swift",
+      "sub": "Composer · USA",
+      "value": 1989,
+      "display": "1989",
+      "sourceRef": "Wikidata Q26876 P569"
+    },
+    {
+      "id": "Q34086",
+      "label": "Justin Bieber",
+      "sub": "Singer · Canada",
+      "value": 1994,
+      "display": "1994",
+      "sourceRef": "Wikidata Q34086 P569"
+    }
+  ]
+}
