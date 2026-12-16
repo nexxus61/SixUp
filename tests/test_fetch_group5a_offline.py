@@ -45,7 +45,7 @@ EXPECTED = {
     "countries-gdp-per-capita": ((130, 160), {"allowEqual": False, "minGapPct": 10}, "Lowest → Highest"),
     "movies-box-office": ((90, 120), {"allowEqual": False, "minGapPct": 8}, "Lowest → Highest"),
     "websites-apps-launch": ((85, 120), {"allowEqual": False, "minGapAbs": 1}, "Oldest → Newest"),
-    "olympic-host-cities": ((30, 45), {"allowEqual": False, "minGapAbs": 2}, "Oldest → Newest"),
+    "olympic-host-cities": ((24, 45), {"allowEqual": False, "minGapAbs": 2}, "Oldest → Newest"),
 }
 
 
@@ -180,7 +180,8 @@ def build_fixtures() -> dict:
     # -- Websites and apps -------------------------------------------------------------
     fx["subclasses"]["websites"] = {
         "Q35127": [("Q9910001", "online streaming service"), ("Q9910002", "news website"),
-                   ("Q9910003", "online shop"), ("Q9910004", "blog")],
+                   ("Q9910003", "online shop"), ("Q9910004", "blog"), ("Q9910005", "online encyclopedia"),
+                   ("Q9910006", "software forge")],
         "Q620615": [("Q9910010", "instant messaging client"), ("Q9910011", "mobile game")],
     }
 
@@ -192,12 +193,12 @@ def build_fixtures() -> dict:
 
     site("Q9366", "Google Search", 400, 1997, p31=("web search engine", "website"), cls="Q4182287")
     site("Q866", "YouTube", 399, 2005, p31=("video hosting service", "website"), cls="Q1268865")
-    site("Q52", "Wikipedia", 398, 2001, p31=("online encyclopedia", "wiki", "website"))
+    site("Q52", "Wikipedia", 398, 2001, p31=("online encyclopedia", "wiki", "website"), cls="Q9910005")
     site("Q355", "Facebook", 397, 2004, p31=("social networking service", "website"), cls="Q3220391")
     site("Q209330", "Instagram", 396, 2010, p31=("social networking service", "mobile app"), cls="Q3220391")
     site("Q1049511", "WhatsApp", 395, 2009, p31=("instant messaging client", "mobile app"), cls="Q9910010")
     site("Q1136", "Reddit", 394, 2005, p31=("social news website", "website"))
-    site("Q364", "GitHub", 393, 2008, p31=("software forge", "website"))
+    site("Q364", "GitHub", 393, 2008, p31=("software forge", "website"), cls="Q9910006")
     site("Q213660", "LinkedIn", 392, 2003, p31=("social networking service",), cls="Q3220391")
     site("Q48938223", "TikTok", 391, 2016, p31=("video sharing platform", "mobile app"), cls="Q620615")
     site("Q689141", "Spotify", 390, None, p577=(2008,), p31=("online streaming service",), cls="Q9910001")
@@ -229,13 +230,17 @@ def build_fixtures() -> dict:
         site(f"Q{9600000 + i}", f"Site {code(i)}", 299 - i, rnd.randint(1995, 2022), p31=kinds[i % 7])
 
     # -- Olympic Games -----------------------------------------------------------------
-    def games(year, kind, cities, *, country=None, city_country=None, sl=None, label=None):
+    def games(year, kind, cities, *, country=None, city_country=None, sl=None, label=None, rel=None):
         qid = f"Q{8800000 + year * 2 + (kind == 'Winter')}"
         cls = SUMMER if kind == "Summer" else WINTER
+        # Summer Games via P3450, Winter Games via P179, some also via P361 (merged by QID);
+        # nothing via P527, so that relation query comes back empty.
+        rel = rel if rel is not None else (("P3450",) if kind == "Summer" else ("P179",)) + \
+            (("P361",) if year % 12 == 0 else ())
         fx["olympics"][qid] = {
             "labels": [(label or f"{year} {kind} Olympics", "en")], "sl": sl or (200 - (2024 - year) // 2),
-            "P580": [(year, 11, NORMAL)], "P585": [], "cls": cls,
-            "P31": [(cls, f"{kind} Olympic Games")],
+            "P580": [(year, 11, NORMAL)], "P585": [], "cls": cls, "rel": list(rel),
+            "P31": [("Q1656682", "event")],
             "P276": [(f"Q{8700000 + zlib.crc32(c.encode()) % 90000}", c) for c in cities],
             "countries": [country] if country else [], "cityCountries": [city_country] if city_country else []}
 
@@ -271,6 +276,15 @@ def build_fixtures() -> dict:
     for year, cities, country_ in winter:
         games(year, "Winter", cities, city_country=country_,
               country=("Yugoslavia", "") if year == 1984 else country_)          # games P17: historical
+    games(1992, "Summer", ["Barcelona"], city_country=("Spain", "ESP"), country=("Spain", "ESP"),
+          rel=("P361",))                                                         # only via P361
+    noise = ["Swimming at the 2024 Summer Olympics", "Turkey at the 1992 Summer Olympics",
+             "2024 Summer Olympics medal table", "Bids for the 2024 Summer Olympics", "2020 Summer Paralympics",
+             "2010 Summer Youth Olympics"]
+    for n, label in enumerate(noise):
+        fx["olympics"][f"Q{8900000 + n}"] = {"labels": [(label, "en")], "sl": 300 - n, "P580": [(2024, 11, NORMAL)],
+                                             "P585": [], "cls": SUMMER, "rel": ["P361"], "P31": [],
+                                             "P276": [("Q8799000", "Paris")], "countries": [], "cityCountries": []}
     return fx
 
 
@@ -328,6 +342,13 @@ class FakeNetwork:
             call["parent"] = parent
             return 200, self._sparql([{"cls": iri(q), "clsLabel": lv(t)}
                                       for q, t in self.fx["subclasses"][marker][parent]])
+        if tag.startswith("index-"):            # olympics: one relation to the Summer / Winter series
+            supported = (self.mode == "inverse") == (INVERSE in query)
+            prop = tag.split("-", 1)[1].upper()
+            assert "VALUES ?series { wd:Q159821 wd:Q82414 }" in query, query
+            rows = [{"item": iri(q), "series": iri(e["cls"]), "sl": v(e["sl"]), "label": lv(t, lang)}
+                    for q, e in data.items() if prop in e.get("rel", []) for t, lang in e["labels"]]
+            return 200, self._sparql(rows if supported else [])
         if tag == "index":
             supported = (self.mode == "inverse") == (INVERSE in query)
             classes = set(re.findall(r"wd:(Q\d+)", query))
@@ -436,24 +457,44 @@ class Group5AOfflineTests(unittest.TestCase):
     def test_stage_one_indexes_are_light(self):
         fake, _ = self.ok_run()
         for marker in ("movies", "websites", "olympics"):
-            index = [c for c in fake.calls if c.get("marker") == marker and c.get("tag") == "index"]
-            self.assertEqual(len(index), 1, marker)
-            q = index[0]["query"]
-            for banned in ("P2142", "P571", "P577", "P580", "P585", "P276", "P3005", "quantityAmount",
-                           "timeValue", "GROUP BY", "UNION", "VALUES ?item", "OPTIONAL"):
-                self.assertNotIn(banned, q, (marker, banned))
-            self.assertIn('FILTER(LANG(?label) IN ("en", "mul"))', q)
+            index = [c for c in fake.calls if c.get("marker") == marker and c.get("tag", "").startswith("index")]
+            self.assertTrue(index, marker)
+            for call in index:
+                q = call["query"]
+                for banned in ("P2142", "P571", "P577", "P580", "P585", "P276", "P3005", "quantityAmount",
+                               "timeValue", "GROUP BY", "UNION", "VALUES ?item", "OPTIONAL"):
+                    self.assertNotIn(banned, q, (marker, banned))
+                self.assertIn('FILTER(LANG(?label) IN ("en", "mul"))', q)
         index = {c["marker"]: c["query"] for c in fake.calls if c.get("tag") == "index"}
         self.assertIn("FILTER(?sl >= 30)", index["movies"])                   # rivals down to 30
-        self.assertIn("FILTER(?sl >= 45)", index["websites"])
-        self.assertIn("FILTER(?sl >= 25)", index["olympics"])
+        self.assertIn("FILTER(?sl >= 35)", index["websites"])
+        self.assertNotIn("olympics", index)                                   # no P31 index for the Games
         for cls in ("Q11424", "Q202866", "Q20650540"):
             self.assertIn(f"wd:{cls}", index["movies"])
         for cls in ("Q35127", "Q3220391", "Q4182287", "Q6368", "Q620615", "Q193424", "Q1268865",
-                    "Q9910001", "Q9910003", "Q9910010"):
+                    "Q9910001", "Q9910003", "Q9910005", "Q9910006", "Q9910010"):
             self.assertIn(f"wd:{cls}", index["websites"])
         for cls in ("Q9910002", "Q9910004", "Q9910011", "Q42253"):
             self.assertNotIn(f"wd:{cls}", index["websites"])
+
+    def test_olympics_stage_one_is_four_flat_relation_queries(self):
+        fake, report = self.ok_run()
+        calls = [c for c in fake.calls if c.get("marker") == "olympics" and c["tag"].startswith("index-")]
+        self.assertEqual(sorted({c["tag"] for c in calls}),
+                         ["index-p179", "index-p3450", "index-p361", "index-p527"])
+        links = {"index-p3450": "?item wdt:P3450 ?series .", "index-p179": "?item wdt:P179 ?series .",
+                 "index-p527": "?series wdt:P527 ?item .", "index-p361": "?item wdt:P361 ?series ."}
+        for c in calls:
+            q = c["query"]
+            self.assertIn("VALUES ?series { wd:Q159821 wd:Q82414 }", q)
+            self.assertIn(links[c["tag"]], q)
+            self.assertIn("SELECT ?item ?series ?sl ?label", q)
+            self.assertIn("FILTER(?sl >= 25)", q)
+            for banned in ("UNION", "wdt:P31", "OPTIONAL", "GROUP BY"):
+                self.assertNotIn(banned, q)
+        self.assertIn("Stage 1 relation queries (merged by QID): P3450: ", report)
+        self.assertIn("P527: 0 rows", report)                                 # one empty query is fine
+        self.assertFalse([c for c in fake.calls if c.get("marker") == "olympics" and c.get("tag") == "p31"])
 
     def test_no_union_anywhere_and_flat_values_batches(self):
         fake, _ = self.ok_run()
@@ -471,7 +512,8 @@ class Group5AOfflineTests(unittest.TestCase):
             first.setdefault((c["marker"], c["tag"]), []).append(len(c["values"]))
         self.assertEqual(first[("movies", "p2142")], [120, 120])               # top 240 films
         self.assertEqual(first[("websites", "p571")], [120, 100])              # top 220 sites
-        self.assertEqual(sum(first[("olympics", "p580")]), len(self.fixtures["olympics"]))
+        games = [q for q, e in self.fixtures["olympics"].items() if not q.startswith("Q89")]
+        self.assertEqual(sum(first[("olympics", "p580")]), len(games))        # sub-pages never reach stage 2
         stage0 = [c for c in qlever if c.get("tag") == "subclasses"]
         self.assertEqual(sorted(c["parent"] for c in stage0), ["Q35127", "Q620615"])
         for c in stage0:
@@ -572,7 +614,7 @@ class Group5AOfflineTests(unittest.TestCase):
         cid = "websites-apps-launch"
         self.assertItem(cid, "Google Search", 1997, "1997", "Search Engine")
         self.assertItem(cid, "YouTube", 2005, "2005", "Streaming")
-        self.assertItem(cid, "Wikipedia", 2001, "2001", "Web Platform")
+        self.assertItem(cid, "Wikipedia", 2001, "2001", "Web Platform")           # online encyclopedia
         self.assertItem(cid, "Facebook", 2004, "2004", "Social Media")
         self.assertItem(cid, "WhatsApp", 2009, "2009", "Messaging")                # stage-0 subclass
         self.assertItem(cid, "Spotify", 2008, "2008", "Streaming")                 # P577 fallback
@@ -593,8 +635,11 @@ class Group5AOfflineTests(unittest.TestCase):
         self.assertIn("Year outside 1990–2023: 2 — Old Archive 1980, Future App 2024", report)
         self.assertIn("P571 values differ by more than 2 years: 1 — Conflict Site 2000 / 2005", report)
         self.assertIn("No exact launch year (P571 / P577, time precision ≥ 9): 1 — Coarse Site", report)
-        self.assertIn("Stage 0: 3 subclass(es) added (online streaming service Q9910001, online shop Q9910003, "
-                      "instant messaging client Q9910010); 3 not used", report)
+        self.assertIn("Stage 0: 5 subclass(es) added (online streaming service Q9910001, online shop Q9910003, "
+                      "online encyclopedia Q9910005, software forge Q9910006, instant messaging client Q9910010); "
+                      "3 not used", report)
+        self.assertItem(cid, "GitHub", 2008, "2008", "Web Platform")              # software forge subclass
+        self.assertIn("| Wikipedia | PASS | Wikipedia — Web Platform — 2001 |", report)
         self.assertItem(cid, "Reddit", 2005, "2005", "Social Media")              # social news: not a newspaper
         self.assertIn("| Discord | PASS |", report)
 
@@ -603,7 +648,7 @@ class Group5AOfflineTests(unittest.TestCase):
         cid = "olympic-host-cities"
         data = self.category(cid)
         self.assertEqual(data["itemCount"], 31)
-        self.assertItem(cid, "Barcelona", 1992, "1992", "Summer Olympics · Spain")
+        self.assertItem(cid, "Barcelona", 1992, "1992", "Summer Olympics · Spain")   # only via P361
         self.assertItem(cid, "Lillehammer", 1994, "1994", "Winter Olympics · Norway")
         self.assertItem(cid, "Sarajevo", 1984, "1984", "Winter Olympics · Bosnia and Herzegovina")  # city country
         self.assertItem(cid, "Munich", 1972, "1972", "Summer Olympics · Germany")
@@ -627,6 +672,21 @@ class Group5AOfflineTests(unittest.TestCase):
                       "Berlin — 1936 Summer Olympics", "Sapporo — 1972 Winter Olympics"):
             self.assertIn(entry, dup.group(2))
         self.assertIn("| Paris | PASS — not in pool |", report)
+        self.assertIn("Not a main Games item (sub-page, results, bid, Paralympics or Youth Games): 6 — "
+                      "Swimming at the 2024 Summer Olympics, Turkey at the 1992 Summer Olympics, 2024 Summer "
+                      "Olympics medal table, Bids for the 2024 Summer Olympics, 2020 Summer Paralympics, 2010 "
+                      "Summer Youth Olympics", report)
+        self.assertNotIn("Swimming", "".join(self.labels(cid)))
+        winter = [it for it in data["items"] if it["sub"].startswith("Winter")]
+        self.assertTrue(winter and all(self.fixtures["olympics"][it["id"]]["cls"] == WINTER for it in winter))
+
+    def test_all_four_relation_queries_empty_fails(self):
+        for e in self.fixtures["olympics"].values():
+            e["rel"] = []
+        exit_code, _, report = self.run_script("direct")
+        self.assertEqual(exit_code, 1)
+        self.assertEqual(self.category_files(), [])
+        self.assertIn("all four relation queries (P3450, P179, P527, P361) returned 0 rows", report)
 
     def test_games_with_several_host_places_are_excluded(self):
         self.fixtures["olympics"]["Q8803912"]["P276"].append(("Q8799999", "Stockholm Equestrian"))   # 1956 Summer
@@ -668,16 +728,16 @@ class Group5AOfflineTests(unittest.TestCase):
     def test_schema_about_fallback_used_once(self):
         exit_code, fake, report = self.run_script("inverse")
         self.assertEqual(exit_code, 0, report)
-        index = [c for c in fake.calls if c.get("tag") == "index"]
-        self.assertEqual(len(index), 6)
-        self.assertEqual(report.count("schema:about fallback used"), 3)
+        index = [c for c in fake.calls if c.get("tag", "").startswith("index")]
+        self.assertEqual(len(index), 12)                                      # 6 queries x (primary + fallback)
+        self.assertEqual(report.count("schema:about fallback used"), 5)       # P527 stays empty either way
 
     def test_failed_validation_writes_no_category_file(self):
         self.g5.CATEGORIES["olympic-host-cities"]["target"] = 10
         exit_code, _, report = self.run_script("direct")
         self.assertEqual(exit_code, 1)
         self.assertEqual(self.category_files(), [])
-        self.assertIn("item count 10 is outside 30-45", report)
+        self.assertIn("item count 10 is outside 24-45", report)
 
     # -- HTTP 429 ----------------------------------------------------------------------
     def _http_429(self, responses):
@@ -742,6 +802,11 @@ class Group5AOfflineTests(unittest.TestCase):
         self.assertEqual(g5.platform_of(["social networking service", "mobile app"]), "Social Media")
         self.assertEqual(g5.platform_of(["mobile app"]), "App")
         self.assertEqual(g5.platform_of(["digital distribution platform"]), "Web Platform")
+        for label, ok in (("1992 Summer Olympics", True), ("1994 Winter Olympics", True),
+                          ("Swimming at the 2024 Summer Olympics", False), ("2020 Summer Paralympics", False),
+                          ("2010 Summer Youth Olympics", False), ("Bids for the 2024 Summer Olympics", False),
+                          ("2024 Summer Olympics medal table", False), ("2012 Summer Olympics opening ceremony", False)):
+            self.assertEqual(g5.main_games(label), ok, label)
         series = g5.world_bank_series([
             {"countryiso3code": "AAA", "country": {"value": "A"}, "date": "2023", "value": None},
             {"countryiso3code": "AAA", "country": {"value": "A"}, "date": "2022", "value": 5.5},
