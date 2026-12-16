@@ -49,8 +49,8 @@ cards sorted in the day's direction.
       `yellow` = its solution slot is 1 slot away, `red` = 2 or more slots away.
   - **Shield broken.** Every later lock stays locked and gives no feedback (`locked-neutral`), right or wrong.
 - **Auto-finish:** locking the 5th card automatically locks the 6th card in the last free slot and ends the game.
-- **Timer:** real clock, `t = nowMs − startedAtMs`, measured from the first display of the puzzle to the final
-  lock (seconds, fractional).
+- **Timer:** real clock, `t = nowMs − startedAtMs`. It starts when the player presses **Play** and the
+  cards are revealed for the first time, and it stops at the final lock (seconds, fractional).
 - **Terms used in scoring:**
   - `C` = number of cards in their solution slot at the end (0..6; exactly 5 is impossible).
   - `G0` = number of correct locks made before the shield broke (0..4 when the shield broke).
