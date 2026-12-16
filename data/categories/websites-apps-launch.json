@@ -1,0 +1,988 @@
+{
+  "id": "websites-apps-launch",
+  "group": "group5a",
+  "title": "Websites & Apps: Launch Year",
+  "prompt": "Sort these websites and apps by the year they launched.",
+  "unit": "year",
+  "normalSort": "asc",
+  "directions": {
+    "asc": "Oldest → Newest",
+    "desc": "Newest → Oldest"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapAbs": 1
+  },
+  "sourceNote": "Launch year — Wikidata P571 (inception; else P577 publication date), exact year, values within 2 years, via QLever. Websites, social networks, search engines, browsers, mobile apps, video hosting and stage-0 subclasses (streaming, messaging, e-commerce, encyclopedia, wiki, software ...) with ≥ 35 sitelinks, launched 1990–2023; closed services (P576), news sites and TV channels, government sites, universities, video games, adult sites, names with a year or parentheses and same-named rivals excluded. Platform type from P31. Retrieved 2026-12-16.",
+  "sources": [
+    {
+      "name": "QLever Wikidata SPARQL: subclasses of Q35127 (stage 0)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:01Z",
+      "sha256": "e1e940ed938146eecf5e8e52e686729d0bdfc4c19c580ccd54f6ada35b886e42",
+      "bytes": 24032
+    },
+    {
+      "name": "QLever Wikidata SPARQL: subclasses of Q620615 (stage 0)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:01Z",
+      "sha256": "a4851fae5c4689b012c7731cddb3758c89141ad20c7ce753184ff5f579668f8f",
+      "bytes": 5894
+    },
+    {
+      "name": "QLever Wikidata SPARQL: website or app index (QID, sitelinks, label) [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:03Z",
+      "sha256": "d1583f0dc1b16299e95db6786291842fc659380f5aed94ef9ce36e1b4ad5e947",
+      "bytes": 97570
+    },
+    {
+      "name": "QLever Wikidata SPARQL: website or app P571 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:03Z",
+      "sha256": "e0fae3cad099ee60b7a348481b792dc23067b92a4f1b3cc88979ce7622133a9b",
+      "bytes": 50655
+    },
+    {
+      "name": "QLever Wikidata SPARQL: website or app P571 (batch 2, 86 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:04Z",
+      "sha256": "28fe80ee8d2dc59349000fb507bc3d34a624c53f0ce04c8e93f18518c5a805d7",
+      "bytes": 34870
+    },
+    {
+      "name": "QLever Wikidata SPARQL: website or app P577 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:05Z",
+      "sha256": "1ccf0e7022593f9ac4c15deb7a0fbc1c75f15eb0eeaefb22fdad32023e40a92b",
+      "bytes": 22555
+    },
+    {
+      "name": "QLever Wikidata SPARQL: website or app P577 (batch 2, 86 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:05Z",
+      "sha256": "4aa69bd75883c3dd2bf75118aef02991cc340df45b834ebc35674154b6cf6a72",
+      "bytes": 10654
+    },
+    {
+      "name": "QLever Wikidata SPARQL: website or app P576 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:06Z",
+      "sha256": "ec176dfda026049da1c9a401958f3f7d192c05bf3f8cb448ec3eab3ec0a59a52",
+      "bytes": 1958
+    },
+    {
+      "name": "QLever Wikidata SPARQL: website or app P576 (batch 2, 36 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:06Z",
+      "sha256": "c3ac930c67aef09b00f9f4b4db17c6e7e6ea47261863e3efdabbdff47154f521",
+      "bytes": 305
+    },
+    {
+      "name": "QLever Wikidata SPARQL: website or app P31 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:07Z",
+      "sha256": "27399f540a52ffd6bcb19d1f081eef60d265e0328a86c12f016ae20cefe344e5",
+      "bytes": 101873
+    },
+    {
+      "name": "QLever Wikidata SPARQL: website or app P31 (batch 2, 36 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:07Z",
+      "sha256": "c896bcd207d50cec5a8cfdce613c7055e959aa04a186e4bd6beb25f42d5d342f",
+      "bytes": 26542
+    },
+    {
+      "name": "REST Countries v3.1 source file (official GitLab repository)",
+      "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
+      "retrievedAt": "2026-12-16T07:40:54Z",
+      "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
+      "bytes": 1475287
+    }
+  ],
+  "generatedAt": "2026-12-16T07:40:54Z",
+  "generator": "scripts/fetch_group5a_economy_tech.py v1.2.0",
+  "itemCount": 110,
+  "items": [
+    {
+      "id": "Q31181",
+      "label": "AllMusic",
+      "sub": "Web Platform",
+      "value": 1991,
+      "display": "1991",
+      "sourceRef": "Wikidata Q31181 P571"
+    },
+    {
+      "id": "Q118398",
+      "label": "arXiv",
+      "sub": "Web Platform",
+      "value": 1991,
+      "display": "1991",
+      "sourceRef": "Wikidata Q118398 P571"
+    },
+    {
+      "id": "Q381047",
+      "label": "Mosaic",
+      "sub": "Browser",
+      "value": 1993,
+      "display": "1993",
+      "sourceRef": "Wikidata Q381047 P571"
+    },
+    {
+      "id": "Q37093",
+      "label": "Yahoo",
+      "sub": "Web Platform",
+      "value": 1994,
+      "display": "1994",
+      "sourceRef": "Wikidata Q37093 P571"
+    },
+    {
+      "id": "Q1575",
+      "label": "Internet Explorer",
+      "sub": "Browser",
+      "value": 1995,
+      "display": "1995",
+      "sourceRef": "Wikidata Q1575 P571"
+    },
+    {
+      "id": "Q41242",
+      "label": "Opera",
+      "sub": "Browser",
+      "value": 1995,
+      "display": "1995",
+      "sourceRef": "Wikidata Q41242 P571"
+    },
+    {
+      "id": "Q242747",
+      "label": "WinRAR",
+      "sub": "App",
+      "value": 1995,
+      "display": "1995",
+      "sourceRef": "Wikidata Q242747 P577"
+    },
+    {
+      "id": "Q58024",
+      "label": "eBay",
+      "sub": "E-Commerce",
+      "value": 1995,
+      "display": "1995",
+      "sourceRef": "Wikidata Q58024 P571"
+    },
+    {
+      "id": "Q58166",
+      "label": "ICQ",
+      "sub": "Social Media",
+      "value": 1996,
+      "display": "1996",
+      "sourceRef": "Wikidata Q58166 P571"
+    },
+    {
+      "id": "Q178565",
+      "label": "Konqueror",
+      "sub": "Browser",
+      "value": 1996,
+      "display": "1996",
+      "sourceRef": "Wikidata Q178565 P571"
+    },
+    {
+      "id": "Q9366",
+      "label": "Google Search",
+      "sub": "Search Engine",
+      "value": 1997,
+      "display": "1997",
+      "sourceRef": "Wikidata Q9366 P571"
+    },
+    {
+      "id": "Q180686",
+      "label": "PubMed",
+      "sub": "Search Engine",
+      "value": 1997,
+      "display": "1997",
+      "sourceRef": "Wikidata Q180686 P571"
+    },
+    {
+      "id": "Q483959",
+      "label": "PayPal",
+      "sub": "E-Commerce",
+      "value": 1998,
+      "display": "1998",
+      "sourceRef": "Wikidata Q483959 P571"
+    },
+    {
+      "id": "Q188104",
+      "label": "phpMyAdmin",
+      "sub": "Web Platform",
+      "value": 1998,
+      "display": "1998",
+      "sourceRef": "Wikidata Q188104 P571"
+    },
+    {
+      "id": "Q1359568",
+      "label": "Alibaba Group",
+      "sub": "Web Platform",
+      "value": 1999,
+      "display": "1999",
+      "sourceRef": "Wikidata Q1359568 P571"
+    },
+    {
+      "id": "Q171186",
+      "label": "Blogger",
+      "sub": "Social Media",
+      "value": 1999,
+      "display": "1999",
+      "sourceRef": "Wikidata Q171186 P571"
+    },
+    {
+      "id": "Q219523",
+      "label": "LiveJournal",
+      "sub": "Social Media",
+      "value": 1999,
+      "display": "1999",
+      "sourceRef": "Wikidata Q219523 P571"
+    },
+    {
+      "id": "Q612975",
+      "label": "MobyGames",
+      "sub": "Web Platform",
+      "value": 1999,
+      "display": "1999",
+      "sourceRef": "Wikidata Q612975 P571"
+    },
+    {
+      "id": "Q14772",
+      "label": "Baidu",
+      "sub": "Search Engine",
+      "value": 2000,
+      "display": "2000",
+      "sourceRef": "Wikidata Q14772 P571"
+    },
+    {
+      "id": "Q31964",
+      "label": "Internet Broadway Database",
+      "sub": "Web Platform",
+      "value": 2000,
+      "display": "2000",
+      "sourceRef": "Wikidata Q31964 P571"
+    },
+    {
+      "id": "Q5281",
+      "label": "Yandex",
+      "sub": "Search Engine",
+      "value": 2000,
+      "display": "2000",
+      "sourceRef": "Wikidata Q5281 P571"
+    },
+    {
+      "id": "Q324286",
+      "label": "BookCrossing",
+      "sub": "Web Platform",
+      "value": 2001,
+      "display": "2001",
+      "sourceRef": "Wikidata Q324286 P571"
+    },
+    {
+      "id": "Q38840",
+      "label": "Catalogue of Life",
+      "sub": "Web Platform",
+      "value": 2001,
+      "display": "2001",
+      "sourceRef": "Wikidata Q38840 P577"
+    },
+    {
+      "id": "Q12020",
+      "label": "Google News",
+      "sub": "Search Engine",
+      "value": 2002,
+      "display": "2002",
+      "sourceRef": "Wikidata Q12020 P571"
+    },
+    {
+      "id": "Q213660",
+      "label": "LinkedIn",
+      "sub": "Social Media",
+      "value": 2002,
+      "display": "2002",
+      "sourceRef": "Wikidata Q213660 P571"
+    },
+    {
+      "id": "Q698",
+      "label": "Mozilla Firefox",
+      "sub": "Browser",
+      "value": 2002,
+      "display": "2002",
+      "sourceRef": "Wikidata Q698 P571"
+    },
+    {
+      "id": "Q183718",
+      "label": "last.fm",
+      "sub": "Social Media",
+      "value": 2002,
+      "display": "2002",
+      "sourceRef": "Wikidata Q183718 P571"
+    },
+    {
+      "id": "Q4585",
+      "label": "CouchSurfing",
+      "sub": "Web Platform",
+      "value": 2003,
+      "display": "2003",
+      "sourceRef": "Wikidata Q4585 P571"
+    },
+    {
+      "id": "Q183480",
+      "label": "Google AdSense",
+      "sub": "Web Platform",
+      "value": 2003,
+      "display": "2003",
+      "sourceRef": "Wikidata Q183480 P577"
+    },
+    {
+      "id": "Q589757",
+      "label": "MyHeritage",
+      "sub": "Social Media",
+      "value": 2003,
+      "display": "2003",
+      "sourceRef": "Wikidata Q589757 P571"
+    },
+    {
+      "id": "Q40629",
+      "label": "Myspace",
+      "sub": "Social Media",
+      "value": 2003,
+      "display": "2003",
+      "sourceRef": "Wikidata Q40629 P571"
+    },
+    {
+      "id": "Q35773",
+      "label": "Safari",
+      "sub": "Browser",
+      "value": 2003,
+      "display": "2003",
+      "sourceRef": "Wikidata Q35773 P577"
+    },
+    {
+      "id": "Q54919",
+      "label": "Virtual International Authority File",
+      "sub": "Search Engine",
+      "value": 2003,
+      "display": "2003",
+      "sourceRef": "Wikidata Q54919 P571"
+    },
+    {
+      "id": "Q2017",
+      "label": "Wikitravel",
+      "sub": "Web Platform",
+      "value": 2003,
+      "display": "2003",
+      "sourceRef": "Wikidata Q2017 P571"
+    },
+    {
+      "id": "Q9593",
+      "label": "iTunes Store",
+      "sub": "Web Platform",
+      "value": 2003,
+      "display": "2003",
+      "sourceRef": "Wikidata Q9593 P571"
+    },
+    {
+      "id": "Q493556",
+      "label": "Alipay",
+      "sub": "App",
+      "value": 2004,
+      "display": "2004",
+      "sourceRef": "Wikidata Q493556 P571"
+    },
+    {
+      "id": "Q355",
+      "label": "Facebook",
+      "sub": "Social Media",
+      "value": 2004,
+      "display": "2004",
+      "sourceRef": "Wikidata Q355 P571"
+    },
+    {
+      "id": "Q103204",
+      "label": "Flickr",
+      "sub": "Web Platform",
+      "value": 2004,
+      "display": "2004",
+      "sourceRef": "Wikidata Q103204 P571"
+    },
+    {
+      "id": "Q494817",
+      "label": "Google Scholar",
+      "sub": "Search Engine",
+      "value": 2004,
+      "display": "2004",
+      "sourceRef": "Wikidata Q494817 P571"
+    },
+    {
+      "id": "Q491674",
+      "label": "Maxthon",
+      "sub": "Browser",
+      "value": 2004,
+      "display": "2004",
+      "sourceRef": "Wikidata Q491674 P571"
+    },
+    {
+      "id": "Q156376",
+      "label": "Vimeo",
+      "sub": "Streaming",
+      "value": 2004,
+      "display": "2004",
+      "sourceRef": "Wikidata Q156376 P571"
+    },
+    {
+      "id": "Q565",
+      "label": "Wikimedia Commons",
+      "sub": "Search Engine",
+      "value": 2004,
+      "display": "2004",
+      "sourceRef": "Wikidata Q565 P571"
+    },
+    {
+      "id": "Q13679",
+      "label": "Wikispecies",
+      "sub": "Web Platform",
+      "value": 2004,
+      "display": "2004",
+      "sourceRef": "Wikidata Q13679 P571"
+    },
+    {
+      "id": "Q769222",
+      "label": "Dailymotion",
+      "sub": "Web Platform",
+      "value": 2005,
+      "display": "2005",
+      "sourceRef": "Wikidata Q769222 P571"
+    },
+    {
+      "id": "Q220577",
+      "label": "Google Analytics",
+      "sub": "Web Platform",
+      "value": 2005,
+      "display": "2005",
+      "sourceRef": "Wikidata Q220577 P577"
+    },
+    {
+      "id": "Q12013",
+      "label": "Google Maps",
+      "sub": "Web Platform",
+      "value": 2005,
+      "display": "2005",
+      "sourceRef": "Wikidata Q12013 P571"
+    },
+    {
+      "id": "Q1136",
+      "label": "Reddit",
+      "sub": "Social Media",
+      "value": 2005,
+      "display": "2005",
+      "sourceRef": "Wikidata Q1136 P571"
+    },
+    {
+      "id": "Q866",
+      "label": "YouTube",
+      "sub": "Streaming",
+      "value": 2005,
+      "display": "2005",
+      "sourceRef": "Wikidata Q866 P571"
+    },
+    {
+      "id": "Q643420",
+      "label": "postcrossing",
+      "sub": "Web Platform",
+      "value": 2005,
+      "display": "2005",
+      "sourceRef": "Wikidata Q643420 P571"
+    },
+    {
+      "id": "Q1142035",
+      "label": "Crunchyroll",
+      "sub": "Streaming",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q1142035 P571"
+    },
+    {
+      "id": "Q2359213",
+      "label": "Goodreads",
+      "sub": "Social Media",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q2359213 P571"
+    },
+    {
+      "id": "Q9344",
+      "label": "Google Docs",
+      "sub": "Web Platform",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q9344 P577"
+    },
+    {
+      "id": "Q135622",
+      "label": "Google Translate",
+      "sub": "Web Platform",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q135622 P577"
+    },
+    {
+      "id": "Q1123836",
+      "label": "Odnoklassniki",
+      "sub": "Social Media",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q1123836 P571"
+    },
+    {
+      "id": "Q156197",
+      "label": "SeaMonkey",
+      "sub": "Browser",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q156197 P571"
+    },
+    {
+      "id": "Q689141",
+      "label": "Spotify",
+      "sub": "Streaming",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q689141 P571"
+    },
+    {
+      "id": "Q116933",
+      "label": "VK",
+      "sub": "Social Media",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q116933 P571"
+    },
+    {
+      "id": "Q187491",
+      "label": "WikiMapia",
+      "sub": "Web Platform",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q187491 P571"
+    },
+    {
+      "id": "Q918",
+      "label": "X",
+      "sub": "Social Media",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q918 P571"
+    },
+    {
+      "id": "Q364",
+      "label": "GitHub",
+      "sub": "Web Platform",
+      "value": 2007,
+      "display": "2007",
+      "sourceRef": "Wikidata Q364 P571"
+    },
+    {
+      "id": "Q213602",
+      "label": "Google Street View",
+      "sub": "Web Platform",
+      "value": 2007,
+      "display": "2007",
+      "sourceRef": "Wikidata Q213602 P571"
+    },
+    {
+      "id": "Q1630304",
+      "label": "Hulu",
+      "sub": "Streaming",
+      "value": 2007,
+      "display": "2007",
+      "sourceRef": "Wikidata Q1630304 P571"
+    },
+    {
+      "id": "Q185179",
+      "label": "Knol",
+      "sub": "Web Platform",
+      "value": 2007,
+      "display": "2007",
+      "sourceRef": "Wikidata Q185179 P571"
+    },
+    {
+      "id": "Q864889",
+      "label": "Microsoft OneDrive",
+      "sub": "App",
+      "value": 2007,
+      "display": "2007",
+      "sourceRef": "Wikidata Q864889 P571"
+    },
+    {
+      "id": "Q907311",
+      "label": "Netflix",
+      "sub": "Streaming",
+      "value": 2007,
+      "display": "2007",
+      "sourceRef": "Wikidata Q907311 P571"
+    },
+    {
+      "id": "Q568769",
+      "label": "SoundCloud",
+      "sub": "Social Media",
+      "value": 2007,
+      "display": "2007",
+      "sourceRef": "Wikidata Q568769 P571"
+    },
+    {
+      "id": "Q384060",
+      "label": "Tumblr",
+      "sub": "Social Media",
+      "value": 2007,
+      "display": "2007",
+      "sourceRef": "Wikidata Q384060 P571"
+    },
+    {
+      "id": "Q2777905",
+      "label": "Academia.edu",
+      "sub": "Web Platform",
+      "value": 2008,
+      "display": "2008",
+      "sourceRef": "Wikidata Q2777905 P571"
+    },
+    {
+      "id": "Q63327",
+      "label": "Airbnb",
+      "sub": "Web Platform",
+      "value": 2008,
+      "display": "2008",
+      "sourceRef": "Wikidata Q63327 P571"
+    },
+    {
+      "id": "Q368215",
+      "label": "App Store",
+      "sub": "E-Commerce",
+      "value": 2008,
+      "display": "2008",
+      "sourceRef": "Wikidata Q368215 P571"
+    },
+    {
+      "id": "Q48524",
+      "label": "Chromium",
+      "sub": "Browser",
+      "value": 2008,
+      "display": "2008",
+      "sourceRef": "Wikidata Q48524 P571"
+    },
+    {
+      "id": "Q12805",
+      "label": "DuckDuckGo",
+      "sub": "Search Engine",
+      "value": 2008,
+      "display": "2008",
+      "sourceRef": "Wikidata Q12805 P571"
+    },
+    {
+      "id": "Q777",
+      "label": "Google Chrome",
+      "sub": "Browser",
+      "value": 2008,
+      "display": "2008",
+      "sourceRef": "Wikidata Q777 P577"
+    },
+    {
+      "id": "Q623456",
+      "label": "Google Sites",
+      "sub": "Web Platform",
+      "value": 2008,
+      "display": "2008",
+      "sourceRef": "Wikidata Q623456 P571"
+    },
+    {
+      "id": "Q754454",
+      "label": "ResearchGate",
+      "sub": "Web Platform",
+      "value": 2008,
+      "display": "2008",
+      "sourceRef": "Wikidata Q754454 P571"
+    },
+    {
+      "id": "Q107377209",
+      "label": "Shein",
+      "sub": "E-Commerce",
+      "value": 2008,
+      "display": "2008",
+      "sourceRef": "Wikidata Q107377209 P571"
+    },
+    {
+      "id": "Q16958215",
+      "label": "iNaturalist",
+      "sub": "Social Media",
+      "value": 2008,
+      "display": "2008",
+      "sourceRef": "Wikidata Q16958215 P571"
+    },
+    {
+      "id": "Q207656",
+      "label": "Apache Wave",
+      "sub": "Web Platform",
+      "value": 2009,
+      "display": "2009",
+      "sourceRef": "Wikidata Q207656 P571"
+    },
+    {
+      "id": "Q1282139",
+      "label": "Ecosia",
+      "sub": "Search Engine",
+      "value": 2009,
+      "display": "2009",
+      "sourceRef": "Wikidata Q1282139 P571"
+    },
+    {
+      "id": "Q182496",
+      "label": "Microsoft Bing",
+      "sub": "Search Engine",
+      "value": 2009,
+      "display": "2009",
+      "sourceRef": "Wikidata Q182496 P571"
+    },
+    {
+      "id": "Q1049511",
+      "label": "WhatsApp",
+      "sub": "Messaging",
+      "value": 2009,
+      "display": "2009",
+      "sourceRef": "Wikidata Q1049511 P571"
+    },
+    {
+      "id": "Q207006",
+      "label": "Wolfram Alpha",
+      "sub": "Web Platform",
+      "value": 2009,
+      "display": "2009",
+      "sourceRef": "Wikidata Q207006 P571"
+    },
+    {
+      "id": "Q16927658",
+      "label": "Google Classroom",
+      "sub": "Web Platform",
+      "value": 2010,
+      "display": "2010",
+      "sourceRef": "Wikidata Q16927658 P571"
+    },
+    {
+      "id": "Q209330",
+      "label": "Instagram",
+      "sub": "Social Media",
+      "value": 2010,
+      "display": "2010",
+      "sourceRef": "Wikidata Q209330 P571"
+    },
+    {
+      "id": "Q255381",
+      "label": "Pinterest",
+      "sub": "Social Media",
+      "value": 2010,
+      "display": "2010",
+      "sourceRef": "Wikidata Q255381 P571"
+    },
+    {
+      "id": "Q92526",
+      "label": "Weibo",
+      "sub": "Social Media",
+      "value": 2010,
+      "display": "2010",
+      "sourceRef": "Wikidata Q92526 P571"
+    },
+    {
+      "id": "Q602471",
+      "label": "LINE",
+      "sub": "Social Media",
+      "value": 2011,
+      "display": "2011",
+      "sourceRef": "Wikidata Q602471 P577"
+    },
+    {
+      "id": "Q116947",
+      "label": "Messenger",
+      "sub": "Messaging",
+      "value": 2011,
+      "display": "2011",
+      "sourceRef": "Wikidata Q116947 P571"
+    },
+    {
+      "id": "Q333618",
+      "label": "Snapchat",
+      "sub": "Social Media",
+      "value": 2011,
+      "display": "2011",
+      "sourceRef": "Wikidata Q333618 P571"
+    },
+    {
+      "id": "Q283233",
+      "label": "WeChat",
+      "sub": "Social Media",
+      "value": 2011,
+      "display": "2011",
+      "sourceRef": "Wikidata Q283233 P571"
+    },
+    {
+      "id": "Q499962",
+      "label": "Coursera",
+      "sub": "Web Platform",
+      "value": 2012,
+      "display": "2012",
+      "sourceRef": "Wikidata Q499962 P571"
+    },
+    {
+      "id": "Q15078152",
+      "label": "Tinder",
+      "sub": "Social Media",
+      "value": 2012,
+      "display": "2012",
+      "sourceRef": "Wikidata Q15078152 P571"
+    },
+    {
+      "id": "Q13515725",
+      "label": "archive.today",
+      "sub": "Web Platform",
+      "value": 2012,
+      "display": "2012",
+      "sourceRef": "Wikidata Q13515725 P571"
+    },
+    {
+      "id": "Q15616276",
+      "label": "Telegram",
+      "sub": "Messaging",
+      "value": 2013,
+      "display": "2013",
+      "sourceRef": "Wikidata Q15616276 P571"
+    },
+    {
+      "id": "Q19718090",
+      "label": "Signal",
+      "sub": "Messaging",
+      "value": 2014,
+      "display": "2014",
+      "sourceRef": "Wikidata Q19718090 P571"
+    },
+    {
+      "id": "Q18643737",
+      "label": "YouTube Premium",
+      "sub": "Streaming",
+      "value": 2014,
+      "display": "2014",
+      "sourceRef": "Wikidata Q18643737 P571"
+    },
+    {
+      "id": "Q16783523",
+      "label": "Ethereum",
+      "sub": "Web Platform",
+      "value": 2015,
+      "display": "2015",
+      "sourceRef": "Wikidata Q16783523 P571"
+    },
+    {
+      "id": "Q19834616",
+      "label": "Google Pay",
+      "sub": "App",
+      "value": 2015,
+      "display": "2015",
+      "sourceRef": "Wikidata Q19834616 P571"
+    },
+    {
+      "id": "Q18698690",
+      "label": "Microsoft Edge",
+      "sub": "Browser",
+      "value": 2015,
+      "display": "2015",
+      "sourceRef": "Wikidata Q18698690 P571"
+    },
+    {
+      "id": "Q18913176",
+      "label": "Vivaldi",
+      "sub": "Browser",
+      "value": 2015,
+      "display": "2015",
+      "sourceRef": "Wikidata Q18913176 P571"
+    },
+    {
+      "id": "Q22906900",
+      "label": "Brave",
+      "sub": "Browser",
+      "value": 2016,
+      "display": "2016",
+      "sourceRef": "Wikidata Q22906900 P571"
+    },
+    {
+      "id": "Q15893711",
+      "label": "Gboard",
+      "sub": "App",
+      "value": 2016,
+      "display": "2016",
+      "sourceRef": "Wikidata Q15893711 P571"
+    },
+    {
+      "id": "Q48938223",
+      "label": "TikTok",
+      "sub": "Social Media",
+      "value": 2016,
+      "display": "2016",
+      "sourceRef": "Wikidata Q48938223 P571"
+    },
+    {
+      "id": "Q65359104",
+      "label": "HBO Max",
+      "sub": "Streaming",
+      "value": 2020,
+      "display": "2020",
+      "sourceRef": "Wikidata Q65359104 P571"
+    },
+    {
+      "id": "Q78194383",
+      "label": "Bluesky",
+      "sub": "Social Media",
+      "value": 2021,
+      "display": "2021",
+      "sourceRef": "Wikidata Q78194383 P571"
+    },
+    {
+      "id": "Q109001687",
+      "label": "Truth Social",
+      "sub": "Social Media",
+      "value": 2021,
+      "display": "2021",
+      "sourceRef": "Wikidata Q109001687 P571"
+    },
+    {
+      "id": "Q115288326",
+      "label": "Anna's Archive",
+      "sub": "Search Engine",
+      "value": 2022,
+      "display": "2022",
+      "sourceRef": "Wikidata Q115288326 P571"
+    },
+    {
+      "id": "Q115564437",
+      "label": "ChatGPT",
+      "sub": "Web Platform",
+      "value": 2022,
+      "display": "2022",
+      "sourceRef": "Wikidata Q115564437 P577"
+    },
+    {
+      "id": "Q114258161",
+      "label": "Temu",
+      "sub": "E-Commerce",
+      "value": 2022,
+      "display": "2022",
+      "sourceRef": "Wikidata Q114258161 P571"
+    },
+    {
+      "id": "Q120281745",
+      "label": "Threads",
+      "sub": "Social Media",
+      "value": 2023,
+      "display": "2023",
+      "sourceRef": "Wikidata Q120281745 P571"
+    }
+  ]
+}

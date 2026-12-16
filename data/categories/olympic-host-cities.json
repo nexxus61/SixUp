@@ -1,0 +1,391 @@
+{
+  "id": "olympic-host-cities",
+  "group": "group5a",
+  "title": "Olympic Host Cities: Year",
+  "prompt": "Sort these Olympic host cities by the year they hosted the Games.",
+  "unit": "year",
+  "normalSort": "asc",
+  "directions": {
+    "asc": "Oldest → Newest",
+    "desc": "Newest → Oldest"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapAbs": 2
+  },
+  "sourceNote": "Year of the Games — Wikidata P580 (else P585), exact year, via QLever; host city P276 (the card shows the city only) and its country (P276/P17, else P17 of the Games; REST Countries short names). Summer and Winter Olympic Games (linked to Q159821 / Q82414 by P3450, P179, P527 or P361; main Games items only) with ≥ 25 sitelinks, 1896–2024; cancelled Games (1916, 1940, 1944) and future Games excluded; venues in P276 removed by their P31 class (a settlement with ≥ 1.8 x the sitelinks of the next one is the host; one venue alone -> its P131 town); every city that hosted more than one Games (cancelled Games not counted, future and awarded Games counted) excluded. Retrieved 2026-12-16.",
+  "sources": [
+    {
+      "name": "QLever Wikidata SPARQL: Olympic Games index via P3450 [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:12Z",
+      "sha256": "3b0d4ba4fe8ab25cb58cb69a2cb1be21a609967ee3f173123217017a884309c7",
+      "bytes": 20602
+    },
+    {
+      "name": "QLever Wikidata SPARQL: Olympic Games index via P179 [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:12Z",
+      "sha256": "4ccc91bd471e6b1cd22937b67de7b708f2735805c3d5f94d58ca3960d6a984cf",
+      "bytes": 1357
+    },
+    {
+      "name": "QLever Wikidata SPARQL: Olympic Games index via P527 [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:13Z",
+      "sha256": "8821884b9fcef1a4a97672b81d5eb5bcffd2bda075ee6da9db296e798dfdff3a",
+      "bytes": 20910
+    },
+    {
+      "name": "QLever Wikidata SPARQL: Olympic Games index via P361 [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:13Z",
+      "sha256": "e7916d83c723da7579419c1fafe3b3c93a97940fc3eb39fe0f13607b23c42b31",
+      "bytes": 16099
+    },
+    {
+      "name": "QLever Wikidata SPARQL: Olympic Games P580 (batch 1, 64 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:14Z",
+      "sha256": "35322f534724211b93cb4170436ad00f84ebebb3593fad01cb7736a4bbbd5542",
+      "bytes": 26858
+    },
+    {
+      "name": "QLever Wikidata SPARQL: Olympic Games P585 (batch 1, 64 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:15Z",
+      "sha256": "13c092b4b51d646e4141c96d6c4b45d9d974154b70cde7c78e18d1ee2aea1a94",
+      "bytes": 21857
+    },
+    {
+      "name": "QLever Wikidata SPARQL: Olympic Games P276 (batch 1, 64 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:15Z",
+      "sha256": "0c5bff61f2d55d652866f93d6441017f8353bbc53b09194d3a435ba55b9e0dd8",
+      "bytes": 36125
+    },
+    {
+      "name": "QLever Wikidata SPARQL: Olympic Games P17 (batch 1, 64 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:16Z",
+      "sha256": "e445c0a35f6fd87e7a3270d3ea519abf81079339c6d2a009d6d8d9db166677e5",
+      "bytes": 16471
+    },
+    {
+      "name": "QLever Wikidata SPARQL: Olympic Games PLACE-P31 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:16Z",
+      "sha256": "176e9782c36fed69e3bafae9637a9e2ed239c736b32970eaf606539d38270ef8",
+      "bytes": 65973
+    },
+    {
+      "name": "QLever Wikidata SPARQL: Olympic Games PLACE-P31 (batch 2, 3 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:17Z",
+      "sha256": "9f4e1b06be6d285ca871f262920a92692d7053de0c4e8444cac3257557f5fe96",
+      "bytes": 3098
+    },
+    {
+      "name": "QLever Wikidata SPARQL: Olympic Games PLACE-SITELINKS (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:17Z",
+      "sha256": "bf2bac3357081ec835b566b6392c619c89a2a8e3798b9418ec43f878a47c6140",
+      "bytes": 19304
+    },
+    {
+      "name": "QLever Wikidata SPARQL: Olympic Games PLACE-SITELINKS (batch 2, 3 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:17Z",
+      "sha256": "9331f607024a5305cef08d57cf2a84e2e21dd101b578d4618571edd7bb030ccd",
+      "bytes": 598
+    },
+    {
+      "name": "QLever Wikidata SPARQL: Olympic Games PLACE-P17 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:18Z",
+      "sha256": "fb8444ae73b16fddcf7f6ea7326e2d48684a9c46c385a82b9a5441e8d037a0fd",
+      "bytes": 29484
+    },
+    {
+      "name": "QLever Wikidata SPARQL: Olympic Games PLACE-P17 (batch 2, 3 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:18Z",
+      "sha256": "3406b19bc921ba659309945e08138e3aced8be51fe2de4fe61423fba2185c9b1",
+      "bytes": 877
+    },
+    {
+      "name": "QLever Wikidata SPARQL: Olympic Games PLACE-P131 (batch 1, 4 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:19Z",
+      "sha256": "1e9554705caeb37531fa242847578f252e56bcb9326cc9959a4a47fdc60119e0",
+      "bytes": 1883
+    },
+    {
+      "name": "QLever Wikidata SPARQL: Olympic Games PLACE-P131-P17 (batch 1, 4 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:21Z",
+      "sha256": "4a6140ccb10542b23dc2edec489d91ecac29b12a6e8e42765042bd9819812456",
+      "bytes": 1607
+    },
+    {
+      "name": "REST Countries v3.1 source file (official GitLab repository)",
+      "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
+      "retrievedAt": "2026-12-16T07:40:54Z",
+      "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
+      "bytes": 1475287
+    }
+  ],
+  "generatedAt": "2026-12-16T07:40:54Z",
+  "generator": "scripts/fetch_group5a_economy_tech.py v1.2.0",
+  "itemCount": 31,
+  "items": [
+    {
+      "id": "Q8098",
+      "label": "St. Louis",
+      "sub": "Summer Olympics · USA",
+      "value": 1904,
+      "display": "1904",
+      "sourceRef": "Wikidata Q8098 P580"
+    },
+    {
+      "id": "Q8118",
+      "label": "Stockholm",
+      "sub": "Summer Olympics · Sweden",
+      "value": 1912,
+      "display": "1912",
+      "sourceRef": "Wikidata Q8118 P580"
+    },
+    {
+      "id": "Q8128",
+      "label": "Antwerp",
+      "sub": "Summer Olympics · Belgium",
+      "value": 1920,
+      "display": "1920",
+      "sourceRef": "Wikidata Q8128 P580"
+    },
+    {
+      "id": "Q9583",
+      "label": "Chamonix-Mont-Blanc",
+      "sub": "Winter Olympics · France",
+      "value": 1924,
+      "display": "1924",
+      "sourceRef": "Wikidata Q9583 P580"
+    },
+    {
+      "id": "Q8138",
+      "label": "Amsterdam",
+      "sub": "Summer Olympics · Netherlands",
+      "value": 1928,
+      "display": "1928",
+      "sourceRef": "Wikidata Q8138 P580"
+    },
+    {
+      "id": "Q8150",
+      "label": "Berlin",
+      "sub": "Summer Olympics · Germany",
+      "value": 1936,
+      "display": "1936",
+      "sourceRef": "Wikidata Q8150 P580"
+    },
+    {
+      "id": "Q9600",
+      "label": "Garmisch-Partenkirchen",
+      "sub": "Winter Olympics · Germany",
+      "value": 1936,
+      "display": "1936",
+      "sourceRef": "Wikidata Q9600 P580"
+    },
+    {
+      "id": "Q8407",
+      "label": "Helsinki",
+      "sub": "Summer Olympics · Finland",
+      "value": 1952,
+      "display": "1952",
+      "sourceRef": "Wikidata Q8407 P580"
+    },
+    {
+      "id": "Q9623",
+      "label": "Oslo",
+      "sub": "Winter Olympics · Norway",
+      "value": 1952,
+      "display": "1952",
+      "sourceRef": "Wikidata Q9623 P580"
+    },
+    {
+      "id": "Q8411",
+      "label": "Melbourne",
+      "sub": "Summer Olympics · Australia",
+      "value": 1956,
+      "display": "1956",
+      "sourceRef": "Wikidata Q8411 P580"
+    },
+    {
+      "id": "Q9634",
+      "label": "Placer County",
+      "sub": "Winter Olympics · USA",
+      "value": 1960,
+      "display": "1960",
+      "sourceRef": "Wikidata Q9634 P580"
+    },
+    {
+      "id": "Q8415",
+      "label": "Rome",
+      "sub": "Summer Olympics · Italy",
+      "value": 1960,
+      "display": "1960",
+      "sourceRef": "Wikidata Q8415 P580"
+    },
+    {
+      "id": "Q9642",
+      "label": "Grenoble",
+      "sub": "Winter Olympics · France",
+      "value": 1968,
+      "display": "1968",
+      "sourceRef": "Wikidata Q9642 P580"
+    },
+    {
+      "id": "Q8429",
+      "label": "Mexico City",
+      "sub": "Summer Olympics · Mexico",
+      "value": 1968,
+      "display": "1968",
+      "sourceRef": "Wikidata Q8429 P580"
+    },
+    {
+      "id": "Q8438",
+      "label": "Munich",
+      "sub": "Summer Olympics · Germany",
+      "value": 1972,
+      "display": "1972",
+      "sourceRef": "Wikidata Q8438 P580"
+    },
+    {
+      "id": "Q9646",
+      "label": "Sapporo",
+      "sub": "Winter Olympics · Japan",
+      "value": 1972,
+      "display": "1972",
+      "sourceRef": "Wikidata Q9646 P580"
+    },
+    {
+      "id": "Q8444",
+      "label": "Montreal",
+      "sub": "Summer Olympics · Canada",
+      "value": 1976,
+      "display": "1976",
+      "sourceRef": "Wikidata Q8444 P580"
+    },
+    {
+      "id": "Q8450",
+      "label": "Moscow",
+      "sub": "Summer Olympics · Russia",
+      "value": 1980,
+      "display": "1980",
+      "sourceRef": "Wikidata Q8450 P580"
+    },
+    {
+      "id": "Q9657",
+      "label": "Sarajevo",
+      "sub": "Winter Olympics · Bosnia and Herzegovina",
+      "value": 1984,
+      "display": "1984",
+      "sourceRef": "Wikidata Q9657 P580"
+    },
+    {
+      "id": "Q9658",
+      "label": "Calgary",
+      "sub": "Winter Olympics · Canada",
+      "value": 1988,
+      "display": "1988",
+      "sourceRef": "Wikidata Q9658 P580"
+    },
+    {
+      "id": "Q8470",
+      "label": "Seoul",
+      "sub": "Summer Olympics · South Korea",
+      "value": 1988,
+      "display": "1988",
+      "sourceRef": "Wikidata Q8470 P580"
+    },
+    {
+      "id": "Q9660",
+      "label": "Albertville",
+      "sub": "Winter Olympics · France",
+      "value": 1992,
+      "display": "1992",
+      "sourceRef": "Wikidata Q9660 P580"
+    },
+    {
+      "id": "Q8488",
+      "label": "Barcelona",
+      "sub": "Summer Olympics · Spain",
+      "value": 1992,
+      "display": "1992",
+      "sourceRef": "Wikidata Q8488 P580"
+    },
+    {
+      "id": "Q8531",
+      "label": "Atlanta",
+      "sub": "Summer Olympics · USA",
+      "value": 1996,
+      "display": "1996",
+      "sourceRef": "Wikidata Q8531 P580"
+    },
+    {
+      "id": "Q9664",
+      "label": "Nagano",
+      "sub": "Winter Olympics · Japan",
+      "value": 1998,
+      "display": "1998",
+      "sourceRef": "Wikidata Q9664 P580"
+    },
+    {
+      "id": "Q8544",
+      "label": "Sydney",
+      "sub": "Summer Olympics · Australia",
+      "value": 2000,
+      "display": "2000",
+      "sourceRef": "Wikidata Q8544 P580"
+    },
+    {
+      "id": "Q9672",
+      "label": "Turin",
+      "sub": "Winter Olympics · Italy",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q9672 P580"
+    },
+    {
+      "id": "Q9674",
+      "label": "Vancouver",
+      "sub": "Winter Olympics · Canada",
+      "value": 2010,
+      "display": "2010",
+      "sourceRef": "Wikidata Q9674 P580"
+    },
+    {
+      "id": "Q9678",
+      "label": "Sochi",
+      "sub": "Winter Olympics · Russia",
+      "value": 2014,
+      "display": "2014",
+      "sourceRef": "Wikidata Q9678 P580"
+    },
+    {
+      "id": "Q8613",
+      "label": "Rio de Janeiro",
+      "sub": "Summer Olympics · Brazil",
+      "value": 2016,
+      "display": "2016",
+      "sourceRef": "Wikidata Q8613 P580"
+    },
+    {
+      "id": "Q9680",
+      "label": "Pyeongchang County",
+      "sub": "Winter Olympics · South Korea",
+      "value": 2018,
+      "display": "2018",
+      "sourceRef": "Wikidata Q9680 P580"
+    }
+  ]
+}

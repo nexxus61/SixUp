@@ -1,0 +1,1245 @@
+{
+  "id": "countries-gdp-per-capita",
+  "group": "group5a",
+  "title": "Countries: GDP per Capita",
+  "prompt": "Sort these countries by their GDP per person (current US dollars).",
+  "unit": "US dollars",
+  "normalSort": "asc",
+  "directions": {
+    "asc": "Lowest → Highest",
+    "desc": "Highest → Lowest"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapPct": 10
+  },
+  "sourceNote": "GDP per person in current US dollars — World Bank Open Data API, indicator NY.GDP.PCAP.CD (latest value per country of the five most recent years; values 3+ years older than the reference year excluded). Independent states with at least 50,000 people (REST Countries), the 150 largest economies by total GDP; region and short names from REST Countries. Retrieved 2026-12-16.",
+  "sources": [
+    {
+      "name": "World Bank Open Data API: NY.GDP.MKTP.CD (page 1 of 1)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?format=json&per_page=2000&mrv=5",
+      "retrievedAt": "2026-12-16T07:40:54Z",
+      "sha256": "980ddafc1d6e038c66fb3454a810b4dfe50ae1bd77e806901be854ff82bd4435",
+      "bytes": 281303
+    },
+    {
+      "name": "World Bank Open Data API: NY.GDP.PCAP.CD (page 1 of 1)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD?format=json&per_page=2000&mrv=5",
+      "retrievedAt": "2026-12-16T07:40:54Z",
+      "sha256": "2b6afaf7ddf99d0214f6e5c1274d0409fb1232a7a754e4c48266d2d88c7a65a4",
+      "bytes": 296412
+    },
+    {
+      "name": "REST Countries v3.1 source file (official GitLab repository)",
+      "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
+      "retrievedAt": "2026-12-16T07:40:54Z",
+      "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
+      "bytes": 1475287
+    }
+  ],
+  "generatedAt": "2026-12-16T07:40:54Z",
+  "generator": "scripts/fetch_group5a_economy_tech.py v1.2.0",
+  "itemCount": 150,
+  "items": [
+    {
+      "id": "AFG",
+      "label": "Afghanistan",
+      "sub": "Asia",
+      "value": 417,
+      "display": "$417",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD AFG 2024"
+    },
+    {
+      "id": "MDG",
+      "label": "Madagascar",
+      "sub": "Africa",
+      "value": 599,
+      "display": "$599",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD MDG 2025"
+    },
+    {
+      "id": "MOZ",
+      "label": "Mozambique",
+      "sub": "Africa",
+      "value": 627,
+      "display": "$627",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD MOZ 2025"
+    },
+    {
+      "id": "SOM",
+      "label": "Somalia",
+      "sub": "Africa",
+      "value": 661,
+      "display": "$661",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD SOM 2025"
+    },
+    {
+      "id": "MWI",
+      "label": "Malawi",
+      "sub": "Africa",
+      "value": 672,
+      "display": "$672",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD MWI 2025"
+    },
+    {
+      "id": "NER",
+      "label": "Niger",
+      "sub": "Africa",
+      "value": 775,
+      "display": "$775",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD NER 2025"
+    },
+    {
+      "id": "COD",
+      "label": "DR Congo",
+      "sub": "Africa",
+      "value": 807,
+      "display": "$807",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD COD 2025"
+    },
+    {
+      "id": "SLE",
+      "label": "Sierra Leone",
+      "sub": "Africa",
+      "value": 846,
+      "display": "$846",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD SLE 2025"
+    },
+    {
+      "id": "ETH",
+      "label": "Ethiopia",
+      "sub": "Africa",
+      "value": 933,
+      "display": "$933",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD ETH 2025"
+    },
+    {
+      "id": "TCD",
+      "label": "Chad",
+      "sub": "Africa",
+      "value": 1022,
+      "display": "$1,022",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD TCD 2025"
+    },
+    {
+      "id": "RWA",
+      "label": "Rwanda",
+      "sub": "Africa",
+      "value": 1124,
+      "display": "$1,124",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD RWA 2025"
+    },
+    {
+      "id": "BFA",
+      "label": "Burkina Faso",
+      "sub": "Africa",
+      "value": 1148,
+      "display": "$1,148",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD BFA 2025"
+    },
+    {
+      "id": "SDN",
+      "label": "Sudan",
+      "sub": "Africa",
+      "value": 1165,
+      "display": "$1,165",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD SDN 2025"
+    },
+    {
+      "id": "MLI",
+      "label": "Mali",
+      "sub": "Africa",
+      "value": 1193,
+      "display": "$1,193",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD MLI 2025"
+    },
+    {
+      "id": "UGA",
+      "label": "Uganda",
+      "sub": "Africa",
+      "value": 1206,
+      "display": "$1,206",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD UGA 2025"
+    },
+    {
+      "id": "NGA",
+      "label": "Nigeria",
+      "sub": "Africa",
+      "value": 1224,
+      "display": "$1,224",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD NGA 2025"
+    },
+    {
+      "id": "ZMB",
+      "label": "Zambia",
+      "sub": "Africa",
+      "value": 1318,
+      "display": "$1,318",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD ZMB 2025"
+    },
+    {
+      "id": "TZA",
+      "label": "Tanzania",
+      "sub": "Africa",
+      "value": 1319,
+      "display": "$1,319",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD TZA 2025"
+    },
+    {
+      "id": "TGO",
+      "label": "Togo",
+      "sub": "Africa",
+      "value": 1384,
+      "display": "$1,384",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD TGO 2025"
+    },
+    {
+      "id": "MMR",
+      "label": "Myanmar",
+      "sub": "Asia",
+      "value": 1489,
+      "display": "$1,489",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD MMR 2025"
+    },
+    {
+      "id": "NPL",
+      "label": "Nepal",
+      "sub": "Asia",
+      "value": 1536,
+      "display": "$1,536",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD NPL 2025"
+    },
+    {
+      "id": "PAK",
+      "label": "Pakistan",
+      "sub": "Asia",
+      "value": 1596,
+      "display": "$1,596",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD PAK 2025"
+    },
+    {
+      "id": "TJK",
+      "label": "Tajikistan",
+      "sub": "Asia",
+      "value": 1637,
+      "display": "$1,637",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD TJK 2025"
+    },
+    {
+      "id": "BEN",
+      "label": "Benin",
+      "sub": "Africa",
+      "value": 1658,
+      "display": "$1,658",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD BEN 2025"
+    },
+    {
+      "id": "GIN",
+      "label": "Guinea",
+      "sub": "Africa",
+      "value": 1877,
+      "display": "$1,877",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD GIN 2025"
+    },
+    {
+      "id": "SEN",
+      "label": "Senegal",
+      "sub": "Africa",
+      "value": 1955,
+      "display": "$1,955",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD SEN 2025"
+    },
+    {
+      "id": "CMR",
+      "label": "Cameroon",
+      "sub": "Africa",
+      "value": 1972,
+      "display": "$1,972",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD CMR 2025"
+    },
+    {
+      "id": "MRT",
+      "label": "Mauritania",
+      "sub": "Africa",
+      "value": 2198,
+      "display": "$2,198",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD MRT 2025"
+    },
+    {
+      "id": "LAO",
+      "label": "Laos",
+      "sub": "Asia",
+      "value": 2325,
+      "display": "$2,325",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD LAO 2025"
+    },
+    {
+      "id": "KEN",
+      "label": "Kenya",
+      "sub": "Africa",
+      "value": 2363,
+      "display": "$2,363",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD KEN 2025"
+    },
+    {
+      "id": "COG",
+      "label": "Republic of the Congo",
+      "sub": "Africa",
+      "value": 2515,
+      "display": "$2,515",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD COG 2025"
+    },
+    {
+      "id": "BGD",
+      "label": "Bangladesh",
+      "sub": "Asia",
+      "value": 2597,
+      "display": "$2,597",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD BGD 2025"
+    },
+    {
+      "id": "HTI",
+      "label": "Haiti",
+      "sub": "Americas",
+      "value": 2694,
+      "display": "$2,694",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD HTI 2025"
+    },
+    {
+      "id": "IND",
+      "label": "India",
+      "sub": "Asia",
+      "value": 2702,
+      "display": "$2,702",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD IND 2025"
+    },
+    {
+      "id": "KHM",
+      "label": "Cambodia",
+      "sub": "Asia",
+      "value": 2872,
+      "display": "$2,872",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD KHM 2025"
+    },
+    {
+      "id": "PNG",
+      "label": "Papua New Guinea",
+      "sub": "Oceania",
+      "value": 3020,
+      "display": "$3,020",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD PNG 2025"
+    },
+    {
+      "id": "ZWE",
+      "label": "Zimbabwe",
+      "sub": "Africa",
+      "value": 3021,
+      "display": "$3,021",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD ZWE 2025"
+    },
+    {
+      "id": "CIV",
+      "label": "Ivory Coast",
+      "sub": "Africa",
+      "value": 3050,
+      "display": "$3,050",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD CIV 2025"
+    },
+    {
+      "id": "KGZ",
+      "label": "Kyrgyzstan",
+      "sub": "Asia",
+      "value": 3081,
+      "display": "$3,081",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD KGZ 2025"
+    },
+    {
+      "id": "EGY",
+      "label": "Egypt",
+      "sub": "Africa",
+      "value": 3086,
+      "display": "$3,086",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD EGY 2025"
+    },
+    {
+      "id": "AGO",
+      "label": "Angola",
+      "sub": "Africa",
+      "value": 3129,
+      "display": "$3,129",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD AGO 2025"
+    },
+    {
+      "id": "NIC",
+      "label": "Nicaragua",
+      "sub": "Americas",
+      "value": 3173,
+      "display": "$3,173",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD NIC 2025"
+    },
+    {
+      "id": "GHA",
+      "label": "Ghana",
+      "sub": "Africa",
+      "value": 3257,
+      "display": "$3,257",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD GHA 2025"
+    },
+    {
+      "id": "VEN",
+      "label": "Venezuela",
+      "sub": "Americas",
+      "value": 3495,
+      "display": "$3,495",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD VEN 2025"
+    },
+    {
+      "id": "HND",
+      "label": "Honduras",
+      "sub": "Americas",
+      "value": 3598,
+      "display": "$3,598",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD HND 2025"
+    },
+    {
+      "id": "IRN",
+      "label": "Iran",
+      "sub": "Asia",
+      "value": 3924,
+      "display": "$3,924",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD IRN 2025"
+    },
+    {
+      "id": "UZB",
+      "label": "Uzbekistan",
+      "sub": "Asia",
+      "value": 3968,
+      "display": "$3,968",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD UZB 2025"
+    },
+    {
+      "id": "PHL",
+      "label": "Philippines",
+      "sub": "Asia",
+      "value": 4171,
+      "display": "$4,171",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD PHL 2025"
+    },
+    {
+      "id": "LBN",
+      "label": "Lebanon",
+      "sub": "Asia",
+      "value": 4473,
+      "display": "$4,473",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD LBN 2024"
+    },
+    {
+      "id": "TUN",
+      "label": "Tunisia",
+      "sub": "Africa",
+      "value": 4657,
+      "display": "$4,657",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD TUN 2025"
+    },
+    {
+      "id": "MAR",
+      "label": "Morocco",
+      "sub": "Africa",
+      "value": 4672,
+      "display": "$4,672",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD MAR 2025"
+    },
+    {
+      "id": "NAM",
+      "label": "Namibia",
+      "sub": "Africa",
+      "value": 4876,
+      "display": "$4,876",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD NAM 2025"
+    },
+    {
+      "id": "LKA",
+      "label": "Sri Lanka",
+      "sub": "Asia",
+      "value": 5002,
+      "display": "$5,002",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD LKA 2025"
+    },
+    {
+      "id": "IDN",
+      "label": "Indonesia",
+      "sub": "Asia",
+      "value": 5060,
+      "display": "$5,060",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD IDN 2025"
+    },
+    {
+      "id": "VNM",
+      "label": "Vietnam",
+      "sub": "Asia",
+      "value": 5066,
+      "display": "$5,066",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD VNM 2025"
+    },
+    {
+      "id": "BOL",
+      "label": "Bolivia",
+      "sub": "Americas",
+      "value": 5148,
+      "display": "$5,148",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD BOL 2025"
+    },
+    {
+      "id": "JOR",
+      "label": "Jordan",
+      "sub": "Asia",
+      "value": 5348,
+      "display": "$5,348",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD JOR 2025"
+    },
+    {
+      "id": "IRQ",
+      "label": "Iraq",
+      "sub": "Asia",
+      "value": 5410,
+      "display": "$5,410",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD IRQ 2025"
+    },
+    {
+      "id": "SLV",
+      "label": "El Salvador",
+      "sub": "Americas",
+      "value": 5767,
+      "display": "$5,767",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD SLV 2025"
+    },
+    {
+      "id": "UKR",
+      "label": "Ukraine",
+      "sub": "Europe",
+      "value": 5866,
+      "display": "$5,866",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD UKR 2025"
+    },
+    {
+      "id": "DZA",
+      "label": "Algeria",
+      "sub": "Africa",
+      "value": 6051,
+      "display": "$6,051",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD DZA 2025"
+    },
+    {
+      "id": "LBY",
+      "label": "Libya",
+      "sub": "Africa",
+      "value": 6449,
+      "display": "$6,449",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD LBY 2025"
+    },
+    {
+      "id": "TKM",
+      "label": "Turkmenistan",
+      "sub": "Asia",
+      "value": 6540,
+      "display": "$6,540",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD TKM 2025"
+    },
+    {
+      "id": "GTM",
+      "label": "Guatemala",
+      "sub": "Americas",
+      "value": 6598,
+      "display": "$6,598",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD GTM 2025"
+    },
+    {
+      "id": "ZAF",
+      "label": "South Africa",
+      "sub": "Africa",
+      "value": 6598,
+      "display": "$6,598",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD ZAF 2025"
+    },
+    {
+      "id": "GNQ",
+      "label": "Equatorial Guinea",
+      "sub": "Africa",
+      "value": 6615,
+      "display": "$6,615",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD GNQ 2025"
+    },
+    {
+      "id": "PRY",
+      "label": "Paraguay",
+      "sub": "Americas",
+      "value": 7027,
+      "display": "$7,027",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD PRY 2025"
+    },
+    {
+      "id": "MNG",
+      "label": "Mongolia",
+      "sub": "Asia",
+      "value": 7108,
+      "display": "$7,108",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD MNG 2025"
+    },
+    {
+      "id": "ECU",
+      "label": "Ecuador",
+      "sub": "Americas",
+      "value": 7125,
+      "display": "$7,125",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD ECU 2025"
+    },
+    {
+      "id": "AZE",
+      "label": "Azerbaijan",
+      "sub": "Asia",
+      "value": 7411,
+      "display": "$7,411",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD AZE 2025"
+    },
+    {
+      "id": "BWA",
+      "label": "Botswana",
+      "sub": "Africa",
+      "value": 7778,
+      "display": "$7,778",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD BWA 2025"
+    },
+    {
+      "id": "JAM",
+      "label": "Jamaica",
+      "sub": "Americas",
+      "value": 8003,
+      "display": "$8,003",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD JAM 2025"
+    },
+    {
+      "id": "THA",
+      "label": "Thailand",
+      "sub": "Asia",
+      "value": 8057,
+      "display": "$8,057",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD THA 2025"
+    },
+    {
+      "id": "GAB",
+      "label": "Gabon",
+      "sub": "Africa",
+      "value": 8263,
+      "display": "$8,263",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD GAB 2025"
+    },
+    {
+      "id": "COL",
+      "label": "Colombia",
+      "sub": "Americas",
+      "value": 8562,
+      "display": "$8,562",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD COL 2025"
+    },
+    {
+      "id": "MDA",
+      "label": "Moldova",
+      "sub": "Europe",
+      "value": 8622,
+      "display": "$8,622",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD MDA 2025"
+    },
+    {
+      "id": "ARM",
+      "label": "Armenia",
+      "sub": "Asia",
+      "value": 9474,
+      "display": "$9,474",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD ARM 2025"
+    },
+    {
+      "id": "PER",
+      "label": "Peru",
+      "sub": "Americas",
+      "value": 9684,
+      "display": "$9,684",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD PER 2025"
+    },
+    {
+      "id": "GEO",
+      "label": "Georgia",
+      "sub": "Asia",
+      "value": 9692,
+      "display": "$9,692",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD GEO 2025"
+    },
+    {
+      "id": "BLR",
+      "label": "Belarus",
+      "sub": "Europe",
+      "value": 10279,
+      "display": "$10,279",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD BLR 2025"
+    },
+    {
+      "id": "BIH",
+      "label": "Bosnia and Herzegovina",
+      "sub": "Europe",
+      "value": 10382,
+      "display": "$10,382",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD BIH 2025"
+    },
+    {
+      "id": "MKD",
+      "label": "North Macedonia",
+      "sub": "Europe",
+      "value": 10490,
+      "display": "$10,490",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD MKD 2025"
+    },
+    {
+      "id": "BRA",
+      "label": "Brazil",
+      "sub": "Americas",
+      "value": 10713,
+      "display": "$10,713",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD BRA 2025"
+    },
+    {
+      "id": "DOM",
+      "label": "Dominican Republic",
+      "sub": "Americas",
+      "value": 11059,
+      "display": "$11,059",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD DOM 2025"
+    },
+    {
+      "id": "MUS",
+      "label": "Mauritius",
+      "sub": "Africa",
+      "value": 12991,
+      "display": "$12,991",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD MUS 2025"
+    },
+    {
+      "id": "ALB",
+      "label": "Albania",
+      "sub": "Europe",
+      "value": 12998,
+      "display": "$12,998",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD ALB 2025"
+    },
+    {
+      "id": "MYS",
+      "label": "Malaysia",
+      "sub": "Asia",
+      "value": 13125,
+      "display": "$13,125",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD MYS 2025"
+    },
+    {
+      "id": "CHN",
+      "label": "China",
+      "sub": "Asia",
+      "value": 13862,
+      "display": "$13,862",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD CHN 2025"
+    },
+    {
+      "id": "MEX",
+      "label": "Mexico",
+      "sub": "Americas",
+      "value": 13889,
+      "display": "$13,889",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD MEX 2025"
+    },
+    {
+      "id": "MDV",
+      "label": "Maldives",
+      "sub": "Asia",
+      "value": 14615,
+      "display": "$14,615",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD MDV 2025"
+    },
+    {
+      "id": "KAZ",
+      "label": "Kazakhstan",
+      "sub": "Asia",
+      "value": 14692,
+      "display": "$14,692",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD KAZ 2025"
+    },
+    {
+      "id": "MNE",
+      "label": "Montenegro",
+      "sub": "Europe",
+      "value": 14817,
+      "display": "$14,817",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD MNE 2025"
+    },
+    {
+      "id": "ARG",
+      "label": "Argentina",
+      "sub": "Americas",
+      "value": 14898,
+      "display": "$14,898",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD ARG 2025"
+    },
+    {
+      "id": "SRB",
+      "label": "Serbia",
+      "sub": "Europe",
+      "value": 15262,
+      "display": "$15,262",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD SRB 2025"
+    },
+    {
+      "id": "RUS",
+      "label": "Russia",
+      "sub": "Europe",
+      "value": 17547,
+      "display": "$17,547",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD RUS 2025"
+    },
+    {
+      "id": "CHL",
+      "label": "Chile",
+      "sub": "Americas",
+      "value": 17995,
+      "display": "$17,995",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD CHL 2025"
+    },
+    {
+      "id": "TUR",
+      "label": "Turkey",
+      "sub": "Asia",
+      "value": 18599,
+      "display": "$18,599",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD TUR 2025"
+    },
+    {
+      "id": "TTO",
+      "label": "Trinidad and Tobago",
+      "sub": "Americas",
+      "value": 18967,
+      "display": "$18,967",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD TTO 2025"
+    },
+    {
+      "id": "PAN",
+      "label": "Panama",
+      "sub": "Americas",
+      "value": 19790,
+      "display": "$19,790",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD PAN 2025"
+    },
+    {
+      "id": "OMN",
+      "label": "Oman",
+      "sub": "Asia",
+      "value": 19947,
+      "display": "$19,947",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD OMN 2025"
+    },
+    {
+      "id": "CRI",
+      "label": "Costa Rica",
+      "sub": "Americas",
+      "value": 19970,
+      "display": "$19,970",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD CRI 2025"
+    },
+    {
+      "id": "BGR",
+      "label": "Bulgaria",
+      "sub": "Europe",
+      "value": 20328,
+      "display": "$20,328",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD BGR 2025"
+    },
+    {
+      "id": "ROU",
+      "label": "Romania",
+      "sub": "Europe",
+      "value": 22538,
+      "display": "$22,538",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD ROU 2025"
+    },
+    {
+      "id": "URY",
+      "label": "Uruguay",
+      "sub": "Americas",
+      "value": 25216,
+      "display": "$25,216",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD URY 2025"
+    },
+    {
+      "id": "HUN",
+      "label": "Hungary",
+      "sub": "Europe",
+      "value": 25907,
+      "display": "$25,907",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD HUN 2025"
+    },
+    {
+      "id": "LVA",
+      "label": "Latvia",
+      "sub": "Europe",
+      "value": 26312,
+      "display": "$26,312",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD LVA 2025"
+    },
+    {
+      "id": "GRC",
+      "label": "Greece",
+      "sub": "Europe",
+      "value": 26948,
+      "display": "$26,948",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD GRC 2025"
+    },
+    {
+      "id": "HRV",
+      "label": "Croatia",
+      "sub": "Europe",
+      "value": 27104,
+      "display": "$27,104",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD HRV 2025"
+    },
+    {
+      "id": "BRB",
+      "label": "Barbados",
+      "sub": "Americas",
+      "value": 28365,
+      "display": "$28,365",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD BRB 2025"
+    },
+    {
+      "id": "POL",
+      "label": "Poland",
+      "sub": "Europe",
+      "value": 28420,
+      "display": "$28,420",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD POL 2025"
+    },
+    {
+      "id": "SVK",
+      "label": "Slovakia",
+      "sub": "Europe",
+      "value": 28544,
+      "display": "$28,544",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD SVK 2025"
+    },
+    {
+      "id": "BHR",
+      "label": "Bahrain",
+      "sub": "Asia",
+      "value": 30597,
+      "display": "$30,597",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD BHR 2025"
+    },
+    {
+      "id": "PRT",
+      "label": "Portugal",
+      "sub": "Europe",
+      "value": 32082,
+      "display": "$32,082",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD PRT 2025"
+    },
+    {
+      "id": "BRN",
+      "label": "Brunei",
+      "sub": "Asia",
+      "value": 32235,
+      "display": "$32,235",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD BRN 2025"
+    },
+    {
+      "id": "KWT",
+      "label": "Kuwait",
+      "sub": "Asia",
+      "value": 32312,
+      "display": "$32,312",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD KWT 2025"
+    },
+    {
+      "id": "GUY",
+      "label": "Guyana",
+      "sub": "Americas",
+      "value": 32414,
+      "display": "$32,414",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD GUY 2025"
+    },
+    {
+      "id": "LTU",
+      "label": "Lithuania",
+      "sub": "Europe",
+      "value": 32959,
+      "display": "$32,959",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD LTU 2025"
+    },
+    {
+      "id": "EST",
+      "label": "Estonia",
+      "sub": "Europe",
+      "value": 34418,
+      "display": "$34,418",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD EST 2025"
+    },
+    {
+      "id": "SAU",
+      "label": "Saudi Arabia",
+      "sub": "Asia",
+      "value": 34537,
+      "display": "$34,537",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD SAU 2025"
+    },
+    {
+      "id": "CZE",
+      "label": "Czechia",
+      "sub": "Europe",
+      "value": 35917,
+      "display": "$35,917",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD CZE 2025"
+    },
+    {
+      "id": "JPN",
+      "label": "Japan",
+      "sub": "Asia",
+      "value": 35951,
+      "display": "$35,951",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD JPN 2025"
+    },
+    {
+      "id": "KOR",
+      "label": "South Korea",
+      "sub": "Asia",
+      "value": 36227,
+      "display": "$36,227",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD KOR 2025"
+    },
+    {
+      "id": "SVN",
+      "label": "Slovenia",
+      "sub": "Europe",
+      "value": 37376,
+      "display": "$37,376",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD SVN 2025"
+    },
+    {
+      "id": "ESP",
+      "label": "Spain",
+      "sub": "Europe",
+      "value": 38627,
+      "display": "$38,627",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD ESP 2025"
+    },
+    {
+      "id": "BHS",
+      "label": "Bahamas",
+      "sub": "Americas",
+      "value": 39455,
+      "display": "$39,455",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD BHS 2024"
+    },
+    {
+      "id": "CYP",
+      "label": "Cyprus",
+      "sub": "Europe",
+      "value": 41783,
+      "display": "$41,783",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD CYP 2025"
+    },
+    {
+      "id": "ITA",
+      "label": "Italy",
+      "sub": "Europe",
+      "value": 43309,
+      "display": "$43,309",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD ITA 2025"
+    },
+    {
+      "id": "MLT",
+      "label": "Malta",
+      "sub": "Europe",
+      "value": 47907,
+      "display": "$47,907",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD MLT 2025"
+    },
+    {
+      "id": "FRA",
+      "label": "France",
+      "sub": "Europe",
+      "value": 48986,
+      "display": "$48,986",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD FRA 2025"
+    },
+    {
+      "id": "NZL",
+      "label": "New Zealand",
+      "sub": "Oceania",
+      "value": 49591,
+      "display": "$49,591",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD NZL 2025"
+    },
+    {
+      "id": "ARE",
+      "label": "United Arab Emirates",
+      "sub": "Asia",
+      "value": 50274,
+      "display": "$50,274",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD ARE 2024"
+    },
+    {
+      "id": "CAN",
+      "label": "Canada",
+      "sub": "Americas",
+      "value": 55698,
+      "display": "$55,698",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD CAN 2025"
+    },
+    {
+      "id": "FIN",
+      "label": "Finland",
+      "sub": "Europe",
+      "value": 56149,
+      "display": "$56,149",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD FIN 2025"
+    },
+    {
+      "id": "GBR",
+      "label": "UK",
+      "sub": "Europe",
+      "value": 57602,
+      "display": "$57,602",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD GBR 2025"
+    },
+    {
+      "id": "ISR",
+      "label": "Israel",
+      "sub": "Asia",
+      "value": 60337,
+      "display": "$60,337",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD ISR 2025"
+    },
+    {
+      "id": "DEU",
+      "label": "Germany",
+      "sub": "Europe",
+      "value": 60496,
+      "display": "$60,496",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD DEU 2025"
+    },
+    {
+      "id": "BEL",
+      "label": "Belgium",
+      "sub": "Europe",
+      "value": 60750,
+      "display": "$60,750",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD BEL 2025"
+    },
+    {
+      "id": "AUT",
+      "label": "Austria",
+      "sub": "Europe",
+      "value": 62930,
+      "display": "$62,930",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD AUT 2025"
+    },
+    {
+      "id": "SWE",
+      "label": "Sweden",
+      "sub": "Europe",
+      "value": 63133,
+      "display": "$63,133",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD SWE 2025"
+    },
+    {
+      "id": "AUS",
+      "label": "Australia",
+      "sub": "Oceania",
+      "value": 65130,
+      "display": "$65,130",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD AUS 2025"
+    },
+    {
+      "id": "QAT",
+      "label": "Qatar",
+      "sub": "Asia",
+      "value": 72525,
+      "display": "$72,525",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD QAT 2025"
+    },
+    {
+      "id": "NLD",
+      "label": "Netherlands",
+      "sub": "Europe",
+      "value": 73684,
+      "display": "$73,684",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD NLD 2025"
+    },
+    {
+      "id": "DNK",
+      "label": "Denmark",
+      "sub": "Europe",
+      "value": 76970,
+      "display": "$76,970",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD DNK 2025"
+    },
+    {
+      "id": "USA",
+      "label": "USA",
+      "sub": "Americas",
+      "value": 90027,
+      "display": "$90,027",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD USA 2025"
+    },
+    {
+      "id": "NOR",
+      "label": "Norway",
+      "sub": "Europe",
+      "value": 94594,
+      "display": "$94,594",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD NOR 2025"
+    },
+    {
+      "id": "ISL",
+      "label": "Iceland",
+      "sub": "Europe",
+      "value": 98323,
+      "display": "$98,323",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD ISL 2025"
+    },
+    {
+      "id": "SGP",
+      "label": "Singapore",
+      "sub": "Asia",
+      "value": 98814,
+      "display": "$98,814",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD SGP 2025"
+    },
+    {
+      "id": "CHE",
+      "label": "Switzerland",
+      "sub": "Europe",
+      "value": 114769,
+      "display": "$114,769",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD CHE 2025"
+    },
+    {
+      "id": "IRL",
+      "label": "Ireland",
+      "sub": "Europe",
+      "value": 131592,
+      "display": "$131,592",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD IRL 2025"
+    },
+    {
+      "id": "LUX",
+      "label": "Luxembourg",
+      "sub": "Europe",
+      "value": 147252,
+      "display": "$147,252",
+      "sourceRef": "World Bank NY.GDP.PCAP.CD LUX 2025"
+    }
+  ]
+}

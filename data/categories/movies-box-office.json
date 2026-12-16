@@ -1,0 +1,960 @@
+{
+  "id": "movies-box-office",
+  "group": "group5a",
+  "title": "Movies: Worldwide Box Office",
+  "prompt": "Sort these films by their worldwide box office gross.",
+  "unit": "US dollars",
+  "normalSort": "asc",
+  "directions": {
+    "asc": "Lowest → Highest",
+    "desc": "Highest → Lowest"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapPct": 8
+  },
+  "sourceNote": "Worldwide box office — Wikidata P2142 via QLever, US dollar values (Q4917) only, without a P3005 place qualifier or with a worldwide one (world / Earth / worldwide); country or region grosses are never used; preferred rank first, values more than 10% apart excluded. Films (P31 Q11424 / Q202866 / Q20650540) with ≥ 45 sitelinks and ≥ $100M; short films, names with parentheses and same-named remakes excluded; director P57 (at most two). Retrieved 2026-12-16.",
+  "sources": [
+    {
+      "name": "QLever Wikidata SPARQL: film index (QID, sitelinks, label) [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:40:56Z",
+      "sha256": "d664a7e8b5fb08612b39f3d219ca663871dcb3dd9b35814a7e067e92df1b40e2",
+      "bytes": 1205345
+    },
+    {
+      "name": "QLever Wikidata SPARQL: film P2142 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:40:57Z",
+      "sha256": "bf8a6edbc813129f4d973bfd61b910520cb7bfc7b453aaccf38234ec563439a3",
+      "bytes": 119644
+    },
+    {
+      "name": "QLever Wikidata SPARQL: film P2142 (batch 2, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:40:58Z",
+      "sha256": "431c6bda7419c5e2ca499cb449cc1849b977cc2b0579eaec0ed4ad09d28dc750",
+      "bytes": 109829
+    },
+    {
+      "name": "QLever Wikidata SPARQL: film P31 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:40:58Z",
+      "sha256": "e50b26bfc0b1f1fd315cb13e4d8ed5d1b5a681c132bc1bf12830d7460912f4a4",
+      "bytes": 25093
+    },
+    {
+      "name": "QLever Wikidata SPARQL: film P31 (batch 2, 74 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:40:59Z",
+      "sha256": "01481c76b07a535e58b768880a005a70ca91da76fffd628d88200cb061c5c4d3",
+      "bytes": 15585
+    },
+    {
+      "name": "QLever Wikidata SPARQL: film P57 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:00Z",
+      "sha256": "9cd45b25c3f3ac3e283d1aef16e087ac1f4b90328754a7ed9b756acc8c1b5ca1",
+      "bytes": 87495
+    },
+    {
+      "name": "QLever Wikidata SPARQL: film P57 (batch 2, 74 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:41:00Z",
+      "sha256": "8c1a09ba1de4234df1d701f9855290c58fd1dd08747ee75f5b8560e5e82a45cb",
+      "bytes": 48095
+    },
+    {
+      "name": "REST Countries v3.1 source file (official GitLab repository)",
+      "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
+      "retrievedAt": "2026-12-16T07:40:54Z",
+      "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
+      "bytes": 1475287
+    }
+  ],
+  "generatedAt": "2026-12-16T07:40:54Z",
+  "generator": "scripts/fetch_group5a_economy_tech.py v1.2.0",
+  "itemCount": 110,
+  "items": [
+    {
+      "id": "Q190050",
+      "label": "Fight Club",
+      "sub": "David Fincher",
+      "value": 101209702,
+      "display": "$101M",
+      "sourceRef": "Wikidata Q190050 P2142"
+    },
+    {
+      "id": "Q103569",
+      "label": "Alien",
+      "sub": "Ridley Scott",
+      "value": 106285522,
+      "display": "$106M",
+      "sourceRef": "Wikidata Q103569 P2142"
+    },
+    {
+      "id": "Q171669",
+      "label": "One Flew Over the Cuckoo's Nest",
+      "sub": "Miloš Forman",
+      "value": 109114817,
+      "display": "$109M",
+      "sourceRef": "Wikidata Q171669 P2142"
+    },
+    {
+      "id": "Q46551",
+      "label": "The Prestige",
+      "sub": "Christopher Nolan",
+      "value": 109676311,
+      "display": "$110M",
+      "sourceRef": "Wikidata Q46551 P2142"
+    },
+    {
+      "id": "Q150804",
+      "label": "The Pianist",
+      "sub": "Roman Polanski",
+      "value": 120072577,
+      "display": "$120M",
+      "sourceRef": "Wikidata Q150804 P2142"
+    },
+    {
+      "id": "Q216929",
+      "label": "Oliver & Company",
+      "sub": "George Scribner",
+      "value": 121000000,
+      "display": "$121M",
+      "sourceRef": "Wikidata Q216929 P2142"
+    },
+    {
+      "id": "Q4341553",
+      "label": "Pinocchio",
+      "sub": "Ben Sharpsteen & Wilfred Jackson",
+      "value": 121892045,
+      "display": "$122M",
+      "sourceRef": "Wikidata Q4341553 P2142"
+    },
+    {
+      "id": "Q5890",
+      "label": "V for Vendetta",
+      "sub": "James McTeigue",
+      "value": 132500000,
+      "display": "$132M",
+      "sourceRef": "Wikidata Q5890 P2142"
+    },
+    {
+      "id": "Q486609",
+      "label": "Anastasia",
+      "sub": "Don Bluth & Gary Goldman",
+      "value": 139800000,
+      "display": "$140M",
+      "sourceRef": "Wikidata Q486609 P2142"
+    },
+    {
+      "id": "Q105598",
+      "label": "Die Hard",
+      "sub": "John McTiernan",
+      "value": 141603197,
+      "display": "$142M",
+      "sourceRef": "Wikidata Q105598 P2142"
+    },
+    {
+      "id": "Q103474",
+      "label": "2001: A Space Odyssey",
+      "sub": "Stanley Kubrick",
+      "value": 146000000,
+      "display": "$146M",
+      "sourceRef": "Wikidata Q103474 P2142"
+    },
+    {
+      "id": "Q39722",
+      "label": "The Rescuers",
+      "sub": "Wolfgang Reitherman & John Lounsbery",
+      "value": 169000000,
+      "display": "$169M",
+      "sourceRef": "Wikidata Q39722 P2142"
+    },
+    {
+      "id": "Q183081",
+      "label": "No Country for Old Men",
+      "sub": "Ethan Coen & Joel Coen",
+      "value": 171627166,
+      "display": "$172M",
+      "sourceRef": "Wikidata Q183081 P2142"
+    },
+    {
+      "id": "Q484048",
+      "label": "Amélie",
+      "sub": "Jean-Pierre Jeunet",
+      "value": 174118254,
+      "display": "$174M",
+      "sourceRef": "Wikidata Q484048 P2142"
+    },
+    {
+      "id": "Q160618",
+      "label": "Brokeback Mountain",
+      "sub": "Ang Lee",
+      "value": 178000000,
+      "display": "$178M",
+      "sourceRef": "Wikidata Q160618 P2142"
+    },
+    {
+      "id": "Q190135",
+      "label": "The Little Mermaid",
+      "sub": "John Musker & Ron Clements",
+      "value": 184155863,
+      "display": "$184M",
+      "sourceRef": "Wikidata Q190135 P2142"
+    },
+    {
+      "id": "Q3023357",
+      "label": "12 Years a Slave",
+      "sub": "Steve McQueen",
+      "value": 187733202,
+      "display": "$188M",
+      "sourceRef": "Wikidata Q3023357 P2142"
+    },
+    {
+      "id": "Q184701",
+      "label": "The Aristocats",
+      "sub": "Wolfgang Reitherman",
+      "value": 191000000,
+      "display": "$191M",
+      "sourceRef": "Wikidata Q184701 P2142"
+    },
+    {
+      "id": "Q162729",
+      "label": "Braveheart",
+      "sub": "Mel Gibson",
+      "value": 213200000,
+      "display": "$213M",
+      "sourceRef": "Wikidata Q162729 P2142"
+    },
+    {
+      "id": "Q104123",
+      "label": "Pulp Fiction",
+      "sub": "Quentin Tarantino",
+      "value": 213928762,
+      "display": "$214M",
+      "sourceRef": "Wikidata Q104123 P2142"
+    },
+    {
+      "id": "Q165512",
+      "label": "One Hundred and One Dalmatians",
+      "sub": "Wolfgang Reitherman & Clyde Geronimi",
+      "value": 215880014,
+      "display": "$216M",
+      "sourceRef": "Wikidata Q165512 P2142"
+    },
+    {
+      "id": "Q19355",
+      "label": "Life Is Beautiful",
+      "sub": "Roberto Benigni",
+      "value": 230098753,
+      "display": "$230M",
+      "sourceRef": "Wikidata Q19355 P2142"
+    },
+    {
+      "id": "Q106316",
+      "label": "Dead Poets Society",
+      "sub": "Peter Weir",
+      "value": 235860116,
+      "display": "$236M",
+      "sourceRef": "Wikidata Q106316 P2142"
+    },
+    {
+      "id": "Q215365",
+      "label": "Brother Bear",
+      "sub": "Aaron Blaise & Robert Walker",
+      "value": 250397798,
+      "display": "$250M",
+      "sourceRef": "Wikidata Q215365 P2142"
+    },
+    {
+      "id": "Q103372692",
+      "label": "Encanto",
+      "sub": "Byron Howard & Jared Bush",
+      "value": 255405360,
+      "display": "$255M",
+      "sourceRef": "Wikidata Q103372692 P2142"
+    },
+    {
+      "id": "Q61448040",
+      "label": "Parasite",
+      "sub": "Bong Joon-ho",
+      "value": 263136741,
+      "display": "$263M",
+      "sourceRef": "Wikidata Q61448040 P2142"
+    },
+    {
+      "id": "Q171300",
+      "label": "The Princess and the Frog",
+      "sub": "John Musker & Ron Clements",
+      "value": 267000000,
+      "display": "$267M",
+      "sourceRef": "Wikidata Q171300 P2142"
+    },
+    {
+      "id": "Q43051",
+      "label": "Bambi",
+      "sub": "James Algar & David Hand",
+      "value": 267447150,
+      "display": "$267M",
+      "sourceRef": "Wikidata Q43051 P2142"
+    },
+    {
+      "id": "Q47703",
+      "label": "The Godfather",
+      "sub": "Francis Ford Coppola",
+      "value": 270007394,
+      "display": "$270M",
+      "sourceRef": "Wikidata Q47703 P2142"
+    },
+    {
+      "id": "Q133654",
+      "label": "The Silence of the Lambs",
+      "sub": "Jonathan Demme",
+      "value": 272742922,
+      "display": "$273M",
+      "sourceRef": "Wikidata Q133654 P2142"
+    },
+    {
+      "id": "Q208263",
+      "label": "The Green Mile",
+      "sub": "Frank Darabont",
+      "value": 286801374,
+      "display": "$287M",
+      "sourceRef": "Wikidata Q208263 P2142"
+    },
+    {
+      "id": "Q172975",
+      "label": "The Departed",
+      "sub": "Martin Scorsese",
+      "value": 291480452,
+      "display": "$291M",
+      "sourceRef": "Wikidata Q172975 P2142"
+    },
+    {
+      "id": "Q164103",
+      "label": "A Beautiful Mind",
+      "sub": "Ron Howard",
+      "value": 313500000,
+      "display": "$314M",
+      "sourceRef": "Wikidata Q164103 P2142"
+    },
+    {
+      "id": "Q153723",
+      "label": "Inglourious Basterds",
+      "sub": "Quentin Tarantino",
+      "value": 321457747,
+      "display": "$321M",
+      "sourceRef": "Wikidata Q153723 P2142"
+    },
+    {
+      "id": "Q483941",
+      "label": "Schindler's List",
+      "sub": "Steven Spielberg",
+      "value": 322139355,
+      "display": "$322M",
+      "sourceRef": "Wikidata Q483941 P2142"
+    },
+    {
+      "id": "Q155653",
+      "label": "Spirited Away",
+      "sub": "Hayao Miyazaki",
+      "value": 355725195,
+      "display": "$356M",
+      "sourceRef": "Wikidata Q155653 P2142"
+    },
+    {
+      "id": "Q25139",
+      "label": "American Beauty",
+      "sub": "Sam Mendes",
+      "value": 356296601,
+      "display": "$356M",
+      "sourceRef": "Wikidata Q25139 P2142"
+    },
+    {
+      "id": "Q275120",
+      "label": "Captain America: The First Avenger",
+      "sub": "Joe Johnston",
+      "value": 370569774,
+      "display": "$371M",
+      "sourceRef": "Wikidata Q275120 P2142"
+    },
+    {
+      "id": "Q166262",
+      "label": "Batman Begins",
+      "sub": "Christopher Nolan",
+      "value": 373672993,
+      "display": "$374M",
+      "sourceRef": "Wikidata Q166262 P2142"
+    },
+    {
+      "id": "Q125076",
+      "label": "Slumdog Millionaire",
+      "sub": "Danny Boyle & Loveleen Tandan",
+      "value": 377910544,
+      "display": "$378M",
+      "sourceRef": "Wikidata Q125076 P2142"
+    },
+    {
+      "id": "Q305250",
+      "label": "Ice Age",
+      "sub": "Chris Wedge & Carlos Saldanha",
+      "value": 383257136,
+      "display": "$383M",
+      "sourceRef": "Wikidata Q305250 P2142"
+    },
+    {
+      "id": "Q91540",
+      "label": "Back to the Future",
+      "sub": "Robert Zemeckis",
+      "value": 383336762,
+      "display": "$383M",
+      "sourceRef": "Wikidata Q91540 P2142"
+    },
+    {
+      "id": "Q174284",
+      "label": "Raiders of the Lost Ark",
+      "sub": "Steven Spielberg",
+      "value": 389900000,
+      "display": "$390M",
+      "sourceRef": "Wikidata Q174284 P2142"
+    },
+    {
+      "id": "Q171048",
+      "label": "Toy Story",
+      "sub": "John Lasseter",
+      "value": 394436586,
+      "display": "$394M",
+      "sourceRef": "Wikidata Q171048 P2142"
+    },
+    {
+      "id": "Q2875",
+      "label": "Gone with the Wind",
+      "sub": "George Cukor & Victor Fleming",
+      "value": 402352579,
+      "display": "$402M",
+      "sourceRef": "Wikidata Q2875 P2142"
+    },
+    {
+      "id": "Q160060",
+      "label": "The King's Speech",
+      "sub": "Tom Hooper",
+      "value": 423999102,
+      "display": "$424M",
+      "sourceRef": "Wikidata Q160060 P2142"
+    },
+    {
+      "id": "Q208696",
+      "label": "Tarzan",
+      "sub": "Chris Buck & Kevin Lima",
+      "value": 448200000,
+      "display": "$448M",
+      "sourceRef": "Wikidata Q208696 P2142"
+    },
+    {
+      "id": "Q217020",
+      "label": "Thor",
+      "sub": "Kenneth Branagh",
+      "value": 449326618,
+      "display": "$449M",
+      "sourceRef": "Wikidata Q217020 P2142"
+    },
+    {
+      "id": "Q131390",
+      "label": "300",
+      "sub": "Zack Snyder",
+      "value": 456068181,
+      "display": "$456M",
+      "sourceRef": "Wikidata Q131390 P2142"
+    },
+    {
+      "id": "Q128518",
+      "label": "Gladiator",
+      "sub": "Ridley Scott",
+      "value": 460583960,
+      "display": "$461M",
+      "sourceRef": "Wikidata Q128518 P2142"
+    },
+    {
+      "id": "Q182153",
+      "label": "Cars",
+      "sub": "John Lasseter & Joe Ranft",
+      "value": 461991867,
+      "display": "$462M",
+      "sourceRef": "Wikidata Q182153 P2142"
+    },
+    {
+      "id": "Q83495",
+      "label": "The Matrix",
+      "sub": "Lilly Wachowski & Lana Wachowski",
+      "value": 467222728,
+      "display": "$467M",
+      "sourceRef": "Wikidata Q83495 P2142"
+    },
+    {
+      "id": "Q181803",
+      "label": "Star Wars: Episode VI – Return of the Jedi",
+      "sub": "Richard Marquand",
+      "value": 475100000,
+      "display": "$475M",
+      "sourceRef": "Wikidata Q181803 P2142"
+    },
+    {
+      "id": "Q105031",
+      "label": "Home Alone",
+      "sub": "Chris Columbus",
+      "value": 476684675,
+      "display": "$477M",
+      "sourceRef": "Wikidata Q105031 P2142"
+    },
+    {
+      "id": "Q165817",
+      "label": "Saving Private Ryan",
+      "sub": "Steven Spielberg",
+      "value": 482349603,
+      "display": "$482M",
+      "sourceRef": "Wikidata Q165817 P2142"
+    },
+    {
+      "id": "Q483815",
+      "label": "Shrek",
+      "sub": "Andrew Adamson & Vicky Jenson",
+      "value": 488351320,
+      "display": "$488M",
+      "sourceRef": "Wikidata Q483815 P2142"
+    },
+    {
+      "id": "Q187266",
+      "label": "Toy Story 2",
+      "sub": "John Lasseter & Lee Unkrich",
+      "value": 497400000,
+      "display": "$497M",
+      "sourceRef": "Wikidata Q187266 P2142"
+    },
+    {
+      "id": "Q170564",
+      "label": "Terminator 2: Judgment Day",
+      "sub": "James Cameron",
+      "value": 520881154,
+      "display": "$521M",
+      "sourceRef": "Wikidata Q170564 P2142"
+    },
+    {
+      "id": "Q104905",
+      "label": "WALL-E",
+      "sub": "Andrew Stanton",
+      "value": 521311890,
+      "display": "$521M",
+      "sourceRef": "Wikidata Q104905 P2142"
+    },
+    {
+      "id": "Q181795",
+      "label": "Star Wars: Episode V – The Empire Strikes Back",
+      "sub": "Irvin Kershner",
+      "value": 538375067,
+      "display": "$538M",
+      "sourceRef": "Wikidata Q181795 P2142"
+    },
+    {
+      "id": "Q126796",
+      "label": "Brave",
+      "sub": "Steve Purcell & Brenda Chapman",
+      "value": 538983207,
+      "display": "$539M",
+      "sourceRef": "Wikidata Q126796 P2142"
+    },
+    {
+      "id": "Q174555",
+      "label": "Madagascar",
+      "sub": "Tom McGrath & Eric Darnell",
+      "value": 542063846,
+      "display": "$542M",
+      "sourceRef": "Wikidata Q174555 P2142"
+    },
+    {
+      "id": "Q187726",
+      "label": "Monsters, Inc.",
+      "sub": "Pete Docter & Lee Unkrich",
+      "value": 579707738,
+      "display": "$580M",
+      "sourceRef": "Wikidata Q187726 P2142"
+    },
+    {
+      "id": "Q192724",
+      "label": "Iron Man",
+      "sub": "Jon Favreau",
+      "value": 585366247,
+      "display": "$585M",
+      "sourceRef": "Wikidata Q192724 P2142"
+    },
+    {
+      "id": "Q188439",
+      "label": "Tangled",
+      "sub": "Byron Howard & Nathan Greno",
+      "value": 591794936,
+      "display": "$592M",
+      "sourceRef": "Wikidata Q188439 P2142"
+    },
+    {
+      "id": "Q170035",
+      "label": "Ratatouille",
+      "sub": "Brad Bird & Jan Pinkava",
+      "value": 623722818,
+      "display": "$624M",
+      "sourceRef": "Wikidata Q170035 P2142"
+    },
+    {
+      "id": "Q213326",
+      "label": "The Incredibles",
+      "sub": "Brad Bird",
+      "value": 631606713,
+      "display": "$632M",
+      "sourceRef": "Wikidata Q213326 P2142"
+    },
+    {
+      "id": "Q129193",
+      "label": "Kung Fu Panda",
+      "sub": "Mark Osborne & John Stevenson",
+      "value": 631746197,
+      "display": "$632M",
+      "sourceRef": "Wikidata Q129193 P2142"
+    },
+    {
+      "id": "Q181069",
+      "label": "Star Wars: Episode II – Attack of the Clones",
+      "sub": "George Lucas",
+      "value": 653779970,
+      "display": "$654M",
+      "sourceRef": "Wikidata Q181069 P2142"
+    },
+    {
+      "id": "Q46717",
+      "label": "Pirates of the Caribbean: The Curse of the Black Pearl",
+      "sub": "Gore Verbinski",
+      "value": 654264015,
+      "display": "$654M",
+      "sourceRef": "Wikidata Q46717 P2142"
+    },
+    {
+      "id": "Q13091172",
+      "label": "Big Hero 6",
+      "sub": "Chris Williams & Don Hall",
+      "value": 657827828,
+      "display": "$658M",
+      "sourceRef": "Wikidata Q13091172 P2142"
+    },
+    {
+      "id": "Q134773",
+      "label": "Forrest Gump",
+      "sub": "Robert Zemeckis",
+      "value": 678151134,
+      "display": "$678M",
+      "sourceRef": "Wikidata Q134773 P2142"
+    },
+    {
+      "id": "Q18647981",
+      "label": "Moana",
+      "sub": "John Musker & Ron Clements",
+      "value": 690845539,
+      "display": "$691M",
+      "sourceRef": "Wikidata Q18647981 P2142"
+    },
+    {
+      "id": "Q13417189",
+      "label": "Interstellar",
+      "sub": "Christopher Nolan",
+      "value": 701729206,
+      "display": "$702M",
+      "sourceRef": "Wikidata Q13417189 P2142"
+    },
+    {
+      "id": "Q174811",
+      "label": "Up",
+      "sub": "Pete Docter & Bob Peterson",
+      "value": 735099082,
+      "display": "$735M",
+      "sourceRef": "Wikidata Q174811 P2142"
+    },
+    {
+      "id": "Q17738",
+      "label": "Star Wars: Episode IV – A New Hope",
+      "sub": "George Lucas",
+      "value": 775398007,
+      "display": "$775M",
+      "sourceRef": "Wikidata Q17738 P2142"
+    },
+    {
+      "id": "Q102448",
+      "label": "Harry Potter and the Prisoner of Azkaban",
+      "sub": "Alfonso Cuarón",
+      "value": 797361618,
+      "display": "$797M",
+      "sourceRef": "Wikidata Q102448 P2142"
+    },
+    {
+      "id": "Q484442",
+      "label": "Spider-Man",
+      "sub": "Sam Raimi",
+      "value": 825025036,
+      "display": "$825M",
+      "sourceRef": "Wikidata Q484442 P2142"
+    },
+    {
+      "id": "Q25188",
+      "label": "Inception",
+      "sub": "Christopher Nolan",
+      "value": 836848102,
+      "display": "$837M",
+      "sourceRef": "Wikidata Q25188 P2142"
+    },
+    {
+      "id": "Q6144664",
+      "label": "Inside Out",
+      "sub": "Pete Docter & Ronnie del Carmen",
+      "value": 857611174,
+      "display": "$858M",
+      "sourceRef": "Wikidata Q6144664 P2142"
+    },
+    {
+      "id": "Q102244",
+      "label": "Harry Potter and the Chamber of Secrets",
+      "sub": "Chris Columbus",
+      "value": 879793867,
+      "display": "$880M",
+      "sourceRef": "Wikidata Q102244 P2142"
+    },
+    {
+      "id": "Q102225",
+      "label": "Harry Potter and the Goblet of Fire",
+      "sub": "Mike Newell",
+      "value": 895921036,
+      "display": "$896M",
+      "sourceRef": "Wikidata Q102225 P2142"
+    },
+    {
+      "id": "Q127367",
+      "label": "The Lord of the Rings: The Fellowship of the Ring",
+      "sub": "Peter Jackson",
+      "value": 897538741,
+      "display": "$898M",
+      "sourceRef": "Wikidata Q127367 P2142"
+    },
+    {
+      "id": "Q42051",
+      "label": "Star Wars: Episode III – Revenge of the Sith",
+      "sub": "George Lucas",
+      "value": 905595947,
+      "display": "$906M",
+      "sourceRef": "Wikidata Q42051 P2142"
+    },
+    {
+      "id": "Q161687",
+      "label": "Harry Potter and the Half-Blood Prince",
+      "sub": "David Yates",
+      "value": 933959197,
+      "display": "$934M",
+      "sourceRef": "Wikidata Q161687 P2142"
+    },
+    {
+      "id": "Q102235",
+      "label": "Harry Potter and the Order of the Phoenix",
+      "sub": "David Yates",
+      "value": 941676843,
+      "display": "$942M",
+      "sourceRef": "Wikidata Q102235 P2142"
+    },
+    {
+      "id": "Q164963",
+      "label": "The Lord of the Rings: The Two Towers",
+      "sub": "Peter Jackson",
+      "value": 945184312,
+      "display": "$945M",
+      "sourceRef": "Wikidata Q164963 P2142"
+    },
+    {
+      "id": "Q108839994",
+      "label": "Oppenheimer",
+      "sub": "Christopher Nolan",
+      "value": 955300000,
+      "display": "$955M",
+      "sourceRef": "Wikidata Q108839994 P2142"
+    },
+    {
+      "id": "Q54274",
+      "label": "Pirates of the Caribbean: At World's End",
+      "sub": "Gore Verbinski",
+      "value": 960996492,
+      "display": "$961M",
+      "sourceRef": "Wikidata Q54274 P2142"
+    },
+    {
+      "id": "Q132863",
+      "label": "Finding Nemo",
+      "sub": "Andrew Stanton & Lee Unkrich",
+      "value": 969023261,
+      "display": "$969M",
+      "sourceRef": "Wikidata Q132863 P2142"
+    },
+    {
+      "id": "Q161678",
+      "label": "Harry Potter and the Deathly Hallows – Part 1",
+      "sub": "David Yates",
+      "value": 976536918,
+      "display": "$977M",
+      "sourceRef": "Wikidata Q161678 P2142"
+    },
+    {
+      "id": "Q102438",
+      "label": "Harry Potter and the Philosopher's Stone",
+      "sub": "Chris Columbus",
+      "value": 978087613,
+      "display": "$978M",
+      "sourceRef": "Wikidata Q102438 P2142"
+    },
+    {
+      "id": "Q163872",
+      "label": "The Dark Knight",
+      "sub": "Christopher Nolan",
+      "value": 1006234167,
+      "display": "$1.01B",
+      "sourceRef": "Wikidata Q163872 P2142"
+    },
+    {
+      "id": "Q15270647",
+      "label": "Zootopia",
+      "sub": "Rich Moore & Byron Howard",
+      "value": 1023784195,
+      "display": "$1.02B",
+      "sourceRef": "Wikidata Q15270647 P2142"
+    },
+    {
+      "id": "Q165713",
+      "label": "Star Wars: Episode I – The Phantom Menace",
+      "sub": "George Lucas",
+      "value": 1027082707,
+      "display": "$1.03B",
+      "sourceRef": "Wikidata Q165713 P2142"
+    },
+    {
+      "id": "Q167726",
+      "label": "Jurassic Park",
+      "sub": "Steven Spielberg",
+      "value": 1030314141,
+      "display": "$1.03B",
+      "sourceRef": "Wikidata Q167726 P2142"
+    },
+    {
+      "id": "Q161087",
+      "label": "Pirates of the Caribbean: Dead Man's Chest",
+      "sub": "Gore Verbinski",
+      "value": 1066179725,
+      "display": "$1.07B",
+      "sourceRef": "Wikidata Q161087 P2142"
+    },
+    {
+      "id": "Q187278",
+      "label": "Toy Story 3",
+      "sub": "Lee Unkrich",
+      "value": 1066969703,
+      "display": "$1.07B",
+      "sourceRef": "Wikidata Q187278 P2142"
+    },
+    {
+      "id": "Q42759035",
+      "label": "Joker",
+      "sub": "Todd Phillips",
+      "value": 1074458282,
+      "display": "$1.07B",
+      "sourceRef": "Wikidata Q42759035 P2142"
+    },
+    {
+      "id": "Q4941",
+      "label": "Skyfall",
+      "sub": "Sam Mendes",
+      "value": 1108561013,
+      "display": "$1.11B",
+      "sourceRef": "Wikidata Q4941 P2142"
+    },
+    {
+      "id": "Q131074",
+      "label": "The Lord of the Rings: The Return of the King",
+      "sub": "Peter Jackson",
+      "value": 1138063541,
+      "display": "$1.14B",
+      "sourceRef": "Wikidata Q131074 P2142"
+    },
+    {
+      "id": "Q246283",
+      "label": "Frozen",
+      "sub": "Jennifer Lee & Chris Buck",
+      "value": 1281508100,
+      "display": "$1.28B",
+      "sourceRef": "Wikidata Q246283 P2142"
+    },
+    {
+      "id": "Q232009",
+      "label": "Harry Potter and the Deathly Hallows – Part 2",
+      "sub": "David Yates",
+      "value": 1341511219,
+      "display": "$1.34B",
+      "sourceRef": "Wikidata Q232009 P2142"
+    },
+    {
+      "id": "Q23780734",
+      "label": "Black Panther",
+      "sub": "Ryan Coogler",
+      "value": 1347597973,
+      "display": "$1.35B",
+      "sourceRef": "Wikidata Q23780734 P2142"
+    },
+    {
+      "id": "Q14171368",
+      "label": "Avengers: Age of Ultron",
+      "sub": "Joss Whedon",
+      "value": 1402805868,
+      "display": "$1.40B",
+      "sourceRef": "Wikidata Q14171368 P2142"
+    },
+    {
+      "id": "Q182218",
+      "label": "The Avengers",
+      "sub": "Joss Whedon",
+      "value": 1518812988,
+      "display": "$1.52B",
+      "sourceRef": "Wikidata Q182218 P2142"
+    },
+    {
+      "id": "Q44578",
+      "label": "Titanic",
+      "sub": "James Cameron",
+      "value": 1850197130,
+      "display": "$1.85B",
+      "sourceRef": "Wikidata Q44578 P2142"
+    },
+    {
+      "id": "Q23780914",
+      "label": "Avengers: Infinity War",
+      "sub": "Anthony Russo & Joe Russo",
+      "value": 2048359754,
+      "display": "$2.05B",
+      "sourceRef": "Wikidata Q23780914 P2142"
+    },
+    {
+      "id": "Q23781155",
+      "label": "Avengers: Endgame",
+      "sub": "Anthony Russo & Joe Russo",
+      "value": 2797501328,
+      "display": "$2.80B",
+      "sourceRef": "Wikidata Q23781155 P2142"
+    },
+    {
+      "id": "Q24871",
+      "label": "Avatar",
+      "sub": "James Cameron",
+      "value": 2847379794,
+      "display": "$2.85B",
+      "sourceRef": "Wikidata Q24871 P2142"
+    }
+  ]
+}
