@@ -37,13 +37,8 @@ These rules apply to every `scripts/fetch_groupN_*.py` script (group1–group5).
 - Python standard library only.
 - Every HTTP request: at most 25 s and at most 2 short retries. Host allow-list,
   checked on redirects too.
-- Allowed open-data hosts: `qlever.dev` (Wikidata SPARQL), `gitlab.com` (REST Countries),
-  `api.worldbank.org` (World Bank Open Data API) and `data.sec.gov` (official SEC EDGAR
-  XBRL API).
-- SEC fair access: every `data.sec.gov` request sends a descriptive `User-Agent`
-  (`SixUpProject contact@nexxus61.github.io`: plain "Name email" form, no parentheses or
-  version), and `Accept-Encoding: gzip, deflate` (answers unpacked with the standard library).
-- SEC fair access: wait at least 0.15 s between SEC requests (≤ 10 requests per second).
+- Allowed open-data hosts: `qlever.dev` (Wikidata SPARQL), `gitlab.com` (REST Countries)
+  and `api.worldbank.org` (World Bank Open Data API).
 - Raw downloads go to `data/raw/` (git-ignored); SHA-256 and retrieval time are
   written to the category JSON (`sources`) and the report.
 
