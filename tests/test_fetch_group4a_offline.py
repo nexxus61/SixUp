@@ -97,7 +97,7 @@ def build_fixtures() -> dict:
     c = "companies"
     ent(c, "Q312", "Apple Inc.", 400, 1976, labels=[("Apple", "mul"), ("Apple Inc.", "en")],
         industries=("consumer electronics", "software industry"))
-    ent(c, "Q2283", "Microsoft", 395, 1975, industries=("software industry",))
+    ent(c, "Q2283", "Microsoft", 395, 1975, industries=("software industry", "industrial"))   # Tech first
     ent(c, "Q8093", "Nintendo", 390, years=[(1889, 11, PREFERRED), (1933, 11, NORMAL), (1947, 11, NORMAL)],
         industries=("video game industry",), countries=(("Japan", "JPN"),))           # preferred wins
     ent(c, "Q53268", "Toyota", 385, 1937, industries=("automotive industry",), countries=(("Japan", "JPN"),))
@@ -115,7 +115,14 @@ def build_fixtures() -> dict:
     ent(c, "Q212405", "Procter & Gamble", 354, 1837,
         industries=("pharmaceutical industry", "personal care", "consumer goods"))
     ent(c, "Q81230", "Siemens", 353, 1847, countries=(("Germany", "DEU"),),
-        industries=("telecommunication", "industrial", "conglomerate", "electronics"))
+        industries=("telecommunication", "industrial", "conglomerate"))
+    ent(c, "Q44294", "Ford Motor Company", 352, 1903, industries=("automotive industry",))
+    ent(c, "Q328840", "Visa Inc.", 351, 1958, industries=("financial services",))
+    ent(c, "Q20800404", "Alphabet Inc.", 350, 2015, p31=("public company", "conglomerate"),
+        industries=("internet", "conglomerate"))
+    ent(c, "Q58024", "eBay", 349, 1995, p31=("public company", "website"), industries=("e-commerce",))
+    ent(c, "Q1359568", "Alibaba Group", 348, 1999, p31=("multinational corporation", "website"),
+        cls="Q161726", industries=("e-commerce",), countries=(("China", "CHN"),))
     ent(c, "Q4000022", "Test Tech Portal", 352, 1998, p31=("technology company", "website"),
         industries=("internet",))                                            # tech company: stays
     # traps
@@ -143,6 +150,9 @@ def build_fixtures() -> dict:
     ent(c, "Q4000021", "Deprecated Year Co", 331,
         years=[(1801, 11, DEPRECATED), (1950, 11, NORMAL)], industries=("bank",))
     ent(c, "Q37312", "IMDb", 330, 1990, p31=("business", "online database", "website"))
+    ent(c, "Q4000024", "Test Wiki Co", 328, 2001, p31=("public company", "wiki"))
+    ent(c, "Q4000025", "Film Index Inc", 327, 1999, p31=("public company", "film database"))
+    ent(c, "Q4000026", "Plain Website", 326, 2004, p31=("business", "website"))
     ent(c, "Q4000023", "Preferred Conflict Co", 329,
         years=[(1900, 11, PREFERRED), (1910, 11, PREFERRED)])                 # preferred years disagree
     sectors = ("software industry", "automotive industry", "retail", "bank", "", "food industry")
@@ -169,6 +179,10 @@ def build_fixtures() -> dict:
         countries=(("Netherlands", "NLD"),))
     ent(u, "Q309350", "Northwestern University", 367, 1851, cls="Q23002054",
         p31=("private research university", "research institute"))
+    ent(u, "Q35794", "University of Cambridge", 366, 1209, countries=(UK,))
+    ent(u, "Q165980", "University of Vienna", 364, 1365, countries=(("Austria", "AUT"),))
+    ent(u, "Q5000009", "Baku Test University", 363, 1919,
+        countries=(("Azerbaijan", "AZE"), ("Soviet Union", "")))        # present-day country only
     # traps
     ent(u, "Q209842", "University of Paris", 365, 1150, ended=True, countries=(("France", "FRA"),))
     ent(u, "Q49121", "Harvard Medical School", 360, 1782, p31=("university", "medical school"))
@@ -189,7 +203,7 @@ def build_fixtures() -> dict:
     # -- Football clubs -------------------------------------------------------------
     f = "clubs"
     spain, germany = (("Spain", "ESP"),), (("Germany", "DEU"),)
-    ent(f, "Q8682", "Real Madrid CF", 400, 1902, countries=spain, cls="Q15944511",
+    ent(f, "Q8682", "Real Madrid Club de Fútbol", 400, 1902, countries=spain, cls="Q15944511",
         p31=("association football team",))                                  # only the newer classes
     ent(f, "Q7156", "FC Barcelona", 395, 1899, countries=spain, cls="Q103229495",
         p31=("men's association football team",))
@@ -205,6 +219,10 @@ def build_fixtures() -> dict:
     ent(f, "Q2641", "SSC Napoli", 354, years=[(1926, 11, PREFERRED), (1904, 11, NORMAL)],
         countries=(("Italy", "ITA"),))
     ent(f, "Q6000020", "Sevilla FC", 353, years=[(1890, 11, PREFERRED), (1905, 11, NORMAL)], countries=spain)
+    ent(f, "Q10333", "Valencia CF", 352, 1919, countries=spain)
+    ent(f, "Q6000021", "Hamburger SV", 351, 1887, countries=germany)
+    ent(f, "Q6000022", "Torino FC", 351, years=[(1906, 11, NORMAL), (2005, 11, PREFERRED)],
+        countries=(("Italy", "ITA"),))                                     # re-founded after bankruptcy
     # traps
     ent(f, "Q7139", "TSV 1860 Munich", 350, 1860, countries=germany)
     ent(f, "Q8247", "TSG 1899 Hoffenheim", 349, 1899, countries=germany)
@@ -244,8 +262,8 @@ def build_fixtures() -> dict:
         occupations=("theoretical physicist", "physicist", "philosopher of science", "university teacher"))
     ent(p, "Q935", "Isaac Newton", 398, years=[(1643, 11, PREFERRED), (1642, 11, NORMAL)],
         countries=(("Kingdom of England", ""),), births=(UK,),
-        occupations=("physicist", "mathematician", "astronomer", "natural philosopher", "theologian",
-                     "politician"))
+        occupations=("physicist", "mathematician", "astronomer", "philosopher", "natural philosopher",
+                     "theologian", "politician"))
     ent(p, "Q692", "William Shakespeare", 397, 1564, countries=(("Kingdom of England", ""),),
         births=(UK,), occupations=("playwright", "poet", "actor"))
     ent(p, "Q7186", "Marie Curie", 396, 1867, countries=(("Poland", "POL"), ("France", "FRA")),
@@ -303,8 +321,20 @@ def build_fixtures() -> dict:
     ent(p, "Q7000011", "Saint Testus", 369, 1500, occupations=("monk",))
     ent(p, "Q7000012", "Royal Society Person", 368, 1700, countries=(UK,),
         occupations=("physicist",), positions=("President of the Royal Society",))  # not a head of state
-    ent(p, "Q295964", "Corbin Bleu", 367, 1989, occupations=("actor", "singer", "dancer"),
-        statements=40)                                                       # bot-inflated sitelinks
+    ent(p, "Q4617", "Corbin Bleu", 367, 1989, occupations=("actor", "singer", "dancer"),
+        statements=120)                                  # documented exception despite many statements
+    ent(p, "Q7000014", "Low Statement Person", 366, 1950, occupations=("painter",), statements=40)
+    ent(p, "Q26876", "Taylor Swift", 365, 1989, occupations=("singer", "composer", "actor", "guitarist"))
+    ent(p, "Q905", "Franz Kafka", 364, 1883, countries=(("Austria-Hungary", ""), ("Czechoslovakia", "")),
+        births=(("Czechia", "CZE"),), occupations=("novelist", "writer", "poet", "lawyer"))
+    ent(p, "Q9358", "Friedrich Nietzsche", 363, 1844, countries=(("Germany", "DEU"),),
+        occupations=("philosopher", "poet", "composer", "philologist"))
+    ent(p, "Q9191", "René Descartes", 362, 1596, countries=(("France", "FRA"),),
+        occupations=("mathematician", "physicist", "philosopher", "writer"))
+    ent(p, "Q9047", "Gottfried Wilhelm Leibniz", 361, 1646, countries=(("Germany", "DEU"),),
+        occupations=("mathematician", "physicist", "philosopher", "diplomat"))
+    ent(p, "Q7000015", "Unlisted Natural Philosopher", 360, 1700, countries=(UK,),
+        occupations=("philosopher", "physicist"))                          # not in the override list
     jobs = ("physicist", "composer", "association football player", "painter", "novelist")
     places = (USA, UK, ("France", "FRA"), ("Germany", "DEU"), ("Italy", "ITA"))
     for i in range(400):
@@ -316,7 +346,8 @@ def build_fixtures() -> dict:
                    ("DNK", "Denmark"), ("KOR", "South Korea"), ("DEU", "Germany"), ("FRA", "France"),
                    ("ITA", "Italy"), ("ESP", "Spain"), ("TUR", "Turkey"), ("ARG", "Argentina"),
                    ("BRA", "Brazil"), ("POL", "Poland"), ("AUT", "Austria"), ("CHE", "Switzerland"),
-                   ("HRV", "Croatia"), ("NLD", "Netherlands"), ("LTU", "Lithuania"), ("RUS", "Russia")]] + [
+                   ("HRV", "Croatia"), ("NLD", "Netherlands"), ("LTU", "Lithuania"), ("RUS", "Russia"),
+                   ("AZE", "Azerbaijan"), ("CZE", "Czechia"), ("CHN", "China")]] + [
                   {"cca3": f"X{code(i)[:2].upper()}", "name": {"common": f"Filler {i}"}} for i in range(160)]
     return fx
 
@@ -555,7 +586,10 @@ class Group4AOfflineTests(unittest.TestCase):
         cid = "companies-founded"
         self.assertItem(cid, "Apple Inc.", 1976, "Tech · USA")                  # en label beats mul
         self.assertItem(cid, "Nintendo", 1889, "Video games · Japan")           # preferred P571 wins
-        self.assertItem(cid, "Samsung", 1938, "Conglomerate · South Korea")     # conglomerate class
+        self.assertItem(cid, "Samsung", 1938, "Tech · South Korea")             # Tech before Conglomerate
+        self.assertItem(cid, "Microsoft", 1975, "Tech · USA")                   # not Industrial
+        self.assertItem(cid, "eBay", 1995, "Tech · USA")                        # public company + website
+        self.assertItem(cid, "Alibaba Group", 1999, "Tech · China")             # multinational + website
         self.assertItem(cid, "Procter & Gamble", 1837, "Consumer goods · USA")  # not Pharma
         self.assertItem(cid, "Siemens", 1847, "Conglomerate · Germany")         # not Telecom
         self.assertItem(cid, "Test Tech Portal", 1998, "Tech · USA")            # tech company website
@@ -570,7 +604,7 @@ class Group4AOfflineTests(unittest.TestCase):
         self.assertFalse({"Lehman Brothers", "Enron", "Pan Am", "The New York Times", "BBC",
                           "Test Federal Agency", "Test College Corp", "Test Party", "Test Football Business",
                           "Conflict Co", "Coarse Co", "Late Co", "Old Guild", "Mercury", "Nowhere Co",
-                          "IMDb", "Preferred Conflict Co"}
+                          "IMDb", "Preferred Conflict Co", "Test Wiki Co", "Film Index Inc", "Plain Website"}
                          & self.labels(cid))
         self.assertIn("Dissolved or closed (P576): 3 — Lehman Brothers, Enron, Pan Am", report)
         self.assertIn("Newspaper, magazine or media outlet (P31): 2", report)
@@ -580,7 +614,10 @@ class Group4AOfflineTests(unittest.TestCase):
         self.assertIn("University or school (P31): 1", report)
         self.assertIn("P571 values differ by more than 2 years: 2 — Conflict Co 1900 / 1905, "
                       "Preferred Conflict Co 1900 / 1910", report)
-        self.assertIn("Website or online database, not a company (P31): 1 — IMDb: online database", report)
+        self.assertIn("Online database, directory or wiki, not a company (P31): 3 — IMDb: online database, "
+                      "Test Wiki Co: wiki, Film Index Inc: film database", report)
+        self.assertIn("Website, not a company (P31): 1 — Plain Website: website", report)
+        self.assertIn("| Nintendo | PASS |", report)                            # info check still shown
         self.assertIn("No exact year (P571, time precision ≥ 9): 1 — Coarse Co", report)
         self.assertIn("Year outside 1700–2020: 2 — Late Co 2023, Old Guild 1650", report)
         self.assertIn("Name with parentheses: 1 — Acme Holdings (disambiguation)", report)
@@ -604,6 +641,8 @@ class Group4AOfflineTests(unittest.TestCase):
         self.assertItem(cid, "University of Amsterdam", 1632, "Netherlands")
         self.assertItem(cid, "Northwestern University", 1851, "USA")
         self.assertItem(cid, "Refounded Test University", 1425, "USA")              # preferred P571
+        self.assertItem(cid, "Baku Test University", 1919, "Azerbaijan")           # no "/ Russia"
+        self.assertItem(cid, "University of Cambridge", 1209, "UK")
         self.assertFalse({"University of Paris", "Harvard Medical School", "Faculty of Law, University of Test",
                           "University of Testifornia", "Old Test Academy", "Conflict University",
                           "Countryless University", "Coarse University", "Pure Test Institute"}
@@ -621,15 +660,20 @@ class Group4AOfflineTests(unittest.TestCase):
     def test_football_clubs_founded(self):
         _, report = self.ok_run()
         cid = "football-clubs-founded"
-        self.assertItem(cid, "Real Madrid CF", 1902, "Spain")
+        self.assertItem(cid, "Real Madrid Club de Fútbol", 1902, "Spain")
         self.assertItem(cid, "Manchester United F.C.", 1878, "UK")
         self.assertItem(cid, "FC Bayern Munich", 1900, "Germany")
         self.assertItem(cid, "Galatasaray S.K.", 1905, "Turkey")
         self.assertItem(cid, "Club Atlético Boca Juniors", 1905, "Argentina")
         self.assertItem(cid, "FC Schalke 04", 1904, "Germany")                     # two-digit number stays
         self.assertItem(cid, "FC Barcelona", 1899, "Spain")                         # men's team class
-        self.assertItem(cid, "SSC Napoli", 1926, "Italy")                           # preferred P571
-        self.assertItem(cid, "Sevilla FC", 1890, "Spain")
+        self.assertItem(cid, "Sevilla FC", 1890, "Spain")                           # preferred, older
+        self.assertItem(cid, "Real Madrid Club de Fútbol", 1902, "Spain")
+        self.assertFalse({"Torino FC", "SSC Napoli"} & self.labels(cid))            # 2005 / 1926 re-foundings
+        self.assertIn("Preferred P571 more than 20 years after an earlier exact year (re-founded; conflict): 2 — "
+                      "SSC Napoli 1904 / 1926, Torino FC 1906 / 2005", report)
+        self.assertIn("| Real Madrid Club de Fútbol | PASS |", report)                # matched by QID
+        self.assertRegex(report, r"\| Napoli \| INFO \| not in pool: Preferred P571")
         self.assertItem(cid, "Edge Statements FC", 1920, "USA")                     # 55 statements: stays
         self.assertFalse({"DFK Dainava", "FK Panevėžys", "FC Džiugas", "FK Riteriai"} & self.labels(cid))
         self.assertIn("Few Wikidata statements (< 55): sitelinks inflated by bot-made articles: 4 — "
@@ -647,8 +691,8 @@ class Group4AOfflineTests(unittest.TestCase):
         self.assertIn("Dissolved or closed (P576): 1 — Dissolved Test FC", report)
         self.assertIn("Year outside 1850–2020: 1 — Ancient Test FC 1840", report)
         self.assertIn("P571 values differ by more than 2 years: 1 — Conflict Test FC 1900 / 1903", report)
-        for name in ("Boca Juniors", "Liverpool", "Galatasaray", "Bayern Munich", "FC Schalke 04", "Real Madrid",
-                     "Napoli", "Sevilla"):
+        for name in ("Boca Juniors", "Liverpool", "Galatasaray", "Bayern Munich", "FC Schalke 04",
+                     "Valencia CF", "Hamburger SV", "Sevilla"):
             self.assertRegex(report, rf"\| {name} \| PASS \|")
         self.assertIn("| TSV 1860 Munich | PASS — not in pool |", report)
 
@@ -661,7 +705,13 @@ class Group4AOfflineTests(unittest.TestCase):
         self.assertItem(cid, "Immanuel Kant", 1724, "Philosopher · Germany")      # Kingdom of Prussia
         self.assertItem(cid, "Alan Turing", 1912, "Computer scientist · UK")
         self.assertItem(cid, "Niccolò Machiavelli", 1469, "Philosopher · Italy")  # before playwright
-        self.assertItem(cid, "Victor Hugo", 1802, "Playwright · France")          # society president
+        self.assertItem(cid, "Victor Hugo", 1802, "Writer · France")              # novelist; society president
+        self.assertItem(cid, "Taylor Swift", 1989, "Singer · USA")                # singer before composer
+        self.assertItem(cid, "Franz Kafka", 1883, "Writer · Czechia")             # writer before poet
+        self.assertItem(cid, "Friedrich Nietzsche", 1844, "Philosopher · Germany")
+        self.assertItem(cid, "René Descartes", 1596, "Philosopher · France")      # documented main identity
+        self.assertItem(cid, "Gottfried Wilhelm Leibniz", 1646, "Philosopher · Germany")
+        self.assertItem(cid, "Unlisted Natural Philosopher", 1700, "Physicist · UK")  # science first
         self.assertItem(cid, "Yuri Gagarin", 1934, "Astronaut · Russia")          # Soviet Union -> Russia
         self.assertItem(cid, "Isaac Newton", 1643, "Physicist · UK")              # preferred rank wins
         self.assertItem(cid, "William Shakespeare", 1564, "Playwright · UK")
@@ -674,10 +724,13 @@ class Group4AOfflineTests(unittest.TestCase):
         self.assertFalse({"Adolf Hitler", "Joseph Stalin", "Napoleon", "Jesus", "Muhammad", "Elizabeth II",
                           "Sherlock Holmes", "Winston Testchill", "Test Priest", "Politician Painter",
                           "Unknown Occupation", "Conflict Person", "Young Person", "Medieval Person",
-                          "Michael Jordan", "Saint Testus", "Corbin Bleu", "President Testperson"}
+                          "Michael Jordan", "Saint Testus", "Corbin Bleu", "President Testperson",
+                          "Low Statement Person"}
                          & self.labels(cid))
         self.assertIn("Few Wikidata statements (< 75): sitelinks inflated by bot-made articles: 1 — "
-                      "Corbin Bleu 40", report)
+                      "Low Statement Person 40", report)
+        self.assertIn("Documented exception: Famous Wikipedia cross-wiki translation anomaly (artificially "
+                      "inflated sitelinks): 1 — Corbin Bleu Q4617", report)
         self.assertIn("Head of state or government (P39): 3 — Adolf Hitler: Chancellor of Germany, "
                       "Winston Testchill: Prime Minister of the United Kingdom, "
                       "President Testperson: President of France", report)
@@ -734,10 +787,19 @@ class Group4AOfflineTests(unittest.TestCase):
         self.assertIn("item count 60 is outside 120-130", report)
 
     def test_missing_key_item_reports_reason(self):
-        self.fixtures["companies"]["Q8093"]["ended"] = True                        # Nintendo
+        self.fixtures["companies"]["Q312"]["ended"] = True                         # Apple: key check
         _, report = self.ok_run()
-        self.assertIn("| Nintendo | FAIL | not in pool: Dissolved or closed (P576) — Nintendo |", report)
+        self.assertIn("| Apple | FAIL | not in pool: Dissolved or closed (P576) — Apple Inc. |", report)
         self.assertIn("PASSED with warnings", report)
+
+    def test_info_checks_are_traced_without_warnings(self):
+        self.fixtures["companies"]["Q8093"]["years"] = [(1889, 11, NORMAL), (1947, 11, NORMAL)]   # live structure
+        _, report = self.ok_run()
+        self.assertIn("| Nintendo | INFO | not in pool: P571 values differ by more than 2 years — "
+                      "Nintendo 1889 / 1947 |", report)
+        self.assertIn("| Nintendo | Q8093 | Nintendo |", report)                    # traced
+        self.assertIn("- Status: **PASSED**", report)                               # no warning
+        self.assertNotIn("## Warnings", report)
 
     def test_missing_key_item_trace_shows_qid_p31_and_reason(self):
         classes = self.g4.CATEGORIES["companies-founded"]["classes"]
@@ -796,11 +858,11 @@ class Group4AOfflineTests(unittest.TestCase):
         _, report = self.ok_run()
         for cid, names in (("universities-founded", ("University of Tokyo", "Sorbonne University",
                                                      "Northwestern University")),
-                           ("football-clubs-founded", ("Real Madrid CF", "FC Barcelona",
+                           ("football-clubs-founded", ("Real Madrid Club de Fútbol", "FC Barcelona",
                                                        "Club Atlético Boca Juniors"))):
             self.assertFalse(set(names) & self.labels(cid), cid)
-        self.assertIn("| Real Madrid | Q8682 | Real Madrid CF | association football team | not in the stage-1 "
-                      "index: none of its P31 classes is in the class list Q476028 |", report)
+        self.assertIn("| Real Madrid Club de Fútbol | Q8682 | Real Madrid Club de Fútbol | association football "
+                      "team | not in the stage-1 index: none of its P31 classes is in the class list Q476028 |", report)
         self.assertIn("| Sorbonne University | – | – | – | not in the stage-1 index (no QID configured", report)
 
     # -- HTTP 429 ----------------------------------------------------------------------
@@ -891,7 +953,22 @@ class Group4AOfflineTests(unittest.TestCase):
         self.assertEqual(g4.occupation_of(["painter", "astronomer", "mathematician", "physician"]), "Astronomer")
         self.assertEqual(g4.occupation_of(["painter", "engineer", "anatomist"]), "Polymath")
         self.assertEqual(g4.occupation_of(["painter", "sculptor", "architect", "poet"]), "Painter")  # no engineering
-        self.assertEqual(g4.occupation_of(["philosopher", "physicist"]), "Philosopher")
+        self.assertEqual(g4.occupation_of(["philosopher", "physicist"]), "Physicist")      # science first
+        self.assertEqual(g4.occupation_of(["philosopher", "physicist"], "Q9312"), "Philosopher")  # Kant
+        self.assertEqual(g4.occupation_of(["physicist"], "Q9312"), "Physicist")  # override needs the label
+        self.assertEqual(g4.occupation_of(["composer", "singer"]), "Singer")
+        self.assertEqual(g4.occupation_of(["poet", "novelist", "playwright"]), "Writer")
+        self.assertEqual(g4.occupation_of(["poet", "playwright", "actor"]), "Playwright")
+        self.assertEqual(g4.sector_of(["industrial", "conglomerate", "software industry"]), "Tech")
+        self.assertEqual(g4.sector_of(["consumer goods", "pharmaceutical industry"]), "Consumer goods")
+        self.assertEqual(g4.choose_year({"a": (2005, True), "b": (1906, False)}, 2, True, 20),
+                         (None, "refounded 1906 / 2005"))
+        self.assertEqual(g4.choose_year({"a": (1892, True), "b": (1886, False)}, 2, True, 20), (1892, None))
+        self.assertEqual(g4.choose_year({"a": (2005, True), "b": (1906, False)}, 2, True), (2005, None))
+        self.assertEqual(g4.place_of([("Azerbaijan", "AZE", False), ("Russia", "RUS", True)]), "Azerbaijan")
+        self.assertEqual(g4.place_of([("Russia", "RUS", True)]), "Russia")
+        self.assertEqual(g4.find_label([{"id": "Q8682", "label": "Real Madrid Club de Fútbol"}],
+                                       "Real Madrid", "Q8682")["id"], "Q8682")
         self.assertEqual(g4.occupation_of(["astronomer", "physicist", "mathematician"]), "Physicist")
         self.assertEqual(g4.occupation_of(["physicist", "philosopher of science"]), "Physicist")
         self.assertEqual(g4.occupation_of(["mathematician", "philosopher", "computer scientist"]), "Computer scientist")
