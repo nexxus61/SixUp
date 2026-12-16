@@ -333,6 +333,10 @@ def build_fixtures() -> dict:
         occupations=("mathematician", "physicist", "philosopher", "writer"))
     ent(p, "Q9047", "Gottfried Wilhelm Leibniz", 361, 1646, countries=(("Germany", "DEU"),),
         occupations=("mathematician", "physicist", "philosopher", "diplomat"))
+    ent(p, "Q34670", "Albert Camus", 359, 1913, countries=(("France", "FRA"),),
+        occupations=("association football player", "philosopher", "novelist", "playwright", "journalist"))
+    ent(p, "Q7000016", "Writer Footballer", 358, 1960, countries=(("Brazil", "BRA"),),
+        occupations=("association football player", "writer"))           # plain writer: sport stays
     ent(p, "Q7000015", "Unlisted Natural Philosopher", 360, 1700, countries=(UK,),
         occupations=("philosopher", "physicist"))                          # not in the override list
     jobs = ("physicist", "composer", "association football player", "painter", "novelist")
@@ -712,6 +716,9 @@ class Group4AOfflineTests(unittest.TestCase):
         self.assertItem(cid, "René Descartes", 1596, "Philosopher · France")      # documented main identity
         self.assertItem(cid, "Gottfried Wilhelm Leibniz", 1646, "Philosopher · Germany")
         self.assertItem(cid, "Unlisted Natural Philosopher", 1700, "Physicist · UK")  # science first
+        self.assertItem(cid, "Albert Camus", 1913, "Philosopher · France")        # not Footballer
+        self.assertItem(cid, "Writer Footballer", 1960, "Footballer · Brazil")
+        self.assertItem(cid, "Lionel Messi", 1987, "Footballer · Argentina")
         self.assertItem(cid, "Yuri Gagarin", 1934, "Astronaut · Russia")          # Soviet Union -> Russia
         self.assertItem(cid, "Isaac Newton", 1643, "Physicist · UK")              # preferred rank wins
         self.assertItem(cid, "William Shakespeare", 1564, "Playwright · UK")
@@ -959,6 +966,11 @@ class Group4AOfflineTests(unittest.TestCase):
         self.assertEqual(g4.occupation_of(["composer", "singer"]), "Singer")
         self.assertEqual(g4.occupation_of(["poet", "novelist", "playwright"]), "Writer")
         self.assertEqual(g4.occupation_of(["poet", "playwright", "actor"]), "Playwright")
+        self.assertEqual(g4.occupation_of(["association football player", "philosopher", "novelist"]),
+                         "Philosopher")                                    # Camus
+        self.assertEqual(g4.occupation_of(["association football player", "novelist"]), "Writer")
+        self.assertEqual(g4.occupation_of(["association football player"]), "Footballer")
+        self.assertEqual(g4.occupation_of(["physicist", "astronomer", "philosopher"]), "Physicist")  # Newton
         self.assertEqual(g4.sector_of(["industrial", "conglomerate", "software industry"]), "Tech")
         self.assertEqual(g4.sector_of(["consumer goods", "pharmaceutical industry"]), "Consumer goods")
         self.assertEqual(g4.choose_year({"a": (2005, True), "b": (1906, False)}, 2, True, 20),
