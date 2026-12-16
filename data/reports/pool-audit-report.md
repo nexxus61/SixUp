@@ -1,15 +1,15 @@
 # SixUp — Data Pool Audit Report
 
-- Status: **NOT CLEAN — 0 FAIL, but schema differences (manifest blocked)**
-- Generated (UTC): 2026-12-16T08:09:19Z
-- Generator: scripts/validate_data_pool.py v1.0.0
+- Status: **PASSED with warnings**
+- Generated (UTC): 2026-12-16T08:19:48Z
+- Generator: scripts/validate_data_pool.py v1.1.0
 - Read-only audit: no category file is changed; no network call.
 - Categories: 31 files (expected 31); cards: 3517.
-- FAIL: 0; WARN: 5; schema differences: 2.
+- FAIL: 0; WARN: 1; schema differences: 0.
 - drawRules stress test: random.Random(42) per category, 1000 hands of 6 cards; one attempt = 6 distinct random cards, valid when every pair passes; at most 500 attempts per hand.
 - Rule definitions: allowEqual false → a ≠ b; minGapAbs → |a − b| ≥ minGapAbs; minGapPct → |a − b| / min(|a|, |b|) × 100 ≥ minGapPct (a ≠ b when min(|a|, |b|) = 0).
-- Schema: `value` type is "number" (int and float alike); `drawRules` gap keys (minGapAbs / minGapPct) are checked by the rules check, not as schema drift.
-- Manifest: NOT written (FAIL or schema difference).
+- Schema: top-level keys and item keys must match exactly; `value` type is "number" (int and float alike); `drawRules` gap keys (minGapAbs / minGapPct) are checked by the rules check, not as schema drift; `sources` entries must carry the core fields (name, url, retrievedAt, sha256, bytes) and may carry the optional tracking fields (querySha256, rawFile); any other `sources` field difference is drift.
+- Manifest: data/manifest.json written.
 
 ## Summary
 
@@ -17,7 +17,7 @@
 |---|---:|---|---|---|---|---:|---|
 | albums-year | 111 | asc | minGapAbs 1, allowEqual false | 1963 → 2025 | 1000/1000 | 1 | WARN |
 | bands-formed | 120 | asc | minGapAbs 1, allowEqual false | 1958 → 2016 | 1000/1000 | 0 | PASS |
-| books-year | 120 | asc | minGapAbs 1, allowEqual false | 1532 → 2005 | 1000/1000 | 3 | WARN |
+| books-year | 120 | asc | minGapAbs 1, allowEqual false | 1532 → 2005 | 1000/1000 | 0 | PASS |
 | bridges-length | 100 | asc | minGapPct 5, allowEqual false | 128 m → 164,800 m | 1000/1000 | 0 | PASS |
 | capitals-latitude | 120 | desc | minGapAbs 0.8, allowEqual false | 41.3° S → 64.2° N | 1000/1000 | 0 | PASS |
 | chemical-elements | 80 | asc | minGapAbs 1, allowEqual false | Atomic #1 → Atomic #94 | 1000/1000 | 0 | PASS |
@@ -38,7 +38,7 @@
 | movies-runtime | 120 | asc | minGapAbs 5, allowEqual false | 72 min → 238 min | 1000/1000 | 0 | PASS |
 | movies-year | 120 | asc | minGapAbs 1, allowEqual false | 1937 → 2023 | 1000/1000 | 0 | PASS |
 | olympic-host-cities | 31 | asc | minGapAbs 2, allowEqual false | 1904 → 2018 | 1000/1000 | 0 | PASS |
-| paintings-year | 105 | asc | minGapAbs 1, allowEqual false | 1432 → 1962 | 1000/1000 | 1 | WARN |
+| paintings-year | 105 | asc | minGapAbs 1, allowEqual false | 1432 → 1962 | 1000/1000 | 0 | PASS |
 | solar-system-bodies | 45 | asc | minGapPct 5, allowEqual false | 11 km → 1,391,400 km | 1000/1000 | 0 | PASS |
 | stadiums-capacity | 110 | asc | minGapPct 5, allowEqual false | 25,700 seats → 115,000 seats | 1000/1000 | 0 | PASS |
 | tv-series-debut | 120 | asc | minGapAbs 1, allowEqual false | 1960 → 2023 | 1000/1000 | 0 | PASS |
@@ -53,7 +53,7 @@
 |---|---:|---:|---|---:|
 | albums-year | 45 | 45 | 1000/1000 | 1.51 |
 | bands-formed | 50 | 50 | 1000/1000 | 1.38 |
-| books-year | 91 | 91 | 1000/1000 | 1.08 |
+| books-year | 93 | 93 | 1000/1000 | 1.07 |
 | bridges-length | 97 | 51 | 1000/1000 | 1.42 |
 | capitals-latitude | 119 | 61 | 1000/1000 | 1.32 |
 | chemical-elements | 80 | 80 | 1000/1000 | 1.00 |
@@ -74,7 +74,7 @@
 | movies-runtime | 75 | 23 | 1000/1000 | 3.77 |
 | movies-year | 53 | 53 | 1000/1000 | 1.36 |
 | olympic-host-cities | 24 | 24 | 1000/1000 | 1.28 |
-| paintings-year | 81 | 81 | 1000/1000 | 1.13 |
+| paintings-year | 80 | 80 | 1000/1000 | 1.13 |
 | solar-system-bodies | 45 | 32 | 1000/1000 | 1.42 |
 | stadiums-capacity | 106 | 23 | 1000/1000 | 4.28 |
 | tv-series-debut | 40 | 40 | 1000/1000 | 1.53 |
@@ -89,8 +89,8 @@
 
 ## Schema
 
-- DIFFERENCE: sources entries: 6 file(s) differ from the shape used by 21 file(s) (extra querySha256:string, rawFile:string; entries differ inside the file: {bytes:number, name:string, querySha256:string, rawFile:string, retrievedAt:string, sha256:string, url:string} \| {bytes:number, name:string, rawFile:string, retrievedAt:string, sha256:string, url:string}) — capitals-latitude, chemical-elements, country-area, country-population, landmarks-built, landmarks-height
-- DIFFERENCE: sources entries: 4 file(s) differ from the shape used by 21 file(s) (extra querySha256:string, rawFile:string) — historical-events, inventions, mountain-peaks, solar-system-bodies
+- PASS — all 31 files share one schema (top-level keys and types, `directions`, `sources` entries, item keys and types).
+- INFO — optional `sources` tracking fields (querySha256, rawFile) in 10 file(s), accepted: capitals-latitude, chemical-elements, country-area, country-population, historical-events, inventions, landmarks-built, landmarks-height, mountain-peaks, solar-system-bodies
 
 ## FAIL
 
@@ -98,25 +98,15 @@
 
 ## WARN
 
-- By kind: mobile overflow 5
+- By kind: mobile overflow 1
 
 ### albums-year (1)
 
 - mobile overflow: 'The Rise and Fall of Ziggy Stardust and the Spiders from Mars' (Q682846) label 61 chars (> 55)
 
-### books-year (3)
-
-- mobile overflow: 'Universal Declaration of Human Rights' (Q7813) sub 71 chars (> 45) ('United Nations Universal Declaration of Human Rights Drafting Committee')
-- mobile overflow: 'International Covenant on Economic, Social and Cultural Rights' (Q457862) label 62 chars (> 55)
-- mobile overflow: 'Convention on the Elimination of All Forms of Discrimination against Women' (Q277072) label 74 chars (> 55)
-
-### paintings-year (1)
-
-- mobile overflow: 'Wanderer above the Sea younes non non non ci je ne le connais plus je t envoie moi' (Q311243) label 82 chars (> 55)
-
 
 ## Totals
 
 - Categories: 31; cards: 3517; year categories: 16.
-- Categories PASS / WARN / FAIL: 28 / 3 / 0.
+- Categories PASS / WARN / FAIL: 30 / 1 / 0.
 - Hands drawn: 31000 of 31000.

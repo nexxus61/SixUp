@@ -1,0 +1,379 @@
+{
+  "generator": "scripts/validate_data_pool.py v1.1.0",
+  "categoryCount": 31,
+  "itemCount": 3517,
+  "categories": [
+    {
+      "id": "albums-year",
+      "file": "data/categories/albums-year.json",
+      "title": "Iconic Albums: Release Year",
+      "itemCount": 111,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapAbs": 1
+      },
+      "sha256": "09523b30feeef8dada3c27be53b2601488002e9140816d14cd0651170ef09625"
+    },
+    {
+      "id": "bands-formed",
+      "file": "data/categories/bands-formed.json",
+      "title": "Famous Bands: Year Formed",
+      "itemCount": 120,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapAbs": 1
+      },
+      "sha256": "025018b8e3a999d619ca808c6a1ea106e8c3c2c3f86bb0050c9f0be48b5721a9"
+    },
+    {
+      "id": "books-year",
+      "file": "data/categories/books-year.json",
+      "title": "Famous Books: First Published",
+      "itemCount": 120,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapAbs": 1
+      },
+      "sha256": "6f0015554f6c2e3ec7d7b18566a682725851196a0437653238df585854ba4e29"
+    },
+    {
+      "id": "bridges-length",
+      "file": "data/categories/bridges-length.json",
+      "title": "Famous Bridges: Total Length",
+      "itemCount": 100,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapPct": 5
+      },
+      "sha256": "39192f20da7f7838f7d6181c5e0cdb87f48966784270442347fb673b743df3d9"
+    },
+    {
+      "id": "capitals-latitude",
+      "file": "data/categories/capitals-latitude.json",
+      "title": "Capital Latitude",
+      "itemCount": 120,
+      "normalSort": "desc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapAbs": 0.8
+      },
+      "sha256": "35f0a8e1d694273b4889076806c98c4dffcf9a131c901f4938dd81b0ecdabcca"
+    },
+    {
+      "id": "chemical-elements",
+      "file": "data/categories/chemical-elements.json",
+      "title": "Chemical Elements (Atomic Number)",
+      "itemCount": 80,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapAbs": 1
+      },
+      "sha256": "28a09f473a6260f2165fd07759160f68839fa7eda7f26b3da71dbfed1ce463e3"
+    },
+    {
+      "id": "companies-founded",
+      "file": "data/categories/companies-founded.json",
+      "title": "Famous Companies: Year Founded",
+      "itemCount": 120,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapAbs": 1
+      },
+      "sha256": "34a6271af72a0ea559dfb0d8186b8213c5af376db319444c663965d13ce16f99"
+    },
+    {
+      "id": "countries-gdp-per-capita",
+      "file": "data/categories/countries-gdp-per-capita.json",
+      "title": "Countries: GDP per Capita",
+      "itemCount": 150,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapPct": 10
+      },
+      "sha256": "4f5e7d41e9b4bbbb0b8fc77abbe5a4af6d9899dca18a0b789f70cf4735dcd4c7"
+    },
+    {
+      "id": "countries-gdp",
+      "file": "data/categories/countries-gdp.json",
+      "title": "Countries: Total GDP",
+      "itemCount": 150,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapPct": 10
+      },
+      "sha256": "61d066961d4811b083e8389b3509c0a245bcf9945a2c69d3c0aa23fb767b3c5d"
+    },
+    {
+      "id": "country-area",
+      "file": "data/categories/country-area.json",
+      "title": "Country Area",
+      "itemCount": 130,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapPct": 5
+      },
+      "sha256": "aa165fd5d401ae43d0675936a6e54ec0778cce8e47d9f5f419119c570afdee77"
+    },
+    {
+      "id": "country-population",
+      "file": "data/categories/country-population.json",
+      "title": "Country Population",
+      "itemCount": 130,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapPct": 12
+      },
+      "sha256": "c00294389ab6a4c2742b621150a00fb49f271563b5addabc95af77dbb0dd28f4"
+    },
+    {
+      "id": "famous-people-born",
+      "file": "data/categories/famous-people-born.json",
+      "title": "Famous People: Birth Year",
+      "itemCount": 125,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapAbs": 1
+      },
+      "sha256": "5ce55471ab2472a6a07a58f65b936842b4007fd379884195a82b6bc8b86558c3"
+    },
+    {
+      "id": "football-clubs-founded",
+      "file": "data/categories/football-clubs-founded.json",
+      "title": "Football Clubs: Year Founded",
+      "itemCount": 120,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapAbs": 1
+      },
+      "sha256": "f67ffe6a9754e6fc53575507248b94d2b7a0f08273ad9be135fd16c5db950870"
+    },
+    {
+      "id": "historical-events",
+      "file": "data/categories/historical-events.json",
+      "title": "Historical Events",
+      "itemCount": 120,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapAbs": 1
+      },
+      "sha256": "c793d69c981bb6b8a4dde84ca119f41c691309aaca524acde9ee7b719c8af09f"
+    },
+    {
+      "id": "inventions",
+      "file": "data/categories/inventions.json",
+      "title": "Famous Inventions & Discoveries",
+      "itemCount": 120,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapAbs": 1
+      },
+      "sha256": "57652594979101bec12a0d5b0365521f4d6e05a677bbc11e352c8ff7601b46a5"
+    },
+    {
+      "id": "islands-area",
+      "file": "data/categories/islands-area.json",
+      "title": "World Islands: Surface Area",
+      "itemCount": 120,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapPct": 10
+      },
+      "sha256": "888c54ae986ae4b9a8678ceeffe94b77c02e97e91d65eccef7593d921f4ea4c3"
+    },
+    {
+      "id": "landmarks-built",
+      "file": "data/categories/landmarks-built.json",
+      "title": "World Landmarks: Year Built",
+      "itemCount": 120,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapAbs": 1
+      },
+      "sha256": "69a8301f18729e711b6896af75b2e9c77960f6fcdf329339be6192495ca09658"
+    },
+    {
+      "id": "landmarks-height",
+      "file": "data/categories/landmarks-height.json",
+      "title": "World Landmarks: Height",
+      "itemCount": 120,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapPct": 3
+      },
+      "sha256": "a9b1285647cae4e9f45702de85e644b5cf23a324b798087955c6b96b375e6818"
+    },
+    {
+      "id": "mountain-peaks",
+      "file": "data/categories/mountain-peaks.json",
+      "title": "Mountain Peaks",
+      "itemCount": 130,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapAbs": 25
+      },
+      "sha256": "b7de97b51284b2a10f5cd85ba3db8fe1eca7dfe39a315df3100899969a60e3e3"
+    },
+    {
+      "id": "movies-box-office",
+      "file": "data/categories/movies-box-office.json",
+      "title": "Movies: Worldwide Box Office",
+      "itemCount": 110,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapPct": 8
+      },
+      "sha256": "8bac7292bc62bf36480e9af7fc4acc0b9fcdda673d7d6200e65e89ea37da4d9e"
+    },
+    {
+      "id": "movies-runtime",
+      "file": "data/categories/movies-runtime.json",
+      "title": "Movies: Runtime",
+      "itemCount": 120,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapAbs": 5
+      },
+      "sha256": "32d877453a0e1bf8d183ed9fae70f4c8ca6c0180d4650a8e66d0946da02791f7"
+    },
+    {
+      "id": "movies-year",
+      "file": "data/categories/movies-year.json",
+      "title": "Movies: Release Year",
+      "itemCount": 120,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapAbs": 1
+      },
+      "sha256": "20d0438d896930c203d76f8a0d38aafb11990b07bd581c0b6590a4d98877663d"
+    },
+    {
+      "id": "olympic-host-cities",
+      "file": "data/categories/olympic-host-cities.json",
+      "title": "Olympic Host Cities: Year",
+      "itemCount": 31,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapAbs": 2
+      },
+      "sha256": "6bdacab29cb0a87862f55d681232e1f8950eee67ae48e94b74a30ba2ac9d1513"
+    },
+    {
+      "id": "paintings-year",
+      "file": "data/categories/paintings-year.json",
+      "title": "Famous Paintings: Year Created",
+      "itemCount": 105,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapAbs": 1
+      },
+      "sha256": "528d5ce7b0fbacde444502a6b9652cf52366472a192174ec3ae95cae34fe1c60"
+    },
+    {
+      "id": "solar-system-bodies",
+      "file": "data/categories/solar-system-bodies.json",
+      "title": "Solar System Bodies (Mean Diameter)",
+      "itemCount": 45,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapPct": 5
+      },
+      "sha256": "6fd1db0f60e503314321726799f0caa2b58a19aa896434e5cf350654b73acd19"
+    },
+    {
+      "id": "stadiums-capacity",
+      "file": "data/categories/stadiums-capacity.json",
+      "title": "World Stadiums: Seating Capacity",
+      "itemCount": 110,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapPct": 5
+      },
+      "sha256": "beb2609c969c88f29d86667bb30b1374e7c694285994ee0980d7ae0dd7768c15"
+    },
+    {
+      "id": "tv-series-debut",
+      "file": "data/categories/tv-series-debut.json",
+      "title": "TV Series: Debut Year",
+      "itemCount": 120,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapAbs": 1
+      },
+      "sha256": "37a2155b330dbedc0e68e12a0afd55e2402efbd43f6fb96fed07b0e557cd9f90"
+    },
+    {
+      "id": "tv-series-episodes",
+      "file": "data/categories/tv-series-episodes.json",
+      "title": "TV Series: Total Episodes",
+      "itemCount": 100,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapPct": 10
+      },
+      "sha256": "ccb91ccb29b48465048ac4359ba1e51acbb34fa43d40ef945457beba4f6564f9"
+    },
+    {
+      "id": "universities-founded",
+      "file": "data/categories/universities-founded.json",
+      "title": "World Universities: Year Founded",
+      "itemCount": 120,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapAbs": 1
+      },
+      "sha256": "401e35ce528c27d145a503e1e304be7ac43162546760be99ee7f2dc29ffae5f2"
+    },
+    {
+      "id": "video-games-year",
+      "file": "data/categories/video-games-year.json",
+      "title": "Video Games: Release Year",
+      "itemCount": 120,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapAbs": 1
+      },
+      "sha256": "b419bef465c8308cee8e1e20f9d3ae52124557f52fdfc7510b86e9f657d4cf53"
+    },
+    {
+      "id": "websites-apps-launch",
+      "file": "data/categories/websites-apps-launch.json",
+      "title": "Websites & Apps: Launch Year",
+      "itemCount": 110,
+      "normalSort": "asc",
+      "drawRules": {
+        "allowEqual": false,
+        "minGapAbs": 1
+      },
+      "sha256": "5c8df070612eee3bebdbb6ece2d3fc716d66e2b3e607168ec13b48596dfad837"
+    }
+  ]
+}
