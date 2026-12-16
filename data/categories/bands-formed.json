@@ -1,0 +1,1054 @@
+{
+  "id": "bands-formed",
+  "group": "group4b",
+  "title": "Famous Bands: Year Formed",
+  "prompt": "Sort these bands by the year they were formed.",
+  "unit": "year",
+  "normalSort": "asc",
+  "directions": {
+    "asc": "Oldest → Newest",
+    "desc": "Newest → Oldest"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapAbs": 1
+  },
+  "sourceNote": "Year formed — Wikidata P571 (inception, exact year; preferred-rank years first, else all values within 2 years; a preferred year more than 20 years after an earlier one counts as a conflict) via QLever; genre P136 and country of origin P495 (REST Countries short names; England, Scotland, Wales and Northern Ireland as UK). Musical groups, rock bands and musical ensembles (P31 Q215380 / Q5741069 / Q2088357) with ≥ 50 sitelinks, formed 1955–2020; orchestras, choirs, fictional bands, solo artists, names with a four-digit year or parentheses and same-named rivals excluded. Retrieved 2026-12-16.",
+  "sources": [
+    {
+      "name": "QLever Wikidata SPARQL: band index (QID, sitelinks, label) [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:18Z",
+      "sha256": "967a5ad9c4454f2c54489a95b78fa4bd0b333199f9a460b52af11563e4cb797d",
+      "bytes": 84496
+    },
+    {
+      "name": "QLever Wikidata SPARQL: band P571 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:18Z",
+      "sha256": "d404eb4654364506643aef2f8722cb0056a2ac81baace0dbd2d0a61e605b2905",
+      "bytes": 56950
+    },
+    {
+      "name": "QLever Wikidata SPARQL: band P571 (batch 2, 69 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:19Z",
+      "sha256": "35e4cb485d805f72d0290001ca12fd5eb3127ab7d77db33d42c5900f403ec779",
+      "bytes": 31549
+    },
+    {
+      "name": "QLever Wikidata SPARQL: band P31 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:20Z",
+      "sha256": "47749f93edd85e20e42ce95b3bf2f08c209d0a544f9d4aa7c9777ebce6730fde",
+      "bytes": 29622
+    },
+    {
+      "name": "QLever Wikidata SPARQL: band P31 (batch 2, 63 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:20Z",
+      "sha256": "55e6fea93aec47be4ea8e07ab2c573f97a8234f409eafe68b3769e18f76b132c",
+      "bytes": 15658
+    },
+    {
+      "name": "QLever Wikidata SPARQL: band P136 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:22Z",
+      "sha256": "4a53806eab9ae54b7df13b6d54266273c5d4d9d251987a7231f35cef07f41630",
+      "bytes": 114770
+    },
+    {
+      "name": "QLever Wikidata SPARQL: band P136 (batch 2, 63 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:23Z",
+      "sha256": "6cd199fb89f4ac98ac3c2cc2b2d01d7ef1b0f7397ae44850de8d09dd302509a9",
+      "bytes": 50894
+    },
+    {
+      "name": "QLever Wikidata SPARQL: band P495 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:23Z",
+      "sha256": "90292d6249f50f1fe991ff845a1829234b34d5325c783dea57d28bca20f02639",
+      "bytes": 30417
+    },
+    {
+      "name": "QLever Wikidata SPARQL: band P495 (batch 2, 63 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:24Z",
+      "sha256": "b40eb572224bc5c4bc5501615254173220ce8546079cc51c805dd5e955a2f76d",
+      "bytes": 15573
+    },
+    {
+      "name": "REST Countries v3.1 source file (official GitLab repository)",
+      "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
+      "retrievedAt": "2026-12-16T07:02:51Z",
+      "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
+      "bytes": 1475287
+    }
+  ],
+  "generatedAt": "2026-12-16T07:02:51Z",
+  "generator": "scripts/fetch_group4b_places_music.py v1.1.0",
+  "itemCount": 120,
+  "items": [
+    {
+      "id": "Q133405",
+      "label": "Bee Gees",
+      "sub": "R&B · UK / Australia",
+      "value": 1958,
+      "display": "1958",
+      "sourceRef": "Wikidata Q133405 P571"
+    },
+    {
+      "id": "Q1299",
+      "label": "The Beatles",
+      "sub": "Rock · UK",
+      "value": 1960,
+      "display": "1960",
+      "sourceRef": "Wikidata Q1299 P571"
+    },
+    {
+      "id": "Q44892",
+      "label": "Kraftwerk",
+      "sub": "Electronic · Germany",
+      "value": 1961,
+      "display": "1961",
+      "sourceRef": "Wikidata Q44892 P571"
+    },
+    {
+      "id": "Q183048",
+      "label": "The Beach Boys",
+      "sub": "Rock · USA",
+      "value": 1961,
+      "display": "1961",
+      "sourceRef": "Wikidata Q183048 P571"
+    },
+    {
+      "id": "Q11036",
+      "label": "The Rolling Stones",
+      "sub": "Rock · UK",
+      "value": 1962,
+      "display": "1962",
+      "sourceRef": "Wikidata Q11036 P571"
+    },
+    {
+      "id": "Q158462",
+      "label": "Lynyrd Skynyrd",
+      "sub": "Rock · USA",
+      "value": 1964,
+      "display": "1964",
+      "sourceRef": "Wikidata Q158462 P571"
+    },
+    {
+      "id": "Q2306",
+      "label": "Pink Floyd",
+      "sub": "Rock · UK",
+      "value": 1964,
+      "display": "1964",
+      "sourceRef": "Wikidata Q2306 P571"
+    },
+    {
+      "id": "Q188713",
+      "label": "The Kinks",
+      "sub": "Rock · UK",
+      "value": 1964,
+      "display": "1964",
+      "sourceRef": "Wikidata Q188713 P571"
+    },
+    {
+      "id": "Q93346",
+      "label": "The Who",
+      "sub": "Rock · UK",
+      "value": 1964,
+      "display": "1964",
+      "sourceRef": "Wikidata Q93346 P571"
+    },
+    {
+      "id": "Q488260",
+      "label": "Jefferson Airplane",
+      "sub": "Rock · USA",
+      "value": 1965,
+      "display": "1965",
+      "sourceRef": "Wikidata Q488260 P571"
+    },
+    {
+      "id": "Q124147",
+      "label": "Scorpions",
+      "sub": "Metal · Germany",
+      "value": 1965,
+      "display": "1965",
+      "sourceRef": "Wikidata Q124147 P571"
+    },
+    {
+      "id": "Q45354",
+      "label": "The Doors",
+      "sub": "Rock · USA",
+      "value": 1965,
+      "display": "1965",
+      "sourceRef": "Wikidata Q45354 P571"
+    },
+    {
+      "id": "Q103550",
+      "label": "The Velvet Underground",
+      "sub": "Rock · USA",
+      "value": 1965,
+      "display": "1965",
+      "sourceRef": "Wikidata Q103550 P571"
+    },
+    {
+      "id": "Q106648",
+      "label": "Fleetwood Mac",
+      "sub": "Rock · UK",
+      "value": 1967,
+      "display": "1967",
+      "sourceRef": "Wikidata Q106648 P571"
+    },
+    {
+      "id": "Q151012",
+      "label": "Genesis",
+      "sub": "Rock · UK",
+      "value": 1967,
+      "display": "1967",
+      "sourceRef": "Wikidata Q151012 P571"
+    },
+    {
+      "id": "Q192463",
+      "label": "Creedence Clearwater Revival",
+      "sub": "Rock · USA",
+      "value": 1968,
+      "display": "1968",
+      "sourceRef": "Wikidata Q192463 P571"
+    },
+    {
+      "id": "Q101505",
+      "label": "Deep Purple",
+      "sub": "Rock · UK",
+      "value": 1968,
+      "display": "1968",
+      "sourceRef": "Wikidata Q101505 P571"
+    },
+    {
+      "id": "Q2331",
+      "label": "Led Zeppelin",
+      "sub": "Rock · UK",
+      "value": 1968,
+      "display": "1968",
+      "sourceRef": "Wikidata Q2331 P571"
+    },
+    {
+      "id": "Q184386",
+      "label": "Yes",
+      "sub": "Rock · UK",
+      "value": 1968,
+      "display": "1968",
+      "sourceRef": "Wikidata Q184386 P571"
+    },
+    {
+      "id": "Q126826",
+      "label": "Aerosmith",
+      "sub": "Rock · USA",
+      "value": 1969,
+      "display": "1969",
+      "sourceRef": "Wikidata Q126826 P571"
+    },
+    {
+      "id": "Q83468",
+      "label": "Judas Priest",
+      "sub": "Metal · UK",
+      "value": 1969,
+      "display": "1969",
+      "sourceRef": "Wikidata Q83468 P571"
+    },
+    {
+      "id": "Q223495",
+      "label": "The Carpenters",
+      "sub": "Pop · USA",
+      "value": 1969,
+      "display": "1969",
+      "sourceRef": "Wikidata Q223495 P571"
+    },
+    {
+      "id": "Q108666",
+      "label": "Uriah Heep",
+      "sub": "Rock · UK",
+      "value": 1969,
+      "display": "1969",
+      "sourceRef": "Wikidata Q108666 P571"
+    },
+    {
+      "id": "Q192609",
+      "label": "Clannad",
+      "sub": "Ireland",
+      "value": 1970,
+      "display": "1970",
+      "sourceRef": "Wikidata Q192609 P571"
+    },
+    {
+      "id": "Q15862",
+      "label": "Queen",
+      "sub": "Rock · UK",
+      "value": 1970,
+      "display": "1970",
+      "sourceRef": "Wikidata Q15862 P571"
+    },
+    {
+      "id": "Q189635",
+      "label": "Eagles",
+      "sub": "Rock · USA",
+      "value": 1971,
+      "display": "1971",
+      "sourceRef": "Wikidata Q189635 P571"
+    },
+    {
+      "id": "Q190155",
+      "label": "Van Halen",
+      "sub": "Rock · USA",
+      "value": 1972,
+      "display": "1972",
+      "sourceRef": "Wikidata Q190155 P571"
+    },
+    {
+      "id": "Q27593",
+      "label": "AC/DC",
+      "sub": "Rock · Australia",
+      "value": 1973,
+      "display": "1973",
+      "sourceRef": "Wikidata Q27593 P571"
+    },
+    {
+      "id": "Q124179",
+      "label": "Kiss",
+      "sub": "Rock · USA",
+      "value": 1973,
+      "display": "1973",
+      "sourceRef": "Wikidata Q124179 P571"
+    },
+    {
+      "id": "Q202741",
+      "label": "Blondie",
+      "sub": "Rock · USA",
+      "value": 1974,
+      "display": "1974",
+      "sourceRef": "Wikidata Q202741 P571"
+    },
+    {
+      "id": "Q483407",
+      "label": "Ramones",
+      "sub": "Punk · USA",
+      "value": 1974,
+      "display": "1974",
+      "sourceRef": "Wikidata Q483407 P571"
+    },
+    {
+      "id": "Q156298",
+      "label": "Boney M.",
+      "sub": "Disco · Germany",
+      "value": 1975,
+      "display": "1975",
+      "sourceRef": "Wikidata Q156298 P571"
+    },
+    {
+      "id": "Q42482",
+      "label": "Iron Maiden",
+      "sub": "Metal · UK",
+      "value": 1975,
+      "display": "1975",
+      "sourceRef": "Wikidata Q42482 P571"
+    },
+    {
+      "id": "Q19697",
+      "label": "Motörhead",
+      "sub": "Metal · UK",
+      "value": 1975,
+      "display": "1975",
+      "sourceRef": "Wikidata Q19697 P571"
+    },
+    {
+      "id": "Q82545",
+      "label": "Sex Pistols",
+      "sub": "Punk · UK",
+      "value": 1975,
+      "display": "1975",
+      "sourceRef": "Wikidata Q82545 P571"
+    },
+    {
+      "id": "Q172763",
+      "label": "Joy Division",
+      "sub": "Punk · UK",
+      "value": 1976,
+      "display": "1976",
+      "sourceRef": "Wikidata Q172763 P571"
+    },
+    {
+      "id": "Q125603",
+      "label": "The Clash",
+      "sub": "Punk · UK",
+      "value": 1976,
+      "display": "1976",
+      "sourceRef": "Wikidata Q125603 P571"
+    },
+    {
+      "id": "Q484427",
+      "label": "The Cure",
+      "sub": "Rock · UK",
+      "value": 1976,
+      "display": "1976",
+      "sourceRef": "Wikidata Q484427 P571"
+    },
+    {
+      "id": "Q396",
+      "label": "U2",
+      "sub": "Rock · Ireland",
+      "value": 1976,
+      "display": "1976",
+      "sourceRef": "Wikidata Q396 P571"
+    },
+    {
+      "id": "Q182890",
+      "label": "Def Leppard",
+      "sub": "Rock · UK",
+      "value": 1977,
+      "display": "1977",
+      "sourceRef": "Wikidata Q182890 P571"
+    },
+    {
+      "id": "Q50040",
+      "label": "Dire Straits",
+      "sub": "Rock · UK",
+      "value": 1977,
+      "display": "1977",
+      "sourceRef": "Wikidata Q50040 P571"
+    },
+    {
+      "id": "Q178095",
+      "label": "The Police",
+      "sub": "Rock · UK",
+      "value": 1977,
+      "display": "1977",
+      "sourceRef": "Wikidata Q178095 P571"
+    },
+    {
+      "id": "Q58381",
+      "label": "Duran Duran",
+      "sub": "Rock · UK",
+      "value": 1978,
+      "display": "1978",
+      "sourceRef": "Wikidata Q58381 P571"
+    },
+    {
+      "id": "Q185144",
+      "label": "Europe",
+      "sub": "Metal · Sweden",
+      "value": 1978,
+      "display": "1978",
+      "sourceRef": "Wikidata Q185144 P571"
+    },
+    {
+      "id": "Q482964",
+      "label": "Depeche Mode",
+      "sub": "Electronic · UK",
+      "value": 1980,
+      "display": "1980",
+      "sourceRef": "Wikidata Q482964 P571"
+    },
+    {
+      "id": "Q134969",
+      "label": "R.E.M.",
+      "sub": "Rock · USA",
+      "value": 1980,
+      "display": "1980",
+      "sourceRef": "Wikidata Q134969 P571"
+    },
+    {
+      "id": "Q650555",
+      "label": "Kino",
+      "sub": "Punk · Russia",
+      "value": 1981,
+      "display": "1981",
+      "sourceRef": "Wikidata Q650555 P571"
+    },
+    {
+      "id": "Q15920",
+      "label": "Metallica",
+      "sub": "Metal · USA",
+      "value": 1981,
+      "display": "1981",
+      "sourceRef": "Wikidata Q15920 P571"
+    },
+    {
+      "id": "Q180880",
+      "label": "Pantera",
+      "sub": "Metal · USA",
+      "value": 1981,
+      "display": "1981",
+      "sourceRef": "Wikidata Q180880 P571"
+    },
+    {
+      "id": "Q188626",
+      "label": "Sonic Youth",
+      "sub": "Rock · USA",
+      "value": 1981,
+      "display": "1981",
+      "sourceRef": "Wikidata Q188626 P571"
+    },
+    {
+      "id": "Q47871",
+      "label": "Green Day",
+      "sub": "Punk · USA",
+      "value": 1982,
+      "display": "1982",
+      "sourceRef": "Wikidata Q47871 P571"
+    },
+    {
+      "id": "Q10708",
+      "label": "Red Hot Chili Peppers",
+      "sub": "Rock · USA",
+      "value": 1982,
+      "display": "1982",
+      "sourceRef": "Wikidata Q10708 P571"
+    },
+    {
+      "id": "Q259254",
+      "label": "Bon Jovi",
+      "sub": "Rock · USA",
+      "value": 1983,
+      "display": "1983",
+      "sourceRef": "Wikidata Q259254 P571"
+    },
+    {
+      "id": "Q27417",
+      "label": "Modern Talking",
+      "sub": "Rock · Germany",
+      "value": 1983,
+      "display": "1983",
+      "sourceRef": "Wikidata Q27417 P571"
+    },
+    {
+      "id": "Q485116",
+      "label": "Mayhem",
+      "sub": "Metal · Norway",
+      "value": 1984,
+      "display": "1984",
+      "sourceRef": "Wikidata Q485116 P571"
+    },
+    {
+      "id": "Q239074",
+      "label": "Sepultura",
+      "sub": "Metal · Brazil",
+      "value": 1984,
+      "display": "1984",
+      "sourceRef": "Wikidata Q239074 P571"
+    },
+    {
+      "id": "Q174817",
+      "label": "Soundgarden",
+      "sub": "Metal · USA",
+      "value": 1984,
+      "display": "1984",
+      "sourceRef": "Wikidata Q174817 P571"
+    },
+    {
+      "id": "Q157041",
+      "label": "The Offspring",
+      "sub": "Punk · USA",
+      "value": 1984,
+      "display": "1984",
+      "sourceRef": "Wikidata Q157041 P571"
+    },
+    {
+      "id": "Q180598",
+      "label": "The Smiths",
+      "sub": "Rock · UK",
+      "value": 1984,
+      "display": "1984",
+      "sourceRef": "Wikidata Q180598 P571"
+    },
+    {
+      "id": "Q162586",
+      "label": "Dream Theater",
+      "sub": "Metal · USA",
+      "value": 1985,
+      "display": "1985",
+      "sourceRef": "Wikidata Q162586 P571"
+    },
+    {
+      "id": "Q11895",
+      "label": "Guns N' Roses",
+      "sub": "Rock · USA",
+      "value": 1985,
+      "display": "1985",
+      "sourceRef": "Wikidata Q11895 P571"
+    },
+    {
+      "id": "Q44190",
+      "label": "Radiohead",
+      "sub": "Rock · UK",
+      "value": 1985,
+      "display": "1985",
+      "sourceRef": "Wikidata Q44190 P571"
+    },
+    {
+      "id": "Q484255",
+      "label": "Alice in Chains",
+      "sub": "Rock · USA",
+      "value": 1987,
+      "display": "1987",
+      "sourceRef": "Wikidata Q484255 P571"
+    },
+    {
+      "id": "Q11649",
+      "label": "Nirvana",
+      "sub": "Rock · USA",
+      "value": 1987,
+      "display": "1987",
+      "sourceRef": "Wikidata Q11649 P571"
+    },
+    {
+      "id": "Q485820",
+      "label": "Blur",
+      "sub": "Rock · UK",
+      "value": 1988,
+      "display": "1988",
+      "sourceRef": "Wikidata Q485820 P571"
+    },
+    {
+      "id": "Q485039",
+      "label": "Deftones",
+      "sub": "Metal · USA",
+      "value": 1988,
+      "display": "1988",
+      "sourceRef": "Wikidata Q485039 P571"
+    },
+    {
+      "id": "Q11647",
+      "label": "Nine Inch Nails",
+      "sub": "Electronic · USA",
+      "value": 1988,
+      "display": "1988",
+      "sourceRef": "Wikidata Q11647 P571"
+    },
+    {
+      "id": "Q184217",
+      "label": "The Smashing Pumpkins",
+      "sub": "Rock · USA",
+      "value": 1988,
+      "display": "1988",
+      "sourceRef": "Wikidata Q184217 P571"
+    },
+    {
+      "id": "Q483810",
+      "label": "The Cranberries",
+      "sub": "Rock · Ireland",
+      "value": 1989,
+      "display": "1989",
+      "sourceRef": "Wikidata Q483810 P571"
+    },
+    {
+      "id": "Q153056",
+      "label": "Destiny's Child",
+      "sub": "Hip hop · USA",
+      "value": 1990,
+      "display": "1990",
+      "sourceRef": "Wikidata Q153056 P571"
+    },
+    {
+      "id": "Q142701",
+      "label": "Pearl Jam",
+      "sub": "Rock · USA",
+      "value": 1990,
+      "display": "1990",
+      "sourceRef": "Wikidata Q142701 P571"
+    },
+    {
+      "id": "Q7256860",
+      "label": "The Prodigy",
+      "sub": "Electronic · UK",
+      "value": 1990,
+      "display": "1990",
+      "sourceRef": "Wikidata Q7256860 P571"
+    },
+    {
+      "id": "Q193172",
+      "label": "Burzum",
+      "sub": "Metal · Norway",
+      "value": 1991,
+      "display": "1991",
+      "sourceRef": "Wikidata Q193172 P571"
+    },
+    {
+      "id": "Q382890",
+      "label": "Oasis",
+      "sub": "Rock · UK",
+      "value": 1991,
+      "display": "1991",
+      "sourceRef": "Wikidata Q382890 P571"
+    },
+    {
+      "id": "Q482477",
+      "label": "Blink-182",
+      "sub": "Punk · USA",
+      "value": 1992,
+      "display": "1992",
+      "sourceRef": "Wikidata Q482477 P571"
+    },
+    {
+      "id": "Q23471",
+      "label": "Lordi",
+      "sub": "Metal · Finland",
+      "value": 1992,
+      "display": "1992",
+      "sourceRef": "Wikidata Q23471 P571"
+    },
+    {
+      "id": "Q17140",
+      "label": "Backstreet Boys",
+      "sub": "Pop · USA",
+      "value": 1993,
+      "display": "1993",
+      "sourceRef": "Wikidata Q17140 P571"
+    },
+    {
+      "id": "Q171718",
+      "label": "Children of Bodom",
+      "sub": "Metal · Finland",
+      "value": 1993,
+      "display": "1993",
+      "sourceRef": "Wikidata Q171718 P571"
+    },
+    {
+      "id": "Q185828",
+      "label": "Daft Punk",
+      "sub": "Electronic · France",
+      "value": 1993,
+      "display": "1993",
+      "sourceRef": "Wikidata Q185828 P571"
+    },
+    {
+      "id": "Q80304",
+      "label": "Korn",
+      "sub": "Metal · USA",
+      "value": 1993,
+      "display": "1993",
+      "sourceRef": "Wikidata Q80304 P571"
+    },
+    {
+      "id": "Q1777698",
+      "label": "Evanescence",
+      "sub": "Metal · USA",
+      "value": 1994,
+      "display": "1994",
+      "sourceRef": "Wikidata Q1777698 P571"
+    },
+    {
+      "id": "Q46573",
+      "label": "Lacuna Coil",
+      "sub": "Metal · Italy",
+      "value": 1994,
+      "display": "1994",
+      "sourceRef": "Wikidata Q46573 P571"
+    },
+    {
+      "id": "Q240767",
+      "label": "Limp Bizkit",
+      "sub": "Metal · USA",
+      "value": 1994,
+      "display": "1994",
+      "sourceRef": "Wikidata Q240767 P571"
+    },
+    {
+      "id": "Q182223",
+      "label": "Maroon 5",
+      "sub": "Rock · USA",
+      "value": 1994,
+      "display": "1994",
+      "sourceRef": "Wikidata Q182223 P571"
+    },
+    {
+      "id": "Q22151",
+      "label": "Muse",
+      "sub": "Rock · UK",
+      "value": 1994,
+      "display": "1994",
+      "sourceRef": "Wikidata Q22151 P571"
+    },
+    {
+      "id": "Q25177",
+      "label": "Rammstein",
+      "sub": "Metal · Germany",
+      "value": 1994,
+      "display": "1994",
+      "sourceRef": "Wikidata Q25177 P571"
+    },
+    {
+      "id": "Q483828",
+      "label": "Sigur Rós",
+      "sub": "Metal · Iceland",
+      "value": 1994,
+      "display": "1994",
+      "sourceRef": "Wikidata Q483828 P571"
+    },
+    {
+      "id": "Q254138",
+      "label": "Slipknot",
+      "sub": "Metal · USA",
+      "value": 1994,
+      "display": "1994",
+      "sourceRef": "Wikidata Q254138 P571"
+    },
+    {
+      "id": "Q45165",
+      "label": "System of a Down",
+      "sub": "Metal · USA",
+      "value": 1994,
+      "display": "1994",
+      "sourceRef": "Wikidata Q45165 P571"
+    },
+    {
+      "id": "Q134541",
+      "label": "Black Eyed Peas",
+      "sub": "Hip hop · USA",
+      "value": 1995,
+      "display": "1995",
+      "sourceRef": "Wikidata Q134541 P571"
+    },
+    {
+      "id": "Q483718",
+      "label": "Foo Fighters",
+      "sub": "Rock · USA",
+      "value": 1995,
+      "display": "1995",
+      "sourceRef": "Wikidata Q483718 P571"
+    },
+    {
+      "id": "Q483802",
+      "label": "Nickelback",
+      "sub": "Rock · Canada",
+      "value": 1995,
+      "display": "1995",
+      "sourceRef": "Wikidata Q483802 P571"
+    },
+    {
+      "id": "Q261",
+      "label": "Linkin Park",
+      "sub": "Metal · USA",
+      "value": 1996,
+      "display": "1996",
+      "sourceRef": "Wikidata Q261 P571"
+    },
+    {
+      "id": "Q43510",
+      "label": "Nightwish",
+      "sub": "Metal · Finland",
+      "value": 1996,
+      "display": "1996",
+      "sourceRef": "Wikidata Q43510 P571"
+    },
+    {
+      "id": "Q483558",
+      "label": "Sum 41",
+      "sub": "Punk · Canada",
+      "value": 1996,
+      "display": "1996",
+      "sourceRef": "Wikidata Q483558 P571"
+    },
+    {
+      "id": "Q268160",
+      "label": "The White Stripes",
+      "sub": "Rock · USA",
+      "value": 1997,
+      "display": "1997",
+      "sourceRef": "Wikidata Q268160 P571"
+    },
+    {
+      "id": "Q40585",
+      "label": "30 Seconds to Mars",
+      "sub": "Rock · USA",
+      "value": 1998,
+      "display": "1998",
+      "sourceRef": "Wikidata Q40585 P571"
+    },
+    {
+      "id": "Q189991",
+      "label": "Gorillaz",
+      "sub": "Rock · UK",
+      "value": 1998,
+      "display": "1998",
+      "sourceRef": "Wikidata Q189991 P571"
+    },
+    {
+      "id": "Q165193",
+      "label": "Avenged Sevenfold",
+      "sub": "Metal · USA",
+      "value": 1999,
+      "display": "1999",
+      "sourceRef": "Wikidata Q165193 P571"
+    },
+    {
+      "id": "Q45188",
+      "label": "Coldplay",
+      "sub": "Pop · UK",
+      "value": 1999,
+      "display": "1999",
+      "sourceRef": "Wikidata Q45188 P571"
+    },
+    {
+      "id": "Q483285",
+      "label": "My Chemical Romance",
+      "sub": "Rock · USA",
+      "value": 2001,
+      "display": "2001",
+      "sourceRef": "Wikidata Q483285 P571"
+    },
+    {
+      "id": "Q220730",
+      "label": "The Killers",
+      "sub": "Rock · USA",
+      "value": 2001,
+      "display": "2001",
+      "sourceRef": "Wikidata Q220730 P571"
+    },
+    {
+      "id": "Q386216",
+      "label": "Tokio Hotel",
+      "sub": "Electronic · Germany",
+      "value": 2001,
+      "display": "2001",
+      "sourceRef": "Wikidata Q386216 P571"
+    },
+    {
+      "id": "Q170599",
+      "label": "Arctic Monkeys",
+      "sub": "Rock · UK",
+      "value": 2002,
+      "display": "2002",
+      "sourceRef": "Wikidata Q170599 P571"
+    },
+    {
+      "id": "Q173180",
+      "label": "Franz Ferdinand",
+      "sub": "Punk · UK",
+      "value": 2002,
+      "display": "2002",
+      "sourceRef": "Wikidata Q173180 P571"
+    },
+    {
+      "id": "Q473466",
+      "label": "Paramore",
+      "sub": "Rock · USA",
+      "value": 2003,
+      "display": "2003",
+      "sourceRef": "Wikidata Q473466 P571"
+    },
+    {
+      "id": "Q102385",
+      "label": "The Pussycat Dolls",
+      "sub": "Pop · USA",
+      "value": 2003,
+      "display": "2003",
+      "sourceRef": "Wikidata Q102385 P571"
+    },
+    {
+      "id": "Q51118",
+      "label": "AKB48",
+      "sub": "Pop · Japan",
+      "value": 2005,
+      "display": "2005",
+      "sourceRef": "Wikidata Q51118 P571"
+    },
+    {
+      "id": "Q282104",
+      "label": "BigBang",
+      "sub": "Electronic · South Korea",
+      "value": 2006,
+      "display": "2006",
+      "sourceRef": "Wikidata Q282104 P571"
+    },
+    {
+      "id": "Q217360",
+      "label": "Florence + the Machine",
+      "sub": "Rock · UK",
+      "value": 2007,
+      "display": "2007",
+      "sourceRef": "Wikidata Q217360 P571"
+    },
+    {
+      "id": "Q124459",
+      "label": "Kara",
+      "sub": "Pop · South Korea",
+      "value": 2007,
+      "display": "2007",
+      "sourceRef": "Wikidata Q124459 P571"
+    },
+    {
+      "id": "Q391348",
+      "label": "Imagine Dragons",
+      "sub": "Rock · USA",
+      "value": 2008,
+      "display": "2008",
+      "sourceRef": "Wikidata Q391348 P571"
+    },
+    {
+      "id": "Q1070606",
+      "label": "Momoiro Clover Z",
+      "sub": "Pop · Japan",
+      "value": 2008,
+      "display": "2008",
+      "sourceRef": "Wikidata Q1070606 P571"
+    },
+    {
+      "id": "Q1438730",
+      "label": "OneRepublic",
+      "sub": "Rock · USA",
+      "value": 2009,
+      "display": "2009",
+      "sourceRef": "Wikidata Q1438730 P571"
+    },
+    {
+      "id": "Q7857806",
+      "label": "Twenty One Pilots",
+      "sub": "Hip hop · USA",
+      "value": 2009,
+      "display": "2009",
+      "sourceRef": "Wikidata Q7857806 P571"
+    },
+    {
+      "id": "Q146027",
+      "label": "One Direction",
+      "sub": "Pop · UK",
+      "value": 2010,
+      "display": "2010",
+      "sourceRef": "Wikidata Q146027 P571"
+    },
+    {
+      "id": "Q7551",
+      "label": "Pussy Riot",
+      "sub": "Punk · Russia",
+      "value": 2011,
+      "display": "2011",
+      "sourceRef": "Wikidata Q7551 P571"
+    },
+    {
+      "id": "Q494717",
+      "label": "Exo",
+      "sub": "Pop · China / South Korea",
+      "value": 2012,
+      "display": "2012",
+      "sourceRef": "Wikidata Q494717 P571"
+    },
+    {
+      "id": "Q13580495",
+      "label": "BTS",
+      "sub": "Pop · South Korea",
+      "value": 2013,
+      "display": "2013",
+      "sourceRef": "Wikidata Q13580495 P571"
+    },
+    {
+      "id": "Q56884561",
+      "label": "Måneskin",
+      "sub": "Rock · Italy",
+      "value": 2016,
+      "display": "2016",
+      "sourceRef": "Wikidata Q56884561 P571"
+    }
+  ]
+}

@@ -1,0 +1,995 @@
+{
+  "id": "stadiums-capacity",
+  "group": "group4b",
+  "title": "World Stadiums: Seating Capacity",
+  "prompt": "Sort these stadiums by their seating capacity.",
+  "unit": "seats",
+  "normalSort": "asc",
+  "directions": {
+    "asc": "Smallest → Largest",
+    "desc": "Largest → Smallest"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapPct": 5
+  },
+  "sourceNote": "Seating capacity — Wikidata P1083 (maximum capacity; preferred-rank values first, else all values within max(5%, 2,000 seats)) via QLever; country P17 (REST Countries short names). Stadiums and football stadiums (P31 Q483110 / Q1154710 and the direct subclasses of Q483110, without arenas, indoor venues, racecourses, velodromes and pools) with ≥ 35 sitelinks and 25,000–160,000 seats; demolished, closed or unfinished stadiums (P576, P5817), generic names such as Olympic Stadium or National Stadium, names with parentheses and same-named rivals excluded. Retrieved 2026-12-16.",
+  "sources": [
+    {
+      "name": "QLever Wikidata SPARQL: subclasses of Q483110 (stadium, stage 0)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:02:52Z",
+      "sha256": "f3ec98768a4e2c22c1f45264fbe7a642d6270c9d4e8adfca806adb1bd96a3095",
+      "bytes": 3955
+    },
+    {
+      "name": "QLever Wikidata SPARQL: stadium index (QID, sitelinks, label) [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:02:52Z",
+      "sha256": "3a9e5f991590ac212b3ec9b484e3019275f9f1c4ce92e2c5b8e387303ad57264",
+      "bytes": 79991
+    },
+    {
+      "name": "QLever Wikidata SPARQL: stadium P1083 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:02:53Z",
+      "sha256": "836a67022ee48d2ebc13e8146248160641162f9bbc49c95b93500c55921248fd",
+      "bytes": 61558
+    },
+    {
+      "name": "QLever Wikidata SPARQL: stadium P1083 (batch 2, 80 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:02:54Z",
+      "sha256": "5cd346147aad47bd8df5c20b6bb49d8d870aae6bbbe042decc866aba4e040e21",
+      "bytes": 36807
+    },
+    {
+      "name": "QLever Wikidata SPARQL: stadium P576 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:02:54Z",
+      "sha256": "cdb8b1ddcd1b50d75c6bb850f049c4a1fd999d5cb1d565fc69d782257b444523",
+      "bytes": 488
+    },
+    {
+      "name": "QLever Wikidata SPARQL: stadium P576 (batch 2, 59 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:02:54Z",
+      "sha256": "71789d9f344e433a28910ace6801be3807431d0acfb5436a68c1c50aee823caa",
+      "bytes": 304
+    },
+    {
+      "name": "QLever Wikidata SPARQL: stadium P5817 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:02:55Z",
+      "sha256": "9910ded24be23e18e3758f61ea7e1a21599ba071b8c0fb2f02f3a823d84db7d1",
+      "bytes": 583
+    },
+    {
+      "name": "QLever Wikidata SPARQL: stadium P5817 (batch 2, 59 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:02:55Z",
+      "sha256": "55d9942ec6411bd45408fbc8054aa7fda3a0604586065b585e27da86be37f386",
+      "bytes": 560
+    },
+    {
+      "name": "QLever Wikidata SPARQL: stadium P31 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:02:56Z",
+      "sha256": "4203ac88ddef72a71fda9767fb57b9b37b2a3138fa0dbca735563c37d7325528",
+      "bytes": 44639
+    },
+    {
+      "name": "QLever Wikidata SPARQL: stadium P31 (batch 2, 59 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:02:57Z",
+      "sha256": "b457ec3000e29610ee723b1331fbc9a0030b4fc06f70dfb5e0e263b8b0a92175",
+      "bytes": 21522
+    },
+    {
+      "name": "QLever Wikidata SPARQL: stadium P17 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:02:57Z",
+      "sha256": "93a9669be295a432d03a7cc7a676009d2b22b3ae86b59bd97a779ecb60c70479",
+      "bytes": 29456
+    },
+    {
+      "name": "QLever Wikidata SPARQL: stadium P17 (batch 2, 59 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:02:58Z",
+      "sha256": "3daa8b35381c07ae138eefa9a7f2588a947e19f1b64f07731b6c9abdab042619",
+      "bytes": 14534
+    },
+    {
+      "name": "REST Countries v3.1 source file (official GitLab repository)",
+      "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
+      "retrievedAt": "2026-12-16T07:02:51Z",
+      "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
+      "bytes": 1475287
+    }
+  ],
+  "generatedAt": "2026-12-16T07:02:51Z",
+  "generator": "scripts/fetch_group4b_places_music.py v1.1.0",
+  "itemCount": 110,
+  "items": [
+    {
+      "id": "Q318043",
+      "label": "Craven Cottage",
+      "sub": "UK",
+      "value": 25700,
+      "display": "25,700 seats",
+      "sourceRef": "Wikidata Q318043 P1083"
+    },
+    {
+      "id": "Q1066373",
+      "label": "Selhurst Park",
+      "sub": "UK",
+      "value": 26255,
+      "display": "26,255 seats",
+      "sourceRef": "Wikidata Q1066373 P1083"
+    },
+    {
+      "id": "Q31678",
+      "label": "The Hawthorns",
+      "sub": "UK",
+      "value": 26445,
+      "display": "26,445 seats",
+      "sourceRef": "Wikidata Q31678 P1083"
+    },
+    {
+      "id": "Q500922",
+      "label": "Britannia Stadium",
+      "sub": "UK",
+      "value": 27740,
+      "display": "27,740 seats",
+      "sourceRef": "Wikidata Q500922 P1083"
+    },
+    {
+      "id": "Q746559",
+      "label": "Astana Arena",
+      "sub": "Kazakhstan",
+      "value": 30000,
+      "display": "30,000 seats",
+      "sourceRef": "Wikidata Q746559 P1083"
+    },
+    {
+      "id": "Q380823",
+      "label": "Molineux Stadium",
+      "sub": "UK",
+      "value": 30852,
+      "display": "30,852 seats",
+      "sourceRef": "Wikidata Q380823 P1083"
+    },
+    {
+      "id": "Q194479",
+      "label": "Stadion Wankdorf",
+      "sub": "Switzerland",
+      "value": 32000,
+      "display": "32,000 seats",
+      "sourceRef": "Wikidata Q194479 P1083"
+    },
+    {
+      "id": "Q620031",
+      "label": "Leicester City Stadium",
+      "sub": "UK",
+      "value": 32261,
+      "display": "32,261 seats",
+      "sourceRef": "Wikidata Q620031 P1083"
+    },
+    {
+      "id": "Q567339",
+      "label": "St Mary's Stadium",
+      "sub": "UK",
+      "value": 32589,
+      "display": "32,589 seats",
+      "sourceRef": "Wikidata Q567339 P1083"
+    },
+    {
+      "id": "Q867902",
+      "label": "Cardiff City Stadium",
+      "sub": "UK",
+      "value": 33260,
+      "display": "33,260 seats",
+      "sourceRef": "Wikidata Q867902 P1083"
+    },
+    {
+      "id": "Q1327235",
+      "label": "Estádio Couto Pereira",
+      "sub": "Brazil",
+      "value": 34872,
+      "display": "34,872 seats",
+      "sourceRef": "Wikidata Q1327235 P1083"
+    },
+    {
+      "id": "Q215399",
+      "label": "Arena Lviv",
+      "sub": "Ukraine",
+      "value": 34915,
+      "display": "34,915 seats",
+      "sourceRef": "Wikidata Q215399 P1083"
+    },
+    {
+      "id": "Q127372",
+      "label": "Allianz Riviera",
+      "sub": "France",
+      "value": 36178,
+      "display": "36,178 seats",
+      "sourceRef": "Wikidata Q127372 P1083"
+    },
+    {
+      "id": "Q33003",
+      "label": "Parken Stadium",
+      "sub": "Denmark",
+      "value": 38065,
+      "display": "38,065 seats",
+      "sourceRef": "Wikidata Q33003 P1083"
+    },
+    {
+      "id": "Q854122",
+      "label": "Stade Bollaert-Delelis",
+      "sub": "France",
+      "value": 38223,
+      "display": "38,223 seats",
+      "sourceRef": "Wikidata Q854122 P1083"
+    },
+    {
+      "id": "Q190010",
+      "label": "St. Jakob-Park",
+      "sub": "Switzerland",
+      "value": 38512,
+      "display": "38,512 seats",
+      "sourceRef": "Wikidata Q190010 P1083"
+    },
+    {
+      "id": "Q39049425",
+      "label": "Al Thumama Stadium",
+      "sub": "Qatar",
+      "value": 40000,
+      "display": "40,000 seats",
+      "sourceRef": "Wikidata Q39049425 P1083"
+    },
+    {
+      "id": "Q968420",
+      "label": "Goodison Park",
+      "sub": "UK",
+      "value": 40157,
+      "display": "40,157 seats",
+      "sourceRef": "Wikidata Q968420 P1083"
+    },
+    {
+      "id": "Q182385",
+      "label": "Gdańsk Arena",
+      "sub": "Poland",
+      "value": 41620,
+      "display": "41,620 seats",
+      "sourceRef": "Wikidata Q182385 P1083"
+    },
+    {
+      "id": "Q62149",
+      "label": "Juventus Stadium",
+      "sub": "Italy",
+      "value": 41700,
+      "display": "41,700 seats",
+      "sourceRef": "Wikidata Q62149 P1083"
+    },
+    {
+      "id": "Q187042",
+      "label": "Peter Mokaba Stadium",
+      "sub": "South Africa",
+      "value": 41733,
+      "display": "41,733 seats",
+      "sourceRef": "Wikidata Q187042 P1083"
+    },
+    {
+      "id": "Q171458",
+      "label": "Stamford Bridge",
+      "sub": "UK",
+      "value": 41875,
+      "display": "41,875 seats",
+      "sourceRef": "Wikidata Q171458 P1083"
+    },
+    {
+      "id": "Q189337",
+      "label": "Royal Bafokeng Stadium",
+      "sub": "South Africa",
+      "value": 42000,
+      "display": "42,000 seats",
+      "sourceRef": "Wikidata Q189337 P1083"
+    },
+    {
+      "id": "Q606803",
+      "label": "Arena da Baixada",
+      "sub": "Brazil",
+      "value": 42372,
+      "display": "42,372 seats",
+      "sourceRef": "Wikidata Q606803 P1083"
+    },
+    {
+      "id": "Q181445",
+      "label": "Nelson Mandela Bay Stadium",
+      "sub": "South Africa",
+      "value": 42486,
+      "display": "42,486 seats",
+      "sourceRef": "Wikidata Q181445 P1083"
+    },
+    {
+      "id": "Q190779",
+      "label": "Central Stadium Yekaterinburg",
+      "sub": "Russia",
+      "value": 42500,
+      "display": "42,500 seats",
+      "sourceRef": "Wikidata Q190779 P1083"
+    },
+    {
+      "id": "Q175339",
+      "label": "Villa Park",
+      "sub": "UK",
+      "value": 42640,
+      "display": "42,640 seats",
+      "sourceRef": "Wikidata Q175339 P1083"
+    },
+    {
+      "id": "Q188706",
+      "label": "Tarczyński Arena Wrocław",
+      "sub": "Poland",
+      "value": 42771,
+      "display": "42,771 seats",
+      "sourceRef": "Wikidata Q188706 P1083"
+    },
+    {
+      "id": "Q188699",
+      "label": "Enea Stadion",
+      "sub": "Poland",
+      "value": 42873,
+      "display": "42,873 seats",
+      "sourceRef": "Wikidata Q188699 P1083"
+    },
+    {
+      "id": "Q641527",
+      "label": "Arena Amazônia",
+      "sub": "Brazil",
+      "value": 42924,
+      "display": "42,924 seats",
+      "sourceRef": "Wikidata Q641527 P1083"
+    },
+    {
+      "id": "Q641448",
+      "label": "Arena Pantaloneta",
+      "sub": "Brazil",
+      "value": 42968,
+      "display": "42,968 seats",
+      "sourceRef": "Wikidata Q641448 P1083"
+    },
+    {
+      "id": "Q187087",
+      "label": "Mbombela Stadium",
+      "sub": "South Africa",
+      "value": 43500,
+      "display": "43,500 seats",
+      "sourceRef": "Wikidata Q187087 P1083"
+    },
+    {
+      "id": "Q275429",
+      "label": "Ramón Sánchez Pizjuán Stadium",
+      "sub": "Spain",
+      "value": 43751,
+      "display": "43,751 seats",
+      "sourceRef": "Wikidata Q275429 P1083"
+    },
+    {
+      "id": "Q401643",
+      "label": "Ahmad bin Ali Stadium",
+      "sub": "Qatar",
+      "value": 44740,
+      "display": "44,740 seats",
+      "sourceRef": "Wikidata Q401643 P1083"
+    },
+    {
+      "id": "Q4439075",
+      "label": "Nizhny Novgorod Stadium",
+      "sub": "Russia",
+      "value": 44899,
+      "display": "44,899 seats",
+      "sourceRef": "Wikidata Q4439075 P1083"
+    },
+    {
+      "id": "Q4439099",
+      "label": "Samara Arena",
+      "sub": "Russia",
+      "value": 44918,
+      "display": "44,918 seats",
+      "sourceRef": "Wikidata Q4439099 P1083"
+    },
+    {
+      "id": "Q4439101",
+      "label": "Rostov Arena",
+      "sub": "Russia",
+      "value": 45000,
+      "display": "45,000 seats",
+      "sourceRef": "Wikidata Q4439101 P1083"
+    },
+    {
+      "id": "Q1134439",
+      "label": "Stadium 974",
+      "sub": "Qatar",
+      "value": 45000,
+      "display": "45,000 seats",
+      "sourceRef": "Wikidata Q1134439 P1083"
+    },
+    {
+      "id": "Q4533552",
+      "label": "Mordovia Arena",
+      "sub": "Russia",
+      "value": 45015,
+      "display": "45,015 seats",
+      "sourceRef": "Wikidata Q4533552 P1083"
+    },
+    {
+      "id": "Q4439098",
+      "label": "Rostec Arena",
+      "sub": "Russia",
+      "value": 45015,
+      "display": "45,015 seats",
+      "sourceRef": "Wikidata Q4439098 P1083"
+    },
+    {
+      "id": "Q33993",
+      "label": "Ak Bars Arena",
+      "sub": "Russia",
+      "value": 45105,
+      "display": "45,105 seats",
+      "sourceRef": "Wikidata Q33993 P1083"
+    },
+    {
+      "id": "Q181439",
+      "label": "Free State Stadium",
+      "sub": "South Africa",
+      "value": 45158,
+      "display": "45,158 seats",
+      "sourceRef": "Wikidata Q181439 P1083"
+    },
+    {
+      "id": "Q1190634",
+      "label": "Lukoil Arena",
+      "sub": "Russia",
+      "value": 45360,
+      "display": "45,360 seats",
+      "sourceRef": "Wikidata Q1190634 P1083"
+    },
+    {
+      "id": "Q1362211",
+      "label": "Arena Cidade da Copa",
+      "sub": "Brazil",
+      "value": 45440,
+      "display": "45,440 seats",
+      "sourceRef": "Wikidata Q1362211 P1083"
+    },
+    {
+      "id": "Q4366184",
+      "label": "Volgograd Arena",
+      "sub": "Russia",
+      "value": 45568,
+      "display": "45,568 seats",
+      "sourceRef": "Wikidata Q4366184 P1083"
+    },
+    {
+      "id": "Q151893",
+      "label": "RheinEnergie Stadion",
+      "sub": "Germany",
+      "value": 46195,
+      "display": "46,195 seats",
+      "sourceRef": "Wikidata Q151893 P1083"
+    },
+    {
+      "id": "Q1362236",
+      "label": "Neo Química Arena",
+      "sub": "Brazil",
+      "value": 47252,
+      "display": "47,252 seats",
+      "sourceRef": "Wikidata Q1362236 P1083"
+    },
+    {
+      "id": "Q6499360",
+      "label": "Arena Fonte Nova",
+      "sub": "Brazil",
+      "value": 47915,
+      "display": "47,915 seats",
+      "sourceRef": "Wikidata Q6499360 P1083"
+    },
+    {
+      "id": "Q1050224",
+      "label": "Estádio Beira-Rio",
+      "sub": "Brazil",
+      "value": 49055,
+      "display": "49,055 seats",
+      "sourceRef": "Wikidata Q1050224 P1083"
+    },
+    {
+      "id": "Q202762",
+      "label": "Mestalla Stadium",
+      "sub": "Spain",
+      "value": 49430,
+      "display": "49,430 seats",
+      "sourceRef": "Wikidata Q202762 P1083"
+    },
+    {
+      "id": "Q185741",
+      "label": "Ernst-Happel-Stadion",
+      "sub": "Austria",
+      "value": 50000,
+      "display": "50,000 seats",
+      "sourceRef": "Wikidata Q185741 P1083"
+    },
+    {
+      "id": "Q772988",
+      "label": "Khalifa International Stadium",
+      "sub": "Qatar",
+      "value": 50500,
+      "display": "50,500 seats",
+      "sourceRef": "Wikidata Q772988 P1083"
+    },
+    {
+      "id": "Q222865",
+      "label": "Şükrü Saracoğlu Stadium",
+      "sub": "Turkey",
+      "value": 50530,
+      "display": "50,530 seats",
+      "sourceRef": "Wikidata Q222865 P1083"
+    },
+    {
+      "id": "Q157273",
+      "label": "Waldstadion",
+      "sub": "Germany",
+      "value": 51500,
+      "display": "51,500 seats",
+      "sourceRef": "Wikidata Q157273 P1083"
+    },
+    {
+      "id": "Q330298",
+      "label": "De Kuip",
+      "sub": "Netherlands",
+      "value": 51577,
+      "display": "51,577 seats",
+      "sourceRef": "Wikidata Q330298 P1083"
+    },
+    {
+      "id": "Q244402",
+      "label": "Aviva Stadium",
+      "sub": "Ireland",
+      "value": 51700,
+      "display": "51,700 seats",
+      "sourceRef": "Wikidata Q244402 P1083"
+    },
+    {
+      "id": "Q181398",
+      "label": "Loftus Versfeld Stadium",
+      "sub": "South Africa",
+      "value": 51762,
+      "display": "51,762 seats",
+      "sourceRef": "Wikidata Q181398 P1083"
+    },
+    {
+      "id": "Q193651",
+      "label": "Hampden Park",
+      "sub": "UK",
+      "value": 51866,
+      "display": "51,866 seats",
+      "sourceRef": "Wikidata Q193651 P1083"
+    },
+    {
+      "id": "Q191774",
+      "label": "St James’ Park",
+      "sub": "UK",
+      "value": 52305,
+      "display": "52,305 seats",
+      "sourceRef": "Wikidata Q191774 P1083"
+    },
+    {
+      "id": "Q81492",
+      "label": "Rams Park",
+      "sub": "Turkey",
+      "value": 53387,
+      "display": "53,387 seats",
+      "sourceRef": "Wikidata Q81492 P1083"
+    },
+    {
+      "id": "Q612227",
+      "label": "BC Place",
+      "sub": "Canada",
+      "value": 54500,
+      "display": "54,500 seats",
+      "sourceRef": "Wikidata Q612227 P1083"
+    },
+    {
+      "id": "Q207109",
+      "label": "Johan Cruyff Arena",
+      "sub": "Netherlands",
+      "value": 54990,
+      "display": "54,990 seats",
+      "sourceRef": "Wikidata Q207109 P1083"
+    },
+    {
+      "id": "Q478000",
+      "label": "Rajko Mitić Stadium",
+      "sub": "Serbia",
+      "value": 55538,
+      "display": "55,538 seats",
+      "sourceRef": "Wikidata Q478000 P1083"
+    },
+    {
+      "id": "Q958185",
+      "label": "Castelão",
+      "sub": "Brazil",
+      "value": 57876,
+      "display": "57,876 seats",
+      "sourceRef": "Wikidata Q958185 P1083"
+    },
+    {
+      "id": "Q179693",
+      "label": "Kazimierz Górski National Stadium",
+      "sub": "Poland",
+      "value": 58274,
+      "display": "58,274 seats",
+      "sourceRef": "Wikidata Q179693 P1083"
+    },
+    {
+      "id": "Q173559",
+      "label": "Cape Town Stadium",
+      "sub": "South Africa",
+      "value": 58309,
+      "display": "58,309 seats",
+      "sourceRef": "Wikidata Q173559 P1083"
+    },
+    {
+      "id": "Q8507",
+      "label": "Parc Olympique Lyonnais",
+      "sub": "France",
+      "value": 59286,
+      "display": "59,286 seats",
+      "sourceRef": "Wikidata Q8507 P1083"
+    },
+    {
+      "id": "Q723603",
+      "label": "Stadion Maksimir",
+      "sub": "Croatia",
+      "value": 60000,
+      "display": "60,000 seats",
+      "sourceRef": "Wikidata Q723603 P1083"
+    },
+    {
+      "id": "Q152349",
+      "label": "MHPArena",
+      "sub": "Germany",
+      "value": 60058,
+      "display": "60,058 seats",
+      "sourceRef": "Wikidata Q152349 P1083"
+    },
+    {
+      "id": "Q498245",
+      "label": "Estadio Centenario",
+      "sub": "Uruguay",
+      "value": 60235,
+      "display": "60,235 seats",
+      "sourceRef": "Wikidata Q498245 P1083"
+    },
+    {
+      "id": "Q163995",
+      "label": "Emirates Stadium",
+      "sub": "UK",
+      "value": 60338,
+      "display": "60,338 seats",
+      "sourceRef": "Wikidata Q163995 P1083"
+    },
+    {
+      "id": "Q216037",
+      "label": "Celtic Park",
+      "sub": "UK",
+      "value": 60355,
+      "display": "60,355 seats",
+      "sourceRef": "Wikidata Q216037 P1083"
+    },
+    {
+      "id": "Q45671",
+      "label": "Anfield",
+      "sub": "UK",
+      "value": 61276,
+      "display": "61,276 seats",
+      "sourceRef": "Wikidata Q45671 P1083"
+    },
+    {
+      "id": "Q150961",
+      "label": "Arena AufSchalke",
+      "sub": "Germany",
+      "value": 62271,
+      "display": "62,271 seats",
+      "sourceRef": "Wikidata Q150961 P1083"
+    },
+    {
+      "id": "Q172190",
+      "label": "London Stadium",
+      "sub": "UK",
+      "value": 62500,
+      "display": "62,500 seats",
+      "sourceRef": "Wikidata Q172190 P1083"
+    },
+    {
+      "id": "Q182081",
+      "label": "Ellis Park Stadium",
+      "sub": "South Africa",
+      "value": 62567,
+      "display": "62,567 seats",
+      "sourceRef": "Wikidata Q182081 P1083"
+    },
+    {
+      "id": "Q175289",
+      "label": "Moses Mabhida Stadium",
+      "sub": "South Africa",
+      "value": 62760,
+      "display": "62,760 seats",
+      "sourceRef": "Wikidata Q175289 P1083"
+    },
+    {
+      "id": "Q55074091",
+      "label": "Tottenham Hotspur Stadium",
+      "sub": "UK",
+      "value": 62850,
+      "display": "62,850 seats",
+      "sourceRef": "Wikidata Q55074091 P1083"
+    },
+    {
+      "id": "Q131610",
+      "label": "Munich Olympic Stadium",
+      "sub": "Germany",
+      "value": 63118,
+      "display": "63,118 seats",
+      "sourceRef": "Wikidata Q131610 P1083"
+    },
+    {
+      "id": "Q864339",
+      "label": "Hard Rock Stadium",
+      "sub": "USA",
+      "value": 64767,
+      "display": "64,767 seats",
+      "sourceRef": "Wikidata Q864339 P1083"
+    },
+    {
+      "id": "Q10285",
+      "label": "Colosseum",
+      "sub": "Italy",
+      "value": 65000,
+      "display": "65,000 seats",
+      "sourceRef": "Wikidata Q10285 P1083"
+    },
+    {
+      "id": "Q910370",
+      "label": "Mineirão",
+      "sub": "Brazil",
+      "value": 66658,
+      "display": "66,658 seats",
+      "sourceRef": "Wikidata Q910370 P1083"
+    },
+    {
+      "id": "Q612736",
+      "label": "Lumen Field",
+      "sub": "USA",
+      "value": 67000,
+      "display": "67,000 seats",
+      "sourceRef": "Wikidata Q612736 P1083"
+    },
+    {
+      "id": "Q202150",
+      "label": "Stade Vélodrome",
+      "sub": "France",
+      "value": 67394,
+      "display": "67,394 seats",
+      "sourceRef": "Wikidata Q202150 P1083"
+    },
+    {
+      "id": "Q7875112",
+      "label": "Estádio da Luz",
+      "sub": "Portugal",
+      "value": 68100,
+      "display": "68,100 seats",
+      "sourceRef": "Wikidata Q7875112 P1083"
+    },
+    {
+      "id": "Q1052370",
+      "label": "Lincoln Financial Field",
+      "sub": "USA",
+      "value": 68532,
+      "display": "68,532 seats",
+      "sourceRef": "Wikidata Q1052370 P1083"
+    },
+    {
+      "id": "Q373355",
+      "label": "Gillette Stadium",
+      "sub": "USA",
+      "value": 68756,
+      "display": "68,756 seats",
+      "sourceRef": "Wikidata Q373355 P1083"
+    },
+    {
+      "id": "Q1050220",
+      "label": "Al Bayt Stadium",
+      "sub": "Qatar",
+      "value": 68895,
+      "display": "68,895 seats",
+      "sourceRef": "Wikidata Q1050220 P1083"
+    },
+    {
+      "id": "Q336088",
+      "label": "Estádio Nacional de Brasília",
+      "sub": "Brazil",
+      "value": 69910,
+      "display": "69,910 seats",
+      "sourceRef": "Wikidata Q336088 P1083"
+    },
+    {
+      "id": "Q19520501",
+      "label": "SoFi Stadium",
+      "sub": "USA",
+      "value": 70240,
+      "display": "70,240 seats",
+      "sourceRef": "Wikidata Q19520501 P1083"
+    },
+    {
+      "id": "Q7007552",
+      "label": "Mercedes-Benz Stadium",
+      "sub": "USA",
+      "value": 71000,
+      "display": "71,000 seats",
+      "sourceRef": "Wikidata Q7007552 P1083"
+    },
+    {
+      "id": "Q1058864",
+      "label": "Reliant Stadium",
+      "sub": "USA",
+      "value": 71054,
+      "display": "71,054 seats",
+      "sourceRef": "Wikidata Q1058864 P1083"
+    },
+    {
+      "id": "Q204496",
+      "label": "Millennium Stadium",
+      "sub": "UK",
+      "value": 73931,
+      "display": "73,931 seats",
+      "sourceRef": "Wikidata Q204496 P1083"
+    },
+    {
+      "id": "Q127429",
+      "label": "Allianz Arena",
+      "sub": "Germany",
+      "value": 75024,
+      "display": "75,024 seats",
+      "sourceRef": "Wikidata Q127429 P1083"
+    },
+    {
+      "id": "Q83457",
+      "label": "Old Trafford",
+      "sub": "UK",
+      "value": 75731,
+      "display": "75,731 seats",
+      "sourceRef": "Wikidata Q83457 P1083"
+    },
+    {
+      "id": "Q544553",
+      "label": "Arrowhead Stadium",
+      "sub": "USA",
+      "value": 76416,
+      "display": "76,416 seats",
+      "sourceRef": "Wikidata Q544553 P1083"
+    },
+    {
+      "id": "Q202163",
+      "label": "Luzhniki Stadium",
+      "sub": "Russia",
+      "value": 78360,
+      "display": "78,360 seats",
+      "sourceRef": "Wikidata Q202163 P1083"
+    },
+    {
+      "id": "Q155174",
+      "label": "Maracanã Stadium",
+      "sub": "Brazil",
+      "value": 78838,
+      "display": "78,838 seats",
+      "sourceRef": "Wikidata Q155174 P1083"
+    },
+    {
+      "id": "Q133525",
+      "label": "Beijing National Stadium",
+      "sub": "China",
+      "value": 80000,
+      "display": "80,000 seats",
+      "sourceRef": "Wikidata Q133525 P1083"
+    },
+    {
+      "id": "Q13205",
+      "label": "Stade de France",
+      "sub": "France",
+      "value": 81338,
+      "display": "81,338 seats",
+      "sourceRef": "Wikidata Q13205 P1083"
+    },
+    {
+      "id": "Q150928",
+      "label": "Westfalenstadion",
+      "sub": "Germany",
+      "value": 81359,
+      "display": "81,359 seats",
+      "sourceRef": "Wikidata Q150928 P1083"
+    },
+    {
+      "id": "Q10862290",
+      "label": "MetLife Stadium",
+      "sub": "USA",
+      "value": 82500,
+      "display": "82,500 seats",
+      "sourceRef": "Wikidata Q10862290 P1083"
+    },
+    {
+      "id": "Q164027",
+      "label": "Bernabéu",
+      "sub": "Spain",
+      "value": 83186,
+      "display": "83,186 seats",
+      "sourceRef": "Wikidata Q164027 P1083"
+    },
+    {
+      "id": "Q1186333",
+      "label": "Lusail Stadium",
+      "sub": "Qatar",
+      "value": 88966,
+      "display": "88,966 seats",
+      "sourceRef": "Wikidata Q1186333 P1083"
+    },
+    {
+      "id": "Q1048774",
+      "label": "Education City Stadium",
+      "sub": "Qatar",
+      "value": 90000,
+      "display": "90,000 seats",
+      "sourceRef": "Wikidata Q1048774 P1083"
+    },
+    {
+      "id": "Q128468",
+      "label": "Wembley Stadium",
+      "sub": "UK",
+      "value": 90000,
+      "display": "90,000 seats",
+      "sourceRef": "Wikidata Q128468 P1083"
+    },
+    {
+      "id": "Q163521",
+      "label": "FNB Stadium",
+      "sub": "South Africa",
+      "value": 94736,
+      "display": "94,736 seats",
+      "sourceRef": "Wikidata Q163521 P1083"
+    },
+    {
+      "id": "Q330136",
+      "label": "Melbourne Cricket Ground",
+      "sub": "Australia",
+      "value": 100024,
+      "display": "100,024 seats",
+      "sourceRef": "Wikidata Q330136 P1083"
+    },
+    {
+      "id": "Q159848",
+      "label": "Camp Nou",
+      "sub": "Spain",
+      "value": 105000,
+      "display": "105,000 seats",
+      "sourceRef": "Wikidata Q159848 P1083"
+    },
+    {
+      "id": "Q320454",
+      "label": "Estadio Azteca",
+      "sub": "Mexico",
+      "value": 115000,
+      "display": "115,000 seats",
+      "sourceRef": "Wikidata Q320454 P1083"
+    }
+  ]
+}

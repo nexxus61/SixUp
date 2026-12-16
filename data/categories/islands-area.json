@@ -1,0 +1,1047 @@
+{
+  "id": "islands-area",
+  "group": "group4b",
+  "title": "World Islands: Surface Area",
+  "prompt": "Sort these islands by their surface area.",
+  "unit": "km²",
+  "normalSort": "asc",
+  "directions": {
+    "asc": "Smallest → Largest",
+    "desc": "Largest → Smallest"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapPct": 10
+  },
+  "sourceNote": "Surface area — Wikidata P2046 (area, converted to km²; preferred-rank values first, else all values within 5%) via QLever; country P17 (REST Countries short names, at most two). Islands (P31 Q23442 and its direct subclasses, without archipelagos, artificial, former and submerged islands) with ≥ 50 sitelinks and 10–2,500,000 km²; continents and mainlands, archipelagos and island groups, fictional islands, country entries, names with parentheses and same-named rivals excluded. Retrieved 2026-12-16.",
+  "sources": [
+    {
+      "name": "QLever Wikidata SPARQL: subclasses of Q23442 (island, stage 0)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:08Z",
+      "sha256": "d61fab4b1874e0f6564a2870471aeea305658d7ac851d5a5afaf238eaab1d81f",
+      "bytes": 6445
+    },
+    {
+      "name": "QLever Wikidata SPARQL: island index (QID, sitelinks, label) [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:09Z",
+      "sha256": "a7acbb893e8617c1a43cc43fbb1032fe0828c456e4ce0539fd5a7be6b8801612",
+      "bytes": 86789
+    },
+    {
+      "name": "QLever Wikidata SPARQL: island P2046 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:09Z",
+      "sha256": "2d772b86c42768d4d9926de23a851d68049a5c9b1162777a9eb971d127c34b48",
+      "bytes": 60358
+    },
+    {
+      "name": "QLever Wikidata SPARQL: island P2046 (batch 2, 80 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:10Z",
+      "sha256": "1ab626a3785653e81f4d2a404e3b24ad2528514515dcd11447c824172aa4c776",
+      "bytes": 41607
+    },
+    {
+      "name": "QLever Wikidata SPARQL: island P31 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:12Z",
+      "sha256": "bcaf8afe81c3f8061ae3f8acbd05d53122fae99af447897d6a58d60676b4556a",
+      "bytes": 40021
+    },
+    {
+      "name": "QLever Wikidata SPARQL: island P31 (batch 2, 52 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:13Z",
+      "sha256": "72f1f8035b161daba381e26f534576cfcaa4e08913cdd2787f4374756ab01e0b",
+      "bytes": 18781
+    },
+    {
+      "name": "QLever Wikidata SPARQL: island P17 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:13Z",
+      "sha256": "bec889888793dce72da509ad646f2557b9cb94c9705f2a8831401eeb36eeb869",
+      "bytes": 30679
+    },
+    {
+      "name": "QLever Wikidata SPARQL: island P17 (batch 2, 52 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:14Z",
+      "sha256": "9bd7b0eb7a5541372c336c7720310a23a498df44ead9e94be3369f3e6055983a",
+      "bytes": 13486
+    },
+    {
+      "name": "REST Countries v3.1 source file (official GitLab repository)",
+      "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
+      "retrievedAt": "2026-12-16T07:02:51Z",
+      "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
+      "bytes": 1475287
+    }
+  ],
+  "generatedAt": "2026-12-16T07:02:51Z",
+  "generator": "scripts/fetch_group4b_places_music.py v1.1.0",
+  "itemCount": 120,
+  "items": [
+    {
+      "id": "Q173292",
+      "label": "Capri",
+      "sub": "Italy",
+      "value": 10,
+      "display": "10 km²",
+      "sourceRef": "Wikidata Q173292 P2046"
+    },
+    {
+      "id": "Q25528",
+      "label": "Saba",
+      "sub": "Netherlands",
+      "value": 13,
+      "display": "13 km²",
+      "sourceRef": "Wikidata Q25528 P2046"
+    },
+    {
+      "id": "Q131148",
+      "label": "Stromboli",
+      "sub": "Italy",
+      "value": 13,
+      "display": "13 km²",
+      "sourceRef": "Wikidata Q131148 P2046"
+    },
+    {
+      "id": "Q104784",
+      "label": "Lord Howe Island",
+      "sub": "Australia",
+      "value": 15,
+      "display": "15 km²",
+      "sourceRef": "Wikidata Q104784 P2046"
+    },
+    {
+      "id": "Q107338",
+      "label": "Lampedusa",
+      "sub": "Italy",
+      "value": 20,
+      "display": "20 km²",
+      "sourceRef": "Wikidata Q107338 P2046"
+    },
+    {
+      "id": "Q26180",
+      "label": "Sint Eustatius",
+      "sub": "Netherlands",
+      "value": 21,
+      "display": "21 km²",
+      "sourceRef": "Wikidata Q26180 P2046"
+    },
+    {
+      "id": "Q184851",
+      "label": "Diego Garcia",
+      "sub": "UK",
+      "value": 30,
+      "display": "30 km²",
+      "sourceRef": "Wikidata Q184851 P2046"
+    },
+    {
+      "id": "Q25082",
+      "label": "Borkum",
+      "sub": "Germany",
+      "value": 31,
+      "display": "31 km²",
+      "sourceRef": "Wikidata Q25082 P2046"
+    },
+    {
+      "id": "Q2486",
+      "label": "Tarawa",
+      "sub": "Kiribati",
+      "value": 31,
+      "display": "31 km²",
+      "sourceRef": "Wikidata Q2486 P2046"
+    },
+    {
+      "id": "Q190053",
+      "label": "Patmos",
+      "sub": "Greece",
+      "value": 34,
+      "display": "34 km²",
+      "sourceRef": "Wikidata Q190053 P2046"
+    },
+    {
+      "id": "Q123076",
+      "label": "Palmyra Atoll",
+      "sub": "USA",
+      "value": 44,
+      "display": "44 km²",
+      "sourceRef": "Wikidata Q123076 P2046"
+    },
+    {
+      "id": "Q189387",
+      "label": "Ischia",
+      "sub": "Italy",
+      "value": 46,
+      "display": "46 km²",
+      "sourceRef": "Wikidata Q189387 P2046"
+    },
+    {
+      "id": "Q23408",
+      "label": "Bouvet Island",
+      "sub": "Norway",
+      "value": 49,
+      "display": "49 km²",
+      "sourceRef": "Wikidata Q23408 P2046"
+    },
+    {
+      "id": "Q3107",
+      "label": "Sylt",
+      "sub": "Germany",
+      "value": 57,
+      "display": "57 km²",
+      "sourceRef": "Wikidata Q3107 P2046"
+    },
+    {
+      "id": "Q1260331",
+      "label": "North Sentinel Island",
+      "sub": "India",
+      "value": 60,
+      "display": "60 km²",
+      "sourceRef": "Wikidata Q1260331 P2046"
+    },
+    {
+      "id": "Q170488",
+      "label": "Gozo",
+      "sub": "Malta",
+      "value": 67,
+      "display": "67 km²",
+      "sourceRef": "Wikidata Q170488 P2046"
+    },
+    {
+      "id": "Q129296",
+      "label": "Santorini",
+      "sub": "Greece",
+      "value": 79,
+      "display": "79 km²",
+      "sourceRef": "Wikidata Q129296 P2046"
+    },
+    {
+      "id": "Q19483",
+      "label": "Hong Kong Island",
+      "sub": "China",
+      "value": 80,
+      "display": "80 km²",
+      "sourceRef": "Wikidata Q19483 P2046"
+    },
+    {
+      "id": "Q191082",
+      "label": "Aegina",
+      "sub": "Greece",
+      "value": 87,
+      "display": "87 km²",
+      "sourceRef": "Wikidata Q191082 P2046"
+    },
+    {
+      "id": "Q25596",
+      "label": "Saint Martin",
+      "sub": "France / Sint Maarten",
+      "value": 87,
+      "display": "87 km²",
+      "sourceRef": "Wikidata Q25596 P2046"
+    },
+    {
+      "id": "Q46197",
+      "label": "Ascension Island",
+      "sub": "realm of the United Kingdom",
+      "value": 88,
+      "display": "88 km²",
+      "sourceRef": "Wikidata Q46197 P2046"
+    },
+    {
+      "id": "Q13353",
+      "label": "Montserrat",
+      "sub": "UK",
+      "value": 102,
+      "display": "102 km²",
+      "sourceRef": "Wikidata Q13353 P2046"
+    },
+    {
+      "id": "Q190210",
+      "label": "Mykonos",
+      "sub": "Greece",
+      "value": 106,
+      "display": "106 km²",
+      "sourceRef": "Wikidata Q190210 P2046"
+    },
+    {
+      "id": "Q51679",
+      "label": "Saipan",
+      "sub": "USA",
+      "value": 115,
+      "display": "115 km²",
+      "sourceRef": "Wikidata Q51679 P2046"
+    },
+    {
+      "id": "Q187471",
+      "label": "Ithaca",
+      "sub": "Greece",
+      "value": 117,
+      "display": "117 km²",
+      "sourceRef": "Wikidata Q187471 P2046"
+    },
+    {
+      "id": "Q34497",
+      "label": "Saint Helena",
+      "sub": "realm of the United Kingdom",
+      "value": 121,
+      "display": "121 km²",
+      "sourceRef": "Wikidata Q34497 P2046"
+    },
+    {
+      "id": "Q46650",
+      "label": "Macquarie Island",
+      "sub": "Australia",
+      "value": 128,
+      "display": "128 km²",
+      "sourceRef": "Wikidata Q46650 P2046"
+    },
+    {
+      "id": "Q31063",
+      "label": "Christmas Island",
+      "sub": "Australia",
+      "value": 135,
+      "display": "135 km²",
+      "sourceRef": "Wikidata Q31063 P2046"
+    },
+    {
+      "id": "Q238752",
+      "label": "Barbuda",
+      "sub": "Antigua and Barbuda",
+      "value": 161,
+      "display": "161 km²",
+      "sourceRef": "Wikidata Q238752 P2046"
+    },
+    {
+      "id": "Q14452",
+      "label": "Easter Island",
+      "sub": "Chile",
+      "value": 164,
+      "display": "164 km²",
+      "sourceRef": "Wikidata Q14452 P2046"
+    },
+    {
+      "id": "Q201272",
+      "label": "Paros",
+      "sub": "Greece",
+      "value": 194,
+      "display": "194 km²",
+      "sourceRef": "Wikidata Q201272 P2046"
+    },
+    {
+      "id": "Q45328",
+      "label": "Elba",
+      "sub": "Italy",
+      "value": 223,
+      "display": "223 km²",
+      "sourceRef": "Wikidata Q45328 P2046"
+    },
+    {
+      "id": "Q270375",
+      "label": "Ko Samui",
+      "sub": "Thailand",
+      "value": 229,
+      "display": "229 km²",
+      "sourceRef": "Wikidata Q270375 P2046"
+    },
+    {
+      "id": "Q1036287",
+      "label": "El Hierro",
+      "sub": "Spain",
+      "value": 269,
+      "display": "269 km²",
+      "sourceRef": "Wikidata Q1036287 P2046"
+    },
+    {
+      "id": "Q316390",
+      "label": "Antigua",
+      "sub": "Antigua and Barbuda",
+      "value": 281,
+      "display": "281 km²",
+      "sourceRef": "Wikidata Q316390 P2046"
+    },
+    {
+      "id": "Q187027",
+      "label": "Kos",
+      "sub": "Greece",
+      "value": 290,
+      "display": "290 km²",
+      "sourceRef": "Wikidata Q187027 P2046"
+    },
+    {
+      "id": "Q185111",
+      "label": "Tobago",
+      "sub": "Trinidad and Tobago",
+      "value": 300,
+      "display": "300 km²",
+      "sourceRef": "Wikidata Q185111 P2046"
+    },
+    {
+      "id": "Q105967",
+      "label": "La Gomera",
+      "sub": "Spain",
+      "value": 370,
+      "display": "370 km²",
+      "sourceRef": "Wikidata Q105967 P2046"
+    },
+    {
+      "id": "Q14056",
+      "label": "Jan Mayen",
+      "sub": "Norway",
+      "value": 377,
+      "display": "377 km²",
+      "sourceRef": "Wikidata Q14056 P2046"
+    },
+    {
+      "id": "Q9679",
+      "label": "Isle of Wight",
+      "sub": "UK",
+      "value": 380,
+      "display": "380 km²",
+      "sourceRef": "Wikidata Q9679 P2046"
+    },
+    {
+      "id": "Q193331",
+      "label": "Kiritimati",
+      "sub": "Kiribati",
+      "value": 388,
+      "display": "388 km²",
+      "sourceRef": "Wikidata Q193331 P2046"
+    },
+    {
+      "id": "Q144880",
+      "label": "Zakynthos",
+      "sub": "Greece",
+      "value": 406,
+      "display": "406 km²",
+      "sourceRef": "Wikidata Q144880 P2046"
+    },
+    {
+      "id": "Q188527",
+      "label": "Naxos Island",
+      "sub": "Greece",
+      "value": 428,
+      "display": "428 km²",
+      "sourceRef": "Wikidata Q188527 P2046"
+    },
+    {
+      "id": "Q3255",
+      "label": "Usedom",
+      "sub": "Germany / Poland",
+      "value": 445,
+      "display": "445 km²",
+      "sourceRef": "Wikidata Q3255 P2046"
+    },
+    {
+      "id": "Q192483",
+      "label": "Lemnos",
+      "sub": "Greece",
+      "value": 476,
+      "display": "476 km²",
+      "sourceRef": "Wikidata Q192483 P2046"
+    },
+    {
+      "id": "Q156882",
+      "label": "Samos",
+      "sub": "Greece",
+      "value": 476,
+      "display": "476 km²",
+      "sourceRef": "Wikidata Q156882 P2046"
+    },
+    {
+      "id": "Q188938",
+      "label": "Djerba",
+      "sub": "Tunisia",
+      "value": 514,
+      "display": "514 km²",
+      "sourceRef": "Wikidata Q188938 P2046"
+    },
+    {
+      "id": "Q16635",
+      "label": "Guam",
+      "sub": "USA",
+      "value": 544,
+      "display": "544 km²",
+      "sourceRef": "Wikidata Q16635 P2046"
+    },
+    {
+      "id": "Q52631",
+      "label": "Ibiza",
+      "sub": "Spain",
+      "value": 577,
+      "display": "577 km²",
+      "sourceRef": "Wikidata Q52631 P2046"
+    },
+    {
+      "id": "Q769680",
+      "label": "Bornholm",
+      "sub": "Denmark",
+      "value": 588,
+      "display": "588 km²",
+      "sourceRef": "Wikidata Q769680 P2046"
+    },
+    {
+      "id": "Q146695",
+      "label": "Phú Quốc",
+      "sub": "Vietnam",
+      "value": 589,
+      "display": "589 km²",
+      "sourceRef": "Wikidata Q146695 P2046"
+    },
+    {
+      "id": "Q121378",
+      "label": "Corfu",
+      "sub": "Greece",
+      "value": 626,
+      "display": "626 km²",
+      "sourceRef": "Wikidata Q121378 P2046"
+    },
+    {
+      "id": "Q52636",
+      "label": "Menorca",
+      "sub": "Spain",
+      "value": 692,
+      "display": "692 km²",
+      "sourceRef": "Wikidata Q52636 P2046"
+    },
+    {
+      "id": "Q201689",
+      "label": "La Palma",
+      "sub": "Spain",
+      "value": 708,
+      "display": "708 km²",
+      "sourceRef": "Wikidata Q201689 P2046"
+    },
+    {
+      "id": "Q178488",
+      "label": "Cephalonia",
+      "sub": "Greece",
+      "value": 734,
+      "display": "734 km²",
+      "sourceRef": "Wikidata Q178488 P2046"
+    },
+    {
+      "id": "Q168159",
+      "label": "Anglesey",
+      "sub": "UK",
+      "value": 749,
+      "display": "749 km²",
+      "sourceRef": "Wikidata Q168159 P2046"
+    },
+    {
+      "id": "Q182432",
+      "label": "Lanzarote",
+      "sub": "Spain",
+      "value": 791,
+      "display": "791 km²",
+      "sourceRef": "Wikidata Q182432 P2046"
+    },
+    {
+      "id": "Q160483",
+      "label": "Chios",
+      "sub": "Greece",
+      "value": 842,
+      "display": "842 km²",
+      "sourceRef": "Wikidata Q160483 P2046"
+    },
+    {
+      "id": "Q146530",
+      "label": "Hiiumaa",
+      "sub": "Estonia",
+      "value": 989,
+      "display": "989 km²",
+      "sourceRef": "Wikidata Q146530 P2046"
+    },
+    {
+      "id": "Q42000",
+      "label": "Tahiti",
+      "sub": "France",
+      "value": 1042,
+      "display": "1,042 km²",
+      "sourceRef": "Wikidata Q42000 P2046"
+    },
+    {
+      "id": "Q600614",
+      "label": "Okinawa",
+      "sub": "Japan",
+      "value": 1208,
+      "display": "1,208 km²",
+      "sourceRef": "Wikidata Q600614 P2046"
+    },
+    {
+      "id": "Q239276",
+      "label": "Öland",
+      "sub": "Sweden",
+      "value": 1347,
+      "display": "1,347 km²",
+      "sourceRef": "Wikidata Q239276 P2046"
+    },
+    {
+      "id": "Q43048",
+      "label": "Rhodes",
+      "sub": "Greece",
+      "value": 1400,
+      "display": "1,400 km²",
+      "sourceRef": "Wikidata Q43048 P2046"
+    },
+    {
+      "id": "Q201026",
+      "label": "Kauaʻi",
+      "sub": "USA",
+      "value": 1435,
+      "display": "1,435 km²",
+      "sourceRef": "Wikidata Q201026 P2046"
+    },
+    {
+      "id": "Q131347",
+      "label": "Oahu",
+      "sub": "USA",
+      "value": 1545,
+      "display": "1,545 km²",
+      "sourceRef": "Wikidata Q131347 P2046"
+    },
+    {
+      "id": "Q178925",
+      "label": "Gran Canaria",
+      "sub": "Spain",
+      "value": 1560,
+      "display": "1,560 km²",
+      "sourceRef": "Wikidata Q178925 P2046"
+    },
+    {
+      "id": "Q192534",
+      "label": "Fuerteventura",
+      "sub": "Spain",
+      "value": 1633,
+      "display": "1,633 km²",
+      "sourceRef": "Wikidata Q192534 P2046"
+    },
+    {
+      "id": "Q128087",
+      "label": "Lesbos",
+      "sub": "Greece",
+      "value": 1641,
+      "display": "1,641 km²",
+      "sourceRef": "Wikidata Q128087 P2046"
+    },
+    {
+      "id": "Q107393",
+      "label": "Isle of Skye",
+      "sub": "UK",
+      "value": 1656,
+      "display": "1,656 km²",
+      "sourceRef": "Wikidata Q107393 P2046"
+    },
+    {
+      "id": "Q29151",
+      "label": "Jeju Island",
+      "sub": "South Korea",
+      "value": 1848,
+      "display": "1,848 km²",
+      "sourceRef": "Wikidata Q29151 P2046"
+    },
+    {
+      "id": "Q188705",
+      "label": "Maui",
+      "sub": "USA",
+      "value": 1883,
+      "display": "1,883 km²",
+      "sourceRef": "Wikidata Q188705 P2046"
+    },
+    {
+      "id": "Q205022",
+      "label": "Bioko",
+      "sub": "Equatorial Guinea",
+      "value": 1935,
+      "display": "1,935 km²",
+      "sourceRef": "Wikidata Q205022 P2046"
+    },
+    {
+      "id": "Q40846",
+      "label": "Tenerife",
+      "sub": "Spain",
+      "value": 2034,
+      "display": "2,034 km²",
+      "sourceRef": "Wikidata Q40846 P2046"
+    },
+    {
+      "id": "Q17070",
+      "label": "Réunion",
+      "sub": "France",
+      "value": 2512,
+      "display": "2,512 km²",
+      "sourceRef": "Wikidata Q17070 P2046"
+    },
+    {
+      "id": "Q951302",
+      "label": "Saaremaa",
+      "sub": "Estonia",
+      "value": 2672,
+      "display": "2,672 km²",
+      "sourceRef": "Wikidata Q951302 P2046"
+    },
+    {
+      "id": "Q1027830",
+      "label": "Gotland",
+      "sub": "Sweden",
+      "value": 2968,
+      "display": "2,968 km²",
+      "sourceRef": "Wikidata Q1027830 P2046"
+    },
+    {
+      "id": "Q26503",
+      "label": "Funen",
+      "sub": "Denmark",
+      "value": 2985,
+      "display": "2,985 km²",
+      "sourceRef": "Wikidata Q26503 P2046"
+    },
+    {
+      "id": "Q18438",
+      "label": "Long Island",
+      "sub": "USA",
+      "value": 3566,
+      "display": "3,566 km²",
+      "sourceRef": "Wikidata Q18438 P2046"
+    },
+    {
+      "id": "Q8828",
+      "label": "Mallorca",
+      "sub": "Spain",
+      "value": 3620,
+      "display": "3,620 km²",
+      "sourceRef": "Wikidata Q8828 P2046"
+    },
+    {
+      "id": "Q173096",
+      "label": "Euboea",
+      "sub": "Greece",
+      "value": 3670,
+      "display": "3,670 km²",
+      "sourceRef": "Wikidata Q173096 P2046"
+    },
+    {
+      "id": "Q82859",
+      "label": "Socotra",
+      "sub": "Yemen",
+      "value": 3796,
+      "display": "3,796 km²",
+      "sourceRef": "Wikidata Q82859 P2046"
+    },
+    {
+      "id": "Q128323",
+      "label": "Trinidad",
+      "sub": "Trinidad and Tobago",
+      "value": 4768,
+      "display": "4,768 km²",
+      "sourceRef": "Wikidata Q128323 P2046"
+    },
+    {
+      "id": "Q4648",
+      "label": "Bali Island",
+      "sub": "Indonesia",
+      "value": 5633,
+      "display": "5,633 km²",
+      "sourceRef": "Wikidata Q4648 P2046"
+    },
+    {
+      "id": "Q25535",
+      "label": "Zealand",
+      "sub": "Denmark",
+      "value": 7031,
+      "display": "7,031 km²",
+      "sourceRef": "Wikidata Q25535 P2046"
+    },
+    {
+      "id": "Q106594",
+      "label": "Wrangel Island",
+      "sub": "Russia",
+      "value": 7600,
+      "display": "7,600 km²",
+      "sourceRef": "Wikidata Q106594 P2046"
+    },
+    {
+      "id": "Q34374",
+      "label": "Crete",
+      "sub": "Greece",
+      "value": 8336,
+      "display": "8,336 km²",
+      "sourceRef": "Wikidata Q34374 P2046"
+    },
+    {
+      "id": "Q201766",
+      "label": "Bougainville Island",
+      "sub": "Papua New Guinea",
+      "value": 9318,
+      "display": "9,318 km²",
+      "sourceRef": "Wikidata Q201766 P2046"
+    },
+    {
+      "id": "Q188489",
+      "label": "Cape Breton Island",
+      "sub": "Canada",
+      "value": 10311,
+      "display": "10,311 km²",
+      "sourceRef": "Wikidata Q188489 P2046"
+    },
+    {
+      "id": "Q68740",
+      "label": "Hawaii",
+      "sub": "USA",
+      "value": 10434,
+      "display": "10,434 km²",
+      "sourceRef": "Wikidata Q68740 P2046"
+    },
+    {
+      "id": "Q148440",
+      "label": "Flores Island",
+      "sub": "Indonesia",
+      "value": 13540,
+      "display": "13,540 km²",
+      "sourceRef": "Wikidata Q148440 P2046"
+    },
+    {
+      "id": "Q186367",
+      "label": "Sumbawa Island",
+      "sub": "Indonesia",
+      "value": 14386,
+      "display": "14,386 km²",
+      "sourceRef": "Wikidata Q186367 P2046"
+    },
+    {
+      "id": "Q13991",
+      "label": "Shikoku",
+      "sub": "Japan",
+      "value": 18297,
+      "display": "18,297 km²",
+      "sourceRef": "Wikidata Q13991 P2046"
+    },
+    {
+      "id": "Q83067",
+      "label": "Timor",
+      "sub": "Indonesia / Timor-Leste",
+      "value": 30777,
+      "display": "30,777 km²",
+      "sourceRef": "Wikidata Q83067 P2046"
+    },
+    {
+      "id": "Q170479",
+      "label": "Vancouver Island",
+      "sub": "Canada",
+      "value": 32134,
+      "display": "32,134 km²",
+      "sourceRef": "Wikidata Q170479 P2046"
+    },
+    {
+      "id": "Q22502",
+      "label": "Taiwan Island",
+      "sub": "Taiwan",
+      "value": 35883,
+      "display": "35,883 km²",
+      "sourceRef": "Wikidata Q22502 P2046"
+    },
+    {
+      "id": "Q59771",
+      "label": "New Britain",
+      "sub": "Papua New Guinea",
+      "value": 36520,
+      "display": "36,520 km²",
+      "sourceRef": "Wikidata Q59771 P2046"
+    },
+    {
+      "id": "Q13987",
+      "label": "Kyushu",
+      "sub": "Japan",
+      "value": 36782,
+      "display": "36,782 km²",
+      "sourceRef": "Wikidata Q13987 P2046"
+    },
+    {
+      "id": "Q21162",
+      "label": "Spitsbergen",
+      "sub": "Norway",
+      "value": 39044,
+      "display": "39,044 km²",
+      "sourceRef": "Wikidata Q21162 P2046"
+    },
+    {
+      "id": "Q193264",
+      "label": "Marajó",
+      "sub": "Brazil",
+      "value": 40100,
+      "display": "40,100 km²",
+      "sourceRef": "Wikidata Q193264 P2046"
+    },
+    {
+      "id": "Q186841",
+      "label": "Devon Island",
+      "sub": "Canada",
+      "value": 55247,
+      "display": "55,247 km²",
+      "sourceRef": "Wikidata Q186841 P2046"
+    },
+    {
+      "id": "Q200226",
+      "label": "Banks Island",
+      "sub": "Canada",
+      "value": 70028,
+      "display": "70,028 km²",
+      "sourceRef": "Wikidata Q200226 P2046"
+    },
+    {
+      "id": "Q7792",
+      "label": "Sakhalin",
+      "sub": "Russia",
+      "value": 74718,
+      "display": "74,718 km²",
+      "sourceRef": "Wikidata Q7792 P2046"
+    },
+    {
+      "id": "Q25277",
+      "label": "Hispaniola",
+      "sub": "Dominican Republic / Haiti",
+      "value": 76420,
+      "display": "76,420 km²",
+      "sourceRef": "Wikidata Q25277 P2046"
+    },
+    {
+      "id": "Q35581",
+      "label": "Hokkaidō",
+      "sub": "Japan",
+      "value": 77984,
+      "display": "77,984 km²",
+      "sourceRef": "Wikidata Q35581 P2046"
+    },
+    {
+      "id": "Q22890",
+      "label": "Ireland",
+      "sub": "UK / Ireland",
+      "value": 84421,
+      "display": "84,421 km²",
+      "sourceRef": "Wikidata Q22890 P2046"
+    },
+    {
+      "id": "Q124873",
+      "label": "Mindanao",
+      "sub": "Philippines",
+      "value": 97530,
+      "display": "97,530 km²",
+      "sourceRef": "Wikidata Q124873 P2046"
+    },
+    {
+      "id": "Q48335",
+      "label": "Newfoundland",
+      "sub": "Canada",
+      "value": 108860,
+      "display": "108,860 km²",
+      "sourceRef": "Wikidata Q48335 P2046"
+    },
+    {
+      "id": "Q125384",
+      "label": "Luzon",
+      "sub": "Philippines",
+      "value": 109965,
+      "display": "109,965 km²",
+      "sourceRef": "Wikidata Q125384 P2046"
+    },
+    {
+      "id": "Q118863",
+      "label": "North Island",
+      "sub": "New Zealand",
+      "value": 113729,
+      "display": "113,729 km²",
+      "sourceRef": "Wikidata Q118863 P2046"
+    },
+    {
+      "id": "Q3757",
+      "label": "Java",
+      "sub": "Indonesia",
+      "value": 128297,
+      "display": "128,297 km²",
+      "sourceRef": "Wikidata Q3757 P2046"
+    },
+    {
+      "id": "Q120755",
+      "label": "South Island",
+      "sub": "New Zealand",
+      "value": 150437,
+      "display": "150,437 km²",
+      "sourceRef": "Wikidata Q120755 P2046"
+    },
+    {
+      "id": "Q3812",
+      "label": "Sulawesi",
+      "sub": "Indonesia",
+      "value": 174600,
+      "display": "174,600 km²",
+      "sourceRef": "Wikidata Q3812 P2046"
+    },
+    {
+      "id": "Q146841",
+      "label": "Ellesmere Island",
+      "sub": "Canada",
+      "value": 196235,
+      "display": "196,235 km²",
+      "sourceRef": "Wikidata Q146841 P2046"
+    },
+    {
+      "id": "Q158129",
+      "label": "Victoria Island",
+      "sub": "Canada",
+      "value": 217291,
+      "display": "217,291 km²",
+      "sourceRef": "Wikidata Q158129 P2046"
+    },
+    {
+      "id": "Q13989",
+      "label": "Honshu",
+      "sub": "Japan",
+      "value": 227940,
+      "display": "227,940 km²",
+      "sourceRef": "Wikidata Q13989 P2046"
+    },
+    {
+      "id": "Q23666",
+      "label": "Great Britain",
+      "sub": "UK",
+      "value": 228938,
+      "display": "228,938 km²",
+      "sourceRef": "Wikidata Q23666 P2046"
+    },
+    {
+      "id": "Q3492",
+      "label": "Sumatra",
+      "sub": "Indonesia",
+      "value": 473481,
+      "display": "473,481 km²",
+      "sourceRef": "Wikidata Q3492 P2046"
+    },
+    {
+      "id": "Q81178",
+      "label": "Baffin Island",
+      "sub": "Canada",
+      "value": 507451,
+      "display": "507,451 km²",
+      "sourceRef": "Wikidata Q81178 P2046"
+    },
+    {
+      "id": "Q36117",
+      "label": "Borneo",
+      "sub": "Brunei / Indonesia",
+      "value": 748168,
+      "display": "748,168 km²",
+      "sourceRef": "Wikidata Q36117 P2046"
+    },
+    {
+      "id": "Q40285",
+      "label": "New Guinea",
+      "sub": "Indonesia / Papua New Guinea",
+      "value": 785753,
+      "display": "785,753 km²",
+      "sourceRef": "Wikidata Q40285 P2046"
+    }
+  ]
+}

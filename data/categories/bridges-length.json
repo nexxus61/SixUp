@@ -1,0 +1,915 @@
+{
+  "id": "bridges-length",
+  "group": "group4b",
+  "title": "Famous Bridges: Total Length",
+  "prompt": "Sort these bridges by their total length.",
+  "unit": "m",
+  "normalSort": "asc",
+  "directions": {
+    "asc": "Shortest → Longest",
+    "desc": "Longest → Shortest"
+  },
+  "drawRules": {
+    "allowEqual": false,
+    "minGapPct": 5
+  },
+  "sourceNote": "Total length — Wikidata P2043 (length, converted to metres; preferred-rank values first, else all values within max(5%, 20 m)) via QLever; country P17 (REST Countries short names, at most two). Bridges, suspension, cable-stayed and arch bridges and viaducts (P31 Q12280 / Q12570 / Q158555 / Q158438 / Q181348 and the direct subclasses of Q12280, without aqueducts, canals and waterways) with ≥ 15 sitelinks and 100–200,000 m; aqueducts, demolished or unfinished bridges (P576, P5817), names with parentheses and same-named rivals excluded. Retrieved 2026-12-16.",
+  "sources": [
+    {
+      "name": "QLever Wikidata SPARQL: subclasses of Q12280 (bridge, stage 0)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:02:59Z",
+      "sha256": "c6cfcf502864696b226cdb1181a258813802ffba72f005e10e1349eeb29e1238",
+      "bytes": 21340
+    },
+    {
+      "name": "QLever Wikidata SPARQL: bridge index (QID, sitelinks, label) [direct wikibase:sitelinks]",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:01Z",
+      "sha256": "a071b83285b4d758719508188020b2067dfc339296753ec7489d95122bb1d945",
+      "bytes": 195754
+    },
+    {
+      "name": "QLever Wikidata SPARQL: bridge P2043 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:01Z",
+      "sha256": "1bd2f2b4a8af03912878b3f60d2c46c858f0c9cb995db5073ad66ab8f7f4db61",
+      "bytes": 51380
+    },
+    {
+      "name": "QLever Wikidata SPARQL: bridge P2043 (batch 2, 80 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:02Z",
+      "sha256": "416155e2b8f2f061f7adc8fe7a5a2e1c2df1e686e963d027918dd07c2a27a3d6",
+      "bytes": 32185
+    },
+    {
+      "name": "QLever Wikidata SPARQL: bridge P576 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:02Z",
+      "sha256": "cd66685ba7d655a2f405f071abe755e5c1ef939d74d457a586fd38dfacf86584",
+      "bytes": 674
+    },
+    {
+      "name": "QLever Wikidata SPARQL: bridge P576 (batch 2, 45 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:03Z",
+      "sha256": "dc32783dde20447ff0e289e246c331f748de9bddbc3b2f525003575998efcbe7",
+      "bytes": 121
+    },
+    {
+      "name": "QLever Wikidata SPARQL: bridge P5817 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:03Z",
+      "sha256": "7a4c3ec85de1291fe1fa958e41bb1d7168d1a7d45357d57a50d4cfd05413dfdb",
+      "bytes": 1202
+    },
+    {
+      "name": "QLever Wikidata SPARQL: bridge P5817 (batch 2, 45 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:03Z",
+      "sha256": "0ca153ae216c8e355a545fb65d21f8a82c9b29f8c8ddd1c6352374aee2e8eea1",
+      "bytes": 766
+    },
+    {
+      "name": "QLever Wikidata SPARQL: bridge P31 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:04Z",
+      "sha256": "02674ce56bda49e520c778553d5c9f85027c0dd09f7883c5ee9078dcc42d3cb3",
+      "bytes": 93668
+    },
+    {
+      "name": "QLever Wikidata SPARQL: bridge P31 (batch 2, 45 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:04Z",
+      "sha256": "90d9fa7ed8201078366a83c548e76ed13baa62bbd7813f06de6d5997fe228e67",
+      "bytes": 25433
+    },
+    {
+      "name": "QLever Wikidata SPARQL: bridge P17 (batch 1, 120 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:05Z",
+      "sha256": "91bb834de88eebb0b3d830d473ce67a8f08dc21c72006f0c32d101a982858c51",
+      "bytes": 32354
+    },
+    {
+      "name": "QLever Wikidata SPARQL: bridge P17 (batch 2, 45 items)",
+      "url": "https://qlever.dev/api/wikidata",
+      "retrievedAt": "2026-12-16T07:03:06Z",
+      "sha256": "b0de23e935d7b8d0b61360e96f97fa88b3d1ebf1656e0f21c4015312fb6c67f9",
+      "bytes": 11640
+    },
+    {
+      "name": "REST Countries v3.1 source file (official GitLab repository)",
+      "url": "https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json",
+      "retrievedAt": "2026-12-16T07:02:51Z",
+      "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
+      "bytes": 1475287
+    }
+  ],
+  "generatedAt": "2026-12-16T07:02:51Z",
+  "generator": "scripts/fetch_group4b_places_music.py v1.1.0",
+  "itemCount": 100,
+  "items": [
+    {
+      "id": "Q694708",
+      "label": "Glienicke Bridge",
+      "sub": "Germany",
+      "value": 128,
+      "display": "128 m",
+      "sourceRef": "Wikidata Q694708 P2043"
+    },
+    {
+      "id": "Q113645",
+      "label": "Landwasser Viaduct",
+      "sub": "Switzerland",
+      "value": 136,
+      "display": "136 m",
+      "sourceRef": "Wikidata Q113645 P2043"
+    },
+    {
+      "id": "Q1127325",
+      "label": "Ponte Milvio",
+      "sub": "Italy",
+      "value": 136,
+      "display": "136 m",
+      "sourceRef": "Wikidata Q1127325 P2043"
+    },
+    {
+      "id": "Q1740490",
+      "label": "Khaju Bridge",
+      "sub": "Iran",
+      "value": 137,
+      "display": "137 m",
+      "sourceRef": "Wikidata Q1740490 P2043"
+    },
+    {
+      "id": "Q55954790",
+      "label": "Golden Bridge",
+      "sub": "Vietnam",
+      "value": 150,
+      "display": "150 m",
+      "sourceRef": "Wikidata Q55954790 P2043"
+    },
+    {
+      "id": "Q695082",
+      "label": "Oberbaum Bridge",
+      "sub": "Germany",
+      "value": 150,
+      "display": "150 m",
+      "sourceRef": "Wikidata Q695082 P2043"
+    },
+    {
+      "id": "Q1621256",
+      "label": "pont de l'Alma",
+      "sub": "France",
+      "value": 153,
+      "display": "153 m",
+      "sourceRef": "Wikidata Q1621256 P2043"
+    },
+    {
+      "id": "Q540781",
+      "label": "Pont d'Iéna",
+      "sub": "France",
+      "value": 155,
+      "display": "155 m",
+      "sourceRef": "Wikidata Q540781 P2043"
+    },
+    {
+      "id": "Q1329141",
+      "label": "Pont des Arts",
+      "sub": "France",
+      "value": 155,
+      "display": "155 m",
+      "sourceRef": "Wikidata Q1329141 P2043"
+    },
+    {
+      "id": "Q291093",
+      "label": "Pont Mirabeau",
+      "sub": "France",
+      "value": 173,
+      "display": "173 m",
+      "sourceRef": "Wikidata Q291093 P2043"
+    },
+    {
+      "id": "Q210055",
+      "label": "Mehmed Paša Sokolović Bridge",
+      "sub": "Bosnia and Herzegovina",
+      "value": 180,
+      "display": "180 m",
+      "sourceRef": "Wikidata Q210055 P2043"
+    },
+    {
+      "id": "Q996197",
+      "label": "Alcántara Bridge",
+      "sub": "Spain",
+      "value": 194,
+      "display": "194 m",
+      "sourceRef": "Wikidata Q996197 P2043"
+    },
+    {
+      "id": "Q25225",
+      "label": "Chapel Bridge",
+      "sub": "Switzerland",
+      "value": 205,
+      "display": "205 m",
+      "sourceRef": "Wikidata Q25225 P2043"
+    },
+    {
+      "id": "Q1573860",
+      "label": "Hammersmith Bridge",
+      "sub": "UK",
+      "value": 210,
+      "display": "210 m",
+      "sourceRef": "Wikidata Q1573860 P2043"
+    },
+    {
+      "id": "Q1069141",
+      "label": "Chelsea Bridge",
+      "sub": "UK",
+      "value": 213,
+      "display": "213 m",
+      "sourceRef": "Wikidata Q1069141 P2043"
+    },
+    {
+      "id": "Q1780883",
+      "label": "Stone Bridge in Skopje",
+      "sub": "North Macedonia",
+      "value": 214,
+      "display": "214 m",
+      "sourceRef": "Wikidata Q1780883 P2043"
+    },
+    {
+      "id": "Q1972207",
+      "label": "Albert Bridge",
+      "sub": "UK",
+      "value": 217,
+      "display": "217 m",
+      "sourceRef": "Wikidata Q1972207 P2043"
+    },
+    {
+      "id": "Q335277",
+      "label": "Pont Neuf",
+      "sub": "France",
+      "value": 238,
+      "display": "238 m",
+      "sourceRef": "Wikidata Q335277 P2043"
+    },
+    {
+      "id": "Q1324578",
+      "label": "Southwark Bridge",
+      "sub": "UK",
+      "value": 243,
+      "display": "243 m",
+      "sourceRef": "Wikidata Q1324578 P2043"
+    },
+    {
+      "id": "Q83125",
+      "label": "Tower Bridge",
+      "sub": "UK",
+      "value": 244,
+      "display": "244 m",
+      "sourceRef": "Wikidata Q83125 P2043"
+    },
+    {
+      "id": "Q97625652",
+      "label": "Puente romano",
+      "sub": "Spain",
+      "value": 247,
+      "display": "247 m",
+      "sourceRef": "Wikidata Q97625652 P2043"
+    },
+    {
+      "id": "Q456960",
+      "label": "Westminster Bridge",
+      "sub": "UK",
+      "value": 250,
+      "display": "250 m",
+      "sourceRef": "Wikidata Q456960 P2043"
+    },
+    {
+      "id": "Q1130666",
+      "label": "Lambeth Bridge",
+      "sub": "UK",
+      "value": 252,
+      "display": "252 m",
+      "sourceRef": "Wikidata Q1130666 P2043"
+    },
+    {
+      "id": "Q148970",
+      "label": "Palace Bridge",
+      "sub": "Russia",
+      "value": 261,
+      "display": "261 m",
+      "sourceRef": "Wikidata Q148970 P2043"
+    },
+    {
+      "id": "Q1060121",
+      "label": "Lugou Bridge",
+      "sub": "China",
+      "value": 266,
+      "display": "266 m",
+      "sourceRef": "Wikidata Q1060121 P2043"
+    },
+    {
+      "id": "Q1142134",
+      "label": "Vauxhall Bridge",
+      "sub": "UK",
+      "value": 270,
+      "display": "270 m",
+      "sourceRef": "Wikidata Q1142134 P2043"
+    },
+    {
+      "id": "Q880843",
+      "label": "Blackfriars Bridge",
+      "sub": "UK",
+      "value": 281,
+      "display": "281 m",
+      "sourceRef": "Wikidata Q880843 P2043"
+    },
+    {
+      "id": "Q130206",
+      "label": "London Bridge",
+      "sub": "UK",
+      "value": 283,
+      "display": "283 m",
+      "sourceRef": "Wikidata Q130206 P2043"
+    },
+    {
+      "id": "Q667674",
+      "label": "Si-o-se Pol",
+      "sub": "Iran",
+      "value": 298,
+      "display": "298 m",
+      "sourceRef": "Wikidata Q667674 P2043"
+    },
+    {
+      "id": "Q3603782",
+      "label": "Gamla bron",
+      "sub": "Sweden",
+      "value": 301,
+      "display": "301 m",
+      "sourceRef": "Wikidata Q3603782 P2043"
+    },
+    {
+      "id": "Q465534",
+      "label": "Széchenyi Chain Bridge",
+      "sub": "Hungary",
+      "value": 375,
+      "display": "375 m",
+      "sourceRef": "Wikidata Q465534 P2043"
+    },
+    {
+      "id": "Q699098",
+      "label": "Elisabeth Bridge",
+      "sub": "Hungary",
+      "value": 379,
+      "display": "379 m",
+      "sourceRef": "Wikidata Q699098 P2043"
+    },
+    {
+      "id": "Q501003",
+      "label": "Waterloo Bridge",
+      "sub": "UK",
+      "value": 381,
+      "display": "381 m",
+      "sourceRef": "Wikidata Q501003 P2043"
+    },
+    {
+      "id": "Q1322447",
+      "label": "Dom Luís I Bridge",
+      "sub": "Portugal",
+      "value": 385,
+      "display": "385 m",
+      "sourceRef": "Wikidata Q1322447 P2043"
+    },
+    {
+      "id": "Q696762",
+      "label": "Hohenzollern Bridge",
+      "sub": "Germany",
+      "value": 409,
+      "display": "409 m",
+      "sourceRef": "Wikidata Q696762 P2043"
+    },
+    {
+      "id": "Q162170",
+      "label": "Clifton Suspension Bridge",
+      "sub": "UK",
+      "value": 412,
+      "display": "412 m",
+      "sourceRef": "Wikidata Q162170 P2043"
+    },
+    {
+      "id": "Q581526",
+      "label": "Menai Suspension Bridge",
+      "sub": "UK",
+      "value": 417,
+      "display": "417 m",
+      "sourceRef": "Wikidata Q581526 P2043"
+    },
+    {
+      "id": "Q27925184",
+      "label": "Zhangjiajie Glass Bridge",
+      "sub": "China",
+      "value": 430,
+      "display": "430 m",
+      "sourceRef": "Wikidata Q27925184 P2043"
+    },
+    {
+      "id": "Q837291",
+      "label": "Bridge of the Slovak National Uprising",
+      "sub": "Slovakia",
+      "value": 432,
+      "display": "432 m",
+      "sourceRef": "Wikidata Q837291 P2043"
+    },
+    {
+      "id": "Q918066",
+      "label": "Britannia Bridge",
+      "sub": "UK",
+      "value": 460,
+      "display": "460 m",
+      "sourceRef": "Wikidata Q918066 P2043"
+    },
+    {
+      "id": "Q81523",
+      "label": "Galata Bridge",
+      "sub": "Turkey",
+      "value": 490,
+      "display": "490 m",
+      "sourceRef": "Wikidata Q81523 P2043"
+    },
+    {
+      "id": "Q806225",
+      "label": "Band-e Kaisar",
+      "sub": "Iran",
+      "value": 500,
+      "display": "500 m",
+      "sourceRef": "Wikidata Q806225 P2043"
+    },
+    {
+      "id": "Q204871",
+      "label": "Charles Bridge",
+      "sub": "Czechia",
+      "value": 516,
+      "display": "516 m",
+      "sourceRef": "Wikidata Q204871 P2043"
+    },
+    {
+      "id": "Q1089516",
+      "label": "Mária Valéria Bridge",
+      "sub": "Hungary / Slovakia",
+      "value": 518,
+      "display": "518 m",
+      "sourceRef": "Wikidata Q1089516 P2043"
+    },
+    {
+      "id": "Q684821",
+      "label": "Reichsbrücke",
+      "sub": "Austria",
+      "value": 528,
+      "display": "528 m",
+      "sourceRef": "Wikidata Q684821 P2043"
+    },
+    {
+      "id": "Q1140475",
+      "label": "Friendship Bridge",
+      "sub": "Brazil / Paraguay",
+      "value": 552,
+      "display": "552 m",
+      "sourceRef": "Wikidata Q1140475 P2043"
+    },
+    {
+      "id": "Q520543",
+      "label": "Europabrücke",
+      "sub": "Austria",
+      "value": 777,
+      "display": "777 m",
+      "sourceRef": "Wikidata Q520543 P2043"
+    },
+    {
+      "id": "Q1046736",
+      "label": "Rainbow Bridge",
+      "sub": "Japan",
+      "value": 798,
+      "display": "798 m",
+      "sourceRef": "Wikidata Q1046736 P2043"
+    },
+    {
+      "id": "Q1348188",
+      "label": "Erasmusbrug",
+      "sub": "Netherlands",
+      "value": 802,
+      "display": "802 m",
+      "sourceRef": "Wikidata Q1348188 P2043"
+    },
+    {
+      "id": "Q20808678",
+      "label": "Kazungula Bridge",
+      "sub": "Botswana / Zambia",
+      "value": 923,
+      "display": "923 m",
+      "sourceRef": "Wikidata Q20808678 P2043"
+    },
+    {
+      "id": "Q1427489",
+      "label": "Quebec Bridge",
+      "sub": "Canada",
+      "value": 987,
+      "display": "987 m",
+      "sourceRef": "Wikidata Q1427489 P2043"
+    },
+    {
+      "id": "Q125157",
+      "label": "Queensboro Bridge",
+      "sub": "USA",
+      "value": 1135,
+      "display": "1,135 m",
+      "sourceRef": "Wikidata Q125157 P2043"
+    },
+    {
+      "id": "Q54495",
+      "label": "Sydney Harbour Bridge",
+      "sub": "Australia",
+      "value": 1149,
+      "display": "1,149 m",
+      "sourceRef": "Wikidata Q54495 P2043"
+    },
+    {
+      "id": "Q917862",
+      "label": "First Thai–Lao Friendship Bridge",
+      "sub": "Laos / Thailand",
+      "value": 1170,
+      "display": "1,170 m",
+      "sourceRef": "Wikidata Q917862 P2043"
+    },
+    {
+      "id": "Q4855911",
+      "label": "Chenab Bridge",
+      "sub": "India",
+      "value": 1315,
+      "display": "1,315 m",
+      "sourceRef": "Wikidata Q4855911 P2043"
+    },
+    {
+      "id": "Q18109819",
+      "label": "Duge Bridge",
+      "sub": "China",
+      "value": 1341,
+      "display": "1,341 m",
+      "sourceRef": "Wikidata Q18109819 P2043"
+    },
+    {
+      "id": "Q125821",
+      "label": "George Washington Bridge",
+      "sub": "USA",
+      "value": 1450,
+      "display": "1,450 m",
+      "sourceRef": "Wikidata Q125821 P2043"
+    },
+    {
+      "id": "Q369967",
+      "label": "Fatih Sultan Mehmet Bridge",
+      "sub": "Turkey",
+      "value": 1510,
+      "display": "1,510 m",
+      "sourceRef": "Wikidata Q369967 P2043"
+    },
+    {
+      "id": "Q2642363",
+      "label": "Paton Bridge",
+      "sub": "Ukraine",
+      "value": 1543,
+      "display": "1,543 m",
+      "sourceRef": "Wikidata Q2642363 P2043"
+    },
+    {
+      "id": "Q4484",
+      "label": "Bosphorus Bridge",
+      "sub": "Turkey",
+      "value": 1560,
+      "display": "1,560 m",
+      "sourceRef": "Wikidata Q4484 P2043"
+    },
+    {
+      "id": "Q1850537",
+      "label": "Severn Bridge",
+      "sub": "UK",
+      "value": 1600,
+      "display": "1,600 m",
+      "sourceRef": "Wikidata Q1850537 P2043"
+    },
+    {
+      "id": "Q216061",
+      "label": "Bridge of the Americas",
+      "sub": "Panama",
+      "value": 1654,
+      "display": "1,654 m",
+      "sourceRef": "Wikidata Q216061 P2043"
+    },
+    {
+      "id": "Q125006",
+      "label": "Brooklyn Bridge",
+      "sub": "USA",
+      "value": 1825,
+      "display": "1,825 m",
+      "sourceRef": "Wikidata Q125006 P2043"
+    },
+    {
+      "id": "Q777301",
+      "label": "Megyeri Bridge",
+      "sub": "Hungary",
+      "value": 1861,
+      "display": "1,861 m",
+      "sourceRef": "Wikidata Q777301 P2043"
+    },
+    {
+      "id": "Q125050",
+      "label": "Manhattan Bridge",
+      "sub": "USA",
+      "value": 2090,
+      "display": "2,090 m",
+      "sourceRef": "Wikidata Q125050 P2043"
+    },
+    {
+      "id": "Q504710",
+      "label": "Pont de Normandie",
+      "sub": "France",
+      "value": 2141,
+      "display": "2,141 m",
+      "sourceRef": "Wikidata Q504710 P2043"
+    },
+    {
+      "id": "Q16396",
+      "label": "Tsing Ma Bridge",
+      "sub": "China",
+      "value": 2160,
+      "display": "2,160 m",
+      "sourceRef": "Wikidata Q16396 P2043"
+    },
+    {
+      "id": "Q7784788",
+      "label": "Yavuz Sultan Selim Bridge",
+      "sub": "Turkey",
+      "value": 2164,
+      "display": "2,164 m",
+      "sourceRef": "Wikidata Q7784788 P2043"
+    },
+    {
+      "id": "Q1141014",
+      "label": "Humber Bridge",
+      "sub": "UK",
+      "value": 2220,
+      "display": "2,220 m",
+      "sourceRef": "Wikidata Q1141014 P2043"
+    },
+    {
+      "id": "Q203004",
+      "label": "Danube Bridge",
+      "sub": "Bulgaria / Romania",
+      "value": 2224,
+      "display": "2,224 m",
+      "sourceRef": "Wikidata Q203004 P2043"
+    },
+    {
+      "id": "Q125068",
+      "label": "Williamsburg Bridge",
+      "sub": "USA",
+      "value": 2227,
+      "display": "2,227 m",
+      "sourceRef": "Wikidata Q125068 P2043"
+    },
+    {
+      "id": "Q721152",
+      "label": "25 de Abril Bridge",
+      "sub": "Portugal",
+      "value": 2278,
+      "display": "2,278 m",
+      "sourceRef": "Wikidata Q721152 P2043"
+    },
+    {
+      "id": "Q1155248",
+      "label": "Pelješac Bridge",
+      "sub": "Croatia",
+      "value": 2404,
+      "display": "2,404 m",
+      "sourceRef": "Wikidata Q1155248 P2043"
+    },
+    {
+      "id": "Q99236",
+      "label": "Millau Viaduct",
+      "sub": "France",
+      "value": 2460,
+      "display": "2,460 m",
+      "sourceRef": "Wikidata Q99236 P2043"
+    },
+    {
+      "id": "Q933000",
+      "label": "Forth Road Bridge",
+      "sub": "UK",
+      "value": 2512,
+      "display": "2,512 m",
+      "sourceRef": "Wikidata Q933000 P2043"
+    },
+    {
+      "id": "Q275",
+      "label": "Forth Bridge",
+      "sub": "UK",
+      "value": 2529,
+      "display": "2,529 m",
+      "sourceRef": "Wikidata Q275 P2043"
+    },
+    {
+      "id": "Q44440",
+      "label": "Golden Gate Bridge",
+      "sub": "USA",
+      "value": 2737,
+      "display": "2,737 m",
+      "sourceRef": "Wikidata Q44440 P2043"
+    },
+    {
+      "id": "Q48353",
+      "label": "Rio-Antirrio bridge",
+      "sub": "Greece",
+      "value": 2880,
+      "display": "2,880 m",
+      "sourceRef": "Wikidata Q48353 P2043"
+    },
+    {
+      "id": "Q117857889",
+      "label": "Huajiang Canyon Bridge",
+      "sub": "China",
+      "value": 2890,
+      "display": "2,890 m",
+      "sourceRef": "Wikidata Q117857889 P2043"
+    },
+    {
+      "id": "Q209710",
+      "label": "Russky Bridge",
+      "sub": "Russia",
+      "value": 3100,
+      "display": "3,100 m",
+      "sourceRef": "Wikidata Q209710 P2043"
+    },
+    {
+      "id": "Q1134699",
+      "label": "Ponte della Libertà",
+      "sub": "Italy",
+      "value": 3850,
+      "display": "3,850 m",
+      "sourceRef": "Wikidata Q1134699 P2043"
+    },
+    {
+      "id": "Q184213",
+      "label": "Akashi Kaikyō Bridge",
+      "sub": "Japan",
+      "value": 3911,
+      "display": "3,911 m",
+      "sourceRef": "Wikidata Q184213 P2043"
+    },
+    {
+      "id": "Q125673",
+      "label": "Verrazzano-Narrows Bridge",
+      "sub": "USA",
+      "value": 4176,
+      "display": "4,176 m",
+      "sourceRef": "Wikidata Q125673 P2043"
+    },
+    {
+      "id": "Q8077503",
+      "label": "1915 Çanakkale Bridge",
+      "sub": "Turkey",
+      "value": 4608,
+      "display": "4,608 m",
+      "sourceRef": "Wikidata Q8077503 P2043"
+    },
+    {
+      "id": "Q1275181",
+      "label": "Suramadu Bridge",
+      "sub": "Indonesia",
+      "value": 5438,
+      "display": "5,438 m",
+      "sourceRef": "Wikidata Q1275181 P2043"
+    },
+    {
+      "id": "Q296799",
+      "label": "Öland Bridge",
+      "sub": "Sweden",
+      "value": 6072,
+      "display": "6,072 m",
+      "sourceRef": "Wikidata Q296799 P2043"
+    },
+    {
+      "id": "Q297871",
+      "label": "Øresund Bridge",
+      "sub": "Denmark / Sweden",
+      "value": 7845,
+      "display": "7,845 m",
+      "sourceRef": "Wikidata Q297871 P2043"
+    },
+    {
+      "id": "Q12568",
+      "label": "Mackinac Bridge",
+      "sub": "USA",
+      "value": 8038,
+      "display": "8,038 m",
+      "sourceRef": "Wikidata Q12568 P2043"
+    },
+    {
+      "id": "Q233737",
+      "label": "Vasco da Gama Bridge",
+      "sub": "Portugal",
+      "value": 12345,
+      "display": "12,345 m",
+      "sourceRef": "Wikidata Q233737 P2043"
+    },
+    {
+      "id": "Q865076",
+      "label": "Confederation Bridge",
+      "sub": "Canada",
+      "value": 12900,
+      "display": "12,900 m",
+      "sourceRef": "Wikidata Q865076 P2043"
+    },
+    {
+      "id": "Q1367127",
+      "label": "Rio–Niterói Bridge",
+      "sub": "Brazil",
+      "value": 13300,
+      "display": "13,300 m",
+      "sourceRef": "Wikidata Q1367127 P2043"
+    },
+    {
+      "id": "Q213962",
+      "label": "Great Belt Fixed Link",
+      "sub": "Denmark",
+      "value": 18000,
+      "display": "18,000 m",
+      "sourceRef": "Wikidata Q213962 P2043"
+    },
+    {
+      "id": "Q827735",
+      "label": "King Fahd Causeway",
+      "sub": "Bahrain / Saudi Arabia",
+      "value": 25000,
+      "display": "25,000 m",
+      "sourceRef": "Wikidata Q827735 P2043"
+    },
+    {
+      "id": "Q497367",
+      "label": "Qingdao Jiaozhou Bay Bridge",
+      "sub": "China",
+      "value": 26707,
+      "display": "26,707 m",
+      "sourceRef": "Wikidata Q497367 P2043"
+    },
+    {
+      "id": "Q338136",
+      "label": "Donghai Bridge",
+      "sub": "China",
+      "value": 32500,
+      "display": "32,500 m",
+      "sourceRef": "Wikidata Q338136 P2043"
+    },
+    {
+      "id": "Q326249",
+      "label": "Hangzhou Bay Bridge",
+      "sub": "China",
+      "value": 35673,
+      "display": "35,673 m",
+      "sourceRef": "Wikidata Q326249 P2043"
+    },
+    {
+      "id": "Q1132510",
+      "label": "Lake Pontchartrain Causeway",
+      "sub": "USA",
+      "value": 38442,
+      "display": "38,442 m",
+      "sourceRef": "Wikidata Q1132510 P2043"
+    },
+    {
+      "id": "Q806452",
+      "label": "Burapha Withi Expressway",
+      "sub": "Thailand",
+      "value": 54000,
+      "display": "54,000 m",
+      "sourceRef": "Wikidata Q806452 P2043"
+    },
+    {
+      "id": "Q1191515",
+      "label": "Hong Kong–Zhuhai–Macau Bridge",
+      "sub": "China",
+      "value": 55000,
+      "display": "55,000 m",
+      "sourceRef": "Wikidata Q1191515 P2043"
+    },
+    {
+      "id": "Q595768",
+      "label": "Danyang–Kunshan Grand Bridge",
+      "sub": "China",
+      "value": 164800,
+      "display": "164,800 m",
+      "sourceRef": "Wikidata Q595768 P2043"
+    }
+  ]
+}
