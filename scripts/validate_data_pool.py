@@ -7,6 +7,7 @@ Checks
   1. Inventory and schema: exactly the 31 expected category files (no leftovers such as
      companies-revenue.json); one shared schema (top-level keys and value types, the
      structure of `directions`, `drawRules` and `sources` entries, item keys and types);
+     `sources` entries need the core fields; querySha256 / rawFile are optional;
      valid and non-empty `normalSort`, `drawRules` and `sourceNote`.
   2. Items (FAIL): null, NaN / Infinity, empty strings, non-numeric `value`, missing
      `display` or `sourceRef`; duplicate `id` or case-insensitive duplicate `label` in one
@@ -43,7 +44,7 @@ import re
 import sys
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 GENERATOR = f"scripts/validate_data_pool.py v{VERSION}"
 
 EXPECTED_CATEGORIES = (
@@ -76,6 +77,11 @@ QID_RE = re.compile(r"^Q\d+$")
 ENTITY_RE = re.compile(r"&(?:amp|quot|lt|gt|apos|nbsp|#\d+|#x[0-9A-Fa-f]+);")
 CONTROL_RE = re.compile(r"[\n\r\t]")
 DRAW_KEYS = {"allowEqual", "minGapAbs", "minGapPct"}
+# `sources` entries: the shared core is required in every file; Group 1-2 internal tracking
+# fields are optional (they do not count as schema drift when they are strings).
+SOURCE_CORE_KEYS = {"name": "string", "url": "string", "retrievedAt": "string", "sha256": "string",
+                    "bytes": "number"}
+SOURCE_OPTIONAL_KEYS = {"querySha256": "string", "rawFile": "string"}
 # unit -> text the display must contain (units shown on the card)
 UNIT_MARKERS = {
     "m": " m", "km": " km", "km²": " km²", "min": " min", "seats": " seats", "episodes": " episode",
@@ -147,11 +153,19 @@ def schema_signature(data: dict) -> dict[str, str]:
     sig["drawRules"] = "object" if isinstance(rules, dict) else type_name(rules)
     sources = data.get("sources")
     if isinstance(sources, list):
-        sig["sources entries"] = " | ".join(sorted({shape(s) for s in sources})) or "(empty)"
+        sig["sources entries"] = " | ".join(sorted({shape(core_source(s)) for s in sources})) or "(empty)"
     else:
         sig["sources entries"] = type_name(sources)
     sig["item keys"] = " | ".join(sorted({shape(it) for it in data.get("items") or []})) or "(no items)"
     return sig
+
+
+def core_source(entry):
+    """A `sources` entry without the optional tracking fields (kept when their type is wrong)."""
+    if not isinstance(entry, dict):
+        return entry
+    return {k: v for k, v in entry.items()
+            if not (k in SOURCE_OPTIONAL_KEYS and type_name(v) == SOURCE_OPTIONAL_KEYS[k])}
 
 
 def schema_drift(categories: list[Category]) -> list[str]:
@@ -207,6 +221,16 @@ def check_header(cat: Category) -> list[str]:
     sources = d.get("sources")
     if not (isinstance(sources, list) and sources):
         fails.append("`sources` missing or empty")
+    else:
+        for n, entry in enumerate(sources, 1):
+            if not isinstance(entry, dict):
+                fails.append(f"`sources` entry #{n} is {type_name(entry)}, not an object")
+                continue
+            bad = [k for k, t in SOURCE_CORE_KEYS.items()
+                   if type_name(entry.get(k)) != t or (t == "string" and not entry[k].strip())]
+            if bad:
+                fails.append(f"`sources` entry #{n} lacks core field(s) {', '.join(bad)} "
+                             f"(required: {', '.join(SOURCE_CORE_KEYS)})")
     if d.get("itemCount") != len(cat.items):
         fails.append(f"itemCount {d.get('itemCount')!r} != {len(cat.items)} items")
     if not cat.items:
@@ -483,8 +507,11 @@ def write_report(path: Path, result: dict, manifest_written: bool, generated_at:
              f"at most {result['maxAttempts']} attempts per hand.",
              "- Rule definitions: allowEqual false → a ≠ b; minGapAbs → |a − b| ≥ minGapAbs; "
              "minGapPct → |a − b| / min(|a|, |b|) × 100 ≥ minGapPct (a ≠ b when min(|a|, |b|) = 0).",
-             "- Schema: `value` type is \"number\" (int and float alike); `drawRules` gap keys "
-             "(minGapAbs / minGapPct) are checked by the rules check, not as schema drift.",
+             "- Schema: top-level keys and item keys must match exactly; `value` type is \"number\" (int "
+             "and float alike); `drawRules` gap keys (minGapAbs / minGapPct) are checked by the rules check, "
+             "not as schema drift; `sources` entries must carry the core fields "
+             f"({', '.join(SOURCE_CORE_KEYS)}) and may carry the optional tracking fields "
+             f"({', '.join(SOURCE_OPTIONAL_KEYS)}); any other `sources` field difference is drift.",
              f"- Manifest: {'data/manifest.json written' if manifest_written else 'NOT written (FAIL or schema difference)'}.",
              "", "## Summary", "",
              "| id | items | normalSort | drawRules | min → max | draw 1000/1000 | warns | status |",
@@ -518,6 +545,12 @@ def write_report(path: Path, result: dict, manifest_written: bool, generated_at:
     lines += [f"- DIFFERENCE: {md(x)}" for x in result["drift"]] or [
         f"- PASS — all {len(rows)} files share one schema (top-level keys and types, `directions`, "
         "`sources` entries, item keys and types)."]
+    optional = sorted(r["cat"].stem for r in rows if isinstance(r["cat"].data, dict)
+                      and any(isinstance(e, dict) and set(e) & set(SOURCE_OPTIONAL_KEYS)
+                              for e in r["cat"].data.get("sources") or []))
+    if optional:
+        lines.append(f"- INFO — optional `sources` tracking fields ({', '.join(SOURCE_OPTIONAL_KEYS)}) in "
+                     f"{len(optional)} file(s), accepted: {', '.join(optional)}")
     lines += ["", "## FAIL", ""]
     fails = [f"- {md(r['cat'].stem)}: {md(f)}" for r in rows for f in r["fails"]]
     lines += fails or [f"- None — 0 broken records, valid headers, every category draws {hands}/{hands} hands."]
