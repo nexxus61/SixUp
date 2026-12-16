@@ -32,6 +32,10 @@ Rules (docs/data-pipeline-standards.md):
   * Box office: only US dollar values (Q4917) without a P3005 qualifier or with a
     worldwide one (world / Earth / worldwide); country-level grosses are never used as
     worldwide; preferred rank first; values more than 10 % apart are excluded.
+  * Olympic Games are not P31 instances of Q159821 / Q82414: stage 1 is four small flat
+    queries (P3450, P179, inverse P527, P361) with VALUES ?series { Summer Winter },
+    merged by QID; only main Games labels ("1992 Summer Olympics") are kept, sub-pages,
+    bids, Paralympics and Youth Games are dropped; Summer / Winter comes from the series.
   * Olympic Games: the card label is the host city only; cancelled Games (1916, 1940,
     1944) and Games after 2024 are excluded, and every city that appears for more than
     one Games in the data (Paris, Tokyo, Cortina d'Ampezzo ...) is removed completely.
@@ -63,7 +67,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SCRIPT_VERSION = "1.0.0"
+SCRIPT_VERSION = "1.1.0"
 GROUP = "group5a"
 GENERATOR = f"scripts/fetch_group5a_economy_tech.py v{SCRIPT_VERSION}"
 
@@ -119,6 +123,8 @@ SHORT_FILM = "Q24862"
 WORLDWIDE_PLACES = {"Q16502": "world", "Q2": "Earth", "Q13780930": "worldwide"}
 SUMMER_GAMES, WINTER_GAMES = "Q159821", "Q82414"
 CANCELLED_GAMES = (1916, 1940, 1944)
+MAIN_GAMES_RE = re.compile(r"^\d{4}\s+(Summer|Winter)\s+Olympics$")
+GAMES_NOISE_RE = re.compile(r"\bat the\b|medal|\bbid|opening|closing|paralympic|youth|torch", re.IGNORECASE)
 
 CATEGORIES = {
     "countries-gdp": {
@@ -160,9 +166,10 @@ CATEGORIES = {
         # Q193424 and video hosting service (as specified); Q42253 is not used.
         "classes": ("Q35127", "Q3220391", "Q4182287", "Q6368", "Q620615", "Q193424", "Q1268865"),
         "subclassParents": ("Q35127", "Q620615"),
-        "subclassAllow": r"stream|messag|video|music|social|search engine|e-?commerce|online shop|marketplace|chat",
+        "subclassAllow": (r"stream|messag|video|music|social|search engine|e-?commerce|online shop|marketplace|"
+                          r"chat|encyclopedia|wiki|web application|online service|code|software"),
         "subclassDeny": r"news|government|universit|porn|adult|game|fictional|defunct|former",
-        "indexFloor": 45, "minSitelinks": 45, "rivalMin": 45, "detailLimit": 220,
+        "indexFloor": 35, "minSitelinks": 35, "rivalMin": 35, "detailLimit": 220,
         "prop": "P571", "conflict": 2,
         "count": (85, 120), "target": 110, "range": (1990, 2023), "format": "year",
         "unit": "year", "drawRules": {"allowEqual": False, "minGapAbs": 1},
@@ -175,7 +182,10 @@ CATEGORIES = {
         "classes": (SUMMER_GAMES, WINTER_GAMES),
         "indexFloor": 25, "minSitelinks": 25, "rivalMin": None, "detailLimit": 120,
         "prop": "P580",
-        "count": (30, 45), "target": 45, "range": (1896, 2024), "format": "year",
+        # Stage 1: the Games are linked to the series, not P31 instances of it.
+        "seriesLinks": (("p3450", "?item wdt:P3450 ?series ."), ("p179", "?item wdt:P179 ?series ."),
+                        ("p527", "?series wdt:P527 ?item ."), ("p361", "?item wdt:P361 ?series .")),
+        "count": (24, 45), "target": 45, "range": (1896, 2024), "format": "year",
         "unit": "year", "drawRules": {"allowEqual": False, "minGapAbs": 2},
         "directions": {"asc": "Oldest → Newest", "desc": "Newest → Oldest"},
     },
@@ -942,6 +952,51 @@ SELECT ?item ?sl ?label WHERE {{
 }}"""
 
 
+def series_query(spec: dict, tag: str, link: str) -> str:
+    """Olympics stage 1: one relation to the Summer / Winter series (no UNION)."""
+    return f"""# group5a:{spec['marker']}-index-{tag}
+SELECT ?item ?series ?sl ?label WHERE {{
+  VALUES ?series {{ {" ".join(f"wd:{q}" for q in spec["classes"])} }}
+  {link}
+  ?item {SITELINKS_TOKEN} ?sl .
+  FILTER(?sl >= {spec['indexFloor']})
+  ?item rdfs:label ?label .
+  FILTER(LANG(?label) IN ("en", "mul"))
+}}"""
+
+
+def main_games(label: str) -> bool:
+    """"1992 Summer Olympics" yes; "Swimming at the 2024 Summer Olympics", "2020 Summer
+    Paralympics", "2010 Summer Youth Olympics", "Bids for the 2024 Summer Olympics" no."""
+    if MAIN_GAMES_RE.match(label.strip()):
+        return True
+    return bool(re.search(r"(Summer|Winter) Olympics", label)) and not GAMES_NOISE_RE.search(label)
+
+
+def series_index(store: RawStore, spec: dict) -> tuple[list[dict], dict[str, set], list[str]]:
+    """Four flat relation queries merged by QID. One empty answer is fine; all four empty
+    is a DataError."""
+    rows_all, series, notes = [], {}, []
+    for tag, link in spec["seriesLinks"]:
+        try:
+            rows = run_sparql_sitelinks(store, f"qlever-{spec['marker']}-index-{tag}",
+                                        f"qlever-{spec['marker']}-index-{tag}.json",
+                                        f"QLever Wikidata SPARQL: {spec['noun']} index via {tag.upper()}",
+                                        series_query(spec, tag, link))
+        except DataError:
+            rows = []
+        notes.append(f"{tag.upper()}: {len(rows)} rows")
+        for row in rows:
+            qid, ser = qid_of(bval(row, "item")), qid_of(bval(row, "series"))
+            if qid and ser:
+                series.setdefault(qid, set()).add(ser)
+        rows_all.extend(rows)
+    if not rows_all:
+        raise DataError(f"QLever Wikidata SPARQL: {spec['noun']} index: all four relation queries "
+                        f"(P3450, P179, P527, P361) returned 0 rows")
+    return rows_all, series, notes
+
+
 def subclass_query(marker: str, parent: str) -> str:
     """Stage 0: direct subclasses of one class with their English label (no VALUES, no UNION)."""
     return f"""# group5a:{marker}-subclasses
@@ -1063,9 +1118,13 @@ def stage1(store: RawStore, cid: str) -> dict:
     stage0 = discover_classes(store, spec)
     print(f"Fetching the {noun} index (QID, sitelinks, label; {len(stage0['classes'])} classes) "
           f"from QLever...", flush=True)
-    rows = run_sparql_sitelinks(store, f"qlever-{marker}-index", f"qlever-{marker}-index.json",
-                                f"QLever Wikidata SPARQL: {noun} index (QID, sitelinks, label)",
-                                index_query(spec, stage0["classes"]))
+    series, series_notes = {}, []
+    if spec.get("seriesLinks"):
+        rows, series, series_notes = series_index(store, spec)
+    else:
+        rows = run_sparql_sitelinks(store, f"qlever-{marker}-index", f"qlever-{marker}-index.json",
+                                    f"QLever Wikidata SPARQL: {noun} index (QID, sitelinks, label)",
+                                    index_query(spec, stage0["classes"]))
     items = collect_index(rows)
     rivals = (rival_names(list(items.values()), spec["rivalMin"], RIVAL_RATIO)
               if spec["rivalMin"] is not None else {})
@@ -1079,6 +1138,10 @@ def stage1(store: RawStore, cid: str) -> dict:
         if problem:
             add_exclusion(exclusions, problem, it["label"])
             continue
+        if spec.get("seriesLinks") and not main_games(it["label"]):
+            add_exclusion(exclusions, "Not a main Games item (sub-page, results, bid, Paralympics or Youth Games)",
+                          it["label"])
+            continue
         if it["qid"] in rivals:
             add_exclusion(exclusions, f"Same name as another {noun} with ≥ {RIVAL_RATIO:.0%} of its "
                           f"sitelinks (ambiguous; both excluded)", f"{it['label']} {it['qid']}")
@@ -1087,7 +1150,8 @@ def stage1(store: RawStore, cid: str) -> dict:
         if len(candidates) == spec["detailLimit"]:
             break
     return {"spec": spec, "stage0": stage0, "rows": rows, "items": items, "ranked": ranked,
-            "candidates": candidates, "exclusions": exclusions, "stage2": Stage2(store, marker, noun)}
+            "candidates": candidates, "exclusions": exclusions, "stage2": Stage2(store, marker, noun),
+            "series": series, "seriesNotes": series_notes}
 
 
 def finish(s1: dict, chosen: list[dict], measured_qids: list[str], p31: dict, counter: dict,
@@ -1221,7 +1285,6 @@ def build_olympics(store: RawStore, cid: str, iso_to_name: dict[str, str]) -> di
     print(f"Fetching dates and host cities for {len(qids)} Olympic Games...", flush=True)
     starts = collect_years(stage2.run("p580", lambda v: year_query(marker, "P580", v), qids))
     points = collect_years(stage2.run("p585", lambda v: year_query(marker, "P585", v), qids))
-    p31 = collect_labels(stage2.run("p31", lambda v: label_query(marker, "P31", v), qids))
     places = collect_labels(stage2.run("p276", lambda v: label_query(marker, "P276", v), qids))
     games_country = collect_labels(stage2.run("p17", lambda v: country_query(marker, "p17", "wdt:P17", v), qids))
     city_country = collect_labels(stage2.run("p276-p17", lambda v: country_query(marker, "p276-p17",
@@ -1231,7 +1294,7 @@ def build_olympics(store: RawStore, cid: str, iso_to_name: dict[str, str]) -> di
         prop, stmts = ("P580", starts[c["qid"]]) if starts.get(c["qid"]) else ("P585", points.get(c["qid"], {}))
         year, problem = choose_year(stmts, 1, True)
         cities = [(iri, rec["label"]) for iri, rec in sorted(places.get(c["qid"], {}).items())]
-        classes = {qid_of(v) for v in p31.get(c["qid"], {})}
+        classes = s1["series"].get(c["qid"], set())          # Summer / Winter from the series link
         games.append({**c, "year": year, "problem": problem, "prop": prop, "cities": cities, "classes": classes})
     # A city that appears for more than one Games anywhere in the data (also cancelled or
     # future Games) is ambiguous: every copy goes.
@@ -1271,7 +1334,7 @@ def build_olympics(store: RawStore, cid: str, iso_to_name: dict[str, str]) -> di
             continue
         summer, winter = SUMMER_GAMES in g["classes"], WINTER_GAMES in g["classes"]
         if summer == winter:
-            add_exclusion(ex, "Not clearly Summer or Winter Games (P31)", entry)
+            add_exclusion(ex, "Not clearly Summer or Winter Games (series link)", entry)
             continue
         if PAREN_RE.search(city) or YEAR_IN_NAME_RE.search(city) or "olympi" in city.casefold():
             add_exclusion(ex, "City label with parentheses, a year or the Games name", entry)
@@ -1286,7 +1349,8 @@ def build_olympics(store: RawStore, cid: str, iso_to_name: dict[str, str]) -> di
                        "sub": f"{'Summer' if summer else 'Winter'} Olympics · {place}"})
         if len(chosen) == spec["target"]:
             break
-    return finish(s1, chosen, measured, p31, counter, [])
+    return finish(s1, chosen, measured, {}, counter,
+                  ["Stage 1 relation queries (merged by QID): " + "; ".join(s1["seriesNotes"])])
 
 
 # --------------------------------------------------------------------------
@@ -1649,14 +1713,16 @@ SOURCE_NOTES = {
     "websites-apps-launch": (
         "Launch year — Wikidata P571 (inception; else P577 publication date), exact year, values within 2 "
         "years, via QLever. Websites, social networks, search engines, browsers, mobile apps, video hosting "
-        "and stage-0 streaming / messaging / e-commerce subclasses with ≥ 45 sitelinks, launched {lo}–{hi}; "
+        "and stage-0 subclasses (streaming, messaging, e-commerce, encyclopedia, wiki, software ...) with "
+        "≥ 35 sitelinks, launched {lo}–{hi}; "
         "closed services (P576), news sites and TV channels, government sites, universities, video games, "
         "adult sites, names with a year or parentheses and same-named rivals excluded. Platform type from "
         "P31. Retrieved {day}."),
     "olympic-host-cities": (
         "Year of the Games — Wikidata P580 (else P585), exact year, via QLever; host city P276 (the card "
         "shows the city only) and its country (P276/P17, else P17 of the Games; REST Countries short "
-        "names). Summer and Winter Olympic Games (P31 Q159821 / Q82414) with ≥ 25 sitelinks, {lo}–{hi}; "
+        "names). Summer and Winter Olympic Games (linked to Q159821 / Q82414 by P3450, P179, P527 or "
+        "P361; main Games items only) with ≥ 25 sitelinks, {lo}–{hi}; "
         "cancelled Games (1916, 1940, 1944), future Games, Games with several host places and every city "
         "that hosted more than one Games excluded. Retrieved {day}."),
 }
