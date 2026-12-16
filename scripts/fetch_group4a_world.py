@@ -28,7 +28,12 @@ Rules (docs/data-pipeline-standards.md):
     re-founding years; without them every exact value must agree within 2 years.
   * Clubs and people: a low statement count (wikibase:statements) marks sitelinks
     inflated by bot-made articles; an empty answer skips the filter safely.
-  * Missing key items are traced (QID, P31, reason) in the report.
+  * Clubs: a preferred P571 more than 20 years after an earlier exact year is a
+    re-founding (Torino FC 1906 / 2005): excluded as a conflict.
+  * Company, university and club countries: present-day ISO countries first; a
+    historical state is mapped only when no present-day country is given.
+  * Missing key items are traced (QID, P31, reason) in the report; "info" checks are
+    traced but never raise a warning.
     No global rdfs:label search. Failed requests list every attempt (timeout vs. 429).
   * Country names: REST Countries short common names (USA, UK, ...), mapped by ISO alpha-3.
   * The pool keeps small gaps and equal values; `drawRules` tell the game engine.
@@ -58,7 +63,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SCRIPT_VERSION = "1.1.0"
+SCRIPT_VERSION = "1.2.0"
 GROUP = "group4a"
 GENERATOR = f"scripts/fetch_group4a_world.py v{SCRIPT_VERSION}"
 
@@ -141,7 +146,7 @@ CATEGORIES = {
         "classes": ("Q476028", "Q15944511", "Q103229495"),
         "yearProp": "P571", "range": (1850, 2020), "minSitelinks": 40,
         "count": (100, 130), "target": 120, "conflict": 2, "dissolved": True, "preferRank": True,
-        "detailLimit": DETAIL_LIMIT, "minStatements": 55,
+        "detailLimit": DETAIL_LIMIT, "minStatements": 55, "refoundGap": 20,
         "countryProp": "P17", "labelProps": ("P31",),
     },
     "famous-people-born": {
@@ -195,9 +200,13 @@ CLASS_DENY = {
          r"non-?profit|non-governmental|charit|\bfoundation\b|international organi|intergovernmental|"
          r"religious|church|museum|hospital|trade union"),
         ("Defunct or former company (P31)", r"defunct|former\b|dissolved|bankrupt"),
-        ("Website or online database, not a company (P31)", r"online database|\bwebsite\b|web portal",
-         r"technology company|internet company|software company|tech company|e-commerce company|"
-         r"video game (company|developer|publisher)"),
+        # Always out, whatever company class it also carries (IMDb).
+        ("Online database, directory or wiki, not a company (P31)",
+         r"online database|film database|web directory|\bwiki\b"),
+        # A website label alone does not remove a real company (eBay, Alibaba Group).
+        ("Website, not a company (P31)", r"\bwebsite\b|web portal",
+         r"public company|multinational corporation|technology company|internet company|"
+         r"software company|tech company|e-commerce company|video game (company|developer|publisher)"),
     ),
     "universities-founded": (
         ("Faculty, department or school of a university (P31)",
@@ -225,11 +234,11 @@ CLASS_DENY = {
 
 # -- Companies: short sector from P452 (first rule that any industry label matches) --------
 SECTOR_RULES = (
+    (r"software|internet|information technology|computer|computing|semiconductor|electronics|"
+     r"technology|e-commerce|online|social media|search engine|cloud", "Tech"),     # Microsoft
     (r"conglomerate", "Conglomerate"),
     (r"consumer goods|fast-moving consumer|household (goods|products)", "Consumer goods"),
     (r"\bindustrial\b|heavy industry|machinery|electrical equipment|automation", "Industrial"),
-    (r"software|internet|information technology|computer|semiconductor|electronics|technology|"
-     r"e-commerce|online|social media|search engine|cloud", "Tech"),
     (r"video game", "Video games"),
     (r"automotive|automobile|motor vehicle|car manufactur|\bvehicle", "Automotive"),
     (r"aerospace|aircraft|defen[cs]e industry|arms industry", "Aerospace"),
@@ -272,38 +281,51 @@ OCCUPATION_RULES = (
     (r"athlete|sprinter|runner", "Athlete"),
     (r"astronaut|cosmonaut", "Astronaut"),
     (r"explorer|navigator", "Explorer"),
-    (r"computer scientist", "Computer scientist"),        # before every secondary label
+    # Natural science and computing always before philosopher (Einstein, Newton, Copernicus).
+    (r"computer scientist", "Computer scientist"),
     (r"cryptographer", "Cryptographer"),
-    (r"^(political |moral )?philosopher$", "Philosopher"),  # before physicist and playwright
-    (r"composer", "Composer"),
-    (r"physicist", "Physicist"),                           # Newton: physicist, not astronomer
+    (r"physicist", "Physicist"),
     (r"astronomer", "Astronomer"),                         # before painter (Copernicus)
-    (r"painter", "Painter"),
-    (r"sculptor", "Sculptor"),
-    (r"playwright|dramatist", "Playwright"),
-    (r"\bpoet\b", "Poet"),
-    (r"novelist", "Novelist"),
-    (r"chemist", "Chemist"),
     (r"mathematician", "Mathematician"),
+    (r"chemist", "Chemist"),
     (r"biologist|naturalist|botanist|zoologist|geneticist", "Biologist"),
     (r"psychoanalyst", "Psychoanalyst"),
     (r"psychologist|psychiatrist|neurologist", "Psychologist"),
     (r"physician", "Physician"),
+    (r"economist", "Economist"),
+    (r"^(political |moral )?philosopher$", "Philosopher"),  # before playwright (Machiavelli)
+    (r"singer", "Singer"),                                  # before composer (Taylor Swift)
+    (r"rapper", "Rapper"),
+    (r"composer", "Composer"),
+    (r"novelist", "Writer"),                                # before poet and painter (Victor Hugo)
+    (r"painter", "Painter"),
+    (r"sculptor", "Sculptor"),
+    (r"playwright|dramatist", "Playwright"),                # Shakespeare: no novelist label
+    (r"writer|author|essayist", "Writer"),                  # before poet (Franz Kafka)
+    (r"\bpoet\b", "Poet"),
     (r"inventor", "Inventor"),
     (r"engineer", "Engineer"),
-    (r"economist", "Economist"),
     (r"philosopher", "Philosopher"),                       # "philosopher of science" etc. come late
     (r"architect", "Architect"),
     (r"film director|filmmaker", "Film director"),
     (r"\bactor\b|\bactress\b", "Actor"),
-    (r"rapper", "Rapper"),
-    (r"singer", "Singer"),
     (r"musician|guitarist|pianist|violinist", "Musician"),
     (r"dancer|choreographer", "Dancer"),
     (r"entrepreneur|businessperson|business magnate|industrialist|business executive", "Entrepreneur"),
     (r"historian", "Historian"),
-    (r"writer|author|essayist", "Writer"),
 )
+# Main identity is philosophy although P106 also lists physics or mathematics. Applied only
+# when the item's P106 really contains "philosopher"; documented, not inferred.
+PHILOSOPHER_FIRST_QIDS = {
+    "Q9312": "Immanuel Kant", "Q9358": "Friedrich Nietzsche", "Q9191": "René Descartes",
+    "Q1399": "Niccolò Machiavelli", "Q9047": "Gottfried Wilhelm Leibniz",
+}
+# Documented exceptions, decided before any stage-2 query (like Group 2's Q9188).
+DOCUMENTED_EXCLUSIONS = {
+    "famous-people-born": {
+        "Q4617": "Famous Wikipedia cross-wiki translation anomaly (artificially inflated sitelinks)",
+    },
+}
 # "Polymath": visual art AND engineering AND at least three fields (Leonardo da Vinci),
 # so an astronomer who also painted (Copernicus) stays an astronomer.
 OCCUPATION_FIELDS = (
@@ -364,37 +386,54 @@ HISTORICAL_COUNTRY_ISO = {
     "crown of castile": "ESP", "kingdom of castile": "ESP", "spanish empire": "ESP",
     "dutch republic": "NLD", "kingdom of hungary": "HUN", "kingdom of bohemia": "CZE",
     "swedish empire": "SWE", "kingdom of portugal": "PRT", "denmark-norway": "DNK",
+    "czechoslovakia": "CZE",
 }
 
-# (name, QID for the missing-item trace or None). Names are matched to labels loosely.
+# (name, QID or None, level). "key": a missing item is a warning; "info": traced only
+# (Wikidata structure keeps some famous items out on purpose). Matched by QID first,
+# then by name.
 REPORT_CHECKS = {
-    "companies-founded": (("Apple", "Q312"), ("Microsoft", "Q2283"), ("Nintendo", "Q8093"),
-                          ("Toyota", "Q53268"), ("Coca-Cola", "Q3295867"), ("IKEA", "Q54078"),
-                          ("LEGO", "Q1063455"), ("Sony", "Q41187"), ("Samsung", "Q20718"),
-                          ("Nike", "Q483915"), ("Procter & Gamble", "Q212405"), ("Siemens", "Q81230")),
-    "universities-founded": (("University of Oxford", "Q34433"), ("University of Bologna", "Q131262"),
-                             ("Harvard University", "Q13371"),
-                             ("Massachusetts Institute of Technology", "Q49108"),
-                             ("Stanford University", "Q41506"), ("University of Tokyo", "Q7842"),
-                             ("Sorbonne University", None), ("Johns Hopkins University", "Q193727"),
-                             ("University of Amsterdam", "Q214341"), ("Northwestern University", "Q309350")),
-    "football-clubs-founded": (("Real Madrid", "Q8682"), ("FC Barcelona", "Q7156"),
-                               ("Manchester United", "Q18656"), ("Liverpool", "Q1130849"),
-                               ("Bayern Munich", "Q15789"), ("AC Milan", "Q1543"), ("Juventus", "Q1422"),
-                               ("Galatasaray", None), ("Boca Juniors", "Q170703"), ("FC Schalke 04", "Q32494"),
-                               ("Napoli", "Q2641"), ("Sevilla", None)),
-    "famous-people-born": (("Leonardo da Vinci", "Q762"), ("Albert Einstein", "Q937"), ("Isaac Newton", "Q935"),
-                           ("William Shakespeare", "Q692"), ("Marie Curie", "Q7186"),
-                           ("Wolfgang Amadeus Mozart", "Q254"), ("Nikola Tesla", "Q9036"),
-                           ("Lionel Messi", "Q615"), ("Immanuel Kant", "Q9312"), ("Nicolaus Copernicus", "Q619"),
-                           ("Alan Turing", "Q7251"), ("Victor Hugo", "Q535"), ("Yuri Gagarin", "Q7327"),
-                           ("Niccolò Machiavelli", "Q1399")),
+    "companies-founded": (("Apple", "Q312", "key"), ("Microsoft", "Q2283", "key"), ("Toyota", "Q53268", "key"),
+                          ("Coca-Cola", "Q3295867", "key"), ("Sony", "Q41187", "key"), ("Nike", "Q483915", "key"),
+                          ("Procter & Gamble", "Q212405", "key"), ("Siemens", "Q81230", "key"),
+                          ("Ford Motor Company", "Q44294", "key"), ("Visa Inc.", "Q328840", "key"),
+                          ("Alphabet Inc.", "Q20800404", "key"), ("eBay", "Q58024", "key"),
+                          ("Nintendo", "Q8093", "info"), ("IKEA", "Q54078", "info"),
+                          ("LEGO", "Q1063455", "info"), ("Samsung", "Q20718", "info")),
+    "universities-founded": (("University of Oxford", "Q34433", "key"), ("University of Bologna", "Q131262", "key"),
+                             ("Harvard University", "Q13371", "key"),
+                             ("Massachusetts Institute of Technology", "Q49108", "key"),
+                             ("Stanford University", "Q41506", "key"), ("University of Cambridge", "Q35794", "key"),
+                             ("University of Vienna", "Q165980", "key"),
+                             ("Johns Hopkins University", "Q193727", "key"),
+                             ("University of Amsterdam", "Q214341", "key"),
+                             ("Northwestern University", "Q309350", "key"),
+                             ("University of Tokyo", "Q7842", "info"), ("Sorbonne University", None, "info")),
+    "football-clubs-founded": (("Real Madrid Club de Fútbol", "Q8682", "key"), ("FC Barcelona", "Q7156", "key"),
+                               ("Manchester United", "Q18656", "key"), ("Liverpool", "Q1130849", "key"),
+                               ("Bayern Munich", "Q15789", "key"), ("AC Milan", "Q1543", "key"),
+                               ("Juventus", "Q1422", "key"), ("Galatasaray", None, "key"),
+                               ("FC Schalke 04", "Q32494", "key"), ("Valencia CF", "Q10333", "key"),
+                               ("Hamburger SV", None, "key"),
+                               ("Boca Juniors", "Q170703", "info"), ("Napoli", "Q2641", "info"),
+                               ("Sevilla", None, "info")),
+    "famous-people-born": (("Leonardo da Vinci", "Q762", "key"), ("Albert Einstein", "Q937", "key"),
+                           ("Isaac Newton", "Q935", "key"), ("William Shakespeare", "Q692", "key"),
+                           ("Marie Curie", "Q7186", "key"), ("Wolfgang Amadeus Mozart", "Q254", "key"),
+                           ("Nikola Tesla", "Q9036", "key"), ("Lionel Messi", "Q615", "key"),
+                           ("Immanuel Kant", "Q9312", "key"), ("Nicolaus Copernicus", "Q619", "key"),
+                           ("Alan Turing", "Q7251", "key"), ("Victor Hugo", "Q535", "key"),
+                           ("Yuri Gagarin", "Q7327", "key"), ("Niccolò Machiavelli", "Q1399", "key"),
+                           ("Taylor Swift", "Q26876", "info"), ("Franz Kafka", "Q905", "info"),
+                           ("Friedrich Nietzsche", "Q9358", "info"), ("René Descartes", "Q9191", "info"),
+                           ("Gottfried Wilhelm Leibniz", "Q9047", "info")),
 }
 REPORT_ABSENT_CHECKS = {
     "companies-founded": ("Lehman Brothers", "Enron", "Pan Am", "The New York Times", "BBC", "IMDb"),
     "universities-founded": ("University of Paris", "Harvard Medical School"),
     "football-clubs-founded": ("TSV 1860 Munich", "TSG 1899 Hoffenheim", "Brazil national football team",
-                               "FC Barcelona Femení", "DFK Dainava", "FK Panevėžys", "FC Džiugas", "FK Riteriai"),
+                               "FC Barcelona Femení", "DFK Dainava", "FK Panevėžys", "FC Džiugas", "FK Riteriai",
+                               "Torino FC"),
     "famous-people-born": ("Adolf Hitler", "Joseph Stalin", "Napoleon", "Jesus", "Muhammad",
                            "Elizabeth II", "Sherlock Holmes", "Corbin Bleu"),
 }
@@ -874,14 +913,19 @@ def collect_years(rows: list[dict]) -> dict[str, dict[str, tuple[int, bool]]]:
 
 
 def choose_year(statements: dict[str, tuple[int, bool]], tolerance: int,
-                prefer_rank: bool = False) -> tuple[int | None, str | None]:
+                prefer_rank: bool = False, refound_gap: int | None = None) -> tuple[int | None, str | None]:
     """Earliest exact year. With prefer_rank, preferred-rank years that agree within
-    `tolerance` win and normal-rank re-founding years are ignored (Nintendo 1889);
-    otherwise every value must agree within `tolerance`."""
+    `tolerance` win and normal-rank re-founding years are ignored (Nintendo 1889) —
+    unless the preferred year is more than `refound_gap` years after another exact
+    year (Torino FC 1906 / 2005): then it is a conflict ("refounded ..."). Without
+    preferred years every value must agree within `tolerance`."""
     if not statements:
         return None, "none"
     preferred = sorted({y for y, p in statements.values() if p})
     if prefer_rank and preferred and preferred[-1] - preferred[0] <= tolerance:
+        earlier = sorted({y for y, p in statements.values() if not p and y < preferred[0] - (refound_gap or 0)})
+        if refound_gap is not None and earlier:
+            return None, "refounded " + " / ".join(str(y) for y in earlier + preferred)
         return preferred[0], None
     years = sorted({y for y, _ in statements.values()})
     if years[-1] - years[0] > tolerance:
@@ -926,11 +970,14 @@ def country_names(found: dict[str, dict[str, dict]], qid: str,
 
 
 def place_of(countries: list[tuple]) -> str:
-    """One country; two short ones at most ("USA / UK"); ISO-mapped names before labels."""
+    """One country; two short ones at most ("USA / UK"). Present-day ISO countries first;
+    a historical state counts only when no present-day country is given (Baku State
+    University: Azerbaijan, not "Azerbaijan / Russia")."""
     if not countries:
         return ""
-    mapped = sorted({c[0] for c in countries if c[1]})
-    names = mapped or sorted({c[0] for c in countries})
+    modern = sorted({c[0] for c in countries if c[1] and not (len(c) > 2 and c[2])})
+    historical = sorted({c[0] for c in countries if c[1] and len(c) > 2 and c[2]})
+    names = modern or historical or sorted({c[0] for c in countries})
     if len(names) == 1:
         return names[0]
     ordered = [c for c in SHORT_COUNTRY_ORDER if c in names] + [n for n in names if n not in SHORT_COUNTRY_ORDER]
@@ -978,8 +1025,10 @@ def sector_of(industries: list[str]) -> str:
     return ""
 
 
-def occupation_of(occupations: list[str]) -> str:
+def occupation_of(occupations: list[str], qid: str | None = None) -> str:
     texts = [o.casefold() for o in occupations]
+    if qid in PHILOSOPHER_FIRST_QIDS and any(re.search(r"^(political |moral )?philosopher$", t) for t in texts):
+        return "Philosopher"
     fields = {name for name, pattern in OCCUPATION_FIELDS if any(re.search(pattern, t) for t in texts)}
     if {"art", "engineering"} <= fields and len(fields) >= 3:
         return "Polymath"
@@ -1039,6 +1088,10 @@ def build_category(store: RawStore, cid: str, iso_to_name: dict[str, str]) -> di
     candidates = []
     for it in ranked:
         problem = stage1_problem(cid, it["label"])
+        documented = DOCUMENTED_EXCLUSIONS.get(cid, {}).get(it["qid"])
+        if documented:
+            add_exclusion(exclusions, f"Documented exception: {documented}", f"{it['label']} {it['qid']}")
+            continue
         if problem:
             add_exclusion(exclusions, problem, it["label"])
             continue
@@ -1056,9 +1109,13 @@ def build_category(store: RawStore, cid: str, iso_to_name: dict[str, str]) -> di
     lo, hi = spec["range"]
     dated = []
     for c in candidates:
-        year, problem = choose_year(years.get(c["qid"], {}), spec["conflict"], spec["preferRank"])
+        year, problem = choose_year(years.get(c["qid"], {}), spec["conflict"], spec["preferRank"],
+                                    spec.get("refoundGap"))
         if problem == "none":
             add_exclusion(exclusions, f"No exact year ({prop}, time precision ≥ 9)", c["label"])
+        elif problem.startswith("refounded ") if problem else False:
+            add_exclusion(exclusions, f"Preferred {prop} more than {spec['refoundGap']} years after an earlier "
+                          f"exact year (re-founded; conflict)", f"{c['label']} {problem[10:]}")
         elif problem:
             add_exclusion(exclusions, f"{prop} values differ by more than {spec['conflict']} "
                           f"year{'s' if spec['conflict'] > 1 else ''}", f"{c['label']} {problem}")
@@ -1117,7 +1174,7 @@ def build_category(store: RawStore, cid: str, iso_to_name: dict[str, str]) -> di
                 continue
             place = person_place(country_names(countries, qid, iso_to_name, counter),
                                  country_names(births, qid, iso_to_name, counter))
-            sub = " · ".join(x for x in (occupation_of(occupations), place) if x)
+            sub = " · ".join(x for x in (occupation_of(occupations, qid), place) if x)
         elif cid == "companies-founded":
             sub = " · ".join(x for x in (sector_of(label_list(labels["P452"], qid)), place) if x)
             if not sub:
@@ -1270,7 +1327,12 @@ def check_key(name: str) -> str:
     return " ".join(w for w in words if w not in CHECK_STOPWORDS)
 
 
-def find_label(items: list[dict], name: str) -> dict | None:
+def find_label(items: list[dict], name: str, qid: str | None = None) -> dict | None:
+    """By QID first (Real Madrid Club de Fútbol = Q8682), then by loosely matched name."""
+    if qid:
+        hit = next((it for it in items if it["id"] == qid), None)
+        if hit:
+            return hit
     key = check_key(name)
     return next((it for it in items if check_key(it["label"]) == key), None)
 
@@ -1367,13 +1429,13 @@ def category_section(cat: dict, info: dict, rng: random.Random) -> list[str]:
              f"desc: {cat['directions']['desc']})"]
     lines += [f"- {n}" for n in info.get("notes", [])] + [""]
     lines += ["**Key item check**", "", "| check | result | item |", "|---|---|---|"]
-    for name, found, why in info["checks"]:
+    for name, found, why, level in info["checks"]:
         if found:
             lines.append(f"| {md(name)} | PASS | {md(found['label'])} — {md(found['sub'])} — "
                          f"{md(found['display'])} |")
         else:
-            lines.append(f"| {md(name)} | FAIL | not in pool" + (f": {md(why)}" if why else
-                         " (not in the stage-1 index or below the cut)") + " |")
+            lines.append(f"| {md(name)} | {'FAIL' if level == 'key' else 'INFO'} | not in pool"
+                         + (f": {md(why)}" if why else " (not in the stage-1 index or below the cut)") + " |")
     if info.get("trace"):
         lines += ["", "**Missing key item trace**", "", "| check | QID | label | P31 | reason |",
                   "|---|---|---|---|---|"]
@@ -1475,7 +1537,8 @@ SOURCE_NOTES = {
         "(P31 Q476028 / Q15944511 / Q103229495) with ≥ {min} sitelinks and ≥ 55 Wikidata statements "
         "(bot-inflated sitelinks), founded {lo}–{hi}; national teams, women's, youth and reserve "
         "teams, dissolved clubs (P576), names with a four-digit year or parentheses and same-named "
-        "rivals excluded. Retrieved {day}."),
+        "rivals excluded; a preferred founding year more than 20 years after an earlier one "
+        "(re-founded club) counts as a conflict. Retrieved {day}."),
     "famous-people-born": (
         "Birth year — Wikidata P569 (date of birth, exact year, all values within 1 year) via QLever; "
         "occupation P106 and country of citizenship P27 (historical states mapped to today's "
@@ -1484,7 +1547,7 @@ SOURCE_NOTES = {
         "whose occupations are in science, arts, literature, music, philosophy, sport, exploration, "
         "film, business or history; heads of state or government (P39), monarchs, dictators, "
         "revolutionaries, religious figures, mainly political or military figures, fictional or "
-        "legendary figures and same-named rivals excluded. Retrieved {day}."),
+        "legendary figures, same-named rivals and documented sitelink anomalies excluded. Retrieved {day}."),
 }
 
 
@@ -1500,16 +1563,16 @@ def build_all(store: RawStore, generated_at: str, warnings: list[str]) -> list[t
         sources = [dict(rec) for key, rec in store.records.items()
                    if key.startswith(f"qlever-{spec['marker']}-")] + store.pick("rest")
         cat = make_category(cid, note, sources, result["items"], generated_at)
-        found_by = {name: find_label(cat["items"], name) for name, _ in REPORT_CHECKS[cid]}
+        found_by = {name: find_label(cat["items"], name, qid) for name, qid, _ in REPORT_CHECKS[cid]}
         trace = trace_missing(store, cid, result,
-                              [(name, qid) for name, qid in REPORT_CHECKS[cid] if not found_by[name]])
+                              [(name, qid) for name, qid, _ in REPORT_CHECKS[cid] if not found_by[name]])
         reasons = {t["name"]: t["reason"] for t in trace}
         checks = []
-        for name, _ in REPORT_CHECKS[cid]:
+        for name, _, level in REPORT_CHECKS[cid]:
             found, why = found_by[name], reasons.get(name)
-            if not found:
+            if not found and level == "key":
                 warnings.append(f"{cid} check: '{name}' is not in the pool ({why})")
-            checks.append((name, found, why))
+            checks.append((name, found, why, level))
         absent = []
         for name in REPORT_ABSENT_CHECKS[cid]:
             found = find_label(cat["items"], name)
