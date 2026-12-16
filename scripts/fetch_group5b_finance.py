@@ -12,9 +12,12 @@ Rules (docs/data-pipeline-standards.md):
     en.wikipedia.org, www.wikidata.org and query.wikidata.org are never contacted.
   * Every request: 25 s limit, at most 2 retries. HTTP 429 asking for <= 35 s is waited
     out (N + 2 s, inside the retry budget); a longer requested wait fails fast.
-  * SEC fair access: every data.sec.gov request sends
-    "User-Agent: SixUpDataPipeline/1.0 (sixup-data@users.noreply.github.com)" and SEC
-    requests are at least 0.15 s apart (<= 10 per second).
+  * SEC fair access: every data.sec.gov request sends the plain declared
+    "User-Agent: SixUpProject contact@nexxus61.github.io" (it replaces urllib's default
+    "Python-urllib/x.y" header completely) and "Accept-Encoding: gzip, deflate"; gzip or
+    deflate answers are unpacked with the standard library. SEC requests are at least
+    0.15 s apart (<= 10 per second). The User-Agent actually sent is written to the report
+    and to every non-retryable HTTP error message (e.g. 403).
   * Revenue: SEC XBRL frames CY2025 and CY2024 for us-gaap:Revenues,
     RevenueFromContractWithCustomerIncludingAssessedTax, ...ExcludingAssessedTax and
     ifrs-full:Revenue (USD). A frame that answers HTTP 404 is logged and skipped; no frame
@@ -37,6 +40,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import gzip
 import hashlib
 import http.client
 import json
@@ -51,9 +55,10 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
 from pathlib import Path
 
-SCRIPT_VERSION = "1.0.0"
+SCRIPT_VERSION = "1.0.1"
 GROUP = "group5b"
 GENERATOR = f"scripts/fetch_group5b_finance.py v{SCRIPT_VERSION}"
 
@@ -91,7 +96,9 @@ SITELINKS_TOKEN = "%SITELINKS%"
 # SEC EDGAR (fair access)
 # --------------------------------------------------------------------------
 SEC_HOST = "data.sec.gov"
-SEC_USER_AGENT = "SixUpDataPipeline/1.0 (sixup-data@users.noreply.github.com)"
+SEC_USER_AGENT = "SixUpProject contact@nexxus61.github.io"   # SEC fair access: "Name email"
+SEC_ACCEPT_ENCODING = "gzip, deflate"
+SEC_SENT_USER_AGENTS: list[str] = []    # User-Agent values actually sent to data.sec.gov
 SEC_MIN_INTERVAL_S = 0.15                # <= 10 requests per second
 SEC_FRAME_URL = "https://data.sec.gov/api/xbrl/frames/{taxonomy}/{tag}/USD/{period}.json"
 SEC_PERIODS = ("CY2025", "CY2024")       # newest first
@@ -231,6 +238,39 @@ class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
 
 
 _OPENER = urllib.request.build_opener(_SafeRedirectHandler())
+_OPENER.addheaders = []                  # no default "Python-urllib/x.y" User-Agent at all
+
+
+def build_request(url: str, accept: str) -> urllib.request.Request:
+    """One GET request with an explicit User-Agent (SEC: the declared fair-access value).
+
+    The User-Agent is set as a normal header and as an unredirected header, so neither a
+    redirect nor urllib's default `Python-urllib/x.y` can replace it.
+    """
+    sec = urllib.parse.urlsplit(url).hostname == SEC_HOST
+    agent = SEC_USER_AGENT if sec else USER_AGENT
+    request = urllib.request.Request(url, headers={
+        "User-Agent": agent, "Accept": accept,
+        "Accept-Encoding": SEC_ACCEPT_ENCODING if sec else "identity"})
+    request.add_unredirected_header("User-Agent", agent)
+    return request
+
+
+def sent_user_agent(request: urllib.request.Request) -> str:
+    return request.get_header("User-agent") or request.unredirected_hdrs.get("User-agent", "") or "(none)"
+
+
+def decode_body(body: bytes, encoding: str | None) -> bytes:
+    """Unpack a gzip / deflate answer (standard library); anything else is returned as is."""
+    encoding = (encoding or "").strip().lower()
+    if encoding in ("gzip", "x-gzip") or (not encoding and body[:2] == b"\x1f\x8b"):
+        return gzip.decompress(body)
+    if encoding == "deflate":
+        try:
+            return zlib.decompress(body)
+        except zlib.error:
+            return zlib.decompress(body, -zlib.MAX_WBITS)    # raw deflate stream
+    return body
 
 
 def rate_limit_wait_s(headers, body: str) -> float | None:
@@ -264,9 +304,10 @@ def http_fetch(url: str, *, accept: str = "application/json", label: str = "") -
     for attempt in range(HTTP_MAX_RETRIES + 1):
         started = time.monotonic()
         try:
-            agent = SEC_USER_AGENT if urllib.parse.urlsplit(url).hostname == SEC_HOST else USER_AGENT
-            request = urllib.request.Request(url, headers={
-                "User-Agent": agent, "Accept": accept, "Accept-Encoding": "identity"})
+            request = build_request(url, accept)
+            agent = sent_user_agent(request)
+            if urllib.parse.urlsplit(url).hostname == SEC_HOST and agent not in SEC_SENT_USER_AGENTS:
+                SEC_SENT_USER_AGENTS.append(agent)
             with _OPENER.open(request, timeout=HTTP_TIMEOUT_S) as response:
                 chunks = []
                 while True:
@@ -277,8 +318,14 @@ def http_fetch(url: str, *, accept: str = "application/json", label: str = "") -
                         break
                     chunks.append(chunk)
                 status = int(getattr(response, "status", 0) or 0)
+                headers = getattr(response, "headers", None)
+                encoding = headers.get("Content-Encoding") if headers is not None else None
+                try:
+                    body = decode_body(b"".join(chunks), encoding)
+                except (OSError, EOFError, zlib.error) as exc:
+                    raise FetchError(f"{name}: could not unpack {encoding or 'gzip'} answer: {exc}") from exc
                 print(f"  [ok] {name} (HTTP {status}, {time.monotonic() - started:.1f} s)", flush=True)
-                return status, b"".join(chunks)
+                return status, body
         except urllib.error.HTTPError as exc:
             try:
                 body = exc.read(300).decode("utf-8", "replace").strip()
@@ -290,7 +337,8 @@ def http_fetch(url: str, *, accept: str = "application/json", label: str = "") -
             if exc.code == 404:
                 raise NotFoundError(f"{name}: {last_error} [{summary()}]") from exc
             if exc.code not in RETRYABLE_HTTP_CODES:
-                raise FetchError(f"{name}: {last_error} [{summary()}]") from exc
+                raise FetchError(f"{name}: {last_error} [{summary()}]; User-Agent sent: "
+                                 f"{agent!r}") from exc
             if exc.code == 429:
                 asked = rate_limit_wait_s(getattr(exc, "headers", None), body)
                 if asked is not None and asked > RATE_LIMIT_MAX_WAIT_S:
@@ -691,8 +739,8 @@ _SEC_LAST_REQUEST = [0.0]
 
 
 def sec_fetch(url: str, label: str) -> tuple[int, bytes]:
-    """Fair access: at least SEC_MIN_INTERVAL_S between SEC requests (the User-Agent is set
-    in http_fetch for data.sec.gov)."""
+    """Fair access: at least SEC_MIN_INTERVAL_S between SEC requests (User-Agent and
+    Accept-Encoding for data.sec.gov are set in build_request, used by http_fetch)."""
     wait = SEC_MIN_INTERVAL_S - (time.monotonic() - _SEC_LAST_REQUEST[0])
     if _SEC_LAST_REQUEST[0] and wait > 0:
         time.sleep(wait)
@@ -1119,8 +1167,11 @@ def write_report(path: Path, generated_at: str, store: RawStore, sections: list[
              f"- Generator: {GENERATOR}",
              "- Pool rule: no item is removed for small gaps or equal values; "
              "the game engine applies `drawRules` when drawing cards.",
-             f"- SEC EDGAR: XBRL frames {' / '.join(SEC_PERIODS)} (newest first), User-Agent "
-             f"'{SEC_USER_AGENT}', ≥ {SEC_MIN_INTERVAL_S} s between SEC requests; year and tag counts per category.",
+             f"- SEC EDGAR: XBRL frames {' / '.join(SEC_PERIODS)} (newest first), "
+             f"Accept-Encoding '{SEC_ACCEPT_ENCODING}', ≥ {SEC_MIN_INTERVAL_S} s between SEC requests; "
+             "year and tag counts per category.",
+             "- SEC User-Agent actually sent: " + (", ".join(f"'{a}'" for a in SEC_SENT_USER_AGENTS)
+                                                   or f"none (no SEC request was made; configured '{SEC_USER_AGENT}')"),
              f"- QLever: one flat P5531 index; stage 2 for the top candidates only, one flat VALUES query per "
              f"property (≤ {VALUES_BATCH} QIDs, no UNION).",
              ""]

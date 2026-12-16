@@ -14,6 +14,7 @@ Run:  python -m unittest discover -s tests -v
 from __future__ import annotations
 
 import email.message
+import gzip
 import importlib.util
 import io
 import json
@@ -24,6 +25,7 @@ import tempfile
 import unittest
 import urllib.error
 import urllib.parse
+import urllib.request
 import zlib
 from pathlib import Path
 
@@ -35,7 +37,7 @@ INVERSE = "^schema:about/wikibase:sitelinks"
 WD = "http://www.wikidata.org/entity/"
 REV, INCL, EXCL, IFRS = ("Revenues", "RevenueFromContractWithCustomerIncludingAssessedTax",
                          "RevenueFromContractWithCustomerExcludingAssessedTax", "Revenue")
-SEC_UA = "SixUpDataPipeline/1.0 (sixup-data@users.noreply.github.com)"
+SEC_UA = "SixUpProject contact@nexxus61.github.io"
 
 
 def load_module():
@@ -159,12 +161,45 @@ def build_fixtures() -> dict:
     return fx
 
 
+class FakeResponse:
+    def __init__(self, body: bytes, headers: dict | None = None, status: int = 200):
+        self.status, self.data = status, io.BytesIO(body)
+        self.headers = email.message.Message()
+        for key, value in (headers or {}).items():
+            self.headers[key] = value
+
+    def read(self, n: int = -1) -> bytes:
+        return self.data.read(n)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
 class FakeNetwork:
     """SEC EDGAR, QLever and GitLab. mode: direct / inverse / none / sec-404."""
 
-    def __init__(self, module, fixtures: dict, mode: str = "direct"):
-        self.g, self.fx, self.mode = module, fixtures, mode
+    def __init__(self, module, fixtures: dict, mode: str = "direct", real_fetch=None):
+        self.g, self.fx, self.mode, self.real_fetch = module, fixtures, mode, real_fetch
         self.calls: list[dict] = []
+        self.sec_headers: list[dict] = []       # headers of the real SEC Request objects
+        module._OPENER = self                    # SEC requests reach open() through http_fetch
+
+    def open(self, request, timeout):
+        """Fake urllib opener for data.sec.gov: answers gzip-compressed JSON or HTTP 404."""
+        url = request.full_url
+        self.sec_headers.append(dict(request.header_items()))
+        m = re.fullmatch(r"https://data\.sec\.gov/api/xbrl/frames/([a-z-]+)/(\w+)/USD/(CY\d{4})\.json", url)
+        assert m, url
+        taxonomy, tag, period = m.groups()
+        if self.mode == "sec-404" or (period, taxonomy, tag) in self.fx["missing"]:
+            raise urllib.error.HTTPError(url, 404, "Not Found", email.message.Message(), io.BytesIO(b"{}"))
+        rows = self.fx["sec"].get((period, taxonomy, tag), [])
+        raw = json.dumps({"taxonomy": taxonomy, "tag": tag, "ccp": period, "uom": "USD",
+                          "pts": len(rows), "data": rows}).encode()
+        return FakeResponse(gzip.compress(raw), {"Content-Encoding": "gzip"})
 
     @staticmethod
     def _sparql(rows: list[dict]) -> bytes:
@@ -178,14 +213,7 @@ class FakeNetwork:
         if host == "gitlab.com":
             return 200, json.dumps(self.fx["rest"]).encode()
         if host == "data.sec.gov":
-            m = re.fullmatch(r"https://data\.sec\.gov/api/xbrl/frames/([a-z-]+)/(\w+)/USD/(CY\d{4})\.json", url)
-            assert m, url
-            taxonomy, tag, period = m.groups()
-            if self.mode == "sec-404" or (period, taxonomy, tag) in self.fx["missing"]:
-                raise self.g.NotFoundError(f"{label}: HTTP 404 [attempt 1: HTTP 404]")
-            rows = self.fx["sec"].get((period, taxonomy, tag), [])
-            return 200, json.dumps({"taxonomy": taxonomy, "tag": tag, "ccp": period, "uom": "USD",
-                                    "pts": len(rows), "data": rows}).encode()
+            return self.real_fetch(url, accept=accept, label=label)
         query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)["query"][0]
         call["query"] = query
         if self.mode == "none":
@@ -229,6 +257,7 @@ class Group5BOfflineTests(unittest.TestCase):
     def setUp(self):
         self.g = load_module()
         self.real_fetch = self.g.http_fetch
+        self.real_opener = self.g._OPENER
         self.fixtures = build_fixtures()
         self.root = Path(tempfile.mkdtemp(prefix="sixup-g5b-test-"))
         self.sleeps: list[float] = []
@@ -238,7 +267,7 @@ class Group5BOfflineTests(unittest.TestCase):
         shutil.rmtree(self.root, ignore_errors=True)
 
     def run_script(self, mode: str = "direct") -> tuple[int, FakeNetwork, str]:
-        fake = FakeNetwork(self.g, self.fixtures, mode)
+        fake = FakeNetwork(self.g, self.fixtures, mode, self.real_fetch)
         self.g.http_fetch = fake
         exit_code = self.g.main(["--root", str(self.root)])
         report = (self.root / "data" / "reports" / "group5b-report.md").read_text(encoding="utf-8")
@@ -274,6 +303,12 @@ class Group5BOfflineTests(unittest.TestCase):
         self.assertEqual(len(self.sleeps), 7)                                # pacing between the 8 SEC calls
         self.assertTrue(all(0.1 < s <= 0.15 for s in self.sleeps), self.sleeps)
         self.assertIn("ifrs-full:Revenue CY2025: HTTP 404 — skipped", report)
+        self.assertEqual(len(fake.sec_headers), 8)
+        for headers in fake.sec_headers:
+            self.assertEqual(headers["User-agent"], SEC_UA)
+            self.assertEqual(headers["Accept-encoding"], "gzip, deflate")
+        self.assertIn(f"- SEC User-Agent actually sent: '{SEC_UA}'", report)
+        self.assertNotIn("Python-urllib", report)
         self.assertIn("us-gaap:Revenues CY2025: ", report)
 
     def test_sec_user_agent_and_404_in_http_fetch(self):
@@ -310,6 +345,54 @@ class Group5BOfflineTests(unittest.TestCase):
         with self.assertRaises(self.g.NotFoundError):
             self.g.http_fetch("https://data.sec.gov/api/xbrl/frames/us-gaap/X/USD/missing.json")
         self.assertTrue(issubclass(self.g.NotFoundError, self.g.FetchError))
+
+    def test_sec_fetch_request_headers_gzip_and_403(self):
+        g = self.g
+        self.assertEqual(g.SEC_USER_AGENT, SEC_UA)
+        for bad in ("(", ")", "noreply", "/1.0", "Pipeline"):
+            self.assertNotIn(bad, g.SEC_USER_AGENT)
+        payload = {"data": [{"cik": 320193, "val": 391035000000}]}
+        answers = [FakeResponse(gzip.compress(json.dumps(payload).encode()), {"Content-Encoding": "gzip"}),
+                   FakeResponse(json.dumps(payload).encode()),                               # not compressed
+                   FakeResponse(zlib.compress(json.dumps(payload).encode()), {"Content-Encoding": "deflate"})]
+        seen = []
+
+        class Opener:
+            def open(self, request, timeout):
+                seen.append(request)
+                if not answers:
+                    raise urllib.error.HTTPError(request.full_url, 403, "Forbidden", email.message.Message(),
+                                                 io.BytesIO(b"Your Request Originates from an Undeclared "
+                                                            b"Automated Tool"))
+                return answers.pop(0)
+
+        g._OPENER = Opener()
+        url = "https://data.sec.gov/api/xbrl/frames/us-gaap/Revenues/USD/CY2025.json"
+        for _ in range(3):
+            status, body = g.sec_fetch(url, "frame")
+            self.assertEqual((status, json.loads(body)), (200, payload))
+        request = seen[0]
+        self.assertIsInstance(request, urllib.request.Request)
+        self.assertEqual(request.get_header("User-agent"), SEC_UA)
+        self.assertEqual(request.unredirected_hdrs.get("User-agent"), SEC_UA)
+        self.assertEqual(request.get_header("Accept-encoding"), "gzip, deflate")
+        # urllib's own header processing keeps our value and adds no Python-urllib default
+        handler = urllib.request.HTTPSHandler()
+        handler.add_parent(self.real_opener)
+        handler.do_request_(request)
+        agents = [value for key, value in request.header_items() if key.lower() == "user-agent"]
+        self.assertEqual(agents, [SEC_UA])
+        self.assertEqual(self.real_opener.addheaders, [])
+        self.assertEqual(g.SEC_SENT_USER_AGENTS, [SEC_UA])
+        with self.assertRaises(g.FetchError) as ctx:                                  # 403: UA in message
+            g.sec_fetch(url, "frame")
+        self.assertIn("HTTP 403", str(ctx.exception))
+        self.assertIn(f"User-Agent sent: '{SEC_UA}'", str(ctx.exception))
+        g._OPENER = Opener()                                                           # non-SEC host
+        answers.append(FakeResponse(b"{}"))
+        g.http_fetch("https://qlever.dev/api/wikidata?query=x")
+        self.assertEqual(seen[-1].get_header("User-agent"), g.USER_AGENT)
+        self.assertEqual(seen[-1].get_header("Accept-encoding"), "identity")
 
     def test_all_frames_missing_fails_and_writes_nothing(self):
         exit_code, _, report = self.run_script("sec-404")
