@@ -13,25 +13,25 @@
     "allowEqual": false,
     "minGapAbs": 1
   },
-  "sourceNote": "Year created — Wikidata P571 (inception, exact year) via QLever; paintings, frescos and murals (P31 = Q3305213 / Q134194 / Q219423) with ≥ 25 sitelinks; artist (P170) required. Paintings whose P571 values differ by more than 2 years, generic or shared titles, names in parentheses excluded; 1300–2025. Retrieved 2026-12-15.",
+  "sourceNote": "Year created — Wikidata P571 (inception, exact year) via QLever; paintings, frescos and murals (P31 = Q3305213 / Q134194 / Q219423) with ≥ 25 sitelinks; artist (P170) required. Paintings whose P571 values differ by more than 2 years, generic or shared titles, names in parentheses and documented exceptions (Q311243: vandalized English label) excluded; 1300–2025. Retrieved 2026-12-16.",
   "sources": [
     {
       "name": "QLever Wikidata SPARQL: Famous Paintings: Year Created (P571 earliest exact year) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:37:46Z",
-      "sha256": "4c284aea806169b10eaaa8c87e009774340755853e71117926eafde6d6db804d",
+      "retrievedAt": "2026-12-16T08:18:10Z",
+      "sha256": "e357b94da76e326d83a7df3d5f5e041685605a237ac07f674fece6554437f526",
       "bytes": 131543
     },
     {
-      "name": "QLever Wikidata SPARQL: paintings-year classes and artist (P170) (batch 1, 126 items)",
+      "name": "QLever Wikidata SPARQL: paintings-year classes and artist (P170) (batch 1, 125 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:37:50Z",
-      "sha256": "5e1541877fc68b1a07375f7bee1d258006f327bbde95f893e5c8bacefbb1dbee",
-      "bytes": 132808
+      "retrievedAt": "2026-12-16T08:18:12Z",
+      "sha256": "ea60cbc37fbd58f4b51cd0e38faa4b683a558cac252482e11217b023fe084616",
+      "bytes": 131753
     }
   ],
-  "generatedAt": "2026-12-15T19:37:17Z",
-  "generator": "scripts/fetch_group3b_culture.py v1.1.0",
+  "generatedAt": "2026-12-16T08:17:50Z",
+  "generator": "scripts/fetch_group3b_culture.py v1.2.0",
   "itemCount": 105,
   "items": [
     {
@@ -443,14 +443,6 @@
       "sourceRef": "Wikidata Q1978815 P571"
     },
     {
-      "id": "Q311243",
-      "label": "Wanderer above the Sea younes non non non ci je ne le connais plus je t envoie moi",
-      "sub": "Caspar David Friedrich",
-      "value": 1817,
-      "display": "1817",
-      "sourceRef": "Wikidata Q311243 P571"
-    },
-    {
       "id": "Q1150997",
       "label": "Saturn Devouring His Son",
       "sub": "Francisco Goya",
@@ -553,6 +545,14 @@
       "value": 1856,
       "display": "1856",
       "sourceRef": "Wikidata Q1215604 P571"
+    },
+    {
+      "id": "Q210277",
+      "label": "Music in the Tuileries",
+      "sub": "Édouard Manet",
+      "value": 1862,
+      "display": "1862",
+      "sourceRef": "Wikidata Q210277 P571"
     },
     {
       "id": "Q2027662",

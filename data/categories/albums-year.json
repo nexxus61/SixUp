@@ -13,32 +13,32 @@
     "allowEqual": false,
     "minGapAbs": 1
   },
-  "sourceNote": "Release year — Wikidata P577 (earliest exact year) via QLever; studio albums and albums with ≥ 30 sitelinks; performer (P175) required. Compilation, live, soundtrack, single and EP releases, names with a 4-digit number or parentheses and same-named albums (rival ≥ 20 sitelinks and ≥ 40%: both copies) excluded; at most 3 albums per artist (by sitelinks); 1950–2025. Retrieved 2026-12-15.",
+  "sourceNote": "Release year — Wikidata P577 (earliest exact year) via QLever; studio albums and albums with ≥ 30 sitelinks; performer (P175) required. Compilation, live, soundtrack, single and EP releases, names with a 4-digit number or parentheses and same-named albums (rival ≥ 20 sitelinks and ≥ 40%: both copies) excluded; at most 3 albums per artist (by sitelinks); 1950–2025. Retrieved 2026-12-16.",
   "sources": [
     {
       "name": "QLever Wikidata SPARQL: Iconic Albums: Release Year (P577 earliest exact year) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:37:31Z",
-      "sha256": "51df894fbef78f1fa3461f9758d210db0f174992f1c80ae933297644c62a84e7",
-      "bytes": 1149554
+      "retrievedAt": "2026-12-16T08:18:01Z",
+      "sha256": "8f06a7299056323b94d6dc0fb3cacb3a16b22fd118ead7e8538cf4ecb2170f99",
+      "bytes": 1150015
     },
     {
       "name": "QLever Wikidata SPARQL: albums-year classes and performer (P175) (batch 1, 110 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:37:34Z",
-      "sha256": "8cffb6267dd4de9593ad8fef2933bba4b0d78688e9f54ea196d7725d7470b90d",
+      "retrievedAt": "2026-12-16T08:18:03Z",
+      "sha256": "c579be514a1e5232dbd84c176198f2131569bca3c62112d7fa66f5a9cb77ebdc",
       "bytes": 108794
     },
     {
       "name": "QLever Wikidata SPARQL: albums-year classes and performer (P175) (batch 2, 110 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:37:37Z",
-      "sha256": "bb70400186e717a408c4e8c4b2934ffd749fca8ee1867dc103d96e11dc55c4a7",
+      "retrievedAt": "2026-12-16T08:18:06Z",
+      "sha256": "b90d6c16b7e2eb32ff0c3d0b219ef6334111444c4625ffc7e9e0c0eac6483058",
       "bytes": 106600
     }
   ],
-  "generatedAt": "2026-12-15T19:37:17Z",
-  "generator": "scripts/fetch_group3b_culture.py v1.1.0",
+  "generatedAt": "2026-12-16T08:17:50Z",
+  "generator": "scripts/fetch_group3b_culture.py v1.2.0",
   "itemCount": 111,
   "items": [
     {

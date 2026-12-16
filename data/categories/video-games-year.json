@@ -13,25 +13,25 @@
     "allowEqual": false,
     "minGapAbs": 1
   },
-  "sourceNote": "Release year — Wikidata P577 (earliest publication date with an exact year) via QLever; video games (P31 = Q7889) with ≥ 35 sitelinks; sub = developer (P178), else publisher (P123). Names with a 4-digit number, names in parentheses and same-named remakes (rival ≥ 25 sitelinks and ≥ 40%: both copies), expansions and pure game series excluded (a series that is also an arcade game stays); 1950–2025. Retrieved 2026-12-15.",
+  "sourceNote": "Release year — Wikidata P577 (earliest publication date with an exact year) via QLever; video games (P31 = Q7889) with ≥ 35 sitelinks; sub = developer (P178), else publisher (P123). Names with a 4-digit number, names in parentheses and same-named remakes (rival ≥ 25 sitelinks and ≥ 40%: both copies), expansions and pure game series excluded (a series that is also an arcade game stays); 1950–2025. Retrieved 2026-12-16.",
   "sources": [
     {
       "name": "QLever Wikidata SPARQL: Video Games: Release Year (P577 earliest exact year) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:37:19Z",
-      "sha256": "1ccd61672f05e79e8791af7cb0a82e75cd1829395b10aa1d1bba66ce07479bb8",
+      "retrievedAt": "2026-12-16T08:17:52Z",
+      "sha256": "ab3abde8f3a9c121e818a39ae8f9ab2bd1c9afa8f7770d65d6ba632de91cca73",
       "bytes": 791521
     },
     {
       "name": "QLever Wikidata SPARQL: video-games-year classes and developer (P178), else publisher (P123) (batch 1, 160 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:37:23Z",
-      "sha256": "cb786f6ce9af2ce08a581ef100328b1ee5100f0c6ec1ba0859a0a8bf48e0403e",
+      "retrievedAt": "2026-12-16T08:17:55Z",
+      "sha256": "759c5b07c1dbf589fe913f1534e0938a95c3b9acc304100bdd5bb10b64b9e02c",
       "bytes": 344169
     }
   ],
-  "generatedAt": "2026-12-15T19:37:17Z",
-  "generator": "scripts/fetch_group3b_culture.py v1.1.0",
+  "generatedAt": "2026-12-16T08:17:50Z",
+  "generator": "scripts/fetch_group3b_culture.py v1.2.0",
   "itemCount": 120,
   "items": [
     {

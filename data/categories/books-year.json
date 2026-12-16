@@ -13,25 +13,25 @@
     "allowEqual": false,
     "minGapAbs": 1
   },
-  "sourceNote": "First published — Wikidata P577 (earliest exact year) via QLever; literary works, novels and written works with ≥ 40 sitelinks; author (P50) required. Religious texts, encyclopedias, periodicals, manga, comics and book series excluded; names with a 4-digit number or parentheses excluded; 1450–2025. Retrieved 2026-12-15.",
+  "sourceNote": "First published — Wikidata P577 (earliest exact year) via QLever; literary works, novels and written works with ≥ 40 sitelinks; author (P50) required. Religious texts, encyclopedias, periodicals, manga, comics, book series and treaties, declarations or other legal texts excluded; names with a 4-digit number or parentheses excluded; 1450–2025. Retrieved 2026-12-16.",
   "sources": [
     {
       "name": "QLever Wikidata SPARQL: Famous Books: First Published (P577 earliest exact year) [direct wikibase:sitelinks]",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:37:25Z",
-      "sha256": "0dc8aa53b5ba4c5c68e54337ed3bd9a1a32a32f89d8ec12a7aa1bb7ac85f33f6",
+      "retrievedAt": "2026-12-16T08:17:56Z",
+      "sha256": "8f9417148d186670e1d5c12586bcf3bfa1a783703a49058555ad2e246438a0e5",
       "bytes": 636404
     },
     {
       "name": "QLever Wikidata SPARQL: books-year classes and author (P50) (batch 1, 160 items)",
       "url": "https://qlever.dev/api/wikidata",
-      "retrievedAt": "2026-12-15T19:37:29Z",
-      "sha256": "009efbaccfc04a2c4ae3ef90aa9fb5ab4730d372c134e567235edb682d9d6c2a",
+      "retrievedAt": "2026-12-16T08:17:59Z",
+      "sha256": "0e85a676a56b04c8ea5ce404d65fab2f226bd50dd02eccb3f537a2d211de8a4e",
       "bytes": 190312
     }
   ],
-  "generatedAt": "2026-12-15T19:37:17Z",
-  "generator": "scripts/fetch_group3b_culture.py v1.1.0",
+  "generatedAt": "2026-12-16T08:17:50Z",
+  "generator": "scripts/fetch_group3b_culture.py v1.2.0",
   "itemCount": 120,
   "items": [
     {
@@ -185,6 +185,14 @@
       "value": 1818,
       "display": "1818",
       "sourceRef": "Wikidata Q150827 P577"
+    },
+    {
+      "id": "Q112015",
+      "label": "Town Musicians of Bremen",
+      "sub": "Brothers Grimm & Jacob Grimm",
+      "value": 1819,
+      "display": "1819",
+      "sourceRef": "Wikidata Q112015 P577"
     },
     {
       "id": "Q50948",
@@ -555,6 +563,14 @@
       "sourceRef": "Wikidata Q213019 P577"
     },
     {
+      "id": "Q129778",
+      "label": "Heart of Darkness",
+      "sub": "Joseph Conrad",
+      "value": 1899,
+      "display": "1899",
+      "sourceRef": "Wikidata Q129778 P577"
+    },
+    {
       "id": "Q130295",
       "label": "The Wonderful Wizard of Oz",
       "sub": "L. Frank Baum",
@@ -627,6 +643,14 @@
       "sourceRef": "Wikidata Q36097 P577"
     },
     {
+      "id": "Q217073",
+      "label": "Steppenwolf",
+      "sub": "Hermann Hesse",
+      "value": 1927,
+      "display": "1927",
+      "sourceRef": "Wikidata Q217073 P577"
+    },
+    {
       "id": "Q207332",
       "label": "All Quiet on the Western Front",
       "sub": "Erich Maria Remarque",
@@ -691,14 +715,6 @@
       "sourceRef": "Wikidata Q200920 P577"
     },
     {
-      "id": "Q7813",
-      "label": "Universal Declaration of Human Rights",
-      "sub": "United Nations Universal Declaration of Human Rights Drafting Committee",
-      "value": 1940,
-      "display": "1940",
-      "sourceRef": "Wikidata Q7813 P577"
-    },
-    {
       "id": "Q163297",
       "label": "The Stranger",
       "sub": "Albert Camus",
@@ -737,14 +753,6 @@
       "value": 1947,
       "display": "1947",
       "sourceRef": "Wikidata Q320372 P577"
-    },
-    {
-      "id": "Q477108",
-      "label": "Constitution of India",
-      "sub": "Parliament of India",
-      "value": 1949,
-      "display": "1949",
-      "sourceRef": "Wikidata Q477108 P577"
     },
     {
       "id": "Q208460",
@@ -811,6 +819,14 @@
       "sourceRef": "Wikidata Q208002 P577"
     },
     {
+      "id": "Q332388",
+      "label": "The Two Towers",
+      "sub": "J. R. R. Tolkien",
+      "value": 1954,
+      "display": "1954",
+      "sourceRef": "Wikidata Q332388 P577"
+    },
+    {
       "id": "Q127149",
       "label": "Lolita",
       "sub": "Vladimir Nabokov",
@@ -835,14 +851,6 @@
       "sourceRef": "Wikidata Q190192 P577"
     },
     {
-      "id": "Q457862",
-      "label": "International Covenant on Economic, Social and Cultural Rights",
-      "sub": "United Nations General Assembly",
-      "value": 1967,
-      "display": "1967",
-      "sourceRef": "Wikidata Q457862 P577"
-    },
-    {
       "id": "Q178869",
       "label": "One Hundred Years of Solitude",
       "sub": "Gabriel García Márquez",
@@ -865,14 +873,6 @@
       "value": 1977,
       "display": "1977",
       "sourceRef": "Wikidata Q79762 P577"
-    },
-    {
-      "id": "Q277072",
-      "label": "Convention on the Elimination of All Forms of Discrimination against Women",
-      "sub": "United Nations General Assembly",
-      "value": 1979,
-      "display": "1979",
-      "sourceRef": "Wikidata Q277072 P577"
     },
     {
       "id": "Q172850",
