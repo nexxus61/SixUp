@@ -7,7 +7,8 @@ P5817), conflicting measurements (with and without a preferred rank), length and
 area units that need converting or cannot be converted, continents, archipelagos,
 fictional islands and country entries, orchestras, choirs, fictional bands and
 solo artists, re-founded bands, names with a year or parentheses, same-named
-rivals and two-country bridges.
+rivals, two-country bridges, items found only through stage-0 subclasses,
+aqueducts, UK constituent countries and a P571 statement dump.
 
 Run:  python -m unittest discover -s tests -v
 """
@@ -44,11 +45,20 @@ MARKERS = {"stadiums-capacity": "stadiums", "bridges-length": "bridges",
 CATEGORY_IDS = list(MARKERS)
 PROP = {"stadiums": "P1083", "bridges": "P2043", "islands": "P2046", "bands": "P571"}
 DEFAULT_CLS = {"stadiums": "Q483110", "bridges": "Q12280", "islands": "Q23442", "bands": "Q215380"}
+PARENT = {"stadiums": "Q483110", "bridges": "Q12280", "islands": "Q23442"}
+SUBCLASSES = {   # stage 0: direct subclasses (QID, English label)
+    "stadiums": [("Q9900020", "multi-purpose stadium"), ("Q9900021", "indoor arena"),
+                 ("Q9900022", "association football venue"), ("Q9900023", "racecourse")],
+    "bridges": [("Q9900001", "steel arch bridge"), ("Q9900002", "aqueduct"), ("Q9900003", "truss bridge"),
+                ("Q9900004", "proposed bridge"), ("Q9900005", "canal bridge")],
+    "islands": [("Q9900010", "island of Japan"), ("Q9900011", "archipelago"), ("Q9900012", "artificial island"),
+                ("Q9900013", "lake island")],
+}
 DEFAULT_P31 = {"stadiums": "stadium", "bridges": "bridge", "islands": "island", "bands": "musical group"}
 EXPECTED = {
     "stadiums-capacity": ((100, 120), {"allowEqual": False, "minGapPct": 5}, "Smallest → Largest"),
-    "bridges-length": ((80, 110), {"allowEqual": False, "minGapPct": 5}, "Shortest → Longest"),
-    "islands-area": ((100, 120), {"allowEqual": False, "minGapPct": 10}, "Smallest → Largest"),
+    "bridges-length": ((90, 110), {"allowEqual": False, "minGapPct": 5}, "Shortest → Longest"),
+    "islands-area": ((100, 130), {"allowEqual": False, "minGapPct": 10}, "Smallest → Largest"),
     "bands-formed": ((110, 130), {"allowEqual": False, "minGapAbs": 1}, "Oldest → Newest"),
 }
 USA, UK = ("United States of America", "USA"), ("United Kingdom", "GBR")
@@ -104,9 +114,9 @@ def build_fixtures() -> dict:
     ent(s, "Q8000001", "Wembley Stadium", 400, stmts=[(90000, None, PREFERRED), (82000, None, NORMAL)],
         countries=(UK,), cls="Q1154710")
     ent(s, "Q8000002", "Estádio do Maracanã", 399, 78838, countries=brazil)
-    ent(s, "Q8000003", "Santiago Bernabéu Stadium", 398, 83186, countries=spain)
+    ent(s, "Q164027", "Estadio Santiago Bernabéu", 398, 83186, countries=spain, cls="Q9900022")
     ent(s, "Q8000004", "Old Trafford", 397, 74310, countries=(UK,))
-    ent(s, "Q8000005", "San Siro", 396, 75817, countries=italy)
+    ent(s, "Q133566", "Stadio Giuseppe Meazza", 396, 75817, countries=italy, cls="Q9900020")
     ent(s, "Q8000006", "Allianz Arena", 395, 75024, countries=germany)
     ent(s, "Q8000007", "Spotify Camp Nou", 394, 99354, countries=spain)
     ent(s, "Q8000008", "Near Stadium", 393, stmts=[(51500, "Q199", NORMAL), (50000, "Q199", NORMAL)])
@@ -126,6 +136,8 @@ def build_fixtures() -> dict:
     ent(s, "Q8000032", "Countryless Stadium", 381, 30000, countries=())
     ent(s, "Q8000033", "Conflict Stadium", 380, stmts=[(50000, None, NORMAL), (60000, None, NORMAL)])
     ent(s, "Q8000034", "Former Test Stadium", 379, 30000, p31=("stadium", "former stadium"))
+    ent(s, "Q8000036", "Indoor Test Arena", 377, 30000, cls="Q9900021")       # dropped subclass
+    ent(s, "Q8000037", "Test Racecourse", 376, 120000, cls="Q9900023")        # dropped subclass
     ent(s, "Q8000035", "Deprecated Capacity Park", 378,
         stmts=[(99000, None, DEPRECATED), (41000, None, NORMAL)])
     places = (USA, UK, (("Germany", "DEU")), (("Italy", "ITA")), (("Spain", "ESP")))
@@ -138,7 +150,7 @@ def build_fixtures() -> dict:
     ent(b, "Q44440", "Golden Gate Bridge", 400, 2737, unit=M, cls="Q12570")
     ent(b, "Q125006", "Brooklyn Bridge", 399, 1834, unit=M, cls="Q12570")
     ent(b, "Q83125", "Tower Bridge", 398, 244, unit=M, countries=(UK,))
-    ent(b, "Q9000001", "Sydney Harbour Bridge", 397, 1149, unit=M, cls="Q158438",
+    ent(b, "Q9000001", "Sydney Harbour Bridge", 397, 1149, unit=M, cls="Q9900001",    # steel arch bridge
         countries=(("Australia", "AUS"),))
     ent(b, "Q9000002", "Millau Viaduct", 396, 2460, unit=M, cls="Q181348", countries=(("France", "FRA"),))
     ent(b, "Q9000003", "Akashi Kaikyō Bridge", 395, 3911, unit=M, cls="Q12570", countries=(("Japan", "JPN"),))
@@ -154,7 +166,14 @@ def build_fixtures() -> dict:
     ent(b, "Q9000021", "Planned Test Bridge", 387, 5000, unit=M, state=("planned",))
     ent(b, "Q9000022", "Span Mix Bridge", 386, stmts=[(1991, M, NORMAL), (3911, M, NORMAL)])
     ent(b, "Q9000023", "Weird Unit Bridge", 385, 900, unit="Q999999")
-    ent(b, "Q9000024", "Short Test Bridge", 384, 150, unit=M)
+    ent(b, "Q9000024", "Short Test Bridge", 384, 80, unit=M)
+    ent(b, "Q9000029", "Mehmed Paša Sokolović Bridge", 376, 179, unit=M, cls="Q9900001",
+        countries=(("Bosnia and Herzegovina", "BIH"),))                 # 15+ sitelinks, 100+ m
+    ent(b, "Q9000030", "Aqueduct of Segovia", 380, 17000, unit=M, p31=("bridge", "aqueduct"),
+        countries=(("Spain", "ESP"),))
+    ent(b, "Q9000031", "Roman Water Crossing", 379, 900, unit=M, p31=("bridge", "Roman aqueduct"))
+    ent(b, "Q9000032", "Test Truss Bridge", 378, 450, unit=M, cls="Q9900003")
+    ent(b, "Q9000033", "Canal Test Bridge", 377, 300, unit=M, cls="Q9900005")    # dropped subclass
     ent(b, "Q9000025", "Victoria Bridge", 383, 600, unit=M)
     ent(b, "Q9000026", "Victoria Bridge", 300, 700, unit=M, countries=(("Canada", "CAN"),))
     ent(b, "Q9000027", "Bridge (disambiguation)", 382, 500, unit=M)
@@ -168,7 +187,7 @@ def build_fixtures() -> dict:
     il = "islands"
     ent(il, "Q223", "Greenland", 400, 2166086, unit=KM2, countries=(("Kingdom of Denmark", ""),))
     ent(il, "Q23666", "Great Britain", 399, 209331, unit=KM2, countries=(UK,))
-    ent(il, "Q13989", "Honshu", 398, 227960, unit=KM2, countries=(("Japan", "JPN"),))
+    ent(il, "Q13989", "Honshu", 398, 227960, unit=KM2, countries=(("Japan", "JPN"),), cls="Q9900010")
     ent(il, "Q36117", "Borneo", 397, 743330, unit=KM2,
         countries=(("Indonesia", "IDN"), ("Malaysia", "MYS"), ("Brunei", "BRN")))
     ent(il, "Q3757", "Java", 396, 138794, unit=KM2, countries=(("Indonesia", "IDN"),))
@@ -196,6 +215,8 @@ def build_fixtures() -> dict:
     ent(il, "Q9500025", "Saint Island", 378, 400, unit=KM2)
     ent(il, "Q9500026", "Saint Island", 300, 500, unit=KM2)
     ent(il, "Q9500027", "Unitless Isle", 377, 300, unit=None)  # no unit: not convertible
+    ent(il, "Q9500029", "Artificial Test Isle", 376, 20, unit=KM2, cls="Q9900012")   # dropped subclass
+    ent(il, "Q9500030", "Test Lake Isle", 375, 120, unit=KM2, cls="Q9900013")
     places = ((("Indonesia", "IDN")), (("Japan", "JPN")), (("Greece", "GRC")), UK, (("Canada", "CAN")))
     for i in range(220):
         ent(il, f"Q{9600000 + i}", f"Island {code(i)}", 299 - i, rnd.randint(15, 200000), unit=KM2,
@@ -209,19 +230,25 @@ def build_fixtures() -> dict:
     ent(bd, "Q15862", "Queen", 398, 1970, countries=(UK,),
         genres=("rock music", "hard rock", "glam rock", "heavy metal"))
     ent(bd, "Q11036", "The Rolling Stones", 397, 1962, countries=(UK,), genres=("rock music", "blues rock"))
-    ent(bd, "Q2331", "Led Zeppelin", 396, 1968, countries=(UK,), genres=("hard rock", "blues rock", "heavy metal"))
+    ent(bd, "Q2331", "Led Zeppelin", 396, 1968, countries=(("England", ""),),
+        genres=("hard rock", "blues rock", "heavy metal"))
     ent(bd, "Q15920", "Metallica", 395, 1981, genres=("heavy metal", "thrash metal", "hard rock"))
     ent(bd, "Q11649", "Nirvana", 394, 1987, genres=("grunge", "alternative rock", "punk rock"))
     ent(bd, "Q44190", "Radiohead", 393, 1985, countries=(UK,), genres=("alternative rock", "art rock"))
     ent(bd, "Q45188", "Coldplay", 392, 1996, countries=(UK,), genres=("alternative rock", "pop rock", "pop music"))
     ent(bd, "Q261", "Linkin Park", 391, 1996, genres=("nu metal", "alternative metal", "alternative rock"))
-    ent(bd, "Q1394", "ABBA", 390, 1972, countries=(("Sweden", "SWE"),),
+    ent(bd, "Q1394", "ABBA", 390, years=[(1972, 11, NORMAL), (2016, 11, PREFERRED)], countries=(("Sweden", "SWE"),),
         genres=("pop music", "europop", "disco", "pop rock"), cls="Q2088357")
     ent(bd, "Q185828", "Daft Punk", 389, 1993, countries=(("France", "FRA"),),
         genres=("French house", "electronic music", "disco"))
     ent(bd, "Q13580495", "BTS", 388, 2013, countries=(("South Korea", "KOR"),),
         genres=("K-pop", "hip hop music", "pop music", "R&B"))
     ent(bd, "Q9700001", "Kino", 387, 1981, countries=(("Soviet Union", ""),), genres=("post-punk", "new wave"))
+    ent(bd, "Q9700004", "Exo", 372, 2012, countries=(("South Korea", "KOR"), ("China", "CHN")),
+        genres=("K-pop", "electronic dance music", "R&B"))
+    ent(bd, "Q9700005", "Scottish Test Band", 371, 1977, countries=(("Scotland", ""), UK), genres=("rock music",))
+    ent(bd, "Q44892", "Kraftwerk", 370, years=[(1961, 11, PREFERRED), (1970, 11, NORMAL), (1968, 7, DEPRECATED)],
+        countries=(("Germany", "DEU"),), genres=("electronic music", "krautrock", "synth-pop"))
     ent(bd, "Q9700002", "Genreless Group", 386, 1990)                              # country only
     ent(bd, "Q9700003", "Preferred Year Band", 385, years=[(1969, 11, PREFERRED), (1967, 11, NORMAL)])
     # traps
@@ -244,6 +271,7 @@ def build_fixtures() -> dict:
         ent(bd, f"Q{9800000 + i}", f"Band {code(i)}", 299 - i, rnd.randint(1956, 2019),
             genres=(genres[i % 5],), countries=(places[i % 5],))
 
+    fx["subclasses"] = SUBCLASSES
     fx["rest"] = [{"cca3": iso, "name": {"common": name}} for iso, name in
                   [("USA", "United States"), ("GBR", "United Kingdom"), ("ESP", "Spain"), ("BRA", "Brazil"),
                    ("ITA", "Italy"), ("DEU", "Germany"), ("PRT", "Portugal"), ("AUS", "Australia"),
@@ -251,7 +279,8 @@ def build_fixtures() -> dict:
                    ("TUR", "Turkey"), ("CAN", "Canada"), ("CHN", "China"), ("IDN", "Indonesia"),
                    ("MYS", "Malaysia"), ("BRN", "Brunei"), ("GRC", "Greece"), ("MDG", "Madagascar"),
                    ("ISL", "Iceland"), ("CUB", "Cuba"), ("CYP", "Cyprus"), ("MLT", "Malta"),
-                   ("KOR", "South Korea"), ("AUT", "Austria"), ("RUS", "Russia")]] + [
+                   ("KOR", "South Korea"), ("AUT", "Austria"), ("RUS", "Russia"),
+                   ("BIH", "Bosnia and Herzegovina")]] + [
                   {"cca3": f"X{code(i)[:2].upper()}", "name": {"common": f"Filler {i}"}} for i in range(160)]
     return fx
 
@@ -289,6 +318,16 @@ class FakeNetwork:
         vm = re.search(r"VALUES \?item \{([^}]*)\}", query)
         values = re.findall(r"wd:(Q\d+)", vm.group(1)) if vm else []
         call["values"] = values
+        if tag == "subclasses":                 # stage 0
+            self.assertParent = re.search(r"wdt:P279 wd:(Q\d+)", query).group(1)
+            assert self.assertParent == PARENT[marker], query
+            rows = [{"cls": iri(q), "clsLabel": lv(label)} for q, label in self.fx["subclasses"][marker]]
+            return 200, self._sparql(rows)
+        if tag == "dump":                       # unfiltered: every precision and rank
+            rows = [{"item": iri(q), "st": v(f"{WD}statement/{q}-y{n}"), "t": v(f"{y:+05d}-01-01T00:00:00Z"),
+                     "prec": v(prec), "rank": v(rank)}
+                    for q in values for n, (y, prec, rank) in enumerate(data.get(q, {}).get("years", []))]
+            return 200, self._sparql(rows)
         if tag == "index":                     # only the asked classes; one row per label
             supported = (self.mode == "inverse") == (INVERSE in query)
             classes = set(re.findall(r"wd:(Q\d+)", query))
@@ -396,10 +435,40 @@ class Group4BOfflineTests(unittest.TestCase):
             for cls in self.g4.CATEGORIES[cid]["classes"]:
                 self.assertIn(f"wd:{cls}", q)
         floors = {m: self.g4.CATEGORIES[c]["minSitelinks"] for c, m in MARKERS.items()}
-        self.assertEqual(floors, {"stadiums": 35, "bridges": 25, "islands": 50, "bands": 50})
+        self.assertEqual(floors, {"stadiums": 35, "bridges": 15, "islands": 50, "bands": 50})
+        index = {c["marker"]: c["query"] for c in fake.calls if c.get("tag") == "index"}
+        for marker, subclasses in SUBCLASSES.items():               # stage-0 classes in stage 1
+            kept = {"stadiums": {"Q9900020", "Q9900022"}, "bridges": {"Q9900001", "Q9900003"},
+                    "islands": {"Q9900010", "Q9900013"}}[marker]
+            for qid, _ in subclasses:
+                (self.assertIn if qid in kept else self.assertNotIn)(f"wd:{qid}", index[marker], marker)
+        self.assertNotIn("Q1076486", index["stadiums"])                # sports venue: too broad
+
+    def test_stage_zero_is_one_flat_subclass_query(self):
+        fake, report = self.ok_run()
+        stage0 = [c for c in fake.calls if c.get("tag") == "subclasses"]
+        self.assertEqual(sorted(c["marker"] for c in stage0), ["bridges", "islands", "stadiums"])
+        for c in stage0:
+            q = c["query"]
+            for banned in ("UNION", "VALUES", "OPTIONAL", "GROUP BY", "sitelinks", "P31"):
+                self.assertNotIn(banned, q, banned)
+            self.assertIn(f"?cls wdt:P279 wd:{PARENT[c['marker']]} .", q)
+            self.assertIn('FILTER(LANG(?clsLabel) = "en")', q)
+        first_index = next(n for n, c in enumerate(fake.calls) if c.get("tag") == "index")
+        bridge0 = next(n for n, c in enumerate(fake.calls) if c.get("tag") == "subclasses" and c["marker"] == "bridges")
+        bridge1 = next(n for n, c in enumerate(fake.calls) if c.get("tag") == "index" and c["marker"] == "bridges")
+        self.assertLess(bridge0, bridge1)
+        self.assertLess(first_index, bridge1)
+        self.assertFalse([c for c in fake.calls if c.get("marker") == "bands" and c.get("tag") == "subclasses"])
+        self.assertIn("Stage 0: 2 direct subclass(es) of Q12280 added to the 5 base class(es) (steel arch bridge "
+                      "Q9900001, truss bridge Q9900003); 3 dropped (aqueduct Q9900002, canal bridge Q9900005, "
+                      "proposed bridge Q9900004)", report)
 
     def test_no_values_query_uses_union(self):
         fake, _ = self.ok_run()
+        for call in fake.calls:                                          # stage 0, 1 and 2
+            if call["host"] == "qlever.dev":
+                self.assertNotIn("UNION", call["query"])
         values_calls = [c for c in fake.calls if "VALUES ?item" in c["query"]]
         self.assertGreaterEqual(len(values_calls), 30)
         for call in values_calls:
@@ -434,6 +503,7 @@ class Group4BOfflineTests(unittest.TestCase):
         for expected in (("stadiums", "p5817"), ("bridges", "p576"), ("bands", "p136"), ("bands", "p495"),
                          ("islands", "p17")):
             self.assertIn(expected, tags)
+        self.assertIn(("bands", "dump"), tags)
         for unexpected in (("islands", "p576"), ("bands", "p576"), ("islands", "p5817")):
             self.assertNotIn(unexpected, tags)
         self.assertFalse([t for t in tags if t[1] == "trace"])               # nothing missing: no trace
@@ -475,7 +545,7 @@ class Group4BOfflineTests(unittest.TestCase):
         cid = "stadiums-capacity"
         self.assertItem(cid, "Wembley Stadium", 90000, "90,000 seats", "UK")          # preferred value
         self.assertItem(cid, "Estádio do Maracanã", 78838, "78,838 seats", "Brazil")
-        self.assertItem(cid, "Santiago Bernabéu Stadium", 83186, "83,186 seats", "Spain")
+        self.assertItem(cid, "Estadio Santiago Bernabéu", 83186, "83,186 seats", "Spain")
         self.assertItem(cid, "Near Stadium", 50000, "50,000 seats", "USA")            # within 2,000
         self.assertItem(cid, "Deprecated Capacity Park", 41000, "41,000 seats", "USA")
         self.assertFalse({"Olympic Stadium", "National Stadium", "Olympiastadion", "Estadio Olímpico",
@@ -509,13 +579,20 @@ class Group4BOfflineTests(unittest.TestCase):
         self.assertItem(cid, "Mile Test Causeway", 38351, "38,351 m", "USA")            # mile -> metre
         self.assertItem(cid, "Preferred Length Bridge", 2000, "2,000 m", "USA")
         self.assertItem(cid, "Edge Tolerance Bridge", 1000, "1,000 m", "USA")          # within 5 %
+        self.assertItem(cid, "Sydney Harbour Bridge", 1149, "1,149 m", "Australia")    # stage-0 subclass
+        self.assertItem(cid, "Mehmed Paša Sokolović Bridge", 179, "179 m", "Bosnia and Herzegovina")
+        self.assertItem(cid, "Test Truss Bridge", 450, "450 m", "USA")
         self.assertFalse({"Ponte Morandi", "Planned Test Bridge", "Span Mix Bridge", "Weird Unit Bridge",
-                          "Short Test Bridge", "Victoria Bridge", "Bridge (disambiguation)"} & self.labels(cid))
+                          "Short Test Bridge", "Victoria Bridge", "Bridge (disambiguation)", "Aqueduct of Segovia",
+                          "Roman Water Crossing", "Canal Test Bridge"} & self.labels(cid))
+        self.assertIn("Aqueduct, not a bridge (name): 1 — Aqueduct of Segovia", report)
+        self.assertIn("Aqueduct, not a bridge (P31): 1 — Roman Water Crossing: Roman aqueduct", report)
+        self.assertIn("| Aqueduct of Segovia | PASS — not in pool |", report)
         self.assertIn("Demolished, dissolved or closed (P576): 1 — Ponte Morandi", report)
         self.assertIn("Demolished, closed or under construction (P5817): 1 — Planned Test Bridge: planned", report)
         self.assertIn("P2043 values differ by more than max(5%, 20 m): 1 — Span Mix Bridge 1,991 / 3,911", report)
         self.assertIn("P2043 unit not convertible to m: 1 — Weird Unit Bridge Q999999", report)
-        self.assertIn("Value outside 200–200,000 m: 1 — Short Test Bridge 150", report)
+        self.assertIn("Value outside 100–200,000 m: 1 — Short Test Bridge 80", report)
         self.assertIn("| Ponte Morandi | PASS — not in pool |", report)
 
     def test_islands_area(self):
@@ -523,13 +600,17 @@ class Group4BOfflineTests(unittest.TestCase):
         cid = "islands-area"
         self.assertItem(cid, "Greenland", 2166086, "2,166,086 km²", "Denmark")         # Kingdom of Denmark
         self.assertItem(cid, "Great Britain", 209331, "209,331 km²", "UK")
+        self.assertItem(cid, "Honshu", 227960, "227,960 km²", "Japan")                 # island of Japan
+        self.assertItem(cid, "Cyprus", 9251, "9,251 km²", "Cyprus")
+        self.assertItem(cid, "Test Lake Isle", 120, "120 km²", "USA")
+        self.assertEqual(self.category(cid)["itemCount"], 120)
         self.assertItem(cid, "Borneo", 743330, "743,330 km²", "Brunei / Indonesia")    # at most two
         self.assertItem(cid, "Square Mile Isle", 259, "259 km²", "USA")                # sq mi -> km²
         self.assertItem(cid, "Hectare Isle", 50, "50 km²", "USA")                      # hectare -> km²
         self.assertItem(cid, "Preferred Area Isle", 1000, "1,000 km²", "USA")
         self.assertFalse({"Australia", "Antarctica", "British Isles", "Atlantis", "Testland", "Malta Mix",
                           "Test Mainland",
-                          "Tiny Isle", "Saint Island", "Unitless Isle"} & self.labels(cid))
+                          "Tiny Isle", "Saint Island", "Unitless Isle", "Artificial Test Isle"} & self.labels(cid))
         self.assertIn("Continent or mainland, not an island (P31): 1 — Test Mainland: mainland", report)
         self.assertIn("Archipelago or island group, not a single island (P31): 1 — British Isles: archipelago",
                       report)
@@ -548,7 +629,13 @@ class Group4BOfflineTests(unittest.TestCase):
         self.assertItem(cid, "Metallica", 1981, "1981", "Metal · USA")
         self.assertItem(cid, "Nirvana", 1987, "1987", "Rock · USA")
         self.assertItem(cid, "Linkin Park", 1996, "1996", "Metal · USA")
-        self.assertItem(cid, "ABBA", 1972, "1972", "Pop · Sweden")
+        self.assertItem(cid, "Led Zeppelin", 1968, "1968", "Rock · UK")                  # England -> UK
+        self.assertItem(cid, "Scottish Test Band", 1977, "1977", "Rock · UK")
+        self.assertItem(cid, "Exo", 2012, "2012", "Pop · China / South Korea")          # Pop before Electronic
+        self.assertItem(cid, "Kraftwerk", 1961, "1961", "Electronic · Germany")
+        self.assertNotIn("ABBA", self.labels(cid))
+        self.assertIn("| ABBA | INFO | not in pool: Preferred P571 more than 20 years after an earlier exact year "
+                      "(re-founded; conflict) — ABBA 1972 / 2016 |", report)
         self.assertItem(cid, "Daft Punk", 1993, "1993", "Electronic · France")
         self.assertItem(cid, "BTS", 2013, "2013", "Pop · South Korea")
         self.assertItem(cid, "Kino", 1981, "1981", "Punk · Russia")                    # Soviet Union -> Russia
@@ -562,13 +649,50 @@ class Group4BOfflineTests(unittest.TestCase):
         self.assertIn("Fictional band (P31): 1 — Spinal Tap: fictional musical group", report)
         self.assertIn("Solo artist, not a group (P31): 1 — Solo Singer: human", report)
         self.assertIn("Name contains a four-digit year (would give the answer away): 1 — Blink 1982", report)
-        self.assertIn("Preferred P571 more than 20 years after an earlier exact year (re-founded; conflict): 1 — "
-                      "Refounded Band 1962 / 1990", report)
         self.assertIn("P571 values differ by more than 2 years: 1 — Conflict Band 1970 / 1975", report)
+        self.assertIn("Preferred P571 more than 20 years after an earlier exact year (re-founded; conflict): 2 — "
+                      "ABBA 1972 / 2016, Refounded Band 1962 / 1990", report)
         self.assertIn("Year outside 1955–2020: 1 — Old Jazz Band 1925", report)
         self.assertIn("No exact year (P571, time precision ≥ 9): 1 — Coarse Band", report)
         self.assertIn("No genre (P136) or country of origin (P495): 1 — Nowhere Band", report)
         self.assertIn("| Spinal Tap | PASS — not in pool |", report)
+
+    def test_kraftwerk_p571_dump_lists_every_statement(self):
+        fake, report = self.ok_run()
+        dump = [c for c in fake.calls if c.get("tag") == "dump"]
+        self.assertEqual([(c["marker"], c["values"]) for c in dump], [("bands", ["Q44892"])])
+        q = dump[0]["query"]
+        self.assertNotIn("FILTER", q)                                    # every precision and rank
+        self.assertNotIn("UNION", q)
+        self.assertIn("**P571 statement dump: Kraftwerk (Q44892)** — pool value: 1961", report)
+        for line in ("| Q44892-y0 | 1961 | +1961-01-01T00:00:00Z | 11 | PreferredRank |",
+                     "| Q44892-y2 | 1968 | +1968-01-01T00:00:00Z | 7 | DeprecatedRank |",
+                     "| Q44892-y1 | 1970 | +1970-01-01T00:00:00Z | 11 | NormalRank |"):
+            self.assertIn(line, report)
+
+    def test_failed_dump_is_not_fatal(self):
+        fake = FakeNetwork(self.g4, self.fixtures, "direct")
+
+        def flaky(url, **kw):
+            if "-dump\n" in urllib.parse.unquote_plus(url):
+                raise self.g4.FetchError("dump: HTTP 429 (retry in 3600s)")
+            return fake(url, **kw)
+
+        self.g4.http_fetch = flaky
+        self.assertEqual(self.g4.main(["--root", str(self.root)]), 0)
+        report = (self.root / "data" / "reports" / "group4b-report.md").read_text(encoding="utf-8")
+        self.assertIn("- dump query failed: dump: HTTP 429", report)
+
+    def test_stadium_checks_match_other_names_and_trace_by_qid(self):
+        _, report = self.ok_run()
+        self.assertIn("| Santiago Bernabéu | PASS | Estadio Santiago Bernabéu", report)
+        self.assertIn("| San Siro | PASS | Stadio Giuseppe Meazza", report)
+        self.fixtures["stadiums"]["Q133566"]["cls"] = "Q0"                 # San Siro: not indexed
+        shutil.rmtree(self.root / "data", ignore_errors=True)
+        fake, report = self.ok_run()
+        self.assertEqual([(c["marker"], c["values"]) for c in fake.calls if c.get("tag") == "trace"],
+                         [("stadiums", ["Q133566"])])
+        self.assertIn("| San Siro | Q133566 | Stadio Giuseppe Meazza |", report)
 
     # -- Paths, trace and failures ---------------------------------------------------
     def test_missing_key_item_trace(self):
@@ -615,7 +739,7 @@ class Group4BOfflineTests(unittest.TestCase):
         exit_code, _, report = self.run_script("direct")
         self.assertEqual(exit_code, 1)
         self.assertEqual(self.category_files(), [])
-        self.assertIn("item count 50 is outside 100-120", report)
+        self.assertIn("item count 50 is outside 100-130", report)
 
     # -- HTTP 429 ----------------------------------------------------------------------
     def _http_429(self, responses):
@@ -699,7 +823,15 @@ class Group4BOfflineTests(unittest.TestCase):
         self.assertEqual(g4.genre_of(["rock music", "hard rock", "heavy metal"]), "Rock")
         self.assertEqual(g4.genre_of(["heavy metal", "thrash metal", "hard rock"]), "Metal")
         self.assertEqual(g4.genre_of(["K-pop", "hip hop music", "pop music"]), "Pop")
-        self.assertEqual(g4.genre_of(["rock music", "pop music"]), "Rock")             # tie: order
+        self.assertEqual(g4.genre_of(["rock music", "pop music"]), "Pop")              # tie: Pop first now
+        self.assertEqual(g4.genre_of(["rock music", "pop rock", "pop music"]), "Rock")  # pop rock is rock
+        self.assertEqual(g4.genre_of(["K-pop", "electronic dance music"]), "Pop")
+        self.assertEqual(g4.genre_of(["hard rock", "blues rock", "heavy metal"]), "Rock")   # Led Zeppelin
+        self.assertEqual(g4.genre_of(["electronic music", "krautrock", "synth-pop"]), "Electronic")  # Kraftwerk
+        self.assertEqual(g4.genre_of(["French house", "electronic music", "disco"]), "Electronic")
+        names = {"GBR": "UK", "DEU": "Germany"}
+        found = {"Q1": {"a": {"label": "England"}, "b": {"label": "Wales"}}}
+        self.assertEqual(g4.country_names(found, "Q1", names, {}), [("UK", "GBR", False)])
         self.assertEqual(g4.genre_of(["polka"]), "")
         self.assertEqual(g4.fmt_value(stadiums, 90000), "90,000 seats")
         self.assertEqual(g4.fmt_value(g4.CATEGORIES["islands-area"], 2166086), "2,166,086 km²")

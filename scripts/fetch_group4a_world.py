@@ -63,7 +63,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SCRIPT_VERSION = "1.2.0"
+SCRIPT_VERSION = "1.2.1"
 GROUP = "group4a"
 GENERATOR = f"scripts/fetch_group4a_world.py v{SCRIPT_VERSION}"
 
@@ -269,16 +269,6 @@ SECTOR_RULES = (
 #    exploration, film, business and history only. The first rule (in this order) that
 #    any occupation label matches becomes the short occupation.
 OCCUPATION_RULES = (
-    (r"association football player|footballer|soccer player", "Footballer"),
-    (r"basketball player", "Basketball player"),
-    (r"tennis player", "Tennis player"),
-    (r"racing driver|formula one driver", "Racing driver"),
-    (r"\bboxer\b", "Boxer"),
-    (r"chess player", "Chess player"),
-    (r"golfer", "Golfer"),
-    (r"cyclist", "Cyclist"),
-    (r"swimmer", "Swimmer"),
-    (r"athlete|sprinter|runner", "Athlete"),
     (r"astronaut|cosmonaut", "Astronaut"),
     (r"explorer|navigator", "Explorer"),
     # Natural science and computing always before philosopher (Einstein, Newton, Copernicus).
@@ -294,10 +284,22 @@ OCCUPATION_RULES = (
     (r"physician", "Physician"),
     (r"economist", "Economist"),
     (r"^(political |moral )?philosopher$", "Philosopher"),  # before playwright (Machiavelli)
+    (r"novelist", "Writer"),                                # before poet, painter and sport (Hugo, Camus)
+    # Sport after philosopher and novelist: Albert Camus kept goal as a youth, he is a
+    # philosopher / writer. Pure athletes (Messi, Federer) carry neither label.
+    (r"association football player|footballer|soccer player", "Footballer"),
+    (r"basketball player", "Basketball player"),
+    (r"tennis player", "Tennis player"),
+    (r"racing driver|formula one driver", "Racing driver"),
+    (r"\bboxer\b", "Boxer"),
+    (r"chess player", "Chess player"),
+    (r"golfer", "Golfer"),
+    (r"cyclist", "Cyclist"),
+    (r"swimmer", "Swimmer"),
+    (r"athlete|sprinter|runner", "Athlete"),
     (r"singer", "Singer"),                                  # before composer (Taylor Swift)
     (r"rapper", "Rapper"),
     (r"composer", "Composer"),
-    (r"novelist", "Writer"),                                # before poet and painter (Victor Hugo)
     (r"painter", "Painter"),
     (r"sculptor", "Sculptor"),
     (r"playwright|dramatist", "Playwright"),                # Shakespeare: no novelist label

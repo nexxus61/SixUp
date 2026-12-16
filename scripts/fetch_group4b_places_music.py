@@ -16,6 +16,11 @@ Rules (docs/data-pipeline-standards.md):
     out (N + 2 s, inside the retry budget); a longer requested wait fails fast.
   * Sitelinks: the direct `wikibase:sitelinks` predicate is primary;
     `^schema:about/wikibase:sitelinks` is a one-time fallback.
+  * Stage 0 (stadiums, bridges, islands): one small flat query for the direct subclasses
+    (wdt:P279) of the main class with their English labels; unwanted subclasses (aqueduct,
+    archipelago, indoor arena ...) are dropped in Python, the rest join the stage-1 class
+    list (steel arch bridge -> Sydney Harbour Bridge, island of Japan -> Honshu). No QID
+    is guessed.
   * QLever budget (30 s of query time per 60 s), two light stages per category:
       1. an index of QID + sitelinks + label (@en / @mul) only — no dates, measurements,
          GROUP BY or UNION; labels deduplicated (en > mul); parentheses, generic stadium
@@ -30,7 +35,10 @@ Rules (docs/data-pipeline-standards.md):
     bridges max(5 %, 20 m), islands 5 %). Bands: P571 like Group 4A clubs (preferred
     years first; more than 20 years after an earlier exact year = re-founded, conflict).
   * Country names: REST Countries short common names (USA, UK, ...), mapped by ISO
-    alpha-3; present-day countries before historical states; at most two countries.
+    alpha-3; England, Scotland, Wales and Northern Ireland count as UK; present-day
+    countries before historical states; at most two countries.
+  * Value dumps: every P571 statement (year, precision, rank) of a few named items is
+    printed in the report (Kraftwerk Q44892) to show where a surprising year comes from.
   * The pool keeps small gaps and equal values; `drawRules` tell the game engine.
   * Missing key items are traced (QID, P31, reason) in the report; "info" checks are
     traced but never raise a warning.
@@ -60,7 +68,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SCRIPT_VERSION = "1.0.0"
+SCRIPT_VERSION = "1.1.0"
 GROUP = "group4b"
 GENERATOR = f"scripts/fetch_group4b_places_music.py v{SCRIPT_VERSION}"
 
@@ -133,6 +141,8 @@ CATEGORIES = {
         "title": "World Stadiums: Seating Capacity",
         "prompt": "Sort these stadiums by their seating capacity.",
         "classes": ("Q483110", "Q1154710"),               # stadium, football stadium
+        "subclassOf": "Q483110",                           # stage 0: + football / multi-purpose ...
+        "subclassDeny": r"arena|indoor|racecourse|velodrome|swimming",
         "kind": "quantity", "prop": "P1083", "units": None,  # a count: any unit (seat, person, 1)
         "range": (25000, 160000), "tolerancePct": 5, "toleranceAbs": 2000,
         "minSitelinks": 35, "count": (100, 120), "target": 110, "detailLimit": DETAIL_LIMIT,
@@ -146,9 +156,11 @@ CATEGORIES = {
         "prompt": "Sort these bridges by their total length.",
         # bridge, suspension bridge, cable-stayed bridge, arch bridge, viaduct
         "classes": ("Q12280", "Q12570", "Q158555", "Q158438", "Q181348"),
+        "subclassOf": "Q12280",                            # stage 0: + steel arch, truss, road bridge ...
+        "subclassDeny": r"aqueduct|canal|waterway|fictional|demolished|proposed|destroyed",
         "kind": "quantity", "prop": "P2043", "units": LENGTH_UNITS_TO_M,
-        "range": (200, 200000), "tolerancePct": 5, "toleranceAbs": 20,
-        "minSitelinks": 25, "count": (80, 110), "target": 100, "detailLimit": DETAIL_LIMIT,
+        "range": (100, 200000), "tolerancePct": 5, "toleranceAbs": 20,
+        "minSitelinks": 15, "count": (90, 110), "target": 100, "detailLimit": DETAIL_LIMIT,
         "endedProps": ("P576", "P5817"), "countryProp": "P17", "labelProps": ("P31",),
         "unitText": "m", "drawRules": {"allowEqual": False, "minGapPct": 5},
         "directions": {"asc": "Shortest → Longest", "desc": "Longest → Shortest"},
@@ -158,9 +170,11 @@ CATEGORIES = {
         "title": "World Islands: Surface Area",
         "prompt": "Sort these islands by their surface area.",
         "classes": ("Q23442",),                            # island
+        "subclassOf": "Q23442",                            # stage 0: + island of Japan ...
+        "subclassDeny": r"archipelago|island group|fictional|mythical|artificial|former|submerged|peninsula",
         "kind": "quantity", "prop": "P2046", "units": AREA_UNITS_TO_KM2,
         "range": (10, 2500000), "tolerancePct": 5, "toleranceAbs": 0,
-        "minSitelinks": 50, "count": (100, 120), "target": 110, "detailLimit": DETAIL_LIMIT,
+        "minSitelinks": 50, "count": (100, 130), "target": 120, "detailLimit": DETAIL_LIMIT,
         "endedProps": (), "countryProp": "P17", "labelProps": ("P31",),
         "unitText": "km²", "drawRules": {"allowEqual": False, "minGapPct": 10},
         "directions": {"asc": "Smallest → Largest", "desc": "Largest → Smallest"},
@@ -182,6 +196,9 @@ CATEGORY_IDS = tuple(CATEGORIES)
 
 # -- Name rules (stage 1, no query) -----------------------------------------
 NAME_RULES = {
+    "bridges-length": (
+        ("Aqueduct, not a bridge (name)", r"aqueduct"),
+    ),
     "stadiums-capacity": (
         ("Generic stadium name (Olympic Stadium, National Stadium, Olympiastadion)",
          r"^(the )?(olympic|national|municipal|city|central|state) stadium$|^olympiastadion$|"
@@ -195,6 +212,7 @@ CLASS_DENY = {
         ("Demolished, former or planned stadium (P31)", r"demolished|former\b|defunct|proposed|planned"),
     ),
     "bridges-length": (
+        ("Aqueduct, not a bridge (P31)", r"aqueduct"),
         ("Demolished, former or planned bridge (P31)", r"demolished|former\b|defunct|proposed|planned|unbuilt"),
     ),
     "islands-area": (
@@ -220,21 +238,24 @@ GENRE_RULES = (
     ("Metal", r"metal"),
     ("Punk", r"punk"),
     ("Hip hop", r"hip hop|hip-hop|\brap\b|trap music"),
+    # Pop before Electronic (Exo: K-pop + EDM -> Pop); "pop rock" / "pop punk" are not Pop.
+    ("Pop", r"(?<!synth-)\bpop\b(?! rock| punk)|k-pop|j-pop|europop|bubblegum"),   # synth-pop: Electronic
     ("Electronic", r"electronic|\bhouse\b|techno|trance|\bedm\b|electro|synth-?pop|industrial|dubstep|"
                    r"drum and bass|ambient"),
     ("Reggae", r"reggae|\bska\b"),
     ("R&B", r"r&b|rhythm and blues|\bsoul\b|\bfunk"),
     ("Jazz", r"jazz"),
-    ("Folk", r"\bfolk"),
-    ("Country", r"\bcountry\b"),
+    ("Folk", r"\bfolk(?! rock)"),
+    ("Country", r"\bcountry\b(?! rock)"),
     ("Disco", r"disco"),
-    ("Blues", r"blues"),
+    ("Blues", r"blues(?! rock)"),             # blues / folk / country rock = Rock
     ("Rock", r"rock|grunge|britpop|shoegaze|new wave"),
-    ("Pop", r"\bpop\b|k-pop|j-pop|europop|bubblegum"),
     ("Latin", r"latin|salsa|cumbia|reggaeton"),
     ("Classical", r"classical"),
 )
 
+# Constituent countries without an ISO code -> their present-day state (not historical).
+COUNTRY_PART_ISO = {"england": "GBR", "scotland": "GBR", "wales": "GBR", "northern ireland": "GBR"}
 # Historical states and kingdom-wide entities without an ISO code -> today's country.
 HISTORICAL_COUNTRY_ISO = {
     "soviet union": "RUS", "russian empire": "RUS", "west germany": "DEU", "east germany": "DEU",
@@ -247,27 +268,36 @@ HISTORICAL_COUNTRY_ISO = {
 # (name, QID or None, level). "key": a missing item is a warning; "info": traced only.
 # Matched by QID first, then by name (exact, then all name words in the label).
 REPORT_CHECKS = {
+    # (name, QID or None, level[, other names])
     "stadiums-capacity": (("Wembley Stadium", None, "key"), ("Maracanã", None, "key"),
-                          ("Santiago Bernabéu", None, "key"), ("Old Trafford", None, "key"),
-                          ("San Siro", None, "key"), ("Allianz Arena", None, "key"),
+                          ("Santiago Bernabéu", "Q164027", "key", ("Bernabéu", "Estadio Santiago Bernabéu")),
+                          ("Old Trafford", None, "key"),
+                          ("San Siro", "Q133566", "key", ("Stadio Giuseppe Meazza",)),
+                          ("Allianz Arena", None, "key"),
                           ("Camp Nou", None, "info")),                 # renovation: capacity in flux
     "bridges-length": (("Golden Gate Bridge", "Q44440", "key"), ("Brooklyn Bridge", "Q125006", "key"),
                        ("Tower Bridge", "Q83125", "key"), ("Sydney Harbour Bridge", None, "key"),
                        ("Millau Viaduct", None, "key"), ("Akashi Kaikyō Bridge", None, "key"),
                        ("Øresund Bridge", None, "key"), ("Bosphorus Bridge", None, "info")),
-    "islands-area": (("Greenland", "Q223", "key"), ("Great Britain", "Q23666", "key"), ("Honshu", "Q13989", "key"),
+    # Greenland, Madagascar, Iceland and Cuba are also sovereign / country entries in Group 1
+    # (countries-area): info only, so the pools do not repeat each other.
+    "islands-area": (("Great Britain", "Q23666", "key"), ("Honshu", "Q13989", "key"),
                      ("Borneo", "Q36117", "key"), ("Java", "Q3757", "key"), ("Sumatra", "Q3492", "key"),
-                     ("Crete", "Q34374", "key"), ("Madagascar", None, "key"), ("Iceland", None, "key"),
-                     ("Cuba", None, "key"), ("Sicily", None, "key"), ("Cyprus", None, "key")),
+                     ("Crete", "Q34374", "key"), ("Sicily", None, "key"), ("Cyprus", None, "key"),
+                     ("Greenland", "Q223", "info"), ("Madagascar", None, "info"), ("Iceland", None, "info"),
+                     ("Cuba", None, "info")),
     "bands-formed": (("The Beatles", "Q1299", "key"), ("Pink Floyd", "Q2306", "key"), ("Queen", "Q15862", "key"),
                      ("The Rolling Stones", "Q11036", "key"), ("Led Zeppelin", "Q2331", "key"),
                      ("Metallica", "Q15920", "key"), ("Nirvana", "Q11649", "key"), ("Radiohead", "Q44190", "key"),
-                     ("Coldplay", "Q45188", "key"), ("Linkin Park", "Q261", "key"), ("ABBA", "Q1394", "key"),
-                     ("Daft Punk", "Q185828", "key"), ("BTS", "Q13580495", "key")),
+                     ("Coldplay", "Q45188", "key"), ("Linkin Park", "Q261", "key"),
+                     ("Daft Punk", "Q185828", "key"), ("BTS", "Q13580495", "key"),
+                     ("ABBA", "Q1394", "info")),                     # 1972 / 2016 reunion conflict
 }
+# Every P571 statement of these items is printed in the report (no hand-written numbers).
+VALUE_DUMPS = {"bands-formed": (("Q44892", "Kraftwerk"),)}
 REPORT_ABSENT_CHECKS = {
     "stadiums-capacity": ("Olympic Stadium", "National Stadium", "Olympiastadion"),
-    "bridges-length": ("Ponte Morandi",),
+    "bridges-length": ("Ponte Morandi", "Aqueduct of Segovia"),
     "islands-area": ("Australia", "Antarctica", "British Isles", "Atlantis"),
     "bands-formed": ("Berlin Philharmonic", "Vienna Boys' Choir", "Spinal Tap"),
 }
@@ -598,8 +628,45 @@ def fetch_rest_countries(store: RawStore) -> dict[str, str]:
 # --------------------------------------------------------------------------
 # Stage 1: light index (QID + sitelinks + label) — no dates, measurements, GROUP BY or UNION
 # --------------------------------------------------------------------------
-def index_query(spec: dict) -> str:
-    classes = spec["classes"]
+def subclass_query(marker: str, parent: str) -> str:
+    """Stage 0: direct subclasses of one class with their English label (no VALUES, no UNION)."""
+    return f"""# group4b:{marker}-subclasses
+SELECT ?cls ?clsLabel WHERE {{
+  ?cls wdt:P279 wd:{parent} .
+  ?cls rdfs:label ?clsLabel .
+  FILTER(LANG(?clsLabel) = "en")
+}}"""
+
+
+def discover_classes(store: RawStore, spec: dict) -> dict:
+    """Base classes + direct subclasses whose English label passes `subclassDeny`.
+    Subclasses without an English label are skipped (they cannot be checked)."""
+    out = {"classes": tuple(spec["classes"]), "kept": [], "dropped": []}
+    parent = spec.get("subclassOf")
+    if not parent:
+        return out
+    rows, _ = run_sparql(store, f"qlever-{spec['marker']}-subclasses", f"qlever-{spec['marker']}-subclasses.json",
+                         f"QLever Wikidata SPARQL: subclasses of {parent} ({spec['noun']}, stage 0)",
+                         subclass_query(spec["marker"], parent))
+    labels: dict[str, str] = {}
+    for row in rows:
+        cls, label = qid_of(bval(row, "cls")), (bval(row, "clsLabel") or "").strip()
+        if cls and label:
+            labels[cls] = label
+    classes = list(spec["classes"])
+    for cls, label in sorted(labels.items(), key=lambda x: x[1].casefold()):
+        if re.search(spec["subclassDeny"], label.casefold()):
+            out["dropped"].append(f"{label} {cls}")
+        else:
+            out["kept"].append(f"{label} {cls}")
+            if cls not in classes:
+                classes.append(cls)
+    out["classes"] = tuple(classes)
+    return out
+
+
+def index_query(spec: dict, classes: tuple | None = None) -> str:
+    classes = classes or spec["classes"]
     if len(classes) == 1:
         cls_lines = f"?item wdt:P31 wd:{classes[0]} ."
     else:
@@ -784,6 +851,9 @@ def country_names(found: dict[str, dict[str, dict]], qid: str,
     out = []
     for rec in found.get(qid, {}).values():
         iso, historical = rec.get("iso", ""), False
+        part = COUNTRY_PART_ISO.get(rec["label"].casefold())
+        if not iso_to_name.get(iso) and part:
+            iso = part                                   # England -> UK, present-day
         if not iso_to_name.get(iso):
             key = re.sub(r"[‐-―−]", "-", rec["label"].casefold())
             iso, historical = HISTORICAL_COUNTRY_ISO.get(key, ""), True
@@ -895,6 +965,48 @@ def genre_of(genres: list[str]) -> str:
     return min(counts, key=lambda g: (-counts[g], order.index(g)))
 
 
+def dump_query(marker: str, prop: str, values: str) -> str:
+    """Every statement of a property, unfiltered (any precision and rank), for the report."""
+    return f"""# group4b:{marker}-dump
+SELECT ?item ?st ?t ?prec ?rank WHERE {{
+  {values}
+  ?item p:{prop} ?st .
+  ?st wikibase:rank ?rank .
+  ?st psv:{prop} ?tv .
+  ?tv wikibase:timeValue ?t ;
+      wikibase:timePrecision ?prec .
+}}"""
+
+
+def value_dumps(store: RawStore, cid: str, items: list[dict]) -> list[dict]:
+    """P571 statements of the VALUE_DUMPS items as fetched (diagnostic; never fails the run)."""
+    targets = VALUE_DUMPS.get(cid, ())
+    if not targets:
+        return []
+    spec = CATEGORIES[cid]
+    marker, prop = spec["marker"], spec["prop"]
+    out = []
+    try:
+        rows, _ = run_sparql(store, f"qlever-{marker}-dump:1", f"qlever-{marker}-dump.json",
+                             f"QLever Wikidata SPARQL: {prop} statement dump ({len(targets)} items)",
+                             dump_query(marker, prop, values_clause("item", [q for q, _ in targets])))
+        error = None
+    except (FetchError, DataError) as exc:
+        rows, error = [], str(exc)[:200]
+    for qid, name in targets:
+        statements = sorted(
+            ({"statement": (bval(r, "st") or "").rsplit("/", 1)[-1],
+              "year": parse_rdf_year(bval(r, "t")), "time": bval(r, "t") or "",
+              "precision": int(to_float(bval(r, "prec")) or 0),
+              "rank": (bval(r, "rank") or "").rsplit("#", 1)[-1]}
+             for r in rows if qid_of(bval(r, "item")) == qid),
+            key=lambda x: (x["year"] is None, x["year"] or 0, x["statement"]))
+        pooled = next((it for it in items if it["id"] == qid), None)
+        out.append({"qid": qid, "name": name, "prop": prop, "error": error, "statements": statements,
+                    "pool": pooled["display"] if pooled else None})
+    return out
+
+
 def fmt_value(spec: dict, value: int) -> str:
     if spec["kind"] == "year":
         return fmt_year(value)
@@ -907,10 +1019,12 @@ def fmt_value(spec: dict, value: int) -> str:
 def build_category(store: RawStore, cid: str, iso_to_name: dict[str, str]) -> dict:
     spec = CATEGORIES[cid]
     marker, noun, prop = spec["marker"], spec["noun"], spec["prop"]
-    print(f"Fetching the {noun} index (QID, sitelinks, label) from QLever...", flush=True)
+    stage0 = discover_classes(store, spec)
+    print(f"Fetching the {noun} index (QID, sitelinks, label; {len(stage0['classes'])} classes) "
+          f"from QLever...", flush=True)
     rows = run_sparql_sitelinks(store, f"qlever-{marker}-index", f"qlever-{marker}-index.json",
                                 f"QLever Wikidata SPARQL: {noun} index (QID, sitelinks, label)",
-                                index_query(spec))
+                                index_query(spec, stage0["classes"]))
     items = collect_index(rows)
     rivals = rival_names(list(items.values()), spec["minSitelinks"], RIVAL_RATIO)
     ranked = sorted(items.values(), key=lambda x: (-x["sitelinks"], x["label"]))
@@ -1026,8 +1140,9 @@ def build_category(store: RawStore, cid: str, iso_to_name: dict[str, str]) -> di
         "display": fmt_value(spec, c["value"]),
         "sourceRef": f"Wikidata {c['qid']} {prop}",
     } for c in chosen]
-    return {"items": items_out, "exclusions": exclusions,
+    return {"items": items_out, "exclusions": exclusions, "stage0": stage0,
             "trace": {"index": items, "rank": {it["qid"]: n for n, it in enumerate(ranked, 1)},
+                      "classes": stage0["classes"],
                       "candidates": {c["qid"] for c in candidates}, "dated": set(qids),
                       "p31": labels["P31"]},
             "stats": {"rows": len(rows), "titles": len(items), "detailed": len(candidates),
@@ -1247,8 +1362,9 @@ def trace_missing(store: RawStore, cid: str, result: dict,
             entry["reason"] = (f"not in the stage-1 index: {rec['sl']} sitelinks, below the floor of "
                                f"{spec['minSitelinks']}")
         else:
-            entry["reason"] = ("not in the stage-1 index: none of its P31 classes is in the class list "
-                               + " / ".join(spec["classes"]))
+            classes = result["trace"].get("classes") or spec["classes"]
+            shown = " / ".join(classes[:8]) + (f" … ({len(classes)} classes)" if len(classes) > 8 else "")
+            entry["reason"] = "not in the stage-1 index: none of its P31 classes is in the class list " + shown
     return out
 
 
@@ -1270,6 +1386,18 @@ def category_section(cat: dict, info: dict, rng: random.Random) -> list[str]:
         else:
             lines.append(f"| {md(name)} | {'FAIL' if level == 'key' else 'INFO'} | not in pool"
                          + (f": {md(why)}" if why else " (not in the stage-1 index or below the cut)") + " |")
+    for dump in info.get("dumps", []):
+        lines += ["", f"**{dump['prop']} statement dump: {md(dump['name'])} ({dump['qid']})** — pool value: "
+                  + (md(dump["pool"]) if dump["pool"] else "not in pool"), ""]
+        if dump["error"]:
+            lines.append(f"- dump query failed: {md(dump['error'])}")
+        elif not dump["statements"]:
+            lines.append(f"- no {dump['prop']} statement returned")
+        else:
+            lines += ["| statement | year | time value | precision | rank |", "|---|---|---|---|---|"]
+            for st in dump["statements"]:
+                lines.append(f"| {md(st['statement'])} | {st['year']} | {md(st['time'])} | {st['precision']} | "
+                             f"{st['rank']} |")
     if info.get("trace"):
         lines += ["", "**Missing key item trace**", "", "| check | QID | label | P31 | reason |",
                   "|---|---|---|---|---|"]
@@ -1352,7 +1480,8 @@ SOURCE_NOTES = {
     "stadiums-capacity": (
         "Seating capacity — Wikidata P1083 (maximum capacity; preferred-rank values first, else all "
         "values within max(5%, 2,000 seats)) via QLever; country P17 (REST Countries short names). "
-        "Stadiums and football stadiums (P31 Q483110 / Q1154710) with ≥ {min} sitelinks and "
+        "Stadiums and football stadiums (P31 Q483110 / Q1154710 and the direct subclasses of Q483110, "
+        "without arenas, indoor venues, racecourses, velodromes and pools) with ≥ {min} sitelinks and "
         "{lo:,}–{hi:,} seats; demolished, closed or unfinished stadiums (P576, P5817), generic names "
         "such as Olympic Stadium or National Stadium, names with parentheses and same-named rivals "
         "excluded. Retrieved {day}."),
@@ -1360,19 +1489,22 @@ SOURCE_NOTES = {
         "Total length — Wikidata P2043 (length, converted to metres; preferred-rank values first, "
         "else all values within max(5%, 20 m)) via QLever; country P17 (REST Countries short names, at "
         "most two). Bridges, suspension, cable-stayed and arch bridges and viaducts (P31 Q12280 / "
-        "Q12570 / Q158555 / Q158438 / Q181348) with ≥ {min} sitelinks and {lo:,}–{hi:,} m; demolished "
+        "Q12570 / Q158555 / Q158438 / Q181348 and the direct subclasses of Q12280, without aqueducts, "
+        "canals and waterways) with ≥ {min} sitelinks and {lo:,}–{hi:,} m; aqueducts, demolished "
         "or unfinished bridges (P576, P5817), names with parentheses and same-named rivals excluded. "
         "Retrieved {day}."),
     "islands-area": (
         "Surface area — Wikidata P2046 (area, converted to km²; preferred-rank values first, else all "
         "values within 5%) via QLever; country P17 (REST Countries short names, at most two). Islands "
-        "(P31 Q23442) with ≥ {min} sitelinks and {lo:,}–{hi:,} km²; continents and mainlands, "
+        "(P31 Q23442 and its direct subclasses, without archipelagos, artificial, former and submerged "
+        "islands) with ≥ {min} sitelinks and {lo:,}–{hi:,} km²; continents and mainlands, "
         "archipelagos and island groups, fictional islands, country entries, names with parentheses "
         "and same-named rivals excluded. Retrieved {day}."),
     "bands-formed": (
         "Year formed — Wikidata P571 (inception, exact year; preferred-rank years first, else all "
         "values within 2 years; a preferred year more than 20 years after an earlier one counts as a "
-        "conflict) via QLever; genre P136 and country of origin P495 (REST Countries short names). "
+        "conflict) via QLever; genre P136 and country of origin P495 (REST Countries short names; "
+        "England, Scotland, Wales and Northern Ireland as UK). "
         "Musical groups, rock bands and musical ensembles (P31 Q215380 / Q5741069 / Q2088357) with "
         "≥ {min} sitelinks, formed {lo}–{hi}; orchestras, choirs, fictional bands, solo artists, names "
         "with a four-digit year or parentheses and same-named rivals excluded. Retrieved {day}."),
@@ -1391,12 +1523,17 @@ def build_all(store: RawStore, generated_at: str, warnings: list[str]) -> list[t
         sources = [dict(rec) for key, rec in store.records.items()
                    if key.startswith(f"qlever-{spec['marker']}-")] + store.pick("rest")
         cat = make_category(cid, note, sources, result["items"], generated_at)
-        found_by = {name: find_label(cat["items"], name, qid, loose=True) for name, qid, _ in REPORT_CHECKS[cid]}
+        found_by = {}
+        for check in REPORT_CHECKS[cid]:
+            name, qid = check[0], check[1]
+            names = (name,) + (tuple(check[3]) if len(check) > 3 else ())
+            found_by[name] = next((hit for n in names
+                                   if (hit := find_label(cat["items"], n, qid, loose=True))), None)
         trace = trace_missing(store, cid, result,
-                              [(name, qid) for name, qid, _ in REPORT_CHECKS[cid] if not found_by[name]])
+                              [(c[0], c[1]) for c in REPORT_CHECKS[cid] if not found_by[c[0]]])
         reasons = {t["name"]: t["reason"] for t in trace}
         checks = []
-        for name, _, level in REPORT_CHECKS[cid]:
+        for name, _, level, *_ in REPORT_CHECKS[cid]:
             found, why = found_by[name], reasons.get(name)
             if not found and level == "key":
                 warnings.append(f"{cid} check: '{name}' is not in the pool ({why})")
@@ -1409,14 +1546,21 @@ def build_all(store: RawStore, generated_at: str, warnings: list[str]) -> list[t
             absent.append((name, found))
         st = result["stats"]
         asked = ", ".join(f"{k.upper()} {v}" for k, v in st["asked"].items())
+        stage0 = result["stage0"]
+        stage0_note = ([f"Stage 0: {len(stage0['kept'])} direct subclass(es) of {spec['subclassOf']} added to "
+                        f"the {len(spec['classes'])} base class(es) ({', '.join(stage0['kept'][:12]) or 'none'}"
+                        f"{' …' if len(stage0['kept']) > 12 else ''}); {len(stage0['dropped'])} dropped "
+                        f"({', '.join(stage0['dropped'][:12]) or 'none'}{' …' if len(stage0['dropped']) > 12 else ''})"]
+                       if spec.get("subclassOf") else [])
         info = {"checks": checks, "absent": absent, "exclusions": result["exclusions"], "trace": trace,
+                "dumps": value_dumps(store, cid, cat["items"]),
                 "notes": [f"Stage 1 index rows: {st['rows']}; distinct items: {st['titles']}; stage 2 "
                           f"asked for the top {st['detailed']} only (limit {spec['detailLimit']}); "
                           f"valid {spec['prop']} in range: {st['dated']}; "
                           f"lowest kept sitelinks: {st['minSitelinks']}",
                           f"Stage 2: {st['queries']} flat VALUES query(ies), no UNION "
                           f"(QIDs asked per property: {asked}); {st['unmapped']} country entries "
-                          f"without an ISO or historical-state match kept the Wikidata label"]}
+                          f"without an ISO or historical-state match kept the Wikidata label"] + stage0_note}
         info["errors"] = validate_category(cat)
         sections.append((cat, info))
     return sections
