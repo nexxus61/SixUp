@@ -138,6 +138,7 @@ def build_fixtures() -> dict:
     ent(s, "Q8000034", "Former Test Stadium", 379, 30000, p31=("stadium", "former stadium"))
     ent(s, "Q8000036", "Indoor Test Arena", 377, 30000, cls="Q9900021")       # dropped subclass
     ent(s, "Q8000037", "Test Racecourse", 376, 120000, cls="Q9900023")        # dropped subclass
+    ent(s, "Q641448", "Arena Pantaloneta", 375, 44000, countries=brazil)      # vandalized label upstream
     ent(s, "Q8000035", "Deprecated Capacity Park", 378,
         stmts=[(99000, None, DEPRECATED), (41000, None, NORMAL)])
     places = (USA, UK, (("Germany", "DEU")), (("Italy", "ITA")), (("Spain", "ESP")))
@@ -494,7 +495,8 @@ class Group4BOfflineTests(unittest.TestCase):
             asked = {q for c in calls for q in c["values"]}
             lowest = min(self.fixtures[marker], key=lambda q: self.fixtures[marker][q]["sl"])
             self.assertNotIn(lowest, asked, marker)
-            others = [c for c in fake.calls if c.get("marker") == marker and c.get("tag") not in ("index", prop)]
+            others = [c for c in fake.calls if c.get("marker") == marker
+                      and c.get("tag") not in ("index", prop, "dump")]     # the dump is diagnostic
             self.assertTrue(others)
             for c in others:
                 self.assertLessEqual(set(c["values"]), asked, (marker, c["tag"]))
@@ -566,6 +568,9 @@ class Group4BOfflineTests(unittest.TestCase):
         self.assertIn("Demolished, former or planned stadium (P31): 1 — Former Test Stadium: former stadium", report)
         self.assertIn("| Maracanã | PASS | Estádio do Maracanã", report)              # word match
         self.assertIn("| Camp Nou | PASS | Spotify Camp Nou", report)
+        self.assertNotIn("Arena Pantaloneta", self.labels(cid))
+        self.assertIn("Documented exception: Upstream Wikidata English label is vandalized (Arena Pantaloneta): "
+                      "1 — Arena Pantaloneta Q641448", report)
         self.assertIn("| Olympic Stadium | PASS — not in pool |", report)
 
     def test_bridges_length(self):
@@ -632,7 +637,9 @@ class Group4BOfflineTests(unittest.TestCase):
         self.assertItem(cid, "Led Zeppelin", 1968, "1968", "Rock · UK")                  # England -> UK
         self.assertItem(cid, "Scottish Test Band", 1977, "1977", "Rock · UK")
         self.assertItem(cid, "Exo", 2012, "2012", "Pop · China / South Korea")          # Pop before Electronic
-        self.assertItem(cid, "Kraftwerk", 1961, "1961", "Electronic · Germany")
+        self.assertNotIn("Kraftwerk", self.labels(cid))
+        self.assertIn("Documented exception: Upstream Wikidata P571 is factually incorrect (lists 1961 instead of "
+                      "1970): 1 — Kraftwerk Q44892", report)
         self.assertNotIn("ABBA", self.labels(cid))
         self.assertIn("| ABBA | INFO | not in pool: Preferred P571 more than 20 years after an earlier exact year "
                       "(re-founded; conflict) — ABBA 1972 / 2016 |", report)
@@ -664,7 +671,7 @@ class Group4BOfflineTests(unittest.TestCase):
         q = dump[0]["query"]
         self.assertNotIn("FILTER", q)                                    # every precision and rank
         self.assertNotIn("UNION", q)
-        self.assertIn("**P571 statement dump: Kraftwerk (Q44892)** — pool value: 1961", report)
+        self.assertIn("**P571 statement dump: Kraftwerk (Q44892)** — pool value: not in pool", report)
         for line in ("| Q44892-y0 | 1961 | +1961-01-01T00:00:00Z | 11 | PreferredRank |",
                      "| Q44892-y2 | 1968 | +1968-01-01T00:00:00Z | 7 | DeprecatedRank |",
                      "| Q44892-y1 | 1970 | +1970-01-01T00:00:00Z | 11 | NormalRank |"):
@@ -682,6 +689,18 @@ class Group4BOfflineTests(unittest.TestCase):
         self.assertEqual(self.g4.main(["--root", str(self.root)]), 0)
         report = (self.root / "data" / "reports" / "group4b-report.md").read_text(encoding="utf-8")
         self.assertIn("- dump query failed: dump: HTTP 429", report)
+
+    def test_info_checks_never_warn(self):
+        for qid in ("Q133566",):
+            self.fixtures["stadiums"][qid]["cls"] = "Q0"                       # San Siro missing
+        self.fixtures["islands"]["Q9500004"]["stmts"] = [(25711, KM2, NORMAL), (30000, KM2, NORMAL)]  # Sicily
+        self.fixtures["islands"]["Q9500005"]["ended"] = True                  # (ignored for islands)
+        self.fixtures["islands"]["Q9500005"]["P31"] = ["island", "archipelago"]   # Cyprus
+        _, report = self.ok_run()
+        for name in ("San Siro", "Sicily", "Cyprus"):
+            self.assertRegex(report, rf"\| {name} \| INFO \| not in pool")
+        self.assertIn("- Status: **PASSED**", report)
+        self.assertNotIn("## Warnings", report)
 
     def test_stadium_checks_match_other_names_and_trace_by_qid(self):
         _, report = self.ok_run()
