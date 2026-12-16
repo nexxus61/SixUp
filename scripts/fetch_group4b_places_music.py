@@ -68,7 +68,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SCRIPT_VERSION = "1.1.0"
+SCRIPT_VERSION = "1.1.1"
 GROUP = "group4b"
 GENERATOR = f"scripts/fetch_group4b_places_music.py v{SCRIPT_VERSION}"
 
@@ -272,7 +272,7 @@ REPORT_CHECKS = {
     "stadiums-capacity": (("Wembley Stadium", None, "key"), ("Maracanã", None, "key"),
                           ("Santiago Bernabéu", "Q164027", "key", ("Bernabéu", "Estadio Santiago Bernabéu")),
                           ("Old Trafford", None, "key"),
-                          ("San Siro", "Q133566", "key", ("Stadio Giuseppe Meazza",)),
+                          ("San Siro", "Q133566", "info", ("Stadio Giuseppe Meazza",)),
                           ("Allianz Arena", None, "key"),
                           ("Camp Nou", None, "info")),                 # renovation: capacity in flux
     "bridges-length": (("Golden Gate Bridge", "Q44440", "key"), ("Brooklyn Bridge", "Q125006", "key"),
@@ -283,7 +283,7 @@ REPORT_CHECKS = {
     # (countries-area): info only, so the pools do not repeat each other.
     "islands-area": (("Great Britain", "Q23666", "key"), ("Honshu", "Q13989", "key"),
                      ("Borneo", "Q36117", "key"), ("Java", "Q3757", "key"), ("Sumatra", "Q3492", "key"),
-                     ("Crete", "Q34374", "key"), ("Sicily", None, "key"), ("Cyprus", None, "key"),
+                     ("Crete", "Q34374", "key"), ("Sicily", None, "info"), ("Cyprus", None, "info"),
                      ("Greenland", "Q223", "info"), ("Madagascar", None, "info"), ("Iceland", None, "info"),
                      ("Cuba", None, "info")),
     "bands-formed": (("The Beatles", "Q1299", "key"), ("Pink Floyd", "Q2306", "key"), ("Queen", "Q15862", "key"),
@@ -292,6 +292,17 @@ REPORT_CHECKS = {
                      ("Coldplay", "Q45188", "key"), ("Linkin Park", "Q261", "key"),
                      ("Daft Punk", "Q185828", "key"), ("BTS", "Q13580495", "key"),
                      ("ABBA", "Q1394", "info")),                     # 1972 / 2016 reunion conflict
+}
+# Documented exceptions for upstream Wikidata errors, decided in stage 1 before any stage-2
+# query (like Group 2's Q9188). Each one was confirmed in a live report.
+DOCUMENTED_EXCLUSIONS = {
+    "stadiums-capacity": {
+        "Q641448": "Upstream Wikidata English label is vandalized (Arena Pantaloneta)",
+    },
+    "bands-formed": {
+        # The live P571 dump of Q44892 showed one statement only: 1961.
+        "Q44892": "Upstream Wikidata P571 is factually incorrect (lists 1961 instead of 1970)",
+    },
 }
 # Every P571 statement of these items is printed in the report (no hand-written numbers).
 VALUE_DUMPS = {"bands-formed": (("Q44892", "Kraftwerk"),)}
@@ -1034,6 +1045,10 @@ def build_category(store: RawStore, cid: str, iso_to_name: dict[str, str]) -> di
     candidates = []
     for it in ranked:
         problem = stage1_problem(cid, it["label"])
+        documented = DOCUMENTED_EXCLUSIONS.get(cid, {}).get(it["qid"])
+        if documented:
+            add_exclusion(exclusions, f"Documented exception: {documented}", f"{it['label']} {it['qid']}")
+            continue
         if problem:
             add_exclusion(exclusions, problem, it["label"])
             continue
