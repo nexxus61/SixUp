@@ -1,0 +1,77 @@
+// SixUp — briefing, finish summary, loading skeleton and error screens.
+
+import { formatDuration } from "../engine/index.js";
+import { h, ICONS } from "./dom.js";
+import { rankChangeText, scoreBreakdownText, splitSortLabel } from "./labels.js";
+
+/** Start screen, shown until the player presses Play. */
+export function renderBriefing({ puzzle, mode, dayNumber, onPlay }) {
+  const { top, bottom } = splitSortLabel(puzzle.sortLabel, puzzle.direction);
+  const archive = mode === "archive";
+  return h("section", { class: "briefing", "aria-labelledby": "briefing-title" },
+    h("p", { class: "eyebrow", text: archive ? `ARCHIVE · DAY #${dayNumber} · PRACTICE` : "TODAY'S PUZZLE" }),
+    h("h1", { class: "briefing__title", id: "briefing-title", text: puzzle.title }),
+    h("div", { class: "direction-badge", "aria-label": `Order from ${top} at the top to ${bottom} at the bottom` },
+      h("span", { text: `▲ ${top}` }), h("span", { "aria-hidden": "true", text: "→" }), h("span", { text: `▼ ${bottom}` })),
+    puzzle.prompt ? h("p", { class: "briefing__prompt", text: puzzle.prompt }) : null,
+    h("div", { class: "rules" },
+      h("h2", { class: "rules__title", text: "QUICK RULES" }),
+      h("ul", { class: "rules__list" },
+        h("li", { text: "Drag a card, or tap two cards to swap them." }),
+        h("li", { text: "Lock cards one at a time. Locked cards stay put." }),
+        h("li", { text: "1 Warning Shield: your first wrong lock bounces back with a hint (1 spot or 2+ spots away)." }),
+        h("li", { text: "Locking the 5th card locks the 6th and ends the game." }),
+        h("li", { text: "Speed bonus: full for the first 10 seconds, then it fades." }),
+        h("li", { class: "hof-note", text: "Top 3 monthly players are featured in the Hall of Fame." }))),
+    archive ? h("p", { class: "briefing__hint", text: "Archive games are practice: they never count for leaderboards or streaks." }) : null,
+    h("button", { class: "btn btn--primary btn--block", type: "button", id: "play-btn", onclick: onPlay, text: "Play Puzzle" }),
+    h("p", { class: "briefing__hint", text: "Timer starts when you press Play" }));
+}
+
+function revealTone(card) {
+  const off = Math.abs(card.delta);
+  return off === 0 ? "correct" : off === 1 ? "near" : "far";
+}
+
+/** Clean finish summary (4B-1): score, shield, breakdown, the 6 cards in true order, Copy Result. */
+export function renderFinish({ view, onCopy }) {
+  const archive = view.mode === "archive";
+  const shield = view.shieldIntact
+    ? h("span", { class: "pill pill--shield", text: "🛡️ Perfect Shield" })
+    : h("span", { class: "pill pill--broken", text: `💥 Shield (G₀: ${view.preShieldCorrectCount})` });
+  return h("section", { class: "finish", "aria-labelledby": "finish-score" },
+    h("p", { class: "eyebrow", text: archive ? "PRACTICE RESULT" : "TODAY'S RESULT" }),
+    h("h1", { class: "finish__score", id: "finish-score", "aria-label": `${view.score.total} out of 1000` },
+      String(view.score.total), h("small", { text: " / 1000" })),
+    h("div", { class: "finish__meta" },
+      shield,
+      h("span", { class: "pill", text: `⏱ ${formatDuration(view.elapsedMs)}` }),
+      h("span", { class: "pill", text: `${view.correctCount}/6 correct` })),
+    h("p", { class: "finish__breakdown", text: scoreBreakdownText(view) }),
+    h("ol", { class: "reveal", "aria-label": "The correct order" },
+      view.actualOrder.map((card) => h("li", { class: `reveal__item reveal__item--${revealTone(card)}` },
+        h("span", { class: "reveal__rank", text: `#${card.actualRank}` }),
+        h("div", { class: "reveal__text" },
+          h("span", { class: "reveal__label", text: card.label }),
+          h("span", { class: "reveal__change", text: `${card.slotEmoji} ${rankChangeText(card)}` })),
+        h("span", { class: "reveal__value", text: card.display })))),
+    h("button", { class: "btn btn--primary btn--block", type: "button", id: "copy-btn", onclick: onCopy },
+      h("span", { class: "btn__icon", "aria-hidden": "true", html: ICONS.copy }), "Copy Result"),
+    view.sourceNote ? h("p", { class: "finish__note", text: `Source: ${view.sourceNote}` }) : null,
+    archive ? h("p", { class: "finish__note", text: "Practice game: not counted on leaderboards." }) : null);
+}
+
+export function renderLoading() {
+  return h("div", { class: "skeleton", role: "status", "aria-label": "Loading today's puzzle" },
+    h("div", { class: "skeleton__bar" }),
+    ...Array.from({ length: 6 }, () => h("div", { class: "skeleton__card" })),
+    h("div", { class: "skeleton__bar" }));
+}
+
+export function renderError({ onRetry, detail }) {
+  return h("div", { class: "error-box", role: "alert" },
+    h("h2", { text: "Couldn't load the puzzle" }),
+    h("p", { text: "Check your connection and try again." }),
+    detail ? h("p", { class: "error-box__detail", text: detail }) : null,
+    h("button", { class: "btn btn--primary", type: "button", id: "retry-btn", onclick: onRetry, text: "Retry" }));
+}
