@@ -1,7 +1,9 @@
 // SixUp 4B-3 tests — difficulty layer: percentile ranks and ties, σ_cat overrides (engine ↔ logger),
-// Φ without Math.exp, expected errors, Easy < Medium < Hard multipliers on the 0.05 grid in [1.00, 1.75],
-// determinism, difficulty-aware draws, finalScore, locked saves, stats, share texts, Practice / Sandbox
-// isolation and the enriched data pool. No DOM and no network.
+// Φ without Math.exp, expected errors, Easy < Medium < Hard multipliers on the 0.05 grid in [1.00, 2.50]
+// (4B-3c scale: Easy 1.00–1.40, Medium 1.30–1.95, Hard 1.70–2.50; 4B-3 saves keep their multiplier), 1–5 stars
+// straight from the multiplier, the 5–10 % ceiling band, determinism, difficulty-aware draws, finalScore up to
+// 2500, locked saves, stats, share texts, Practice / Sandbox isolation and the enriched data pool. No DOM and no
+// network.
 // Run: node --test "tests-js/**/*.test.mjs"
 
 import assert from "node:assert/strict";
@@ -11,8 +13,8 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import {
-  CANDIDATE_HANDS, DIFFICULTY_LEVELS, DIFFICULTY_TARGETS, DYNAMIC_MAX, MAX_FINAL_SCORE, MODE_BASE_MULTIPLIER,
-  MULTIPLIER_MAX, MULTIPLIER_MIN, NEUTRAL_FAME, applyMultiplier, buildDailyDifficulties, categoryModel,
+  CANDIDATE_HANDS, DIFFICULTY_LEVELS, DIFFICULTY_TARGETS, LEGACY_MULTIPLIER_RANGES, MAX_FINAL_SCORE,
+  MODE_BASE_MULTIPLIER, MODE_DYNAMIC_RANGE, MULTIPLIER_MAX, MULTIPLIER_MIN, NEUTRAL_FAME, STAR_CEILINGS, applyMultiplier, buildDailyDifficulties, categoryModel,
   computeDifficultyStars, computeMultiplier, createGameState, createPuzzle, difficultyLabel, difficultyPreview,
   difficultySeed, drawDailyHand, expectedErrors, famePercentileOf, famePool, formatMultiplier, formatShareCard,
   getPublicView, handExpectedErrors, isValidMultiplier, itemSigma, lockSlot, multiplierRange, normalCdf,
@@ -35,7 +37,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const T0 = 1_800_000_000_000;
 const manifest = JSON.parse(readFileSync(join(ROOT, "data", "manifest.json"), "utf8"));
 const categories = new Map(manifest.categories.map((c) => [c.id, JSON.parse(readFileSync(join(ROOT, c.file), "utf8"))]));
-const NEUTRAL = new Set(["countries-gdp-per-capita", "countries-gdp", "country-area", "country-population"]);
+// The 4 country categories have no QIDs: neutral 0.5 until scripts/enrich_fame.py looks them up by English
+// Wikipedia title (Phase 4B-3c); a category whose items are all 0.5 has no real fame data.
+const TITLE_CATEGORIES = new Set(["countries-gdp-per-capita", "countries-gdp", "country-area", "country-population"]);
+const hasRealFame = (category) => !category.items.every((item) => famePercentileOf(item) === NEUTRAL_FAME);
 // famePercentile comes from the scripts/enrich_fame.py data run; until it lands every card is neutral (0.5),
 // so the checks that need real fame values wait for it (reported as skipped, never as passed).
 const POOL_ENRICHED = [...categories.values()].every((c) => c.items.every((item) => "famePercentile" in item));
@@ -181,50 +186,101 @@ test("σ_cat overrides: validated, applied by the engine and logged with the sam
 });
 
 // ---------------------------------------------------------------------------- multiplier, grid, stars
-test("multiplier: S4 bases, +0.00…0.40 from E, clamp [1.00, 1.75], 0.05 grid (Math.round(raw · 20) / 20)", () => {
-  assert.deepEqual(MODE_BASE_MULTIPLIER, { easy: 1, medium: 1.15, hard: 1.35 });
-  assert.equal(DYNAMIC_MAX, 0.4);
+test("multiplier: 4B-3c bases and ranges, clamp [1.00, 2.50], 0.05 grid (Math.round(raw · 20) / 20)", () => {
+  assert.deepEqual(MODE_BASE_MULTIPLIER, { easy: 1, medium: 1.3, hard: 1.7 });
+  assert.deepEqual(MODE_DYNAMIC_RANGE, { easy: 0.4, medium: 0.65, hard: 0.8 });
+  assert.equal(MULTIPLIER_MIN, 1);
+  assert.equal(MULTIPLIER_MAX, 2.5);
   assert.equal(roundMultiplier(1.333), 1.35);
   assert.equal(roundMultiplier(1.312), 1.3);
   assert.equal(roundMultiplier(0.4), 1);
-  assert.equal(roundMultiplier(2.4), 1.75);
-  assert.equal(roundMultiplier(1.75), 1.75);
+  assert.equal(roundMultiplier(2.4), 2.4);
+  assert.equal(roundMultiplier(2.474), 2.45);
+  assert.equal(roundMultiplier(3.1), 2.5);
+  assert.equal(roundMultiplier(2.5), 2.5);
+  assert.deepEqual(multiplierRange("easy"), [1, 1.4]);
+  assert.deepEqual(multiplierRange("medium"), [1.3, 1.95]);
+  assert.deepEqual(multiplierRange("hard"), [1.7, 2.5]);
   for (const level of DIFFICULTY_LEVELS) {
     const [lo, hi] = DIFFICULTY_TARGETS[level];
+    const [floor, ceiling] = multiplierRange(level);
+    assert.ok(lo < hi, level);
     assert.equal(computeMultiplier(level, 0).multiplier, MODE_BASE_MULTIPLIER[level], `${level}: E ≤ lo → base`);
     assert.equal(computeMultiplier(level, lo).dynamic, 0);
-    assert.equal(computeMultiplier(level, hi).multiplier, Math.min(MULTIPLIER_MAX, roundMultiplier(MODE_BASE_MULTIPLIER[level] + 0.4)));
-    assert.equal(computeMultiplier(level, 99).dynamic, DYNAMIC_MAX);
+    assert.equal(computeMultiplier(level, hi).multiplier, ceiling, `${level}: E ≥ hi → ceiling`);
+    assert.equal(computeMultiplier(level, 99).dynamic, MODE_DYNAMIC_RANGE[level]);
+    let previous = 0;
     for (let e = 0; e <= 7.5; e += 0.05) {
       const { multiplier } = computeMultiplier(level, e);
-      assert.ok(multiplier >= MULTIPLIER_MIN && multiplier <= MULTIPLIER_MAX);
+      assert.ok(multiplier >= floor && multiplier <= ceiling, `${level} E ${e}: ${multiplier}`);
       assert.equal(multiplier, Math.round(multiplier * 20) / 20, "0.05 grid");
+      assert.ok(multiplier >= previous, "never falls as E grows");
       assert.ok(isValidMultiplier(multiplier, level));
+      previous = multiplier;
     }
   }
-  assert.deepEqual(multiplierRange("easy"), [1, 1.4]);
-  assert.deepEqual(multiplierRange("medium"), [1.15, 1.55]);
-  assert.deepEqual(multiplierRange("hard"), [1.35, 1.75]);
   assert.equal(isValidMultiplier(1.12), false, "off the grid");
-  assert.equal(isValidMultiplier(1.1, "hard"), false, "below the Hard range");
-  assert.equal(isValidMultiplier(1.8), false);
+  assert.equal(isValidMultiplier(2.55), false, "above ×2.50");
+  assert.equal(isValidMultiplier(2.5), true);
+  assert.equal(isValidMultiplier(1.1, "hard"), false, "below the Hard range (both scales)");
+  assert.equal(isValidMultiplier(2, "medium"), false, "above the Medium range (both scales)");
+  assert.equal(isValidMultiplier(1.45, "easy"), false);
+  assert.equal(isValidMultiplier(1.8, "hard"), true);
+  assert.equal(isValidMultiplier(1.5, "expert"), false);
   assert.throws(() => computeMultiplier("expert", 1), RangeError);
   assert.throws(() => computeMultiplier("easy", -1), RangeError);
-  assert.equal(computeDifficultyStars(1, 0), 1);
-  assert.equal(computeDifficultyStars(1.75, 9), 5);
-  for (let m = 1; m <= 1.75; m += 0.05) for (const e of [0, 1, 2.5, 4]) {
-    const s = computeDifficultyStars(roundMultiplier(m), e);
-    assert.ok(Number.isInteger(s) && s >= 1 && s <= 5);
-  }
   assert.equal(formatMultiplier(1), "×1.00");
   assert.equal(formatMultiplier(1.15), "×1.15");
-  assert.equal(formatMultiplier(1.5), "×1.50");
-  assert.equal(formatMultiplier(1.75), "×1.75");
+  assert.equal(formatMultiplier(1.95), "×1.95");
+  assert.equal(formatMultiplier(2.05), "×2.05");
+  assert.equal(formatMultiplier(2.5), "×2.50");
   assert.equal(difficultyLabel("hard"), "Hard");
   assert.equal(difficultyLabel(null), "Classic");
 });
 
-test("every day of a year: Easy < Medium < Hard, each inside its own range, stars never fall", () => {
+test("multiplier: games saved under the 4B-3 scale keep their multiplier for their level", () => {
+  assert.deepEqual(LEGACY_MULTIPLIER_RANGES, { easy: [1, 1.4], medium: [1.15, 1.55], hard: [1.35, 1.75] });
+  for (const [level, [low, high]] of Object.entries(LEGACY_MULTIPLIER_RANGES)) {
+    for (let steps = Math.round(low * 20); steps <= Math.round(high * 20); steps += 1) {
+      assert.ok(isValidMultiplier(steps / 20, level), `${level} ${steps / 20}`);
+    }
+  }
+  assert.equal(isValidMultiplier(1.15, "medium"), true, "old Medium floor");
+  assert.equal(isValidMultiplier(1.35, "hard"), true, "old Hard floor");
+  assert.equal(isValidMultiplier(1.1, "medium"), false);
+  assert.equal(isValidMultiplier(1.3, "hard"), false);
+  // … but a new day never deals them: every computed multiplier sits on the 4B-3c range of its level
+  for (const level of DIFFICULTY_LEVELS) {
+    const [floor] = multiplierRange(level);
+    assert.ok(computeMultiplier(level, 0).multiplier >= floor, level);
+  }
+});
+
+test("stars: 1–5 straight from the rounded multiplier (≤1.20 · 1.25–1.50 · 1.55–1.85 · 1.90–2.20 · ≥2.25)", () => {
+  assert.deepEqual(STAR_CEILINGS, [1.2, 1.5, 1.85, 2.2]);
+  const expected = (steps) => (steps <= 24 ? 1 : steps <= 30 ? 2 : steps <= 37 ? 3 : steps <= 44 ? 4 : 5);
+  let previous = 1;
+  for (let steps = 20; steps <= 50; steps += 1) {
+    const stars = computeDifficultyStars(steps / 20);
+    assert.equal(stars, expected(steps), `×${(steps / 20).toFixed(2)}`);
+    assert.ok(stars >= previous, "monotone");
+    previous = stars;
+  }
+  const table = [[1, 1], [1.2, 1], [1.25, 2], [1.5, 2], [1.55, 3], [1.85, 3], [1.9, 4], [2.2, 4], [2.25, 5], [2.5, 5]];
+  for (const [m, stars] of table) assert.equal(computeDifficultyStars(m), stars, `×${m}`);
+  // float noise never shifts a band: off-grid input is rounded to the 0.05 grid first
+  assert.equal(computeDifficultyStars(1.2 + 1e-12), 1);
+  assert.equal(computeDifficultyStars(1.224), 1);
+  assert.equal(computeDifficultyStars(1.226), 2);
+  assert.equal(computeDifficultyStars(0.5), 1);
+  assert.equal(computeDifficultyStars(9), 5);
+  // the level ranges map onto these stars: Easy 1–2★, Medium 2–4★, Hard 3–5★
+  assert.deepEqual(multiplierRange("easy").map(computeDifficultyStars), [1, 2]);
+  assert.deepEqual(multiplierRange("medium").map(computeDifficultyStars), [2, 4]);
+  assert.deepEqual(multiplierRange("hard").map(computeDifficultyStars), [3, 5]);
+});
+
+test("every day of a year: Easy < Medium < Hard, each inside its own 4B-3c range, stars from the multiplier", () => {
   const meanE = { easy: 0, medium: 0, hard: 0 };
   const meanM = { easy: 0, medium: 0, hard: 0 };
   for (let day = 1; day <= 365; day += 1) {
@@ -234,8 +290,11 @@ test("every day of a year: Easy < Medium < Hard, each inside its own range, star
     assert.ok(e.difficultyStars <= m.difficultyStars && m.difficultyStars <= h.difficultyStars, `day ${day} stars`);
     for (const level of DIFFICULTY_LEVELS) {
       const entry = levels[level];
+      const [floor, ceiling] = multiplierRange(level);
+      assert.ok(entry.multiplier >= floor && entry.multiplier <= ceiling, `day ${day} ${level} ${entry.multiplier}`);
       assert.ok(isValidMultiplier(entry.multiplier, level), `day ${day} ${level} ${entry.multiplier}`);
-      assert.ok(entry.dynamic >= 0 && entry.dynamic <= DYNAMIC_MAX + 1e-9);
+      assert.ok(entry.dynamic >= 0 && entry.dynamic <= MODE_DYNAMIC_RANGE[level] + 1e-9);
+      assert.equal(entry.difficultyStars, computeDifficultyStars(entry.multiplier), `day ${day} ${level} stars`);
       meanE[level] += entry.expectedErrors / 365;
       meanM[level] += entry.multiplier / 365;
     }
@@ -248,6 +307,24 @@ test("real pool: over a year the dynamic part spreads each level across its rang
   for (const level of DIFFICULTY_LEVELS) {
     const seen = new Set(Array.from({ length: 365 }, (_, i) => dayOf(i + 1).levels[level].multiplier));
     assert.ok(seen.size >= 5, `${level}: ${[...seen].join(", ")}`);
+  }
+});
+
+test("real pool: each level sits at its ceiling on 5–10 % of the days with real fame data (no inflation)", NEEDS_FAME, () => {
+  const atCeiling = { easy: 0, medium: 0, hard: 0 };
+  let days = 0;
+  for (let day = 1; day <= 365; day += 1) {
+    if (!hasRealFame(categories.get(specOf(day).categoryId))) continue;   // a country category before 4B-3c's run
+    days += 1;
+    const { levels } = dayOf(day);
+    for (const level of DIFFICULTY_LEVELS) {
+      if (levels[level].multiplier === multiplierRange(level)[1]) atCeiling[level] += 1;
+    }
+  }
+  assert.ok(days >= 300, `days with real fame data: ${days}`);
+  for (const level of DIFFICULTY_LEVELS) {
+    const pct = (100 * atCeiling[level]) / days;
+    assert.ok(pct >= 5 && pct <= 10, `${level}: at its ceiling on ${pct.toFixed(1)} % (${atCeiling[level]}/${days})`);
   }
 });
 
@@ -280,13 +357,13 @@ test("draws: Easy from the most famous pool, Hard from the whole pool with the h
   }
 });
 
-test("real pool: on QID categories Easy hands are better known than Hard hands", NEEDS_FAME, () => {
+test("real pool: on categories with real fame data Easy hands are better known than Hard hands", NEEDS_FAME, () => {
   let easier = 0;
   let total = 0;
   for (let day = 1; day <= 120; day += 1) {
     const spec = specOf(day);
-    if (NEUTRAL.has(spec.categoryId)) continue;
     const category = categories.get(spec.categoryId);
+    if (!hasRealFame(category)) continue;
     const fame = new Map(category.items.map((i) => [i.id, i.famePercentile]));
     const { levels } = dayOf(day);
     const mean = (level) => levels[level].hand.solutionIds.reduce((s, id) => s + fame.get(id), 0) / 6;
@@ -329,14 +406,18 @@ test("briefing preview is spoiler-free: level, multiplier and stars only", () =>
 
 // ---------------------------------------------------------------------------- final score
 test("finalScore = round(baseScore × multiplier), exact on the 0.05 grid (a true .5 rounds up)", () => {
-  assert.equal(MAX_FINAL_SCORE, 1750);
+  assert.equal(MAX_FINAL_SCORE, 2500);
   assert.equal(applyMultiplier(880, 1.35), 1188);
   assert.equal(applyMultiplier(1000, 1.75), 1750);
+  assert.equal(applyMultiplier(1000, 2.5), 2500);
+  assert.equal(applyMultiplier(880, 2.35), 2068);
+  assert.equal(applyMultiplier(999, 2.45), 2448, "2447.55 rounds up");
+  assert.throws(() => applyMultiplier(1000, 2.55), RangeError);
   assert.equal(applyMultiplier(512, 1), 512);
   assert.equal(applyMultiplier(0, 1.5), 0);
   assert.equal(applyMultiplier(50, 1.15), 58, "57.5 rounds up (the binary 1.15 would give 57)");
   let same = 0;
-  for (let steps = 20; steps <= 35; steps += 1) {
+  for (let steps = 20; steps <= 50; steps += 1) {
     const m = steps / 20;
     for (let base = 0; base <= 1000; base += 1) {
       const exact = applyMultiplier(base, m);
@@ -394,8 +475,11 @@ test("loader: every day has three level puzzles; a save's locked multiplier wins
   const locked = loaded.day.puzzleFor("medium", { multiplier: low, difficultyStars: 2 });
   assert.equal(locked.multiplier, low);
   assert.equal(locked.difficultyStars, 2);
-  assert.equal(loaded.day.puzzleFor("medium", { multiplier: 1.75 }).multiplier, reference.levels.medium.multiplier,
+  assert.equal(loaded.day.puzzleFor("medium", { multiplier: 2 }).multiplier, reference.levels.medium.multiplier,
     "a multiplier outside the level's range is ignored");
+  const legacy = loaded.day.puzzleFor("medium", { multiplier: 1.15, difficultyStars: 2 });
+  assert.equal(legacy.multiplier, 1.15, "a save from the 4B-3 scale keeps its locked multiplier");
+  assert.equal(legacy.difficultyStars, 2);
   assert.throws(() => loaded.day.puzzleFor("expert"), RangeError);
 });
 
@@ -437,7 +521,7 @@ test("saves: the level and multiplier are locked in the save; mismatches and edi
   assert.equal(archiveBadge(summary).text, `${done.result.finalScore} pts · ${formatMultiplier(hard.multiplier)}`);
 
   // the same cards with another multiplier, or another level, never resume this save (it is removed)
-  const other = { ...hard, multiplier: hard.multiplier === 1.75 ? 1.7 : 1.75 };
+  const other = { ...hard, multiplier: hard.multiplier === 2.5 ? 2.45 : 2.5 };
   assert.equal(store.loadGame({ dayNumber: 5, mode: "daily", puzzle: other }), null);
   assert.equal(backing.getItem(KEYS.game("daily", 5)), null);
   // an edited multiplier in the save is refused as well
@@ -476,22 +560,26 @@ test("stats: Avg Score and Best use the final score; the distribution stays on t
   const rec = (dayNumber, score, extra = {}) => ({ dayNumber, mode: "daily", status: "finished", score, shieldIntact: true,
                                                     title: `T${dayNumber}`, ...extra });
   const records = [
-    rec(1, 800, { difficulty: "hard", multiplier: 1.5 }),          // final 1200
+    rec(1, 800, { difficulty: "hard", multiplier: 2.25 }),         // final 1800
     rec(2, 950),                                                    // classic, final 950
     rec(3, 900, { difficulty: "easy", multiplier: 1.1 }),          // final 990
     rec(4, 700, { difficulty: "medium", multiplier: 1.3, finalScore: 1750 }),   // stored final ignored → 910
     rec(5, 600, { difficulty: "hard", multiplier: 1.1 }),          // 1.10 is not a Hard multiplier → Classic
+    rec(6, 1000, { difficulty: "hard", multiplier: 2.5 }),         // the maximum: 2500
+    rec(7, 500, { difficulty: "medium", multiplier: 1.15 }),       // a 4B-3 save still counts: 575
   ];
-  const stats = computeStats(records, 5);
-  assert.equal(stats.played, 5);
-  assert.equal(stats.avgScore, Math.round((1200 + 950 + 990 + 910 + 600) / 5));
-  assert.deepEqual(stats.best, { score: 1200, dayNumber: 1, title: "T1", categoryId: null, baseScore: 800,
-                                 difficulty: "hard", multiplier: 1.5 });
-  assert.deepEqual(stats.distribution.map((b) => b.count), [2, 1, 2, 0, 0], "bands use the 0..1000 base score");
-  assert.deepEqual(stats.modes, { easy: 1, medium: 1, hard: 1, classic: 2 });
-  assert.equal(stats.avgMultiplier, Math.round(((1.5 + 1 + 1.1 + 1.3 + 1) / 5) * 100) / 100);
-  assert.equal(modeSummaryText(stats), "Easy 1 · Medium 1 · Hard 1 · Classic 2 · Avg ×1.20");
+  const stats = computeStats(records, 7);
+  assert.equal(stats.played, 7);
+  assert.equal(stats.avgScore, Math.round((1800 + 950 + 990 + 910 + 600 + 2500 + 575) / 7));
+  assert.deepEqual(stats.best, { score: 2500, dayNumber: 6, title: "T6", categoryId: null, baseScore: 1000,
+                                 difficulty: "hard", multiplier: 2.5 });
+  assert.deepEqual(stats.distribution.map((b) => b.count), [3, 1, 2, 1, 0], "bands use the 0..1000 base score");
+  assert.deepEqual(stats.modes, { easy: 1, medium: 2, hard: 2, classic: 2 });
+  assert.equal(stats.avgMultiplier, 1.47);
+  assert.equal(modeSummaryText(stats), "Easy 1 · Medium 2 · Hard 2 · Classic 2 · Avg ×1.45");
   assert.deepEqual(recordFinal(records[3]), { difficulty: "medium", multiplier: 1.3, finalScore: 910 });
+  assert.deepEqual(recordFinal(records[5]), { difficulty: "hard", multiplier: 2.5, finalScore: 2500 });
+  assert.deepEqual(recordFinal(records[6]), { difficulty: "medium", multiplier: 1.15, finalScore: 575 });
   // Practice and Sandbox games stay out, whatever their level
   const isolated = computeStats([
     rec(1, 990, { mode: "archive", difficulty: "hard", multiplier: 1.75 }),
@@ -503,15 +591,15 @@ test("stats: Avg Score and Best use the final score; the distribution stays on t
 test("history keeps the level; the final score is recomputed from base × multiplier", () => {
   const store = createLocalStore(createMemoryStorage(), { now: () => T0 });
   assert.equal(store.recordDailyResult({ dayNumber: 3, score: 880, shieldIntact: true, difficulty: "hard",
-                                         multiplier: 1.35, difficultyStars: 4, finalScore: 9999 }), true);
+                                         multiplier: 2.35, difficultyStars: 5, finalScore: 9999 }), true);
   const [entry] = store.getHistory();
-  assert.equal(entry.finalScore, 1188);
+  assert.equal(entry.finalScore, 2068);
   assert.equal(entry.baseScore, 880);
   assert.equal(entry.difficulty, "hard");
-  assert.equal(entry.difficultyStars, 4);
+  assert.equal(entry.difficultyStars, 5);
   assert.equal(store.recordDailyResult({ dayNumber: 4, score: 500, shieldIntact: true, difficulty: "easy", multiplier: 1.6 }),
     false, "a multiplier outside the level's range is a broken entry");
-  assert.equal(computeStats(store.getHistory(), 5).avgScore, 1188);
+  assert.equal(computeStats(store.getHistory(), 5).avgScore, 2068);
 });
 
 // ---------------------------------------------------------------------------- Practice & Sandbox isolation
@@ -562,6 +650,9 @@ test("UI texts: stars, level badge, equation, archive badge, share text and card
   assert.equal(archiveBadge({ status: "finished", score: 880, finalScore: 1188, multiplier: 1.35, difficulty: "hard",
                               shieldIntact: true }).text, "1188 pts · ×1.35");
   assert.equal(archiveBadge({ status: "finished", score: 880, shieldIntact: true }).text, "880 / 1000");
+  assert.equal(archiveBadge({ status: "finished", score: 1000, finalScore: 2500, multiplier: 2.5, difficulty: "hard",
+                              shieldIntact: true }).text, "2500 pts · ×2.50");
+  assert.equal(difficultyBadgeText({ difficulty: "hard", multiplier: 2.5 }), "HARD · ×2.50");
 
   const spec = specOf(5);
   const category = categories.get(spec.categoryId);
@@ -586,12 +677,12 @@ test("logger: level fields on events and snapshots, classic for games without a 
   assert.deepEqual(difficultyLogDetail({ difficulty: "medium", multiplier: 1.3 }), { difficulty: "medium", multiplier: 1.3 });
   assert.deepEqual(difficultyLogDetail({ difficulty: null, multiplier: 1 }), { difficulty: "classic", multiplier: 1 });
   assert.deepEqual(difficultyLogDetail(null), { difficulty: "classic", multiplier: 1 });
-  assert.deepEqual(difficultyLogDetail({ difficulty: "hard", multiplier: 1.55, sigmaCat: 1.2, solutionIds: ["x"] }),
-    { difficulty: "hard", multiplier: 1.55, sigmaCat: 1.2 }, "only the level fields, never cards");
+  assert.deepEqual(difficultyLogDetail({ difficulty: "hard", multiplier: 2.35, sigmaCat: 1.2, solutionIds: ["x"] }),
+    { difficulty: "hard", multiplier: 2.35, sigmaCat: 1.2 }, "only the level fields, never cards");
   const snap = createDiagnosticSnapshot({ appVersion: "0.4.2", dayNumber: 5, mode: "daily", categoryId: "capitals-latitude",
-                                          difficulty: { difficulty: "hard", multiplier: 1.6 } });
+                                          difficulty: { difficulty: "hard", multiplier: 2.5 } });
   assert.equal(snap.difficulty, "hard");
-  assert.match(formatSnapshot(snap), /Puzzle: Day #5 · daily · capitals-latitude · HARD ×1\.60/);
+  assert.match(formatSnapshot(snap), /Puzzle: Day #5 · daily · capitals-latitude · HARD ×2\.50/);
   const old = createDiagnosticSnapshot({ appVersion: "0.4.2", dayNumber: 5, mode: "daily" });
   assert.equal("difficulty" in old, false);
 });
@@ -615,12 +706,16 @@ test("data pool: famePercentile is on every item or on none (never a half-enrich
   assert.equal(flags.size, 1);
 });
 
-test("data pool: every item carries famePercentile; 4 categories without QIDs are neutral", NEEDS_FAME, () => {
+test("data pool: every item carries famePercentile; country categories neutral or ranked by title", NEEDS_FAME, () => {
   for (const [id, category] of categories) {
     const fames = category.items.map((item) => item.famePercentile);
     assert.ok(fames.every((f) => typeof f === "number" && f >= 0 && f <= 1), id);
-    if (NEUTRAL.has(id)) assert.deepEqual(new Set(fames), new Set([0.5]), id);
-    else {
+    if (!hasRealFame(category)) assert.ok(TITLE_CATEGORIES.has(id), `${id}: only the country categories may be all 0.5`);
+    else if (TITLE_CATEGORIES.has(id)) {
+      // ranked by English Wikipedia title (4B-3c); a few unmatched titles may keep the median 0.5
+      assert.ok(Math.min(...fames) <= 0.05 && Math.max(...fames) >= 0.95, id);
+      assert.ok(new Set(fames).size > fames.length / 2, id);
+    } else {
       // Percentile ranks: k items tied at the bottom share rank (k − 1) / 2 / (n − 1), k tied at the top
       // 1 − (k − 1) / 2 / (n − 1) — so without ties the range is exactly 0 … 1.
       const n = fames.length;
@@ -637,7 +732,8 @@ test("data pool: every item carries famePercentile; 4 categories without QIDs ar
 
 test("rules spec documents the levels, the multiplier and finalScore", () => {
   const rules = readFileSync(join(ROOT, "docs", "game-rules.md"), "utf8");
-  for (const phrase of ["## 7. Difficulty Levels", "finalScore", "×1.00", "1.75", "σ_cat", "famePercentile", "Φ"]) {
+  for (const phrase of ["## 7. Difficulty Levels", "finalScore", "×1.00", "×2.50", "2500", "1.25–1.50", "σ_cat",
+                        "famePercentile", "Φ", "sites=enwiki"]) {
     assert.ok(rules.includes(phrase), phrase);
   }
   assert.deepEqual(DIFFICULTY_LEVELS, ["easy", "medium", "hard"]);

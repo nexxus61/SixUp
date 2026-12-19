@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SixUp - Phase 4B-3 / 4B-3b: fame enrichment of the verified data pool.
+"""SixUp - Phase 4B-3 / 4B-3b / 4B-3c: fame enrichment of the verified data pool.
 
 Adds `famePercentile` (0..1, 1 = most famous) to every item of every data/categories/*.json file,
 for the difficulty layer of the game engine (src/engine/difficulty.js, docs/game-rules.md §7).
@@ -22,10 +22,23 @@ Rules (docs/data-pipeline-standards.md):
     sitelinks of its target entity (wbgetentities resolves it with redirects=yes; a redirect returned
     without sitelinks is fetched again under its target QID).
   * The QID of an item is its `id` (Q123) or the `Wikidata Q123` of its `sourceRef`.
+  * Phase 4B-3c — the 4 country categories without QIDs (TITLE_CATEGORIES: World Bank / REST Countries)
+    are looked up by their English Wikipedia title on the same API (Wikidata source only):
+      https://www.wikidata.org/w/api.php?action=wbgetentities&sites=enwiki&titles=A|B|…&props=sitelinks
+      &redirects=yes&format=json
+    at most 50 titles per request, same User-Agent, pause and 429 / 5xx backoff. The title of an item is
+    its label, or COUNTRY_TITLE_ALIASES[label] for the few labels that are not the exact article title
+    (USA -> United States, Czechia -> Czech Republic, DR Congo -> Democratic Republic of the Congo, …;
+    a batch of titles is matched exactly, Wikipedia redirects are not followed). A title the batch does
+    not match is asked once more on its own with normalize=yes (Wikidata then resolves it against
+    en.wikipedia on its side; this script still contacts www.wikidata.org only). Fame = len(sitelinks)
+    of the matched item, ranked like every other category. A title that still has no match keeps the
+    category median 0.5 (listed in the report); more than MAX_UNMATCHED_SHARE unmatched items fail.
   * famePercentile = in-category percentile rank of the sitelinks count: rank / (n - 1) with
     0-based ranks of the ascending order; equal counts share their average rank; one item -> 0.5.
     Rounded to 4 decimals.
-  * Categories without QIDs (World Bank, REST Countries) get the neutral 0.5 for every item.
+  * Any other category without QIDs (and the title categories with --source qlever) gets the neutral
+    0.5 for every item.
   * Nothing else changes: no item is added, removed or reordered and no value, label or display text
     is touched. Each enriched category gets one `sources` entry for its sitelinks requests (replacing an
     earlier fame entry of either source on a re-run). Raw responses and a per-category cache go to
@@ -60,12 +73,13 @@ import re
 import socket
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SCRIPT_VERSION = "1.1.0"
+SCRIPT_VERSION = "1.2.0"
 GENERATOR = f"scripts/enrich_fame.py v{SCRIPT_VERSION}"
 FIELD = "famePercentile"
 NEUTRAL_FAME = 0.5
@@ -94,7 +108,67 @@ QID_RE = re.compile(r"^Q[1-9]\d*$")
 SOURCE_REF_QID_RE = re.compile(r"\bWikidata (Q[1-9]\d*)\b")
 WIKIDATA_SOURCE_PREFIX = "Wikidata API wbgetentities: sitelinks for famePercentile"
 QLEVER_SOURCE_PREFIX = "QLever Wikidata SPARQL: sitelinks for famePercentile"
-FAME_SOURCE_PREFIXES = (WIKIDATA_SOURCE_PREFIX, QLEVER_SOURCE_PREFIX)
+WIKIDATA_TITLE_SOURCE_PREFIX = "Wikidata API wbgetentities (enwiki titles): sitelinks for famePercentile"
+FAME_SOURCE_PREFIXES = (WIKIDATA_SOURCE_PREFIX, WIKIDATA_TITLE_SOURCE_PREFIX, QLEVER_SOURCE_PREFIX)
+
+# Phase 4B-3c: categories without QIDs whose items are looked up by English Wikipedia title.
+TITLE_SITE = "enwiki"
+TITLE_CATEGORIES = frozenset({"countries-gdp", "countries-gdp-per-capita", "country-area", "country-population"})
+TITLE_CACHE_FORMAT = "sixup-fame-wbgetentities-titles/1"
+MAX_UNMATCHED_SHARE = 0.10                 # more unmatched titles than this share of a category -> fail
+MAX_SINGLE_TITLE_REQUESTS = 20             # normalize=yes retries per category (one title each)
+
+# Label -> exact English Wikipedia article title, for the labels that are not the title themselves.
+# The pool's 160 country labels (REST Countries common names) were checked on 2026-12-19 against the
+# enwiki sitelink of the Wikidata item with their ISO 3166-1 alpha-3 code (P298): every other label is
+# already the exact title. "Netherlands" stays as it is: the article (Q55) is the country people know,
+# P298 sits on the Kingdom of the Netherlands (Q29999). The World Bank spellings below keep a re-built
+# pool matching (they would otherwise only be found through the slower normalize=yes retry).
+COUNTRY_TITLE_ALIASES = {
+    # REST Countries / pool labels
+    "USA": "United States",
+    "United States of America": "United States",
+    "UK": "United Kingdom",
+    "Czechia": "Czech Republic",
+    "DR Congo": "Democratic Republic of the Congo",
+    "Bahamas": "The Bahamas",
+    "Gambia": "The Gambia",
+    "Georgia": "Georgia (country)",          # "Georgia" is a disambiguation page
+    "Ireland": "Republic of Ireland",        # "Ireland" is the island
+    "Türkiye": "Turkey",
+    "Turkiye": "Turkey",
+    "Côte d'Ivoire": "Ivory Coast",
+    "Cote d'Ivoire": "Ivory Coast",
+    "Cabo Verde": "Cape Verde",
+    "Timor-Leste": "East Timor",
+    "Micronesia": "Federated States of Micronesia",
+    "Palestine": "State of Palestine",
+    "Swaziland": "Eswatini",
+    "Holy See": "Vatican City",
+    # World Bank country names
+    "Congo, Dem. Rep.": "Democratic Republic of the Congo",
+    "Congo, Rep.": "Republic of the Congo",
+    "Bahamas, The": "The Bahamas",
+    "Gambia, The": "The Gambia",
+    "Egypt, Arab Rep.": "Egypt",
+    "Iran, Islamic Rep.": "Iran",
+    "Korea, Rep.": "South Korea",
+    "Korea, Dem. People's Rep.": "North Korea",
+    "Lao PDR": "Laos",
+    "Russian Federation": "Russia",
+    "Syrian Arab Republic": "Syria",
+    "Venezuela, RB": "Venezuela",
+    "Viet Nam": "Vietnam",
+    "Yemen, Rep.": "Yemen",
+    "Slovak Republic": "Slovakia",
+    "Kyrgyz Republic": "Kyrgyzstan",
+    "Brunei Darussalam": "Brunei",
+    "Micronesia, Fed. Sts.": "Federated States of Micronesia",
+    "Sao Tome and Principe": "São Tomé and Príncipe",
+    "St. Kitts and Nevis": "Saint Kitts and Nevis",
+    "St. Lucia": "Saint Lucia",
+    "St. Vincent and the Grenadines": "Saint Vincent and the Grenadines",
+}
 
 # Per-source network settings: allowed hosts, request URL, Accept header, time limit per request,
 # the longest Retry-After that is waited out, and the pause between two requests.
@@ -264,6 +338,27 @@ def item_qid(item: dict) -> str | None:
     return match.group(1) if match else None
 
 
+def label_key(label: str) -> str:
+    """Lookup key of a label: NFC, straight apostrophes, single spaces, case-folded."""
+    text = unicodedata.normalize("NFC", str(label)).replace("\u2019", "'").replace("\u2018", "'")
+    return " ".join(text.split()).casefold()
+
+
+_ALIAS_INDEX = {label_key(label): title for label, title in COUNTRY_TITLE_ALIASES.items()}
+
+
+def clean_title(title: str) -> str:
+    """A title as MediaWiki stores it: NFC, spaces for underscores, single spaces, first letter upper case."""
+    text = " ".join(unicodedata.normalize("NFC", str(title)).replace("_", " ").split())
+    return text[:1].upper() + text[1:]
+
+
+def item_title(item: dict) -> str:
+    """The English Wikipedia title of an item without a QID: the alias of its label, else the label."""
+    label = str(item.get("label", ""))
+    return clean_title(_ALIAS_INDEX.get(label_key(label), label))
+
+
 def percentile_ranks(counts: list[float]) -> list[float]:
     """rank / (n - 1) of the ascending order; ties share their average rank; one value -> 0.5."""
     n = len(counts)
@@ -426,6 +521,103 @@ def fetch_wikidata_sitelinks(qids: list[str], *, user_agent: str, label: str, pa
     return sitelinks, redirects, responses
 
 
+def wbgetentities_titles_url(titles: list[str], *, site: str = TITLE_SITE, normalize: bool = False) -> str:
+    """The wbgetentities request for 1..50 article titles of one site: sitelinks only, JSON.
+
+    normalize=True (one title only, as the API requires) lets Wikidata resolve the title against the
+    client wiki (capitalisation, Wikipedia redirects) before the lookup.
+    """
+    if not titles or len(titles) > WIKIDATA_BATCH:
+        raise DataError(f"a wbgetentities title batch needs 1..{WIKIDATA_BATCH} titles (got {len(titles)})")
+    if any(not str(t).strip() or "|" in str(t) for t in titles):
+        raise DataError("invalid title in batch (empty or containing '|')")
+    if normalize and len(titles) != 1:
+        raise DataError("normalize=yes needs exactly one title")
+    params = {"action": "wbgetentities", "sites": site, "titles": "|".join(titles), "props": "sitelinks",
+              "redirects": "yes", "format": "json"}
+    if normalize:
+        params["normalize"] = "yes"
+    return WIKIDATA_API_URL + "?" + urllib.parse.urlencode(params)
+
+
+def parse_wbgetentities_titles(data: bytes, requested: list[str], label: str, *, site: str = TITLE_SITE
+                               ) -> dict[str, tuple[str, int]]:
+    """{requested title: (QID, len(sitelinks))} for the titles of one wbgetentities response.
+
+    An entity is matched through its own `site` sitelink title (compared as clean_title()); a
+    `normalized` block (normalize=yes) maps a requested title to the title that was looked up. Titles
+    the API reports as missing are left out. An API `error` raises FetchError.
+    """
+    try:
+        parsed = json.loads(data.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError) as exc:
+        raise FetchError(f"{label}: response is not JSON — first 300 chars: {data[:300]!r}") from exc
+    if isinstance(parsed, dict) and isinstance(parsed.get("error"), dict):
+        error = parsed["error"]
+        raise FetchError(f"{label}: API error {error.get('code')!r}: {error.get('info')!r}")
+    entities = parsed.get("entities") if isinstance(parsed, dict) else None
+    if not isinstance(entities, dict):
+        keys = ", ".join(sorted(parsed)) if isinstance(parsed, dict) else type(parsed).__name__
+        raise FetchError(f"{label}: no `entities` object (top-level keys: {keys}); "
+                         f"first 300 chars: {data[:300]!r}")
+    by_title: dict[str, tuple[str, int]] = {}
+    for key, record in entities.items():
+        if not isinstance(record, dict) or "missing" in record:
+            continue
+        links = record.get("sitelinks")
+        if not isinstance(links, dict):
+            continue
+        own = links.get(site)
+        qid = str(record.get("id") or key)
+        if isinstance(own, dict) and own.get("title") and QID_RE.match(qid):
+            by_title.setdefault(clean_title(own["title"]), (qid, len(links)))
+    normalized: dict[str, str] = {}
+    block = parsed.get("normalized")
+    for entry in (block.values() if isinstance(block, dict) else block if isinstance(block, list) else []):
+        if isinstance(entry, dict) and entry.get("from") and entry.get("to"):
+            normalized[clean_title(entry["from"])] = clean_title(entry["to"])
+    out: dict[str, tuple[str, int]] = {}
+    for title in requested:
+        key = clean_title(title)
+        match = by_title.get(normalized.get(key, key)) or by_title.get(key)
+        if match is not None:
+            out[title] = match
+    return out
+
+
+def fetch_title_sitelinks(titles: list[str], *, user_agent: str, label: str, pacer: Pacer
+                          ) -> tuple[dict[str, int], dict[str, str], list[str], list[bytes]]:
+    """Sitelinks counts of English Wikipedia titles from wbgetentities, 50 titles per request.
+
+    Titles the exact batch lookup misses are asked once more, one at a time, with normalize=yes (at most
+    MAX_SINGLE_TITLE_REQUESTS of them). Returns ({title: sitelinks}, {title: QID}, the titles still
+    unmatched, the raw responses in request order).
+    """
+    counts: dict[str, int] = {}
+    qids: dict[str, str] = {}
+    responses: list[bytes] = []
+    wanted = list(dict.fromkeys(titles))
+
+    def request(batch: list[str], normalize: bool) -> None:
+        pacer.wait()
+        kind = "normalize" if normalize else f"{len(batch)} titles"
+        request_label = f"{label} [request {len(responses) + 1}, {kind}]"
+        status, data = http_fetch(wbgetentities_titles_url(batch, normalize=normalize), user_agent=user_agent,
+                                  label=request_label, source=SOURCE_WIKIDATA)
+        if status != 200:
+            raise FetchError(f"{request_label}: HTTP {status}")
+        responses.append(data)
+        for title, (qid, count) in parse_wbgetentities_titles(data, batch, request_label).items():
+            counts[title], qids[title] = count, qid
+
+    for batch in chunked(wanted):
+        request(batch, False)
+    for title in [t for t in wanted if t not in counts][:MAX_SINGLE_TITLE_REQUESTS]:
+        request([title], True)
+    unmatched = [t for t in wanted if t not in counts]
+    return counts, qids, unmatched, responses
+
+
 def responses_digest(responses: list[bytes]) -> str:
     """sha256 over the raw responses in request order."""
     digest = hashlib.sha256()
@@ -463,6 +655,32 @@ def enrich_category(data: dict, sitelinks: dict[str, int] | None, source: dict |
     return out
 
 
+def enrich_category_by_title(data: dict, counts: dict[str, int], source: dict | None
+                             ) -> tuple[dict, list[str]]:
+    """(a copy of the category with famePercentile on every item, the labels left unmatched).
+
+    Every item is looked up under item_title(); matched items are ranked by their sitelinks count among
+    themselves, an unmatched item keeps the category median 0.5. More than MAX_UNMATCHED_SHARE unmatched
+    items is a DataError. `source` replaces an earlier fame entry in `sources` (or is appended).
+    """
+    out = json.loads(json.dumps(data, ensure_ascii=False))
+    items = out["items"]
+    titles = [item_title(item) for item in items]
+    matched = [i for i, title in enumerate(titles) if title in counts]
+    unmatched = [str(items[i].get("label")) for i in range(len(items)) if titles[i] not in counts]
+    if len(unmatched) > MAX_UNMATCHED_SHARE * len(items):
+        raise DataError(f"{out.get('id')}: {len(unmatched)} of {len(items)} items have no enwiki title match "
+                        f"(> {MAX_UNMATCHED_SHARE:.0%}): {', '.join(unmatched[:10])}")
+    for item in items:
+        item[FIELD] = NEUTRAL_FAME
+    for i, rank in zip(matched, percentile_ranks([counts[titles[i]] for i in matched])):
+        items[i][FIELD] = round(rank, DECIMALS)
+    if source is not None:
+        kept = [s for s in out.get("sources", []) if not str(s.get("name", "")).startswith(FAME_SOURCE_PREFIXES)]
+        out["sources"] = kept + [source]
+    return out, unmatched
+
+
 def dump_category(data: dict) -> str:
     """The pool's file format: 2-space JSON, UTF-8 text, trailing newline."""
     return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
@@ -493,7 +711,8 @@ def check_unchanged(before: dict, after: dict) -> None:
 def load_cache(path: Path) -> dict:
     """A per-category cache of either source as {source, sitelinks, redirects, sha256, bytes, retrievedAt, requests}.
 
-    Wikidata API: the JSON cache this script writes (format WIKIDATA_CACHE_FORMAT).
+    Wikidata API: the JSON cache this script writes (format WIKIDATA_CACHE_FORMAT; a title category's
+    cache, format TITLE_CACHE_FORMAT, is keyed by title and adds `mode: "titles"`, `qids` and `unmatched`).
     QLever: the raw SPARQL JSON response (+ <category>.meta.json with its retrieval time).
     """
     data = path.read_bytes()
@@ -501,6 +720,22 @@ def load_cache(path: Path) -> dict:
         parsed = json.loads(data.decode("utf-8"))
     except (UnicodeDecodeError, ValueError) as exc:
         raise FetchError(f"{path}: cache is not JSON") from exc
+    if isinstance(parsed, dict) and parsed.get("format") == TITLE_CACHE_FORMAT:
+        sitelinks = parsed.get("sitelinks")
+        qids = parsed.get("qids") or {}
+        unmatched = parsed.get("unmatched") or []
+        if not (isinstance(sitelinks, dict) and all(isinstance(t, str) and t and isinstance(n, int) and n >= 0
+                                                     for t, n in sitelinks.items())):
+            raise FetchError(f"{path}: invalid `sitelinks` in the title cache")
+        if not (isinstance(unmatched, list) and all(isinstance(t, str) for t in unmatched)):
+            raise FetchError(f"{path}: invalid `unmatched` in the title cache")
+        for key in ("sha256", "retrievedAt"):
+            if not isinstance(parsed.get(key), str) or not parsed[key]:
+                raise FetchError(f"{path}: cache lacks `{key}`")
+        return {"source": SOURCE_WIKIDATA, "mode": "titles", "sitelinks": sitelinks, "qids": dict(qids),
+                "unmatched": list(unmatched), "redirects": {}, "sha256": parsed["sha256"],
+                "bytes": int(parsed.get("bytes", 0)), "retrievedAt": parsed["retrievedAt"],
+                "requests": int(parsed.get("requests", 0))}
     if isinstance(parsed, dict) and parsed.get("format") == WIKIDATA_CACHE_FORMAT:
         sitelinks = parsed.get("sitelinks")
         redirects = parsed.get("redirects") or {}
@@ -525,7 +760,9 @@ def load_cache(path: Path) -> dict:
 
 def source_entry(cid: str, n_qids: int, cache: dict) -> dict:
     """The category's `sources` entry for its sitelinks requests (core fields only)."""
-    if cache["source"] == SOURCE_WIKIDATA:
+    if cache.get("mode") == "titles":
+        name = f"{WIKIDATA_TITLE_SOURCE_PREFIX} ({cid}, {n_qids} items, {cache['requests']} requests)"
+    elif cache["source"] == SOURCE_WIKIDATA:
         name = f"{WIKIDATA_SOURCE_PREFIX} ({cid}, {n_qids} items, {cache['requests']} requests)"
     else:
         name = f"{QLEVER_SOURCE_PREFIX} ({cid}, {n_qids} items)"
@@ -569,10 +806,39 @@ def fetch_category(cid: str, qids: list[str], *, source: str, user_agent: str, o
     return cache["sitelinks"], source_entry(cid, len(qids), cache), cache
 
 
+def fetch_title_category(cid: str, titles: list[str], *, user_agent: str, offline_raw: Path | None,
+                         raw_dir: Path, pacer: Pacer) -> dict:
+    """The title cache of one category (see load_cache), from the Wikidata API or an offline cache."""
+    if offline_raw is not None:
+        cache = load_cache(offline_raw / f"{cid}.json")
+        if cache.get("mode") != "titles":
+            raise FetchError(f"{offline_raw / (cid + '.json')}: not a title cache")
+        return cache
+    label = f"{WIKIDATA_TITLE_SOURCE_PREFIX} ({cid}, {len(titles)} items)"
+    counts, qids, unmatched, responses = fetch_title_sitelinks(titles, user_agent=user_agent, label=label,
+                                                               pacer=pacer)
+    retrieved = utc_now_iso()
+    cache = {"source": SOURCE_WIKIDATA, "mode": "titles", "sitelinks": counts, "qids": qids,
+             "unmatched": unmatched, "redirects": {}, "sha256": responses_digest(responses),
+             "bytes": sum(len(r) for r in responses), "retrievedAt": retrieved, "requests": len(responses)}
+    batch_dir = raw_dir / "wbgetentities"
+    batch_dir.mkdir(parents=True, exist_ok=True)
+    for n, data in enumerate(responses, 1):
+        (batch_dir / f"{cid}-{n:02d}.json").write_bytes(data)
+    document = {"format": TITLE_CACHE_FORMAT, "endpoint": WIKIDATA_API_URL, "site": TITLE_SITE,
+                "retrievedAt": retrieved, "requests": len(responses), "sha256": cache["sha256"],
+                "bytes": cache["bytes"], "sitelinks": counts, "qids": qids, "unmatched": unmatched}
+    (raw_dir / f"{cid}.json").write_text(json.dumps(document, indent=1, sort_keys=True, ensure_ascii=False) + "\n",
+                                         encoding="utf-8")
+    (raw_dir / f"{cid}.meta.json").write_text(json.dumps({"retrievedAt": retrieved}) + "\n", encoding="utf-8")
+    return cache
+
+
 def cached_covers(raw_dir: Path, cid: str, qids: list[str], source: str | None = None) -> bool:
     """True when an earlier run's cache for `cid` (and its meta file) has a count for every QID.
 
-    With `source`, the cache must also come from that source (a resumed run never mixes sources).
+    With `source`, the cache must also come from that source (a resumed run never mixes sources). For a
+    title category, pass its titles: a title the earlier run left unmatched counts as covered.
     """
     path, meta = raw_dir / f"{cid}.json", raw_dir / f"{cid}.meta.json"
     if not (path.is_file() and meta.is_file()):
@@ -583,18 +849,21 @@ def cached_covers(raw_dir: Path, cid: str, qids: list[str], source: str | None =
         return False
     if source is not None and cache["source"] != source:
         return False
-    return all(q in cache["sitelinks"] for q in qids)
+    return all(q in cache["sitelinks"] or q in cache.get("unmatched", ()) for q in qids)
 
 
 def write_report(path: Path, rows: list[dict], generated_at: str) -> None:
     lines = [
-        "# SixUp — Fame enrichment report (Phase 4B-3b)", "",
+        "# SixUp — Fame enrichment report (Phase 4B-3b / 4B-3c)", "",
         f"- Generator: `{GENERATOR}`; generated {generated_at}.",
         "- Field: `famePercentile` = in-category percentile rank of Wikidata sitelinks "
         "(`len(sitelinks)` from the Wikidata API `wbgetentities`, or `wikibase:sitelinks` via QLever); "
         "ties share their average rank; 1 = most known.",
         "- Redirected QIDs count the sitelinks of their target entity.",
-        "- Categories without QIDs get the neutral 0.5 for every item.", "",
+        f"- Country categories without QIDs ({', '.join(sorted(TITLE_CATEGORIES))}) are looked up by "
+        "English Wikipedia title (`sites=enwiki&titles=…`, label or alias); an unmatched title keeps the "
+        "category median 0.5.",
+        "- Any other category without QIDs gets the neutral 0.5 for every item.", "",
         "## Categories", "",
         "| Category | Items | Source | Requests | Redirects | Sitelinks min / median / max | sha256 |",
         "|---|---:|---|---:|---:|---|---|",
@@ -603,18 +872,28 @@ def write_report(path: Path, rows: list[dict], generated_at: str) -> None:
         if r["neutral"]:
             lines.append(f"| {r['id']} | {r['n']} | neutral 0.5 (no QIDs) | — | — | — | — |")
         else:
-            c = sorted(r["counts"])
-            lines.append(f"| {r['id']} | {r['n']} | {SOURCES[r['source']]['label']} | {r['requests']} | "
+            c = sorted(n for n in r["counts"] if n is not None)
+            label = SOURCES[r["source"]]["label"] + (" (enwiki titles)" if r.get("mode") == "titles" else "")
+            lines.append(f"| {r['id']} | {r['n']} | {label} | {r['requests']} | "
                          f"{len(r['redirects'])} | {c[0]} / {c[len(c) // 2]} / {c[-1]} | `{r['sha256']}` |")
     redirected = [(r["id"], q, t) for r in rows if not r["neutral"] for q, t in sorted(r["redirects"].items())]
     if redirected:
         lines += ["", "## Redirected QIDs (counted under their target)", ""]
         lines += [f"- {cid}: {q} → {t}" for cid, q, t in redirected]
+    titled = [r for r in rows if r.get("mode") == "titles"]
+    if titled:
+        lines += ["", "## Title lookups (categories without QIDs)", ""]
+        for r in titled:
+            matched = sum(1 for n in r["counts"] if n is not None)
+            aliases = ", ".join(f"{label} → {title}" for label, title in r["aliases"]) or "none"
+            lines.append(f"- **{r['id']}** — matched {matched}/{r['n']}; aliases: {aliases}; "
+                         f"unmatched (median 0.5): {', '.join(r['unmatched']) or 'none'}")
     lines += ["", "## Most and least known (by sitelinks)", ""]
     for r in rows:
         if r["neutral"]:
             continue
-        ranked = sorted(zip(r["counts"], r["labels"]), key=lambda t: (-t[0], t[1]))
+        ranked = sorted(((n, label) for n, label in zip(r["counts"], r["labels"]) if n is not None),
+                        key=lambda t: (-t[0], t[1]))
         top = ", ".join(f"{label} ({n})" for n, label in ranked[:3])
         low = ", ".join(f"{label} ({n})" for n, label in ranked[-3:])
         lines.append(f"- **{r['id']}** — most: {top}; least: {low}")
@@ -647,7 +926,26 @@ def main(argv: list[str] | None = None) -> int:
             data = json.loads(path.read_text(encoding="utf-8"))
             cid = data["id"]
             qids = [item_qid(item) for item in data["items"]]
-            if not any(qids):
+            if not any(qids) and cid in TITLE_CATEGORIES and args.source == SOURCE_WIKIDATA:
+                titles = [item_title(item) for item in data["items"]]
+                unique = list(dict.fromkeys(titles))
+                offline = args.offline_raw
+                if offline is None and args.resume and cached_covers(raw_dir, cid, unique, args.source):
+                    offline = raw_dir
+                    print(f"  [cached] {cid}: reusing {raw_dir / (cid + '.json')}", flush=True)
+                cache = fetch_title_category(cid, unique, user_agent=args.user_agent, offline_raw=offline,
+                                             raw_dir=raw_dir, pacer=pacer)
+                source = source_entry(cid, len(titles), cache)
+                enriched, unmatched = enrich_category_by_title(data, cache["sitelinks"], source)
+                rows.append({"id": cid, "n": len(titles), "neutral": False, "mode": "titles",
+                             "sha256": source["sha256"], "source": cache["source"], "requests": cache["requests"],
+                             "redirects": {}, "counts": [cache["sitelinks"].get(t) for t in titles],
+                             "labels": [item["label"] for item in data["items"]], "unmatched": unmatched,
+                             "aliases": [(item["label"], t) for item, t in zip(data["items"], titles)
+                                         if t != clean_title(item["label"])]})
+            elif not any(qids):
+                if cid in TITLE_CATEGORIES:
+                    print(f"  [neutral] {cid}: title lookups need --source wikidata; every item gets 0.5", flush=True)
                 enriched = enrich_category(data, None, None)
                 rows.append({"id": cid, "n": len(qids), "neutral": True})
             else:
@@ -673,7 +971,9 @@ def main(argv: list[str] | None = None) -> int:
         path.write_text(text, encoding="utf-8")
     write_report(args.root / "data" / "reports" / "fame-report.md", rows, utc_now_iso())
     enriched_count = sum(1 for r in rows if not r["neutral"])
-    print(f"PASSED: {len(rows)} categories ({enriched_count} by sitelinks, {len(rows) - enriched_count} neutral; "
+    unmatched_count = sum(len(r.get("unmatched", [])) for r in rows)
+    print(f"PASSED: {len(rows)} categories ({enriched_count} by sitelinks, {len(rows) - enriched_count} neutral, "
+          f"{unmatched_count} unmatched title(s) at 0.5; "
           f"{pacer.requests} network requests); now run scripts/validate_data_pool.py to refresh data/manifest.json")
     return 0
 
