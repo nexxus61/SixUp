@@ -1,5 +1,6 @@
 // SixUp — Settings drawer: Appearance & Help, Recovery / Sync Key, Report a Bug / Suggest an Idea and the
-// version line (5 quick taps on it switch the Admin Sandbox on or off; see sandbox.js).
+// version line. 5 quick taps on it show a small Admin Access box (the Sandbox opens only with the right admin
+// code) or, while the Sandbox is on, switch it off; see sandbox.js.
 
 import { normalizeSyncKey } from "../engine/index.js";
 import { APP_VERSION } from "../version.js";
@@ -27,9 +28,12 @@ export function validateRestoreInput(input) {
 
 /**
  * @param {{drawer: object, theme: object, store: object, copyText: Function, toast: Function, log: Function,
- *          onHowTo: () => void, onFeedback: () => void, onVersionTap: () => void}} deps
+ *          onHowTo: () => void, onFeedback: () => void,
+ *          onVersionTap: () => "none"|"prompt"|"exited",
+ *          onAdminUnlock: (code: string) => Promise<{ok: boolean, error?: string}>}} deps
  */
-export function openSettings({ drawer, theme, store, copyText, toast, log, onHowTo, onFeedback, onVersionTap }) {
+export function openSettings({ drawer, theme, store, copyText, toast, log, onHowTo, onFeedback, onVersionTap,
+                               onAdminUnlock }) {
   // ---- Appearance & Help
   const themeButtons = THEME_OPTIONS.map((option) => h("button", {
     class: "segmented__btn", type: "button", role: "radio", dataset: { theme: option.value }, text: option.label,
@@ -97,10 +101,62 @@ export function openSettings({ drawer, theme, store, copyText, toast, log, onHow
   });
   showKey();
 
-  // ---- Version line (Sandbox trigger)
-  const version = h("button", { class: "version-line", type: "button", id: "version-line",
-                                "aria-label": `SixUp version ${APP_VERSION}`, text: `SixUp v${APP_VERSION}`,
-                                onclick: onVersionTap });
+  // ---- Admin Access box (shown after 5 quick taps on the version line while the Sandbox is off)
+  const adminInput = h("input", {
+    class: "field__input", id: "admin-code", type: "password", autocomplete: "off", autocapitalize: "off",
+    autocorrect: "off", spellcheck: "false", maxlength: "256", "aria-label": "Admin code",
+    "aria-describedby": "admin-error",
+  });
+  const adminError = h("p", { class: "field__error", id: "admin-error", role: "alert", hidden: true });
+  const unlockBtn = h("button", { class: "btn btn--primary btn--sm", type: "submit", id: "admin-unlock", text: "Unlock" });
+  const hideAdmin = () => {
+    adminInput.value = "";
+    adminError.hidden = true;
+    adminInput.removeAttribute("aria-invalid");
+    adminBox.hidden = true;
+  };
+  const adminBox = h("form", { class: "admin-box", id: "admin-access", "aria-labelledby": "admin-access-title",
+                               autocomplete: "off", novalidate: true, hidden: true },
+    h("h3", { class: "settings-block__title", id: "admin-access-title", text: "Admin Access" }),
+    adminInput,
+    adminError,
+    h("div", { class: "admin-box__actions" },
+      h("button", { class: "btn btn--sm", type: "button", id: "admin-cancel", onclick: hideAdmin, text: "Cancel" }),
+      unlockBtn));
+  adminInput.addEventListener("input", () => { adminError.hidden = true; adminInput.removeAttribute("aria-invalid"); });
+  adminBox.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (unlockBtn.disabled) return;
+    const code = adminInput.value;
+    adminInput.value = "";                       // the code never stays in the page
+    unlockBtn.disabled = true;
+    let result;
+    try {
+      result = await onAdminUnlock(code);
+    } finally {
+      unlockBtn.disabled = false;
+    }
+    if (result?.ok) {
+      hideAdmin();
+      return;
+    }
+    adminError.textContent = result?.error || "Invalid admin code";
+    adminError.hidden = false;
+    adminInput.setAttribute("aria-invalid", "true");
+    adminInput.focus();
+  });
+
+  // ---- Version line (Admin Access / Sandbox trigger)
+  const version = h("button", {
+    class: "version-line", type: "button", id: "version-line", "aria-label": `SixUp version ${APP_VERSION}`,
+    text: `SixUp v${APP_VERSION}`,
+    onclick: () => {
+      if (onVersionTap() !== "prompt") return;
+      adminBox.hidden = false;
+      adminError.hidden = true;
+      adminInput.focus();
+    },
+  });
 
   drawer.setContent(
     h("section", { class: "settings-block", "aria-labelledby": "set-appearance" },
@@ -123,6 +179,7 @@ export function openSettings({ drawer, theme, store, copyText, toast, log, onHow
         h("span", { class: "row-btn__icon", "aria-hidden": "true", html: ICONS.alert }),
         h("span", { class: "row-btn__text", text: "Report a Bug / Suggest an Idea" }),
         h("span", { class: "row-btn__chev", "aria-hidden": "true", html: ICONS.chevron }))),
-    version);
+    version,
+    adminBox);
   drawer.open();
 }

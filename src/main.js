@@ -17,7 +17,7 @@ import { closeAllDialogs, createDrawer, wireDialog } from "./ui/drawer.js";
 import { openFeedback } from "./ui/feedback.js";
 import { rejectedDayMessage } from "./ui/labels.js";
 import {
-  createSandboxController, createTapTrigger, guardStore, openSandboxTools,
+  createAdminGate, createSandboxController, guardStore, openSandboxTools,
 } from "./ui/sandbox.js";
 import { renderBriefing, renderError, renderFinish, renderLoading, screenVariant } from "./ui/screens.js";
 import { openSettings } from "./ui/settingsDrawer.js";
@@ -503,7 +503,8 @@ function showStats() {
 }
 
 const log = (event, detail) => logger.info(event, detail);
-const versionTaps = createTapTrigger();
+// The only way into the Sandbox: 5 quick taps on the version line, then the admin code (never logged).
+const adminGate = createAdminGate({ sandbox, log: (level, event) => logger.log(level, event) });
 
 function showSettings() {
   logger.info("drawer-open", { name: "settings" });
@@ -515,16 +516,21 @@ function showSettings() {
       openFeedback({ drawer: drawers.feedback, getSnapshot: snapshot, copyText, toast: showToast, log });
     }),
     onVersionTap: guard(() => {
-      if (!versionTaps.tap()) return;
-      if (sandbox.isActive()) exitSandbox();
-      else enterSandbox();
+      const action = adminGate.tap();
+      if (action === "exited") afterSandboxOff();             // already on: 5 taps close it, no code needed
+      return action;
     }),
+    onAdminUnlock: async (code) => {
+      const result = await adminGate.unlock(code);
+      if (result.ok) guard(afterSandboxOn)();
+      return result;
+    },
   });
 }
 
 // ---------------------------------------------------------------- Admin Sandbox
-function enterSandbox() {
-  sandbox.activate();
+/** UI follow-up after the admin gate switched the Sandbox on (never called without a verified code). */
+function afterSandboxOn() {
   logger.warn("sandbox-on", { day: app.dayNumber });
   closeAllDialogs();
   showToast("Sandbox on · scores are not saved", { type: "warning-yellow", ms: 3000 });
@@ -533,6 +539,10 @@ function enterSandbox() {
 
 function exitSandbox() {
   sandbox.deactivate();
+  afterSandboxOff();
+}
+
+function afterSandboxOff() {
   logger.info("sandbox-off");
   closeAllDialogs();
   showToast("Sandbox off · your real game is back", { type: "success", ms: 3000 });

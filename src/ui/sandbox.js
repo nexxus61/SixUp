@@ -1,7 +1,11 @@
 // SixUp — Admin Sandbox mode: unlimited, fully isolated testing.
 //
-// * Opened and closed ONLY by tapping the version line in Settings 5 times within 3 seconds. There is no URL
-//   parameter, query string or hash for it: an address can never switch it on.
+// * Opened ONLY from Settings: 5 taps on the version line within 3 seconds show a small Admin Access box,
+//   and the Sandbox opens only when the typed admin code's SHA-256 digest (Web Crypto) matches
+//   ADMIN_PASSPHRASE_SHA256. Only the digest is in the code; the code itself is never stored, shown or
+//   logged. While the Sandbox is on, 5 taps (or Exit) close it without a code. There is no URL parameter,
+//   query string or hash for it: an address can never switch it on.
+//   This is a light, temporary lock until Phase 4C checks a real server-side is_admin flag.
 // * The on/off flag lives in sessionStorage only, so closing the tab always returns to normal mode.
 // * While active, guardStore() turns every game/history write into a no-op and every game load into
 //   "nothing saved": sandbox games live in memory only and never touch the real Daily or Practice saves,
@@ -17,6 +21,9 @@ export const SANDBOX_SESSION_KEY = "sixup:v1:sandbox";
 export const SANDBOX_TAPS = 5;
 export const SANDBOX_WINDOW_MS = 3000;
 export const MAX_SANDBOX_DAY = 99_999;
+export const INVALID_ADMIN_CODE = "Invalid admin code";
+/** SHA-256 (hex, UTF-8) of the admin code. Never put the code itself anywhere in the repository. */
+export const ADMIN_PASSPHRASE_SHA256 = "fea6b293b354940d5d6a6176d247752583fa5abdfa4000540baa4a170979e22b";
 
 const fallbackSession = createMemoryStorage();          // when sessionStorage is blocked
 
@@ -81,6 +88,73 @@ export function createTapTrigger({ taps = SANDBOX_TAPS, windowMs = SANDBOX_WINDO
     },
     reset() { times = []; },
     get count() { return times.length; },
+  };
+}
+
+// ---------------------------------------------------------------------------- admin code lock
+const HEX_64 = /^[0-9a-f]{64}$/;
+
+/** Lower-case hex SHA-256 of a string's UTF-8 bytes, with the Web Crypto API. */
+export async function sha256Hex(text, subtle = globalThis.crypto?.subtle) {
+  if (!subtle?.digest) throw new Error("Web Crypto is not available");
+  const digest = await subtle.digest("SHA-256", new TextEncoder().encode(String(text)));
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * True when the SHA-256 of `input` equals `expectedHash`. Fails closed: an empty input, a malformed
+ * expected hash or a missing Web Crypto API all give false. The input is never stored or logged.
+ * @param {string} input what the player typed (compared exactly, case-sensitive)
+ * @param {string} [expectedHash] 64 hex characters
+ * @param {{subtle?: SubtleCrypto}} [options]
+ */
+export async function verifyAdminPassphrase(input, expectedHash = ADMIN_PASSPHRASE_SHA256,
+                                            { subtle = globalThis.crypto?.subtle } = {}) {
+  const expected = String(expectedHash ?? "").toLowerCase();
+  if (typeof input !== "string" || input.length === 0 || input.length > 256 || !HEX_64.test(expected)) return false;
+  let actual;
+  try {
+    actual = await sha256Hex(input, subtle);
+  } catch {
+    return false;
+  }
+  let diff = 0;
+  for (let i = 0; i < expected.length; i += 1) diff |= expected.charCodeAt(i) ^ actual.charCodeAt(i);
+  return diff === 0;
+}
+
+/**
+ * The only way into the Sandbox.
+ *  tap(): "none" (not yet 5 quick taps) | "prompt" (Sandbox off: ask for the admin code; nothing opens) |
+ *         "exited" (Sandbox was on: it is now off, no code needed).
+ *  unlock(code): checks the code; on a match the Sandbox is switched on. Only the outcome is logged,
+ *         never the code. Returns { ok: true } or { ok: false, error: "Invalid admin code" }.
+ * @param {{sandbox: ReturnType<typeof createSandboxController>, expectedHash?: string,
+ *          verify?: typeof verifyAdminPassphrase, trigger?: ReturnType<typeof createTapTrigger>,
+ *          log?: (level: "info"|"warn", event: string) => void}} deps
+ */
+export function createAdminGate({ sandbox, expectedHash = ADMIN_PASSPHRASE_SHA256, verify = verifyAdminPassphrase,
+                                  trigger = createTapTrigger(), log = () => {} }) {
+  return {
+    tap() {
+      if (!trigger.tap()) return "none";
+      if (sandbox.isActive()) {
+        sandbox.deactivate();
+        return "exited";
+      }
+      log("info", "admin-prompt");
+      return "prompt";
+    },
+    async unlock(code) {
+      const ok = await verify(code, expectedHash);
+      if (!ok) {
+        log("warn", "admin-unlock-failed");
+        return { ok: false, error: INVALID_ADMIN_CODE };
+      }
+      log("info", "admin-unlock");
+      sandbox.activate();
+      return { ok: true };
+    },
   };
 }
 

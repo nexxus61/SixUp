@@ -3,6 +3,7 @@
 // Run: node --test "tests-js/**/*.test.mjs"
 
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
@@ -17,8 +18,9 @@ import {
   FEEDBACK_KINDS, ISSUE_BODY_MAX, ISSUE_URL, TRUNCATION_NOTE, buildIssueUrl, formatReport, issueTitle, truncateBody,
 } from "../src/ui/feedback.js";
 import {
-  MAX_SANDBOX_DAY, SANDBOX_SESSION_KEY, createSandboxController, createTapTrigger, findCategoryDay, guardStore,
-  isSandboxActive, parseSandboxDay,
+  ADMIN_PASSPHRASE_SHA256, INVALID_ADMIN_CODE, MAX_SANDBOX_DAY, SANDBOX_SESSION_KEY, createAdminGate,
+  createSandboxController, createTapTrigger, findCategoryDay, guardStore, isSandboxActive, parseSandboxDay, sha256Hex,
+  verifyAdminPassphrase,
 } from "../src/ui/sandbox.js";
 import { screenVariant } from "../src/ui/screens.js";
 import { MASKED_SYNC_KEY, maskSyncKey, validateRestoreInput } from "../src/ui/settingsDrawer.js";
@@ -320,6 +322,80 @@ test("sandbox: a sandbox session never changes the real Daily/Practice saves, st
   assert.deepEqual(restored.state.slots, realState.slots, "the real game comes back exactly");
   assert.equal(restored.state.status, "playing");
   assert.equal(gameStore.recordDailyResult({ dayNumber: 12, score: 700, shieldIntact: false }), true, "writes work again");
+});
+
+// ---------------------------------------------------------------------------- admin code lock (fake test code only)
+const TEST_CODE = "test-only-code-Ölçü 42";                // a made-up code: never the real admin code
+const TEST_HASH = createHash("sha256").update(TEST_CODE, "utf8").digest("hex");
+
+test("admin lock: verifyAdminPassphrase compares the SHA-256 digest and fails closed", async () => {
+  assert.equal(await sha256Hex(TEST_CODE), TEST_HASH, "Web Crypto digest of the UTF-8 bytes");
+  assert.equal(await sha256Hex(""), "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
+  assert.equal(await verifyAdminPassphrase(TEST_CODE, TEST_HASH), true);
+  assert.equal(await verifyAdminPassphrase(TEST_CODE, TEST_HASH.toUpperCase()), true, "hex case does not matter");
+  for (const wrong of ["", " ", `${TEST_CODE} `, TEST_CODE.toUpperCase(), "test-only-code", "x".repeat(300), null, 42]) {
+    assert.equal(await verifyAdminPassphrase(wrong, TEST_HASH), false, String(wrong));
+  }
+  assert.equal(await verifyAdminPassphrase(TEST_CODE, "not-a-hash"), false, "malformed expected hash");
+  assert.equal(await verifyAdminPassphrase(TEST_CODE, ""), false);
+  assert.equal(await verifyAdminPassphrase(TEST_CODE, TEST_HASH, { subtle: null }), false, "no Web Crypto: refused");
+  const broken = { digest: async () => { throw new Error("boom"); } };
+  assert.equal(await verifyAdminPassphrase(TEST_CODE, TEST_HASH, { subtle: broken }), false);
+});
+
+test("admin lock: 5 taps only ask for the code; wrong code refused, right code opens; code never logged", async () => {
+  let now = T0;
+  const session = createMemoryStorage();
+  const local = createMemoryStorage();
+  const sandbox = createSandboxController({ session });
+  const log = createLogger({ now: () => now });
+  const hadLocation = "location" in globalThis;
+  globalThis.location = { search: "?sandbox=1", href: "https://nexxus61.github.io/SixUp/?sandbox=1" };
+  try {
+    const gate = createAdminGate({ sandbox, expectedHash: TEST_HASH, trigger: createTapTrigger({ now: () => now }),
+                                   log: (level, event) => log.log(level, event) });
+    const tap = (times, step = 300) => Array.from({ length: times }, () => { now += step; return gate.tap(); });
+    assert.equal(sandbox.isActive(), false, "?sandbox=1 does nothing");
+    assert.deepEqual(tap(4), ["none", "none", "none", "none"]);
+    assert.equal(tap(1)[0], "prompt", "the 5th quick tap asks for the code");
+    assert.equal(sandbox.isActive(), false, "5 taps alone never open the Sandbox");
+    assert.equal(session.getItem(SANDBOX_SESSION_KEY), null);
+    assert.deepEqual(tap(5, 900), ["none", "none", "none", "none", "none"], "slow taps (> 3 s) do nothing");
+
+    const wrong = "wrong-guess-123";
+    assert.deepEqual(await gate.unlock(wrong), { ok: false, error: INVALID_ADMIN_CODE });
+    assert.deepEqual(await gate.unlock(""), { ok: false, error: "Invalid admin code" });
+    assert.equal(sandbox.isActive(), false, "a wrong code keeps it closed");
+    assert.deepEqual(await gate.unlock(TEST_CODE), { ok: true });
+    assert.equal(sandbox.isActive(), true, "the right code opens it");
+    assert.equal(session.getItem(SANDBOX_SESSION_KEY), "1", "flag in sessionStorage only");
+    assert.equal(local.length, 0);
+
+    now += 5000;                                               // earlier taps are out of the 3 s window
+    assert.deepEqual(tap(5), ["none", "none", "none", "none", "exited"], "while on, 5 taps close it without a code");
+    assert.equal(sandbox.isActive(), false);
+
+    const events = log.entries().map((e) => `${e.level}:${e.event}`);
+    assert.deepEqual(events, ["info:admin-prompt", "warn:admin-unlock-failed", "warn:admin-unlock-failed", "info:admin-unlock"]);
+    const json = JSON.stringify(log.entries());
+    for (const secret of [TEST_CODE, wrong, TEST_HASH]) assert.ok(!json.includes(secret), "no code or hash in the log");
+  } finally {
+    if (!hadLocation) delete globalThis.location;
+  }
+});
+
+test("admin lock: only the digest is in the source; no code reaches the logger", () => {
+  assert.match(ADMIN_PASSPHRASE_SHA256, /^[0-9a-f]{64}$/, "ADMIN_PASSPHRASE_SHA256 must be the 64-hex SHA-256 of the admin code");
+  assert.notEqual(ADMIN_PASSPHRASE_SHA256, createHash("sha256").update("", "utf8").digest("hex"), "not the empty string");
+  const sandboxSrc = readFileSync(join(ROOT, "src", "ui", "sandbox.js"), "utf8");
+  const hexes = sandboxSrc.match(/["'][0-9a-f]{64}["']/g) ?? [];
+  assert.equal(hexes.length, 1, "exactly one digest literal");
+  const settingsSrc = readFileSync(join(ROOT, "src", "ui", "settingsDrawer.js"), "utf8");
+  assert.match(settingsSrc, /type: "password"/);
+  assert.doesNotMatch(settingsSrc, /log\([^)]*(code|adminInput)/, "the typed code is never passed to log()");
+  const mainSrc = readFileSync(join(ROOT, "src", "main.js"), "utf8");
+  assert.doesNotMatch(mainSrc, /sandbox\.activate\(/, "main.js cannot open the Sandbox without the gate");
+  assert.doesNotMatch(mainSrc, /logger\.\w+\([^)]*code/, "the typed code is never logged");
 });
 
 test("sandbox: day input and category jump (future days only reachable here)", () => {
