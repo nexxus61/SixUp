@@ -1,5 +1,6 @@
-// SixUp — app entry (Phase 4B-2b). Playable PWA with local saves, a 3-icon top bar (Archive, Stats,
-// Settings), Practice days, an internal diagnostic log with crash recovery, and the isolated Admin Sandbox.
+// SixUp — app entry (Phase 4B-3). Playable PWA with local saves, a 3-icon top bar (Archive, Stats,
+// Settings), Practice days, an internal diagnostic log with crash recovery, the isolated Admin Sandbox and
+// Easy / Medium / Hard levels with a daily score multiplier (picked on the briefing, locked at Play).
 // No network calls besides the same-origin data files; the online leaderboard arrives in Phase 4C.
 
 import {
@@ -27,7 +28,7 @@ import { initTheme } from "./ui/theme.js";
 import { showToast } from "./ui/toast.js";
 import { clearWarningOnMove, updateWarningOnLock, warningText } from "./ui/warningState.js";
 import {
-  createDiagnosticSnapshot, errorSummary, formatCrashReport, formatLogLine, logger,
+  createDiagnosticSnapshot, difficultyLogDetail, errorSummary, formatCrashReport, formatLogLine, logger,
 } from "./utils/logger.js";
 import { APP_VERSION } from "./version.js";
 
@@ -50,7 +51,7 @@ const gameStore = guardStore(store, () => sandbox.isActive());
 
 const app = {
   today: 0, dayNumber: 0, mode: "daily", sandbox: false,
-  manifest: null, puzzle: null, state: null, badge: null, selected: null,
+  manifest: null, puzzle: null, day: null, classicPuzzle: null, state: null, badge: null, selected: null,
   timerId: 0, finishTimer: 0, loadToken: 0,
   stopCountdown: null, shareBlob: null, crashed: false, backfilled: false,
 };
@@ -59,7 +60,7 @@ const app = {
 function snapshot() {
   return createDiagnosticSnapshot({
     appVersion: APP_VERSION, dayNumber: app.dayNumber || null, mode: variant(),
-    categoryId: app.puzzle?.categoryId ?? null,
+    categoryId: app.puzzle?.categoryId ?? null, difficulty: app.puzzle ?? undefined,
     viewport: `${window.innerWidth}×${window.innerHeight} @${window.devicePixelRatio || 1}x`,
     theme: `${theme.getResolved()} (${theme.getPreference()})`,
     userAgent: navigator.userAgent, entries: logger.entries(),
@@ -185,7 +186,8 @@ async function loadDay(dayNumber, mode) {
   clearTimeout(app.finishTimer);
   app.today = getDayNumber(new Date());
   app.sandbox = sandbox.isActive();
-  Object.assign(app, { dayNumber, mode, puzzle: null, state: null, badge: null, selected: null, shareBlob: null });
+  Object.assign(app, { dayNumber, mode, puzzle: null, day: null, classicPuzzle: null, state: null, badge: null,
+                       selected: null, shareBlob: null });
   if (!app.sandbox) {
     gameStore.pruneGames(app.today - ARCHIVE_WINDOW_DAYS);
     syncUrl();
@@ -203,16 +205,44 @@ async function loadDay(dayNumber, mode) {
     return;
   }
   if (token !== app.loadToken) return;
-  app.puzzle = loaded.puzzle;
-  logger.info("puzzle-load", { day: dayNumber, mode: variant(), categoryId: app.puzzle.categoryId });
+  app.day = loaded.day;
+  app.classicPuzzle = loaded.puzzle;
+  // A started game keeps the level and multiplier locked in its save; otherwise the last level picked.
+  const locked = gameStore.peekGame({ dayNumber, mode });
+  app.puzzle = puzzleFor(loaded, locked);
+  logger.info("puzzle-load", {
+    day: dayNumber, mode: variant(), categoryId: app.puzzle.categoryId,
+    ...difficultyLogDetail({ ...app.puzzle, sigmaCat: app.day.sigmaCat }), resumed: Boolean(locked),
+  });
   const saved = gameStore.loadGame({ dayNumber, mode, puzzle: app.puzzle });
   if (saved) {
     app.state = saved.state;
     app.badge = saved.warningBadge;
     recordResult();
+  } else if (locked) {
+    app.puzzle = puzzleFor(loaded, null);                       // the save was broken and has been removed
   }
   route();
   if (!app.sandbox) backfillHistory();
+}
+
+/**
+ * The puzzle to show for a loaded day: a save's locked level (a classic save keeps the classic hand),
+ * else the level last picked on the briefing (Medium by default).
+ * @param {{puzzle: object, day: object}} loaded loadPuzzle() result
+ * @param {null|{difficulty: string|null, multiplier: number, difficultyStars: number|null}} locked peekGame()
+ */
+function puzzleFor(loaded, locked) {
+  if (locked) return locked.difficulty ? loaded.day.puzzleFor(locked.difficulty, locked) : loaded.puzzle;
+  return loaded.day.puzzleFor(store.getDifficulty());
+}
+
+/** Briefing picker: switch the level before Play (never after — the level is locked with the game). */
+function selectDifficulty(level) {
+  if (app.state || !app.day) return;
+  app.puzzle = app.day.puzzleFor(level);
+  gameStore.setDifficulty(level);                               // remembered for next time (not in Sandbox)
+  logger.info("difficulty-select", { day: app.dayNumber, mode: variant(), ...difficultyLogDetail(app.puzzle) });
 }
 
 /** Open a day from the Archive. Outside Sandbox the future-day guard applies as always. */
@@ -243,8 +273,11 @@ async function backfillHistory() {
   const days = store.listUnrecordedDailyDays();
   for (const day of days) {
     try {
-      const { puzzle } = await loadPuzzle({ dayNumber: day, baseUrl, manifest: await getManifest() });
+      const loaded = await loadPuzzle({ dayNumber: day, baseUrl, manifest: await getManifest() });
       if (sandbox.isActive()) return;
+      const locked = store.peekGame({ dayNumber: day, mode: "daily" });
+      if (!locked) continue;
+      const puzzle = puzzleFor(loaded, locked);
       const saved = store.loadGame({ dayNumber: day, mode: "daily", puzzle });
       if (saved?.state.status === "finished") store.recordDailyResult(resultEntry(day, puzzle, saved.state));
     } catch (error) {
@@ -254,10 +287,13 @@ async function backfillHistory() {
   if (days.length) logger.info("history-backfill", { days: days.length });
 }
 
+/** History entry of a finished game: base score plus its level and multiplier (final = base × multiplier). */
 const resultEntry = (dayNumber, puzzle, state) => ({
   dayNumber, categoryId: puzzle.categoryId, title: puzzle.title, score: state.result.score.total,
   shieldIntact: state.shieldIntact, correctCount: state.result.correctCount, elapsedMs: state.result.elapsedMs,
   finishedAtMs: state.finishedAtMs,
+  ...(puzzle.difficulty ? { difficulty: puzzle.difficulty, multiplier: puzzle.multiplier,
+                            difficultyStars: puzzle.difficultyStars } : {}),
 });
 
 /** A finished real Daily game goes into the Stats history (never Practice, never Sandbox). */
@@ -280,6 +316,9 @@ function route() {
   if (!app.state) {
     show("briefing", renderBriefing({
       puzzle: app.puzzle, mode: app.mode, dayNumber: app.dayNumber, variant: screen, onPlay: guard(play),
+      difficulty: app.day
+        ? { preview: app.day.preview, selected: app.puzzle.difficulty ?? store.getDifficulty(), onSelect: guard(selectDifficulty) }
+        : null,
     }));
   } else if (app.state.status === "finished") {
     const view = getPublicView(app.state);
@@ -359,7 +398,7 @@ function play() {
   app.state = createGameState(app.puzzle, { startedAtMs: Date.now(), mode: engineMode() });
   app.badge = null;
   app.selected = null;
-  logger.info("game-start", { day: app.dayNumber, mode: variant() });
+  logger.info("game-start", { day: app.dayNumber, mode: variant(), ...difficultyLogDetail(app.puzzle) });
   save();
   route();
 }
@@ -372,7 +411,7 @@ function replay() {
   app.state = createGameState(app.puzzle, { startedAtMs: Date.now(), mode: "archive" });
   app.badge = null;
   app.selected = null;
-  logger.info("sandbox-replay", { day: app.dayNumber });
+  logger.info("sandbox-replay", { day: app.dayNumber, ...difficultyLogDetail(app.puzzle) });
   route();
 }
 
@@ -428,7 +467,8 @@ function handleLock(slotIndex) {
   }
   if (event.finished) {
     logger.info("game-finish", {
-      day: app.dayNumber, mode: variant(), score: state.result.score.total, elapsedMs: state.result.elapsedMs,
+      day: app.dayNumber, mode: variant(), score: state.result.score.total, finalScore: state.result.finalScore,
+      ...difficultyLogDetail(app.puzzle), elapsedMs: state.result.elapsedMs,
       correctCount: state.result.correctCount, shieldIntact: state.shieldIntact,
     });
     recordResult();
@@ -549,12 +589,23 @@ function afterSandboxOff() {
   loadDay(getDayNumber(new Date()), "daily");                    // the real daily game, from storage
 }
 
+/** Sandbox Tools preview of one day: every level's multiplier, stars, E and pool (no cards). */
+const difficultyDetails = (day) => ({
+  dayNumber: day.dayNumber, title: day.title, sigmaCat: day.sigmaCat, rows: day.details(),
+});
+
 async function showSandboxTools() {
   if (!sandbox.isActive()) return;
   logger.info("drawer-open", { name: "sandbox-tools" });
   openSandboxTools({
     drawer: drawers.tools, manifest: await manifestOrNull(), today: getDayNumber(new Date()),
     currentDay: app.dayNumber, logger,
+    difficulty: app.day ? difficultyDetails(app.day) : null,
+    onPreviewDay: async (day) => {
+      const { day: preview } = await loadPuzzle({ dayNumber: day, baseUrl, manifest: await getManifest() });
+      logger.info("sandbox-difficulty-preview", { day, categoryId: preview.categoryId, sigmaCat: preview.sigmaCat });
+      return difficultyDetails(preview);
+    },
     onReplay: guard(() => {
       drawers.tools.close();
       replay();

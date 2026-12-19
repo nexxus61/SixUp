@@ -1,9 +1,12 @@
 // SixUp — data loader and future-day guard.
 // Fetches ./data/manifest.json and the day's category file (paths relative to the page, so the app works
 // both at "/" and under the GitHub Pages sub-path "/SixUp/") and builds the puzzle with the engine.
+// Phase 4B-3: every day also has an Easy, a Medium and a Hard puzzle (createDayPuzzles); the classic hand
+// is kept for games saved before difficulty levels existed.
 
 import {
-  createPuzzle, drawDailyHand, getArchiveDayNumbers, selectDailyPuzzleSpec,
+  buildDailyDifficulties, createPuzzle, DIFFICULTY_LEVELS, difficultyPreview, drawDailyHand,
+  getArchiveDayNumbers, isValidMultiplier, selectDailyPuzzleSpec,
 } from "../engine/index.js";
 
 export const ARCHIVE_WINDOW_DAYS = 7;
@@ -78,9 +81,13 @@ export async function loadManifest({ baseUrl, fetchFn = globalThis.fetch?.bind(g
  * @param {{dayNumber: number, baseUrl: string|URL, fetchFn?: typeof fetch, manifest?: object}} options
  *   baseUrl: the folder that holds index.html (e.g. new URL("./", document.baseURI)).
  *   manifest: an already loaded manifest (skips fetching it again).
- * @returns {Promise<{manifest: object, spec: object, category: object, puzzle: object}>}
+ *   sigmaOverrides: per-category σ_cat calibration (Phase 4C); omitted = 1.0 everywhere.
+ * @returns {Promise<{manifest: object, spec: object, category: object, puzzle: object, day: object}>}
+ *   puzzle: the classic hand (no level); day: createDayPuzzles() of the same day.
  */
-export async function loadPuzzle({ dayNumber, baseUrl, fetchFn = globalThis.fetch?.bind(globalThis), manifest: known }) {
+export async function loadPuzzle({
+  dayNumber, baseUrl, fetchFn = globalThis.fetch?.bind(globalThis), manifest: known, sigmaOverrides,
+}) {
   if (typeof fetchFn !== "function") throw new LoadError("fetch is not available");
   const base = new URL(baseUrl);
   const manifest = known ?? await fetchJson(new URL(MANIFEST_PATH, base), fetchFn);
@@ -100,5 +107,48 @@ export async function loadPuzzle({ dayNumber, baseUrl, fetchFn = globalThis.fetc
   } catch (error) {
     throw new LoadError(`Could not draw cards for ${spec.categoryId}`, { cause: error });
   }
-  return { manifest, spec, category, puzzle: createPuzzle(spec, hand) };
+  return { manifest, spec, category, puzzle: createPuzzle(spec, hand),
+           day: createDayPuzzles({ spec, category, sigmaOverrides }) };
+}
+
+/**
+ * The three difficulty puzzles of one day.
+ * - preview: spoiler-free { easy|medium|hard: { label, multiplier, difficultyStars } } for the briefing.
+ * - puzzleFor(level, locked?): the level's puzzle; `locked` is a save's { multiplier, difficultyStars },
+ *   which wins over today's computation when it is valid for the level (the multiplier stays locked).
+ * - details(): per level E, pool share and σ_cat (Sandbox preview only).
+ * @param {{spec: object, category: object, sigmaOverrides?: object}} options
+ */
+export function createDayPuzzles({ spec, category, sigmaOverrides }) {
+  let daily;
+  try {
+    daily = buildDailyDifficulties(category, spec, { sigmaOverrides });
+  } catch (error) {
+    throw new LoadError(`Could not draw difficulty levels for ${spec.categoryId}`, { cause: error });
+  }
+  return {
+    dayNumber: spec.dayNumber,
+    categoryId: spec.categoryId,
+    title: spec.title,
+    sigmaCat: daily.sigmaCat,
+    preview: difficultyPreview(daily),
+    puzzleFor(level, locked = null) {
+      if (!DIFFICULTY_LEVELS.includes(level)) throw new RangeError(`unknown difficulty ${level}`);
+      const entry = daily.levels[level];
+      const keep = locked && isValidMultiplier(locked.multiplier, level);
+      return createPuzzle(spec, entry.hand, {
+        difficulty: level,
+        multiplier: keep ? locked.multiplier : entry.multiplier,
+        difficultyStars: keep && Number.isInteger(locked.difficultyStars) ? locked.difficultyStars : entry.difficultyStars,
+      });
+    },
+    details() {
+      return DIFFICULTY_LEVELS.map((level) => {
+        const entry = daily.levels[level];
+        return { level, multiplier: entry.multiplier, difficultyStars: entry.difficultyStars,
+                 expectedErrors: entry.expectedErrors, base: entry.base, dynamic: entry.dynamic,
+                 poolShare: entry.poolShare, poolSize: entry.poolSize };
+      });
+    },
+  };
 }

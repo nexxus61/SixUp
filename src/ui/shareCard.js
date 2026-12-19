@@ -3,8 +3,8 @@
 // Nothing here reveals a card name, value or rank: the text and the image only carry the day, category,
 // score, time, shield result and, per slot, how far the player's card was from its true spot.
 
-import { formatDuration } from "../engine/index.js";
-import { splitSortLabel } from "./labels.js";
+import { formatDuration, formatMultiplier } from "../engine/index.js";
+import { difficultyBadgeText, splitSortLabel } from "./labels.js";
 import { LOGO_SRC } from "./logoBadge.js";
 
 export const SHARE_URL = "https://nexxus61.github.io/SixUp/";
@@ -41,35 +41,49 @@ export function slotTones(view) {
  *   🟩🟩🟨🟩🟩🟩
  *   Can you beat my score? 👇
  *   https://nexxus61.github.io/SixUp/
+ * With a difficulty level the score part reads "🏆 1188 pts · HARD ×1.35" (final score, level, multiplier).
  */
 export function formatShareText(view, shareUrl = SHARE_URL) {
   assertFinished(view);
   const practice = view.mode === "archive" ? " (Practice)" : "";
+  const level = leveled(view);
+  const scorePart = level
+    ? `🏆 ${view.finalScore} pts · ${view.difficulty.toUpperCase()} ${formatMultiplier(view.multiplier)}`
+    : `🏆 ${view.score.total} / 1000`;
   return [
     `SixUp #${view.dayNumber}${practice} · ${view.title}`,
-    `🏆 ${view.score.total} / 1000 · ⚡ ${formatDuration(view.elapsedMs)} · ${shieldLabel(view)}`,
+    `${scorePart} · ⚡ ${formatDuration(view.elapsedMs)} · ${shieldLabel(view)}`,
     view.slots.map((slot) => slot.slotEmoji).join(""),
     "Can you beat my score? 👇",
     shareUrl,
   ].join("\n");
 }
 
+/** True when the view carries a difficulty level and a final score (Phase 4B-3). */
+function leveled(view) {
+  return Boolean(difficultyBadgeText(view)) && Number.isInteger(view.finalScore);
+}
+
 /** Everything the image shows, as plain data (no card labels, values or ranks). */
 export function buildShareCardModel(view) {
   assertFinished(view);
   const { top, bottom } = splitSortLabel(view.sortLabel, view.direction);
+  const level = leveled(view);
+  const score = level ? view.finalScore : view.score.total;
   return {
     heading: `SixUp #${view.dayNumber}`,
     practice: view.mode === "archive",
     category: view.title,
     direction: { top, bottom },
-    scoreText: String(view.score.total),
-    maxText: " / 1000",
+    // "HARD · ×1.35 · base 880" — only for a game with a level
+    ...(level ? { levelText: `${difficultyBadgeText(view)} · base ${view.score.total}` } : {}),
+    scoreText: String(score),
+    maxText: level ? " pts" : " / 1000",
     timeText: formatDuration(view.elapsedMs),
     shieldIntact: view.shieldIntact,
     shieldText: view.shieldIntact ? "Perfect Shield" : "Shield Broken",
     slots: slotTones(view).map((tone, i) => ({ slot: i + 1, tone })),
-    challenge: `Can you beat my ${view.score.total}?`,
+    challenge: `Can you beat my ${score}?`,
     url: SHARE_URL_DISPLAY,
   };
 }
@@ -247,18 +261,35 @@ export function drawShareCard(ctx, model, logo = null) {
   ctx.fillStyle = C.border;
   ctx.fillRect(112, 312, W - 224, 2);
 
+  // difficulty badge (Phase 4B-3): "HARD · ×1.35 · base 880", centred under the divider
+  const scoreSize = model.levelText ? 184 : 220;
+  if (model.levelText) {
+    ctx.font = font(800, 30);
+    const text = fitText(ctx, model.levelText, W - 300);
+    const bw = ctx.measureText(text).width + 56;
+    roundRect(ctx, (W - bw) / 2, 336, bw, 54, 27);
+    ctx.fillStyle = "rgba(99, 102, 241, 0.20)"; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = "rgba(99, 102, 241, 0.55)"; ctx.stroke();
+    ctx.fillStyle = C.indigoText;
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "center";
+    ctx.fillText(text, W / 2, 364);
+    ctx.textBaseline = "alphabetic";
+    ctx.textAlign = "left";
+  }
+
   // score
-  ctx.font = font(850, 220);
+  ctx.font = font(850, scoreSize);
   const sw = ctx.measureText(model.scoreText).width;
   ctx.font = font(700, 64);
   const mw = ctx.measureText(model.maxText).width;
   const sx = (W - sw - mw) / 2;
-  ctx.font = font(850, 220);
+  ctx.font = font(850, scoreSize);
   ctx.fillStyle = C.text;
-  ctx.fillText(model.scoreText, sx, 538);
+  ctx.fillText(model.scoreText, sx, model.levelText ? 552 : 538);
   ctx.font = font(700, 64);
   ctx.fillStyle = C.muted;
-  ctx.fillText(model.maxText, sx + sw, 538);
+  ctx.fillText(model.maxText, sx + sw, model.levelText ? 552 : 538);
 
   // time + shield pills
   const shieldColor = model.shieldIntact ? C.green : C.red;

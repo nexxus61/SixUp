@@ -1,5 +1,7 @@
 // SixUp — small text helpers for the UI (pure, no DOM).
 
+import { DIFFICULTY_LABELS, formatMultiplier } from "../engine/index.js";
+
 const GENERIC = { asc: ["Lowest", "Highest"], desc: ["Highest", "Lowest"] };
 
 /**
@@ -51,4 +53,22 @@ export function rejectedDayMessage(reason) {
   if (reason === "future") return "That puzzle isn't out yet — here's today's.";
   if (reason === "too-old") return "Only the last 7 days can be replayed — here's today's.";
   return "That day isn't available — here's today's.";
+}
+
+/** "★★★☆☆" for 1–5 difficulty stars ("" when unknown). */
+export function starsText(stars) {
+  if (!Number.isInteger(stars) || stars < 1 || stars > 5) return "";
+  return "★".repeat(stars) + "☆".repeat(5 - stars);
+}
+
+/** "HARD · ×1.35", or null for a classic game without a level. */
+export function difficultyBadgeText({ difficulty, multiplier }) {
+  const label = DIFFICULTY_LABELS[difficulty];
+  return label ? `${label.toUpperCase()} · ${formatMultiplier(multiplier)}` : null;
+}
+
+/** "880 × 1.35 = 1188" (base score, multiplier, final score), or null for a classic game. */
+export function multiplierEquationText(finishedView) {
+  if (!DIFFICULTY_LABELS[finishedView.difficulty] || !Number.isInteger(finishedView.finalScore)) return null;
+  return `${finishedView.score.total} ${formatMultiplier(finishedView.multiplier).replace("×", "× ")} = ${finishedView.finalScore}`;
 }

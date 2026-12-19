@@ -12,7 +12,9 @@
 //   the streak or the stats. The future-day guard may be skipped only here (Jump to Day).
 // * isSandboxActive() is the gate Phase 4C will use to keep sandbox scores off the online leaderboard.
 
-import { getUtcDateString, selectDailyPuzzleSpec } from "../engine/index.js";
+import {
+  DIFFICULTY_LABELS, formatMultiplier, getUtcDateString, selectDailyPuzzleSpec,
+} from "../engine/index.js";
 import { createMemoryStorage } from "../storage/localStore.js";
 import { formatLogLine } from "../utils/logger.js";
 import { h } from "./dom.js";
@@ -158,11 +160,13 @@ export function createAdminGate({ sandbox, expectedHash = ADMIN_PASSPHRASE_SHA25
   };
 }
 
-const WRITES = new Set(["saveGame", "recordDailyResult", "clearGame", "pruneGames"]);
+const WRITES = new Set(["saveGame", "recordDailyResult", "clearGame", "pruneGames", "setDifficulty"]);
+const READS = new Set(["loadGame", "peekGame"]);          // "nothing saved" while the Sandbox is on
 
 /**
  * A view of the local store for game code: while isActive() is true, writes do nothing (and report
- * false) and loadGame returns null, so a sandbox session can never change or resume real saves.
+ * false) and loadGame / peekGame return null, so a sandbox session can never change or resume real saves
+ * (the difficulty preference is not written either).
  * Everything else (reads such as getHistory, getTheme) passes straight through.
  */
 export function guardStore(store, isActive) {
@@ -171,7 +175,7 @@ export function guardStore(store, isActive) {
       const value = Reflect.get(target, prop, target);
       if (typeof value !== "function") return value;
       if (WRITES.has(prop)) return (...args) => (isActive() ? (prop === "pruneGames" ? 0 : false) : value.apply(target, args));
-      if (prop === "loadGame") return (...args) => (isActive() ? null : value.apply(target, args));
+      if (READS.has(prop)) return (...args) => (isActive() ? null : value.apply(target, args));
       return value.bind(target);
     },
   });
@@ -200,11 +204,32 @@ export function findCategoryDay(manifest, categoryId, nearDay) {
 
 // ---------------------------------------------------------------------------- Tools drawer (DOM)
 /**
+ * Text rows of the Sandbox difficulty preview (pure): one per level with its multiplier, stars, E and pool.
+ * @param {{dayNumber: number, title: string, sigmaCat: number, rows: {level: string, multiplier: number,
+ *          difficultyStars: number, expectedErrors: number, poolShare: number, poolSize: number}[]}} details
+ */
+export function difficultyPreviewLines(details) {
+  return {
+    heading: `Day #${details.dayNumber} · ${details.title} · σ_cat ${details.sigmaCat.toFixed(2)}`,
+    rows: details.rows.map((row) => ({
+      level: row.level,
+      text: `${DIFFICULTY_LABELS[row.level]} ${formatMultiplier(row.multiplier)} · ${"★".repeat(row.difficultyStars)}`
+        + `${"☆".repeat(5 - row.difficultyStars)} · E ${row.expectedErrors.toFixed(2)} · `
+        + `${row.poolShare >= 1 ? "full pool" : `top ${Math.round(row.poolShare * 100)}%`} (${row.poolSize})`,
+    })),
+  };
+}
+
+/**
  * @param {{drawer: object, manifest: object|null, today: number, currentDay: number, logger: object,
  *          onReplay: () => void, onJump: (day: number) => void, onCopyLog: () => void,
- *          onTestCrash: () => void}} deps
+ *          onTestCrash: () => void, difficulty?: object|null,
+ *          onPreviewDay?: ((day: number) => Promise<object>)|null}} deps
  */
-export function openSandboxTools({ drawer, manifest, today, currentDay, logger, onReplay, onJump, onCopyLog, onTestCrash }) {
+export function openSandboxTools({
+  drawer, manifest, today, currentDay, logger, onReplay, onJump, onCopyLog, onTestCrash,
+  difficulty = null, onPreviewDay = null,
+}) {
   const categories = manifest ? [...manifest.categories].sort((a, b) => a.title.localeCompare(b.title)) : [];
   const select = h("select", { class: "field__input", id: "sandbox-category", "aria-label": "Category" },
     categories.map((c) => h("option", { value: c.id, text: c.title })));
@@ -233,6 +258,44 @@ export function openSandboxTools({ drawer, manifest, today, currentDay, logger, 
   });
   dayInput.addEventListener("input", () => { syncFromDay(); error.hidden = true; });
   syncFromDay();
+
+  // Difficulty preview: which multiplier each level gives on a day (current puzzle first)
+  const previewHeading = h("p", { class: "form__note", id: "sandbox-preview-heading" });
+  const previewList = h("ul", { class: "preview-list", id: "sandbox-preview", role: "list" });
+  const showPreview = (details) => {
+    if (!details) {
+      previewHeading.textContent = "No puzzle loaded.";
+      previewList.replaceChildren();
+      return;
+    }
+    const lines = difficultyPreviewLines(details);
+    previewHeading.textContent = lines.heading;
+    previewList.replaceChildren(...lines.rows.map((row) => h("li", {
+      class: `preview-list__item preview-list__item--${row.level}`, text: row.text,
+    })));
+  };
+  showPreview(difficulty);
+  const previewButton = onPreviewDay ? h("button", {
+    class: "btn btn--block", type: "button", id: "sandbox-preview-day",
+    onclick: async () => {
+      const day = parseSandboxDay(dayInput.value);
+      if (!day) {
+        error.textContent = `Enter a day number from 1 to ${MAX_SANDBOX_DAY}.`;
+        error.hidden = false;
+        return;
+      }
+      previewButton.disabled = true;
+      try {
+        showPreview(await onPreviewDay(day));
+      } catch (failure) {
+        previewHeading.textContent = `Preview failed: ${failure?.message ?? failure}`;
+        previewList.replaceChildren();
+      } finally {
+        previewButton.disabled = false;
+      }
+    },
+    text: "Preview Levels for Day #",
+  }) : null;
 
   const list = h("ol", { class: "log-list", id: "sandbox-log", "aria-live": "off" });
   const count = h("span", { class: "log-count" });
@@ -270,6 +333,9 @@ export function openSandboxTools({ drawer, manifest, today, currentDay, logger, 
         },
         text: "Load Puzzle",
       })),
+    h("section", { class: "settings-block" },
+      h("h3", { class: "settings-block__title", text: "Difficulty Preview" }),
+      previewHeading, previewList, previewButton),
     h("section", { class: "settings-block" },
       h("div", { class: "settings-block__row" },
         h("h3", { class: "settings-block__title", text: "Live Diagnostic Log" }), count),

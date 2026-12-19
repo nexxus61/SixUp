@@ -1,7 +1,9 @@
 // SixUp — Archive drawer: today plus the last 7 UTC days (never before Day #1).
 // Tapping today opens the real Daily puzzle; tapping a past day opens it as Practice.
 
-import { getArchiveDayNumbers, getUtcDateString, selectDailyPuzzleSpec } from "../engine/index.js";
+import {
+  DIFFICULTY_LEVELS, formatMultiplier, getArchiveDayNumbers, getUtcDateString, selectDailyPuzzleSpec,
+} from "../engine/index.js";
 import { ARCHIVE_WINDOW_DAYS } from "../data/loader.js";
 import { h, ICONS } from "./dom.js";
 
@@ -18,15 +20,24 @@ export function archiveDayList(todayDayNumber, windowDays = ARCHIVE_WINDOW_DAYS)
   return [todayDayNumber, ...getArchiveDayNumbers(todayDayNumber, windowDays)];
 }
 
+/** Badge text of a finished game: "1188 pts · ×1.35" with a level, "846 / 1000" for a classic game. */
+function finishedText(summary) {
+  if (DIFFICULTY_LEVELS.includes(summary.difficulty) && Number.isInteger(summary.finalScore)) {
+    return `${summary.finalScore} pts · ${formatMultiplier(summary.multiplier)}`;
+  }
+  return Number.isInteger(summary.score) ? `${summary.score} / 1000` : "Completed";
+}
+
 /**
  * Badge for a row: { text, tone: "unplayed"|"progress"|"done", shield: null|"intact"|"broken" }.
- * @param {{status: string, score?: number|null, shieldIntact?: boolean|null}} summary
+ * @param {{status: string, score?: number|null, finalScore?: number|null, multiplier?: number,
+ *          difficulty?: string, shieldIntact?: boolean|null}} summary
  */
 export function archiveBadge(summary) {
   if (summary?.status === "playing") return { text: "In Progress", tone: "progress", shield: null };
   if (summary?.status === "finished") {
     const shield = summary.shieldIntact === true ? "intact" : summary.shieldIntact === false ? "broken" : null;
-    return { text: Number.isInteger(summary.score) ? `${summary.score} / 1000` : "Completed", tone: "done", shield };
+    return { text: finishedText(summary), tone: "done", shield };
   }
   return { text: "Unplayed", tone: "unplayed", shield: null };
 }

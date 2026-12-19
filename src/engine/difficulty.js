@@ -1,0 +1,387 @@
+// SixUp engine — difficulty layer (Phase 4B-3): Easy / Medium / Hard hands and the day's score multiplier.
+// Pure ES2022: no DOM, no storage, no network. Spec: docs/game-rules.md §7.
+//
+// Model (per card i of the hand, inside its own category):
+//   z_i     percentile rank of the value in the whole category: rank / (n − 1), ties share their average
+//           rank, one item → 0.5; no 10–90 % clipping.
+//   u_i     unknownness = 1 − famePercentile_i (missing or invalid fame → 0.5).
+//   σ_i     σ_cat · (0.04 + 0.20 · u_i); σ_cat = 1.0 unless a calibration override is passed (Phase 4C).
+//   P_ij    probability that a player orders the pair (i, j) the wrong way: Φ(−|z_i − z_j| / √(σ_i² + σ_j²)).
+//   E       expected wrong pairs = Σ P_ij over the 15 pairs of the 6-card hand (0 … 7.5).
+//   M       base(level) + 0.40 · clamp((E − lo) / (hi − lo)), clamped to [1.00, 1.75], rounded to 0.05.
+// Φ uses only + − × ÷ (Abramowitz & Stegun 26.2.19, |error| < 1.5e-7) and the pair spread uses Math.sqrt;
+// both are exactly rounded IEEE-754 operations, so every device computes the same E, M and stars.
+
+import { drawDailyHand, HAND_SIZE } from "./drawer.js";
+import { hashSeed } from "./prng.js";
+
+export const DIFFICULTY_LEVELS = Object.freeze(["easy", "medium", "hard"]);
+export const DIFFICULTY_LABELS = Object.freeze({ easy: "Easy", medium: "Medium", hard: "Hard" });
+/** S4 mode bases. */
+export const MODE_BASE_MULTIPLIER = Object.freeze({ easy: 1.0, medium: 1.15, hard: 1.35 });
+export const DYNAMIC_MAX = 0.4;
+export const MULTIPLIER_MIN = 1.0;
+export const MULTIPLIER_MAX = 1.75;
+export const MULTIPLIER_STEPS_PER_UNIT = 20;                 // 0.05 steps
+export const MAX_FINAL_SCORE = 1750;                         // 1000 × 1.75
+export const DEFAULT_SIGMA_CAT = 1.0;
+export const MAX_SIGMA_CAT = 4;
+export const SIGMA_FLOOR = 0.04;
+export const SIGMA_SLOPE = 0.2;
+export const NEUTRAL_FAME = 0.5;
+export const PAIR_COUNT = (HAND_SIZE * (HAND_SIZE - 1)) / 2;  // 15
+/**
+ * Expected-error range of each level that spans its dynamic part (E at or below lo → +0.00, at or above
+ * hi → +0.40). Calibrated on the 31 categories over 365 days (docs/game-rules.md §7).
+ */
+export const DIFFICULTY_TARGETS = Object.freeze({
+  easy: Object.freeze([0.3, 1.2]),
+  medium: Object.freeze([1.1, 1.95]),
+  hard: Object.freeze([2.2, 4.1]),
+});
+/** Fame pools tried in order (share of the category, most famous first) until a valid hand is drawn. */
+export const FAME_POOLS = Object.freeze({
+  easy: Object.freeze([0.4, 0.6, 0.8, 1]),
+  medium: Object.freeze([0.75, 1]),
+  hard: Object.freeze([1]),
+});
+/** Seeded candidate hands per level; Easy keeps the lowest E, Medium the median, Hard the highest. */
+export const CANDIDATE_HANDS = 12;
+/** Stars: 60 % multiplier position + 40 % E against this reference (E ≥ STAR_E_REF counts as maximal). */
+export const STAR_E_REF = 4;
+
+const isLevel = (level) => DIFFICULTY_LEVELS.includes(level);
+
+function assertLevel(level) {
+  if (!isLevel(level)) throw new RangeError(`difficulty must be one of ${DIFFICULTY_LEVELS.join(", ")} (got ${level})`);
+}
+
+const clamp01 = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x);
+
+// ---------------------------------------------------------------------------------------------------------
+// Normalisation
+// ---------------------------------------------------------------------------------------------------------
+/**
+ * Percentile rank of every value inside its list: rank / (n − 1) with 0-based ranks of the ascending
+ * order; equal values share the average of their ranks (symmetric, order-independent). One value → 0.5.
+ * @param {readonly number[]} values finite numbers
+ * @returns {number[]} z in [0, 1], same order as values
+ */
+export function percentileRanks(values) {
+  if (!Array.isArray(values)) throw new TypeError("values must be an array");
+  if (!values.every((v) => typeof v === "number" && Number.isFinite(v))) {
+    throw new TypeError("values must be finite numbers");
+  }
+  const n = values.length;
+  if (n === 0) return [];
+  if (n === 1) return [0.5];
+  const order = values.map((_, i) => i).sort((a, b) => values[a] - values[b] || a - b);
+  const z = new Array(n);
+  for (let start = 0; start < n;) {
+    let end = start;
+    while (end + 1 < n && values[order[end + 1]] === values[order[start]]) end += 1;
+    const rank = (start + end) / 2;                         // average rank of the tie group
+    for (let k = start; k <= end; k += 1) z[order[k]] = rank / (n - 1);
+    start = end + 1;
+  }
+  return z;
+}
+
+/** famePercentile of an item in [0, 1]; anything missing or invalid is neutral (0.5). */
+export function famePercentileOf(item) {
+  const fame = item?.famePercentile;
+  return typeof fame === "number" && Number.isFinite(fame) && fame >= 0 && fame <= 1 ? fame : NEUTRAL_FAME;
+}
+
+/** u = 1 − famePercentile. */
+export const unknownnessOf = (item) => 1 - famePercentileOf(item);
+
+/**
+ * σ_cat of a category: the override when it is a finite number in (0, MAX_SIGMA_CAT], else 1.0.
+ * @param {string} categoryId
+ * @param {Map<string, number>|Record<string, number>|null|undefined} sigmaOverrides
+ */
+export function resolveSigmaCat(categoryId, sigmaOverrides) {
+  let value;
+  if (sigmaOverrides instanceof Map) value = sigmaOverrides.get(categoryId);
+  else if (sigmaOverrides && typeof sigmaOverrides === "object" && Object.hasOwn(sigmaOverrides, categoryId)) {
+    value = sigmaOverrides[categoryId];
+  }
+  return typeof value === "number" && Number.isFinite(value) && value > 0 && value <= MAX_SIGMA_CAT
+    ? value : DEFAULT_SIGMA_CAT;
+}
+
+/** σ_i = σ_cat · (0.04 + 0.20 · u_i). */
+export function itemSigma(unknownness, sigmaCat = DEFAULT_SIGMA_CAT) {
+  return sigmaCat * (SIGMA_FLOOR + SIGMA_SLOPE * unknownness);
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// Probabilistic error
+// ---------------------------------------------------------------------------------------------------------
+const PHI_D = [0.049867347, 0.0211410061, 0.0032776263, 0.0000380036, 0.0000488906, 0.000005383];
+
+/**
+ * Standard normal CDF Φ(x) — Abramowitz & Stegun 26.2.19, |error| < 1.5e-7, with + − × ÷ only
+ * (no Math.exp, so every JavaScript engine returns bit-identical results).
+ * @param {number} x
+ */
+export function normalCdf(x) {
+  if (Number.isNaN(x)) return NaN;
+  const a = x < 0 ? -x : x;
+  const p = 1 + a * (PHI_D[0] + a * (PHI_D[1] + a * (PHI_D[2] + a * (PHI_D[3] + a * (PHI_D[4] + a * PHI_D[5])))));
+  let p16 = p * p;                                          // p^2
+  p16 *= p16;                                               // p^4
+  p16 *= p16;                                               // p^8
+  p16 *= p16;                                               // p^16
+  const tail = 0.5 / p16;                                   // 1 − Φ(a)
+  return x < 0 ? tail : 1 - tail;
+}
+
+/**
+ * P(the pair is ordered the wrong way) = Φ(−|z_i − z_j| / √(σ_i² + σ_j²)); equal z → 0.5.
+ */
+export function pairErrorProbability(zi, zj, sigmaI, sigmaJ) {
+  const gap = zi > zj ? zi - zj : zj - zi;
+  const spread = Math.sqrt(sigmaI * sigmaI + sigmaJ * sigmaJ);
+  if (gap === 0) return 0.5;
+  if (!(spread > 0)) return 0;
+  return normalCdf(-gap / spread);
+}
+
+/**
+ * E = Σ_{i<j} P_ij for a list of { z, sigma } entries (15 pairs for a 6-card hand).
+ * @param {readonly {z: number, sigma: number}[]} cards
+ */
+export function expectedErrors(cards) {
+  let sum = 0;
+  for (let i = 0; i < cards.length; i += 1) {
+    for (let j = i + 1; j < cards.length; j += 1) {
+      sum += pairErrorProbability(cards[i].z, cards[j].z, cards[i].sigma, cards[j].sigma);
+    }
+  }
+  return sum;
+}
+
+/**
+ * Per-category model inputs: z (percentile rank of the value) and σ for every item id.
+ * @param {{id?: string, items: {id: string, value: number, famePercentile?: number}[]}} categoryData
+ * @param {{sigmaCat?: number}} [options]
+ * @returns {Map<string, {z: number, fame: number, unknownness: number, sigma: number}>}
+ */
+export function categoryModel(categoryData, { sigmaCat = DEFAULT_SIGMA_CAT } = {}) {
+  const items = categoryData?.items;
+  if (!Array.isArray(items)) throw new TypeError("category needs an items array");
+  const z = percentileRanks(items.map((item) => item.value));
+  const model = new Map();
+  items.forEach((item, i) => {
+    const fame = famePercentileOf(item);
+    const unknownness = 1 - fame;
+    model.set(item.id, { z: z[i], fame, unknownness, sigma: itemSigma(unknownness, sigmaCat) });
+  });
+  return model;
+}
+
+/** E of one hand (card ids) under a categoryModel(). */
+export function handExpectedErrors(model, cardIds) {
+  return expectedErrors(cardIds.map((id) => {
+    const entry = model.get(id);
+    if (!entry) throw new RangeError(`card ${id} is not in the category`);
+    return entry;
+  }));
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// Multiplier, stars and final score
+// ---------------------------------------------------------------------------------------------------------
+/** Clamp to [1.00, 1.75] and round to 0.05 steps: Math.round(raw · 20) / 20. */
+export function roundMultiplier(raw) {
+  if (typeof raw !== "number" || Number.isNaN(raw)) throw new TypeError("multiplier must be a number");
+  const clamped = Math.min(MULTIPLIER_MAX, Math.max(MULTIPLIER_MIN, raw));
+  return Math.round(clamped * MULTIPLIER_STEPS_PER_UNIT) / MULTIPLIER_STEPS_PER_UNIT;
+}
+
+/** Whole 0.05 steps of a rounded multiplier (1.35 → 27). */
+export const multiplierSteps = (multiplier) => Math.round(multiplier * MULTIPLIER_STEPS_PER_UNIT);
+
+/** Allowed multiplier range of a level: [base, base + 0.40] inside [1.00, 1.75]. */
+export function multiplierRange(level) {
+  assertLevel(level);
+  const base = MODE_BASE_MULTIPLIER[level];
+  return [Math.max(MULTIPLIER_MIN, base), Math.min(MULTIPLIER_MAX, roundMultiplier(base + DYNAMIC_MAX))];
+}
+
+/**
+ * True for a multiplier that a level can produce: on the 0.05 grid and inside multiplierRange(level).
+ * Without a level, any value of the 1.00 … 1.75 grid.
+ */
+export function isValidMultiplier(multiplier, level) {
+  if (typeof multiplier !== "number" || !Number.isFinite(multiplier)) return false;
+  const steps = multiplier * MULTIPLIER_STEPS_PER_UNIT;
+  if (Math.abs(steps - Math.round(steps)) > 1e-9) return false;
+  const [low, high] = level === undefined ? [MULTIPLIER_MIN, MULTIPLIER_MAX] : (isLevel(level) ? multiplierRange(level) : [NaN, NaN]);
+  return multiplier >= low - 1e-9 && multiplier <= high + 1e-9;
+}
+
+/**
+ * The level's multiplier for an expected-error value E.
+ * @returns {{level: string, base: number, dynamic: number, raw: number, multiplier: number}}
+ */
+export function computeMultiplier(level, expected) {
+  assertLevel(level);
+  if (typeof expected !== "number" || !Number.isFinite(expected) || expected < 0) {
+    throw new RangeError("expected errors must be a finite number >= 0");
+  }
+  const base = MODE_BASE_MULTIPLIER[level];
+  const [lo, hi] = DIFFICULTY_TARGETS[level];
+  const dynamic = DYNAMIC_MAX * clamp01((expected - lo) / (hi - lo));
+  const raw = base + dynamic;
+  return { level, base, dynamic, raw, multiplier: roundMultiplier(raw) };
+}
+
+/**
+ * 1–5 difficulty stars from the multiplier (60 %) and E (40 %).
+ * @param {number} multiplier rounded multiplier (1.00 … 1.75)
+ * @param {number} expected E
+ */
+export function computeDifficultyStars(multiplier, expected) {
+  const m = clamp01((multiplier - MULTIPLIER_MIN) / (MULTIPLIER_MAX - MULTIPLIER_MIN));
+  const e = clamp01((Number.isFinite(expected) ? expected : 0) / STAR_E_REF);
+  const blend = 0.6 * m + 0.4 * e;
+  return Math.min(5, Math.max(1, 1 + Math.floor(blend * 5)));
+}
+
+/**
+ * finalScore = round(baseScore × multiplier), computed on whole 0.05 steps (baseScore × steps / 20) so a
+ * true .5 always rounds up — the binary value of e.g. 1.15 is a hair below 1.15 and would round it down.
+ * @param {number} baseScore 0..1000 (System 2 + 2·P)
+ * @param {number} [multiplier] 1.00 … 1.75 (default 1)
+ */
+export function applyMultiplier(baseScore, multiplier = 1) {
+  if (!Number.isInteger(baseScore) || baseScore < 0) throw new RangeError("baseScore must be an integer >= 0");
+  if (!isValidMultiplier(multiplier)) throw new RangeError(`multiplier must be on the 0.05 grid in 1.00 … 1.75 (got ${multiplier})`);
+  return Math.round((baseScore * multiplierSteps(multiplier)) / MULTIPLIER_STEPS_PER_UNIT);
+}
+
+/** "×1.35" — always two decimals, built from the whole steps (no float formatting surprises). */
+export function formatMultiplier(multiplier) {
+  const steps = multiplierSteps(multiplier);
+  const whole = Math.floor(steps / MULTIPLIER_STEPS_PER_UNIT);
+  const cents = (steps % MULTIPLIER_STEPS_PER_UNIT) * 5;
+  return `×${whole}.${String(cents).padStart(2, "0")}`;
+}
+
+/** "Hard", or "Classic" for games from before the difficulty layer (no level). */
+export function difficultyLabel(level) {
+  return isLevel(level) ? DIFFICULTY_LABELS[level] : "Classic";
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// Difficulty-aware deterministic draw
+// ---------------------------------------------------------------------------------------------------------
+/** The most famous `share` of the items (ties at the cut-off stay in); at least 6 items. */
+export function famePool(items, share) {
+  if (share >= 1) return items;
+  const need = Math.max(HAND_SIZE, Math.ceil(share * items.length));
+  if (need >= items.length) return items;
+  const fames = items.map(famePercentileOf).sort((a, b) => b - a);
+  const cutoff = fames[need - 1];
+  return items.filter((item) => famePercentileOf(item) >= cutoff);
+}
+
+/** Seed of candidate k of a level: day, category, direction, level and k (independent of the device). */
+export function difficultySeed(spec, level, k) {
+  return hashSeed(`sixup:day:${spec.dateUtc}:${spec.categoryId}:${spec.direction}:${level}:${k}`);
+}
+
+function pickCandidate(level, candidates) {
+  const sorted = [...candidates].sort((a, b) => a.expectedErrors - b.expectedErrors || a.k - b.k);
+  if (level === "easy") return sorted[0];
+  if (level === "hard") {
+    const top = sorted[sorted.length - 1].expectedErrors;
+    return sorted.find((c) => c.expectedErrors === top);     // lowest k among the highest E
+  }
+  return sorted[Math.floor((sorted.length - 1) / 2)];
+}
+
+/**
+ * Draw one level's hand: up to CANDIDATE_HANDS seeded drawDailyHand() candidates from the level's fame
+ * pool (widened step by step when no valid hand exists), then Easy keeps the lowest E (well known,
+ * spread-out values), Medium the median, Hard the highest (less known, closer values).
+ * @returns {{level: string, hand: object, expectedErrors: number, poolShare: number, poolSize: number,
+ *            candidateK: number}}
+ */
+export function drawDifficultyHand(categoryData, spec, level, { model } = {}) {
+  assertLevel(level);
+  const items = categoryData?.items;
+  if (!Array.isArray(items) || items.length < HAND_SIZE) {
+    throw new RangeError(`category ${categoryData?.id}: needs at least ${HAND_SIZE} items`);
+  }
+  const categoryModelMap = model ?? categoryModel(categoryData);
+  let lastError = null;
+  for (const share of FAME_POOLS[level]) {
+    const pool = famePool(items, share);
+    const subset = { ...categoryData, items: pool };
+    const candidates = [];
+    for (let k = 0; k < CANDIDATE_HANDS; k += 1) {
+      try {
+        const hand = drawDailyHand(subset, spec.direction, difficultySeed(spec, level, k));
+        candidates.push({ k, hand, expectedErrors: handExpectedErrors(categoryModelMap, hand.solutionIds) });
+      } catch (error) {
+        lastError = error;
+      }
+    }
+    if (candidates.length) {
+      const chosen = pickCandidate(level, candidates);
+      return { level, hand: chosen.hand, expectedErrors: chosen.expectedErrors, poolShare: share,
+               poolSize: pool.length, candidateK: chosen.k };
+    }
+  }
+  throw lastError ?? new Error(`category ${categoryData.id}: no ${level} hand`);
+}
+
+/**
+ * All three levels of one day, with their multipliers and stars. Levels are strictly ordered on the same
+ * day: Medium is at least Easy + 0.05 and Hard at least Medium + 0.05 (stars never decrease), which
+ * always stays inside each level's own [base, base + 0.40] range.
+ * @param {object} categoryData the day's category file
+ * @param {{dayNumber: number, dateUtc: string, categoryId: string, direction: "asc"|"desc"}} spec
+ * @param {{sigmaOverrides?: Map<string, number>|Record<string, number>}} [options]
+ * @returns {{categoryId: string, sigmaCat: number, levels: Record<string, {level: string, hand: object,
+ *            expectedErrors: number, multiplier: number, difficultyStars: number, base: number,
+ *            dynamic: number, poolShare: number, poolSize: number}>}}
+ */
+export function buildDailyDifficulties(categoryData, spec, { sigmaOverrides } = {}) {
+  const sigmaCat = resolveSigmaCat(spec.categoryId, sigmaOverrides);
+  const model = categoryModel(categoryData, { sigmaCat });
+  const levels = {};
+  let previous = null;
+  for (const level of DIFFICULTY_LEVELS) {
+    const drawn = drawDifficultyHand(categoryData, spec, level, { model });
+    const computed = computeMultiplier(level, drawn.expectedErrors);
+    let steps = multiplierSteps(computed.multiplier);
+    let stars = computeDifficultyStars(computed.multiplier, drawn.expectedErrors);
+    if (previous) {
+      steps = Math.max(steps, previous.steps + 1);
+      stars = Math.max(stars, previous.stars);
+    }
+    const multiplier = steps / MULTIPLIER_STEPS_PER_UNIT;
+    levels[level] = {
+      level, hand: drawn.hand, expectedErrors: drawn.expectedErrors, multiplier, difficultyStars: stars,
+      base: computed.base, dynamic: Math.round((multiplier - computed.base) * 100) / 100, poolShare: drawn.poolShare, poolSize: drawn.poolSize,
+    };
+    previous = { steps, stars };
+  }
+  return { categoryId: spec.categoryId, sigmaCat, levels };
+}
+
+/** Spoiler-free summary for the briefing: multiplier and stars per level (no cards, no values, no E). */
+export function difficultyPreview(daily) {
+  const preview = {};
+  for (const level of DIFFICULTY_LEVELS) {
+    const entry = daily.levels[level];
+    preview[level] = { level, label: DIFFICULTY_LABELS[level], multiplier: entry.multiplier,
+                       difficultyStars: entry.difficultyStars };
+  }
+  return preview;
+}

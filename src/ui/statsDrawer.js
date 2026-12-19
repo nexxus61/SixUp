@@ -1,7 +1,18 @@
 // SixUp — Stats drawer (numbers come from the pure computeStats() in stats.js).
 
+import { formatMultiplier } from "../engine/index.js";
 import { h, ICONS } from "./dom.js";
+import { difficultyBadgeText } from "./labels.js";
 import { computeStats } from "./stats.js";
+
+const MODE_NAMES = [["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"], ["classic", "Classic"]];
+
+/** "Easy 2 · Medium 5 · Hard 1 · Avg ×1.24" (levels with no game are left out; Classic only when played). */
+export function modeSummaryText(stats) {
+  const parts = MODE_NAMES.filter(([key]) => stats.modes[key] > 0).map(([key, name]) => `${name} ${stats.modes[key]}`);
+  const steps = Math.round(stats.avgMultiplier * 20);              // the average is shown on the 0.05 grid
+  return [...parts, `Avg ${formatMultiplier(steps / 20)}`].join(" · ");
+}
 
 function kpi(label, value, sub, id) {
   return h("div", { class: "kpi", id },
@@ -31,8 +42,9 @@ export function openStats({ drawer, history, today, onPlayToday }) {
       kpi("Avg Score", String(stats.avgScore), null, "kpi-avg"),
       kpi("Streak", String(stats.streak), `Best: ${stats.bestStreak}`, "kpi-streak"),
       kpi("Shield Kept", `${stats.shieldKeptPct}%`, null, "kpi-shield")),
+    h("p", { class: "stats-modes", id: "stats-modes", text: modeSummaryText(stats) }),
     h("section", { class: "dist", "aria-labelledby": "dist-title" },
-      h("h3", { class: "settings-block__title", id: "dist-title", text: "Score Distribution" }),
+      h("h3", { class: "settings-block__title", id: "dist-title", text: "Score Distribution (base 0–1000)" }),
       h("ul", { class: "dist__list", role: "list" }, stats.distribution.map((row) => h("li", {
         class: "dist__row", "aria-label": `${row.label}: ${row.count} game${row.count === 1 ? "" : "s"}`,
       },
@@ -42,7 +54,8 @@ export function openStats({ drawer, history, today, onPlayToday }) {
       h("span", { class: "dist__count", text: String(row.count) }))))),
     stats.best ? h("p", { class: "stats-best", id: "stats-best" },
       h("strong", { text: `Best: ${stats.best.score}` }),
-      ` · #${stats.best.dayNumber} ${stats.best.title}`.trimEnd()) : null,
+      ` · #${stats.best.dayNumber} ${stats.best.title}`.trimEnd(),
+      stats.best.difficulty ? ` · ${difficultyBadgeText(stats.best)}` : "") : null,
     h("p", { class: "form__note", text: "Daily games only. Practice and Sandbox games are never counted." }));
   drawer.open();
 }

@@ -1,6 +1,8 @@
 // SixUp engine — System 2 + 2·P scoring, duration format and spoiler-free share card.
 // Pure ES2022: no DOM, no storage, no network. Spec: docs/game-rules.md §4 and §6.
 
+import { DIFFICULTY_LABELS, formatMultiplier } from "./difficulty.js";
+
 export const MAX_SCORE = 1000;
 export const SHARE_URL = "https://nexxus61.github.io/SixUp/";
 
@@ -95,6 +97,8 @@ export function formatDuration(elapsedMs) {
  *   🟩🟨🟥🟩🟩🟩  💥 Shield (G₀: 1)            (or "🛡️ Perfect Shield")
  *   512 / 1000 · 00:40.2 · Order 12/15
  *   https://nexxus61.github.io/SixUp/
+ * A game with a difficulty level (docs/game-rules.md §7) shows the final score on that line instead:
+ *   691 pts · HARD ×1.35 (512 / 1000) · 00:40.2 · Order 12/15
  * No card label, value or rank is included.
  */
 export function formatShareCard(finishedView, shareUrl = SHARE_URL) {
@@ -106,7 +110,13 @@ export function formatShareCard(finishedView, shareUrl = SHARE_URL) {
   return [
     `SixUp #${v.dayNumber}${archive} — ${v.title}`,
     `${squares}  ${shield}`,
-    `${v.score.total} / ${MAX_SCORE} · ${formatDuration(v.elapsedMs)} · Order ${v.orderAccuracy.correctPairs}/${v.orderAccuracy.totalPairs}`,
+    `${scoreText(v)} · ${formatDuration(v.elapsedMs)} · Order ${v.orderAccuracy.correctPairs}/${v.orderAccuracy.totalPairs}`,
     shareUrl,
   ].join("\n");
+}
+
+function scoreText(v) {
+  const level = DIFFICULTY_LABELS[v.difficulty];
+  if (!level || !Number.isInteger(v.finalScore)) return `${v.score.total} / ${MAX_SCORE}`;
+  return `${v.finalScore} pts · ${level.toUpperCase()} ${formatMultiplier(v.multiplier)} (${v.score.total} / ${MAX_SCORE})`;
 }
