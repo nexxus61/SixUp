@@ -356,12 +356,12 @@ test("assets: renamed logo source, new icons wired, no old placeholders", () => 
   assert.deepEqual(files, ["apple-touch-icon.png", "favicon-32.png", "icon-192.png", "icon-512.png", "logo-badge.png",
                            "logo-source.jpeg"]);
   const html = readFileSync(join(ROOT, "index.html"), "utf8");
-  assert.match(html, /<link rel="icon" href="\.\/assets\/favicon-32\.png" type="image\/png" sizes="32x32">/);
+  assert.match(html, /<link rel="icon" type="image\/png" sizes="32x32" href="\.\/assets\/favicon-32\.png\?v=2">/);
   assert.match(html, /class="logo-badge logo-badge--static brand-logo" style="--lb-size:28px"/);
   assert.match(html, /<img class="logo-badge__img" src="\.\/assets\/logo-badge\.png" alt="" width="28" height="28"/);
   assert.ok(!html.includes(".svg"));
   const manifest = JSON.parse(readFileSync(join(ROOT, "manifest.webmanifest"), "utf8"));
-  assert.ok(manifest.icons.every((i) => i.type === "image/png" && existsSync(join(ROOT, i.src))));
+  assert.ok(manifest.icons.every((i) => i.type === "image/png" && existsSync(join(ROOT, i.src.split("?")[0]))));
   assert.deepEqual(manifest.icons.map((i) => `${i.sizes}/${i.purpose}`), ["192x192/any", "512x512/any", "512x512/maskable"]);
   assert.equal(SHARE_URL, "https://nexxus61.github.io/SixUp/");
 });

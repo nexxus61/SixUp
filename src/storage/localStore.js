@@ -1,4 +1,4 @@
-// SixUp — local saves (game progress, theme, anonymous sync key).
+// SixUp — local saves (game progress, result history, theme, anonymous sync key).
 // Storage is injected (default: window.localStorage; tests pass an in-memory store). Every access is
 // wrapped in try/catch: when storage is blocked (e.g. Safari private mode) the app keeps working with an
 // in-memory fallback, it just does not remember anything after a reload.
@@ -15,6 +15,7 @@ export const KEYS = Object.freeze({
   theme: `${STORAGE_PREFIX}theme`,
   syncKey: `${STORAGE_PREFIX}syncKey`,
   gamePrefix: `${STORAGE_PREFIX}game:`,
+  history: `${STORAGE_PREFIX}history`,
   game: (mode, dayNumber) => `${STORAGE_PREFIX}game:${mode}:${dayNumber}`,
 });
 export const THEMES = Object.freeze(["system", "dark", "light"]);
@@ -187,25 +188,73 @@ export function restoreGameState(saved, puzzle) {
 // ---------------------------------------------------------------------------
 // Store
 // ---------------------------------------------------------------------------
+/** Score summary of a finished state (stored next to a finished save; never the answer). */
+export function summarizeFinishedState(state) {
+  if (state?.status !== "finished" || !state.result) return null;
+  return {
+    score: state.result.score.total, shieldIntact: state.shieldIntact,
+    correctCount: state.result.correctCount, elapsedMs: state.result.elapsedMs,
+  };
+}
+
+function cleanSummary(summary) {
+  if (!isObject(summary)) return null;
+  const { score, shieldIntact, correctCount, elapsedMs } = summary;
+  if (!isInt(score, 0, 1000) || typeof shieldIntact !== "boolean") return null;
+  return {
+    score, shieldIntact,
+    correctCount: isInt(correctCount, 0, SLOT_COUNT) ? correctCount : null,
+    elapsedMs: Number.isFinite(elapsedMs) && elapsedMs >= 0 ? elapsedMs : null,
+  };
+}
+
+/** A clean history entry (one finished real Daily game) or null. */
+export function cleanHistoryEntry(entry) {
+  if (!isObject(entry)) return null;
+  const { dayNumber, categoryId, title, finishedAtMs } = entry;
+  const summary = cleanSummary(entry);
+  if (!summary || !isInt(dayNumber, 1, Number.MAX_SAFE_INTEGER)) return null;
+  if (entry.mode !== undefined && entry.mode !== "daily") return null;
+  return {
+    dayNumber, mode: "daily", status: "finished", ...summary,
+    categoryId: typeof categoryId === "string" ? categoryId.slice(0, 80) : null,
+    title: typeof title === "string" ? title.slice(0, 120) : "",
+    finishedAtMs: Number.isFinite(finishedAtMs) ? finishedAtMs : null,
+  };
+}
+
 /**
  * @param {Storage|null} [storage] defaults to window.localStorage; null or a broken storage falls back to memory
- * @param {{now?: () => number}} [options]
+ * @param {{now?: () => number, onError?: (info: {op: string, key: string, message: string}) => void}} [options]
+ *   onError is told about storage read/write failures (for the diagnostic log); it never receives values.
  */
-export function createLocalStore(storage = globalLocalStorage(), { now = () => Date.now() } = {}) {
+export function createLocalStore(storage = globalLocalStorage(), { now = () => Date.now(), onError = null } = {}) {
   const persistent = works(storage);
   const backing = persistent ? storage : createMemoryStorage();
+  const report = (op, key, error) => {
+    try { onError?.({ op, key, message: String(error?.message ?? error) }); } catch { /* never throw from here */ }
+  };
 
   const read = (key) => {
-    try { return backing.getItem(key); } catch { return null; }
+    try { return backing.getItem(key); } catch (error) { report("read", key, error); return null; }
   };
   const write = (key, value) => {
-    try { backing.setItem(key, value); return true; } catch { return false; }
+    try { backing.setItem(key, value); return true; } catch (error) { report("write", key, error); return false; }
   };
   const remove = (key) => {
-    try { backing.removeItem(key); } catch { /* ignore */ }
+    try { backing.removeItem(key); } catch (error) { report("remove", key, error); }
+  };
+  const readJson = (key) => {
+    const raw = read(key);
+    if (raw === null) return null;
+    try { return JSON.parse(raw); } catch (error) { report("parse", key, error); return null; }
+  };
+  const readHistoryMap = () => {
+    const map = readJson(KEYS.history);
+    return isObject(map) ? map : {};
   };
 
-  return {
+  const api = {
     /** false when nothing survives a reload (blocked storage). */
     persistent,
 
@@ -231,11 +280,22 @@ export function createLocalStore(storage = globalLocalStorage(), { now = () => D
       return created;
     },
 
+    /**
+     * Restore a recovery code typed or pasted by the player. Returns the saved canonical code, or null
+     * (nothing is changed) when the engine's validator rejects it.
+     */
+    restoreSyncKey(input) {
+      const normalized = normalizeSyncKey(typeof input === "string" ? input.trim().toUpperCase() : input);
+      if (!normalized) return null;
+      return write(KEYS.syncKey, normalized) ? normalized : null;
+    },
+
     saveGame({ dayNumber, mode, state, warningBadge = null }) {
       const record = {
         v: STORAGE_VERSION, dayNumber, mode, categoryId: state.puzzle.categoryId,
         puzzleCheck: puzzleFingerprint(state.puzzle), savedAtMs: now(),
         state: serializeGameState(state), warningBadge: restoreWarningBadge(warningBadge, state),
+        summary: summarizeFinishedState(state),
       };
       return write(KEYS.game(mode, dayNumber), JSON.stringify(record));
     },
@@ -263,6 +323,66 @@ export function createLocalStore(storage = globalLocalStorage(), { now = () => D
       return { state, warningBadge: restoreWarningBadge(record.warningBadge, state) };
     },
 
+    /**
+     * Status of a saved game without loading its puzzle (Archive list):
+     * { status: "unplayed" } | { status: "playing" } | { status: "finished", score: number|null,
+     * shieldIntact: boolean|null }. score is null for saves written before summaries existed.
+     */
+    getGameSummary({ dayNumber, mode }) {
+      const record = readJson(KEYS.game(mode, dayNumber));
+      if (!isObject(record) || record.v !== STORAGE_VERSION || record.dayNumber !== dayNumber || record.mode !== mode
+          || !isObject(record.state)) {
+        return { status: "unplayed" };
+      }
+      if (record.state.status === "playing") return { status: "playing" };
+      if (record.state.status !== "finished") return { status: "unplayed" };
+      const summary = cleanSummary(record.summary);
+      return {
+        status: "finished",
+        score: summary ? summary.score : null,
+        shieldIntact: summary ? summary.shieldIntact
+          : typeof record.state.shieldIntact === "boolean" ? record.state.shieldIntact : null,
+      };
+    },
+
+    /**
+     * Remember a finished real Daily game for Stats (kept after the 7-day save pruning).
+     * The first result of a day is kept. Returns true when the entry is (already) stored.
+     */
+    recordDailyResult(entry) {
+      const clean = cleanHistoryEntry({ ...entry, mode: "daily" });
+      if (!clean) return false;
+      const map = readHistoryMap();
+      if (cleanHistoryEntry(map[clean.dayNumber])) return true;
+      map[clean.dayNumber] = clean;
+      return write(KEYS.history, JSON.stringify(map));
+    },
+
+    /** Clean history entries, oldest day first (broken entries are skipped). */
+    getHistory() {
+      return Object.values(readHistoryMap()).map(cleanHistoryEntry).filter(Boolean)
+        .sort((a, b) => a.dayNumber - b.dayNumber);
+    },
+
+    /** Days with a finished Daily save but no history entry yet (saves from before the history existed). */
+    listUnrecordedDailyDays() {
+      const recorded = new Set(api.getHistory().map((e) => e.dayNumber));
+      const days = [];
+      try {
+        for (let i = 0; i < backing.length; i += 1) {
+          const key = backing.key(i);
+          const match = /^sixup:v\d+:game:daily:(\d+)$/.exec(key ?? "");
+          if (!match || recorded.has(Number(match[1]))) continue;
+          if (api.getGameSummary({ dayNumber: Number(match[1]), mode: "daily" }).status === "finished") {
+            days.push(Number(match[1]));
+          }
+        }
+      } catch (error) {
+        report("list", KEYS.gamePrefix, error);
+      }
+      return days.sort((a, b) => a - b);
+    },
+
     clearGame({ dayNumber, mode }) {
       remove(KEYS.game(mode, dayNumber));
     },
@@ -283,4 +403,5 @@ export function createLocalStore(storage = globalLocalStorage(), { now = () => D
       return stale.length;
     },
   };
+  return api;
 }

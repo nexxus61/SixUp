@@ -1,50 +1,168 @@
-// SixUp — app entry (Phase 4B-1: playable core PWA + local saves). No network calls besides the
-// same-origin data files; the online leaderboard arrives in Phase 4C.
+// SixUp — app entry (Phase 4B-2b). Playable PWA with local saves, a 3-icon top bar (Archive, Stats,
+// Settings), Practice days, an internal diagnostic log with crash recovery, and the isolated Admin Sandbox.
+// No network calls besides the same-origin data files; the online leaderboard arrives in Phase 4C.
 
 import {
   createGameState, formatDuration, getDayNumber, getPublicView, lockSlot, reorderUnlocked, swapSlots,
 } from "./engine/index.js";
-import { ARCHIVE_WINDOW_DAYS, loadPuzzle, resolveAllowedDay } from "./data/loader.js";
+import { ARCHIVE_WINDOW_DAYS, loadManifest, loadPuzzle, resolveAllowedDay } from "./data/loader.js";
 import { createLocalStore } from "./storage/localStore.js";
+import { openArchive } from "./ui/archiveDrawer.js";
 import { createBoard } from "./ui/board.js";
+import { copyText } from "./ui/clipboard.js";
 import { mountCountdown } from "./ui/countdown.js";
+import { renderCrashScreen } from "./ui/crashScreen.js";
 import { ICONS } from "./ui/dom.js";
+import { closeAllDialogs, createDrawer, wireDialog } from "./ui/drawer.js";
+import { openFeedback } from "./ui/feedback.js";
 import { rejectedDayMessage } from "./ui/labels.js";
-import { renderBriefing, renderError, renderFinish, renderLoading } from "./ui/screens.js";
+import {
+  createAdminGate, createSandboxController, guardStore, openSandboxTools,
+} from "./ui/sandbox.js";
+import { renderBriefing, renderError, renderFinish, renderLoading, screenVariant } from "./ui/screens.js";
+import { openSettings } from "./ui/settingsDrawer.js";
 import { createShareCardBlob, formatShareText, shareCardFile, shareFileName } from "./ui/shareCard.js";
+import { openStats } from "./ui/statsDrawer.js";
 import { initTheme } from "./ui/theme.js";
 import { showToast } from "./ui/toast.js";
 import { clearWarningOnMove, updateWarningOnLock, warningText } from "./ui/warningState.js";
+import {
+  createDiagnosticSnapshot, errorSummary, formatCrashReport, formatLogLine, logger,
+} from "./utils/logger.js";
+import { APP_VERSION } from "./version.js";
 
 const FINISH_DELAY_MS = 900;
 const $ = (id) => document.getElementById(id);
 const els = {
   app: $("app"), main: $("main"), brandTitle: $("brand-title"), brandSub: $("brand-sub"),
-  hud: $("hud"), timer: $("timer"), shield: $("shield"), help: $("help-btn"), theme: $("theme-btn"),
-  howto: $("howto"),
+  hud: $("hud"), timer: $("timer"), shield: $("shield"), howto: $("howto"),
+  archiveBtn: $("archive-btn"), statsBtn: $("stats-btn"), settingsBtn: $("settings-btn"),
+  practiceStrip: $("practice-strip"), practiceLabel: $("practice-label"), backToday: $("back-today-btn"),
+  sandboxBar: $("sandbox-bar"), sandboxTools: $("sandbox-tools-btn"), sandboxExit: $("sandbox-exit-btn"),
 };
+const baseUrl = new URL("./", document.baseURI);
 
-const store = createLocalStore();
-store.getOrCreateSyncKey();                                 // anonymous recovery code, kept for 4B-2 / 4C
+const store = createLocalStore(undefined, { onError: (info) => logger.warn("storage-error", info) });
+store.getOrCreateSyncKey();                                 // anonymous recovery code (Settings, Phase 4C)
+const sandbox = createSandboxController();
+// Game saves go through the sandbox guard: while Sandbox is on, nothing is loaded from or written to storage.
+const gameStore = guardStore(store, () => sandbox.isActive());
 
 const app = {
-  today: 0, dayNumber: 0, mode: "daily", requestedDay: false,
-  puzzle: null, state: null, badge: null, selected: null,
+  today: 0, dayNumber: 0, mode: "daily", sandbox: false,
+  manifest: null, puzzle: null, state: null, badge: null, selected: null,
   timerId: 0, finishTimer: 0, loadToken: 0,
-  stopCountdown: null, shareBlob: null,
+  stopCountdown: null, shareBlob: null, crashed: false, backfilled: false,
+};
+
+// ---------------------------------------------------------------- crash recovery
+function snapshot() {
+  return createDiagnosticSnapshot({
+    appVersion: APP_VERSION, dayNumber: app.dayNumber || null, mode: variant(),
+    categoryId: app.puzzle?.categoryId ?? null,
+    viewport: `${window.innerWidth}×${window.innerHeight} @${window.devicePixelRatio || 1}x`,
+    theme: `${theme.getResolved()} (${theme.getPreference()})`,
+    userAgent: navigator.userAgent, entries: logger.entries(),
+  });
+}
+
+function crash(error) {
+  if (app.crashed) return;
+  app.crashed = true;
+  stopTimer();
+  clearTimeout(app.finishTimer);
+  app.stopCountdown?.();
+  logger.error("crash", { error: errorSummary(error) });
+  console.error(error);
+  closeAllDialogs();
+  renderCrashScreen({
+    error,
+    onReload: () => window.location.reload(),
+    onCopy: async () => {
+      const ok = await copyText(formatCrashReport({ error, snapshot: snapshot() }));
+      showToast(ok ? "Error report copied" : "Couldn't copy — please try again", { type: ok ? "success" : "warning-red" });
+    },
+  });
+}
+
+/** Wrap a handler: an unexpected exception shows the crash card instead of leaving a broken page. */
+function guard(fn) {
+  return (...args) => {
+    try {
+      const result = fn(...args);
+      if (result && typeof result.catch === "function") result.catch(crash);
+      return result;
+    } catch (error) {
+      crash(error);
+      return undefined;
+    }
+  };
+}
+
+const isOwnScript = (fileName) => {
+  try {
+    const url = new URL(fileName);
+    return url.origin === window.location.origin && url.pathname.split("/").includes("src");
+  } catch {
+    return false;
+  }
+};
+
+window.addEventListener("error", (event) => {
+  logger.error("window-error", {
+    message: event.message, source: String(event.filename || "").split("/").pop(), line: event.lineno, col: event.colno,
+  });
+  if (isOwnScript(event.filename)) crash(event.error ?? new Error(event.message));
+});
+window.addEventListener("unhandledrejection", (event) => {
+  logger.error("unhandled-rejection", { message: errorSummary(event.reason) });
+});
+
+// ---------------------------------------------------------------- theme, drawers, board
+const theme = initTheme({ store, onChange: (change) => logger.info("theme-change", change) });
+const howto = wireDialog(els.howto);
+const drawers = {
+  archive: createDrawer({ id: "archive-drawer", title: "Archive", className: "drawer--archive" }),
+  stats: createDrawer({ id: "stats-drawer", title: "Stats", className: "drawer--stats" }),
+  settings: createDrawer({ id: "settings-drawer", title: "Settings", className: "drawer--settings" }),
+  feedback: createDrawer({ id: "feedback-drawer", title: "Report a Bug / Suggest an Idea", className: "drawer--feedback" }),
+  tools: createDrawer({ id: "sandbox-tools", title: "Sandbox Tools", className: "drawer--tools" }),
 };
 
 const board = createBoard({
-  onTap: handleTap,
-  onReorder: handleReorder,
-  onLock: handleLock,
+  onTap: guard(handleTap),
+  onReorder: guard(handleReorder),
+  onLock: guard(handleLock),
   onDragStart: () => { app.selected = null; },
 });
 
-// ---------------------------------------------------------------- boot
-async function boot() {
-  stopTimer();
-  clearTimeout(app.finishTimer);
+const variant = () => screenVariant(app.mode, app.sandbox);
+/** Engine mode of a new game: Sandbox games are never leaderboard-eligible. */
+const engineMode = () => (app.sandbox ? "archive" : app.mode);
+
+// ---------------------------------------------------------------- loading
+let manifestPromise = null;
+function getManifest() {
+  manifestPromise ??= loadManifest({ baseUrl }).then((manifest) => {
+    app.manifest = manifest;
+    return manifest;
+  }).catch((error) => {
+    manifestPromise = null;
+    throw error;
+  });
+  return manifestPromise;
+}
+
+/** Keep ?day=N in the address for a Practice day (reload resumes it); never in Sandbox. */
+function syncUrl() {
+  const url = new URL(window.location.href);
+  if (app.mode === "archive") url.searchParams.set("day", String(app.dayNumber));
+  else url.searchParams.delete("day");
+  if (url.href !== window.location.href) window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+}
+
+/** First load: today, or a Practice day from ?day= (the future-day guard refuses anything else). */
+function boot() {
   app.today = getDayNumber(new Date());
   const params = new URLSearchParams(window.location.search);
   const resolved = resolveAllowedDay(params.get("day"), app.today);
@@ -52,37 +170,100 @@ async function boot() {
     params.delete("day");
     const query = params.toString();
     window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`);
+    logger.warn("day-rejected", { reason: resolved.reason });
     showToast(rejectedDayMessage(resolved.reason), { ms: 3500, type: "warning-yellow" });
   }
-  app.dayNumber = resolved.dayNumber;
-  app.mode = resolved.mode;
-  app.requestedDay = resolved.mode === "archive";
-  app.puzzle = null;
-  app.state = null;
-  app.badge = null;
-  app.selected = null;
-  store.pruneGames(app.today - ARCHIVE_WINDOW_DAYS);
+  return loadDay(resolved.dayNumber, resolved.mode);
+}
 
-  renderHeader();
+/**
+ * Load and show one day. mode: "daily" (today) or "archive" (Practice). Callers outside Sandbox pass only
+ * days accepted by resolveAllowedDay(); Sandbox may open any day, always in memory only.
+ */
+async function loadDay(dayNumber, mode) {
+  stopTimer();
+  clearTimeout(app.finishTimer);
+  app.today = getDayNumber(new Date());
+  app.sandbox = sandbox.isActive();
+  Object.assign(app, { dayNumber, mode, puzzle: null, state: null, badge: null, selected: null, shareBlob: null });
+  if (!app.sandbox) {
+    gameStore.pruneGames(app.today - ARCHIVE_WINDOW_DAYS);
+    syncUrl();
+  }
+  renderChrome();
   show("loading", renderLoading());
   const token = ++app.loadToken;
   let loaded;
   try {
-    loaded = await loadPuzzle({ dayNumber: app.dayNumber, baseUrl: new URL("./", document.baseURI) });
+    loaded = await loadPuzzle({ dayNumber, baseUrl, manifest: await getManifest() });
   } catch (error) {
     if (token !== app.loadToken) return;
-    console.error(error);
-    show("error", renderError({ onRetry: boot, detail: error?.message }));
+    logger.error("puzzle-load-failed", { day: dayNumber, mode: variant(), message: error?.message });
+    show("error", renderError({ onRetry: guard(() => loadDay(dayNumber, mode)), detail: error?.message }));
     return;
   }
   if (token !== app.loadToken) return;
   app.puzzle = loaded.puzzle;
-  const saved = store.loadGame({ dayNumber: app.dayNumber, mode: app.mode, puzzle: app.puzzle });
+  logger.info("puzzle-load", { day: dayNumber, mode: variant(), categoryId: app.puzzle.categoryId });
+  const saved = gameStore.loadGame({ dayNumber, mode, puzzle: app.puzzle });
   if (saved) {
     app.state = saved.state;
     app.badge = saved.warningBadge;
+    recordResult();
   }
   route();
+  if (!app.sandbox) backfillHistory();
+}
+
+/** Open a day from the Archive. Outside Sandbox the future-day guard applies as always. */
+function openDay(day) {
+  const today = getDayNumber(new Date());
+  if (sandbox.isActive()) {
+    logger.info("sandbox-open-day", { day });
+    return loadDay(day, day === today ? "daily" : "archive");
+  }
+  const resolved = resolveAllowedDay(day, today);
+  if (resolved.rejected) {
+    showToast(rejectedDayMessage(resolved.reason), { ms: 3500, type: "warning-yellow" });
+    return undefined;
+  }
+  logger.info(resolved.mode === "archive" ? "practice-open" : "daily-open", { day: resolved.dayNumber });
+  return loadDay(resolved.dayNumber, resolved.mode);
+}
+
+function goToday() {
+  logger.info("back-to-today", { from: app.dayNumber });
+  return loadDay(getDayNumber(new Date()), "daily");
+}
+
+/** Saves from before this version have no Stats entry yet: rebuild those once (same-origin data only). */
+async function backfillHistory() {
+  if (app.backfilled) return;
+  app.backfilled = true;
+  const days = store.listUnrecordedDailyDays();
+  for (const day of days) {
+    try {
+      const { puzzle } = await loadPuzzle({ dayNumber: day, baseUrl, manifest: await getManifest() });
+      if (sandbox.isActive()) return;
+      const saved = store.loadGame({ dayNumber: day, mode: "daily", puzzle });
+      if (saved?.state.status === "finished") store.recordDailyResult(resultEntry(day, puzzle, saved.state));
+    } catch (error) {
+      logger.warn("history-backfill-failed", { day, message: error?.message });
+    }
+  }
+  if (days.length) logger.info("history-backfill", { days: days.length });
+}
+
+const resultEntry = (dayNumber, puzzle, state) => ({
+  dayNumber, categoryId: puzzle.categoryId, title: puzzle.title, score: state.result.score.total,
+  shieldIntact: state.shieldIntact, correctCount: state.result.correctCount, elapsedMs: state.result.elapsedMs,
+  finishedAtMs: state.finishedAtMs,
+});
+
+/** A finished real Daily game goes into the Stats history (never Practice, never Sandbox). */
+function recordResult() {
+  if (app.sandbox || app.mode !== "daily" || app.state?.status !== "finished") return;
+  gameStore.recordDailyResult(resultEntry(app.dayNumber, app.puzzle, app.state));
 }
 
 // ---------------------------------------------------------------- screens
@@ -94,16 +275,22 @@ function show(view, node) {
 }
 
 function route() {
-  renderHeader();
+  renderChrome();
+  const screen = variant();
   if (!app.state) {
-    show("briefing", renderBriefing({ puzzle: app.puzzle, mode: app.mode, dayNumber: app.dayNumber, onPlay: play }));
+    show("briefing", renderBriefing({
+      puzzle: app.puzzle, mode: app.mode, dayNumber: app.dayNumber, variant: screen, onPlay: guard(play),
+    }));
   } else if (app.state.status === "finished") {
     const view = getPublicView(app.state);
-    show("finished", renderFinish({ view, onShare: shareResultCard, onCopy: copyResult }));
+    show("finished", renderFinish({ view, variant: screen, onShare: guard(shareResultCard), onCopy: guard(copyResult) }));
     // Prepare the share image now, so the share sheet opens straight from the tap (iOS needs that).
-    app.shareBlob = createShareCardBlob(view).catch((error) => { console.error(error); return null; });
+    app.shareBlob = createShareCardBlob(view).catch((error) => {
+      logger.warn("share-card-failed", { message: error?.message });
+      return null;
+    });
     const timeNode = document.getElementById("countdown-time");
-    if (timeNode) app.stopCountdown = mountCountdown(timeNode, { onRollover: handleMidnight });
+    if (timeNode) app.stopCountdown = mountCountdown(timeNode, { onRollover: guard(handleMidnight) });
   } else {
     show("board", board.el);
     renderBoard();
@@ -116,14 +303,17 @@ function renderBoard() {
   renderHud();
 }
 
-function renderHeader() {
+/** Top bar text, Practice strip and Sandbox bar. */
+function renderChrome() {
   els.brandTitle.textContent = app.dayNumber ? `SixUp #${app.dayNumber}` : "SixUp";
-  if (app.puzzle) {
-    els.brandSub.textContent = app.mode === "archive" ? `${app.puzzle.title} · Practice` : app.puzzle.title;
-    document.title = `SixUp #${app.dayNumber} — ${app.puzzle.title}`;
-  } else {
-    els.brandSub.textContent = "Loading…";
-  }
+  els.brandSub.textContent = app.puzzle ? app.puzzle.title : "Loading…";
+  document.title = app.puzzle ? `SixUp #${app.dayNumber} — ${app.puzzle.title}` : "SixUp — Daily Sorting Puzzle";
+  const practice = !app.sandbox && app.mode === "archive";
+  els.practiceStrip.hidden = !practice;
+  els.practiceLabel.textContent = practice ? `Practice · Day #${app.dayNumber}` : "";
+  els.sandboxBar.hidden = !app.sandbox;
+  els.app.classList.toggle("is-practice", practice);
+  els.app.classList.toggle("is-sandbox", app.sandbox);
   renderHud();
 }
 
@@ -160,24 +350,38 @@ function stopTimer() {
 // ---------------------------------------------------------------- actions
 function save() {
   if (app.state) {
-    store.saveGame({ dayNumber: app.dayNumber, mode: app.mode, state: app.state, warningBadge: app.badge });
+    gameStore.saveGame({ dayNumber: app.dayNumber, mode: app.mode, state: app.state, warningBadge: app.badge });
   }
 }
 
 function play() {
   if (app.state || !app.puzzle) return;
-  app.state = createGameState(app.puzzle, { startedAtMs: Date.now(), mode: app.mode });
+  app.state = createGameState(app.puzzle, { startedAtMs: Date.now(), mode: engineMode() });
   app.badge = null;
   app.selected = null;
+  logger.info("game-start", { day: app.dayNumber, mode: variant() });
   save();
   route();
 }
 
-function commitMove(next) {
+/** Sandbox only: start the current puzzle again from scratch, straight onto the board. */
+function replay() {
+  if (!sandbox.isActive() || !app.puzzle) return;
+  stopTimer();
+  clearTimeout(app.finishTimer);
+  app.state = createGameState(app.puzzle, { startedAtMs: Date.now(), mode: "archive" });
+  app.badge = null;
+  app.selected = null;
+  logger.info("sandbox-replay", { day: app.dayNumber });
+  route();
+}
+
+function commitMove(next, type, from, to) {
   app.selected = null;
   if (next !== app.state) {
     app.state = next;
     app.badge = clearWarningOnMove(app.badge, next);
+    logger.info("card-move", { type, from, to });
     save();
   }
   renderBoard();
@@ -196,13 +400,13 @@ function handleTap(slotIndex) {
     app.selected = null;
     renderBoard();
   } else {
-    commitMove(swapSlots(state, app.selected, slotIndex));
+    commitMove(swapSlots(state, app.selected, slotIndex), "swap", app.selected, slotIndex);
   }
 }
 
 function handleReorder(fromIndex, toIndex) {
   if (app.state?.status !== "playing") return;
-  commitMove(reorderUnlocked(app.state, fromIndex, toIndex));
+  commitMove(reorderUnlocked(app.state, fromIndex, toIndex), "drag", fromIndex, toIndex);
 }
 
 function handleLock(slotIndex) {
@@ -214,6 +418,7 @@ function handleLock(slotIndex) {
   if (app.selected === slotIndex || event.autoLockedSlot?.slotIndex === app.selected || event.finished) {
     app.selected = null;
   }
+  logger.info("lock", { slot: slotIndex, result: event.type, autoLock: Boolean(event.autoLockedSlot) });
   save();
   renderBoard();
   if (event.type === "shield-broken") {
@@ -222,15 +427,20 @@ function handleLock(slotIndex) {
       { type: app.badge?.severity === "yellow" ? "warning-yellow" : "warning-red" });
   }
   if (event.finished) {
+    logger.info("game-finish", {
+      day: app.dayNumber, mode: variant(), score: state.result.score.total, elapsedMs: state.result.elapsedMs,
+      correctCount: state.result.correctCount, shieldIntact: state.shieldIntact,
+    });
+    recordResult();
     stopTimer();
     clearTimeout(app.finishTimer);
-    app.finishTimer = window.setTimeout(route, FINISH_DELAY_MS);
+    app.finishTimer = window.setTimeout(guard(route), FINISH_DELAY_MS);
   }
 }
 
 async function copyResult() {
-  const text = formatShareText(getPublicView(app.state));
-  const ok = await copyText(text);
+  const ok = await copyText(formatShareText(getPublicView(app.state)));
+  logger.info("result-copy", { ok });
   showToast(ok ? "Result copied to clipboard" : "Couldn't copy — please try again",
     { type: ok ? "success" : "warning-red" });
 }
@@ -239,73 +449,157 @@ async function shareResultCard() {
   const view = getPublicView(app.state);
   const blob = await (app.shareBlob ?? createShareCardBlob(view));
   if (!blob) {
+    logger.warn("share", { outcome: "no-card" });
     showToast("Couldn't create the card — try Copy Text", { type: "warning-red" });
     return;
   }
   const fileName = shareFileName(view);
   try {
     const outcome = await shareCardFile({ blob, fileName, title: `SixUp #${view.dayNumber}`, text: formatShareText(view) });
+    logger.info("share", { outcome });
     if (outcome === "downloaded") showToast(`Card saved as ${fileName}`, { type: "success" });
   } catch (error) {
-    console.error(error);
+    logger.warn("share", { outcome: "failed", message: error?.message });
     showToast("Couldn't share the card — try Copy Text", { type: "warning-red" });
   }
 }
 
 function handleMidnight() {
-  if (app.requestedDay) return;                              // archive days do not roll over
+  if (app.mode !== "daily") return;                         // Practice days do not roll over
   showToast("A new puzzle is ready!", { type: "success", ms: 3000 });
-  boot();
+  logger.info("day-rollover");
+  loadDay(getDayNumber(new Date()), "daily");
 }
 
-async function copyText(text) {
+// ---------------------------------------------------------------- drawers
+async function manifestOrNull() {
   try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch { /* fall back below */ }
-  try {
-    const area = document.createElement("textarea");
-    area.value = text;
-    area.setAttribute("readonly", "");
-    area.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none;";
-    document.body.append(area);
-    area.select();
-    const ok = document.execCommand("copy");
-    area.remove();
-    return ok;
-  } catch {
-    return false;
+    return await getManifest();
+  } catch (error) {
+    logger.warn("manifest-unavailable", { message: error?.message });
+    return null;
   }
 }
 
-// ---------------------------------------------------------------- How to Play dialog
-function openHowTo() {
-  const dialog = els.howto;
-  if (dialog.open) return;
-  if (typeof dialog.showModal === "function") dialog.showModal();
-  else dialog.setAttribute("open", "");
+async function showArchive() {
+  logger.info("drawer-open", { name: "archive" });
+  openArchive({
+    drawer: drawers.archive, manifest: await manifestOrNull(), today: getDayNumber(new Date()),
+    currentDay: app.dayNumber, currentMode: app.mode,
+    getSummary: (query) => store.getGameSummary(query),
+    onOpenDay: guard(openDay),
+  });
 }
 
-function closeHowTo() {
-  const dialog = els.howto;
-  if (typeof dialog.close === "function") dialog.close();
-  else dialog.removeAttribute("open");
+function showStats() {
+  logger.info("drawer-open", { name: "stats" });
+  openStats({
+    drawer: drawers.stats, history: store.getHistory(), today: getDayNumber(new Date()),
+    onPlayToday: guard(() => {
+      if (app.mode === "daily" && app.dayNumber === getDayNumber(new Date())) return undefined;
+      return goToday();
+    }),
+  });
 }
 
-els.help.addEventListener("click", openHowTo);
-els.howto.addEventListener("click", (e) => {
-  if (e.target === els.howto || e.target.closest("[data-close]")) closeHowTo();
-});
+const log = (event, detail) => logger.info(event, detail);
+// The only way into the Sandbox: 5 quick taps on the version line, then the admin code (never logged).
+const adminGate = createAdminGate({ sandbox, log: (level, event) => logger.log(level, event) });
+
+function showSettings() {
+  logger.info("drawer-open", { name: "settings" });
+  openSettings({
+    drawer: drawers.settings, theme, store, copyText, toast: showToast, log,
+    onHowTo: () => howto.open(),
+    onFeedback: guard(() => {
+      logger.info("drawer-open", { name: "feedback" });
+      openFeedback({ drawer: drawers.feedback, getSnapshot: snapshot, copyText, toast: showToast, log });
+    }),
+    onVersionTap: guard(() => {
+      const action = adminGate.tap();
+      if (action === "exited") afterSandboxOff();             // already on: 5 taps close it, no code needed
+      return action;
+    }),
+    onAdminUnlock: async (code) => {
+      const result = await adminGate.unlock(code);
+      if (result.ok) guard(afterSandboxOn)();
+      return result;
+    },
+  });
+}
+
+// ---------------------------------------------------------------- Admin Sandbox
+/** UI follow-up after the admin gate switched the Sandbox on (never called without a verified code). */
+function afterSandboxOn() {
+  logger.warn("sandbox-on", { day: app.dayNumber });
+  closeAllDialogs();
+  showToast("Sandbox on · scores are not saved", { type: "warning-yellow", ms: 3000 });
+  loadDay(app.dayNumber || getDayNumber(new Date()), app.mode);  // same day, fresh, in memory only
+}
+
+function exitSandbox() {
+  sandbox.deactivate();
+  afterSandboxOff();
+}
+
+function afterSandboxOff() {
+  logger.info("sandbox-off");
+  closeAllDialogs();
+  showToast("Sandbox off · your real game is back", { type: "success", ms: 3000 });
+  loadDay(getDayNumber(new Date()), "daily");                    // the real daily game, from storage
+}
+
+async function showSandboxTools() {
+  if (!sandbox.isActive()) return;
+  logger.info("drawer-open", { name: "sandbox-tools" });
+  openSandboxTools({
+    drawer: drawers.tools, manifest: await manifestOrNull(), today: getDayNumber(new Date()),
+    currentDay: app.dayNumber, logger,
+    onReplay: guard(() => {
+      drawers.tools.close();
+      replay();
+    }),
+    onJump: guard((day) => {
+      if (!sandbox.isActive()) return;                       // the future-day guard is skipped only here
+      drawers.tools.close();
+      logger.info("sandbox-jump", { day });
+      loadDay(day, day === getDayNumber(new Date()) ? "daily" : "archive");
+    }),
+    onCopyLog: guard(async () => {
+      const ok = await copyText(logger.entries().map(formatLogLine).join("\n"));
+      showToast(ok ? "Log copied" : "Couldn't copy — please try again", { type: ok ? "success" : "warning-red" });
+    }),
+    onTestCrash: () => {
+      logger.warn("sandbox-test-crash");
+      crash(new Error("Sandbox test crash (simulated)"));
+    },
+  });
+}
+
+// ---------------------------------------------------------------- wiring
+els.archiveBtn.innerHTML = ICONS.calendar;
+els.statsBtn.innerHTML = ICONS.chart;
+els.settingsBtn.innerHTML = ICONS.gear;
+els.archiveBtn.addEventListener("click", guard(showArchive));
+els.statsBtn.addEventListener("click", guard(showStats));
+els.settingsBtn.addEventListener("click", guard(showSettings));
+els.backToday.addEventListener("click", guard(goToday));
+els.sandboxTools.addEventListener("click", guard(showSandboxTools));
+els.sandboxExit.addEventListener("click", guard(exitSandbox));
 
 // ---------------------------------------------------------------- day change (UTC midnight)
-document.addEventListener("visibilitychange", () => {
+document.addEventListener("visibilitychange", guard(() => {
   if (document.visibilityState !== "visible") return;
   tick();
   const idle = !app.state || app.state.status === "finished";
-  if (!app.requestedDay && idle && app.puzzle && getDayNumber(new Date()) !== app.today) boot();
-});
+  if (app.mode === "daily" && idle && app.puzzle && getDayNumber(new Date()) !== app.today) {
+    loadDay(getDayNumber(new Date()), "daily");
+  }
+}));
 
-initTheme({ store, button: els.theme });
-boot();
+logger.info("app-open", {
+  version: APP_VERSION, viewport: `${window.innerWidth}×${window.innerHeight}`,
+  storage: store.persistent ? "local" : "memory", sandbox: sandbox.isActive(),
+});
+if (!store.persistent) logger.warn("storage-unavailable");
+guard(boot)();

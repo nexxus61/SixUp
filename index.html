@@ -10,10 +10,10 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="SixUp">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./assets/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="./assets/icon-192.png" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="./manifest.webmanifest?v=2">
+  <link rel="icon" href="./favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=2">
   <script>
     // Apply the saved or device theme before the first paint (no flash). Keep in sync with src/ui/theme.js.
     (function () {
@@ -25,7 +25,7 @@
       }
       document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", dark ? "#0D1117" : "#F3F6FA");
+      if (meta) meta.setAttribute("content", dark ? "#0D1117" : "#F8FAFC");
     })();
   </script>
   <link rel="stylesheet" href="./src/styles/tokens.css">
@@ -34,23 +34,29 @@
 </head>
 <body>
   <div class="app" id="app" data-view="loading">
+    <div class="sandbox-bar" id="sandbox-bar" role="region" aria-label="Sandbox mode" hidden>
+      <span class="sandbox-bar__label"><strong>SANDBOX</strong> · Scores not saved</span>
+      <button class="sandbox-bar__btn" id="sandbox-tools-btn" type="button" aria-haspopup="dialog">Tools</button>
+      <button class="sandbox-bar__btn" id="sandbox-exit-btn" type="button">Exit</button>
+    </div>
     <header class="topbar">
-      <div class="brand-row">
-        <span class="logo-badge logo-badge--static brand-logo" style="--lb-size:28px" aria-hidden="true"><span class="logo-badge__face"><img class="logo-badge__img" src="./assets/logo-badge.png" alt="" width="28" height="28" draggable="false"></span></span>
-        <div class="brand">
-          <span class="brand__title" id="brand-title">SixUp</span>
-          <span class="brand__sub" id="brand-sub">Daily sorting puzzle</span>
-        </div>
-      </div>
+      <span class="logo-badge logo-badge--static brand-logo" style="--lb-size:28px" aria-hidden="true"><span class="logo-badge__face"><img class="logo-badge__img" src="./assets/logo-badge.png" alt="" width="28" height="28" draggable="false"></span></span>
+      <span class="brand__title" id="brand-title">SixUp</span>
+      <span class="brand__sub" id="brand-sub">Daily sorting puzzle</span>
       <div class="hud" id="hud" hidden>
         <span class="hud__timer" id="timer" role="timer" aria-label="Elapsed time">00:00.0</span>
         <span class="hud__shield hud__shield--intact" id="shield" role="img" aria-label="Warning shield intact"></span>
       </div>
-      <div class="topbar__actions">
-        <button class="icon-btn" id="help-btn" type="button" aria-label="How to play" aria-haspopup="dialog">?</button>
-        <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch theme"></button>
-      </div>
+      <nav class="topbar__actions" aria-label="Menu">
+        <button class="icon-btn" id="archive-btn" type="button" aria-label="Archive" title="Archive" aria-haspopup="dialog"></button>
+        <button class="icon-btn" id="stats-btn" type="button" aria-label="Stats" title="Stats" aria-haspopup="dialog"></button>
+        <button class="icon-btn" id="settings-btn" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog"></button>
+      </nav>
     </header>
+    <div class="mode-strip" id="practice-strip" hidden>
+      <span class="mode-strip__label" id="practice-label">Practice</span>
+      <button class="mode-strip__btn" id="back-today-btn" type="button">Back to Today</button>
+    </div>
 
     <main class="main" id="main">
       <noscript><p>SixUp needs JavaScript to run.</p></noscript>

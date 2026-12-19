@@ -444,13 +444,13 @@ test("shell: index.html, manifest and icons use relative paths and the right set
   const html = readFileSync(join(ROOT, "index.html"), "utf8");
   assert.match(html, /<meta name="viewport" content="[^"]*viewport-fit=cover/);
   assert.match(html, /<meta name="theme-color" content="#0D1117">/);
-  assert.match(html, /<link rel="manifest" href="\.\/manifest\.webmanifest">/);
-  assert.match(html, /<link rel="apple-touch-icon" href="\.\/assets\/apple-touch-icon\.png"[^>]*>/);
+  assert.match(html, /<link rel="manifest" href="\.\/manifest\.webmanifest\?v=2">/);
+  assert.match(html, /<link rel="apple-touch-icon" sizes="180x180" href="\.\/assets\/apple-touch-icon\.png\?v=2">/);
   assert.match(html, /<script type="module" src="\.\/src\/main\.js"><\/script>/);
   assert.ok(html.includes(`"${KEYS.theme}"`), "the pre-paint theme script reads the same storage key");
   for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     assert.ok(url.startsWith("./"), `relative path expected: ${url}`);
-    assert.ok(existsSync(join(ROOT, url)), `missing file: ${url}`);
+    assert.ok(existsSync(join(ROOT, url.split("?")[0])), `missing file: ${url}`);
   }
   const manifest = JSON.parse(readFileSync(join(ROOT, "manifest.webmanifest"), "utf8"));
   assert.equal(manifest.name, "SixUp");
@@ -460,8 +460,9 @@ test("shell: index.html, manifest and icons use relative paths and the right set
   assert.equal(manifest.theme_color, "#0D1117");
   assert.equal(manifest.start_url, "./");
   for (const icon of manifest.icons) {
-    assert.ok(icon.src.startsWith("./") && existsSync(join(ROOT, icon.src)), icon.src);
-    if (icon.type === "image/png") assert.deepEqual(pngSize(join(ROOT, icon.src)), icon.sizes.split("x").map(Number));
+    const file = join(ROOT, icon.src.split("?")[0]);
+    assert.ok(icon.src.startsWith("./") && existsSync(file), icon.src);
+    if (icon.type === "image/png") assert.deepEqual(pngSize(file), icon.sizes.split("x").map(Number));
   }
   assert.deepEqual(pngSize(join(ROOT, "assets", "apple-touch-icon.png")), [180, 180]);
   assert.deepEqual(pngSize(join(ROOT, "assets", "favicon-32.png")), [32, 32]);
@@ -484,8 +485,10 @@ test("shell: no Supabase, no network beyond the data files, no sounds, vibration
     assert.doesNotMatch(text, /navigator\.vibrate|new Audio\(|AudioContext/, file);
     assert.doesNotMatch(text, /addEventListener\(\s*["']key(down|up|press)/, file);
     assert.doesNotMatch(text, /fetch\(\s*["'`]\/|["'`]\/(data|src|assets)\//, `${file}: root-absolute path`);
-    // the only outside address is the Wikidata page a player may open to verify a card (never fetched)
-    const allowed = file.endsWith("sourceLinks.js") ? "|www\\.wikidata\\.org\\/wiki\\/" : "";
+    // the only outside addresses are pages a player may open with a click (never fetched): the Wikidata page
+    // that verifies a card, and the GitHub "new issue" form of a bug report / idea
+    const allowed = file.endsWith("sourceLinks.js") ? "|www\\.wikidata\\.org\\/wiki\\/"
+      : file.endsWith("feedback.js") ? "|github\\.com\\/nexxus61\\/SixUp\\/issues\\/new" : "";
     assert.doesNotMatch(text, new RegExp(`https?:\\/\\/(?!nexxus61\\.github\\.io\\/SixUp\\/|www\\.w3\\.org\\/2000\\/svg${allowed})`),
       `${file}: external URL`);
   }
@@ -499,7 +502,7 @@ test("shell: theme tokens match the Midnight Slate palette", () => {
   for (const v of ["#0D1117", "#161B22", "#1F2631", "#2B3340", "#F0F6FC", "#8B949E", "#6366F1", "#818CF8", "#FBBF24",
                    "#F87171", "rgba(16, 185, 129, 0.12)"]) assert.ok(dark.includes(v), `dark ${v}`);
   const light = css.slice(0, css.indexOf(':root[data-theme="dark"]'));
-  for (const v of ["#F3F6FA", "#FFFFFF", "#EEF2F7", "#D8E0EA", "#0F172A", "#475569", "#4F46E5", "#4338CA", "#B45309",
+  for (const v of ["#F8FAFC", "#FFFFFF", "#EEF2F7", "#D8E0EA", "#0F172A", "#475569", "#4F46E5", "#4338CA", "#B45309",
                    "#DC2626", "#10B981", "#F59E0B", "#EF4444", "#64748B", "rgba(16, 185, 129, 0.10)", "14px"]) {
     assert.ok(light.includes(v), `light ${v}`);
   }

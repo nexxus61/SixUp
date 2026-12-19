@@ -61,15 +61,29 @@ async function fetchJson(url, fetchFn) {
 }
 
 /**
+ * Load the category list (data/manifest.json).
+ * @param {{baseUrl: string|URL, fetchFn?: typeof fetch}} options
+ */
+export async function loadManifest({ baseUrl, fetchFn = globalThis.fetch?.bind(globalThis) }) {
+  if (typeof fetchFn !== "function") throw new LoadError("fetch is not available");
+  const manifest = await fetchJson(new URL(MANIFEST_PATH, new URL(baseUrl)), fetchFn);
+  if (!Array.isArray(manifest?.categories) || manifest.categories.length === 0) {
+    throw new LoadError("The puzzle list (manifest) is not valid");
+  }
+  return manifest;
+}
+
+/**
  * Load one day's puzzle.
- * @param {{dayNumber: number, baseUrl: string|URL, fetchFn?: typeof fetch}} options
+ * @param {{dayNumber: number, baseUrl: string|URL, fetchFn?: typeof fetch, manifest?: object}} options
  *   baseUrl: the folder that holds index.html (e.g. new URL("./", document.baseURI)).
+ *   manifest: an already loaded manifest (skips fetching it again).
  * @returns {Promise<{manifest: object, spec: object, category: object, puzzle: object}>}
  */
-export async function loadPuzzle({ dayNumber, baseUrl, fetchFn = globalThis.fetch?.bind(globalThis) }) {
+export async function loadPuzzle({ dayNumber, baseUrl, fetchFn = globalThis.fetch?.bind(globalThis), manifest: known }) {
   if (typeof fetchFn !== "function") throw new LoadError("fetch is not available");
   const base = new URL(baseUrl);
-  const manifest = await fetchJson(new URL(MANIFEST_PATH, base), fetchFn);
+  const manifest = known ?? await fetchJson(new URL(MANIFEST_PATH, base), fetchFn);
   let spec;
   try {
     spec = selectDailyPuzzleSpec(manifest, dayNumber);

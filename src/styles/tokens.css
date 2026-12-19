@@ -1,11 +1,11 @@
 /* SixUp — design tokens (Concept C: Midnight Slate).
-   The theme follows the device (prefers-color-scheme) until the player picks one with the theme button;
+   The theme follows the device (prefers-color-scheme) until the player picks one in Settings;
    index.html sets <html data-theme="dark|light"> before the first paint. */
 
 :root {
   /* Light mode (also the default when nothing is known) */
   color-scheme: light;
-  --bg: #F3F6FA;
+  --bg: #F8FAFC;
   --surface: #FFFFFF;
   --elevated: #EEF2F7;
   --border: #D8E0EA;
@@ -50,7 +50,7 @@
   --page-pad: 14px;
   --num-w: 22px;
   --lock-w: 48px;
-  --theme-color: #F3F6FA;
+  --theme-color: #F8FAFC;
 }
 
 /* Dark mode: chosen explicitly … */
