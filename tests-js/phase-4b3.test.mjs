@@ -620,7 +620,18 @@ test("data pool: every item carries famePercentile; 4 categories without QIDs ar
     const fames = category.items.map((item) => item.famePercentile);
     assert.ok(fames.every((f) => typeof f === "number" && f >= 0 && f <= 1), id);
     if (NEUTRAL.has(id)) assert.deepEqual(new Set(fames), new Set([0.5]), id);
-    else assert.deepEqual([Math.min(...fames), Math.max(...fames)], [0, 1], id);
+    else {
+      // Percentile ranks: k items tied at the bottom share rank (k − 1) / 2 / (n − 1), k tied at the top
+      // 1 − (k − 1) / 2 / (n − 1) — so without ties the range is exactly 0 … 1.
+      const n = fames.length;
+      const [low, high] = [Math.min(...fames), Math.max(...fames)];
+      const tiedLow = fames.filter((f) => f === low).length;
+      const tiedHigh = fames.filter((f) => f === high).length;
+      const near = (actual, expected) => Math.abs(actual - expected) <= 5e-5 + 1e-12;   // stored with 4 decimals
+      assert.ok(low < high, id);
+      assert.ok(near(low, (tiedLow - 1) / 2 / (n - 1)), `${id}: lowest rank ${low}`);
+      assert.ok(near(high, 1 - (tiedHigh - 1) / 2 / (n - 1)), `${id}: highest rank ${high}`);
+    }
   }
 });
 

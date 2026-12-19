@@ -1,0 +1,121 @@
+name: Enrich fame (Wikidata API)
+
+# One click: adds famePercentile to every item of data/categories/*.json from Wikidata sitelinks
+# (official Wikidata Action API, wbgetentities), refreshes data/manifest.json, runs every test with
+# no skipped test allowed, prints the 365-day difficulty calibration and commits the data to main.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: enrich, validate, test and summarise, but commit nothing"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# Shares the lock of build-data.yml: two data jobs never rewrite data/ at the same time.
+concurrency:
+  group: build-data
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash          # bash -eo pipefail: a failing command before `| tee` fails the step
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+
+      - name: Enrich famePercentile (Wikidata API wbgetentities)
+        run: |
+          # Remove the previous report so a failed run never shows stale results. Fail-fast: on any
+          # error the script writes no category file and the job stops here.
+          rm -f data/reports/fame-report.md
+          python -u scripts/enrich_fame.py
+
+      - name: Validate data pool and refresh manifest
+        run: python -u scripts/validate_data_pool.py
+
+      - name: Python tests (none may be skipped)
+        run: |
+          python -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/python-tests.log"
+          if grep -Eq "^OK \(.*skipped=" "$RUNNER_TEMP/python-tests.log"; then
+            echo "::error::Python tests were skipped: the real-pool fame checks must run on the enriched pool."
+            exit 1
+          fi
+
+      - name: JavaScript tests (none may be skipped)
+        run: |
+          node --test --test-reporter=tap "tests-js/**/*.test.mjs" 2>&1 | tee "$RUNNER_TEMP/js-tests.log"
+          tests=$(sed -n 's/^# tests \([0-9]*\)$/\1/p' "$RUNNER_TEMP/js-tests.log")
+          pass=$(sed -n 's/^# pass \([0-9]*\)$/\1/p' "$RUNNER_TEMP/js-tests.log")
+          echo "JavaScript tests: ${pass}/${tests} passed"
+          if [ -z "$tests" ] || [ "$pass" != "$tests" ]; then
+            echo "::error::Not every JavaScript test passed (${pass}/${tests}); skipped tests count as not passed."
+            exit 1
+          fi
+
+      - name: 365-day difficulty calibration
+        run: node scripts/calibration_summary.mjs --days 365
+
+      - name: Write fame report to job summary
+        if: always()
+        run: |
+          if [ -f data/reports/fame-report.md ]; then
+            cat data/reports/fame-report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "## No fame report was produced" >> "$GITHUB_STEP_SUMMARY"
+            echo "Check the step logs above for the error." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Commit and push enriched data
+        run: |
+          if [ -z "$(git status --porcelain -- data/categories data/manifest.json)" ]; then
+            echo "data/categories and data/manifest.json are unchanged; nothing to commit."
+            exit 0
+          fi
+          git --no-pager diff --stat -- data/categories data/manifest.json
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "Dry run: the enriched data above is not committed."
+            echo "> Dry run: nothing was committed." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898728+github-actions[bot]@users.noreply.github.com"
+          # The two reports document this run (sitelinks digests, audit of the new manifest).
+          git add -- data/categories/*.json data/manifest.json \
+            data/reports/fame-report.md data/reports/pool-audit-report.md
+          git commit -m "data(fame): enrich pool sitelinks via Wikidata API [skip ci]"
+
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "Pushed to main on attempt ${attempt}."
+              exit 0
+            fi
+            echo "Push rejected; rebasing on the latest main (attempt ${attempt})."
+            git pull --rebase origin main
+          done
+          echo "::error::Push failed after 3 attempts."
+          exit 1
