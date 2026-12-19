@@ -1,0 +1,91 @@
+// SixUp — Archive drawer: today plus the last 7 UTC days (never before Day #1).
+// Tapping today opens the real Daily puzzle; tapping a past day opens it as Practice.
+
+import { getArchiveDayNumbers, getUtcDateString, selectDailyPuzzleSpec } from "../engine/index.js";
+import { ARCHIVE_WINDOW_DAYS } from "../data/loader.js";
+import { h, ICONS } from "./dom.js";
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "Dec 18" (UTC) for a day number. */
+export function shortUtcDate(dayNumber) {
+  const [, month, day] = getUtcDateString(dayNumber).split("-").map(Number);
+  return `${MONTHS[month - 1]} ${day}`;
+}
+
+/** Today first, then up to 7 earlier days, newest first. */
+export function archiveDayList(todayDayNumber, windowDays = ARCHIVE_WINDOW_DAYS) {
+  return [todayDayNumber, ...getArchiveDayNumbers(todayDayNumber, windowDays)];
+}
+
+/**
+ * Badge for a row: { text, tone: "unplayed"|"progress"|"done", shield: null|"intact"|"broken" }.
+ * @param {{status: string, score?: number|null, shieldIntact?: boolean|null}} summary
+ */
+export function archiveBadge(summary) {
+  if (summary?.status === "playing") return { text: "In Progress", tone: "progress", shield: null };
+  if (summary?.status === "finished") {
+    const shield = summary.shieldIntact === true ? "intact" : summary.shieldIntact === false ? "broken" : null;
+    return { text: Number.isInteger(summary.score) ? `${summary.score} / 1000` : "Completed", tone: "done", shield };
+  }
+  return { text: "Unplayed", tone: "unplayed", shield: null };
+}
+
+/**
+ * Rows of the drawer (pure apart from the injected getSummary).
+ * Today shows the Daily save. A past day shows its Practice save, or — when it was never practised — the
+ * result of the real Daily game played on that day.
+ * @param {{manifest: object, today: number, getSummary: (o: {dayNumber: number, mode: string}) => object}} input
+ */
+export function buildArchiveRows({ manifest, today, getSummary }) {
+  return archiveDayList(today).map((dayNumber) => {
+    const isToday = dayNumber === today;
+    let summary;
+    if (isToday) summary = getSummary({ dayNumber, mode: "daily" });
+    else {
+      summary = getSummary({ dayNumber, mode: "archive" });
+      if (summary.status === "unplayed") {
+        const daily = getSummary({ dayNumber, mode: "daily" });
+        if (daily.status === "finished") summary = daily;
+      }
+    }
+    return {
+      dayNumber, isToday, title: selectDailyPuzzleSpec(manifest, dayNumber).title,
+      dateLabel: shortUtcDate(dayNumber), badge: archiveBadge(summary),
+    };
+  });
+}
+
+/**
+ * @param {{drawer: object, manifest: object|null, today: number, currentDay: number, currentMode: string,
+ *          getSummary: Function, onOpenDay: (day: number) => void}} deps
+ */
+export function openArchive({ drawer, manifest, today, currentDay, currentMode, getSummary, onOpenDay }) {
+  if (!manifest) {
+    drawer.setContent(h("p", { class: "drawer__empty", text: "The archive isn't available right now. Please try again." }));
+    drawer.open();
+    return;
+  }
+  const rows = buildArchiveRows({ manifest, today, getSummary });
+  drawer.setContent(
+    h("p", { class: "drawer__intro", text: "Replay the last 7 days as Practice. Practice never counts for stats or streaks." }),
+    h("ul", { class: "archive-list", role: "list" }, rows.map((row) => {
+      const current = row.dayNumber === currentDay && (row.isToday ? currentMode === "daily" : currentMode === "archive");
+      return h("li", {},
+        h("button", {
+          class: `archive-row${row.isToday ? " archive-row--today" : ""}${current ? " is-current" : ""}`,
+          type: "button", dataset: { day: String(row.dayNumber) }, "aria-current": current ? "true" : null,
+          "aria-label": `Day ${row.dayNumber}${row.isToday ? ", today" : ""}: ${row.title}, ${row.dateLabel}, ${row.badge.text}`,
+          onclick: () => { drawer.close(); onOpenDay(row.dayNumber); },
+        },
+        h("span", { class: "archive-row__num", text: `#${row.dayNumber}` }),
+        h("span", { class: "archive-row__text" },
+          h("span", { class: "archive-row__title", text: row.title }),
+          h("span", { class: "archive-row__meta", text: row.isToday ? `${row.dateLabel} · Today` : row.dateLabel })),
+        h("span", { class: `badge badge--${row.badge.tone}` },
+          row.badge.shield ? h("span", { class: `badge__shield badge__shield--${row.badge.shield}`, "aria-hidden": "true",
+                                         html: row.badge.shield === "intact" ? ICONS.shield : ICONS.shieldBroken }) : null,
+          row.badge.text)));
+    })));
+  drawer.open();
+}

@@ -1,9 +1,13 @@
 // SixUp — theme handling. The saved preference is "system" | "dark" | "light" (src/storage/localStore.js);
 // the page shows the resolved theme through <html data-theme>. index.html applies it before the first paint.
+// The theme is chosen in Settings (System / Dark / Light).
 
-import { ICONS } from "./dom.js";
-
-export const THEME_COLORS = Object.freeze({ dark: "#0D1117", light: "#F3F6FA" });
+export const THEME_COLORS = Object.freeze({ dark: "#0D1117", light: "#F8FAFC" });
+export const THEME_OPTIONS = Object.freeze([
+  Object.freeze({ value: "system", label: "System" }),
+  Object.freeze({ value: "dark", label: "Dark" }),
+  Object.freeze({ value: "light", label: "Light" }),
+]);
 
 /** "dark" or "light" for a preference and the device setting (pure). */
 export function resolveTheme(preference, prefersDark) {
@@ -12,10 +16,10 @@ export function resolveTheme(preference, prefersDark) {
 }
 
 /**
- * Wire the theme button. Pressing it saves the opposite of the theme on screen as an explicit choice.
- * While the preference is "system", device changes are followed live.
+ * Apply the saved preference now and follow device changes while it is "system".
+ * Returns { apply, getPreference, setPreference, getResolved }.
  */
-export function initTheme({ store, button, root = document.documentElement, win = window }) {
+export function initTheme({ store, root = document.documentElement, win = window, onChange } = {}) {
   const media = typeof win.matchMedia === "function" ? win.matchMedia("(prefers-color-scheme: dark)") : null;
   const meta = win.document.querySelector('meta[name="theme-color"]');
 
@@ -23,20 +27,23 @@ export function initTheme({ store, button, root = document.documentElement, win 
     const theme = resolveTheme(store.getTheme(), Boolean(media?.matches));
     root.setAttribute("data-theme", theme);
     meta?.setAttribute("content", THEME_COLORS[theme]);
-    const next = theme === "dark" ? "light" : "dark";
-    button.innerHTML = theme === "dark" ? ICONS.sun : ICONS.moon;
-    button.setAttribute("aria-label", `Switch to ${next} theme`);
-    button.title = `Switch to ${next} theme`;
     return theme;
   };
 
   media?.addEventListener?.("change", () => {
     if (store.getTheme() === "system") apply();
   });
-  button.addEventListener("click", () => {
-    const current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
-    store.setTheme(current === "dark" ? "light" : "dark");
-    apply();
-  });
-  return apply();
+  apply();
+
+  return {
+    apply,
+    getPreference: () => store.getTheme(),
+    getResolved: () => (root.getAttribute("data-theme") === "dark" ? "dark" : "light"),
+    setPreference(preference) {
+      store.setTheme(preference);
+      const resolved = apply();
+      onChange?.({ preference, resolved });
+      return resolved;
+    },
+  };
 }
