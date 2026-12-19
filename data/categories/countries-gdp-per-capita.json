@@ -35,6 +35,13 @@
       "retrievedAt": "2026-12-16T07:40:54Z",
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "bytes": 1475287
+    },
+    {
+      "name": "Wikidata API wbgetentities (enwiki titles): sitelinks for famePercentile (countries-gdp-per-capita, 150 items, 3 requests)",
+      "url": "https://www.wikidata.org/w/api.php",
+      "retrievedAt": "2026-12-19T21:25:09Z",
+      "sha256": "3d9b5f05b182c94ea3dbbd143315b5428b02f4c64ed180eca5de6a3172630071",
+      "bytes": 3984527
     }
   ],
   "generatedAt": "2026-12-16T07:40:54Z",
@@ -48,7 +55,7 @@
       "value": 417,
       "display": "$417",
       "sourceRef": "World Bank NY.GDP.PCAP.CD AFG 2024",
-      "famePercentile": 0.5
+      "famePercentile": 0.7416
     },
     {
       "id": "MDG",
@@ -57,7 +64,7 @@
       "value": 599,
       "display": "$599",
       "sourceRef": "World Bank NY.GDP.PCAP.CD MDG 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.3725
     },
     {
       "id": "MOZ",
@@ -66,7 +73,7 @@
       "value": 627,
       "display": "$627",
       "sourceRef": "World Bank NY.GDP.PCAP.CD MOZ 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.1879
     },
     {
       "id": "SOM",
@@ -75,7 +82,7 @@
       "value": 661,
       "display": "$661",
       "sourceRef": "World Bank NY.GDP.PCAP.CD SOM 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.4262
     },
     {
       "id": "MWI",
@@ -84,7 +91,7 @@
       "value": 672,
       "display": "$672",
       "sourceRef": "World Bank NY.GDP.PCAP.CD MWI 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.1208
     },
     {
       "id": "NER",
@@ -93,7 +100,7 @@
       "value": 775,
       "display": "$775",
       "sourceRef": "World Bank NY.GDP.PCAP.CD NER 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.1611
     },
     {
       "id": "COD",
@@ -102,7 +109,7 @@
       "value": 807,
       "display": "$807",
       "sourceRef": "World Bank NY.GDP.PCAP.CD COD 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.5302
     },
     {
       "id": "SLE",
@@ -111,7 +118,7 @@
       "value": 846,
       "display": "$846",
       "sourceRef": "World Bank NY.GDP.PCAP.CD SLE 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.0973
     },
     {
       "id": "ETH",
@@ -120,7 +127,7 @@
       "value": 933,
       "display": "$933",
       "sourceRef": "World Bank NY.GDP.PCAP.CD ETH 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.6007
     },
     {
       "id": "TCD",
@@ -129,7 +136,7 @@
       "value": 1022,
       "display": "$1,022",
       "sourceRef": "World Bank NY.GDP.PCAP.CD TCD 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.3523
     },
     {
       "id": "RWA",
@@ -138,7 +145,7 @@
       "value": 1124,
       "display": "$1,124",
       "sourceRef": "World Bank NY.GDP.PCAP.CD RWA 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.1879
     },
     {
       "id": "BFA",
@@ -147,7 +154,7 @@
       "value": 1148,
       "display": "$1,148",
       "sourceRef": "World Bank NY.GDP.PCAP.CD BFA 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.2416
     },
     {
       "id": "SDN",
@@ -156,7 +163,7 @@
       "value": 1165,
       "display": "$1,165",
       "sourceRef": "World Bank NY.GDP.PCAP.CD SDN 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.5302
     },
     {
       "id": "MLI",
@@ -165,7 +172,7 @@
       "value": 1193,
       "display": "$1,193",
       "sourceRef": "World Bank NY.GDP.PCAP.CD MLI 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.2752
     },
     {
       "id": "UGA",
@@ -174,7 +181,7 @@
       "value": 1206,
       "display": "$1,206",
       "sourceRef": "World Bank NY.GDP.PCAP.CD UGA 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.2752
     },
     {
       "id": "NGA",
@@ -183,7 +190,7 @@
       "value": 1224,
       "display": "$1,224",
       "sourceRef": "World Bank NY.GDP.PCAP.CD NGA 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.6208
     },
     {
       "id": "ZMB",
@@ -192,7 +199,7 @@
       "value": 1318,
       "display": "$1,318",
       "sourceRef": "World Bank NY.GDP.PCAP.CD ZMB 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.2416
     },
     {
       "id": "TZA",
@@ -201,7 +208,7 @@
       "value": 1319,
       "display": "$1,319",
       "sourceRef": "World Bank NY.GDP.PCAP.CD TZA 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.3725
     },
     {
       "id": "TGO",
@@ -210,7 +217,7 @@
       "value": 1384,
       "display": "$1,384",
       "sourceRef": "World Bank NY.GDP.PCAP.CD TGO 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.1611
     },
     {
       "id": "MMR",
@@ -219,7 +226,7 @@
       "value": 1489,
       "display": "$1,489",
       "sourceRef": "World Bank NY.GDP.PCAP.CD MMR 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.3356
     },
     {
       "id": "NPL",
@@ -228,7 +235,7 @@
       "value": 1536,
       "display": "$1,536",
       "sourceRef": "World Bank NY.GDP.PCAP.CD NPL 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.406
     },
     {
       "id": "PAK",
@@ -237,7 +244,7 @@
       "value": 1596,
       "display": "$1,596",
       "sourceRef": "World Bank NY.GDP.PCAP.CD PAK 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.7114
     },
     {
       "id": "TJK",
@@ -246,7 +253,7 @@
       "value": 1637,
       "display": "$1,637",
       "sourceRef": "World Bank NY.GDP.PCAP.CD TJK 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.2248
     },
     {
       "id": "BEN",
@@ -255,7 +262,7 @@
       "value": 1658,
       "display": "$1,658",
       "sourceRef": "World Bank NY.GDP.PCAP.CD BEN 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.2248
     },
     {
       "id": "GIN",
@@ -264,7 +271,7 @@
       "value": 1877,
       "display": "$1,877",
       "sourceRef": "World Bank NY.GDP.PCAP.CD GIN 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.1611
     },
     {
       "id": "SEN",
@@ -273,7 +280,7 @@
       "value": 1955,
       "display": "$1,955",
       "sourceRef": "World Bank NY.GDP.PCAP.CD SEN 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.2416
     },
     {
       "id": "CMR",
@@ -282,7 +289,7 @@
       "value": 1972,
       "display": "$1,972",
       "sourceRef": "World Bank NY.GDP.PCAP.CD CMR 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.2953
     },
     {
       "id": "MRT",
@@ -291,7 +298,7 @@
       "value": 2198,
       "display": "$2,198",
       "sourceRef": "World Bank NY.GDP.PCAP.CD MRT 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.2114
     },
     {
       "id": "LAO",
@@ -300,7 +307,7 @@
       "value": 2325,
       "display": "$2,325",
       "sourceRef": "World Bank NY.GDP.PCAP.CD LAO 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.3356
     },
     {
       "id": "KEN",
@@ -309,7 +316,7 @@
       "value": 2363,
       "display": "$2,363",
       "sourceRef": "World Bank NY.GDP.PCAP.CD KEN 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.5503
     },
     {
       "id": "COG",
@@ -318,7 +325,7 @@
       "value": 2515,
       "display": "$2,515",
       "sourceRef": "World Bank NY.GDP.PCAP.CD COG 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.1409
     },
     {
       "id": "BGD",
@@ -327,7 +334,7 @@
       "value": 2597,
       "display": "$2,597",
       "sourceRef": "World Bank NY.GDP.PCAP.CD BGD 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.6007
     },
     {
       "id": "HTI",
@@ -336,7 +343,7 @@
       "value": 2694,
       "display": "$2,694",
       "sourceRef": "World Bank NY.GDP.PCAP.CD HTI 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.0973
     },
     {
       "id": "IND",
@@ -345,7 +352,7 @@
       "value": 2702,
       "display": "$2,702",
       "sourceRef": "World Bank NY.GDP.PCAP.CD IND 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.9564
     },
     {
       "id": "KHM",
@@ -354,7 +361,7 @@
       "value": 2872,
       "display": "$2,872",
       "sourceRef": "World Bank NY.GDP.PCAP.CD KHM 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.4899
     },
     {
       "id": "PNG",
@@ -363,7 +370,7 @@
       "value": 3020,
       "display": "$3,020",
       "sourceRef": "World Bank NY.GDP.PCAP.CD PNG 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.0705
     },
     {
       "id": "ZWE",
@@ -372,7 +379,7 @@
       "value": 3021,
       "display": "$3,021",
       "sourceRef": "World Bank NY.GDP.PCAP.CD ZWE 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.3624
     },
     {
       "id": "CIV",
@@ -381,7 +388,7 @@
       "value": 3050,
       "display": "$3,050",
       "sourceRef": "World Bank NY.GDP.PCAP.CD CIV 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.2953
     },
     {
       "id": "KGZ",
@@ -390,7 +397,7 @@
       "value": 3081,
       "display": "$3,081",
       "sourceRef": "World Bank NY.GDP.PCAP.CD KGZ 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.3859
     },
     {
       "id": "EGY",
@@ -399,7 +406,7 @@
       "value": 3086,
       "display": "$3,086",
       "sourceRef": "World Bank NY.GDP.PCAP.CD EGY 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.8926
     },
     {
       "id": "AGO",
@@ -408,7 +415,7 @@
       "value": 3129,
       "display": "$3,129",
       "sourceRef": "World Bank NY.GDP.PCAP.CD AGO 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.4262
     },
     {
       "id": "NIC",
@@ -417,7 +424,7 @@
       "value": 3173,
       "display": "$3,173",
       "sourceRef": "World Bank NY.GDP.PCAP.CD NIC 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.0403
     },
     {
       "id": "GHA",
@@ -426,7 +433,7 @@
       "value": 3257,
       "display": "$3,257",
       "sourceRef": "World Bank NY.GDP.PCAP.CD GHA 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.4262
     },
     {
       "id": "VEN",
@@ -435,7 +442,7 @@
       "value": 3495,
       "display": "$3,495",
       "sourceRef": "World Bank NY.GDP.PCAP.CD VEN 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.5839
     },
     {
       "id": "HND",
@@ -444,7 +451,7 @@
       "value": 3598,
       "display": "$3,598",
       "sourceRef": "World Bank NY.GDP.PCAP.CD HND 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.1477
     },
     {
       "id": "IRN",
@@ -453,7 +460,7 @@
       "value": 3924,
       "display": "$3,924",
       "sourceRef": "World Bank NY.GDP.PCAP.CD IRN 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.8322
     },
     {
       "id": "UZB",
@@ -462,7 +469,7 @@
       "value": 3968,
       "display": "$3,968",
       "sourceRef": "World Bank NY.GDP.PCAP.CD UZB 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.255
     },
     {
       "id": "PHL",
@@ -471,7 +478,7 @@
       "value": 4171,
       "display": "$4,171",
       "sourceRef": "World Bank NY.GDP.PCAP.CD PHL 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.5302
     },
     {
       "id": "LBN",
@@ -480,7 +487,7 @@
       "value": 4473,
       "display": "$4,473",
       "sourceRef": "World Bank NY.GDP.PCAP.CD LBN 2024",
-      "famePercentile": 0.5
+      "famePercentile": 0.4664
     },
     {
       "id": "TUN",
@@ -489,7 +496,7 @@
       "value": 4657,
       "display": "$4,657",
       "sourceRef": "World Bank NY.GDP.PCAP.CD TUN 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.4564
     },
     {
       "id": "MAR",
@@ -498,7 +505,7 @@
       "value": 4672,
       "display": "$4,672",
       "sourceRef": "World Bank NY.GDP.PCAP.CD MAR 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.5302
     },
     {
       "id": "NAM",
@@ -507,7 +514,7 @@
       "value": 4876,
       "display": "$4,876",
       "sourceRef": "World Bank NY.GDP.PCAP.CD NAM 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.3356
     },
     {
       "id": "LKA",
@@ -516,7 +523,7 @@
       "value": 5002,
       "display": "$5,002",
       "sourceRef": "World Bank NY.GDP.PCAP.CD LKA 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.2617
     },
     {
       "id": "IDN",
@@ -525,7 +532,7 @@
       "value": 5060,
       "display": "$5,060",
       "sourceRef": "World Bank NY.GDP.PCAP.CD IDN 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.7517
     },
     {
       "id": "VNM",
@@ -534,7 +541,7 @@
       "value": 5066,
       "display": "$5,066",
       "sourceRef": "World Bank NY.GDP.PCAP.CD VNM 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.7852
     },
     {
       "id": "BOL",
@@ -543,7 +550,7 @@
       "value": 5148,
       "display": "$5,148",
       "sourceRef": "World Bank NY.GDP.PCAP.CD BOL 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.2953
     },
     {
       "id": "JOR",
@@ -552,7 +559,7 @@
       "value": 5348,
       "display": "$5,348",
       "sourceRef": "World Bank NY.GDP.PCAP.CD JOR 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.3154
     },
     {
       "id": "IRQ",
@@ -561,7 +568,7 @@
       "value": 5410,
       "display": "$5,410",
       "sourceRef": "World Bank NY.GDP.PCAP.CD IRQ 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.6208
     },
     {
       "id": "SLV",
@@ -570,7 +577,7 @@
       "value": 5767,
       "display": "$5,767",
       "sourceRef": "World Bank NY.GDP.PCAP.CD SLV 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.0705
     },
     {
       "id": "UKR",
@@ -579,7 +586,7 @@
       "value": 5866,
       "display": "$5,866",
       "sourceRef": "World Bank NY.GDP.PCAP.CD UKR 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.8792
     },
     {
       "id": "DZA",
@@ -588,7 +595,7 @@
       "value": 6051,
       "display": "$6,051",
       "sourceRef": "World Bank NY.GDP.PCAP.CD DZA 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.8121
     },
     {
       "id": "LBY",
@@ -597,7 +604,7 @@
       "value": 6449,
       "display": "$6,449",
       "sourceRef": "World Bank NY.GDP.PCAP.CD LBY 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.5067
     },
     {
       "id": "TKM",
@@ -606,7 +613,7 @@
       "value": 6540,
       "display": "$6,540",
       "sourceRef": "World Bank NY.GDP.PCAP.CD TKM 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.1342
     },
     {
       "id": "GTM",
@@ -615,7 +622,7 @@
       "value": 6598,
       "display": "$6,598",
       "sourceRef": "World Bank NY.GDP.PCAP.CD GTM 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.0302
     },
     {
       "id": "ZAF",
@@ -624,7 +631,7 @@
       "value": 6598,
       "display": "$6,598",
       "sourceRef": "World Bank NY.GDP.PCAP.CD ZAF 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.7651
     },
     {
       "id": "GNQ",
@@ -633,7 +640,7 @@
       "value": 6615,
       "display": "$6,615",
       "sourceRef": "World Bank NY.GDP.PCAP.CD GNQ 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.0503
     },
     {
       "id": "PRY",
@@ -642,7 +649,7 @@
       "value": 7027,
       "display": "$7,027",
       "sourceRef": "World Bank NY.GDP.PCAP.CD PRY 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.2752
     },
     {
       "id": "MNG",
@@ -651,7 +658,7 @@
       "value": 7108,
       "display": "$7,108",
       "sourceRef": "World Bank NY.GDP.PCAP.CD MNG 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.396
     },
     {
       "id": "ECU",
@@ -660,7 +667,7 @@
       "value": 7125,
       "display": "$7,125",
       "sourceRef": "World Bank NY.GDP.PCAP.CD ECU 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.3221
     },
     {
       "id": "AZE",
@@ -669,7 +676,7 @@
       "value": 7411,
       "display": "$7,411",
       "sourceRef": "World Bank NY.GDP.PCAP.CD AZE 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.7416
     },
     {
       "id": "BWA",
@@ -678,7 +685,7 @@
       "value": 7778,
       "display": "$7,778",
       "sourceRef": "World Bank NY.GDP.PCAP.CD BWA 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.3087
     },
     {
       "id": "JAM",
@@ -687,7 +694,7 @@
       "value": 8003,
       "display": "$8,003",
       "sourceRef": "World Bank NY.GDP.PCAP.CD JAM 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.0302
     },
     {
       "id": "THA",
@@ -696,7 +703,7 @@
       "value": 8057,
       "display": "$8,057",
       "sourceRef": "World Bank NY.GDP.PCAP.CD THA 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.6846
     },
     {
       "id": "GAB",
@@ -705,7 +712,7 @@
       "value": 8263,
       "display": "$8,263",
       "sourceRef": "World Bank NY.GDP.PCAP.CD GAB 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.1074
     },
     {
       "id": "COL",
@@ -714,7 +721,7 @@
       "value": 8562,
       "display": "$8,562",
       "sourceRef": "World Bank NY.GDP.PCAP.CD COL 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.7584
     },
     {
       "id": "MDA",
@@ -723,7 +730,7 @@
       "value": 8622,
       "display": "$8,622",
       "sourceRef": "World Bank NY.GDP.PCAP.CD MDA 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.4664
     },
     {
       "id": "ARM",
@@ -732,7 +739,7 @@
       "value": 9474,
       "display": "$9,474",
       "sourceRef": "World Bank NY.GDP.PCAP.CD ARM 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.698
     },
     {
       "id": "PER",
@@ -741,7 +748,7 @@
       "value": 9684,
       "display": "$9,684",
       "sourceRef": "World Bank NY.GDP.PCAP.CD PER 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.4899
     },
     {
       "id": "GEO",
@@ -750,7 +757,7 @@
       "value": 9692,
       "display": "$9,692",
       "sourceRef": "World Bank NY.GDP.PCAP.CD GEO 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.6208
     },
     {
       "id": "BLR",
@@ -759,7 +766,7 @@
       "value": 10279,
       "display": "$10,279",
       "sourceRef": "World Bank NY.GDP.PCAP.CD BLR 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.7248
     },
     {
       "id": "BIH",
@@ -768,7 +775,7 @@
       "value": 10382,
       "display": "$10,382",
       "sourceRef": "World Bank NY.GDP.PCAP.CD BIH 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.5638
     },
     {
       "id": "MKD",
@@ -777,7 +784,7 @@
       "value": 10490,
       "display": "$10,490",
       "sourceRef": "World Bank NY.GDP.PCAP.CD MKD 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.4463
     },
     {
       "id": "BRA",
@@ -786,7 +793,7 @@
       "value": 10713,
       "display": "$10,713",
       "sourceRef": "World Bank NY.GDP.PCAP.CD BRA 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.8658
     },
     {
       "id": "DOM",
@@ -795,7 +802,7 @@
       "value": 11059,
       "display": "$11,059",
       "sourceRef": "World Bank NY.GDP.PCAP.CD DOM 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.0201
     },
     {
       "id": "MUS",
@@ -804,7 +811,7 @@
       "value": 12991,
       "display": "$12,991",
       "sourceRef": "World Bank NY.GDP.PCAP.CD MUS 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.0503
     },
     {
       "id": "ALB",
@@ -813,7 +820,7 @@
       "value": 12998,
       "display": "$12,998",
       "sourceRef": "World Bank NY.GDP.PCAP.CD ALB 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.8725
     },
     {
       "id": "MYS",
@@ -822,7 +829,7 @@
       "value": 13125,
       "display": "$13,125",
       "sourceRef": "World Bank NY.GDP.PCAP.CD MYS 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.5705
     },
     {
       "id": "CHN",
@@ -831,7 +838,7 @@
       "value": 13862,
       "display": "$13,862",
       "sourceRef": "World Bank NY.GDP.PCAP.CD CHN 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.9396
     },
     {
       "id": "MEX",
@@ -840,7 +847,7 @@
       "value": 13889,
       "display": "$13,889",
       "sourceRef": "World Bank NY.GDP.PCAP.CD MEX 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.9396
     },
     {
       "id": "MDV",
@@ -849,7 +856,7 @@
       "value": 14615,
       "display": "$14,615",
       "sourceRef": "World Bank NY.GDP.PCAP.CD MDV 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.0805
     },
     {
       "id": "KAZ",
@@ -858,7 +865,7 @@
       "value": 14692,
       "display": "$14,692",
       "sourceRef": "World Bank NY.GDP.PCAP.CD KAZ 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.6208
     },
     {
       "id": "MNE",
@@ -867,7 +874,7 @@
       "value": 14817,
       "display": "$14,817",
       "sourceRef": "World Bank NY.GDP.PCAP.CD MNE 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.3859
     },
     {
       "id": "ARG",
@@ -876,7 +883,7 @@
       "value": 14898,
       "display": "$14,898",
       "sourceRef": "World Bank NY.GDP.PCAP.CD ARG 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.7987
     },
     {
       "id": "SRB",
@@ -885,7 +892,7 @@
       "value": 15262,
       "display": "$15,262",
       "sourceRef": "World Bank NY.GDP.PCAP.CD SRB 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.6409
     },
     {
       "id": "RUS",
@@ -894,7 +901,7 @@
       "value": 17547,
       "display": "$17,547",
       "sourceRef": "World Bank NY.GDP.PCAP.CD RUS 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.9799
     },
     {
       "id": "CHL",
@@ -903,7 +910,7 @@
       "value": 17995,
       "display": "$17,995",
       "sourceRef": "World Bank NY.GDP.PCAP.CD CHL 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.8456
     },
     {
       "id": "TUR",
@@ -912,7 +919,7 @@
       "value": 18599,
       "display": "$18,599",
       "sourceRef": "World Bank NY.GDP.PCAP.CD TUR 2025",
-      "famePercentile": 0.5
+      "famePercentile": 1.0
     },
     {
       "id": "TTO",
@@ -921,7 +928,7 @@
       "value": 18967,
       "display": "$18,967",
       "sourceRef": "World Bank NY.GDP.PCAP.CD TTO 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.0
     },
     {
       "id": "PAN",
@@ -930,7 +937,7 @@
       "value": 19790,
       "display": "$19,790",
       "sourceRef": "World Bank NY.GDP.PCAP.CD PAN 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.1879
     },
     {
       "id": "OMN",
@@ -939,7 +946,7 @@
       "value": 19947,
       "display": "$19,947",
       "sourceRef": "World Bank NY.GDP.PCAP.CD OMN 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.1208
     },
     {
       "id": "CRI",
@@ -948,7 +955,7 @@
       "value": 19970,
       "display": "$19,970",
       "sourceRef": "World Bank NY.GDP.PCAP.CD CRI 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.1745
     },
     {
       "id": "BGR",
@@ -957,7 +964,7 @@
       "value": 20328,
       "display": "$20,328",
       "sourceRef": "World Bank NY.GDP.PCAP.CD BGR 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.7315
     },
     {
       "id": "ROU",
@@ -966,7 +973,7 @@
       "value": 22538,
       "display": "$22,538",
       "sourceRef": "World Bank NY.GDP.PCAP.CD ROU 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.5906
     },
     {
       "id": "URY",
@@ -975,7 +982,7 @@
       "value": 25216,
       "display": "$25,216",
       "sourceRef": "World Bank NY.GDP.PCAP.CD URY 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.406
     },
     {
       "id": "HUN",
@@ -984,7 +991,7 @@
       "value": 25907,
       "display": "$25,907",
       "sourceRef": "World Bank NY.GDP.PCAP.CD HUN 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.7114
     },
     {
       "id": "LVA",
@@ -993,7 +1000,7 @@
       "value": 26312,
       "display": "$26,312",
       "sourceRef": "World Bank NY.GDP.PCAP.CD LVA 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.5302
     },
     {
       "id": "GRC",
@@ -1002,7 +1009,7 @@
       "value": 26948,
       "display": "$26,948",
       "sourceRef": "World Bank NY.GDP.PCAP.CD GRC 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.8255
     },
     {
       "id": "HRV",
@@ -1011,7 +1018,7 @@
       "value": 27104,
       "display": "$27,104",
       "sourceRef": "World Bank NY.GDP.PCAP.CD HRV 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.7114
     },
     {
       "id": "BRB",
@@ -1020,7 +1027,7 @@
       "value": 28365,
       "display": "$28,365",
       "sourceRef": "World Bank NY.GDP.PCAP.CD BRB 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.0067
     },
     {
       "id": "POL",
@@ -1029,7 +1036,7 @@
       "value": 28420,
       "display": "$28,420",
       "sourceRef": "World Bank NY.GDP.PCAP.CD POL 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.8859
     },
     {
       "id": "SVK",
@@ -1038,7 +1045,7 @@
       "value": 28544,
       "display": "$28,544",
       "sourceRef": "World Bank NY.GDP.PCAP.CD SVK 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.557
     },
     {
       "id": "BHR",
@@ -1047,7 +1054,7 @@
       "value": 30597,
       "display": "$30,597",
       "sourceRef": "World Bank NY.GDP.PCAP.CD BHR 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.2114
     },
     {
       "id": "PRT",
@@ -1056,7 +1063,7 @@
       "value": 32082,
       "display": "$32,082",
       "sourceRef": "World Bank NY.GDP.PCAP.CD PRT 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.7987
     },
     {
       "id": "BRN",
@@ -1065,7 +1072,7 @@
       "value": 32235,
       "display": "$32,235",
       "sourceRef": "World Bank NY.GDP.PCAP.CD BRN 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.1208
     },
     {
       "id": "KWT",
@@ -1074,7 +1081,7 @@
       "value": 32312,
       "display": "$32,312",
       "sourceRef": "World Bank NY.GDP.PCAP.CD KWT 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.2013
     },
     {
       "id": "GUY",
@@ -1083,7 +1090,7 @@
       "value": 32414,
       "display": "$32,414",
       "sourceRef": "World Bank NY.GDP.PCAP.CD GUY 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.0604
     },
     {
       "id": "LTU",
@@ -1092,7 +1099,7 @@
       "value": 32959,
       "display": "$32,959",
       "sourceRef": "World Bank NY.GDP.PCAP.CD LTU 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.651
     },
     {
       "id": "EST",
@@ -1101,7 +1108,7 @@
       "value": 34418,
       "display": "$34,418",
       "sourceRef": "World Bank NY.GDP.PCAP.CD EST 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.6577
     },
     {
       "id": "SAU",
@@ -1110,7 +1117,7 @@
       "value": 34537,
       "display": "$34,537",
       "sourceRef": "World Bank NY.GDP.PCAP.CD SAU 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.6409
     },
     {
       "id": "CZE",
@@ -1119,7 +1126,7 @@
       "value": 35917,
       "display": "$35,917",
       "sourceRef": "World Bank NY.GDP.PCAP.CD CZE 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.6711
     },
     {
       "id": "JPN",
@@ -1128,7 +1135,7 @@
       "value": 35951,
       "display": "$35,951",
       "sourceRef": "World Bank NY.GDP.PCAP.CD JPN 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.9732
     },
     {
       "id": "KOR",
@@ -1137,7 +1144,7 @@
       "value": 36227,
       "display": "$36,227",
       "sourceRef": "World Bank NY.GDP.PCAP.CD KOR 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.6846
     },
     {
       "id": "SVN",
@@ -1146,7 +1153,7 @@
       "value": 37376,
       "display": "$37,376",
       "sourceRef": "World Bank NY.GDP.PCAP.CD SVN 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.4765
     },
     {
       "id": "ESP",
@@ -1155,7 +1162,7 @@
       "value": 38627,
       "display": "$38,627",
       "sourceRef": "World Bank NY.GDP.PCAP.CD ESP 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.906
     },
     {
       "id": "BHS",
@@ -1164,7 +1171,7 @@
       "value": 39455,
       "display": "$39,455",
       "sourceRef": "World Bank NY.GDP.PCAP.CD BHS 2024",
-      "famePercentile": 0.5
+      "famePercentile": 0.0134
     },
     {
       "id": "CYP",
@@ -1173,7 +1180,7 @@
       "value": 41783,
       "display": "$41,783",
       "sourceRef": "World Bank NY.GDP.PCAP.CD CYP 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.4463
     },
     {
       "id": "ITA",
@@ -1182,7 +1189,7 @@
       "value": 43309,
       "display": "$43,309",
       "sourceRef": "World Bank NY.GDP.PCAP.CD ITA 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.9664
     },
     {
       "id": "MLT",
@@ -1191,7 +1198,7 @@
       "value": 47907,
       "display": "$47,907",
       "sourceRef": "World Bank NY.GDP.PCAP.CD MLT 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.4262
     },
     {
       "id": "FRA",
@@ -1200,7 +1207,7 @@
       "value": 48986,
       "display": "$48,986",
       "sourceRef": "World Bank NY.GDP.PCAP.CD FRA 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.9933
     },
     {
       "id": "NZL",
@@ -1209,7 +1216,7 @@
       "value": 49591,
       "display": "$49,591",
       "sourceRef": "World Bank NY.GDP.PCAP.CD NZL 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.6644
     },
     {
       "id": "ARE",
@@ -1218,7 +1225,7 @@
       "value": 50274,
       "display": "$50,274",
       "sourceRef": "World Bank NY.GDP.PCAP.CD ARE 2024",
-      "famePercentile": 0.5
+      "famePercentile": 0.3523
     },
     {
       "id": "CAN",
@@ -1227,7 +1234,7 @@
       "value": 55698,
       "display": "$55,698",
       "sourceRef": "World Bank NY.GDP.PCAP.CD CAN 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.9195
     },
     {
       "id": "FIN",
@@ -1236,7 +1243,7 @@
       "value": 56149,
       "display": "$56,149",
       "sourceRef": "World Bank NY.GDP.PCAP.CD FIN 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.9396
     },
     {
       "id": "GBR",
@@ -1245,7 +1252,7 @@
       "value": 57602,
       "display": "$57,602",
       "sourceRef": "World Bank NY.GDP.PCAP.CD GBR 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.9128
     },
     {
       "id": "ISR",
@@ -1254,7 +1261,7 @@
       "value": 60337,
       "display": "$60,337",
       "sourceRef": "World Bank NY.GDP.PCAP.CD ISR 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.8389
     },
     {
       "id": "DEU",
@@ -1263,7 +1270,7 @@
       "value": 60496,
       "display": "$60,496",
       "sourceRef": "World Bank NY.GDP.PCAP.CD DEU 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.9564
     },
     {
       "id": "BEL",
@@ -1272,7 +1279,7 @@
       "value": 60750,
       "display": "$60,750",
       "sourceRef": "World Bank NY.GDP.PCAP.CD BEL 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.8523
     },
     {
       "id": "AUT",
@@ -1281,7 +1288,7 @@
       "value": 62930,
       "display": "$62,930",
       "sourceRef": "World Bank NY.GDP.PCAP.CD AUT 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.7987
     },
     {
       "id": "SWE",
@@ -1290,7 +1297,7 @@
       "value": 63133,
       "display": "$63,133",
       "sourceRef": "World Bank NY.GDP.PCAP.CD SWE 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.7752
     },
     {
       "id": "AUS",
@@ -1299,7 +1306,7 @@
       "value": 65130,
       "display": "$65,130",
       "sourceRef": "World Bank NY.GDP.PCAP.CD AUS 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.9262
     },
     {
       "id": "QAT",
@@ -1308,7 +1315,7 @@
       "value": 72525,
       "display": "$72,525",
       "sourceRef": "World Bank NY.GDP.PCAP.CD QAT 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.0872
     },
     {
       "id": "NLD",
@@ -1317,7 +1324,7 @@
       "value": 73684,
       "display": "$73,684",
       "sourceRef": "World Bank NY.GDP.PCAP.CD NLD 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.8188
     },
     {
       "id": "DNK",
@@ -1326,7 +1333,7 @@
       "value": 76970,
       "display": "$76,970",
       "sourceRef": "World Bank NY.GDP.PCAP.CD DNK 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.7752
     },
     {
       "id": "USA",
@@ -1335,7 +1342,7 @@
       "value": 90027,
       "display": "$90,027",
       "sourceRef": "World Bank NY.GDP.PCAP.CD USA 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.9866
     },
     {
       "id": "NOR",
@@ -1344,7 +1351,7 @@
       "value": 94594,
       "display": "$94,594",
       "sourceRef": "World Bank NY.GDP.PCAP.CD NOR 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.8993
     },
     {
       "id": "ISL",
@@ -1353,7 +1360,7 @@
       "value": 98323,
       "display": "$98,323",
       "sourceRef": "World Bank NY.GDP.PCAP.CD ISL 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.6846
     },
     {
       "id": "SGP",
@@ -1362,7 +1369,7 @@
       "value": 98814,
       "display": "$98,814",
       "sourceRef": "World Bank NY.GDP.PCAP.CD SGP 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.4899
     },
     {
       "id": "CHE",
@@ -1371,7 +1378,7 @@
       "value": 114769,
       "display": "$114,769",
       "sourceRef": "World Bank NY.GDP.PCAP.CD CHE 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.8591
     },
     {
       "id": "IRL",
@@ -1380,7 +1387,7 @@
       "value": 131592,
       "display": "$131,592",
       "sourceRef": "World Bank NY.GDP.PCAP.CD IRL 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.5772
     },
     {
       "id": "LUX",
@@ -1389,7 +1396,7 @@
       "value": 147252,
       "display": "$147,252",
       "sourceRef": "World Bank NY.GDP.PCAP.CD LUX 2025",
-      "famePercentile": 0.5
+      "famePercentile": 0.5067
     }
   ]
 }

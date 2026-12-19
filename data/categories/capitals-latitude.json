@@ -44,7 +44,7 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (capitals-latitude, 120 items, 3 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-19T20:50:50Z",
+      "retrievedAt": "2026-12-19T21:24:46Z",
       "sha256": "1a976d76282d765190dcf9935274731ce874294e6ef4dbc133b4ee2287b80f35",
       "bytes": 1973033
     }

@@ -36,7 +36,7 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (inventions, 120 items, 3 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-19T20:51:13Z",
+      "retrievedAt": "2026-12-19T21:26:08Z",
       "sha256": "74eaf71bd524101f32a9858072f4b78f284fad9c0063ec2d87eb1b29fce404c8",
       "bytes": 1223162
     }

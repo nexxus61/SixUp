@@ -35,7 +35,7 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (chemical-elements, 80 items, 2 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-19T20:50:54Z",
+      "retrievedAt": "2026-12-19T21:24:49Z",
       "sha256": "7ea7a8d5febc2886b6b0f02827de5c72aaf45cc92f537515be8f44a146ee6b53",
       "bytes": 977003
     }

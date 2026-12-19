@@ -32,7 +32,7 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (books-year, 120 items, 3 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-19T20:50:45Z",
+      "retrievedAt": "2026-12-19T21:24:40Z",
       "sha256": "c48c61e4ca86945bdcf9d39fa6a4667b127dde893c3447fd2b4fe0d0e1173eee",
       "bytes": 969819
     }

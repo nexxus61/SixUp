@@ -88,7 +88,7 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (universities-founded, 120 items, 3 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-19T20:51:57Z",
+      "retrievedAt": "2026-12-19T21:26:56Z",
       "sha256": "41b0172660552528271d4466f226dfc445be1bd854ebc8f21a8a3a652350dc3a",
       "bytes": 996506
     }

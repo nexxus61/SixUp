@@ -137,7 +137,7 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (olympic-host-cities, 31 items, 1 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-19T20:51:39Z",
+      "retrievedAt": "2026-12-19T21:26:38Z",
       "sha256": "82b70ea0b0fead1fcd77fe5eb980a988ed6f48545f9685e43c36dc49594345d3",
       "bytes": 315447
     }

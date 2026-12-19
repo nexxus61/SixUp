@@ -102,7 +102,7 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (football-clubs-founded, 120 items, 3 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-19T20:51:07Z",
+      "retrievedAt": "2026-12-19T21:26:01Z",
       "sha256": "ed4d366e791c67227bba371a925377bea3d1a892149c91d2e4f8287f4d8ba346",
       "bytes": 1010308
     }

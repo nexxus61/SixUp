@@ -1,9 +1,10 @@
-# SixUp — Fame enrichment report (Phase 4B-3b)
+# SixUp — Fame enrichment report (Phase 4B-3b / 4B-3c)
 
-- Generator: `scripts/enrich_fame.py v1.1.0`; generated 2026-12-19T20:52:06Z.
+- Generator: `scripts/enrich_fame.py v1.2.0`; generated 2026-12-19T21:27:05Z.
 - Field: `famePercentile` = in-category percentile rank of Wikidata sitelinks (`len(sitelinks)` from the Wikidata API `wbgetentities`, or `wikibase:sitelinks` via QLever); ties share their average rank; 1 = most known.
 - Redirected QIDs count the sitelinks of their target entity.
-- Categories without QIDs get the neutral 0.5 for every item.
+- Country categories without QIDs (countries-gdp, countries-gdp-per-capita, country-area, country-population) are looked up by English Wikipedia title (`sites=enwiki&titles=…`, label or alias); an unmatched title keeps the category median 0.5.
+- Any other category without QIDs gets the neutral 0.5 for every item.
 
 ## Categories
 
@@ -16,10 +17,10 @@
 | capitals-latitude | 120 | Wikidata API sitelinks | 3 | 0 | 166 / 217 / 367 | `1a976d76282d765190dcf9935274731ce874294e6ef4dbc133b4ee2287b80f35` |
 | chemical-elements | 80 | Wikidata API sitelinks | 2 | 0 | 142 / 159 / 277 | `7ea7a8d5febc2886b6b0f02827de5c72aaf45cc92f537515be8f44a146ee6b53` |
 | companies-founded | 120 | Wikidata API sitelinks | 3 | 0 | 63 / 77 / 212 | `e4ab6b3e4a43e5132e5b90a27f24a79b3f8747efac6c7794893237e11ff16c76` |
-| countries-gdp-per-capita | 150 | neutral 0.5 (no QIDs) | — | — | — | — |
-| countries-gdp | 150 | neutral 0.5 (no QIDs) | — | — | — | — |
-| country-area | 130 | neutral 0.5 (no QIDs) | — | — | — | — |
-| country-population | 130 | neutral 0.5 (no QIDs) | — | — | — | — |
+| countries-gdp-per-capita | 150 | Wikidata API sitelinks (enwiki titles) | 3 | 0 | 251 / 334 / 434 | `3d9b5f05b182c94ea3dbbd143315b5428b02f4c64ed180eca5de6a3172630071` |
+| countries-gdp | 150 | Wikidata API sitelinks (enwiki titles) | 3 | 0 | 251 / 334 / 434 | `13e3416f5afc1f104f188e44bb692d355a94b2b91067680d7204157faa50c6df` |
+| country-area | 130 | Wikidata API sitelinks (enwiki titles) | 3 | 0 | 303 / 342 / 434 | `e0344a524765fce57fe03975b2a9a4289ba13bb7eab840b305b8d70d3eec081a` |
+| country-population | 130 | Wikidata API sitelinks (enwiki titles) | 3 | 0 | 303 / 342 / 434 | `81273d00e5ef914fdf0905cdc4d5178a477250642da42ea515d38398a20df4c9` |
 | famous-people-born | 125 | Wikidata API sitelinks | 3 | 0 | 181 / 208 / 336 | `d1974814ef38acb5dcd8562fe1057d71ae71becb6445185eef3e6d725fb02a8f` |
 | football-clubs-founded | 120 | Wikidata API sitelinks | 3 | 0 | 68 / 81 / 155 | `ed4d366e791c67227bba371a925377bea3d1a892149c91d2e4f8287f4d8ba346` |
 | historical-events | 120 | Wikidata API sitelinks | 3 | 0 | 74 / 89 / 292 | `0a28ac21a5dcc9aeda1be57a4bfc6f35772c53e02f065da61f3c9ec9026d6596` |
@@ -41,6 +42,13 @@
 | video-games-year | 120 | Wikidata API sitelinks | 3 | 0 | 43 / 50 / 156 | `271cecbd6600f0f1ca805338007cfaec30353413d8b4e2c589e1ff69500efb22` |
 | websites-apps-launch | 110 | Wikidata API sitelinks | 3 | 0 | 37 / 57 / 264 | `102d3a2359167a3df269f10b53bb4a5043a7416b119225081746a293c70ab2a8` |
 
+## Title lookups (categories without QIDs)
+
+- **countries-gdp-per-capita** — matched 150/150; aliases: DR Congo → Democratic Republic of the Congo, Georgia → Georgia (country), Czechia → Czech Republic, Bahamas → The Bahamas, UK → United Kingdom, USA → United States, Ireland → Republic of Ireland; unmatched (median 0.5): none
+- **countries-gdp** — matched 150/150; aliases: Bahamas → The Bahamas, Georgia → Georgia (country), DR Congo → Democratic Republic of the Congo, Czechia → Czech Republic, Ireland → Republic of Ireland, UK → United Kingdom, USA → United States; unmatched (median 0.5): none
+- **country-area** — matched 130/130; aliases: Georgia → Georgia (country), Ireland → Republic of Ireland, Czechia → Czech Republic, DR Congo → Democratic Republic of the Congo; unmatched (median 0.5): none
+- **country-population** — matched 130/130; aliases: Georgia → Georgia (country), Ireland → Republic of Ireland, Czechia → Czech Republic, DR Congo → Democratic Republic of the Congo; unmatched (median 0.5): none
+
 ## Most and least known (by sitelinks)
 
 - **albums-year** — most: Sgt. Pepper's Lonely Hearts Club Band (81), Abbey Road (67), A Night at the Opera (66); least: Back to Black (35), Calling Time (35), Christina Aguilera (35)
@@ -50,6 +58,10 @@
 - **capitals-latitude** — most: Paris (367), London (357), Rome (344); least: Lusaka (166), Maputo (166), N'Djamena (166)
 - **chemical-elements** — most: Gold (277), Iron (255), Silver (239); least: Rhenium (143), Thallium (143), Europium (142)
 - **companies-founded** — most: Google (212), Apple Inc. (184), Microsoft (178); least: Jack in the Box (63), Maserati (63), Procter & Gamble (63)
+- **countries-gdp-per-capita** — most: Turkey (434), France (428), USA (427); least: Bahamas (281), Barbados (278), Trinidad and Tobago (251)
+- **countries-gdp** — most: Turkey (434), France (428), USA (427); least: Bahamas (281), Barbados (278), Trinidad and Tobago (251)
+- **country-area** — most: Turkey (434), France (428), United States (427); least: Panama (304), Rwanda (304), Costa Rica (303)
+- **country-population** — most: Turkey (434), France (428), United States (427); least: Panama (304), Rwanda (304), Costa Rica (303)
 - **famous-people-born** — most: William Shakespeare (336), Michael Jackson (325), Albert Einstein (323); least: Giuseppe Verdi (181), Justin Bieber (181), Louis Armstrong (181)
 - **football-clubs-founded** — most: FC Barcelona (155), Real Madrid Club de Fútbol (153), Manchester United F.C. (149); least: FC Dinamo Moscow (68), Reading F.C. (68), Sheffield United F.C. (68)
 - **historical-events** — most: World War II (292), World War I (267), COVID-19 pandemic (215); least: Stonewall riots (75), Anglo-Zanzibar War (74), Battle of Berlin (74)

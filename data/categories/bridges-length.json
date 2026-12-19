@@ -109,7 +109,7 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (bridges-length, 100 items, 2 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-19T20:50:47Z",
+      "retrievedAt": "2026-12-19T21:24:41Z",
       "sha256": "0d18f7a754af63244593158ba8074ca0f29abb6ed9f82fc56bc565c1d00e95fd",
       "bytes": 354765
     }

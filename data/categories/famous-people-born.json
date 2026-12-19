@@ -179,7 +179,7 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (famous-people-born, 125 items, 3 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-19T20:51:04Z",
+      "retrievedAt": "2026-12-19T21:25:58Z",
       "sha256": "d1974814ef38acb5dcd8562fe1057d71ae71becb6445185eef3e6d725fb02a8f",
       "bytes": 2496621
     }

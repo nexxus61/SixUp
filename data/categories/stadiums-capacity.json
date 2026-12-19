@@ -109,7 +109,7 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (stadiums-capacity, 110 items, 3 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-19T20:51:45Z",
+      "retrievedAt": "2026-12-19T21:26:44Z",
       "sha256": "963aedffa1292ac621668719a58ff389660605465939e82124cce5100966fce6",
       "bytes": 575407
     }

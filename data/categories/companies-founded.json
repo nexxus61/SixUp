@@ -102,7 +102,7 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (companies-founded, 120 items, 3 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-19T20:50:58Z",
+      "retrievedAt": "2026-12-19T21:24:54Z",
       "sha256": "e4ab6b3e4a43e5132e5b90a27f24a79b3f8747efac6c7794893237e11ff16c76",
       "bytes": 751688
     }
