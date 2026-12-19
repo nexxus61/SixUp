@@ -32,6 +32,13 @@
       "sha256": "7207dae07eaca3752aa3aee32354c3e8b2a1db9e278f23f317892df807bb3e48",
       "rawFile": "data/raw/qlever-event-types-1.json",
       "querySha256": "3748b673b716472c3b922890cba97e7a9e3e757d353093655a9ecf4329a2006c"
+    },
+    {
+      "name": "Wikidata API wbgetentities: sitelinks for famePercentile (historical-events, 120 items, 3 requests)",
+      "url": "https://www.wikidata.org/w/api.php",
+      "retrievedAt": "2026-12-19T20:51:10Z",
+      "sha256": "0a28ac21a5dcc9aeda1be57a4bfc6f35772c53e02f065da61f3c9ec9026d6596",
+      "bytes": 1253643
     }
   ],
   "generatedAt": "2026-12-15T19:05:14Z",
@@ -44,7 +51,8 @@
       "sub": "Historical Event",
       "value": -499,
       "display": "499 BCE",
-      "sourceRef": "Wikidata Q76026 P580"
+      "sourceRef": "Wikidata Q76026 P580",
+      "famePercentile": 0.2521
     },
     {
       "id": "Q31900",
@@ -52,7 +60,8 @@
       "sub": "Battle",
       "value": -490,
       "display": "490 BCE",
-      "sourceRef": "Wikidata Q31900 P585"
+      "sourceRef": "Wikidata Q31900 P585",
+      "famePercentile": 0.1134
     },
     {
       "id": "Q131969",
@@ -60,7 +69,8 @@
       "sub": "Battle",
       "value": -480,
       "display": "480 BCE",
-      "sourceRef": "Wikidata Q131969 P585"
+      "sourceRef": "Wikidata Q131969 P585",
+      "famePercentile": 0.3908
     },
     {
       "id": "Q33745",
@@ -68,7 +78,8 @@
       "sub": "War",
       "value": -431,
       "display": "431 BCE",
-      "sourceRef": "Wikidata Q33745 P580"
+      "sourceRef": "Wikidata Q33745 P580",
+      "famePercentile": 0.3655
     },
     {
       "id": "Q124988",
@@ -76,7 +87,8 @@
       "sub": "Historical Event",
       "value": -264,
       "display": "264 BCE",
-      "sourceRef": "Wikidata Q124988 P580"
+      "sourceRef": "Wikidata Q124988 P580",
+      "famePercentile": 0.4202
     },
     {
       "id": "Q6271",
@@ -84,7 +96,8 @@
       "sub": "War",
       "value": -218,
       "display": "218 BCE",
-      "sourceRef": "Wikidata Q6271 P580"
+      "sourceRef": "Wikidata Q6271 P580",
+      "famePercentile": 0.1134
     },
     {
       "id": "Q133331",
@@ -92,7 +105,8 @@
       "sub": "Historical Event",
       "value": 325,
       "display": "325",
-      "sourceRef": "Wikidata Q133331 P580"
+      "sourceRef": "Wikidata Q133331 P580",
+      "famePercentile": 0.4412
     },
     {
       "id": "Q486124",
@@ -100,7 +114,8 @@
       "sub": "Battle",
       "value": 624,
       "display": "624",
-      "sourceRef": "Wikidata Q486124 P585"
+      "sourceRef": "Wikidata Q486124 P585",
+      "famePercentile": 0.3235
     },
     {
       "id": "Q79791",
@@ -108,7 +123,8 @@
       "sub": "War",
       "value": 722,
       "display": "722",
-      "sourceRef": "Wikidata Q79791 P580"
+      "sourceRef": "Wikidata Q79791 P580",
+      "famePercentile": 0.5504
     },
     {
       "id": "Q83224",
@@ -116,7 +132,8 @@
       "sub": "Battle",
       "value": 1066,
       "display": "1066",
-      "sourceRef": "Wikidata Q83224 P585"
+      "sourceRef": "Wikidata Q83224 P585",
+      "famePercentile": 0.3235
     },
     {
       "id": "Q12546",
@@ -124,7 +141,8 @@
       "sub": "War",
       "value": 1095,
       "display": "1095",
-      "sourceRef": "Wikidata Q12546 P580"
+      "sourceRef": "Wikidata Q12546 P580",
+      "famePercentile": 0.9412
     },
     {
       "id": "Q51649",
@@ -132,7 +150,8 @@
       "sub": "War",
       "value": 1096,
       "display": "1096",
-      "sourceRef": "Wikidata Q51649 P580"
+      "sourceRef": "Wikidata Q51649 P580",
+      "famePercentile": 0.4538
     },
     {
       "id": "Q51654",
@@ -140,7 +159,8 @@
       "sub": "War",
       "value": 1147,
       "display": "1147",
-      "sourceRef": "Wikidata Q51654 P580"
+      "sourceRef": "Wikidata Q51654 P580",
+      "famePercentile": 0.0462
     },
     {
       "id": "Q51656",
@@ -148,7 +168,8 @@
       "sub": "War",
       "value": 1202,
       "display": "1202",
-      "sourceRef": "Wikidata Q51656 P580"
+      "sourceRef": "Wikidata Q51656 P580",
+      "famePercentile": 0.1639
     },
     {
       "id": "Q12551",
@@ -156,7 +177,8 @@
       "sub": "War",
       "value": 1337,
       "display": "1337",
-      "sourceRef": "Wikidata Q12551 P580"
+      "sourceRef": "Wikidata Q12551 P580",
+      "famePercentile": 0.8824
     },
     {
       "id": "Q42005",
@@ -164,7 +186,8 @@
       "sub": "Pandemic",
       "value": 1346,
       "display": "1346",
-      "sourceRef": "Wikidata Q42005 P580"
+      "sourceRef": "Wikidata Q42005 P580",
+      "famePercentile": 0.8992
     },
     {
       "id": "Q160077",
@@ -172,7 +195,8 @@
       "sub": "Siege",
       "value": 1453,
       "display": "1453",
-      "sourceRef": "Wikidata Q160077 P580"
+      "sourceRef": "Wikidata Q160077 P580",
+      "famePercentile": 0.3235
     },
     {
       "id": "Q127751",
@@ -180,7 +204,8 @@
       "sub": "Civil War",
       "value": 1455,
       "display": "1455",
-      "sourceRef": "Wikidata Q127751 P580"
+      "sourceRef": "Wikidata Q127751 P580",
+      "famePercentile": 0.3235
     },
     {
       "id": "Q172991",
@@ -188,7 +213,8 @@
       "sub": "Historical Event",
       "value": 1545,
       "display": "1545",
-      "sourceRef": "Wikidata Q172991 P580"
+      "sourceRef": "Wikidata Q172991 P580",
+      "famePercentile": 0.3235
     },
     {
       "id": "Q164432",
@@ -196,7 +222,8 @@
       "sub": "War",
       "value": 1568,
       "display": "1568",
-      "sourceRef": "Wikidata Q164432 P580"
+      "sourceRef": "Wikidata Q164432 P580",
+      "famePercentile": 0.1134
     },
     {
       "id": "Q2487",
@@ -204,7 +231,8 @@
       "sub": "War",
       "value": 1618,
       "display": "1618",
-      "sourceRef": "Wikidata Q2487 P580"
+      "sourceRef": "Wikidata Q2487 P580",
+      "famePercentile": 0.9076
     },
     {
       "id": "Q80330",
@@ -212,7 +240,8 @@
       "sub": "Civil War",
       "value": 1642,
       "display": "1642",
-      "sourceRef": "Wikidata Q80330 P580"
+      "sourceRef": "Wikidata Q80330 P580",
+      "famePercentile": 0.6807
     },
     {
       "id": "Q150995",
@@ -220,7 +249,8 @@
       "sub": "Treaty",
       "value": 1648,
       "display": "1648",
-      "sourceRef": "Wikidata Q150995 P585"
+      "sourceRef": "Wikidata Q150995 P585",
+      "famePercentile": 0.3235
     },
     {
       "id": "Q151616",
@@ -228,7 +258,8 @@
       "sub": "War",
       "value": 1700,
       "display": "1700",
-      "sourceRef": "Wikidata Q151616 P580"
+      "sourceRef": "Wikidata Q151616 P580",
+      "famePercentile": 0.2521
     },
     {
       "id": "Q150701",
@@ -236,7 +267,8 @@
       "sub": "War",
       "value": 1701,
       "display": "1701",
-      "sourceRef": "Wikidata Q150701 P580"
+      "sourceRef": "Wikidata Q150701 P580",
+      "famePercentile": 0.2059
     },
     {
       "id": "Q33143",
@@ -244,7 +276,8 @@
       "sub": "War",
       "value": 1756,
       "display": "1756",
-      "sourceRef": "Wikidata Q33143 P580"
+      "sourceRef": "Wikidata Q33143 P580",
+      "famePercentile": 0.6597
     },
     {
       "id": "Q192769",
@@ -252,7 +285,8 @@
       "sub": "Revolution",
       "value": 1765,
       "display": "1765",
-      "sourceRef": "Wikidata Q192769 P580"
+      "sourceRef": "Wikidata Q192769 P580",
+      "famePercentile": 0.5714
     },
     {
       "id": "Q40949",
@@ -260,7 +294,8 @@
       "sub": "Revolution",
       "value": 1775,
       "display": "1775",
-      "sourceRef": "Wikidata Q40949 P580"
+      "sourceRef": "Wikidata Q40949 P580",
+      "famePercentile": 0.8067
     },
     {
       "id": "Q6534",
@@ -268,7 +303,8 @@
       "sub": "Revolution",
       "value": 1789,
       "display": "1789",
-      "sourceRef": "Wikidata Q6534 P580"
+      "sourceRef": "Wikidata Q6534 P580",
+      "famePercentile": 0.958
     },
     {
       "id": "Q78994",
@@ -276,7 +312,8 @@
       "sub": "Historical Event",
       "value": 1803,
       "display": "1803",
-      "sourceRef": "Wikidata Q78994 P580"
+      "sourceRef": "Wikidata Q78994 P580",
+      "famePercentile": 0.7101
     },
     {
       "id": "Q134114",
@@ -284,7 +321,8 @@
       "sub": "Battle",
       "value": 1805,
       "display": "1805",
-      "sourceRef": "Wikidata Q134114 P585"
+      "sourceRef": "Wikidata Q134114 P585",
+      "famePercentile": 0.0462
     },
     {
       "id": "Q171416",
@@ -292,7 +330,8 @@
       "sub": "Battle",
       "value": 1805,
       "display": "1805",
-      "sourceRef": "Wikidata Q171416 P585"
+      "sourceRef": "Wikidata Q171416 P585",
+      "famePercentile": 0.2059
     },
     {
       "id": "Q179250",
@@ -300,7 +339,8 @@
       "sub": "Invasion",
       "value": 1812,
       "display": "1812",
-      "sourceRef": "Wikidata Q179250 P580"
+      "sourceRef": "Wikidata Q179250 P580",
+      "famePercentile": 0.2521
     },
     {
       "id": "Q46362",
@@ -308,7 +348,8 @@
       "sub": "Conference",
       "value": 1814,
       "display": "1814",
-      "sourceRef": "Wikidata Q46362 P580"
+      "sourceRef": "Wikidata Q46362 P580",
+      "famePercentile": 0.6807
     },
     {
       "id": "Q48314",
@@ -316,7 +357,8 @@
       "sub": "Battle",
       "value": 1815,
       "display": "1815",
-      "sourceRef": "Wikidata Q48314 P585"
+      "sourceRef": "Wikidata Q48314 P585",
+      "famePercentile": 0.6261
     },
     {
       "id": "Q191282",
@@ -324,7 +366,8 @@
       "sub": "War",
       "value": 1839,
       "display": "1839",
-      "sourceRef": "Wikidata Q191282 P580"
+      "sourceRef": "Wikidata Q191282 P580",
+      "famePercentile": 0.2059
     },
     {
       "id": "Q6683",
@@ -332,7 +375,8 @@
       "sub": "War",
       "value": 1846,
       "display": "1846",
-      "sourceRef": "Wikidata Q6683 P580"
+      "sourceRef": "Wikidata Q6683 P580",
+      "famePercentile": 0.1134
     },
     {
       "id": "Q254106",
@@ -340,7 +384,8 @@
       "sub": "War",
       "value": 1853,
       "display": "1853",
-      "sourceRef": "Wikidata Q254106 P580"
+      "sourceRef": "Wikidata Q254106 P580",
+      "famePercentile": 0.6807
     },
     {
       "id": "Q8676",
@@ -348,7 +393,8 @@
       "sub": "Civil War",
       "value": 1861,
       "display": "1861",
-      "sourceRef": "Wikidata Q8676 P580"
+      "sourceRef": "Wikidata Q8676 P580",
+      "famePercentile": 0.9496
     },
     {
       "id": "Q46083",
@@ -356,7 +402,8 @@
       "sub": "War",
       "value": 1870,
       "display": "1870",
-      "sourceRef": "Wikidata Q46083 P580"
+      "sourceRef": "Wikidata Q46083 P580",
+      "famePercentile": 0.6597
     },
     {
       "id": "Q133132",
@@ -364,7 +411,8 @@
       "sub": "Historical Event",
       "value": 1871,
       "display": "1871",
-      "sourceRef": "Wikidata Q133132 P580"
+      "sourceRef": "Wikidata Q133132 P580",
+      "famePercentile": 0.4916
     },
     {
       "id": "Q174205",
@@ -372,7 +420,8 @@
       "sub": "War",
       "value": 1877,
       "display": "1877",
-      "sourceRef": "Wikidata Q174205 P580"
+      "sourceRef": "Wikidata Q174205 P580",
+      "famePercentile": 0.1134
     },
     {
       "id": "Q178687",
@@ -380,7 +429,8 @@
       "sub": "War",
       "value": 1894,
       "display": "1894",
-      "sourceRef": "Wikidata Q178687 P580"
+      "sourceRef": "Wikidata Q178687 P580",
+      "famePercentile": 0.2059
     },
     {
       "id": "Q170850",
@@ -388,7 +438,8 @@
       "sub": "War",
       "value": 1896,
       "display": "1896",
-      "sourceRef": "Wikidata Q170850 P580"
+      "sourceRef": "Wikidata Q170850 P580",
+      "famePercentile": 0.0042
     },
     {
       "id": "Q12583",
@@ -396,7 +447,8 @@
       "sub": "War",
       "value": 1898,
       "display": "1898",
-      "sourceRef": "Wikidata Q12583 P580"
+      "sourceRef": "Wikidata Q12583 P580",
+      "famePercentile": 0.4916
     },
     {
       "id": "Q150229",
@@ -404,7 +456,8 @@
       "sub": "Uprising",
       "value": 1899,
       "display": "1899",
-      "sourceRef": "Wikidata Q150229 P580"
+      "sourceRef": "Wikidata Q150229 P580",
+      "famePercentile": 0.2521
     },
     {
       "id": "Q159950",
@@ -412,7 +465,8 @@
       "sub": "War",
       "value": 1904,
       "display": "1904",
-      "sourceRef": "Wikidata Q159950 P580"
+      "sourceRef": "Wikidata Q159950 P580",
+      "famePercentile": 0.5924
     },
     {
       "id": "Q165725",
@@ -420,7 +474,8 @@
       "sub": "Historical Event",
       "value": 1912,
       "display": "1912",
-      "sourceRef": "Wikidata Q165725 P580"
+      "sourceRef": "Wikidata Q165725 P580",
+      "famePercentile": 0.2815
     },
     {
       "id": "Q177918",
@@ -428,7 +483,8 @@
       "sub": "War",
       "value": 1912,
       "display": "1912",
-      "sourceRef": "Wikidata Q177918 P580"
+      "sourceRef": "Wikidata Q177918 P580",
+      "famePercentile": 0.2059
     },
     {
       "id": "Q361",
@@ -436,7 +492,8 @@
       "sub": "World War",
       "value": 1914,
       "display": "1914",
-      "sourceRef": "Wikidata Q361 P580"
+      "sourceRef": "Wikidata Q361 P580",
+      "famePercentile": 0.9916
     },
     {
       "id": "Q164983",
@@ -444,7 +501,8 @@
       "sub": "Military Operation",
       "value": 1915,
       "display": "1915",
-      "sourceRef": "Wikidata Q164983 P580"
+      "sourceRef": "Wikidata Q164983 P580",
+      "famePercentile": 0.1134
     },
     {
       "id": "Q101534",
@@ -452,7 +510,8 @@
       "sub": "Revolution",
       "value": 1917,
       "display": "1917",
-      "sourceRef": "Wikidata Q101534 P580"
+      "sourceRef": "Wikidata Q101534 P580",
+      "famePercentile": 0.4664
     },
     {
       "id": "Q42976",
@@ -460,7 +519,8 @@
       "sub": "Revolution",
       "value": 1917,
       "display": "1917",
-      "sourceRef": "Wikidata Q42976 P580"
+      "sourceRef": "Wikidata Q42976 P580",
+      "famePercentile": 0.8319
     },
     {
       "id": "Q79911",
@@ -468,7 +528,8 @@
       "sub": "Civil War",
       "value": 1917,
       "display": "1917",
-      "sourceRef": "Wikidata Q79911 P580"
+      "sourceRef": "Wikidata Q79911 P580",
+      "famePercentile": 0.7353
     },
     {
       "id": "Q8729",
@@ -476,7 +537,8 @@
       "sub": "Revolution",
       "value": 1917,
       "display": "1917",
-      "sourceRef": "Wikidata Q8729 P585"
+      "sourceRef": "Wikidata Q8729 P585",
+      "famePercentile": 0.916
     },
     {
       "id": "Q483968",
@@ -484,7 +546,8 @@
       "sub": "Historical Event",
       "value": 1918,
       "display": "1918",
-      "sourceRef": "Wikidata Q483968 P580"
+      "sourceRef": "Wikidata Q483968 P580",
+      "famePercentile": 0.8151
     },
     {
       "id": "Q199820",
@@ -492,7 +555,8 @@
       "sub": "Treaty",
       "value": 1919,
       "display": "1919",
-      "sourceRef": "Wikidata Q199820 P580"
+      "sourceRef": "Wikidata Q199820 P580",
+      "famePercentile": 0.3908
     },
     {
       "id": "Q8736",
@@ -500,7 +564,8 @@
       "sub": "Treaty",
       "value": 1919,
       "display": "1919",
-      "sourceRef": "Wikidata Q8736 P585"
+      "sourceRef": "Wikidata Q8736 P585",
+      "famePercentile": 0.8739
     },
     {
       "id": "Q179975",
@@ -508,7 +573,8 @@
       "sub": "Civil War",
       "value": 1927,
       "display": "1927",
-      "sourceRef": "Wikidata Q179975 P580"
+      "sourceRef": "Wikidata Q179975 P580",
+      "famePercentile": 0.4412
     },
     {
       "id": "Q10859",
@@ -516,7 +582,8 @@
       "sub": "Civil War",
       "value": 1936,
       "display": "1936",
-      "sourceRef": "Wikidata Q10859 P580"
+      "sourceRef": "Wikidata Q10859 P580",
+      "famePercentile": 0.8908
     },
     {
       "id": "Q170314",
@@ -524,7 +591,8 @@
       "sub": "War",
       "value": 1937,
       "display": "1937",
-      "sourceRef": "Wikidata Q170314 P580"
+      "sourceRef": "Wikidata Q170314 P580",
+      "famePercentile": 0.5252
     },
     {
       "id": "Q36756",
@@ -532,7 +600,8 @@
       "sub": "Historical Event",
       "value": 1938,
       "display": "1938",
-      "sourceRef": "Wikidata Q36756 P585"
+      "sourceRef": "Wikidata Q36756 P585",
+      "famePercentile": 0.0462
     },
     {
       "id": "Q154255",
@@ -540,7 +609,8 @@
       "sub": "Treaty",
       "value": 1938,
       "display": "1938",
-      "sourceRef": "Wikidata Q154255 P585"
+      "sourceRef": "Wikidata Q154255 P585",
+      "famePercentile": 0.3235
     },
     {
       "id": "Q130796",
@@ -548,7 +618,8 @@
       "sub": "Treaty",
       "value": 1939,
       "display": "1939",
-      "sourceRef": "Wikidata Q130796 P580"
+      "sourceRef": "Wikidata Q130796 P580",
+      "famePercentile": 0.7353
     },
     {
       "id": "Q134949",
@@ -556,7 +627,8 @@
       "sub": "War",
       "value": 1939,
       "display": "1939",
-      "sourceRef": "Wikidata Q134949 P580"
+      "sourceRef": "Wikidata Q134949 P580",
+      "famePercentile": 0.5924
     },
     {
       "id": "Q362",
@@ -564,7 +636,8 @@
       "sub": "World War",
       "value": 1939,
       "display": "1939",
-      "sourceRef": "Wikidata Q362 P580"
+      "sourceRef": "Wikidata Q362 P580",
+      "famePercentile": 1.0
     },
     {
       "id": "Q154720",
@@ -572,7 +645,8 @@
       "sub": "Battle",
       "value": 1940,
       "display": "1940",
-      "sourceRef": "Wikidata Q154720 P580"
+      "sourceRef": "Wikidata Q154720 P580",
+      "famePercentile": 0.1639
     },
     {
       "id": "Q151340",
@@ -580,7 +654,8 @@
       "sub": "Battle",
       "value": 1940,
       "display": "1940",
-      "sourceRef": "Wikidata Q151340 P580"
+      "sourceRef": "Wikidata Q151340 P580",
+      "famePercentile": 0.0462
     },
     {
       "id": "Q52418",
@@ -588,7 +663,8 @@
       "sub": "Battle",
       "value": 1941,
       "display": "1941",
-      "sourceRef": "Wikidata Q52418 P585"
+      "sourceRef": "Wikidata Q52418 P585",
+      "famePercentile": 0.5252
     },
     {
       "id": "Q189266",
@@ -596,7 +672,8 @@
       "sub": "War",
       "value": 1941,
       "display": "1941",
-      "sourceRef": "Wikidata Q189266 P580"
+      "sourceRef": "Wikidata Q189266 P580",
+      "famePercentile": 0.5252
     },
     {
       "id": "Q83055",
@@ -604,7 +681,8 @@
       "sub": "Invasion",
       "value": 1941,
       "display": "1941",
-      "sourceRef": "Wikidata Q83055 P580"
+      "sourceRef": "Wikidata Q83055 P580",
+      "famePercentile": 0.5714
     },
     {
       "id": "Q184425",
@@ -612,7 +690,8 @@
       "sub": "War",
       "value": 1941,
       "display": "1941",
-      "sourceRef": "Wikidata Q184425 P580"
+      "sourceRef": "Wikidata Q184425 P580",
+      "famePercentile": 0.0462
     },
     {
       "id": "Q38789",
@@ -620,7 +699,8 @@
       "sub": "Battle",
       "value": 1942,
       "display": "1942",
-      "sourceRef": "Wikidata Q38789 P580"
+      "sourceRef": "Wikidata Q38789 P580",
+      "famePercentile": 0.7479
     },
     {
       "id": "Q488",
@@ -628,7 +708,8 @@
       "sub": "Bombing",
       "value": 1945,
       "display": "1945",
-      "sourceRef": "Wikidata Q488 P585"
+      "sourceRef": "Wikidata Q488 P585",
+      "famePercentile": 0.7101
     },
     {
       "id": "Q154182",
@@ -636,7 +717,8 @@
       "sub": "Battle",
       "value": 1945,
       "display": "1945",
-      "sourceRef": "Wikidata Q154182 P580"
+      "sourceRef": "Wikidata Q154182 P580",
+      "famePercentile": 0.0042
     },
     {
       "id": "Q171328",
@@ -644,7 +726,8 @@
       "sub": "Treaty",
       "value": 1945,
       "display": "1945",
-      "sourceRef": "Wikidata Q171328 P585"
+      "sourceRef": "Wikidata Q171328 P585",
+      "famePercentile": 0.7857
     },
     {
       "id": "Q8683",
@@ -652,7 +735,8 @@
       "sub": "War",
       "value": 1945,
       "display": "1945",
-      "sourceRef": "Wikidata Q8683 P580"
+      "sourceRef": "Wikidata Q8683 P580",
+      "famePercentile": 0.9664
     },
     {
       "id": "Q151187",
@@ -660,7 +744,8 @@
       "sub": "Conference",
       "value": 1945,
       "display": "1945",
-      "sourceRef": "Wikidata Q151187 P580"
+      "sourceRef": "Wikidata Q151187 P580",
+      "famePercentile": 0.1639
     },
     {
       "id": "Q161227",
@@ -668,7 +753,8 @@
       "sub": "Conference",
       "value": 1945,
       "display": "1945",
-      "sourceRef": "Wikidata Q161227 P580"
+      "sourceRef": "Wikidata Q161227 P580",
+      "famePercentile": 0.5504
     },
     {
       "id": "Q8669",
@@ -676,7 +762,8 @@
       "sub": "Conflict",
       "value": 1948,
       "display": "1948",
-      "sourceRef": "Wikidata Q8669 P580"
+      "sourceRef": "Wikidata Q8669 P580",
+      "famePercentile": 0.8403
     },
     {
       "id": "Q183191",
@@ -684,7 +771,8 @@
       "sub": "Treaty",
       "value": 1950,
       "display": "1950",
-      "sourceRef": "Wikidata Q183191 P585"
+      "sourceRef": "Wikidata Q183191 P585",
+      "famePercentile": 0.1134
     },
     {
       "id": "Q8663",
@@ -692,7 +780,8 @@
       "sub": "War",
       "value": 1950,
       "display": "1950",
-      "sourceRef": "Wikidata Q8663 P580"
+      "sourceRef": "Wikidata Q8663 P580",
+      "famePercentile": 0.9244
     },
     {
       "id": "Q8740",
@@ -700,7 +789,8 @@
       "sub": "War",
       "value": 1955,
       "display": "1955",
-      "sourceRef": "Wikidata Q8740 P580"
+      "sourceRef": "Wikidata Q8740 P580",
+      "famePercentile": 0.9328
     },
     {
       "id": "Q49101",
@@ -708,7 +798,8 @@
       "sub": "Crisis",
       "value": 1956,
       "display": "1956",
-      "sourceRef": "Wikidata Q49101 P580"
+      "sourceRef": "Wikidata Q49101 P580",
+      "famePercentile": 0.4664
     },
     {
       "id": "Q182814",
@@ -716,7 +807,8 @@
       "sub": "Treaty",
       "value": 1959,
       "display": "1959",
-      "sourceRef": "Wikidata Q182814 P585"
+      "sourceRef": "Wikidata Q182814 P585",
+      "famePercentile": 0.3235
     },
     {
       "id": "Q11264",
@@ -724,7 +816,8 @@
       "sub": "Revolution",
       "value": 1959,
       "display": "1959",
-      "sourceRef": "Wikidata Q11264 P585"
+      "sourceRef": "Wikidata Q11264 P585",
+      "famePercentile": 0.4916
     },
     {
       "id": "Q12199",
@@ -732,7 +825,8 @@
       "sub": "Pandemic",
       "value": 1959,
       "display": "1959",
-      "sourceRef": "Wikidata Q12199 P580"
+      "sourceRef": "Wikidata Q12199 P580",
+      "famePercentile": 0.9748
     },
     {
       "id": "Q128160",
@@ -740,7 +834,8 @@
       "sub": "Crisis",
       "value": 1962,
       "display": "1962",
-      "sourceRef": "Wikidata Q128160 P580"
+      "sourceRef": "Wikidata Q128160 P580",
+      "famePercentile": 0.6261
     },
     {
       "id": "Q192341",
@@ -748,7 +843,8 @@
       "sub": "Historical Event",
       "value": 1963,
       "display": "1963",
-      "sourceRef": "Wikidata Q192341 P585"
+      "sourceRef": "Wikidata Q192341 P585",
+      "famePercentile": 0.0462
     },
     {
       "id": "Q8690",
@@ -756,7 +852,8 @@
       "sub": "Revolution",
       "value": 1966,
       "display": "1966",
-      "sourceRef": "Wikidata Q8690 P580"
+      "sourceRef": "Wikidata Q8690 P580",
+      "famePercentile": 0.8571
     },
     {
       "id": "Q49077",
@@ -764,7 +861,8 @@
       "sub": "War",
       "value": 1967,
       "display": "1967",
-      "sourceRef": "Wikidata Q49077 P580"
+      "sourceRef": "Wikidata Q49077 P580",
+      "famePercentile": 0.7563
     },
     {
       "id": "Q43653",
@@ -772,7 +870,8 @@
       "sub": "Spaceflight",
       "value": 1969,
       "display": "1969",
-      "sourceRef": "Wikidata Q43653 P619"
+      "sourceRef": "Wikidata Q43653 P619",
+      "famePercentile": 0.7689
     },
     {
       "id": "Q51402",
@@ -780,7 +879,8 @@
       "sub": "Protest",
       "value": 1969,
       "display": "1969",
-      "sourceRef": "Wikidata Q51402 P580"
+      "sourceRef": "Wikidata Q51402 P580",
+      "famePercentile": 0.0462
     },
     {
       "id": "Q170170",
@@ -788,7 +888,8 @@
       "sub": "Treaty",
       "value": 1971,
       "display": "1971",
-      "sourceRef": "Wikidata Q170170 P585"
+      "sourceRef": "Wikidata Q170170 P585",
+      "famePercentile": 0.2059
     },
     {
       "id": "Q42761",
@@ -796,7 +897,8 @@
       "sub": "Historical Event",
       "value": 1972,
       "display": "1972",
-      "sourceRef": "Wikidata Q42761 P580"
+      "sourceRef": "Wikidata Q42761 P580",
+      "famePercentile": 0.4202
     },
     {
       "id": "Q49100",
@@ -804,7 +906,8 @@
       "sub": "War",
       "value": 1973,
       "display": "1973",
-      "sourceRef": "Wikidata Q49100 P580"
+      "sourceRef": "Wikidata Q49100 P580",
+      "famePercentile": 0.6471
     },
     {
       "id": "Q126065",
@@ -812,7 +915,8 @@
       "sub": "Revolution",
       "value": 1978,
       "display": "1978",
-      "sourceRef": "Wikidata Q126065 P580"
+      "sourceRef": "Wikidata Q126065 P580",
+      "famePercentile": 0.7227
     },
     {
       "id": "Q83085",
@@ -820,7 +924,8 @@
       "sub": "War",
       "value": 1979,
       "display": "1979",
-      "sourceRef": "Wikidata Q83085 P580"
+      "sourceRef": "Wikidata Q83085 P580",
+      "famePercentile": 0.6975
     },
     {
       "id": "Q82664",
@@ -828,7 +933,8 @@
       "sub": "War",
       "value": 1980,
       "display": "1980",
-      "sourceRef": "Wikidata Q82664 P580"
+      "sourceRef": "Wikidata Q82664 P580",
+      "famePercentile": 0.6387
     },
     {
       "id": "Q48249",
@@ -836,7 +942,8 @@
       "sub": "War",
       "value": 1982,
       "display": "1982",
-      "sourceRef": "Wikidata Q48249 P580"
+      "sourceRef": "Wikidata Q48249 P580",
+      "famePercentile": 0.6092
     },
     {
       "id": "Q2822795",
@@ -844,7 +951,8 @@
       "sub": "Treaty",
       "value": 1985,
       "display": "1985",
-      "sourceRef": "Wikidata Q2822795 P585"
+      "sourceRef": "Wikidata Q2822795 P585",
+      "famePercentile": 0.3908
     },
     {
       "id": "Q486",
@@ -852,7 +960,8 @@
       "sub": "Disaster",
       "value": 1986,
       "display": "1986",
-      "sourceRef": "Wikidata Q486 P585"
+      "sourceRef": "Wikidata Q486 P585",
+      "famePercentile": 0.8655
     },
     {
       "id": "Q466087",
@@ -860,7 +969,8 @@
       "sub": "Treaty",
       "value": 1989,
       "display": "1989",
-      "sourceRef": "Wikidata Q466087 P585"
+      "sourceRef": "Wikidata Q466087 P585",
+      "famePercentile": 0.5714
     },
     {
       "id": "Q37643",
@@ -868,7 +978,8 @@
       "sub": "War",
       "value": 1990,
       "display": "1990",
-      "sourceRef": "Wikidata Q37643 P580"
+      "sourceRef": "Wikidata Q37643 P580",
+      "famePercentile": 0.7983
     },
     {
       "id": "Q11146",
@@ -876,7 +987,8 @@
       "sub": "Treaty",
       "value": 1992,
       "display": "1992",
-      "sourceRef": "Wikidata Q11146 P585"
+      "sourceRef": "Wikidata Q11146 P585",
+      "famePercentile": 0.3908
     },
     {
       "id": "Q29269",
@@ -884,7 +996,8 @@
       "sub": "War",
       "value": 1994,
       "display": "1994",
-      "sourceRef": "Wikidata Q29269 P580"
+      "sourceRef": "Wikidata Q29269 P580",
+      "famePercentile": 0.2815
     },
     {
       "id": "Q165585",
@@ -892,7 +1005,8 @@
       "sub": "Spaceflight",
       "value": 1997,
       "display": "1997",
-      "sourceRef": "Wikidata Q165585 P619"
+      "sourceRef": "Wikidata Q165585 P619",
+      "famePercentile": 0.3655
     },
     {
       "id": "Q47359",
@@ -900,7 +1014,8 @@
       "sub": "Historical Event",
       "value": 1997,
       "display": "1997",
-      "sourceRef": "Wikidata Q47359 P585"
+      "sourceRef": "Wikidata Q47359 P585",
+      "famePercentile": 0.6092
     },
     {
       "id": "Q545449",
@@ -908,7 +1023,8 @@
       "sub": "War",
       "value": 2003,
       "display": "2003",
-      "sourceRef": "Wikidata Q545449 P580"
+      "sourceRef": "Wikidata Q545449 P580",
+      "famePercentile": 0.7689
     },
     {
       "id": "Q16422",
@@ -916,7 +1032,8 @@
       "sub": "Historical Event",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q16422 P580"
+      "sourceRef": "Wikidata Q16422 P580",
+      "famePercentile": 0.1134
     },
     {
       "id": "Q52843",
@@ -924,7 +1041,8 @@
       "sub": "Treaty",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q52843 P585"
+      "sourceRef": "Wikidata Q52843 P585",
+      "famePercentile": 0.2521
     },
     {
       "id": "Q620735",
@@ -932,7 +1050,8 @@
       "sub": "War",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q620735 P580"
+      "sourceRef": "Wikidata Q620735 P580",
+      "famePercentile": 0.4202
     },
     {
       "id": "Q33761",
@@ -940,7 +1059,8 @@
       "sub": "Revolution",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q33761 P580"
+      "sourceRef": "Wikidata Q33761 P580",
+      "famePercentile": 0.7857
     },
     {
       "id": "Q81545",
@@ -948,7 +1068,8 @@
       "sub": "Civil War",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q81545 P580"
+      "sourceRef": "Wikidata Q81545 P580",
+      "famePercentile": 0.4916
     },
     {
       "id": "Q178810",
@@ -956,7 +1077,8 @@
       "sub": "Civil War",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q178810 P580"
+      "sourceRef": "Wikidata Q178810 P580",
+      "famePercentile": 0.8235
     },
     {
       "id": "Q15224558",
@@ -964,7 +1086,8 @@
       "sub": "Coup",
       "value": 2013,
       "display": "2013",
-      "sourceRef": "Wikidata Q15224558 P580"
+      "sourceRef": "Wikidata Q15224558 P580",
+      "famePercentile": 0.1639
     },
     {
       "id": "Q15920546",
@@ -972,7 +1095,8 @@
       "sub": "Military Operation",
       "value": 2014,
       "display": "2014",
-      "sourceRef": "Wikidata Q15920546 P580"
+      "sourceRef": "Wikidata Q15920546 P580",
+      "famePercentile": 0.0462
     },
     {
       "id": "Q15860072",
@@ -980,7 +1104,8 @@
       "sub": "War",
       "value": 2014,
       "display": "2014",
-      "sourceRef": "Wikidata Q15860072 P580"
+      "sourceRef": "Wikidata Q15860072 P580",
+      "famePercentile": 0.8487
     },
     {
       "id": "Q21707860",
@@ -988,7 +1113,8 @@
       "sub": "Treaty",
       "value": 2015,
       "display": "2015",
-      "sourceRef": "Wikidata Q21707860 P585"
+      "sourceRef": "Wikidata Q21707860 P585",
+      "famePercentile": 0.5252
     },
     {
       "id": "Q81068910",
@@ -996,7 +1122,8 @@
       "sub": "Pandemic",
       "value": 2019,
       "display": "2019",
-      "sourceRef": "Wikidata Q81068910 P580"
+      "sourceRef": "Wikidata Q81068910 P580",
+      "famePercentile": 0.9832
     }
   ]
 }

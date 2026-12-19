@@ -103,6 +103,13 @@
       "sha256": "a28e7e8b70004ce8edbd49746bb0f2662288ddf96c8008aa6fbf135fe2d4e3e4",
       "rawFile": "data/raw/qlever-landmark-types-4.json",
       "querySha256": "859c111f47a9d5911058e4009d8e180d1bbd6748f974fac2b1d32d72f1891bf9"
+    },
+    {
+      "name": "Wikidata API wbgetentities: sitelinks for famePercentile (landmarks-built, 120 items, 3 requests)",
+      "url": "https://www.wikidata.org/w/api.php",
+      "retrievedAt": "2026-12-19T20:51:18Z",
+      "sha256": "6a370cd92386c4c08ff79c21f54362774f309d6be639b5e1a66c2795c6789c66",
+      "bytes": 974788
     }
   ],
   "generatedAt": "2026-12-15T19:05:14Z",
@@ -115,7 +122,8 @@
       "sub": "Egypt",
       "value": -2560,
       "display": "2560 BCE",
-      "sourceRef": "Wikidata Q37200 P571"
+      "sourceRef": "Wikidata Q37200 P571",
+      "famePercentile": 0.9244
     },
     {
       "id": "Q522862",
@@ -123,7 +131,8 @@
       "sub": "Egypt",
       "value": -1900,
       "display": "1900 BCE",
-      "sourceRef": "Wikidata Q522862 P571"
+      "sourceRef": "Wikidata Q522862 P571",
+      "famePercentile": 0.1639
     },
     {
       "id": "Q134140",
@@ -131,7 +140,8 @@
       "sub": "Egypt",
       "value": -1274,
       "display": "1274 BCE",
-      "sourceRef": "Wikidata Q134140 P571"
+      "sourceRef": "Wikidata Q134140 P571",
+      "famePercentile": 0.7857
     },
     {
       "id": "Q43018",
@@ -139,7 +149,8 @@
       "sub": "Turkey",
       "value": -323,
       "display": "323 BCE",
-      "sourceRef": "Wikidata Q43018 P571"
+      "sourceRef": "Wikidata Q43018 P571",
+      "famePercentile": 0.7857
     },
     {
       "id": "Q41553",
@@ -147,7 +158,8 @@
       "sub": "Greece",
       "value": -284,
       "display": "284 BCE",
-      "sourceRef": "Wikidata Q41553 P571"
+      "sourceRef": "Wikidata Q41553 P571",
+      "famePercentile": 0.7857
     },
     {
       "id": "Q47672",
@@ -155,7 +167,8 @@
       "sub": "China",
       "value": -248,
       "display": "248 BCE",
-      "sourceRef": "Wikidata Q47672 P571"
+      "sourceRef": "Wikidata Q47672 P571",
+      "famePercentile": 0.7605
     },
     {
       "id": "Q48584",
@@ -163,7 +176,8 @@
       "sub": "Egypt",
       "value": -196,
       "display": "196 BCE",
-      "sourceRef": "Wikidata Q48584 P571"
+      "sourceRef": "Wikidata Q48584 P571",
+      "famePercentile": 0.8613
     },
     {
       "id": "Q134821",
@@ -171,7 +185,8 @@
       "sub": "Palestine",
       "value": -19,
       "display": "19 BCE",
-      "sourceRef": "Wikidata Q134821 P571"
+      "sourceRef": "Wikidata Q134821 P571",
+      "famePercentile": 0.6092
     },
     {
       "id": "Q10285",
@@ -179,7 +194,8 @@
       "sub": "Italy",
       "value": 81,
       "display": "81",
-      "sourceRef": "Wikidata Q10285 P1619"
+      "sourceRef": "Wikidata Q10285 P1619",
+      "famePercentile": 0.958
     },
     {
       "id": "Q194504",
@@ -187,7 +203,8 @@
       "sub": "Palestine",
       "value": 327,
       "display": "327",
-      "sourceRef": "Wikidata Q194504 P571"
+      "sourceRef": "Wikidata Q194504 P571",
+      "famePercentile": 0.0336
     },
     {
       "id": "Q187702",
@@ -195,7 +212,8 @@
       "sub": "Israel / Palestine",
       "value": 335,
       "display": "335",
-      "sourceRef": "Wikidata Q187702 P571"
+      "sourceRef": "Wikidata Q187702 P571",
+      "famePercentile": 0.4412
     },
     {
       "id": "Q191763",
@@ -203,7 +221,8 @@
       "sub": "Japan",
       "value": 593,
       "display": "593",
-      "sourceRef": "Wikidata Q191763 P571"
+      "sourceRef": "Wikidata Q191763 P571",
+      "famePercentile": 0.2899
     },
     {
       "id": "Q486080",
@@ -211,7 +230,8 @@
       "sub": "Saudi Arabia",
       "value": 622,
       "display": "622",
-      "sourceRef": "Wikidata Q486080 P571"
+      "sourceRef": "Wikidata Q486080 P571",
+      "famePercentile": 0.6555
     },
     {
       "id": "Q71229",
@@ -219,7 +239,8 @@
       "sub": "China",
       "value": 637,
       "display": "637",
-      "sourceRef": "Wikidata Q71229 P571"
+      "sourceRef": "Wikidata Q71229 P571",
+      "famePercentile": 0.6891
     },
     {
       "id": "Q172077",
@@ -227,7 +248,8 @@
       "sub": "Palestine",
       "value": 691,
       "display": "691",
-      "sourceRef": "Wikidata Q172077 P571"
+      "sourceRef": "Wikidata Q172077 P571",
+      "famePercentile": 0.6891
     },
     {
       "id": "Q183562",
@@ -235,7 +257,8 @@
       "sub": "Syria",
       "value": 706,
       "display": "706",
-      "sourceRef": "Wikidata Q183562 P571"
+      "sourceRef": "Wikidata Q183562 P571",
+      "famePercentile": 0.4916
     },
     {
       "id": "Q12192963",
@@ -243,7 +266,8 @@
       "sub": "Palestine",
       "value": 710,
       "display": "710",
-      "sourceRef": "Wikidata Q12192963 P571"
+      "sourceRef": "Wikidata Q12192963 P571",
+      "famePercentile": 0.8613
     },
     {
       "id": "Q221716",
@@ -251,7 +275,8 @@
       "sub": "Japan",
       "value": 778,
       "display": "778",
-      "sourceRef": "Wikidata Q221716 P571"
+      "sourceRef": "Wikidata Q221716 P571",
+      "famePercentile": 0.4916
     },
     {
       "id": "Q33200",
@@ -259,7 +284,8 @@
       "sub": "Spain",
       "value": 786,
       "display": "786",
-      "sourceRef": "Wikidata Q33200 P571"
+      "sourceRef": "Wikidata Q33200 P571",
+      "famePercentile": 0.0336
     },
     {
       "id": "Q172988",
@@ -267,7 +293,8 @@
       "sub": "Italy",
       "value": 828,
       "display": "828",
-      "sourceRef": "Wikidata Q172988 P571"
+      "sourceRef": "Wikidata Q172988 P571",
+      "famePercentile": 0.1303
     },
     {
       "id": "Q47721",
@@ -275,7 +302,8 @@
       "sub": "Indonesia",
       "value": 850,
       "display": "850",
-      "sourceRef": "Wikidata Q47721 P571"
+      "sourceRef": "Wikidata Q47721 P571",
+      "famePercentile": 0.3908
     },
     {
       "id": "Q1143049",
@@ -283,7 +311,8 @@
       "sub": "France",
       "value": 990,
       "display": "990",
-      "sourceRef": "Wikidata Q1143049 P571"
+      "sourceRef": "Wikidata Q1143049 P571",
+      "famePercentile": 0.8403
     },
     {
       "id": "Q177549",
@@ -291,7 +320,8 @@
       "sub": "Syria",
       "value": 1031,
       "display": "1031",
-      "sourceRef": "Wikidata Q177549 P571"
+      "sourceRef": "Wikidata Q177549 P571",
+      "famePercentile": 0.4916
     },
     {
       "id": "Q242711",
@@ -299,7 +329,8 @@
       "sub": "Ukraine",
       "value": 1051,
       "display": "1051",
-      "sourceRef": "Wikidata Q242711 P571"
+      "sourceRef": "Wikidata Q242711 P571",
+      "famePercentile": 0.2017
     },
     {
       "id": "Q62378",
@@ -307,7 +338,8 @@
       "sub": "United Kingdom",
       "value": 1066,
       "display": "1066",
-      "sourceRef": "Wikidata Q62378 P571"
+      "sourceRef": "Wikidata Q62378 P571",
+      "famePercentile": 0.7059
     },
     {
       "id": "Q42646",
@@ -315,7 +347,8 @@
       "sub": "United Kingdom",
       "value": 1070,
       "display": "1070",
-      "sourceRef": "Wikidata Q42646 P571"
+      "sourceRef": "Wikidata Q42646 P571",
+      "famePercentile": 0.6261
     },
     {
       "id": "Q180274",
@@ -323,7 +356,8 @@
       "sub": "France",
       "value": 1145,
       "display": "1145",
-      "sourceRef": "Wikidata Q180274 P571"
+      "sourceRef": "Wikidata Q180274 P571",
+      "famePercentile": 0.3403
     },
     {
       "id": "Q2981",
@@ -331,7 +365,8 @@
       "sub": "France",
       "value": 1163,
       "display": "1163",
-      "sourceRef": "Wikidata Q2981 P571"
+      "sourceRef": "Wikidata Q2981 P571",
+      "famePercentile": 0.9118
     },
     {
       "id": "Q39054",
@@ -339,7 +374,8 @@
       "sub": "Italy",
       "value": 1173,
       "display": "1173",
-      "sourceRef": "Wikidata Q39054 P571"
+      "sourceRef": "Wikidata Q39054 P571",
+      "famePercentile": 0.8992
     },
     {
       "id": "Q192981",
@@ -347,7 +383,8 @@
       "sub": "Afghanistan",
       "value": 1194,
       "display": "1194",
-      "sourceRef": "Wikidata Q192981 P571"
+      "sourceRef": "Wikidata Q192981 P571",
+      "famePercentile": 0.4118
     },
     {
       "id": "Q47476",
@@ -355,7 +392,8 @@
       "sub": "Spain",
       "value": 1239,
       "display": "1239",
-      "sourceRef": "Wikidata Q47476 P571"
+      "sourceRef": "Wikidata Q47476 P571",
+      "famePercentile": 0.8151
     },
     {
       "id": "Q4176",
@@ -363,7 +401,8 @@
       "sub": "Germany",
       "value": 1248,
       "display": "1248",
-      "sourceRef": "Wikidata Q4176 P571"
+      "sourceRef": "Wikidata Q4176 P571",
+      "famePercentile": 0.6555
     },
     {
       "id": "Q191739",
@@ -371,7 +410,8 @@
       "sub": "Italy",
       "value": 1296,
       "display": "1296",
-      "sourceRef": "Wikidata Q191739 P571"
+      "sourceRef": "Wikidata Q191739 P571",
+      "famePercentile": 0.2899
     },
     {
       "id": "Q62408",
@@ -379,7 +419,8 @@
       "sub": "United Kingdom",
       "value": 1342,
       "display": "1342",
-      "sourceRef": "Wikidata Q62408 P1619"
+      "sourceRef": "Wikidata Q62408 P1619",
+      "famePercentile": 0.6555
     },
     {
       "id": "Q188754",
@@ -387,7 +428,8 @@
       "sub": "Japan",
       "value": 1347,
       "display": "1347",
-      "sourceRef": "Wikidata Q188754 P571"
+      "sourceRef": "Wikidata Q188754 P571",
+      "famePercentile": 0.5378
     },
     {
       "id": "Q18068",
@@ -395,7 +437,8 @@
       "sub": "Italy",
       "value": 1386,
       "display": "1386",
-      "sourceRef": "Wikidata Q18068 P571"
+      "sourceRef": "Wikidata Q18068 P571",
+      "famePercentile": 0.4916
     },
     {
       "id": "Q42049",
@@ -403,7 +446,8 @@
       "sub": "United Kingdom",
       "value": 1390,
       "display": "1390",
-      "sourceRef": "Wikidata Q42049 P571"
+      "sourceRef": "Wikidata Q42049 P571",
+      "famePercentile": 0.0336
     },
     {
       "id": "Q80290",
@@ -411,7 +455,8 @@
       "sub": "China",
       "value": 1420,
       "display": "1420",
-      "sourceRef": "Wikidata Q80290 P571"
+      "sourceRef": "Wikidata Q80290 P571",
+      "famePercentile": 0.8739
     },
     {
       "id": "Q170495",
@@ -419,7 +464,8 @@
       "sub": "Turkey",
       "value": 1460,
       "display": "1460",
-      "sourceRef": "Wikidata Q170495 P571"
+      "sourceRef": "Wikidata Q170495 P571",
+      "famePercentile": 0.5378
     },
     {
       "id": "Q2943",
@@ -427,7 +473,8 @@
       "sub": "Vatican City",
       "value": 1473,
       "display": "1473",
-      "sourceRef": "Wikidata Q2943 P571"
+      "sourceRef": "Wikidata Q2943 P571",
+      "famePercentile": 0.7437
     },
     {
       "id": "Q12512",
@@ -435,7 +482,8 @@
       "sub": "Vatican City",
       "value": 1506,
       "display": "1506",
-      "sourceRef": "Wikidata Q12512 P571"
+      "sourceRef": "Wikidata Q12512 P571",
+      "famePercentile": 0.9328
     },
     {
       "id": "Q178643",
@@ -443,7 +491,8 @@
       "sub": "Turkey",
       "value": 1550,
       "display": "1550",
-      "sourceRef": "Wikidata Q178643 P571"
+      "sourceRef": "Wikidata Q178643 P571",
+      "famePercentile": 0.2353
     },
     {
       "id": "Q129846",
@@ -451,7 +500,8 @@
       "sub": "Russia",
       "value": 1555,
       "display": "1555",
-      "sourceRef": "Wikidata Q129846 P571"
+      "sourceRef": "Wikidata Q129846 P571",
+      "famePercentile": 0.5378
     },
     {
       "id": "Q189648",
@@ -459,7 +509,8 @@
       "sub": "India",
       "value": 1560,
       "display": "1560",
-      "sourceRef": "Wikidata Q189648 P571"
+      "sourceRef": "Wikidata Q189648 P571",
+      "famePercentile": 0.2563
     },
     {
       "id": "Q28471",
@@ -467,7 +518,8 @@
       "sub": "Spain",
       "value": 1563,
       "display": "1563",
-      "sourceRef": "Wikidata Q28471 P571"
+      "sourceRef": "Wikidata Q28471 P571",
+      "famePercentile": 0.5882
     },
     {
       "id": "Q171857",
@@ -475,7 +527,8 @@
       "sub": "India",
       "value": 1565,
       "display": "1565",
-      "sourceRef": "Wikidata Q171857 P571"
+      "sourceRef": "Wikidata Q171857 P571",
+      "famePercentile": 0.4916
     },
     {
       "id": "Q51252",
@@ -483,7 +536,8 @@
       "sub": "Italy",
       "value": 1581,
       "display": "1581",
-      "sourceRef": "Wikidata Q51252 P1619"
+      "sourceRef": "Wikidata Q51252 P1619",
+      "famePercentile": 0.3655
     },
     {
       "id": "Q180422",
@@ -491,7 +545,8 @@
       "sub": "India",
       "value": 1589,
       "display": "1589",
-      "sourceRef": "Wikidata Q180422 P571"
+      "sourceRef": "Wikidata Q180422 P571",
+      "famePercentile": 0.6891
     },
     {
       "id": "Q80541",
@@ -499,7 +554,8 @@
       "sub": "Turkey",
       "value": 1616,
       "display": "1616",
-      "sourceRef": "Wikidata Q80541 P1619"
+      "sourceRef": "Wikidata Q80541 P1619",
+      "famePercentile": 0.7227
     },
     {
       "id": "Q131330",
@@ -507,7 +563,8 @@
       "sub": "Austria",
       "value": 1638,
       "display": "1638",
-      "sourceRef": "Wikidata Q131330 P571"
+      "sourceRef": "Wikidata Q131330 P571",
+      "famePercentile": 0.1471
     },
     {
       "id": "Q45957",
@@ -515,7 +572,8 @@
       "sub": "India",
       "value": 1648,
       "display": "1648",
-      "sourceRef": "Wikidata Q45957 P1619"
+      "sourceRef": "Wikidata Q45957 P1619",
+      "famePercentile": 0.4118
     },
     {
       "id": "Q9141",
@@ -523,7 +581,8 @@
       "sub": "India",
       "value": 1653,
       "display": "1653",
-      "sourceRef": "Wikidata Q9141 P1619"
+      "sourceRef": "Wikidata Q9141 P1619",
+      "famePercentile": 0.9916
     },
     {
       "id": "Q2946",
@@ -531,7 +590,8 @@
       "sub": "France",
       "value": 1661,
       "display": "1661",
-      "sourceRef": "Wikidata Q2946 P571"
+      "sourceRef": "Wikidata Q2946 P571",
+      "famePercentile": 0.8824
     },
     {
       "id": "Q330872",
@@ -539,7 +599,8 @@
       "sub": "Pakistan",
       "value": 1671,
       "display": "1671",
-      "sourceRef": "Wikidata Q330872 P571"
+      "sourceRef": "Wikidata Q330872 P571",
+      "famePercentile": 0.2017
     },
     {
       "id": "Q173882",
@@ -547,7 +608,8 @@
       "sub": "United Kingdom",
       "value": 1675,
       "display": "1675",
-      "sourceRef": "Wikidata Q173882 P571"
+      "sourceRef": "Wikidata Q173882 P571",
+      "famePercentile": 0.3655
     },
     {
       "id": "Q169101",
@@ -555,7 +617,8 @@
       "sub": "United Kingdom",
       "value": 1684,
       "display": "1684",
-      "sourceRef": "Wikidata Q169101 P571"
+      "sourceRef": "Wikidata Q169101 P571",
+      "famePercentile": 0.1303
     },
     {
       "id": "Q42182",
@@ -563,7 +626,8 @@
       "sub": "United Kingdom",
       "value": 1703,
       "display": "1703",
-      "sourceRef": "Wikidata Q42182 P571"
+      "sourceRef": "Wikidata Q42182 P571",
+      "famePercentile": 0.8067
     },
     {
       "id": "Q211818",
@@ -571,7 +635,8 @@
       "sub": "Austria",
       "value": 1714,
       "display": "1714",
-      "sourceRef": "Wikidata Q211818 P571"
+      "sourceRef": "Wikidata Q211818 P571",
+      "famePercentile": 0.0336
     },
     {
       "id": "Q188190",
@@ -579,7 +644,8 @@
       "sub": "France",
       "value": 1722,
       "display": "1722",
-      "sourceRef": "Wikidata Q188190 P1619"
+      "sourceRef": "Wikidata Q188190 P1619",
+      "famePercentile": 0.1471
     },
     {
       "id": "Q191583",
@@ -587,7 +653,8 @@
       "sub": "Sweden",
       "value": 1739,
       "display": "1739",
-      "sourceRef": "Wikidata Q191583 P571"
+      "sourceRef": "Wikidata Q191583 P571",
+      "famePercentile": 0.0714
     },
     {
       "id": "Q185382",
@@ -595,7 +662,8 @@
       "sub": "Italy",
       "value": 1762,
       "display": "1762",
-      "sourceRef": "Wikidata Q185382 P1619"
+      "sourceRef": "Wikidata Q185382 P1619",
+      "famePercentile": 0.2017
     },
     {
       "id": "Q182147",
@@ -603,7 +671,8 @@
       "sub": "Russia",
       "value": 1762,
       "display": "1762",
-      "sourceRef": "Wikidata Q182147 P1619"
+      "sourceRef": "Wikidata Q182147 P1619",
+      "famePercentile": 0.4118
     },
     {
       "id": "Q5471",
@@ -611,7 +680,8 @@
       "sub": "Italy",
       "value": 1778,
       "display": "1778",
-      "sourceRef": "Wikidata Q5471 P1619"
+      "sourceRef": "Wikidata Q5471 P1619",
+      "famePercentile": 0.3655
     },
     {
       "id": "Q82425",
@@ -619,7 +689,8 @@
       "sub": "Germany",
       "value": 1791,
       "display": "1791",
-      "sourceRef": "Wikidata Q82425 P1619"
+      "sourceRef": "Wikidata Q82425 P1619",
+      "famePercentile": 0.6555
     },
     {
       "id": "Q54109",
@@ -627,7 +698,8 @@
       "sub": "United States",
       "value": 1793,
       "display": "1793",
-      "sourceRef": "Wikidata Q54109 P571"
+      "sourceRef": "Wikidata Q54109 P571",
+      "famePercentile": 0.4412
     },
     {
       "id": "Q35525",
@@ -635,7 +707,8 @@
       "sub": "United States",
       "value": 1800,
       "display": "1800",
-      "sourceRef": "Wikidata Q35525 P1619"
+      "sourceRef": "Wikidata Q35525 P1619",
+      "famePercentile": 0.9496
     },
     {
       "id": "Q64436",
@@ -643,7 +716,8 @@
       "sub": "France",
       "value": 1836,
       "display": "1836",
-      "sourceRef": "Wikidata Q64436 P1619"
+      "sourceRef": "Wikidata Q64436 P1619",
+      "famePercentile": 0.6555
     },
     {
       "id": "Q216344",
@@ -651,7 +725,8 @@
       "sub": "United States",
       "value": 1864,
       "display": "1864",
-      "sourceRef": "Wikidata Q216344 P1619"
+      "sourceRef": "Wikidata Q216344 P1619",
+      "famePercentile": 0.105
     },
     {
       "id": "Q4152",
@@ -659,7 +734,8 @@
       "sub": "Germany",
       "value": 1869,
       "display": "1869",
-      "sourceRef": "Wikidata Q4152 P571"
+      "sourceRef": "Wikidata Q4152 P571",
+      "famePercentile": 0.7605
     },
     {
       "id": "Q899",
@@ -667,7 +743,8 @@
       "sub": "Egypt",
       "value": 1869,
       "display": "1869",
-      "sourceRef": "Wikidata Q899 P1619"
+      "sourceRef": "Wikidata Q899 P1619",
+      "famePercentile": 0.9832
     },
     {
       "id": "Q187840",
@@ -675,7 +752,8 @@
       "sub": "France",
       "value": 1875,
       "display": "1875",
-      "sourceRef": "Wikidata Q187840 P1619"
+      "sourceRef": "Wikidata Q187840 P1619",
+      "famePercentile": 0.0714
     },
     {
       "id": "Q48435",
@@ -683,7 +761,8 @@
       "sub": "Spain",
       "value": 1882,
       "display": "1882",
-      "sourceRef": "Wikidata Q48435 P571"
+      "sourceRef": "Wikidata Q48435 P571",
+      "famePercentile": 0.8908
     },
     {
       "id": "Q178114",
@@ -691,7 +770,8 @@
       "sub": "United States",
       "value": 1885,
       "display": "1885",
-      "sourceRef": "Wikidata Q178114 P1619"
+      "sourceRef": "Wikidata Q178114 P1619",
+      "famePercentile": 0.2563
     },
     {
       "id": "Q9202",
@@ -699,7 +779,8 @@
       "sub": "United States",
       "value": 1886,
       "display": "1886",
-      "sourceRef": "Wikidata Q9202 P571"
+      "sourceRef": "Wikidata Q9202 P571",
+      "famePercentile": 0.9664
     },
     {
       "id": "Q243",
@@ -707,7 +788,8 @@
       "sub": "France",
       "value": 1889,
       "display": "1889",
-      "sourceRef": "Wikidata Q243 P1619"
+      "sourceRef": "Wikidata Q243 P1619",
+      "famePercentile": 1.0
     },
     {
       "id": "Q182873",
@@ -715,7 +797,8 @@
       "sub": "Greece",
       "value": 1893,
       "display": "1893",
-      "sourceRef": "Wikidata Q182873 P1619"
+      "sourceRef": "Wikidata Q182873 P1619",
+      "famePercentile": 0.0714
     },
     {
       "id": "Q151897",
@@ -723,7 +806,8 @@
       "sub": "Germany",
       "value": 1894,
       "display": "1894",
-      "sourceRef": "Wikidata Q151897 P1619"
+      "sourceRef": "Wikidata Q151897 P1619",
+      "famePercentile": 0.3908
     },
     {
       "id": "Q201219",
@@ -731,7 +815,8 @@
       "sub": "Egypt",
       "value": 1902,
       "display": "1902",
-      "sourceRef": "Wikidata Q201219 P1619"
+      "sourceRef": "Wikidata Q201219 P1619",
+      "famePercentile": 0.105
     },
     {
       "id": "Q214619",
@@ -739,7 +824,8 @@
       "sub": "Denmark",
       "value": 1913,
       "display": "1913",
-      "sourceRef": "Wikidata Q214619 P571"
+      "sourceRef": "Wikidata Q214619 P571",
+      "famePercentile": 0.6092
     },
     {
       "id": "Q7350",
@@ -747,7 +833,8 @@
       "sub": "Panama",
       "value": 1914,
       "display": "1914",
-      "sourceRef": "Wikidata Q7350 P1619"
+      "sourceRef": "Wikidata Q7350 P1619",
+      "famePercentile": 0.9748
     },
     {
       "id": "Q231140",
@@ -755,7 +842,8 @@
       "sub": "Japan",
       "value": 1915,
       "display": "1915",
-      "sourceRef": "Wikidata Q231140 P1619"
+      "sourceRef": "Wikidata Q231140 P1619",
+      "famePercentile": 0.3193
     },
     {
       "id": "Q133566",
@@ -763,7 +851,8 @@
       "sub": "Italy",
       "value": 1926,
       "display": "1926",
-      "sourceRef": "Wikidata Q133566 P1619"
+      "sourceRef": "Wikidata Q133566 P1619",
+      "famePercentile": 0.5756
     },
     {
       "id": "Q191684",
@@ -771,7 +860,8 @@
       "sub": "United States",
       "value": 1928,
       "display": "1928",
-      "sourceRef": "Wikidata Q191684 P1619"
+      "sourceRef": "Wikidata Q191684 P1619",
+      "famePercentile": 0.105
     },
     {
       "id": "Q191414",
@@ -779,7 +869,8 @@
       "sub": "Russia",
       "value": 1930,
       "display": "1930",
-      "sourceRef": "Wikidata Q191414 P1619"
+      "sourceRef": "Wikidata Q191414 P1619",
+      "famePercentile": 0.0336
     },
     {
       "id": "Q79961",
@@ -787,7 +878,8 @@
       "sub": "Brazil",
       "value": 1931,
       "display": "1931",
-      "sourceRef": "Wikidata Q79961 P1619"
+      "sourceRef": "Wikidata Q79961 P1619",
+      "famePercentile": 0.7857
     },
     {
       "id": "Q11274",
@@ -795,7 +887,8 @@
       "sub": "United States",
       "value": 1931,
       "display": "1931",
-      "sourceRef": "Wikidata Q11274 P1619"
+      "sourceRef": "Wikidata Q11274 P1619",
+      "famePercentile": 0.4412
     },
     {
       "id": "Q9188",
@@ -803,7 +896,8 @@
       "sub": "United States",
       "value": 1931,
       "display": "1931",
-      "sourceRef": "Wikidata Q9188 P1619"
+      "sourceRef": "Wikidata Q9188 P1619",
+      "famePercentile": 0.9118
     },
     {
       "id": "Q159884",
@@ -811,7 +905,8 @@
       "sub": "Italy",
       "value": 1932,
       "display": "1932",
-      "sourceRef": "Wikidata Q159884 P1619"
+      "sourceRef": "Wikidata Q159884 P1619",
+      "famePercentile": 0.3403
     },
     {
       "id": "Q463179",
@@ -819,7 +914,8 @@
       "sub": "United States",
       "value": 1936,
       "display": "1936",
-      "sourceRef": "Wikidata Q463179 P571"
+      "sourceRef": "Wikidata Q463179 P571",
+      "famePercentile": 0.0042
     },
     {
       "id": "Q11208",
@@ -827,7 +923,8 @@
       "sub": "United States",
       "value": 1943,
       "display": "1943",
-      "sourceRef": "Wikidata Q11208 P1619"
+      "sourceRef": "Wikidata Q11208 P1619",
+      "famePercentile": 0.8487
     },
     {
       "id": "Q164027",
@@ -835,7 +932,8 @@
       "sub": "Spain",
       "value": 1947,
       "display": "1947",
-      "sourceRef": "Wikidata Q164027 P1619"
+      "sourceRef": "Wikidata Q164027 P1619",
+      "famePercentile": 0.5756
     },
     {
       "id": "Q477675",
@@ -843,7 +941,8 @@
       "sub": "Japan",
       "value": 1948,
       "display": "1948",
-      "sourceRef": "Wikidata Q477675 P1619"
+      "sourceRef": "Wikidata Q477675 P1619",
+      "famePercentile": 0.2017
     },
     {
       "id": "Q155174",
@@ -851,7 +950,8 @@
       "sub": "Brazil",
       "value": 1950,
       "display": "1950",
-      "sourceRef": "Wikidata Q155174 P1619"
+      "sourceRef": "Wikidata Q155174 P1619",
+      "famePercentile": 0.7227
     },
     {
       "id": "Q183536",
@@ -859,7 +959,8 @@
       "sub": "Japan",
       "value": 1958,
       "display": "1958",
-      "sourceRef": "Wikidata Q183536 P1619"
+      "sourceRef": "Wikidata Q183536 P1619",
+      "famePercentile": 0.2563
     },
     {
       "id": "Q71719",
@@ -867,7 +968,8 @@
       "sub": "United States",
       "value": 1960,
       "display": "1960",
-      "sourceRef": "Wikidata Q71719 P1619"
+      "sourceRef": "Wikidata Q71719 P1619",
+      "famePercentile": 0.4412
     },
     {
       "id": "Q42258",
@@ -875,7 +977,8 @@
       "sub": "Brazil",
       "value": 1966,
       "display": "1966",
-      "sourceRef": "Wikidata Q42258 P1619"
+      "sourceRef": "Wikidata Q42258 P1619",
+      "famePercentile": 0.2899
     },
     {
       "id": "Q193431",
@@ -883,7 +986,8 @@
       "sub": "France",
       "value": 1972,
       "display": "1972",
-      "sourceRef": "Wikidata Q193431 P1619"
+      "sourceRef": "Wikidata Q193431 P1619",
+      "famePercentile": 0.2563
     },
     {
       "id": "Q45178",
@@ -891,7 +995,8 @@
       "sub": "Australia",
       "value": 1973,
       "display": "1973",
-      "sourceRef": "Wikidata Q45178 P1619"
+      "sourceRef": "Wikidata Q45178 P1619",
+      "famePercentile": 0.8319
     },
     {
       "id": "Q29294",
@@ -899,7 +1004,8 @@
       "sub": "United States",
       "value": 1973,
       "display": "1973",
-      "sourceRef": "Wikidata Q29294 P1619"
+      "sourceRef": "Wikidata Q29294 P1619",
+      "famePercentile": 0.8235
     },
     {
       "id": "Q134883",
@@ -907,7 +1013,8 @@
       "sub": "Canada",
       "value": 1976,
       "display": "1976",
-      "sourceRef": "Wikidata Q134883 P1619"
+      "sourceRef": "Wikidata Q134883 P1619",
+      "famePercentile": 0.5588
     },
     {
       "id": "Q179191",
@@ -915,7 +1022,8 @@
       "sub": "United States",
       "value": 1983,
       "display": "1983",
-      "sourceRef": "Wikidata Q179191 P1619"
+      "sourceRef": "Wikidata Q179191 P1619",
+      "famePercentile": 0.0714
     },
     {
       "id": "Q163521",
@@ -923,7 +1031,8 @@
       "sub": "South Africa",
       "value": 1989,
       "display": "1989",
-      "sourceRef": "Wikidata Q163521 P1619"
+      "sourceRef": "Wikidata Q163521 P1619",
+      "famePercentile": 0.0042
     },
     {
       "id": "Q10257",
@@ -931,7 +1040,8 @@
       "sub": "France / United Kingdom",
       "value": 1994,
       "display": "1994",
-      "sourceRef": "Wikidata Q10257 P1619"
+      "sourceRef": "Wikidata Q10257 P1619",
+      "famePercentile": 0.7227
     },
     {
       "id": "Q179199",
@@ -939,7 +1049,8 @@
       "sub": "Spain",
       "value": 1997,
       "display": "1997",
-      "sourceRef": "Wikidata Q179199 P1619"
+      "sourceRef": "Wikidata Q179199 P1619",
+      "famePercentile": 0.2017
     },
     {
       "id": "Q13205",
@@ -947,7 +1058,8 @@
       "sub": "France",
       "value": 1998,
       "display": "1998",
-      "sourceRef": "Wikidata Q13205 P1619"
+      "sourceRef": "Wikidata Q13205 P1619",
+      "famePercentile": 0.3193
     },
     {
       "id": "Q62939",
@@ -955,7 +1067,8 @@
       "sub": "United Arab Emirates",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q62939 P1619"
+      "sourceRef": "Wikidata Q62939 P1619",
+      "famePercentile": 0.4916
     },
     {
       "id": "Q160659",
@@ -963,7 +1076,8 @@
       "sub": "United Kingdom",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q160659 P1619"
+      "sourceRef": "Wikidata Q160659 P1619",
+      "famePercentile": 0.4916
     },
     {
       "id": "Q83063",
@@ -971,7 +1085,8 @@
       "sub": "Malaysia",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q83063 P1619"
+      "sourceRef": "Wikidata Q83063 P1619",
+      "famePercentile": 0.7437
     },
     {
       "id": "Q48159",
@@ -979,7 +1094,8 @@
       "sub": "United Kingdom",
       "value": 2002,
       "display": "2002",
-      "sourceRef": "Wikidata Q48159 P1619"
+      "sourceRef": "Wikidata Q48159 P1619",
+      "famePercentile": 0.2017
     },
     {
       "id": "Q127429",
@@ -987,7 +1103,8 @@
       "sub": "Germany",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q127429 P1619"
+      "sourceRef": "Wikidata Q127429 P1619",
+      "famePercentile": 0.5588
     },
     {
       "id": "Q83101",
@@ -995,7 +1112,8 @@
       "sub": "Taiwan",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q83101 P1619"
+      "sourceRef": "Wikidata Q83101 P1619",
+      "famePercentile": 0.6261
     },
     {
       "id": "Q128468",
@@ -1003,7 +1121,8 @@
       "sub": "United Kingdom",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q128468 P1619"
+      "sourceRef": "Wikidata Q128468 P1619",
+      "famePercentile": 0.4916
     },
     {
       "id": "Q133525",
@@ -1011,7 +1130,8 @@
       "sub": "China",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q133525 P1619"
+      "sourceRef": "Wikidata Q133525 P1619",
+      "famePercentile": 0.105
     },
     {
       "id": "Q1030463",
@@ -1019,7 +1139,8 @@
       "sub": "Japan",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q1030463 P1619"
+      "sourceRef": "Wikidata Q1030463 P1619",
+      "famePercentile": 0.5966
     },
     {
       "id": "Q12495",
@@ -1027,7 +1148,8 @@
       "sub": "United Arab Emirates",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q12495 P1619"
+      "sourceRef": "Wikidata Q12495 P1619",
+      "famePercentile": 0.9412
     },
     {
       "id": "Q57965",
@@ -1035,7 +1157,8 @@
       "sub": "Japan",
       "value": 2012,
       "display": "2012",
-      "sourceRef": "Wikidata Q57965 P1619"
+      "sourceRef": "Wikidata Q57965 P1619",
+      "famePercentile": 0.2899
     },
     {
       "id": "Q16318627",
@@ -1043,7 +1166,8 @@
       "sub": "Japan",
       "value": 2014,
       "display": "2014",
-      "sourceRef": "Wikidata Q16318627 P1619"
+      "sourceRef": "Wikidata Q16318627 P1619",
+      "famePercentile": 0.1639
     },
     {
       "id": "Q11245",
@@ -1051,7 +1175,8 @@
       "sub": "United States",
       "value": 2014,
       "display": "2014",
-      "sourceRef": "Wikidata Q11245 P1619"
+      "sourceRef": "Wikidata Q11245 P1619",
+      "famePercentile": 0.3655
     },
     {
       "id": "Q193002",
@@ -1059,7 +1184,8 @@
       "sub": "Switzerland",
       "value": 2016,
       "display": "2016",
-      "sourceRef": "Wikidata Q193002 P1619"
+      "sourceRef": "Wikidata Q193002 P1619",
+      "famePercentile": 0.2017
     },
     {
       "id": "Q7604504",
@@ -1067,7 +1193,8 @@
       "sub": "India",
       "value": 2018,
       "display": "2018",
-      "sourceRef": "Wikidata Q7604504 P571"
+      "sourceRef": "Wikidata Q7604504 P571",
+      "famePercentile": 0.3193
     }
   ]
 }

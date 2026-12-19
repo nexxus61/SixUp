@@ -43,7 +43,8 @@
       "sub": "Southern Europe",
       "value": 316,
       "display": "316 km²",
-      "sourceRef": "REST Countries v3.1 cca3=MLT"
+      "sourceRef": "REST Countries v3.1 cca3=MLT",
+      "famePercentile": 0.5
     },
     {
       "id": "AND",
@@ -51,7 +52,8 @@
       "sub": "Southern Europe",
       "value": 468,
       "display": "468 km²",
-      "sourceRef": "REST Countries v3.1 cca3=AND"
+      "sourceRef": "REST Countries v3.1 cca3=AND",
+      "famePercentile": 0.5
     },
     {
       "id": "SGP",
@@ -59,7 +61,8 @@
       "sub": "Southeast Asia",
       "value": 710,
       "display": "710 km²",
-      "sourceRef": "REST Countries v3.1 cca3=SGP"
+      "sourceRef": "REST Countries v3.1 cca3=SGP",
+      "famePercentile": 0.5
     },
     {
       "id": "LUX",
@@ -67,7 +70,8 @@
       "sub": "Western Europe",
       "value": 2586,
       "display": "2,586 km²",
-      "sourceRef": "REST Countries v3.1 cca3=LUX"
+      "sourceRef": "REST Countries v3.1 cca3=LUX",
+      "famePercentile": 0.5
     },
     {
       "id": "CYP",
@@ -75,7 +79,8 @@
       "sub": "Southern Europe",
       "value": 9251,
       "display": "9,251 km²",
-      "sourceRef": "REST Countries v3.1 cca3=CYP"
+      "sourceRef": "REST Countries v3.1 cca3=CYP",
+      "famePercentile": 0.5
     },
     {
       "id": "LBN",
@@ -83,7 +88,8 @@
       "sub": "West Asia",
       "value": 10452,
       "display": "10,452 km²",
-      "sourceRef": "REST Countries v3.1 cca3=LBN"
+      "sourceRef": "REST Countries v3.1 cca3=LBN",
+      "famePercentile": 0.5
     },
     {
       "id": "MNE",
@@ -91,7 +97,8 @@
       "sub": "Southeast Europe",
       "value": 13812,
       "display": "13,812 km²",
-      "sourceRef": "REST Countries v3.1 cca3=MNE"
+      "sourceRef": "REST Countries v3.1 cca3=MNE",
+      "famePercentile": 0.5
     },
     {
       "id": "KWT",
@@ -99,7 +106,8 @@
       "sub": "West Asia",
       "value": 17818,
       "display": "17,818 km²",
-      "sourceRef": "REST Countries v3.1 cca3=KWT"
+      "sourceRef": "REST Countries v3.1 cca3=KWT",
+      "famePercentile": 0.5
     },
     {
       "id": "SVN",
@@ -107,7 +115,8 @@
       "sub": "Central Europe",
       "value": 20273,
       "display": "20,273 km²",
-      "sourceRef": "REST Countries v3.1 cca3=SVN"
+      "sourceRef": "REST Countries v3.1 cca3=SVN",
+      "famePercentile": 0.5
     },
     {
       "id": "ISR",
@@ -115,7 +124,8 @@
       "sub": "West Asia",
       "value": 21937,
       "display": "21,937 km²",
-      "sourceRef": "REST Countries v3.1 cca3=ISR"
+      "sourceRef": "REST Countries v3.1 cca3=ISR",
+      "famePercentile": 0.5
     },
     {
       "id": "MKD",
@@ -123,7 +133,8 @@
       "sub": "Southeast Europe",
       "value": 25713,
       "display": "25,713 km²",
-      "sourceRef": "REST Countries v3.1 cca3=MKD"
+      "sourceRef": "REST Countries v3.1 cca3=MKD",
+      "famePercentile": 0.5
     },
     {
       "id": "RWA",
@@ -131,7 +142,8 @@
       "sub": "East Africa",
       "value": 26338,
       "display": "26,338 km²",
-      "sourceRef": "REST Countries v3.1 cca3=RWA"
+      "sourceRef": "REST Countries v3.1 cca3=RWA",
+      "famePercentile": 0.5
     },
     {
       "id": "BDI",
@@ -139,7 +151,8 @@
       "sub": "East Africa",
       "value": 27834,
       "display": "27,834 km²",
-      "sourceRef": "REST Countries v3.1 cca3=BDI"
+      "sourceRef": "REST Countries v3.1 cca3=BDI",
+      "famePercentile": 0.5
     },
     {
       "id": "ALB",
@@ -147,7 +160,8 @@
       "sub": "Southeast Europe",
       "value": 28748,
       "display": "28,748 km²",
-      "sourceRef": "REST Countries v3.1 cca3=ALB"
+      "sourceRef": "REST Countries v3.1 cca3=ALB",
+      "famePercentile": 0.5
     },
     {
       "id": "ARM",
@@ -155,7 +169,8 @@
       "sub": "West Asia",
       "value": 29743,
       "display": "29,743 km²",
-      "sourceRef": "REST Countries v3.1 cca3=ARM"
+      "sourceRef": "REST Countries v3.1 cca3=ARM",
+      "famePercentile": 0.5
     },
     {
       "id": "BEL",
@@ -163,7 +178,8 @@
       "sub": "Western Europe",
       "value": 30528,
       "display": "30,528 km²",
-      "sourceRef": "REST Countries v3.1 cca3=BEL"
+      "sourceRef": "REST Countries v3.1 cca3=BEL",
+      "famePercentile": 0.5
     },
     {
       "id": "MDA",
@@ -171,7 +187,8 @@
       "sub": "Eastern Europe",
       "value": 33847,
       "display": "33,847 km²",
-      "sourceRef": "REST Countries v3.1 cca3=MDA"
+      "sourceRef": "REST Countries v3.1 cca3=MDA",
+      "famePercentile": 0.5
     },
     {
       "id": "BTN",
@@ -179,7 +196,8 @@
       "sub": "South Asia",
       "value": 38394,
       "display": "38,394 km²",
-      "sourceRef": "REST Countries v3.1 cca3=BTN"
+      "sourceRef": "REST Countries v3.1 cca3=BTN",
+      "famePercentile": 0.5
     },
     {
       "id": "CHE",
@@ -187,7 +205,8 @@
       "sub": "Western Europe",
       "value": 41284,
       "display": "41,284 km²",
-      "sourceRef": "REST Countries v3.1 cca3=CHE"
+      "sourceRef": "REST Countries v3.1 cca3=CHE",
+      "famePercentile": 0.5
     },
     {
       "id": "DNK",
@@ -195,7 +214,8 @@
       "sub": "Northern Europe",
       "value": 43094,
       "display": "43,094 km²",
-      "sourceRef": "REST Countries v3.1 cca3=DNK"
+      "sourceRef": "REST Countries v3.1 cca3=DNK",
+      "famePercentile": 0.5
     },
     {
       "id": "EST",
@@ -203,7 +223,8 @@
       "sub": "Northern Europe",
       "value": 45227,
       "display": "45,227 km²",
-      "sourceRef": "REST Countries v3.1 cca3=EST"
+      "sourceRef": "REST Countries v3.1 cca3=EST",
+      "famePercentile": 0.5
     },
     {
       "id": "SVK",
@@ -211,7 +232,8 @@
       "sub": "Central Europe",
       "value": 49037,
       "display": "49,037 km²",
-      "sourceRef": "REST Countries v3.1 cca3=SVK"
+      "sourceRef": "REST Countries v3.1 cca3=SVK",
+      "famePercentile": 0.5
     },
     {
       "id": "CRI",
@@ -219,7 +241,8 @@
       "sub": "Central America",
       "value": 51100,
       "display": "51,100 km²",
-      "sourceRef": "REST Countries v3.1 cca3=CRI"
+      "sourceRef": "REST Countries v3.1 cca3=CRI",
+      "famePercentile": 0.5
     },
     {
       "id": "BIH",
@@ -227,7 +250,8 @@
       "sub": "Southeast Europe",
       "value": 51209,
       "display": "51,209 km²",
-      "sourceRef": "REST Countries v3.1 cca3=BIH"
+      "sourceRef": "REST Countries v3.1 cca3=BIH",
+      "famePercentile": 0.5
     },
     {
       "id": "HRV",
@@ -235,7 +259,8 @@
       "sub": "Southeast Europe",
       "value": 56594,
       "display": "56,594 km²",
-      "sourceRef": "REST Countries v3.1 cca3=HRV"
+      "sourceRef": "REST Countries v3.1 cca3=HRV",
+      "famePercentile": 0.5
     },
     {
       "id": "LVA",
@@ -243,7 +268,8 @@
       "sub": "Northern Europe",
       "value": 64559,
       "display": "64,559 km²",
-      "sourceRef": "REST Countries v3.1 cca3=LVA"
+      "sourceRef": "REST Countries v3.1 cca3=LVA",
+      "famePercentile": 0.5
     },
     {
       "id": "LTU",
@@ -251,7 +277,8 @@
       "sub": "Northern Europe",
       "value": 65300,
       "display": "65,300 km²",
-      "sourceRef": "REST Countries v3.1 cca3=LTU"
+      "sourceRef": "REST Countries v3.1 cca3=LTU",
+      "famePercentile": 0.5
     },
     {
       "id": "LKA",
@@ -259,7 +286,8 @@
       "sub": "South Asia",
       "value": 65610,
       "display": "65,610 km²",
-      "sourceRef": "REST Countries v3.1 cca3=LKA"
+      "sourceRef": "REST Countries v3.1 cca3=LKA",
+      "famePercentile": 0.5
     },
     {
       "id": "GEO",
@@ -267,7 +295,8 @@
       "sub": "West Asia",
       "value": 69700,
       "display": "69,700 km²",
-      "sourceRef": "REST Countries v3.1 cca3=GEO"
+      "sourceRef": "REST Countries v3.1 cca3=GEO",
+      "famePercentile": 0.5
     },
     {
       "id": "IRL",
@@ -275,7 +304,8 @@
       "sub": "Northern Europe",
       "value": 70273,
       "display": "70,273 km²",
-      "sourceRef": "REST Countries v3.1 cca3=IRL"
+      "sourceRef": "REST Countries v3.1 cca3=IRL",
+      "famePercentile": 0.5
     },
     {
       "id": "PAN",
@@ -283,7 +313,8 @@
       "sub": "Central America",
       "value": 75417,
       "display": "75,417 km²",
-      "sourceRef": "REST Countries v3.1 cca3=PAN"
+      "sourceRef": "REST Countries v3.1 cca3=PAN",
+      "famePercentile": 0.5
     },
     {
       "id": "SRB",
@@ -291,7 +322,8 @@
       "sub": "Southeast Europe",
       "value": 77589,
       "display": "77,589 km²",
-      "sourceRef": "REST Countries v3.1 cca3=SRB"
+      "sourceRef": "REST Countries v3.1 cca3=SRB",
+      "famePercentile": 0.5
     },
     {
       "id": "CZE",
@@ -299,7 +331,8 @@
       "sub": "Central Europe",
       "value": 78865,
       "display": "78,865 km²",
-      "sourceRef": "REST Countries v3.1 cca3=CZE"
+      "sourceRef": "REST Countries v3.1 cca3=CZE",
+      "famePercentile": 0.5
     },
     {
       "id": "ARE",
@@ -307,7 +340,8 @@
       "sub": "West Asia",
       "value": 83600,
       "display": "83,600 km²",
-      "sourceRef": "REST Countries v3.1 cca3=ARE"
+      "sourceRef": "REST Countries v3.1 cca3=ARE",
+      "famePercentile": 0.5
     },
     {
       "id": "AUT",
@@ -315,7 +349,8 @@
       "sub": "Central Europe",
       "value": 83871,
       "display": "83,871 km²",
-      "sourceRef": "REST Countries v3.1 cca3=AUT"
+      "sourceRef": "REST Countries v3.1 cca3=AUT",
+      "famePercentile": 0.5
     },
     {
       "id": "AZE",
@@ -323,7 +358,8 @@
       "sub": "West Asia",
       "value": 86600,
       "display": "86,600 km²",
-      "sourceRef": "REST Countries v3.1 cca3=AZE"
+      "sourceRef": "REST Countries v3.1 cca3=AZE",
+      "famePercentile": 0.5
     },
     {
       "id": "JOR",
@@ -331,7 +367,8 @@
       "sub": "West Asia",
       "value": 89342,
       "display": "89,342 km²",
-      "sourceRef": "REST Countries v3.1 cca3=JOR"
+      "sourceRef": "REST Countries v3.1 cca3=JOR",
+      "famePercentile": 0.5
     },
     {
       "id": "PRT",
@@ -339,7 +376,8 @@
       "sub": "Southern Europe",
       "value": 92090,
       "display": "92,090 km²",
-      "sourceRef": "REST Countries v3.1 cca3=PRT"
+      "sourceRef": "REST Countries v3.1 cca3=PRT",
+      "famePercentile": 0.5
     },
     {
       "id": "HUN",
@@ -347,7 +385,8 @@
       "sub": "Central Europe",
       "value": 93028,
       "display": "93,028 km²",
-      "sourceRef": "REST Countries v3.1 cca3=HUN"
+      "sourceRef": "REST Countries v3.1 cca3=HUN",
+      "famePercentile": 0.5
     },
     {
       "id": "KOR",
@@ -355,7 +394,8 @@
       "sub": "East Asia",
       "value": 100210,
       "display": "100,210 km²",
-      "sourceRef": "REST Countries v3.1 cca3=KOR"
+      "sourceRef": "REST Countries v3.1 cca3=KOR",
+      "famePercentile": 0.5
     },
     {
       "id": "ISL",
@@ -363,7 +403,8 @@
       "sub": "Northern Europe",
       "value": 103000,
       "display": "103,000 km²",
-      "sourceRef": "REST Countries v3.1 cca3=ISL"
+      "sourceRef": "REST Countries v3.1 cca3=ISL",
+      "famePercentile": 0.5
     },
     {
       "id": "CUB",
@@ -371,7 +412,8 @@
       "sub": "Caribbean",
       "value": 109884,
       "display": "109,884 km²",
-      "sourceRef": "REST Countries v3.1 cca3=CUB"
+      "sourceRef": "REST Countries v3.1 cca3=CUB",
+      "famePercentile": 0.5
     },
     {
       "id": "BGR",
@@ -379,7 +421,8 @@
       "sub": "Southeast Europe",
       "value": 110879,
       "display": "110,879 km²",
-      "sourceRef": "REST Countries v3.1 cca3=BGR"
+      "sourceRef": "REST Countries v3.1 cca3=BGR",
+      "famePercentile": 0.5
     },
     {
       "id": "BEN",
@@ -387,7 +430,8 @@
       "sub": "West Africa",
       "value": 112622,
       "display": "112,622 km²",
-      "sourceRef": "REST Countries v3.1 cca3=BEN"
+      "sourceRef": "REST Countries v3.1 cca3=BEN",
+      "famePercentile": 0.5
     },
     {
       "id": "ERI",
@@ -395,7 +439,8 @@
       "sub": "East Africa",
       "value": 117600,
       "display": "117,600 km²",
-      "sourceRef": "REST Countries v3.1 cca3=ERI"
+      "sourceRef": "REST Countries v3.1 cca3=ERI",
+      "famePercentile": 0.5
     },
     {
       "id": "PRK",
@@ -403,7 +448,8 @@
       "sub": "East Asia",
       "value": 120538,
       "display": "120,538 km²",
-      "sourceRef": "REST Countries v3.1 cca3=PRK"
+      "sourceRef": "REST Countries v3.1 cca3=PRK",
+      "famePercentile": 0.5
     },
     {
       "id": "GRC",
@@ -411,7 +457,8 @@
       "sub": "Southern Europe",
       "value": 131990,
       "display": "131,990 km²",
-      "sourceRef": "REST Countries v3.1 cca3=GRC"
+      "sourceRef": "REST Countries v3.1 cca3=GRC",
+      "famePercentile": 0.5
     },
     {
       "id": "TJK",
@@ -419,7 +466,8 @@
       "sub": "Central Asia",
       "value": 143100,
       "display": "143,100 km²",
-      "sourceRef": "REST Countries v3.1 cca3=TJK"
+      "sourceRef": "REST Countries v3.1 cca3=TJK",
+      "famePercentile": 0.5
     },
     {
       "id": "NPL",
@@ -427,7 +475,8 @@
       "sub": "South Asia",
       "value": 147181,
       "display": "147,181 km²",
-      "sourceRef": "REST Countries v3.1 cca3=NPL"
+      "sourceRef": "REST Countries v3.1 cca3=NPL",
+      "famePercentile": 0.5
     },
     {
       "id": "BGD",
@@ -435,7 +484,8 @@
       "sub": "South Asia",
       "value": 147570,
       "display": "147,570 km²",
-      "sourceRef": "REST Countries v3.1 cca3=BGD"
+      "sourceRef": "REST Countries v3.1 cca3=BGD",
+      "famePercentile": 0.5
     },
     {
       "id": "TUN",
@@ -443,7 +493,8 @@
       "sub": "North Africa",
       "value": 163610,
       "display": "163,610 km²",
-      "sourceRef": "REST Countries v3.1 cca3=TUN"
+      "sourceRef": "REST Countries v3.1 cca3=TUN",
+      "famePercentile": 0.5
     },
     {
       "id": "URY",
@@ -451,7 +502,8 @@
       "sub": "South America",
       "value": 181034,
       "display": "181,034 km²",
-      "sourceRef": "REST Countries v3.1 cca3=URY"
+      "sourceRef": "REST Countries v3.1 cca3=URY",
+      "famePercentile": 0.5
     },
     {
       "id": "KHM",
@@ -459,7 +511,8 @@
       "sub": "Southeast Asia",
       "value": 181035,
       "display": "181,035 km²",
-      "sourceRef": "REST Countries v3.1 cca3=KHM"
+      "sourceRef": "REST Countries v3.1 cca3=KHM",
+      "famePercentile": 0.5
     },
     {
       "id": "SYR",
@@ -467,7 +520,8 @@
       "sub": "West Asia",
       "value": 185180,
       "display": "185,180 km²",
-      "sourceRef": "REST Countries v3.1 cca3=SYR"
+      "sourceRef": "REST Countries v3.1 cca3=SYR",
+      "famePercentile": 0.5
     },
     {
       "id": "SEN",
@@ -475,7 +529,8 @@
       "sub": "West Africa",
       "value": 196722,
       "display": "196,722 km²",
-      "sourceRef": "REST Countries v3.1 cca3=SEN"
+      "sourceRef": "REST Countries v3.1 cca3=SEN",
+      "famePercentile": 0.5
     },
     {
       "id": "KGZ",
@@ -483,7 +538,8 @@
       "sub": "Central Asia",
       "value": 199951,
       "display": "199,951 km²",
-      "sourceRef": "REST Countries v3.1 cca3=KGZ"
+      "sourceRef": "REST Countries v3.1 cca3=KGZ",
+      "famePercentile": 0.5
     },
     {
       "id": "BLR",
@@ -491,7 +547,8 @@
       "sub": "Eastern Europe",
       "value": 207600,
       "display": "207,600 km²",
-      "sourceRef": "REST Countries v3.1 cca3=BLR"
+      "sourceRef": "REST Countries v3.1 cca3=BLR",
+      "famePercentile": 0.5
     },
     {
       "id": "LAO",
@@ -499,7 +556,8 @@
       "sub": "Southeast Asia",
       "value": 236800,
       "display": "236,800 km²",
-      "sourceRef": "REST Countries v3.1 cca3=LAO"
+      "sourceRef": "REST Countries v3.1 cca3=LAO",
+      "famePercentile": 0.5
     },
     {
       "id": "ROU",
@@ -507,7 +565,8 @@
       "sub": "Southeast Europe",
       "value": 238391,
       "display": "238,391 km²",
-      "sourceRef": "REST Countries v3.1 cca3=ROU"
+      "sourceRef": "REST Countries v3.1 cca3=ROU",
+      "famePercentile": 0.5
     },
     {
       "id": "GHA",
@@ -515,7 +574,8 @@
       "sub": "West Africa",
       "value": 238533,
       "display": "238,533 km²",
-      "sourceRef": "REST Countries v3.1 cca3=GHA"
+      "sourceRef": "REST Countries v3.1 cca3=GHA",
+      "famePercentile": 0.5
     },
     {
       "id": "UGA",
@@ -523,7 +583,8 @@
       "sub": "East Africa",
       "value": 241550,
       "display": "241,550 km²",
-      "sourceRef": "REST Countries v3.1 cca3=UGA"
+      "sourceRef": "REST Countries v3.1 cca3=UGA",
+      "famePercentile": 0.5
     },
     {
       "id": "GBR",
@@ -531,7 +592,8 @@
       "sub": "Northern Europe",
       "value": 244376,
       "display": "244,376 km²",
-      "sourceRef": "REST Countries v3.1 cca3=GBR"
+      "sourceRef": "REST Countries v3.1 cca3=GBR",
+      "famePercentile": 0.5
     },
     {
       "id": "NZL",
@@ -539,7 +601,8 @@
       "sub": "Oceania",
       "value": 268838,
       "display": "268,838 km²",
-      "sourceRef": "REST Countries v3.1 cca3=NZL"
+      "sourceRef": "REST Countries v3.1 cca3=NZL",
+      "famePercentile": 0.5
     },
     {
       "id": "BFA",
@@ -547,7 +610,8 @@
       "sub": "West Africa",
       "value": 272967,
       "display": "272,967 km²",
-      "sourceRef": "REST Countries v3.1 cca3=BFA"
+      "sourceRef": "REST Countries v3.1 cca3=BFA",
+      "famePercentile": 0.5
     },
     {
       "id": "ECU",
@@ -555,7 +619,8 @@
       "sub": "South America",
       "value": 276841,
       "display": "276,841 km²",
-      "sourceRef": "REST Countries v3.1 cca3=ECU"
+      "sourceRef": "REST Countries v3.1 cca3=ECU",
+      "famePercentile": 0.5
     },
     {
       "id": "ITA",
@@ -563,7 +628,8 @@
       "sub": "Southern Europe",
       "value": 301336,
       "display": "301,336 km²",
-      "sourceRef": "REST Countries v3.1 cca3=ITA"
+      "sourceRef": "REST Countries v3.1 cca3=ITA",
+      "famePercentile": 0.5
     },
     {
       "id": "POL",
@@ -571,7 +637,8 @@
       "sub": "Central Europe",
       "value": 312679,
       "display": "312,679 km²",
-      "sourceRef": "REST Countries v3.1 cca3=POL"
+      "sourceRef": "REST Countries v3.1 cca3=POL",
+      "famePercentile": 0.5
     },
     {
       "id": "CIV",
@@ -579,7 +646,8 @@
       "sub": "West Africa",
       "value": 322463,
       "display": "322,463 km²",
-      "sourceRef": "REST Countries v3.1 cca3=CIV"
+      "sourceRef": "REST Countries v3.1 cca3=CIV",
+      "famePercentile": 0.5
     },
     {
       "id": "MYS",
@@ -587,7 +655,8 @@
       "sub": "Southeast Asia",
       "value": 330803,
       "display": "330,803 km²",
-      "sourceRef": "REST Countries v3.1 cca3=MYS"
+      "sourceRef": "REST Countries v3.1 cca3=MYS",
+      "famePercentile": 0.5
     },
     {
       "id": "VNM",
@@ -595,7 +664,8 @@
       "sub": "Southeast Asia",
       "value": 331212,
       "display": "331,212 km²",
-      "sourceRef": "REST Countries v3.1 cca3=VNM"
+      "sourceRef": "REST Countries v3.1 cca3=VNM",
+      "famePercentile": 0.5
     },
     {
       "id": "FIN",
@@ -603,7 +673,8 @@
       "sub": "Northern Europe",
       "value": 338455,
       "display": "338,455 km²",
-      "sourceRef": "REST Countries v3.1 cca3=FIN"
+      "sourceRef": "REST Countries v3.1 cca3=FIN",
+      "famePercentile": 0.5
     },
     {
       "id": "PHL",
@@ -611,7 +682,8 @@
       "sub": "Southeast Asia",
       "value": 342353,
       "display": "342,353 km²",
-      "sourceRef": "REST Countries v3.1 cca3=PHL"
+      "sourceRef": "REST Countries v3.1 cca3=PHL",
+      "famePercentile": 0.5
     },
     {
       "id": "DEU",
@@ -619,7 +691,8 @@
       "sub": "Western Europe",
       "value": 357114,
       "display": "357,114 km²",
-      "sourceRef": "REST Countries v3.1 cca3=DEU"
+      "sourceRef": "REST Countries v3.1 cca3=DEU",
+      "famePercentile": 0.5
     },
     {
       "id": "JPN",
@@ -627,7 +700,8 @@
       "sub": "East Asia",
       "value": 377930,
       "display": "377,930 km²",
-      "sourceRef": "REST Countries v3.1 cca3=JPN"
+      "sourceRef": "REST Countries v3.1 cca3=JPN",
+      "famePercentile": 0.5
     },
     {
       "id": "NOR",
@@ -635,7 +709,8 @@
       "sub": "Northern Europe",
       "value": 386224,
       "display": "386,224 km²",
-      "sourceRef": "REST Countries v3.1 cca3=NOR"
+      "sourceRef": "REST Countries v3.1 cca3=NOR",
+      "famePercentile": 0.5
     },
     {
       "id": "ZWE",
@@ -643,7 +718,8 @@
       "sub": "Southern Africa",
       "value": 390757,
       "display": "390,757 km²",
-      "sourceRef": "REST Countries v3.1 cca3=ZWE"
+      "sourceRef": "REST Countries v3.1 cca3=ZWE",
+      "famePercentile": 0.5
     },
     {
       "id": "PRY",
@@ -651,7 +727,8 @@
       "sub": "South America",
       "value": 406752,
       "display": "406,752 km²",
-      "sourceRef": "REST Countries v3.1 cca3=PRY"
+      "sourceRef": "REST Countries v3.1 cca3=PRY",
+      "famePercentile": 0.5
     },
     {
       "id": "IRQ",
@@ -659,7 +736,8 @@
       "sub": "West Asia",
       "value": 438317,
       "display": "438,317 km²",
-      "sourceRef": "REST Countries v3.1 cca3=IRQ"
+      "sourceRef": "REST Countries v3.1 cca3=IRQ",
+      "famePercentile": 0.5
     },
     {
       "id": "MAR",
@@ -667,7 +745,8 @@
       "sub": "North Africa",
       "value": 446550,
       "display": "446,550 km²",
-      "sourceRef": "REST Countries v3.1 cca3=MAR"
+      "sourceRef": "REST Countries v3.1 cca3=MAR",
+      "famePercentile": 0.5
     },
     {
       "id": "UZB",
@@ -675,7 +754,8 @@
       "sub": "Central Asia",
       "value": 447400,
       "display": "447,400 km²",
-      "sourceRef": "REST Countries v3.1 cca3=UZB"
+      "sourceRef": "REST Countries v3.1 cca3=UZB",
+      "famePercentile": 0.5
     },
     {
       "id": "SWE",
@@ -683,7 +763,8 @@
       "sub": "Northern Europe",
       "value": 450295,
       "display": "450,295 km²",
-      "sourceRef": "REST Countries v3.1 cca3=SWE"
+      "sourceRef": "REST Countries v3.1 cca3=SWE",
+      "famePercentile": 0.5
     },
     {
       "id": "CMR",
@@ -691,7 +772,8 @@
       "sub": "Central Africa",
       "value": 475442,
       "display": "475,442 km²",
-      "sourceRef": "REST Countries v3.1 cca3=CMR"
+      "sourceRef": "REST Countries v3.1 cca3=CMR",
+      "famePercentile": 0.5
     },
     {
       "id": "ESP",
@@ -699,7 +781,8 @@
       "sub": "Southern Europe",
       "value": 505992,
       "display": "505,992 km²",
-      "sourceRef": "REST Countries v3.1 cca3=ESP"
+      "sourceRef": "REST Countries v3.1 cca3=ESP",
+      "famePercentile": 0.5
     },
     {
       "id": "THA",
@@ -707,7 +790,8 @@
       "sub": "Southeast Asia",
       "value": 513120,
       "display": "513,120 km²",
-      "sourceRef": "REST Countries v3.1 cca3=THA"
+      "sourceRef": "REST Countries v3.1 cca3=THA",
+      "famePercentile": 0.5
     },
     {
       "id": "YEM",
@@ -715,7 +799,8 @@
       "sub": "West Asia",
       "value": 527968,
       "display": "527,968 km²",
-      "sourceRef": "REST Countries v3.1 cca3=YEM"
+      "sourceRef": "REST Countries v3.1 cca3=YEM",
+      "famePercentile": 0.5
     },
     {
       "id": "FRA",
@@ -723,7 +808,8 @@
       "sub": "Western Europe",
       "value": 543908,
       "display": "543,908 km²",
-      "sourceRef": "REST Countries v3.1 cca3=FRA"
+      "sourceRef": "REST Countries v3.1 cca3=FRA",
+      "famePercentile": 0.5
     },
     {
       "id": "KEN",
@@ -731,7 +817,8 @@
       "sub": "East Africa",
       "value": 580367,
       "display": "580,367 km²",
-      "sourceRef": "REST Countries v3.1 cca3=KEN"
+      "sourceRef": "REST Countries v3.1 cca3=KEN",
+      "famePercentile": 0.5
     },
     {
       "id": "BWA",
@@ -739,7 +826,8 @@
       "sub": "Southern Africa",
       "value": 582000,
       "display": "582,000 km²",
-      "sourceRef": "REST Countries v3.1 cca3=BWA"
+      "sourceRef": "REST Countries v3.1 cca3=BWA",
+      "famePercentile": 0.5
     },
     {
       "id": "MDG",
@@ -747,7 +835,8 @@
       "sub": "East Africa",
       "value": 587041,
       "display": "587,041 km²",
-      "sourceRef": "REST Countries v3.1 cca3=MDG"
+      "sourceRef": "REST Countries v3.1 cca3=MDG",
+      "famePercentile": 0.5
     },
     {
       "id": "UKR",
@@ -755,7 +844,8 @@
       "sub": "Eastern Europe",
       "value": 603550,
       "display": "603,550 km²",
-      "sourceRef": "REST Countries v3.1 cca3=UKR"
+      "sourceRef": "REST Countries v3.1 cca3=UKR",
+      "famePercentile": 0.5
     },
     {
       "id": "SOM",
@@ -763,7 +853,8 @@
       "sub": "East Africa",
       "value": 637657,
       "display": "637,657 km²",
-      "sourceRef": "REST Countries v3.1 cca3=SOM"
+      "sourceRef": "REST Countries v3.1 cca3=SOM",
+      "famePercentile": 0.5
     },
     {
       "id": "AFG",
@@ -771,7 +862,8 @@
       "sub": "South Asia",
       "value": 652230,
       "display": "652,230 km²",
-      "sourceRef": "REST Countries v3.1 cca3=AFG"
+      "sourceRef": "REST Countries v3.1 cca3=AFG",
+      "famePercentile": 0.5
     },
     {
       "id": "MMR",
@@ -779,7 +871,8 @@
       "sub": "Southeast Asia",
       "value": 676578,
       "display": "676,578 km²",
-      "sourceRef": "REST Countries v3.1 cca3=MMR"
+      "sourceRef": "REST Countries v3.1 cca3=MMR",
+      "famePercentile": 0.5
     },
     {
       "id": "ZMB",
@@ -787,7 +880,8 @@
       "sub": "East Africa",
       "value": 752612,
       "display": "752,612 km²",
-      "sourceRef": "REST Countries v3.1 cca3=ZMB"
+      "sourceRef": "REST Countries v3.1 cca3=ZMB",
+      "famePercentile": 0.5
     },
     {
       "id": "CHL",
@@ -795,7 +889,8 @@
       "sub": "South America",
       "value": 756102,
       "display": "756,102 km²",
-      "sourceRef": "REST Countries v3.1 cca3=CHL"
+      "sourceRef": "REST Countries v3.1 cca3=CHL",
+      "famePercentile": 0.5
     },
     {
       "id": "TUR",
@@ -803,7 +898,8 @@
       "sub": "West Asia",
       "value": 783562,
       "display": "783,562 km²",
-      "sourceRef": "REST Countries v3.1 cca3=TUR"
+      "sourceRef": "REST Countries v3.1 cca3=TUR",
+      "famePercentile": 0.5
     },
     {
       "id": "PAK",
@@ -811,7 +907,8 @@
       "sub": "South Asia",
       "value": 796095,
       "display": "796,095 km²",
-      "sourceRef": "REST Countries v3.1 cca3=PAK"
+      "sourceRef": "REST Countries v3.1 cca3=PAK",
+      "famePercentile": 0.5
     },
     {
       "id": "MOZ",
@@ -819,7 +916,8 @@
       "sub": "East Africa",
       "value": 801590,
       "display": "801,590 km²",
-      "sourceRef": "REST Countries v3.1 cca3=MOZ"
+      "sourceRef": "REST Countries v3.1 cca3=MOZ",
+      "famePercentile": 0.5
     },
     {
       "id": "NAM",
@@ -827,7 +925,8 @@
       "sub": "Southern Africa",
       "value": 825615,
       "display": "825,615 km²",
-      "sourceRef": "REST Countries v3.1 cca3=NAM"
+      "sourceRef": "REST Countries v3.1 cca3=NAM",
+      "famePercentile": 0.5
     },
     {
       "id": "VEN",
@@ -835,7 +934,8 @@
       "sub": "South America",
       "value": 916445,
       "display": "916,445 km²",
-      "sourceRef": "REST Countries v3.1 cca3=VEN"
+      "sourceRef": "REST Countries v3.1 cca3=VEN",
+      "famePercentile": 0.5
     },
     {
       "id": "NGA",
@@ -843,7 +943,8 @@
       "sub": "West Africa",
       "value": 923768,
       "display": "923,768 km²",
-      "sourceRef": "REST Countries v3.1 cca3=NGA"
+      "sourceRef": "REST Countries v3.1 cca3=NGA",
+      "famePercentile": 0.5
     },
     {
       "id": "TZA",
@@ -851,7 +952,8 @@
       "sub": "East Africa",
       "value": 947303,
       "display": "947,303 km²",
-      "sourceRef": "REST Countries v3.1 cca3=TZA"
+      "sourceRef": "REST Countries v3.1 cca3=TZA",
+      "famePercentile": 0.5
     },
     {
       "id": "EGY",
@@ -859,7 +961,8 @@
       "sub": "North Africa",
       "value": 1002450,
       "display": "1,002,450 km²",
-      "sourceRef": "REST Countries v3.1 cca3=EGY"
+      "sourceRef": "REST Countries v3.1 cca3=EGY",
+      "famePercentile": 0.5
     },
     {
       "id": "MRT",
@@ -867,7 +970,8 @@
       "sub": "West Africa",
       "value": 1030700,
       "display": "1,030,700 km²",
-      "sourceRef": "REST Countries v3.1 cca3=MRT"
+      "sourceRef": "REST Countries v3.1 cca3=MRT",
+      "famePercentile": 0.5
     },
     {
       "id": "BOL",
@@ -875,7 +979,8 @@
       "sub": "South America",
       "value": 1098581,
       "display": "1,098,581 km²",
-      "sourceRef": "REST Countries v3.1 cca3=BOL"
+      "sourceRef": "REST Countries v3.1 cca3=BOL",
+      "famePercentile": 0.5
     },
     {
       "id": "ETH",
@@ -883,7 +988,8 @@
       "sub": "East Africa",
       "value": 1104300,
       "display": "1,104,300 km²",
-      "sourceRef": "REST Countries v3.1 cca3=ETH"
+      "sourceRef": "REST Countries v3.1 cca3=ETH",
+      "famePercentile": 0.5
     },
     {
       "id": "COL",
@@ -891,7 +997,8 @@
       "sub": "South America",
       "value": 1141748,
       "display": "1,141,748 km²",
-      "sourceRef": "REST Countries v3.1 cca3=COL"
+      "sourceRef": "REST Countries v3.1 cca3=COL",
+      "famePercentile": 0.5
     },
     {
       "id": "ZAF",
@@ -899,7 +1006,8 @@
       "sub": "Southern Africa",
       "value": 1221037,
       "display": "1,221,037 km²",
-      "sourceRef": "REST Countries v3.1 cca3=ZAF"
+      "sourceRef": "REST Countries v3.1 cca3=ZAF",
+      "famePercentile": 0.5
     },
     {
       "id": "MLI",
@@ -907,7 +1015,8 @@
       "sub": "West Africa",
       "value": 1240192,
       "display": "1,240,192 km²",
-      "sourceRef": "REST Countries v3.1 cca3=MLI"
+      "sourceRef": "REST Countries v3.1 cca3=MLI",
+      "famePercentile": 0.5
     },
     {
       "id": "AGO",
@@ -915,7 +1024,8 @@
       "sub": "Central Africa",
       "value": 1246700,
       "display": "1,246,700 km²",
-      "sourceRef": "REST Countries v3.1 cca3=AGO"
+      "sourceRef": "REST Countries v3.1 cca3=AGO",
+      "famePercentile": 0.5
     },
     {
       "id": "TCD",
@@ -923,7 +1033,8 @@
       "sub": "Central Africa",
       "value": 1284000,
       "display": "1,284,000 km²",
-      "sourceRef": "REST Countries v3.1 cca3=TCD"
+      "sourceRef": "REST Countries v3.1 cca3=TCD",
+      "famePercentile": 0.5
     },
     {
       "id": "PER",
@@ -931,7 +1042,8 @@
       "sub": "South America",
       "value": 1285216,
       "display": "1,285,216 km²",
-      "sourceRef": "REST Countries v3.1 cca3=PER"
+      "sourceRef": "REST Countries v3.1 cca3=PER",
+      "famePercentile": 0.5
     },
     {
       "id": "MNG",
@@ -939,7 +1051,8 @@
       "sub": "East Asia",
       "value": 1564110,
       "display": "1,564,110 km²",
-      "sourceRef": "REST Countries v3.1 cca3=MNG"
+      "sourceRef": "REST Countries v3.1 cca3=MNG",
+      "famePercentile": 0.5
     },
     {
       "id": "IRN",
@@ -947,7 +1060,8 @@
       "sub": "South Asia",
       "value": 1648195,
       "display": "1,648,195 km²",
-      "sourceRef": "REST Countries v3.1 cca3=IRN"
+      "sourceRef": "REST Countries v3.1 cca3=IRN",
+      "famePercentile": 0.5
     },
     {
       "id": "LBY",
@@ -955,7 +1069,8 @@
       "sub": "North Africa",
       "value": 1759540,
       "display": "1,759,540 km²",
-      "sourceRef": "REST Countries v3.1 cca3=LBY"
+      "sourceRef": "REST Countries v3.1 cca3=LBY",
+      "famePercentile": 0.5
     },
     {
       "id": "SDN",
@@ -963,7 +1078,8 @@
       "sub": "North Africa",
       "value": 1886068,
       "display": "1,886,068 km²",
-      "sourceRef": "REST Countries v3.1 cca3=SDN"
+      "sourceRef": "REST Countries v3.1 cca3=SDN",
+      "famePercentile": 0.5
     },
     {
       "id": "IDN",
@@ -971,7 +1087,8 @@
       "sub": "Southeast Asia",
       "value": 1904569,
       "display": "1,904,569 km²",
-      "sourceRef": "REST Countries v3.1 cca3=IDN"
+      "sourceRef": "REST Countries v3.1 cca3=IDN",
+      "famePercentile": 0.5
     },
     {
       "id": "MEX",
@@ -979,7 +1096,8 @@
       "sub": "North America",
       "value": 1964375,
       "display": "1,964,375 km²",
-      "sourceRef": "REST Countries v3.1 cca3=MEX"
+      "sourceRef": "REST Countries v3.1 cca3=MEX",
+      "famePercentile": 0.5
     },
     {
       "id": "SAU",
@@ -987,7 +1105,8 @@
       "sub": "West Asia",
       "value": 2149690,
       "display": "2,149,690 km²",
-      "sourceRef": "REST Countries v3.1 cca3=SAU"
+      "sourceRef": "REST Countries v3.1 cca3=SAU",
+      "famePercentile": 0.5
     },
     {
       "id": "COD",
@@ -995,7 +1114,8 @@
       "sub": "Central Africa",
       "value": 2344858,
       "display": "2,344,858 km²",
-      "sourceRef": "REST Countries v3.1 cca3=COD"
+      "sourceRef": "REST Countries v3.1 cca3=COD",
+      "famePercentile": 0.5
     },
     {
       "id": "DZA",
@@ -1003,7 +1123,8 @@
       "sub": "North Africa",
       "value": 2381741,
       "display": "2,381,741 km²",
-      "sourceRef": "REST Countries v3.1 cca3=DZA"
+      "sourceRef": "REST Countries v3.1 cca3=DZA",
+      "famePercentile": 0.5
     },
     {
       "id": "KAZ",
@@ -1011,7 +1132,8 @@
       "sub": "Central Asia",
       "value": 2724900,
       "display": "2,724,900 km²",
-      "sourceRef": "REST Countries v3.1 cca3=KAZ"
+      "sourceRef": "REST Countries v3.1 cca3=KAZ",
+      "famePercentile": 0.5
     },
     {
       "id": "ARG",
@@ -1019,7 +1141,8 @@
       "sub": "South America",
       "value": 2780400,
       "display": "2,780,400 km²",
-      "sourceRef": "REST Countries v3.1 cca3=ARG"
+      "sourceRef": "REST Countries v3.1 cca3=ARG",
+      "famePercentile": 0.5
     },
     {
       "id": "IND",
@@ -1027,7 +1150,8 @@
       "sub": "South Asia",
       "value": 3287263,
       "display": "3,287,263 km²",
-      "sourceRef": "REST Countries v3.1 cca3=IND"
+      "sourceRef": "REST Countries v3.1 cca3=IND",
+      "famePercentile": 0.5
     },
     {
       "id": "AUS",
@@ -1035,7 +1159,8 @@
       "sub": "Oceania",
       "value": 7692024,
       "display": "7,692,024 km²",
-      "sourceRef": "REST Countries v3.1 cca3=AUS"
+      "sourceRef": "REST Countries v3.1 cca3=AUS",
+      "famePercentile": 0.5
     },
     {
       "id": "BRA",
@@ -1043,7 +1168,8 @@
       "sub": "South America",
       "value": 8515767,
       "display": "8,515,767 km²",
-      "sourceRef": "REST Countries v3.1 cca3=BRA"
+      "sourceRef": "REST Countries v3.1 cca3=BRA",
+      "famePercentile": 0.5
     },
     {
       "id": "USA",
@@ -1051,7 +1177,8 @@
       "sub": "North America",
       "value": 9525067,
       "display": "9,525,067 km²",
-      "sourceRef": "REST Countries v3.1 cca3=USA"
+      "sourceRef": "REST Countries v3.1 cca3=USA",
+      "famePercentile": 0.5
     },
     {
       "id": "CHN",
@@ -1059,7 +1186,8 @@
       "sub": "East Asia",
       "value": 9706961,
       "display": "9,706,961 km²",
-      "sourceRef": "REST Countries v3.1 cca3=CHN"
+      "sourceRef": "REST Countries v3.1 cca3=CHN",
+      "famePercentile": 0.5
     },
     {
       "id": "CAN",
@@ -1067,7 +1195,8 @@
       "sub": "North America",
       "value": 9984670,
       "display": "9,984,670 km²",
-      "sourceRef": "REST Countries v3.1 cca3=CAN"
+      "sourceRef": "REST Countries v3.1 cca3=CAN",
+      "famePercentile": 0.5
     },
     {
       "id": "RUS",
@@ -1075,7 +1204,8 @@
       "sub": "Eastern Europe",
       "value": 17098246,
       "display": "17,098,246 km²",
-      "sourceRef": "REST Countries v3.1 cca3=RUS"
+      "sourceRef": "REST Countries v3.1 cca3=RUS",
+      "famePercentile": 0.5
     }
   ]
 }

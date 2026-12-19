@@ -51,7 +51,8 @@
       "sub": "Southern Europe",
       "value": 82904,
       "display": "82,904",
-      "sourceRef": "World Bank SP.POP.TOTL AND 2025"
+      "sourceRef": "World Bank SP.POP.TOTL AND 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ISL",
@@ -59,7 +60,8 @@
       "sub": "Northern Europe",
       "value": 392404,
       "display": "392,404",
-      "sourceRef": "World Bank SP.POP.TOTL ISL 2025"
+      "sourceRef": "World Bank SP.POP.TOTL ISL 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MLT",
@@ -67,7 +69,8 @@
       "sub": "Southern Europe",
       "value": 579704,
       "display": "579,704",
-      "sourceRef": "World Bank SP.POP.TOTL MLT 2025"
+      "sourceRef": "World Bank SP.POP.TOTL MLT 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MNE",
@@ -75,7 +78,8 @@
       "sub": "Southeast Europe",
       "value": 623129,
       "display": "623,129",
-      "sourceRef": "World Bank SP.POP.TOTL MNE 2025"
+      "sourceRef": "World Bank SP.POP.TOTL MNE 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "LUX",
@@ -83,7 +87,8 @@
       "sub": "Western Europe",
       "value": 686970,
       "display": "686,970",
-      "sourceRef": "World Bank SP.POP.TOTL LUX 2025"
+      "sourceRef": "World Bank SP.POP.TOTL LUX 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BTN",
@@ -91,7 +96,8 @@
       "sub": "South Asia",
       "value": 796682,
       "display": "796,682",
-      "sourceRef": "World Bank SP.POP.TOTL BTN 2025"
+      "sourceRef": "World Bank SP.POP.TOTL BTN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "EST",
@@ -99,7 +105,8 @@
       "sub": "Northern Europe",
       "value": 1366475,
       "display": "1.37 million",
-      "sourceRef": "World Bank SP.POP.TOTL EST 2025"
+      "sourceRef": "World Bank SP.POP.TOTL EST 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "CYP",
@@ -107,7 +114,8 @@
       "sub": "Southern Europe",
       "value": 1370754,
       "display": "1.37 million",
-      "sourceRef": "World Bank SP.POP.TOTL CYP 2025"
+      "sourceRef": "World Bank SP.POP.TOTL CYP 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MKD",
@@ -115,7 +123,8 @@
       "sub": "Southeast Europe",
       "value": 1820909,
       "display": "1.82 million",
-      "sourceRef": "World Bank SP.POP.TOTL MKD 2025"
+      "sourceRef": "World Bank SP.POP.TOTL MKD 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "LVA",
@@ -123,7 +132,8 @@
       "sub": "Northern Europe",
       "value": 1847785,
       "display": "1.85 million",
-      "sourceRef": "World Bank SP.POP.TOTL LVA 2025"
+      "sourceRef": "World Bank SP.POP.TOTL LVA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "SVN",
@@ -131,7 +141,8 @@
       "sub": "Central Europe",
       "value": 2130986,
       "display": "2.13 million",
-      "sourceRef": "World Bank SP.POP.TOTL SVN 2025"
+      "sourceRef": "World Bank SP.POP.TOTL SVN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ALB",
@@ -139,7 +150,8 @@
       "sub": "Southeast Europe",
       "value": 2349580,
       "display": "2.35 million",
-      "sourceRef": "World Bank SP.POP.TOTL ALB 2025"
+      "sourceRef": "World Bank SP.POP.TOTL ALB 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MDA",
@@ -147,7 +159,8 @@
       "sub": "Eastern Europe",
       "value": 2360527,
       "display": "2.36 million",
-      "sourceRef": "World Bank SP.POP.TOTL MDA 2025"
+      "sourceRef": "World Bank SP.POP.TOTL MDA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BWA",
@@ -155,7 +168,8 @@
       "sub": "Southern Africa",
       "value": 2562122,
       "display": "2.56 million",
-      "sourceRef": "World Bank SP.POP.TOTL BWA 2025"
+      "sourceRef": "World Bank SP.POP.TOTL BWA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "LTU",
@@ -163,7 +177,8 @@
       "sub": "Northern Europe",
       "value": 2888774,
       "display": "2.89 million",
-      "sourceRef": "World Bank SP.POP.TOTL LTU 2025"
+      "sourceRef": "World Bank SP.POP.TOTL LTU 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ARM",
@@ -171,7 +186,8 @@
       "sub": "West Asia",
       "value": 3086700,
       "display": "3.09 million",
-      "sourceRef": "World Bank SP.POP.TOTL ARM 2025"
+      "sourceRef": "World Bank SP.POP.TOTL ARM 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "NAM",
@@ -179,7 +195,8 @@
       "sub": "Southern Africa",
       "value": 3092816,
       "display": "3.09 million",
-      "sourceRef": "World Bank SP.POP.TOTL NAM 2025"
+      "sourceRef": "World Bank SP.POP.TOTL NAM 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BIH",
@@ -187,7 +204,8 @@
       "sub": "Southeast Europe",
       "value": 3140095,
       "display": "3.14 million",
-      "sourceRef": "World Bank SP.POP.TOTL BIH 2025"
+      "sourceRef": "World Bank SP.POP.TOTL BIH 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "URY",
@@ -195,7 +213,8 @@
       "sub": "South America",
       "value": 3384688,
       "display": "3.38 million",
-      "sourceRef": "World Bank SP.POP.TOTL URY 2025"
+      "sourceRef": "World Bank SP.POP.TOTL URY 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MNG",
@@ -203,7 +222,8 @@
       "sub": "East Asia",
       "value": 3568978,
       "display": "3.57 million",
-      "sourceRef": "World Bank SP.POP.TOTL MNG 2025"
+      "sourceRef": "World Bank SP.POP.TOTL MNG 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ERI",
@@ -211,7 +231,8 @@
       "sub": "East Africa",
       "value": 3607003,
       "display": "3.61 million",
-      "sourceRef": "World Bank SP.POP.TOTL ERI 2025"
+      "sourceRef": "World Bank SP.POP.TOTL ERI 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "HRV",
@@ -219,7 +240,8 @@
       "sub": "Southeast Europe",
       "value": 3876200,
       "display": "3.88 million",
-      "sourceRef": "World Bank SP.POP.TOTL HRV 2025"
+      "sourceRef": "World Bank SP.POP.TOTL HRV 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "GEO",
@@ -227,7 +249,8 @@
       "sub": "West Asia",
       "value": 3935766,
       "display": "3.94 million",
-      "sourceRef": "World Bank SP.POP.TOTL GEO 2025"
+      "sourceRef": "World Bank SP.POP.TOTL GEO 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "PAN",
@@ -235,7 +258,8 @@
       "sub": "Central America",
       "value": 4571189,
       "display": "4.57 million",
-      "sourceRef": "World Bank SP.POP.TOTL PAN 2025"
+      "sourceRef": "World Bank SP.POP.TOTL PAN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "KWT",
@@ -243,7 +267,8 @@
       "sub": "West Asia",
       "value": 4865298,
       "display": "4.87 million",
-      "sourceRef": "World Bank SP.POP.TOTL KWT 2025"
+      "sourceRef": "World Bank SP.POP.TOTL KWT 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "CRI",
@@ -251,7 +276,8 @@
       "sub": "Central America",
       "value": 5152950,
       "display": "5.15 million",
-      "sourceRef": "World Bank SP.POP.TOTL CRI 2025"
+      "sourceRef": "World Bank SP.POP.TOTL CRI 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MRT",
@@ -259,7 +285,8 @@
       "sub": "West Africa",
       "value": 5315065,
       "display": "5.32 million",
-      "sourceRef": "World Bank SP.POP.TOTL MRT 2025"
+      "sourceRef": "World Bank SP.POP.TOTL MRT 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "NZL",
@@ -267,7 +294,8 @@
       "sub": "Oceania",
       "value": 5324700,
       "display": "5.32 million",
-      "sourceRef": "World Bank SP.POP.TOTL NZL 2025"
+      "sourceRef": "World Bank SP.POP.TOTL NZL 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "SVK",
@@ -275,7 +303,8 @@
       "sub": "Central Europe",
       "value": 5413813,
       "display": "5.41 million",
-      "sourceRef": "World Bank SP.POP.TOTL SVK 2025"
+      "sourceRef": "World Bank SP.POP.TOTL SVK 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "IRL",
@@ -283,7 +312,8 @@
       "sub": "Northern Europe",
       "value": 5484367,
       "display": "5.48 million",
-      "sourceRef": "World Bank SP.POP.TOTL IRL 2025"
+      "sourceRef": "World Bank SP.POP.TOTL IRL 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "NOR",
@@ -291,7 +321,8 @@
       "sub": "Northern Europe",
       "value": 5610870,
       "display": "5.61 million",
-      "sourceRef": "World Bank SP.POP.TOTL NOR 2025"
+      "sourceRef": "World Bank SP.POP.TOTL NOR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "FIN",
@@ -299,7 +330,8 @@
       "sub": "Northern Europe",
       "value": 5646436,
       "display": "5.65 million",
-      "sourceRef": "World Bank SP.POP.TOTL FIN 2025"
+      "sourceRef": "World Bank SP.POP.TOTL FIN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "LBN",
@@ -307,7 +339,8 @@
       "sub": "West Asia",
       "value": 5849421,
       "display": "5.85 million",
-      "sourceRef": "World Bank SP.POP.TOTL LBN 2025"
+      "sourceRef": "World Bank SP.POP.TOTL LBN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "DNK",
@@ -315,7 +348,8 @@
       "sub": "Northern Europe",
       "value": 6009169,
       "display": "6.01 million",
-      "sourceRef": "World Bank SP.POP.TOTL DNK 2025"
+      "sourceRef": "World Bank SP.POP.TOTL DNK 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "SGP",
@@ -323,7 +357,8 @@
       "sub": "Southeast Asia",
       "value": 6111175,
       "display": "6.11 million",
-      "sourceRef": "World Bank SP.POP.TOTL SGP 2025"
+      "sourceRef": "World Bank SP.POP.TOTL SGP 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BGR",
@@ -331,7 +366,8 @@
       "sub": "Southeast Europe",
       "value": 6433302,
       "display": "6.43 million",
-      "sourceRef": "World Bank SP.POP.TOTL BGR 2025"
+      "sourceRef": "World Bank SP.POP.TOTL BGR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "SRB",
@@ -339,7 +375,8 @@
       "sub": "Southeast Europe",
       "value": 6549143,
       "display": "6.55 million",
-      "sourceRef": "World Bank SP.POP.TOTL SRB 2025"
+      "sourceRef": "World Bank SP.POP.TOTL SRB 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "PRY",
@@ -347,7 +384,8 @@
       "sub": "South America",
       "value": 7013078,
       "display": "7.01 million",
-      "sourceRef": "World Bank SP.POP.TOTL PRY 2025"
+      "sourceRef": "World Bank SP.POP.TOTL PRY 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "KGZ",
@@ -355,7 +393,8 @@
       "sub": "Central Asia",
       "value": 7343064,
       "display": "7.34 million",
-      "sourceRef": "World Bank SP.POP.TOTL KGZ 2025"
+      "sourceRef": "World Bank SP.POP.TOTL KGZ 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "LBY",
@@ -363,7 +402,8 @@
       "sub": "North Africa",
       "value": 7458555,
       "display": "7.46 million",
-      "sourceRef": "World Bank SP.POP.TOTL LBY 2025"
+      "sourceRef": "World Bank SP.POP.TOTL LBY 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "LAO",
@@ -371,7 +411,8 @@
       "sub": "Southeast Asia",
       "value": 7873046,
       "display": "7.87 million",
-      "sourceRef": "World Bank SP.POP.TOTL LAO 2025"
+      "sourceRef": "World Bank SP.POP.TOTL LAO 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BLR",
@@ -379,7 +420,8 @@
       "sub": "Eastern Europe",
       "value": 9085991,
       "display": "9.09 million",
-      "sourceRef": "World Bank SP.POP.TOTL BLR 2025"
+      "sourceRef": "World Bank SP.POP.TOTL BLR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "CHE",
@@ -387,7 +429,8 @@
       "sub": "Western Europe",
       "value": 9092436,
       "display": "9.09 million",
-      "sourceRef": "World Bank SP.POP.TOTL CHE 2025"
+      "sourceRef": "World Bank SP.POP.TOTL CHE 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "AUT",
@@ -395,7 +438,8 @@
       "sub": "Central Europe",
       "value": 9208163,
       "display": "9.21 million",
-      "sourceRef": "World Bank SP.POP.TOTL AUT 2025"
+      "sourceRef": "World Bank SP.POP.TOTL AUT 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "HUN",
@@ -403,7 +447,8 @@
       "sub": "Central Europe",
       "value": 9514251,
       "display": "9.51 million",
-      "sourceRef": "World Bank SP.POP.TOTL HUN 2025"
+      "sourceRef": "World Bank SP.POP.TOTL HUN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ISR",
@@ -411,7 +456,8 @@
       "sub": "West Asia",
       "value": 10122800,
       "display": "10.1 million",
-      "sourceRef": "World Bank SP.POP.TOTL ISR 2025"
+      "sourceRef": "World Bank SP.POP.TOTL ISR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "AZE",
@@ -419,7 +465,8 @@
       "sub": "West Asia",
       "value": 10246996,
       "display": "10.2 million",
-      "sourceRef": "World Bank SP.POP.TOTL AZE 2025"
+      "sourceRef": "World Bank SP.POP.TOTL AZE 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "GRC",
@@ -427,7 +474,8 @@
       "sub": "Southern Europe",
       "value": 10413962,
       "display": "10.4 million",
-      "sourceRef": "World Bank SP.POP.TOTL GRC 2025"
+      "sourceRef": "World Bank SP.POP.TOTL GRC 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "SWE",
@@ -435,7 +483,8 @@
       "sub": "Northern Europe",
       "value": 10596620,
       "display": "10.6 million",
-      "sourceRef": "World Bank SP.POP.TOTL SWE 2025"
+      "sourceRef": "World Bank SP.POP.TOTL SWE 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "TJK",
@@ -443,7 +492,8 @@
       "sub": "Central Asia",
       "value": 10786734,
       "display": "10.8 million",
-      "sourceRef": "World Bank SP.POP.TOTL TJK 2025"
+      "sourceRef": "World Bank SP.POP.TOTL TJK 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "PRT",
@@ -451,7 +501,8 @@
       "sub": "Southern Europe",
       "value": 10804871,
       "display": "10.8 million",
-      "sourceRef": "World Bank SP.POP.TOTL PRT 2025"
+      "sourceRef": "World Bank SP.POP.TOTL PRT 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "CZE",
@@ -459,7 +510,8 @@
       "sub": "Central Europe",
       "value": 10886878,
       "display": "10.9 million",
-      "sourceRef": "World Bank SP.POP.TOTL CZE 2025"
+      "sourceRef": "World Bank SP.POP.TOTL CZE 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "CUB",
@@ -467,7 +519,8 @@
       "sub": "Caribbean",
       "value": 10937203,
       "display": "10.9 million",
-      "sourceRef": "World Bank SP.POP.TOTL CUB 2025"
+      "sourceRef": "World Bank SP.POP.TOTL CUB 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ARE",
@@ -475,7 +528,8 @@
       "sub": "West Asia",
       "value": 11513149,
       "display": "11.5 million",
-      "sourceRef": "World Bank SP.POP.TOTL ARE 2025"
+      "sourceRef": "World Bank SP.POP.TOTL ARE 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "JOR",
@@ -483,7 +537,8 @@
       "sub": "West Asia",
       "value": 11520684,
       "display": "11.5 million",
-      "sourceRef": "World Bank SP.POP.TOTL JOR 2025"
+      "sourceRef": "World Bank SP.POP.TOTL JOR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BEL",
@@ -491,7 +546,8 @@
       "sub": "Western Europe",
       "value": 11941781,
       "display": "11.9 million",
-      "sourceRef": "World Bank SP.POP.TOTL BEL 2025"
+      "sourceRef": "World Bank SP.POP.TOTL BEL 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "TUN",
@@ -499,7 +555,8 @@
       "sub": "North Africa",
       "value": 12348573,
       "display": "12.3 million",
-      "sourceRef": "World Bank SP.POP.TOTL TUN 2025"
+      "sourceRef": "World Bank SP.POP.TOTL TUN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BOL",
@@ -507,7 +564,8 @@
       "sub": "South America",
       "value": 12581843,
       "display": "12.6 million",
-      "sourceRef": "World Bank SP.POP.TOTL BOL 2025"
+      "sourceRef": "World Bank SP.POP.TOTL BOL 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BDI",
@@ -515,7 +573,8 @@
       "sub": "East Africa",
       "value": 14390003,
       "display": "14.4 million",
-      "sourceRef": "World Bank SP.POP.TOTL BDI 2025"
+      "sourceRef": "World Bank SP.POP.TOTL BDI 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "RWA",
@@ -523,7 +582,8 @@
       "sub": "East Africa",
       "value": 14569341,
       "display": "14.6 million",
-      "sourceRef": "World Bank SP.POP.TOTL RWA 2025"
+      "sourceRef": "World Bank SP.POP.TOTL RWA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BEN",
@@ -531,7 +591,8 @@
       "sub": "West Africa",
       "value": 14814460,
       "display": "14.8 million",
-      "sourceRef": "World Bank SP.POP.TOTL BEN 2025"
+      "sourceRef": "World Bank SP.POP.TOTL BEN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ZWE",
@@ -539,7 +600,8 @@
       "sub": "Southern Africa",
       "value": 16950795,
       "display": "17.0 million",
-      "sourceRef": "World Bank SP.POP.TOTL ZWE 2025"
+      "sourceRef": "World Bank SP.POP.TOTL ZWE 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "KHM",
@@ -547,7 +609,8 @@
       "sub": "Southeast Asia",
       "value": 17847982,
       "display": "17.8 million",
-      "sourceRef": "World Bank SP.POP.TOTL KHM 2025"
+      "sourceRef": "World Bank SP.POP.TOTL KHM 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ECU",
@@ -555,7 +618,8 @@
       "sub": "South America",
       "value": 18289896,
       "display": "18.3 million",
-      "sourceRef": "World Bank SP.POP.TOTL ECU 2025"
+      "sourceRef": "World Bank SP.POP.TOTL ECU 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "SEN",
@@ -563,7 +627,8 @@
       "sub": "West Africa",
       "value": 18931966,
       "display": "18.9 million",
-      "sourceRef": "World Bank SP.POP.TOTL SEN 2025"
+      "sourceRef": "World Bank SP.POP.TOTL SEN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ROU",
@@ -571,7 +636,8 @@
       "sub": "Southeast Europe",
       "value": 19020271,
       "display": "19.0 million",
-      "sourceRef": "World Bank SP.POP.TOTL ROU 2025"
+      "sourceRef": "World Bank SP.POP.TOTL ROU 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "SOM",
@@ -579,7 +645,8 @@
       "sub": "East Africa",
       "value": 19654739,
       "display": "19.7 million",
-      "sourceRef": "World Bank SP.POP.TOTL SOM 2025"
+      "sourceRef": "World Bank SP.POP.TOTL SOM 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "CHL",
@@ -587,7 +654,8 @@
       "sub": "South America",
       "value": 19859921,
       "display": "19.9 million",
-      "sourceRef": "World Bank SP.POP.TOTL CHL 2025"
+      "sourceRef": "World Bank SP.POP.TOTL CHL 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "KAZ",
@@ -595,7 +663,8 @@
       "sub": "Central Asia",
       "value": 20843754,
       "display": "20.8 million",
-      "sourceRef": "World Bank SP.POP.TOTL KAZ 2025"
+      "sourceRef": "World Bank SP.POP.TOTL KAZ 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "TCD",
@@ -603,7 +672,8 @@
       "sub": "Central Africa",
       "value": 21003705,
       "display": "21.0 million",
-      "sourceRef": "World Bank SP.POP.TOTL TCD 2025"
+      "sourceRef": "World Bank SP.POP.TOTL TCD 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "LKA",
@@ -611,7 +681,8 @@
       "sub": "South Asia",
       "value": 21756000,
       "display": "21.8 million",
-      "sourceRef": "World Bank SP.POP.TOTL LKA 2025"
+      "sourceRef": "World Bank SP.POP.TOTL LKA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ZMB",
@@ -619,7 +690,8 @@
       "sub": "East Africa",
       "value": 21913874,
       "display": "21.9 million",
-      "sourceRef": "World Bank SP.POP.TOTL ZMB 2025"
+      "sourceRef": "World Bank SP.POP.TOTL ZMB 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BFA",
@@ -627,7 +699,8 @@
       "sub": "West Africa",
       "value": 24074580,
       "display": "24.1 million",
-      "sourceRef": "World Bank SP.POP.TOTL BFA 2025"
+      "sourceRef": "World Bank SP.POP.TOTL BFA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MLI",
@@ -635,7 +708,8 @@
       "sub": "West Africa",
       "value": 25198821,
       "display": "25.2 million",
-      "sourceRef": "World Bank SP.POP.TOTL MLI 2025"
+      "sourceRef": "World Bank SP.POP.TOTL MLI 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "SYR",
@@ -643,7 +717,8 @@
       "sub": "West Asia",
       "value": 25620427,
       "display": "25.6 million",
-      "sourceRef": "World Bank SP.POP.TOTL SYR 2025"
+      "sourceRef": "World Bank SP.POP.TOTL SYR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "PRK",
@@ -651,7 +726,8 @@
       "sub": "East Asia",
       "value": 26571036,
       "display": "26.6 million",
-      "sourceRef": "World Bank SP.POP.TOTL PRK 2025"
+      "sourceRef": "World Bank SP.POP.TOTL PRK 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "AUS",
@@ -659,7 +735,8 @@
       "sub": "Oceania",
       "value": 27614411,
       "display": "27.6 million",
-      "sourceRef": "World Bank SP.POP.TOTL AUS 2025"
+      "sourceRef": "World Bank SP.POP.TOTL AUS 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "VEN",
@@ -667,7 +744,8 @@
       "sub": "South America",
       "value": 28516896,
       "display": "28.5 million",
-      "sourceRef": "World Bank SP.POP.TOTL VEN 2025"
+      "sourceRef": "World Bank SP.POP.TOTL VEN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "NPL",
@@ -675,7 +753,8 @@
       "sub": "South Asia",
       "value": 29618118,
       "display": "29.6 million",
-      "sourceRef": "World Bank SP.POP.TOTL NPL 2025"
+      "sourceRef": "World Bank SP.POP.TOTL NPL 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "CMR",
@@ -683,7 +762,8 @@
       "sub": "Central Africa",
       "value": 29879337,
       "display": "29.9 million",
-      "sourceRef": "World Bank SP.POP.TOTL CMR 2025"
+      "sourceRef": "World Bank SP.POP.TOTL CMR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "CIV",
@@ -691,7 +771,8 @@
       "sub": "West Africa",
       "value": 32711547,
       "display": "32.7 million",
-      "sourceRef": "World Bank SP.POP.TOTL CIV 2025"
+      "sourceRef": "World Bank SP.POP.TOTL CIV 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MDG",
@@ -699,7 +780,8 @@
       "sub": "East Africa",
       "value": 32740678,
       "display": "32.7 million",
-      "sourceRef": "World Bank SP.POP.TOTL MDG 2025"
+      "sourceRef": "World Bank SP.POP.TOTL MDG 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "PER",
@@ -707,7 +789,8 @@
       "sub": "South America",
       "value": 34576665,
       "display": "34.6 million",
-      "sourceRef": "World Bank SP.POP.TOTL PER 2025"
+      "sourceRef": "World Bank SP.POP.TOTL PER 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "GHA",
@@ -715,7 +798,8 @@
       "sub": "West Africa",
       "value": 35064272,
       "display": "35.1 million",
-      "sourceRef": "World Bank SP.POP.TOTL GHA 2025"
+      "sourceRef": "World Bank SP.POP.TOTL GHA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MOZ",
@@ -723,7 +807,8 @@
       "sub": "East Africa",
       "value": 35631653,
       "display": "35.6 million",
-      "sourceRef": "World Bank SP.POP.TOTL MOZ 2025"
+      "sourceRef": "World Bank SP.POP.TOTL MOZ 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MYS",
@@ -731,7 +816,8 @@
       "sub": "Southeast Asia",
       "value": 35977838,
       "display": "36.0 million",
-      "sourceRef": "World Bank SP.POP.TOTL MYS 2025"
+      "sourceRef": "World Bank SP.POP.TOTL MYS 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "POL",
@@ -739,7 +825,8 @@
       "sub": "Central Europe",
       "value": 36435861,
       "display": "36.4 million",
-      "sourceRef": "World Bank SP.POP.TOTL POL 2025"
+      "sourceRef": "World Bank SP.POP.TOTL POL 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "SAU",
@@ -747,7 +834,8 @@
       "sub": "West Asia",
       "value": 36973555,
       "display": "37.0 million",
-      "sourceRef": "World Bank SP.POP.TOTL SAU 2025"
+      "sourceRef": "World Bank SP.POP.TOTL SAU 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "UZB",
@@ -755,7 +843,8 @@
       "sub": "Central Asia",
       "value": 37053428,
       "display": "37.1 million",
-      "sourceRef": "World Bank SP.POP.TOTL UZB 2025"
+      "sourceRef": "World Bank SP.POP.TOTL UZB 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MAR",
@@ -763,7 +852,8 @@
       "sub": "North Africa",
       "value": 38430770,
       "display": "38.4 million",
-      "sourceRef": "World Bank SP.POP.TOTL MAR 2025"
+      "sourceRef": "World Bank SP.POP.TOTL MAR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "UKR",
@@ -771,7 +861,8 @@
       "sub": "Eastern Europe",
       "value": 38980376,
       "display": "39.0 million",
-      "sourceRef": "World Bank SP.POP.TOTL UKR 2025"
+      "sourceRef": "World Bank SP.POP.TOTL UKR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "AGO",
@@ -779,7 +870,8 @@
       "sub": "Central Africa",
       "value": 39040039,
       "display": "39.0 million",
-      "sourceRef": "World Bank SP.POP.TOTL AGO 2025"
+      "sourceRef": "World Bank SP.POP.TOTL AGO 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "CAN",
@@ -787,7 +879,8 @@
       "sub": "North America",
       "value": 41651653,
       "display": "41.7 million",
-      "sourceRef": "World Bank SP.POP.TOTL CAN 2025"
+      "sourceRef": "World Bank SP.POP.TOTL CAN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "YEM",
@@ -795,7 +888,8 @@
       "sub": "West Asia",
       "value": 41773878,
       "display": "41.8 million",
-      "sourceRef": "World Bank SP.POP.TOTL YEM 2025"
+      "sourceRef": "World Bank SP.POP.TOTL YEM 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "AFG",
@@ -803,7 +897,8 @@
       "sub": "South Asia",
       "value": 43844111,
       "display": "43.8 million",
-      "sourceRef": "World Bank SP.POP.TOTL AFG 2025"
+      "sourceRef": "World Bank SP.POP.TOTL AFG 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ARG",
@@ -811,7 +906,8 @@
       "sub": "South America",
       "value": 45851378,
       "display": "45.9 million",
-      "sourceRef": "World Bank SP.POP.TOTL ARG 2025"
+      "sourceRef": "World Bank SP.POP.TOTL ARG 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "IRQ",
@@ -819,7 +915,8 @@
       "sub": "West Asia",
       "value": 47020774,
       "display": "47.0 million",
-      "sourceRef": "World Bank SP.POP.TOTL IRQ 2025"
+      "sourceRef": "World Bank SP.POP.TOTL IRQ 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "DZA",
@@ -827,7 +924,8 @@
       "sub": "North Africa",
       "value": 47435312,
       "display": "47.4 million",
-      "sourceRef": "World Bank SP.POP.TOTL DZA 2025"
+      "sourceRef": "World Bank SP.POP.TOTL DZA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ESP",
@@ -835,7 +933,8 @@
       "sub": "Southern Europe",
       "value": 49355143,
       "display": "49.4 million",
-      "sourceRef": "World Bank SP.POP.TOTL ESP 2025"
+      "sourceRef": "World Bank SP.POP.TOTL ESP 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "UGA",
@@ -843,7 +942,8 @@
       "sub": "East Africa",
       "value": 51384894,
       "display": "51.4 million",
-      "sourceRef": "World Bank SP.POP.TOTL UGA 2025"
+      "sourceRef": "World Bank SP.POP.TOTL UGA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "SDN",
@@ -851,7 +951,8 @@
       "sub": "North Africa",
       "value": 51662147,
       "display": "51.7 million",
-      "sourceRef": "World Bank SP.POP.TOTL SDN 2025"
+      "sourceRef": "World Bank SP.POP.TOTL SDN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "KOR",
@@ -859,7 +960,8 @@
       "sub": "East Asia",
       "value": 51684564,
       "display": "51.7 million",
-      "sourceRef": "World Bank SP.POP.TOTL KOR 2025"
+      "sourceRef": "World Bank SP.POP.TOTL KOR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "COL",
@@ -867,7 +969,8 @@
       "sub": "South America",
       "value": 53425635,
       "display": "53.4 million",
-      "sourceRef": "World Bank SP.POP.TOTL COL 2025"
+      "sourceRef": "World Bank SP.POP.TOTL COL 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MMR",
@@ -875,7 +978,8 @@
       "sub": "Southeast Asia",
       "value": 54850648,
       "display": "54.9 million",
-      "sourceRef": "World Bank SP.POP.TOTL MMR 2025"
+      "sourceRef": "World Bank SP.POP.TOTL MMR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "KEN",
@@ -883,7 +987,8 @@
       "sub": "East Africa",
       "value": 57532493,
       "display": "57.5 million",
-      "sourceRef": "World Bank SP.POP.TOTL KEN 2025"
+      "sourceRef": "World Bank SP.POP.TOTL KEN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ITA",
@@ -891,7 +996,8 @@
       "sub": "Southern Europe",
       "value": 58915656,
       "display": "58.9 million",
-      "sourceRef": "World Bank SP.POP.TOTL ITA 2025"
+      "sourceRef": "World Bank SP.POP.TOTL ITA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ZAF",
@@ -899,7 +1005,8 @@
       "sub": "Southern Africa",
       "value": 64747319,
       "display": "64.7 million",
-      "sourceRef": "World Bank SP.POP.TOTL ZAF 2025"
+      "sourceRef": "World Bank SP.POP.TOTL ZAF 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "FRA",
@@ -907,7 +1014,8 @@
       "sub": "Western Europe",
       "value": 68720337,
       "display": "68.7 million",
-      "sourceRef": "World Bank SP.POP.TOTL FRA 2025"
+      "sourceRef": "World Bank SP.POP.TOTL FRA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "GBR",
@@ -915,7 +1023,8 @@
       "sub": "Northern Europe",
       "value": 69487000,
       "display": "69.5 million",
-      "sourceRef": "World Bank SP.POP.TOTL GBR 2025"
+      "sourceRef": "World Bank SP.POP.TOTL GBR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "TZA",
@@ -923,7 +1032,8 @@
       "sub": "East Africa",
       "value": 70545865,
       "display": "70.5 million",
-      "sourceRef": "World Bank SP.POP.TOTL TZA 2025"
+      "sourceRef": "World Bank SP.POP.TOTL TZA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "THA",
@@ -931,7 +1041,8 @@
       "sub": "Southeast Asia",
       "value": 71619863,
       "display": "71.6 million",
-      "sourceRef": "World Bank SP.POP.TOTL THA 2025"
+      "sourceRef": "World Bank SP.POP.TOTL THA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "DEU",
@@ -939,7 +1050,8 @@
       "sub": "Western Europe",
       "value": 83491249,
       "display": "83.5 million",
-      "sourceRef": "World Bank SP.POP.TOTL DEU 2025"
+      "sourceRef": "World Bank SP.POP.TOTL DEU 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "TUR",
@@ -947,7 +1059,8 @@
       "sub": "West Asia",
       "value": 85878556,
       "display": "85.9 million",
-      "sourceRef": "World Bank SP.POP.TOTL TUR 2025"
+      "sourceRef": "World Bank SP.POP.TOTL TUR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "IRN",
@@ -955,7 +1068,8 @@
       "sub": "South Asia",
       "value": 92417681,
       "display": "92.4 million",
-      "sourceRef": "World Bank SP.POP.TOTL IRN 2025"
+      "sourceRef": "World Bank SP.POP.TOTL IRN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "VNM",
@@ -963,7 +1077,8 @@
       "sub": "Southeast Asia",
       "value": 101598527,
       "display": "102 million",
-      "sourceRef": "World Bank SP.POP.TOTL VNM 2025"
+      "sourceRef": "World Bank SP.POP.TOTL VNM 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "COD",
@@ -971,7 +1086,8 @@
       "sub": "Central Africa",
       "value": 112832473,
       "display": "113 million",
-      "sourceRef": "World Bank SP.POP.TOTL COD 2025"
+      "sourceRef": "World Bank SP.POP.TOTL COD 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "PHL",
@@ -979,7 +1095,8 @@
       "sub": "Southeast Asia",
       "value": 116786962,
       "display": "117 million",
-      "sourceRef": "World Bank SP.POP.TOTL PHL 2025"
+      "sourceRef": "World Bank SP.POP.TOTL PHL 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "EGY",
@@ -987,7 +1104,8 @@
       "sub": "North Africa",
       "value": 118365995,
       "display": "118 million",
-      "sourceRef": "World Bank SP.POP.TOTL EGY 2025"
+      "sourceRef": "World Bank SP.POP.TOTL EGY 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "JPN",
@@ -995,7 +1113,8 @@
       "sub": "East Asia",
       "value": 123366734,
       "display": "123 million",
-      "sourceRef": "World Bank SP.POP.TOTL JPN 2025"
+      "sourceRef": "World Bank SP.POP.TOTL JPN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MEX",
@@ -1003,7 +1122,8 @@
       "sub": "North America",
       "value": 131946900,
       "display": "132 million",
-      "sourceRef": "World Bank SP.POP.TOTL MEX 2025"
+      "sourceRef": "World Bank SP.POP.TOTL MEX 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ETH",
@@ -1011,7 +1131,8 @@
       "sub": "East Africa",
       "value": 135472051,
       "display": "135 million",
-      "sourceRef": "World Bank SP.POP.TOTL ETH 2025"
+      "sourceRef": "World Bank SP.POP.TOTL ETH 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "RUS",
@@ -1019,7 +1140,8 @@
       "sub": "Eastern Europe",
       "value": 143513328,
       "display": "144 million",
-      "sourceRef": "World Bank SP.POP.TOTL RUS 2025"
+      "sourceRef": "World Bank SP.POP.TOTL RUS 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BGD",
@@ -1027,7 +1149,8 @@
       "sub": "South Asia",
       "value": 175686899,
       "display": "176 million",
-      "sourceRef": "World Bank SP.POP.TOTL BGD 2025"
+      "sourceRef": "World Bank SP.POP.TOTL BGD 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BRA",
@@ -1035,7 +1158,8 @@
       "sub": "South America",
       "value": 212812405,
       "display": "213 million",
-      "sourceRef": "World Bank SP.POP.TOTL BRA 2025"
+      "sourceRef": "World Bank SP.POP.TOTL BRA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "NGA",
@@ -1043,7 +1167,8 @@
       "sub": "West Africa",
       "value": 237527782,
       "display": "238 million",
-      "sourceRef": "World Bank SP.POP.TOTL NGA 2025"
+      "sourceRef": "World Bank SP.POP.TOTL NGA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "PAK",
@@ -1051,7 +1176,8 @@
       "sub": "South Asia",
       "value": 255219554,
       "display": "255 million",
-      "sourceRef": "World Bank SP.POP.TOTL PAK 2025"
+      "sourceRef": "World Bank SP.POP.TOTL PAK 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "IDN",
@@ -1059,7 +1185,8 @@
       "sub": "Southeast Asia",
       "value": 285721236,
       "display": "286 million",
-      "sourceRef": "World Bank SP.POP.TOTL IDN 2025"
+      "sourceRef": "World Bank SP.POP.TOTL IDN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "USA",
@@ -1067,7 +1194,8 @@
       "sub": "North America",
       "value": 341784857,
       "display": "342 million",
-      "sourceRef": "World Bank SP.POP.TOTL USA 2025"
+      "sourceRef": "World Bank SP.POP.TOTL USA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "CHN",
@@ -1075,7 +1203,8 @@
       "sub": "East Asia",
       "value": 1406585000,
       "display": "1.41 billion",
-      "sourceRef": "World Bank SP.POP.TOTL CHN 2025"
+      "sourceRef": "World Bank SP.POP.TOTL CHN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "IND",
@@ -1083,7 +1212,8 @@
       "sub": "South Asia",
       "value": 1463865525,
       "display": "1.46 billion",
-      "sourceRef": "World Bank SP.POP.TOTL IND 2025"
+      "sourceRef": "World Bank SP.POP.TOTL IND 2025",
+      "famePercentile": 0.5
     }
   ]
 }

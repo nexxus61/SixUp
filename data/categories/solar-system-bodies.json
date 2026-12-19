@@ -32,6 +32,13 @@
       "sha256": "630ca136d238621352674a91f7584c9eb6828c326b7cd9205746ee6af704a64b",
       "rawFile": "data/raw/qlever-solar-types-1.json",
       "querySha256": "90f5fccf8ea4c4202916a2edc19da147fabaac8aa277cc33d324037b1173d62f"
+    },
+    {
+      "name": "Wikidata API wbgetentities: sitelinks for famePercentile (solar-system-bodies, 45 items, 1 requests)",
+      "url": "https://www.wikidata.org/w/api.php",
+      "retrievedAt": "2026-12-19T20:51:43Z",
+      "sha256": "ba987fc666c129ce425ccb403214ba1b59c1637b67ac40c51b191b633b98db9b",
+      "bytes": 508424
     }
   ],
   "generatedAt": "2026-12-15T19:05:14Z",
@@ -44,7 +51,8 @@
       "sub": "Comet",
       "value": 11,
       "display": "11 km",
-      "sourceRef": "Wikidata Q23054 P2386/P2120"
+      "sourceRef": "Wikidata Q23054 P2386/P2120",
+      "famePercentile": 0.5455
     },
     {
       "id": "Q7548",
@@ -52,7 +60,8 @@
       "sub": "Moon of Mars",
       "value": 12,
       "display": "12 km",
-      "sourceRef": "Wikidata Q7548 P2386/P2120"
+      "sourceRef": "Wikidata Q7548 P2386/P2120",
+      "famePercentile": 0.5682
     },
     {
       "id": "Q16757",
@@ -60,7 +69,8 @@
       "sub": "Moon of Jupiter",
       "value": 16,
       "display": "16 km",
-      "sourceRef": "Wikidata Q16757 P2386/P2120"
+      "sourceRef": "Wikidata Q16757 P2386/P2120",
+      "famePercentile": 0.0909
     },
     {
       "id": "Q16711",
@@ -68,7 +78,8 @@
       "sub": "Asteroid",
       "value": 17,
       "display": "17 km",
-      "sourceRef": "Wikidata Q16711 P2386/P2120"
+      "sourceRef": "Wikidata Q16711 P2386/P2120",
+      "famePercentile": 0.0114
     },
     {
       "id": "Q7547",
@@ -76,7 +87,8 @@
       "sub": "Moon of Mars",
       "value": 22,
       "display": "22 km",
-      "sourceRef": "Wikidata Q7547 P2386/P2120"
+      "sourceRef": "Wikidata Q7547 P2386/P2120",
+      "famePercentile": 0.6818
     },
     {
       "id": "Q16755",
@@ -84,7 +96,8 @@
       "sub": "Moon of Jupiter",
       "value": 43,
       "display": "43 km",
-      "sourceRef": "Wikidata Q16755 P2386/P2120"
+      "sourceRef": "Wikidata Q16755 P2386/P2120",
+      "famePercentile": 0.2045
     },
     {
       "id": "Q16765",
@@ -92,7 +105,8 @@
       "sub": "Moon of Jupiter",
       "value": 99,
       "display": "99 km",
-      "sourceRef": "Wikidata Q16765 P2386/P2120"
+      "sourceRef": "Wikidata Q16765 P2386/P2120",
+      "famePercentile": 0.0455
     },
     {
       "id": "Q3257",
@@ -100,7 +114,8 @@
       "sub": "Moon of Jupiter",
       "value": 167,
       "display": "167 km",
-      "sourceRef": "Wikidata Q3257 P2386/P2120"
+      "sourceRef": "Wikidata Q3257 P2386/P2120",
+      "famePercentile": 0.0909
     },
     {
       "id": "Q15034",
@@ -108,7 +123,8 @@
       "sub": "Moon of Saturn",
       "value": 406,
       "display": "406 km",
-      "sourceRef": "Wikidata Q15034 P2386/P2120"
+      "sourceRef": "Wikidata Q15034 P2386/P2120",
+      "famePercentile": 0.3068
     },
     {
       "id": "Q2640",
@@ -116,7 +132,8 @@
       "sub": "Asteroid",
       "value": 407,
       "display": "407 km",
-      "sourceRef": "Wikidata Q2640 P2386/P2120"
+      "sourceRef": "Wikidata Q2640 P2386/P2120",
+      "famePercentile": 0.3068
     },
     {
       "id": "Q16081",
@@ -124,7 +141,8 @@
       "sub": "Moon of Neptune",
       "value": 419,
       "display": "419 km",
-      "sourceRef": "Wikidata Q16081 P2386/P2120"
+      "sourceRef": "Wikidata Q16081 P2386/P2120",
+      "famePercentile": 0.0114
     },
     {
       "id": "Q3352",
@@ -132,7 +150,8 @@
       "sub": "Moon of Uranus",
       "value": 470,
       "display": "470 km",
-      "sourceRef": "Wikidata Q3352 P2386/P2120"
+      "sourceRef": "Wikidata Q3352 P2386/P2120",
+      "famePercentile": 0.2045
     },
     {
       "id": "Q3303",
@@ -140,7 +159,8 @@
       "sub": "Moon of Saturn",
       "value": 504,
       "display": "504 km",
-      "sourceRef": "Wikidata Q3303 P2386/P2120"
+      "sourceRef": "Wikidata Q3303 P2386/P2120",
+      "famePercentile": 0.4091
     },
     {
       "id": "Q3002",
@@ -148,7 +168,8 @@
       "sub": "Asteroid",
       "value": 512,
       "display": "512 km",
-      "sourceRef": "Wikidata Q3002 P2386/P2120"
+      "sourceRef": "Wikidata Q3002 P2386/P2120",
+      "famePercentile": 0.4318
     },
     {
       "id": "Q3030",
@@ -156,7 +177,8 @@
       "sub": "Asteroid",
       "value": 524,
       "display": "524 km",
-      "sourceRef": "Wikidata Q3030 P2386/P2120"
+      "sourceRef": "Wikidata Q3030 P2386/P2120",
+      "famePercentile": 0.4773
     },
     {
       "id": "Q596",
@@ -164,7 +186,8 @@
       "sub": "Dwarf Planet",
       "value": 939,
       "display": "939 km",
-      "sourceRef": "Wikidata Q596 P2386/P2120"
+      "sourceRef": "Wikidata Q596 P2386/P2120",
+      "famePercentile": 0.75
     },
     {
       "id": "Q15610",
@@ -172,7 +195,8 @@
       "sub": "Dwarf Planet",
       "value": 1010,
       "display": "1,010 km",
-      "sourceRef": "Wikidata Q15610 P2386/P2120"
+      "sourceRef": "Wikidata Q15610 P2386/P2120",
+      "famePercentile": 0.3864
     },
     {
       "id": "Q15047",
@@ -180,7 +204,8 @@
       "sub": "Moon of Saturn",
       "value": 1062,
       "display": "1,062 km",
-      "sourceRef": "Wikidata Q15047 P2386/P2120"
+      "sourceRef": "Wikidata Q15047 P2386/P2120",
+      "famePercentile": 0.0909
     },
     {
       "id": "Q15040",
@@ -188,7 +213,8 @@
       "sub": "Moon of Saturn",
       "value": 1123,
       "display": "1,123 km",
-      "sourceRef": "Wikidata Q15040 P2386/P2120"
+      "sourceRef": "Wikidata Q15040 P2386/P2120",
+      "famePercentile": 0.25
     },
     {
       "id": "Q3343",
@@ -196,7 +222,8 @@
       "sub": "Moon of Uranus",
       "value": 1157,
       "display": "1,157 km",
-      "sourceRef": "Wikidata Q3343 P2386/P2120"
+      "sourceRef": "Wikidata Q3343 P2386/P2120",
+      "famePercentile": 0.1477
     },
     {
       "id": "Q3338",
@@ -204,7 +231,8 @@
       "sub": "Moon of Uranus",
       "value": 1169,
       "display": "1,169 km",
-      "sourceRef": "Wikidata Q3338 P2386/P2120"
+      "sourceRef": "Wikidata Q3338 P2386/P2120",
+      "famePercentile": 0.2045
     },
     {
       "id": "Q6604",
@@ -212,7 +240,8 @@
       "sub": "Moon of Pluto",
       "value": 1210,
       "display": "1,210 km",
-      "sourceRef": "Wikidata Q6604 P2386/P2120"
+      "sourceRef": "Wikidata Q6604 P2386/P2120",
+      "famePercentile": 0.4545
     },
     {
       "id": "Q604",
@@ -220,7 +249,8 @@
       "sub": "Dwarf Planet",
       "value": 1456,
       "display": "1,456 km",
-      "sourceRef": "Wikidata Q604 P2386/P2120"
+      "sourceRef": "Wikidata Q604 P2386/P2120",
+      "famePercentile": 0.6136
     },
     {
       "id": "Q17958",
@@ -228,7 +258,8 @@
       "sub": "Moon of Saturn",
       "value": 1469,
       "display": "1,469 km",
-      "sourceRef": "Wikidata Q17958 P2386/P2120"
+      "sourceRef": "Wikidata Q17958 P2386/P2120",
+      "famePercentile": 0.1477
     },
     {
       "id": "Q3332",
@@ -236,7 +267,8 @@
       "sub": "Moon of Uranus",
       "value": 1523,
       "display": "1,523 km",
-      "sourceRef": "Wikidata Q3332 P2386/P2120"
+      "sourceRef": "Wikidata Q3332 P2386/P2120",
+      "famePercentile": 0.3523
     },
     {
       "id": "Q15050",
@@ -244,7 +276,8 @@
       "sub": "Moon of Saturn",
       "value": 1528,
       "display": "1,528 km",
-      "sourceRef": "Wikidata Q15050 P2386/P2120"
+      "sourceRef": "Wikidata Q15050 P2386/P2120",
+      "famePercentile": 0.2727
     },
     {
       "id": "Q3322",
@@ -252,7 +285,8 @@
       "sub": "Moon of Uranus",
       "value": 1577,
       "display": "1,577 km",
-      "sourceRef": "Wikidata Q3322 P2386/P2120"
+      "sourceRef": "Wikidata Q3322 P2386/P2120",
+      "famePercentile": 0.3523
     },
     {
       "id": "Q611",
@@ -260,7 +294,8 @@
       "sub": "Dwarf Planet",
       "value": 2326,
       "display": "2,326 km",
-      "sourceRef": "Wikidata Q611 P2386/P2120"
+      "sourceRef": "Wikidata Q611 P2386/P2120",
+      "famePercentile": 0.7045
     },
     {
       "id": "Q339",
@@ -268,7 +303,8 @@
       "sub": "Dwarf Planet",
       "value": 2372,
       "display": "2,372 km",
-      "sourceRef": "Wikidata Q339 P2386/P2120"
+      "sourceRef": "Wikidata Q339 P2386/P2120",
+      "famePercentile": 0.7727
     },
     {
       "id": "Q3359",
@@ -276,7 +312,8 @@
       "sub": "Moon of Neptune",
       "value": 2703,
       "display": "2,703 km",
-      "sourceRef": "Wikidata Q3359 P2386/P2120"
+      "sourceRef": "Wikidata Q3359 P2386/P2120",
+      "famePercentile": 0.5
     },
     {
       "id": "Q3143",
@@ -284,7 +321,8 @@
       "sub": "Moon of Jupiter",
       "value": 3122,
       "display": "3,122 km",
-      "sourceRef": "Wikidata Q3143 P2386/P2120"
+      "sourceRef": "Wikidata Q3143 P2386/P2120",
+      "famePercentile": 0.6591
     },
     {
       "id": "Q405",
@@ -292,7 +330,8 @@
       "sub": "Moon of Earth",
       "value": 3475,
       "display": "3,475 km",
-      "sourceRef": "Wikidata Q405 P2386/P2120"
+      "sourceRef": "Wikidata Q405 P2386/P2120",
+      "famePercentile": 0.9545
     },
     {
       "id": "Q3123",
@@ -300,7 +339,8 @@
       "sub": "Moon of Jupiter",
       "value": 3652,
       "display": "3,652 km",
-      "sourceRef": "Wikidata Q3123 P2386/P2120"
+      "sourceRef": "Wikidata Q3123 P2386/P2120",
+      "famePercentile": 0.6136
     },
     {
       "id": "Q3134",
@@ -308,7 +348,8 @@
       "sub": "Moon of Jupiter",
       "value": 4821,
       "display": "4,821 km",
-      "sourceRef": "Wikidata Q3134 P2386/P2120"
+      "sourceRef": "Wikidata Q3134 P2386/P2120",
+      "famePercentile": 0.5227
     },
     {
       "id": "Q308",
@@ -316,7 +357,8 @@
       "sub": "Planet",
       "value": 4878,
       "display": "4,878 km",
-      "sourceRef": "Wikidata Q308 P2386/P2120"
+      "sourceRef": "Wikidata Q308 P2386/P2120",
+      "famePercentile": 0.8864
     },
     {
       "id": "Q2565",
@@ -324,7 +366,8 @@
       "sub": "Moon of Saturn",
       "value": 5148,
       "display": "5,148 km",
-      "sourceRef": "Wikidata Q2565 P2386/P2120"
+      "sourceRef": "Wikidata Q2565 P2386/P2120",
+      "famePercentile": 0.7273
     },
     {
       "id": "Q3169",
@@ -332,7 +375,8 @@
       "sub": "Moon of Jupiter",
       "value": 5262,
       "display": "5,262 km",
-      "sourceRef": "Wikidata Q3169 P2386/P2120"
+      "sourceRef": "Wikidata Q3169 P2386/P2120",
+      "famePercentile": 0.6136
     },
     {
       "id": "Q111",
@@ -340,7 +384,8 @@
       "sub": "Planet",
       "value": 6781,
       "display": "6,781 km",
-      "sourceRef": "Wikidata Q111 P2386/P2120"
+      "sourceRef": "Wikidata Q111 P2386/P2120",
+      "famePercentile": 0.9318
     },
     {
       "id": "Q313",
@@ -348,7 +393,8 @@
       "sub": "Planet",
       "value": 12104,
       "display": "12,104 km",
-      "sourceRef": "Wikidata Q313 P2386/P2120"
+      "sourceRef": "Wikidata Q313 P2386/P2120",
+      "famePercentile": 0.9091
     },
     {
       "id": "Q2",
@@ -356,7 +402,8 @@
       "sub": "Planet",
       "value": 12711,
       "display": "12,711 km",
-      "sourceRef": "Wikidata Q2 P2386/P2120"
+      "sourceRef": "Wikidata Q2 P2386/P2120",
+      "famePercentile": 1.0
     },
     {
       "id": "Q332",
@@ -364,7 +411,8 @@
       "sub": "Planet",
       "value": 49528,
       "display": "49,528 km",
-      "sourceRef": "Wikidata Q332 P2386/P2120"
+      "sourceRef": "Wikidata Q332 P2386/P2120",
+      "famePercentile": 0.7955
     },
     {
       "id": "Q324",
@@ -372,7 +420,8 @@
       "sub": "Planet",
       "value": 50727,
       "display": "50,727 km",
-      "sourceRef": "Wikidata Q324 P2386/P2120"
+      "sourceRef": "Wikidata Q324 P2386/P2120",
+      "famePercentile": 0.8295
     },
     {
       "id": "Q193",
@@ -380,7 +429,8 @@
       "sub": "Planet",
       "value": 116600,
       "display": "116,600 km",
-      "sourceRef": "Wikidata Q193 P2386/P2120"
+      "sourceRef": "Wikidata Q193 P2386/P2120",
+      "famePercentile": 0.8295
     },
     {
       "id": "Q319",
@@ -388,7 +438,8 @@
       "sub": "Planet",
       "value": 142984,
       "display": "142,984 km",
-      "sourceRef": "Wikidata Q319 P2386/P2120"
+      "sourceRef": "Wikidata Q319 P2386/P2120",
+      "famePercentile": 0.8636
     },
     {
       "id": "Q525",
@@ -396,7 +447,8 @@
       "sub": "Star",
       "value": 1391400,
       "display": "1,391,400 km",
-      "sourceRef": "Wikidata Q525 P2386/P2120"
+      "sourceRef": "Wikidata Q525 P2386/P2120",
+      "famePercentile": 0.9773
     }
   ]
 }

@@ -98,6 +98,13 @@
       "retrievedAt": "2026-12-16T07:40:54Z",
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "bytes": 1475287
+    },
+    {
+      "name": "Wikidata API wbgetentities: sitelinks for famePercentile (websites-apps-launch, 110 items, 3 requests)",
+      "url": "https://www.wikidata.org/w/api.php",
+      "retrievedAt": "2026-12-19T20:52:06Z",
+      "sha256": "102d3a2359167a3df269f10b53bb4a5043a7416b119225081746a293c70ab2a8",
+      "bytes": 597047
     }
   ],
   "generatedAt": "2026-12-16T07:40:54Z",
@@ -110,7 +117,8 @@
       "sub": "Web Platform",
       "value": 1991,
       "display": "1991",
-      "sourceRef": "Wikidata Q31181 P571"
+      "sourceRef": "Wikidata Q31181 P571",
+      "famePercentile": 0.5367
     },
     {
       "id": "Q118398",
@@ -118,7 +126,8 @@
       "sub": "Web Platform",
       "value": 1991,
       "display": "1991",
-      "sourceRef": "Wikidata Q118398 P571"
+      "sourceRef": "Wikidata Q118398 P571",
+      "famePercentile": 0.5642
     },
     {
       "id": "Q381047",
@@ -126,7 +135,8 @@
       "sub": "Browser",
       "value": 1993,
       "display": "1993",
-      "sourceRef": "Wikidata Q381047 P571"
+      "sourceRef": "Wikidata Q381047 P571",
+      "famePercentile": 0.1239
     },
     {
       "id": "Q37093",
@@ -134,7 +144,8 @@
       "sub": "Web Platform",
       "value": 1994,
       "display": "1994",
-      "sourceRef": "Wikidata Q37093 P571"
+      "sourceRef": "Wikidata Q37093 P571",
+      "famePercentile": 0.8899
     },
     {
       "id": "Q1575",
@@ -142,7 +153,8 @@
       "sub": "Browser",
       "value": 1995,
       "display": "1995",
-      "sourceRef": "Wikidata Q1575 P571"
+      "sourceRef": "Wikidata Q1575 P571",
+      "famePercentile": 0.8349
     },
     {
       "id": "Q41242",
@@ -150,7 +162,8 @@
       "sub": "Browser",
       "value": 1995,
       "display": "1995",
-      "sourceRef": "Wikidata Q41242 P571"
+      "sourceRef": "Wikidata Q41242 P571",
+      "famePercentile": 0.7982
     },
     {
       "id": "Q242747",
@@ -158,7 +171,8 @@
       "sub": "App",
       "value": 1995,
       "display": "1995",
-      "sourceRef": "Wikidata Q242747 P577"
+      "sourceRef": "Wikidata Q242747 P577",
+      "famePercentile": 0.2661
     },
     {
       "id": "Q58024",
@@ -166,7 +180,8 @@
       "sub": "E-Commerce",
       "value": 1995,
       "display": "1995",
-      "sourceRef": "Wikidata Q58024 P571"
+      "sourceRef": "Wikidata Q58024 P571",
+      "famePercentile": 0.8073
     },
     {
       "id": "Q58166",
@@ -174,7 +189,8 @@
       "sub": "Social Media",
       "value": 1996,
       "display": "1996",
-      "sourceRef": "Wikidata Q58166 P571"
+      "sourceRef": "Wikidata Q58166 P571",
+      "famePercentile": 0.4495
     },
     {
       "id": "Q178565",
@@ -182,7 +198,8 @@
       "sub": "Browser",
       "value": 1996,
       "display": "1996",
-      "sourceRef": "Wikidata Q178565 P571"
+      "sourceRef": "Wikidata Q178565 P571",
+      "famePercentile": 0.3761
     },
     {
       "id": "Q9366",
@@ -190,7 +207,8 @@
       "sub": "Search Engine",
       "value": 1997,
       "display": "1997",
-      "sourceRef": "Wikidata Q9366 P571"
+      "sourceRef": "Wikidata Q9366 P571",
+      "famePercentile": 0.9083
     },
     {
       "id": "Q180686",
@@ -198,7 +216,8 @@
       "sub": "Search Engine",
       "value": 1997,
       "display": "1997",
-      "sourceRef": "Wikidata Q180686 P571"
+      "sourceRef": "Wikidata Q180686 P571",
+      "famePercentile": 0.6606
     },
     {
       "id": "Q483959",
@@ -206,7 +225,8 @@
       "sub": "E-Commerce",
       "value": 1998,
       "display": "1998",
-      "sourceRef": "Wikidata Q483959 P571"
+      "sourceRef": "Wikidata Q483959 P571",
+      "famePercentile": 0.8257
     },
     {
       "id": "Q188104",
@@ -214,7 +234,8 @@
       "sub": "Web Platform",
       "value": 1998,
       "display": "1998",
-      "sourceRef": "Wikidata Q188104 P571"
+      "sourceRef": "Wikidata Q188104 P571",
+      "famePercentile": 0.2385
     },
     {
       "id": "Q1359568",
@@ -222,7 +243,8 @@
       "sub": "Web Platform",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q1359568 P571"
+      "sourceRef": "Wikidata Q1359568 P571",
+      "famePercentile": 0.633
     },
     {
       "id": "Q171186",
@@ -230,7 +252,8 @@
       "sub": "Social Media",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q171186 P571"
+      "sourceRef": "Wikidata Q171186 P571",
+      "famePercentile": 0.6927
     },
     {
       "id": "Q219523",
@@ -238,7 +261,8 @@
       "sub": "Social Media",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q219523 P571"
+      "sourceRef": "Wikidata Q219523 P571",
+      "famePercentile": 0.2936
     },
     {
       "id": "Q612975",
@@ -246,7 +270,8 @@
       "sub": "Web Platform",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q612975 P571"
+      "sourceRef": "Wikidata Q612975 P571",
+      "famePercentile": 0.1239
     },
     {
       "id": "Q14772",
@@ -254,7 +279,8 @@
       "sub": "Search Engine",
       "value": 2000,
       "display": "2000",
-      "sourceRef": "Wikidata Q14772 P571"
+      "sourceRef": "Wikidata Q14772 P571",
+      "famePercentile": 0.6468
     },
     {
       "id": "Q31964",
@@ -262,7 +288,8 @@
       "sub": "Web Platform",
       "value": 2000,
       "display": "2000",
-      "sourceRef": "Wikidata Q31964 P571"
+      "sourceRef": "Wikidata Q31964 P571",
+      "famePercentile": 0.3532
     },
     {
       "id": "Q5281",
@@ -270,7 +297,8 @@
       "sub": "Search Engine",
       "value": 2000,
       "display": "2000",
-      "sourceRef": "Wikidata Q5281 P571"
+      "sourceRef": "Wikidata Q5281 P571",
+      "famePercentile": 0.6927
     },
     {
       "id": "Q324286",
@@ -278,7 +306,8 @@
       "sub": "Web Platform",
       "value": 2001,
       "display": "2001",
-      "sourceRef": "Wikidata Q324286 P571"
+      "sourceRef": "Wikidata Q324286 P571",
+      "famePercentile": 0.1789
     },
     {
       "id": "Q38840",
@@ -286,7 +315,8 @@
       "sub": "Web Platform",
       "value": 2001,
       "display": "2001",
-      "sourceRef": "Wikidata Q38840 P577"
+      "sourceRef": "Wikidata Q38840 P577",
+      "famePercentile": 0.2385
     },
     {
       "id": "Q12020",
@@ -294,7 +324,8 @@
       "sub": "Search Engine",
       "value": 2002,
       "display": "2002",
-      "sourceRef": "Wikidata Q12020 P571"
+      "sourceRef": "Wikidata Q12020 P571",
+      "famePercentile": 0.4771
     },
     {
       "id": "Q213660",
@@ -302,7 +333,8 @@
       "sub": "Social Media",
       "value": 2002,
       "display": "2002",
-      "sourceRef": "Wikidata Q213660 P571"
+      "sourceRef": "Wikidata Q213660 P571",
+      "famePercentile": 0.7798
     },
     {
       "id": "Q698",
@@ -310,7 +342,8 @@
       "sub": "Browser",
       "value": 2002,
       "display": "2002",
-      "sourceRef": "Wikidata Q698 P571"
+      "sourceRef": "Wikidata Q698 P571",
+      "famePercentile": 0.9541
     },
     {
       "id": "Q183718",
@@ -318,7 +351,8 @@
       "sub": "Social Media",
       "value": 2002,
       "display": "2002",
-      "sourceRef": "Wikidata Q183718 P571"
+      "sourceRef": "Wikidata Q183718 P571",
+      "famePercentile": 0.5642
     },
     {
       "id": "Q4585",
@@ -326,7 +360,8 @@
       "sub": "Web Platform",
       "value": 2003,
       "display": "2003",
-      "sourceRef": "Wikidata Q4585 P571"
+      "sourceRef": "Wikidata Q4585 P571",
+      "famePercentile": 0.2385
     },
     {
       "id": "Q183480",
@@ -334,7 +369,8 @@
       "sub": "Web Platform",
       "value": 2003,
       "display": "2003",
-      "sourceRef": "Wikidata Q183480 P577"
+      "sourceRef": "Wikidata Q183480 P577",
+      "famePercentile": 0.5
     },
     {
       "id": "Q589757",
@@ -342,7 +378,8 @@
       "sub": "Social Media",
       "value": 2003,
       "display": "2003",
-      "sourceRef": "Wikidata Q589757 P571"
+      "sourceRef": "Wikidata Q589757 P571",
+      "famePercentile": 0.422
     },
     {
       "id": "Q40629",
@@ -350,7 +387,8 @@
       "sub": "Social Media",
       "value": 2003,
       "display": "2003",
-      "sourceRef": "Wikidata Q40629 P571"
+      "sourceRef": "Wikidata Q40629 P571",
+      "famePercentile": 0.789
     },
     {
       "id": "Q35773",
@@ -358,7 +396,8 @@
       "sub": "Browser",
       "value": 2003,
       "display": "2003",
-      "sourceRef": "Wikidata Q35773 P577"
+      "sourceRef": "Wikidata Q35773 P577",
+      "famePercentile": 0.7385
     },
     {
       "id": "Q54919",
@@ -366,7 +405,8 @@
       "sub": "Search Engine",
       "value": 2003,
       "display": "2003",
-      "sourceRef": "Wikidata Q54919 P571"
+      "sourceRef": "Wikidata Q54919 P571",
+      "famePercentile": 0.7248
     },
     {
       "id": "Q2017",
@@ -374,7 +414,8 @@
       "sub": "Web Platform",
       "value": 2003,
       "display": "2003",
-      "sourceRef": "Wikidata Q2017 P571"
+      "sourceRef": "Wikidata Q2017 P571",
+      "famePercentile": 0.5
     },
     {
       "id": "Q9593",
@@ -382,7 +423,8 @@
       "sub": "Web Platform",
       "value": 2003,
       "display": "2003",
-      "sourceRef": "Wikidata Q9593 P571"
+      "sourceRef": "Wikidata Q9593 P571",
+      "famePercentile": 0.3532
     },
     {
       "id": "Q493556",
@@ -390,7 +432,8 @@
       "sub": "App",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q493556 P571"
+      "sourceRef": "Wikidata Q493556 P571",
+      "famePercentile": 0.0046
     },
     {
       "id": "Q355",
@@ -398,7 +441,8 @@
       "sub": "Social Media",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q355 P571"
+      "sourceRef": "Wikidata Q355 P571",
+      "famePercentile": 1.0
     },
     {
       "id": "Q103204",
@@ -406,7 +450,8 @@
       "sub": "Web Platform",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q103204 P571"
+      "sourceRef": "Wikidata Q103204 P571",
+      "famePercentile": 0.6927
     },
     {
       "id": "Q494817",
@@ -414,7 +459,8 @@
       "sub": "Search Engine",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q494817 P571"
+      "sourceRef": "Wikidata Q494817 P571",
+      "famePercentile": 0.5367
     },
     {
       "id": "Q491674",
@@ -422,7 +468,8 @@
       "sub": "Browser",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q491674 P571"
+      "sourceRef": "Wikidata Q491674 P571",
+      "famePercentile": 0.0459
     },
     {
       "id": "Q156376",
@@ -430,7 +477,8 @@
       "sub": "Streaming",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q156376 P571"
+      "sourceRef": "Wikidata Q156376 P571",
+      "famePercentile": 0.4771
     },
     {
       "id": "Q565",
@@ -438,7 +486,8 @@
       "sub": "Search Engine",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q565 P571"
+      "sourceRef": "Wikidata Q565 P571",
+      "famePercentile": 0.9725
     },
     {
       "id": "Q13679",
@@ -446,7 +495,8 @@
       "sub": "Web Platform",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q13679 P571"
+      "sourceRef": "Wikidata Q13679 P571",
+      "famePercentile": 0.844
     },
     {
       "id": "Q769222",
@@ -454,7 +504,8 @@
       "sub": "Web Platform",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q769222 P571"
+      "sourceRef": "Wikidata Q769222 P571",
+      "famePercentile": 0.1789
     },
     {
       "id": "Q220577",
@@ -462,7 +513,8 @@
       "sub": "Web Platform",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q220577 P577"
+      "sourceRef": "Wikidata Q220577 P577",
+      "famePercentile": 0.4495
     },
     {
       "id": "Q12013",
@@ -470,7 +522,8 @@
       "sub": "Web Platform",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q12013 P571"
+      "sourceRef": "Wikidata Q12013 P571",
+      "famePercentile": 0.8624
     },
     {
       "id": "Q1136",
@@ -478,7 +531,8 @@
       "sub": "Social Media",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q1136 P571"
+      "sourceRef": "Wikidata Q1136 P571",
+      "famePercentile": 0.8165
     },
     {
       "id": "Q866",
@@ -486,7 +540,8 @@
       "sub": "Streaming",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q866 P571"
+      "sourceRef": "Wikidata Q866 P571",
+      "famePercentile": 0.9908
     },
     {
       "id": "Q643420",
@@ -494,7 +549,8 @@
       "sub": "Web Platform",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q643420 P571"
+      "sourceRef": "Wikidata Q643420 P571",
+      "famePercentile": 0.1239
     },
     {
       "id": "Q1142035",
@@ -502,7 +558,8 @@
       "sub": "Streaming",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q1142035 P571"
+      "sourceRef": "Wikidata Q1142035 P571",
+      "famePercentile": 0.0734
     },
     {
       "id": "Q2359213",
@@ -510,7 +567,8 @@
       "sub": "Social Media",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q2359213 P571"
+      "sourceRef": "Wikidata Q2359213 P571",
+      "famePercentile": 0.211
     },
     {
       "id": "Q9344",
@@ -518,7 +576,8 @@
       "sub": "Web Platform",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q9344 P577"
+      "sourceRef": "Wikidata Q9344 P577",
+      "famePercentile": 0.422
     },
     {
       "id": "Q135622",
@@ -526,7 +585,8 @@
       "sub": "Web Platform",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q135622 P577"
+      "sourceRef": "Wikidata Q135622 P577",
+      "famePercentile": 0.8807
     },
     {
       "id": "Q1123836",
@@ -534,7 +594,8 @@
       "sub": "Social Media",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q1123836 P571"
+      "sourceRef": "Wikidata Q1123836 P571",
+      "famePercentile": 0.3165
     },
     {
       "id": "Q156197",
@@ -542,7 +603,8 @@
       "sub": "Browser",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q156197 P571"
+      "sourceRef": "Wikidata Q156197 P571",
+      "famePercentile": 0.0459
     },
     {
       "id": "Q689141",
@@ -550,7 +612,8 @@
       "sub": "Streaming",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q689141 P571"
+      "sourceRef": "Wikidata Q689141 P571",
+      "famePercentile": 0.8532
     },
     {
       "id": "Q116933",
@@ -558,7 +621,8 @@
       "sub": "Social Media",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q116933 P571"
+      "sourceRef": "Wikidata Q116933 P571",
+      "famePercentile": 0.7706
     },
     {
       "id": "Q187491",
@@ -566,7 +630,8 @@
       "sub": "Web Platform",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q187491 P571"
+      "sourceRef": "Wikidata Q187491 P571",
+      "famePercentile": 0.3991
     },
     {
       "id": "Q918",
@@ -574,7 +639,8 @@
       "sub": "Social Media",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q918 P571"
+      "sourceRef": "Wikidata Q918 P571",
+      "famePercentile": 0.9817
     },
     {
       "id": "Q364",
@@ -582,7 +648,8 @@
       "sub": "Web Platform",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q364 P571"
+      "sourceRef": "Wikidata Q364 P571",
+      "famePercentile": 0.7569
     },
     {
       "id": "Q213602",
@@ -590,7 +657,8 @@
       "sub": "Web Platform",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q213602 P571"
+      "sourceRef": "Wikidata Q213602 P571",
+      "famePercentile": 0.5367
     },
     {
       "id": "Q1630304",
@@ -598,7 +666,8 @@
       "sub": "Streaming",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q1630304 P571"
+      "sourceRef": "Wikidata Q1630304 P571",
+      "famePercentile": 0.3991
     },
     {
       "id": "Q185179",
@@ -606,7 +675,8 @@
       "sub": "Web Platform",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q185179 P571"
+      "sourceRef": "Wikidata Q185179 P571",
+      "famePercentile": 0.211
     },
     {
       "id": "Q864889",
@@ -614,7 +684,8 @@
       "sub": "App",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q864889 P571"
+      "sourceRef": "Wikidata Q864889 P571",
+      "famePercentile": 0.2936
     },
     {
       "id": "Q907311",
@@ -622,7 +693,8 @@
       "sub": "Streaming",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q907311 P571"
+      "sourceRef": "Wikidata Q907311 P571",
+      "famePercentile": 0.945
     },
     {
       "id": "Q568769",
@@ -630,7 +702,8 @@
       "sub": "Social Media",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q568769 P571"
+      "sourceRef": "Wikidata Q568769 P571",
+      "famePercentile": 0.6055
     },
     {
       "id": "Q384060",
@@ -638,7 +711,8 @@
       "sub": "Social Media",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q384060 P571"
+      "sourceRef": "Wikidata Q384060 P571",
+      "famePercentile": 0.6468
     },
     {
       "id": "Q2777905",
@@ -646,7 +720,8 @@
       "sub": "Web Platform",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q2777905 P571"
+      "sourceRef": "Wikidata Q2777905 P571",
+      "famePercentile": 0.0046
     },
     {
       "id": "Q63327",
@@ -654,7 +729,8 @@
       "sub": "Web Platform",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q63327 P571"
+      "sourceRef": "Wikidata Q63327 P571",
+      "famePercentile": 0.4495
     },
     {
       "id": "Q368215",
@@ -662,7 +738,8 @@
       "sub": "E-Commerce",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q368215 P571"
+      "sourceRef": "Wikidata Q368215 P571",
+      "famePercentile": 0.578
     },
     {
       "id": "Q48524",
@@ -670,7 +747,8 @@
       "sub": "Browser",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q48524 P571"
+      "sourceRef": "Wikidata Q48524 P571",
+      "famePercentile": 0.4771
     },
     {
       "id": "Q12805",
@@ -678,7 +756,8 @@
       "sub": "Search Engine",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q12805 P571"
+      "sourceRef": "Wikidata Q12805 P571",
+      "famePercentile": 0.5917
     },
     {
       "id": "Q777",
@@ -686,7 +765,8 @@
       "sub": "Browser",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q777 P577"
+      "sourceRef": "Wikidata Q777 P577",
+      "famePercentile": 0.8991
     },
     {
       "id": "Q623456",
@@ -694,7 +774,8 @@
       "sub": "Web Platform",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q623456 P571"
+      "sourceRef": "Wikidata Q623456 P571",
+      "famePercentile": 0.0459
     },
     {
       "id": "Q754454",
@@ -702,7 +783,8 @@
       "sub": "Web Platform",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q754454 P571"
+      "sourceRef": "Wikidata Q754454 P571",
+      "famePercentile": 0.1239
     },
     {
       "id": "Q107377209",
@@ -710,7 +792,8 @@
       "sub": "E-Commerce",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q107377209 P571"
+      "sourceRef": "Wikidata Q107377209 P571",
+      "famePercentile": 0.1239
     },
     {
       "id": "Q16958215",
@@ -718,7 +801,8 @@
       "sub": "Social Media",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q16958215 P571"
+      "sourceRef": "Wikidata Q16958215 P571",
+      "famePercentile": 0.2661
     },
     {
       "id": "Q207656",
@@ -726,7 +810,8 @@
       "sub": "Web Platform",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q207656 P571"
+      "sourceRef": "Wikidata Q207656 P571",
+      "famePercentile": 0.0229
     },
     {
       "id": "Q1282139",
@@ -734,7 +819,8 @@
       "sub": "Search Engine",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q1282139 P571"
+      "sourceRef": "Wikidata Q1282139 P571",
+      "famePercentile": 0.1239
     },
     {
       "id": "Q182496",
@@ -742,7 +828,8 @@
       "sub": "Search Engine",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q182496 P571"
+      "sourceRef": "Wikidata Q182496 P571",
+      "famePercentile": 0.7385
     },
     {
       "id": "Q1049511",
@@ -750,7 +837,8 @@
       "sub": "Messaging",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q1049511 P571"
+      "sourceRef": "Wikidata Q1049511 P571",
+      "famePercentile": 0.9174
     },
     {
       "id": "Q207006",
@@ -758,7 +846,8 @@
       "sub": "Web Platform",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q207006 P571"
+      "sourceRef": "Wikidata Q207006 P571",
+      "famePercentile": 0.1789
     },
     {
       "id": "Q16927658",
@@ -766,7 +855,8 @@
       "sub": "Web Platform",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q16927658 P571"
+      "sourceRef": "Wikidata Q16927658 P571",
+      "famePercentile": 0.0734
     },
     {
       "id": "Q209330",
@@ -774,7 +864,8 @@
       "sub": "Social Media",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q209330 P571"
+      "sourceRef": "Wikidata Q209330 P571",
+      "famePercentile": 0.9633
     },
     {
       "id": "Q255381",
@@ -782,7 +873,8 @@
       "sub": "Social Media",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q255381 P571"
+      "sourceRef": "Wikidata Q255381 P571",
+      "famePercentile": 0.7156
     },
     {
       "id": "Q92526",
@@ -790,7 +882,8 @@
       "sub": "Social Media",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q92526 P571"
+      "sourceRef": "Wikidata Q92526 P571",
+      "famePercentile": 0.1239
     },
     {
       "id": "Q602471",
@@ -798,7 +891,8 @@
       "sub": "Social Media",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q602471 P577"
+      "sourceRef": "Wikidata Q602471 P577",
+      "famePercentile": 0.0734
     },
     {
       "id": "Q116947",
@@ -806,7 +900,8 @@
       "sub": "Messaging",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q116947 P571"
+      "sourceRef": "Wikidata Q116947 P571",
+      "famePercentile": 0.5367
     },
     {
       "id": "Q333618",
@@ -814,7 +909,8 @@
       "sub": "Social Media",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q333618 P571"
+      "sourceRef": "Wikidata Q333618 P571",
+      "famePercentile": 0.7569
     },
     {
       "id": "Q283233",
@@ -822,7 +918,8 @@
       "sub": "Social Media",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q283233 P571"
+      "sourceRef": "Wikidata Q283233 P571",
+      "famePercentile": 0.5917
     },
     {
       "id": "Q499962",
@@ -830,7 +927,8 @@
       "sub": "Web Platform",
       "value": 2012,
       "display": "2012",
-      "sourceRef": "Wikidata Q499962 P571"
+      "sourceRef": "Wikidata Q499962 P571",
+      "famePercentile": 0.6193
     },
     {
       "id": "Q15078152",
@@ -838,7 +936,8 @@
       "sub": "Social Media",
       "value": 2012,
       "display": "2012",
-      "sourceRef": "Wikidata Q15078152 P571"
+      "sourceRef": "Wikidata Q15078152 P571",
+      "famePercentile": 0.3349
     },
     {
       "id": "Q13515725",
@@ -846,7 +945,8 @@
       "sub": "Web Platform",
       "value": 2012,
       "display": "2012",
-      "sourceRef": "Wikidata Q13515725 P571"
+      "sourceRef": "Wikidata Q13515725 P571",
+      "famePercentile": 0.2661
     },
     {
       "id": "Q15616276",
@@ -854,7 +954,8 @@
       "sub": "Messaging",
       "value": 2013,
       "display": "2013",
-      "sourceRef": "Wikidata Q15616276 P571"
+      "sourceRef": "Wikidata Q15616276 P571",
+      "famePercentile": 0.8716
     },
     {
       "id": "Q19718090",
@@ -862,7 +963,8 @@
       "sub": "Messaging",
       "value": 2014,
       "display": "2014",
-      "sourceRef": "Wikidata Q19718090 P571"
+      "sourceRef": "Wikidata Q19718090 P571",
+      "famePercentile": 0.5138
     },
     {
       "id": "Q18643737",
@@ -870,7 +972,8 @@
       "sub": "Streaming",
       "value": 2014,
       "display": "2014",
-      "sourceRef": "Wikidata Q18643737 P571"
+      "sourceRef": "Wikidata Q18643737 P571",
+      "famePercentile": 0.1789
     },
     {
       "id": "Q16783523",
@@ -878,7 +981,8 @@
       "sub": "Web Platform",
       "value": 2015,
       "display": "2015",
-      "sourceRef": "Wikidata Q16783523 P571"
+      "sourceRef": "Wikidata Q16783523 P571",
+      "famePercentile": 0.6927
     },
     {
       "id": "Q19834616",
@@ -886,7 +990,8 @@
       "sub": "App",
       "value": 2015,
       "display": "2015",
-      "sourceRef": "Wikidata Q19834616 P571"
+      "sourceRef": "Wikidata Q19834616 P571",
+      "famePercentile": 0.211
     },
     {
       "id": "Q18698690",
@@ -894,7 +999,8 @@
       "sub": "Browser",
       "value": 2015,
       "display": "2015",
-      "sourceRef": "Wikidata Q18698690 P571"
+      "sourceRef": "Wikidata Q18698690 P571",
+      "famePercentile": 0.6697
     },
     {
       "id": "Q18913176",
@@ -902,7 +1008,8 @@
       "sub": "Browser",
       "value": 2015,
       "display": "2015",
-      "sourceRef": "Wikidata Q18913176 P571"
+      "sourceRef": "Wikidata Q18913176 P571",
+      "famePercentile": 0.1239
     },
     {
       "id": "Q22906900",
@@ -910,7 +1017,8 @@
       "sub": "Browser",
       "value": 2016,
       "display": "2016",
-      "sourceRef": "Wikidata Q22906900 P571"
+      "sourceRef": "Wikidata Q22906900 P571",
+      "famePercentile": 0.422
     },
     {
       "id": "Q15893711",
@@ -918,7 +1026,8 @@
       "sub": "App",
       "value": 2016,
       "display": "2016",
-      "sourceRef": "Wikidata Q15893711 P571"
+      "sourceRef": "Wikidata Q15893711 P571",
+      "famePercentile": 0.0229
     },
     {
       "id": "Q48938223",
@@ -926,7 +1035,8 @@
       "sub": "Social Media",
       "value": 2016,
       "display": "2016",
-      "sourceRef": "Wikidata Q48938223 P571"
+      "sourceRef": "Wikidata Q48938223 P571",
+      "famePercentile": 0.9266
     },
     {
       "id": "Q65359104",
@@ -934,7 +1044,8 @@
       "sub": "Streaming",
       "value": 2020,
       "display": "2020",
-      "sourceRef": "Wikidata Q65359104 P571"
+      "sourceRef": "Wikidata Q65359104 P571",
+      "famePercentile": 0.3165
     },
     {
       "id": "Q78194383",
@@ -942,7 +1053,8 @@
       "sub": "Social Media",
       "value": 2021,
       "display": "2021",
-      "sourceRef": "Wikidata Q78194383 P571"
+      "sourceRef": "Wikidata Q78194383 P571",
+      "famePercentile": 0.3349
     },
     {
       "id": "Q109001687",
@@ -950,7 +1062,8 @@
       "sub": "Social Media",
       "value": 2021,
       "display": "2021",
-      "sourceRef": "Wikidata Q109001687 P571"
+      "sourceRef": "Wikidata Q109001687 P571",
+      "famePercentile": 0.3761
     },
     {
       "id": "Q115288326",
@@ -958,7 +1071,8 @@
       "sub": "Search Engine",
       "value": 2022,
       "display": "2022",
-      "sourceRef": "Wikidata Q115288326 P571"
+      "sourceRef": "Wikidata Q115288326 P571",
+      "famePercentile": 0.2936
     },
     {
       "id": "Q115564437",
@@ -966,7 +1080,8 @@
       "sub": "Web Platform",
       "value": 2022,
       "display": "2022",
-      "sourceRef": "Wikidata Q115564437 P577"
+      "sourceRef": "Wikidata Q115564437 P577",
+      "famePercentile": 0.9358
     },
     {
       "id": "Q114258161",
@@ -974,7 +1089,8 @@
       "sub": "E-Commerce",
       "value": 2022,
       "display": "2022",
-      "sourceRef": "Wikidata Q114258161 P571"
+      "sourceRef": "Wikidata Q114258161 P571",
+      "famePercentile": 0.3761
     },
     {
       "id": "Q120281745",
@@ -982,7 +1098,8 @@
       "sub": "Social Media",
       "value": 2023,
       "display": "2023",
-      "sourceRef": "Wikidata Q120281745 P571"
+      "sourceRef": "Wikidata Q120281745 P571",
+      "famePercentile": 0.6193
     }
   ]
 }

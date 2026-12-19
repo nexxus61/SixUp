@@ -35,6 +35,13 @@
       "retrievedAt": "2026-12-16T08:18:06Z",
       "sha256": "b90d6c16b7e2eb32ff0c3d0b219ef6334111444c4625ffc7e9e0c0eac6483058",
       "bytes": 106600
+    },
+    {
+      "name": "Wikidata API wbgetentities: sitelinks for famePercentile (albums-year, 111 items, 3 requests)",
+      "url": "https://www.wikidata.org/w/api.php",
+      "retrievedAt": "2026-12-19T20:50:39Z",
+      "sha256": "23cba927c3e15b2aec94a859922ab59dab67eeb366bc1be79e00afd058c3adca",
+      "bytes": 377371
     }
   ],
   "generatedAt": "2026-12-16T08:17:50Z",
@@ -47,7 +54,8 @@
       "sub": "The Beatles",
       "value": 1963,
       "display": "1963",
-      "sourceRef": "Wikidata Q181826 P577"
+      "sourceRef": "Wikidata Q181826 P577",
+      "famePercentile": 0.9455
     },
     {
       "id": "Q212863",
@@ -55,7 +63,8 @@
       "sub": "The Beach Boys",
       "value": 1966,
       "display": "1966",
-      "sourceRef": "Wikidata Q212863 P577"
+      "sourceRef": "Wikidata Q212863 P577",
+      "famePercentile": 0.7136
     },
     {
       "id": "Q640397",
@@ -63,7 +72,8 @@
       "sub": "The Jimi Hendrix Experience",
       "value": 1967,
       "display": "1967",
-      "sourceRef": "Wikidata Q640397 P577"
+      "sourceRef": "Wikidata Q640397 P577",
+      "famePercentile": 0.0182
     },
     {
       "id": "Q169226",
@@ -71,7 +81,8 @@
       "sub": "The Beatles",
       "value": 1967,
       "display": "1967",
-      "sourceRef": "Wikidata Q169226 P577"
+      "sourceRef": "Wikidata Q169226 P577",
+      "famePercentile": 1.0
     },
     {
       "id": "Q212665",
@@ -79,7 +90,8 @@
       "sub": "The Doors",
       "value": 1967,
       "display": "1967",
-      "sourceRef": "Wikidata Q212665 P577"
+      "sourceRef": "Wikidata Q212665 P577",
+      "famePercentile": 0.6045
     },
     {
       "id": "Q201949",
@@ -87,7 +99,8 @@
       "sub": "The Doors",
       "value": 1967,
       "display": "1967",
-      "sourceRef": "Wikidata Q201949 P577"
+      "sourceRef": "Wikidata Q201949 P577",
+      "famePercentile": 0.9045
     },
     {
       "id": "Q173643",
@@ -95,7 +108,8 @@
       "sub": "The Beatles",
       "value": 1969,
       "display": "1969",
-      "sourceRef": "Wikidata Q173643 P577"
+      "sourceRef": "Wikidata Q173643 P577",
+      "famePercentile": 0.9909
     },
     {
       "id": "Q212799",
@@ -103,7 +117,8 @@
       "sub": "King Crimson",
       "value": 1969,
       "display": "1969",
-      "sourceRef": "Wikidata Q212799 P577"
+      "sourceRef": "Wikidata Q212799 P577",
+      "famePercentile": 0.25
     },
     {
       "id": "Q131392",
@@ -111,7 +126,8 @@
       "sub": "Led Zeppelin",
       "value": 1969,
       "display": "1969",
-      "sourceRef": "Wikidata Q131392 P577"
+      "sourceRef": "Wikidata Q131392 P577",
+      "famePercentile": 0.7773
     },
     {
       "id": "Q209539",
@@ -119,7 +135,8 @@
       "sub": "Led Zeppelin",
       "value": 1969,
       "display": "1969",
-      "sourceRef": "Wikidata Q209539 P577"
+      "sourceRef": "Wikidata Q209539 P577",
+      "famePercentile": 0.7136
     },
     {
       "id": "Q328482",
@@ -127,7 +144,8 @@
       "sub": "Black Sabbath",
       "value": 1970,
       "display": "1970",
-      "sourceRef": "Wikidata Q328482 P577"
+      "sourceRef": "Wikidata Q328482 P577",
+      "famePercentile": 0.5182
     },
     {
       "id": "Q214139",
@@ -135,7 +153,8 @@
       "sub": "The Doors",
       "value": 1970,
       "display": "1970",
-      "sourceRef": "Wikidata Q214139 P577"
+      "sourceRef": "Wikidata Q214139 P577",
+      "famePercentile": 0.5636
     },
     {
       "id": "Q271787",
@@ -143,7 +162,8 @@
       "sub": "Black Sabbath",
       "value": 1970,
       "display": "1970",
-      "sourceRef": "Wikidata Q271787 P577"
+      "sourceRef": "Wikidata Q271787 P577",
+      "famePercentile": 0.5182
     },
     {
       "id": "Q201940",
@@ -151,7 +171,8 @@
       "sub": "Led Zeppelin & Ian Stewart",
       "value": 1971,
       "display": "1971",
-      "sourceRef": "Wikidata Q201940 P577"
+      "sourceRef": "Wikidata Q201940 P577",
+      "famePercentile": 0.75
     },
     {
       "id": "Q682846",
@@ -159,7 +180,8 @@
       "sub": "David Bowie",
       "value": 1972,
       "display": "1972",
-      "sourceRef": "Wikidata Q682846 P577"
+      "sourceRef": "Wikidata Q682846 P577",
+      "famePercentile": 0.1364
     },
     {
       "id": "Q150901",
@@ -167,7 +189,8 @@
       "sub": "Pink Floyd",
       "value": 1973,
       "display": "1973",
-      "sourceRef": "Wikidata Q150901 P577"
+      "sourceRef": "Wikidata Q150901 P577",
+      "famePercentile": 0.9636
     },
     {
       "id": "Q219747",
@@ -175,7 +198,8 @@
       "sub": "Queen",
       "value": 1974,
       "display": "1974",
-      "sourceRef": "Wikidata Q219747 P577"
+      "sourceRef": "Wikidata Q219747 P577",
+      "famePercentile": 0.8545
     },
     {
       "id": "Q193477",
@@ -183,7 +207,8 @@
       "sub": "Queen",
       "value": 1975,
       "display": "1975",
-      "sourceRef": "Wikidata Q193477 P577"
+      "sourceRef": "Wikidata Q193477 P577",
+      "famePercentile": 0.9773
     },
     {
       "id": "Q200872",
@@ -191,7 +216,8 @@
       "sub": "Pink Floyd",
       "value": 1975,
       "display": "1975",
-      "sourceRef": "Wikidata Q200872 P577"
+      "sourceRef": "Wikidata Q200872 P577",
+      "famePercentile": 0.9045
     },
     {
       "id": "Q457275",
@@ -199,7 +225,8 @@
       "sub": "Sex Pistols",
       "value": 1977,
       "display": "1977",
-      "sourceRef": "Wikidata Q457275 P577"
+      "sourceRef": "Wikidata Q457275 P577",
+      "famePercentile": 0.0682
     },
     {
       "id": "Q19003",
@@ -207,7 +234,8 @@
       "sub": "The Clash",
       "value": 1979,
       "display": "1979",
-      "sourceRef": "Wikidata Q19003 P577"
+      "sourceRef": "Wikidata Q19003 P577",
+      "famePercentile": 0.25
     },
     {
       "id": "Q151114",
@@ -215,7 +243,8 @@
       "sub": "Pink Floyd",
       "value": 1979,
       "display": "1979",
-      "sourceRef": "Wikidata Q151114 P577"
+      "sourceRef": "Wikidata Q151114 P577",
+      "famePercentile": 0.8545
     },
     {
       "id": "Q155715",
@@ -223,7 +252,8 @@
       "sub": "AC/DC",
       "value": 1980,
       "display": "1980",
-      "sourceRef": "Wikidata Q155715 P577"
+      "sourceRef": "Wikidata Q155715 P577",
+      "famePercentile": 0.6409
     },
     {
       "id": "Q207662",
@@ -231,7 +261,8 @@
       "sub": "U2",
       "value": 1980,
       "display": "1980",
-      "sourceRef": "Wikidata Q207662 P577"
+      "sourceRef": "Wikidata Q207662 P577",
+      "famePercentile": 0.1364
     },
     {
       "id": "Q209646",
@@ -239,7 +270,8 @@
       "sub": "Iron Maiden",
       "value": 1980,
       "display": "1980",
-      "sourceRef": "Wikidata Q209646 P577"
+      "sourceRef": "Wikidata Q209646 P577",
+      "famePercentile": 0.25
     },
     {
       "id": "Q223858",
@@ -247,7 +279,8 @@
       "sub": "Iron Maiden",
       "value": 1982,
       "display": "1982",
-      "sourceRef": "Wikidata Q223858 P577"
+      "sourceRef": "Wikidata Q223858 P577",
+      "famePercentile": 0.45
     },
     {
       "id": "Q44320",
@@ -255,7 +288,8 @@
       "sub": "Michael Jackson",
       "value": 1982,
       "display": "1982",
-      "sourceRef": "Wikidata Q44320 P577"
+      "sourceRef": "Wikidata Q44320 P577",
+      "famePercentile": 0.9773
     },
     {
       "id": "Q182826",
@@ -263,7 +297,8 @@
       "sub": "Metallica",
       "value": 1983,
       "display": "1983",
-      "sourceRef": "Wikidata Q182826 P577"
+      "sourceRef": "Wikidata Q182826 P577",
+      "famePercentile": 0.9045
     },
     {
       "id": "Q177943",
@@ -271,7 +306,8 @@
       "sub": "Madonna",
       "value": 1983,
       "display": "1983",
-      "sourceRef": "Wikidata Q177943 P577"
+      "sourceRef": "Wikidata Q177943 P577",
+      "famePercentile": 0.45
     },
     {
       "id": "Q476977",
@@ -279,7 +315,8 @@
       "sub": "Iron Maiden",
       "value": 1983,
       "display": "1983",
-      "sourceRef": "Wikidata Q476977 P577"
+      "sourceRef": "Wikidata Q476977 P577",
+      "famePercentile": 0.25
     },
     {
       "id": "Q190989",
@@ -287,7 +324,8 @@
       "sub": "Metallica",
       "value": 1984,
       "display": "1984",
-      "sourceRef": "Wikidata Q190989 P577"
+      "sourceRef": "Wikidata Q190989 P577",
+      "famePercentile": 0.8273
     },
     {
       "id": "Q187507",
@@ -295,7 +333,8 @@
       "sub": "Metallica",
       "value": 1986,
       "display": "1986",
-      "sourceRef": "Wikidata Q187507 P577"
+      "sourceRef": "Wikidata Q187507 P577",
+      "famePercentile": 0.8773
     },
     {
       "id": "Q270690",
@@ -303,7 +342,8 @@
       "sub": "Guns N' Roses",
       "value": 1987,
       "display": "1987",
-      "sourceRef": "Wikidata Q270690 P577"
+      "sourceRef": "Wikidata Q270690 P577",
+      "famePercentile": 0.6045
     },
     {
       "id": "Q44142",
@@ -311,7 +351,8 @@
       "sub": "Michael Jackson",
       "value": 1987,
       "display": "1987",
-      "sourceRef": "Wikidata Q44142 P577"
+      "sourceRef": "Wikidata Q44142 P577",
+      "famePercentile": 0.7136
     },
     {
       "id": "Q152873",
@@ -319,7 +360,8 @@
       "sub": "U2",
       "value": 1987,
       "display": "1987",
-      "sourceRef": "Wikidata Q152873 P577"
+      "sourceRef": "Wikidata Q152873 P577",
+      "famePercentile": 0.5182
     },
     {
       "id": "Q218513",
@@ -327,7 +369,8 @@
       "sub": "Nirvana",
       "value": 1989,
       "display": "1989",
-      "sourceRef": "Wikidata Q218513 P577"
+      "sourceRef": "Wikidata Q218513 P577",
+      "famePercentile": 0.75
     },
     {
       "id": "Q308801",
@@ -335,7 +378,8 @@
       "sub": "U2",
       "value": 1991,
       "display": "1991",
-      "sourceRef": "Wikidata Q308801 P577"
+      "sourceRef": "Wikidata Q308801 P577",
+      "famePercentile": 0.0182
     },
     {
       "id": "Q329396",
@@ -343,7 +387,8 @@
       "sub": "Red Hot Chili Peppers",
       "value": 1991,
       "display": "1991",
-      "sourceRef": "Wikidata Q329396 P577"
+      "sourceRef": "Wikidata Q329396 P577",
+      "famePercentile": 0.0682
     },
     {
       "id": "Q44104",
@@ -351,7 +396,8 @@
       "sub": "Michael Jackson",
       "value": 1991,
       "display": "1991",
-      "sourceRef": "Wikidata Q44104 P577"
+      "sourceRef": "Wikidata Q44104 P577",
+      "famePercentile": 0.6773
     },
     {
       "id": "Q210048",
@@ -359,7 +405,8 @@
       "sub": "Queen",
       "value": 1991,
       "display": "1991",
-      "sourceRef": "Wikidata Q210048 P577"
+      "sourceRef": "Wikidata Q210048 P577",
+      "famePercentile": 0.8773
     },
     {
       "id": "Q17444",
@@ -367,7 +414,8 @@
       "sub": "Nirvana",
       "value": 1991,
       "display": "1991",
-      "sourceRef": "Wikidata Q17444 P577"
+      "sourceRef": "Wikidata Q17444 P577",
+      "famePercentile": 0.9364
     },
     {
       "id": "Q222001",
@@ -375,7 +423,8 @@
       "sub": "Nirvana",
       "value": 1993,
       "display": "1993",
-      "sourceRef": "Wikidata Q222001 P577"
+      "sourceRef": "Wikidata Q222001 P577",
+      "famePercentile": 0.6045
     },
     {
       "id": "Q211292",
@@ -383,7 +432,8 @@
       "sub": "Green Day",
       "value": 1994,
       "display": "1994",
-      "sourceRef": "Wikidata Q211292 P577"
+      "sourceRef": "Wikidata Q211292 P577",
+      "famePercentile": 0.5182
     },
     {
       "id": "Q115374",
@@ -391,7 +441,8 @@
       "sub": "Selena & Suzette Quintanilla",
       "value": 1995,
       "display": "1995",
-      "sourceRef": "Wikidata Q115374 P577"
+      "sourceRef": "Wikidata Q115374 P577",
+      "famePercentile": 0.3636
     },
     {
       "id": "Q213063",
@@ -399,7 +450,8 @@
       "sub": "Rammstein",
       "value": 1995,
       "display": "1995",
-      "sourceRef": "Wikidata Q213063 P577"
+      "sourceRef": "Wikidata Q213063 P577",
+      "famePercentile": 0.3636
     },
     {
       "id": "Q202996",
@@ -407,7 +459,8 @@
       "sub": "Radiohead",
       "value": 1997,
       "display": "1997",
-      "sourceRef": "Wikidata Q202996 P577"
+      "sourceRef": "Wikidata Q202996 P577",
+      "famePercentile": 0.6773
     },
     {
       "id": "Q333655",
@@ -415,7 +468,8 @@
       "sub": "Nightwish",
       "value": 1998,
       "display": "1998",
-      "sourceRef": "Wikidata Q333655 P577"
+      "sourceRef": "Wikidata Q333655 P577",
+      "famePercentile": 0.1364
     },
     {
       "id": "Q220348",
@@ -423,7 +477,8 @@
       "sub": "System of a Down",
       "value": 1998,
       "display": "1998",
-      "sourceRef": "Wikidata Q220348 P577"
+      "sourceRef": "Wikidata Q220348 P577",
+      "famePercentile": 0.25
     },
     {
       "id": "Q219425",
@@ -431,7 +486,8 @@
       "sub": "Red Hot Chili Peppers",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q219425 P577"
+      "sourceRef": "Wikidata Q219425 P577",
+      "famePercentile": 0.5182
     },
     {
       "id": "Q243789",
@@ -439,7 +495,8 @@
       "sub": "Christina Aguilera",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q243789 P577"
+      "sourceRef": "Wikidata Q243789 P577",
+      "famePercentile": 0.0182
     },
     {
       "id": "Q383459",
@@ -447,7 +504,8 @@
       "sub": "Eminem",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q383459 P577"
+      "sourceRef": "Wikidata Q383459 P577",
+      "famePercentile": 0.1364
     },
     {
       "id": "Q190911",
@@ -455,7 +513,8 @@
       "sub": "Britney Spears",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q190911 P577"
+      "sourceRef": "Wikidata Q190911 P577",
+      "famePercentile": 0.5636
     },
     {
       "id": "Q19862",
@@ -463,7 +522,8 @@
       "sub": "Linkin Park",
       "value": 2000,
       "display": "2000",
-      "sourceRef": "Wikidata Q19862 P577"
+      "sourceRef": "Wikidata Q19862 P577",
+      "famePercentile": 0.8545
     },
     {
       "id": "Q220726",
@@ -471,7 +531,8 @@
       "sub": "Radiohead",
       "value": 2000,
       "display": "2000",
-      "sourceRef": "Wikidata Q220726 P577"
+      "sourceRef": "Wikidata Q220726 P577",
+      "famePercentile": 0.25
     },
     {
       "id": "Q131977",
@@ -479,7 +540,8 @@
       "sub": "Coldplay",
       "value": 2000,
       "display": "2000",
-      "sourceRef": "Wikidata Q131977 P577"
+      "sourceRef": "Wikidata Q131977 P577",
+      "famePercentile": 0.0682
     },
     {
       "id": "Q473274",
@@ -487,7 +549,8 @@
       "sub": "Nightwish",
       "value": 2000,
       "display": "2000",
-      "sourceRef": "Wikidata Q473274 P577"
+      "sourceRef": "Wikidata Q473274 P577",
+      "famePercentile": 0.1364
     },
     {
       "id": "Q156710",
@@ -495,7 +558,8 @@
       "sub": "Kylie Minogue",
       "value": 2001,
       "display": "2001",
-      "sourceRef": "Wikidata Q156710 P577"
+      "sourceRef": "Wikidata Q156710 P577",
+      "famePercentile": 0.45
     },
     {
       "id": "Q154601",
@@ -503,7 +567,8 @@
       "sub": "Rammstein",
       "value": 2001,
       "display": "2001",
-      "sourceRef": "Wikidata Q154601 P577"
+      "sourceRef": "Wikidata Q154601 P577",
+      "famePercentile": 0.25
     },
     {
       "id": "Q218971",
@@ -511,7 +576,8 @@
       "sub": "System of a Down",
       "value": 2001,
       "display": "2001",
-      "sourceRef": "Wikidata Q218971 P577"
+      "sourceRef": "Wikidata Q218971 P577",
+      "famePercentile": 0.45
     },
     {
       "id": "Q486113",
@@ -519,7 +585,8 @@
       "sub": "Lordi",
       "value": 2002,
       "display": "2002",
-      "sourceRef": "Wikidata Q486113 P577"
+      "sourceRef": "Wikidata Q486113 P577",
+      "famePercentile": 0.8
     },
     {
       "id": "Q213039",
@@ -527,7 +594,8 @@
       "sub": "Avril Lavigne",
       "value": 2002,
       "display": "2002",
-      "sourceRef": "Wikidata Q213039 P577"
+      "sourceRef": "Wikidata Q213039 P577",
+      "famePercentile": 0.3636
     },
     {
       "id": "Q155339",
@@ -535,7 +603,8 @@
       "sub": "Eminem",
       "value": 2002,
       "display": "2002",
-      "sourceRef": "Wikidata Q155339 P577"
+      "sourceRef": "Wikidata Q155339 P577",
+      "famePercentile": 0.25
     },
     {
       "id": "Q210904",
@@ -543,7 +612,8 @@
       "sub": "Muse",
       "value": 2003,
       "display": "2003",
-      "sourceRef": "Wikidata Q210904 P577"
+      "sourceRef": "Wikidata Q210904 P577",
+      "famePercentile": 0.0682
     },
     {
       "id": "Q208326",
@@ -551,7 +621,8 @@
       "sub": "Kylie Minogue",
       "value": 2003,
       "display": "2003",
-      "sourceRef": "Wikidata Q208326 P577"
+      "sourceRef": "Wikidata Q208326 P577",
+      "famePercentile": 0.25
     },
     {
       "id": "Q127503",
@@ -559,7 +630,8 @@
       "sub": "Beyoncé",
       "value": 2003,
       "display": "2003",
-      "sourceRef": "Wikidata Q127503 P577"
+      "sourceRef": "Wikidata Q127503 P577",
+      "famePercentile": 0.6773
     },
     {
       "id": "Q155612",
@@ -567,7 +639,8 @@
       "sub": "Evanescence",
       "value": 2003,
       "display": "2003",
-      "sourceRef": "Wikidata Q155612 P577"
+      "sourceRef": "Wikidata Q155612 P577",
+      "famePercentile": 0.25
     },
     {
       "id": "Q19858",
@@ -575,7 +648,8 @@
       "sub": "Linkin Park",
       "value": 2003,
       "display": "2003",
-      "sourceRef": "Wikidata Q19858 P577"
+      "sourceRef": "Wikidata Q19858 P577",
+      "famePercentile": 0.8273
     },
     {
       "id": "Q151714",
@@ -583,7 +657,8 @@
       "sub": "Green Day",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q151714 P577"
+      "sourceRef": "Wikidata Q151714 P577",
+      "famePercentile": 0.6045
     },
     {
       "id": "Q208642",
@@ -591,7 +666,8 @@
       "sub": "Rammstein",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q208642 P577"
+      "sourceRef": "Wikidata Q208642 P577",
+      "famePercentile": 0.1364
     },
     {
       "id": "Q151880",
@@ -599,7 +675,8 @@
       "sub": "Madonna",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q151880 P577"
+      "sourceRef": "Wikidata Q151880 P577",
+      "famePercentile": 0.45
     },
     {
       "id": "Q208676",
@@ -607,7 +684,8 @@
       "sub": "Rihanna",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q208676 P577"
+      "sourceRef": "Wikidata Q208676 P577",
+      "famePercentile": 0.45
     },
     {
       "id": "Q158738",
@@ -615,7 +693,8 @@
       "sub": "Coldplay",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q158738 P577"
+      "sourceRef": "Wikidata Q158738 P577",
+      "famePercentile": 0.3636
     },
     {
       "id": "Q193950",
@@ -623,7 +702,8 @@
       "sub": "Beyoncé",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q193950 P577"
+      "sourceRef": "Wikidata Q193950 P577",
+      "famePercentile": 0.7136
     },
     {
       "id": "Q156670",
@@ -631,7 +711,8 @@
       "sub": "Amy Winehouse",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q156670 P577"
+      "sourceRef": "Wikidata Q156670 P577",
+      "famePercentile": 0.0182
     },
     {
       "id": "Q204240",
@@ -639,7 +720,8 @@
       "sub": "Muse",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q204240 P577"
+      "sourceRef": "Wikidata Q204240 P577",
+      "famePercentile": 0.25
     },
     {
       "id": "Q152605",
@@ -647,7 +729,8 @@
       "sub": "Red Hot Chili Peppers",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q152605 P577"
+      "sourceRef": "Wikidata Q152605 P577",
+      "famePercentile": 0.45
     },
     {
       "id": "Q845783",
@@ -655,7 +738,8 @@
       "sub": "Taylor Swift",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q845783 P577"
+      "sourceRef": "Wikidata Q845783 P577",
+      "famePercentile": 0.6409
     },
     {
       "id": "Q486387",
@@ -663,7 +747,8 @@
       "sub": "Lordi",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q486387 P577"
+      "sourceRef": "Wikidata Q486387 P577",
+      "famePercentile": 0.7773
     },
     {
       "id": "Q212822",
@@ -671,7 +756,8 @@
       "sub": "Nightwish",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q212822 P577"
+      "sourceRef": "Wikidata Q212822 P577",
+      "famePercentile": 0.25
     },
     {
       "id": "Q153391",
@@ -679,7 +765,8 @@
       "sub": "Rihanna",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q153391 P577"
+      "sourceRef": "Wikidata Q153391 P577",
+      "famePercentile": 0.3636
     },
     {
       "id": "Q223295",
@@ -687,7 +774,8 @@
       "sub": "Radiohead",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q223295 P577"
+      "sourceRef": "Wikidata Q223295 P577",
+      "famePercentile": 0.25
     },
     {
       "id": "Q19855",
@@ -695,7 +783,8 @@
       "sub": "Linkin Park",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q19855 P577"
+      "sourceRef": "Wikidata Q19855 P577",
+      "famePercentile": 0.75
     },
     {
       "id": "Q192257",
@@ -703,7 +792,8 @@
       "sub": "Avril Lavigne",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q192257 P577"
+      "sourceRef": "Wikidata Q192257 P577",
+      "famePercentile": 0.25
     },
     {
       "id": "Q208902",
@@ -711,7 +801,8 @@
       "sub": "Adele",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q208902 P577"
+      "sourceRef": "Wikidata Q208902 P577",
+      "famePercentile": 0.1364
     },
     {
       "id": "Q19345",
@@ -719,7 +810,8 @@
       "sub": "Britney Spears",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q19345 P577"
+      "sourceRef": "Wikidata Q19345 P577",
+      "famePercentile": 0.5636
     },
     {
       "id": "Q240828",
@@ -727,7 +819,8 @@
       "sub": "Lordi",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q240828 P577"
+      "sourceRef": "Wikidata Q240828 P577",
+      "famePercentile": 0.75
     },
     {
       "id": "Q842214",
@@ -735,7 +828,8 @@
       "sub": "Taylor Swift",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q842214 P577"
+      "sourceRef": "Wikidata Q842214 P577",
+      "famePercentile": 0.6773
     },
     {
       "id": "Q483778",
@@ -743,7 +837,8 @@
       "sub": "Madonna",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q483778 P577"
+      "sourceRef": "Wikidata Q483778 P577",
+      "famePercentile": 0.8273
     },
     {
       "id": "Q147006",
@@ -751,7 +846,8 @@
       "sub": "Beyoncé",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q147006 P577"
+      "sourceRef": "Wikidata Q147006 P577",
+      "famePercentile": 0.8
     },
     {
       "id": "Q1507697",
@@ -759,7 +855,8 @@
       "sub": "Basshunter",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q1507697 P577"
+      "sourceRef": "Wikidata Q1507697 P577",
+      "famePercentile": 0.25
     },
     {
       "id": "Q131182",
@@ -767,7 +864,8 @@
       "sub": "Lady Gaga",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q131182 P577"
+      "sourceRef": "Wikidata Q131182 P577",
+      "famePercentile": 0.9545
     },
     {
       "id": "Q158740",
@@ -775,7 +873,8 @@
       "sub": "Coldplay",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q158740 P577"
+      "sourceRef": "Wikidata Q158740 P577",
+      "famePercentile": 0.3636
     },
     {
       "id": "Q207502",
@@ -783,7 +882,8 @@
       "sub": "Green Day",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q207502 P577"
+      "sourceRef": "Wikidata Q207502 P577",
+      "famePercentile": 0.5636
     },
     {
       "id": "Q791231",
@@ -791,7 +891,8 @@
       "sub": "Basshunter",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q791231 P577"
+      "sourceRef": "Wikidata Q791231 P577",
+      "famePercentile": 0.1364
     },
     {
       "id": "Q245353",
@@ -799,7 +900,8 @@
       "sub": "Eminem",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q245353 P577"
+      "sourceRef": "Wikidata Q245353 P577",
+      "famePercentile": 0.1364
     },
     {
       "id": "Q205168",
@@ -807,7 +909,8 @@
       "sub": "Muse",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q205168 P577"
+      "sourceRef": "Wikidata Q205168 P577",
+      "famePercentile": 0.3636
     },
     {
       "id": "Q206848",
@@ -815,7 +918,8 @@
       "sub": "Kylie Minogue",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q206848 P577"
+      "sourceRef": "Wikidata Q206848 P577",
+      "famePercentile": 0.45
     },
     {
       "id": "Q208340",
@@ -823,7 +927,8 @@
       "sub": "Rihanna",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q208340 P577"
+      "sourceRef": "Wikidata Q208340 P577",
+      "famePercentile": 0.45
     },
     {
       "id": "Q186188",
@@ -831,7 +936,8 @@
       "sub": "Katy Perry",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q186188 P577"
+      "sourceRef": "Wikidata Q186188 P577",
+      "famePercentile": 0.6409
     },
     {
       "id": "Q155169",
@@ -839,7 +945,8 @@
       "sub": "Adele",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q155169 P577"
+      "sourceRef": "Wikidata Q155169 P577",
+      "famePercentile": 0.5636
     },
     {
       "id": "Q164646",
@@ -847,7 +954,8 @@
       "sub": "Lady Gaga",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q164646 P577"
+      "sourceRef": "Wikidata Q164646 P577",
+      "famePercentile": 0.9273
     },
     {
       "id": "Q167554",
@@ -855,7 +963,8 @@
       "sub": "Britney Spears",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q167554 P577"
+      "sourceRef": "Wikidata Q167554 P577",
+      "famePercentile": 0.8
     },
     {
       "id": "Q206334",
@@ -863,7 +972,8 @@
       "sub": "Avril Lavigne",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q206334 P577"
+      "sourceRef": "Wikidata Q206334 P577",
+      "famePercentile": 0.45
     },
     {
       "id": "Q650284",
@@ -871,7 +981,8 @@
       "sub": "One Direction",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q650284 P577"
+      "sourceRef": "Wikidata Q650284 P577",
+      "famePercentile": 0.3636
     },
     {
       "id": "Q13521109",
@@ -879,7 +990,8 @@
       "sub": "Basshunter",
       "value": 2013,
       "display": "2013",
-      "sourceRef": "Wikidata Q13521109 P577"
+      "sourceRef": "Wikidata Q13521109 P577",
+      "famePercentile": 0.0182
     },
     {
       "id": "Q21168841",
@@ -887,7 +999,8 @@
       "sub": "Adele",
       "value": 2015,
       "display": "2015",
-      "sourceRef": "Wikidata Q21168841 P577"
+      "sourceRef": "Wikidata Q21168841 P577",
+      "famePercentile": 0.3636
     },
     {
       "id": "Q37814092",
@@ -895,7 +1008,8 @@
       "sub": "Taylor Swift",
       "value": 2017,
       "display": "2017",
-      "sourceRef": "Wikidata Q37814092 P577"
+      "sourceRef": "Wikidata Q37814092 P577",
+      "famePercentile": 0.6409
     },
     {
       "id": "Q52477911",
@@ -903,7 +1017,8 @@
       "sub": "Ariana Grande",
       "value": 2018,
       "display": "2018",
-      "sourceRef": "Wikidata Q52477911 P577"
+      "sourceRef": "Wikidata Q52477911 P577",
+      "famePercentile": 0.0682
     },
     {
       "id": "Q61157315",
@@ -911,7 +1026,8 @@
       "sub": "Billie Eillish",
       "value": 2019,
       "display": "2019",
-      "sourceRef": "Wikidata Q61157315 P577"
+      "sourceRef": "Wikidata Q61157315 P577",
+      "famePercentile": 0.25
     },
     {
       "id": "Q76962209",
@@ -919,7 +1035,8 @@
       "sub": "Dua Lipa",
       "value": 2020,
       "display": "2020",
-      "sourceRef": "Wikidata Q76962209 P577"
+      "sourceRef": "Wikidata Q76962209 P577",
+      "famePercentile": 0.0682
     },
     {
       "id": "Q131919251",
@@ -927,7 +1044,8 @@
       "sub": "Lady Gaga",
       "value": 2025,
       "display": "2025",
-      "sourceRef": "Wikidata Q131919251 P577"
+      "sourceRef": "Wikidata Q131919251 P577",
+      "famePercentile": 0.9045
     }
   ]
 }

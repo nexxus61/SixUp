@@ -40,7 +40,8 @@
       "sub": "Americas",
       "value": 8016550000,
       "display": "$8.02B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD BRB 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD BRB 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "LIE",
@@ -48,7 +49,8 @@
       "sub": "Europe",
       "value": 8905764270,
       "display": "$8.91B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD LIE 2024"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD LIE 2024",
+      "famePercentile": 0.5
     },
     {
       "id": "MNE",
@@ -56,7 +58,8 @@
       "sub": "Europe",
       "value": 9232801465,
       "display": "$9.23B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD MNE 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD MNE 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MCO",
@@ -64,7 +67,8 @@
       "sub": "Europe",
       "value": 11125788838,
       "display": "$11.1B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD MCO 2024"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD MCO 2024",
+      "famePercentile": 0.5
     },
     {
       "id": "MRT",
@@ -72,7 +76,8 @@
       "sub": "Africa",
       "value": 11679910946,
       "display": "$11.7B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD MRT 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD MRT 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "TGO",
@@ -80,7 +85,8 @@
       "sub": "Africa",
       "value": 11889949067,
       "display": "$11.9B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD TGO 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD TGO 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "GNQ",
@@ -88,7 +94,8 @@
       "sub": "Africa",
       "value": 12823210426,
       "display": "$12.8B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD GNQ 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD GNQ 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "SOM",
@@ -96,7 +103,8 @@
       "sub": "Africa",
       "value": 12995200000,
       "display": "$13.0B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD SOM 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD SOM 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MWI",
@@ -104,7 +112,8 @@
       "sub": "Africa",
       "value": 14918276698,
       "display": "$14.9B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD MWI 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD MWI 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BRN",
@@ -112,7 +121,8 @@
       "sub": "Asia",
       "value": 15031980994,
       "display": "$15.0B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD BRN 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD BRN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "NAM",
@@ -120,7 +130,8 @@
       "sub": "Africa",
       "value": 15080340654,
       "display": "$15.1B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD NAM 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD NAM 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BHS",
@@ -128,7 +139,8 @@
       "sub": "Americas",
       "value": 15832800000,
       "display": "$15.8B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD BHS 2024"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD BHS 2024",
+      "famePercentile": 0.5
     },
     {
       "id": "MUS",
@@ -136,7 +148,8 @@
       "sub": "Africa",
       "value": 16157804492,
       "display": "$16.2B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD MUS 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD MUS 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "COG",
@@ -144,7 +157,8 @@
       "sub": "Africa",
       "value": 16306633779,
       "display": "$16.3B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD COG 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD COG 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "RWA",
@@ -152,7 +166,8 @@
       "sub": "Africa",
       "value": 16372132990,
       "display": "$16.4B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD RWA 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD RWA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "TJK",
@@ -160,7 +175,8 @@
       "sub": "Asia",
       "value": 17660626562,
       "display": "$17.7B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD TJK 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD TJK 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "AFG",
@@ -168,7 +184,8 @@
       "sub": "Asia",
       "value": 17778508876,
       "display": "$17.8B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD AFG 2024"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD AFG 2024",
+      "famePercentile": 0.5
     },
     {
       "id": "LAO",
@@ -176,7 +193,8 @@
       "sub": "Asia",
       "value": 18302970219,
       "display": "$18.3B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD LAO 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD LAO 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MKD",
@@ -184,7 +202,8 @@
       "sub": "Europe",
       "value": 19101199817,
       "display": "$19.1B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD MKD 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD MKD 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MDG",
@@ -192,7 +211,8 @@
       "sub": "Africa",
       "value": 19620352036,
       "display": "$19.6B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD MDG 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD MDG 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BWA",
@@ -200,7 +220,8 @@
       "sub": "Africa",
       "value": 19928479839,
       "display": "$19.9B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD BWA 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD BWA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MDA",
@@ -208,7 +229,8 @@
       "sub": "Europe",
       "value": 20351796275,
       "display": "$20.4B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD MDA 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD MDA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "GAB",
@@ -216,7 +238,8 @@
       "sub": "Africa",
       "value": 21427119323,
       "display": "$21.4B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD GAB 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD GAB 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "TCD",
@@ -224,7 +247,8 @@
       "sub": "Africa",
       "value": 21472835225,
       "display": "$21.5B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD TCD 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD TCD 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "NER",
@@ -232,7 +256,8 @@
       "sub": "Africa",
       "value": 21646191388,
       "display": "$21.6B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD NER 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD NER 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "NIC",
@@ -240,7 +265,8 @@
       "sub": "Americas",
       "value": 22237167113,
       "display": "$22.2B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD NIC 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD NIC 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MOZ",
@@ -248,7 +274,8 @@
       "sub": "Africa",
       "value": 22337997046,
       "display": "$22.3B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD MOZ 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD MOZ 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "KGZ",
@@ -256,7 +283,8 @@
       "sub": "Asia",
       "value": 22623752095,
       "display": "$22.6B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD KGZ 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD KGZ 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "JAM",
@@ -264,7 +292,8 @@
       "sub": "Americas",
       "value": 22704903218,
       "display": "$22.7B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD JAM 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD JAM 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BEN",
@@ -272,7 +301,8 @@
       "sub": "Africa",
       "value": 24566420904,
       "display": "$24.6B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD BEN 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD BEN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MNG",
@@ -280,7 +310,8 @@
       "sub": "Asia",
       "value": 25369107325,
       "display": "$25.4B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD MNG 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD MNG 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "TTO",
@@ -288,7 +319,8 @@
       "sub": "Americas",
       "value": 25942749718,
       "display": "$25.9B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD TTO 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD TTO 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "LBN",
@@ -296,7 +328,8 @@
       "sub": "Asia",
       "value": 25971643441,
       "display": "$26.0B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD LBN 2024"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD LBN 2024",
+      "famePercentile": 0.5
     },
     {
       "id": "GUY",
@@ -304,7 +337,8 @@
       "sub": "Americas",
       "value": 27097477218,
       "display": "$27.1B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD GUY 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD GUY 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BFA",
@@ -312,7 +346,8 @@
       "sub": "Africa",
       "value": 27627297461,
       "display": "$27.6B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD BFA 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD BFA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MLT",
@@ -320,7 +355,8 @@
       "sub": "Europe",
       "value": 27771821561,
       "display": "$27.8B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD MLT 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD MLT 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "GIN",
@@ -328,7 +364,8 @@
       "sub": "Africa",
       "value": 28346024753,
       "display": "$28.3B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD GIN 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD GIN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ZMB",
@@ -336,7 +373,8 @@
       "sub": "Africa",
       "value": 28879806220,
       "display": "$28.9B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD ZMB 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD ZMB 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ARM",
@@ -344,7 +382,8 @@
       "sub": "Asia",
       "value": 29243452882,
       "display": "$29.2B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD ARM 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD ARM 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MLI",
@@ -352,7 +391,8 @@
       "sub": "Africa",
       "value": 30069148581,
       "display": "$30.1B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD MLI 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD MLI 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ALB",
@@ -360,7 +400,8 @@
       "sub": "Europe",
       "value": 30540188271,
       "display": "$30.5B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD ALB 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD ALB 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "HTI",
@@ -368,7 +409,8 @@
       "sub": "Americas",
       "value": 32077278409,
       "display": "$32.1B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD HTI 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD HTI 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "PNG",
@@ -376,7 +418,8 @@
       "sub": "Oceania",
       "value": 32498658654,
       "display": "$32.5B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD PNG 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD PNG 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BIH",
@@ -384,7 +427,8 @@
       "sub": "Europe",
       "value": 32599982936,
       "display": "$32.6B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD BIH 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD BIH 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "SLV",
@@ -392,7 +436,8 @@
       "sub": "Americas",
       "value": 36708110000,
       "display": "$36.7B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD SLV 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD SLV 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "SEN",
@@ -400,7 +445,8 @@
       "sub": "Africa",
       "value": 37006536238,
       "display": "$37.0B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD SEN 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD SEN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "GEO",
@@ -408,7 +454,8 @@
       "sub": "Asia",
       "value": 38143612855,
       "display": "$38.1B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD GEO 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD GEO 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ISL",
@@ -416,7 +463,8 @@
       "sub": "Europe",
       "value": 38582528789,
       "display": "$38.6B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD ISL 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD ISL 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "HND",
@@ -424,7 +472,8 @@
       "sub": "Americas",
       "value": 39601409103,
       "display": "$39.6B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD HND 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD HND 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "CYP",
@@ -432,7 +481,8 @@
       "sub": "Europe",
       "value": 41225787247,
       "display": "$41.2B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD CYP 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD CYP 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "NPL",
@@ -440,7 +490,8 @@
       "sub": "Asia",
       "value": 45489810283,
       "display": "$45.5B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD NPL 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD NPL 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "EST",
@@ -448,7 +499,8 @@
       "sub": "Europe",
       "value": 47030833799,
       "display": "$47.0B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD EST 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD EST 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "LBY",
@@ -456,7 +508,8 @@
       "sub": "Africa",
       "value": 48098909614,
       "display": "$48.1B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD LBY 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD LBY 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "LVA",
@@ -464,7 +517,8 @@
       "sub": "Europe",
       "value": 48618869160,
       "display": "$48.6B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD LVA 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD LVA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BHR",
@@ -472,7 +526,8 @@
       "sub": "Asia",
       "value": 48965725532,
       "display": "$49.0B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD BHR 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD BHR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "PRY",
@@ -480,7 +535,8 @@
       "sub": "Americas",
       "value": 49278227554,
       "display": "$49.3B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD PRY 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD PRY 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "TKM",
@@ -488,7 +544,8 @@
       "sub": "Asia",
       "value": 49828621356,
       "display": "$49.8B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD TKM 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD TKM 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ZWE",
@@ -496,7 +553,8 @@
       "sub": "Africa",
       "value": 51215643906,
       "display": "$51.2B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD ZWE 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD ZWE 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "KHM",
@@ -504,7 +562,8 @@
       "sub": "Asia",
       "value": 51267065843,
       "display": "$51.3B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD KHM 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD KHM 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "TUN",
@@ -512,7 +571,8 @@
       "sub": "Africa",
       "value": 57502836548,
       "display": "$57.5B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD TUN 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD TUN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "CMR",
@@ -520,7 +580,8 @@
       "sub": "Africa",
       "value": 58933453924,
       "display": "$58.9B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD CMR 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD CMR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "SDN",
@@ -528,7 +589,8 @@
       "sub": "Africa",
       "value": 60162634574,
       "display": "$60.2B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD SDN 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD SDN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "JOR",
@@ -536,7 +598,8 @@
       "sub": "Asia",
       "value": 61610052535,
       "display": "$61.6B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD JOR 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD JOR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "UGA",
@@ -544,7 +607,8 @@
       "sub": "Africa",
       "value": 61985829288,
       "display": "$62.0B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD UGA 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD UGA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BOL",
@@ -552,7 +616,8 @@
       "sub": "Americas",
       "value": 64768947525,
       "display": "$64.8B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD BOL 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD BOL 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "AZE",
@@ -560,7 +625,8 @@
       "sub": "Asia",
       "value": 75937647059,
       "display": "$75.9B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD AZE 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD AZE 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "SVN",
@@ -568,7 +634,8 @@
       "sub": "Europe",
       "value": 79648204979,
       "display": "$79.6B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD SVN 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD SVN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MMR",
@@ -576,7 +643,8 @@
       "sub": "Asia",
       "value": 81665773810,
       "display": "$81.7B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD MMR 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD MMR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "URY",
@@ -584,7 +652,8 @@
       "sub": "Americas",
       "value": 85347696278,
       "display": "$85.3B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD URY 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD URY 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "TZA",
@@ -592,7 +661,8 @@
       "sub": "Africa",
       "value": 90143496090,
       "display": "$90.1B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD TZA 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD TZA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "PAN",
@@ -600,7 +670,8 @@
       "sub": "Americas",
       "value": 90462600000,
       "display": "$90.5B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD PAN 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD PAN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "COD",
@@ -608,7 +679,8 @@
       "sub": "Africa",
       "value": 91030531317,
       "display": "$91.0B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD COD 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD COD 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BLR",
@@ -616,7 +688,8 @@
       "sub": "Europe",
       "value": 93397215864,
       "display": "$93.4B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD BLR 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD BLR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "LTU",
@@ -624,7 +697,8 @@
       "sub": "Europe",
       "value": 95210150818,
       "display": "$95.2B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD LTU 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD LTU 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "VEN",
@@ -632,7 +706,8 @@
       "sub": "Americas",
       "value": 99661244156,
       "display": "$99.7B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD VEN 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD VEN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "CIV",
@@ -640,7 +715,8 @@
       "sub": "Africa",
       "value": 99773555666,
       "display": "$99.8B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD CIV 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD CIV 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "SRB",
@@ -648,7 +724,8 @@
       "sub": "Europe",
       "value": 99953324473,
       "display": "$100.0B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD SRB 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD SRB 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "LUX",
@@ -656,7 +733,8 @@
       "sub": "Europe",
       "value": 101157829491,
       "display": "$101B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD LUX 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD LUX 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "CRI",
@@ -664,7 +742,8 @@
       "sub": "Americas",
       "value": 102904921157,
       "display": "$103B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD CRI 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD CRI 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "HRV",
@@ -672,7 +751,8 @@
       "sub": "Europe",
       "value": 105060182186,
       "display": "$105B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD HRV 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD HRV 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "LKA",
@@ -680,7 +760,8 @@
       "sub": "Asia",
       "value": 108825231671,
       "display": "$109B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD LKA 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD LKA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "OMN",
@@ -688,7 +769,8 @@
       "sub": "Asia",
       "value": 109604780696,
       "display": "$110B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD OMN 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD OMN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "GHA",
@@ -696,7 +778,8 @@
       "sub": "Africa",
       "value": 114209905279,
       "display": "$114B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD GHA 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD GHA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "AGO",
@@ -704,7 +787,8 @@
       "sub": "Africa",
       "value": 122174889424,
       "display": "$122B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD AGO 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD AGO 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "GTM",
@@ -712,7 +796,8 @@
       "sub": "Americas",
       "value": 123306008821,
       "display": "$123B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD GTM 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD GTM 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ETH",
@@ -720,7 +805,8 @@
       "sub": "Africa",
       "value": 126358758448,
       "display": "$126B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD ETH 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD ETH 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "DOM",
@@ -728,7 +814,8 @@
       "sub": "Americas",
       "value": 127407463759,
       "display": "$127B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD DOM 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD DOM 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ECU",
@@ -736,7 +823,8 @@
       "sub": "Americas",
       "value": 130320560400,
       "display": "$130B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD ECU 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD ECU 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BGR",
@@ -744,7 +832,8 @@
       "sub": "Europe",
       "value": 130777235530,
       "display": "$131B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD BGR 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD BGR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "KEN",
@@ -752,7 +841,8 @@
       "sub": "Africa",
       "value": 135941278879,
       "display": "$136B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD KEN 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD KEN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "UZB",
@@ -760,7 +850,8 @@
       "sub": "Asia",
       "value": 147038081129,
       "display": "$147B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD UZB 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD UZB 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "SVK",
@@ -768,7 +859,8 @@
       "sub": "Europe",
       "value": 154530066507,
       "display": "$155B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD SVK 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD SVK 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "KWT",
@@ -776,7 +868,8 @@
       "sub": "Asia",
       "value": 157209026926,
       "display": "$157B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD KWT 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD KWT 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MAR",
@@ -784,7 +877,8 @@
       "sub": "Africa",
       "value": 182374250612,
       "display": "$182B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD MAR 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD MAR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "UKR",
@@ -792,7 +886,8 @@
       "sub": "Europe",
       "value": 214233312784,
       "display": "$214B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD UKR 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD UKR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "QAT",
@@ -800,7 +895,8 @@
       "sub": "Asia",
       "value": 215559615385,
       "display": "$216B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD QAT 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD QAT 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "HUN",
@@ -808,7 +904,8 @@
       "sub": "Europe",
       "value": 246490213513,
       "display": "$246B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD HUN 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD HUN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "IRQ",
@@ -816,7 +913,8 @@
       "sub": "Asia",
       "value": 254367293538,
       "display": "$254B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD IRQ 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD IRQ 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "NZL",
@@ -824,7 +922,8 @@
       "sub": "Oceania",
       "value": 264057413740,
       "display": "$264B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD NZL 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD NZL 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "GRC",
@@ -832,7 +931,8 @@
       "sub": "Europe",
       "value": 280635521324,
       "display": "$281B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD GRC 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD GRC 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "DZA",
@@ -840,7 +940,8 @@
       "sub": "Africa",
       "value": 287031225988,
       "display": "$287B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD DZA 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD DZA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "NGA",
@@ -848,7 +949,8 @@
       "sub": "Africa",
       "value": 290794361542,
       "display": "$291B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD NGA 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD NGA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "KAZ",
@@ -856,7 +958,8 @@
       "sub": "Asia",
       "value": 306239209650,
       "display": "$306B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD KAZ 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD KAZ 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "FIN",
@@ -864,7 +967,8 @@
       "sub": "Europe",
       "value": 317039368820,
       "display": "$317B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD FIN 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD FIN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "PER",
@@ -872,7 +976,8 @@
       "sub": "Americas",
       "value": 334854659182,
       "display": "$335B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD PER 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD PER 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "PRT",
@@ -880,7 +985,8 @@
       "sub": "Europe",
       "value": 346639825142,
       "display": "$347B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD PRT 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD PRT 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "CHL",
@@ -888,7 +994,8 @@
       "sub": "Americas",
       "value": 357371159575,
       "display": "$357B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD CHL 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD CHL 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "IRN",
@@ -896,7 +1003,8 @@
       "sub": "Asia",
       "value": 362682115433,
       "display": "$363B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD IRN 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD IRN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "EGY",
@@ -904,7 +1012,8 @@
       "sub": "Africa",
       "value": 365254630180,
       "display": "$365B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD EGY 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD EGY 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "CZE",
@@ -912,7 +1021,8 @@
       "sub": "Europe",
       "value": 391026962800,
       "display": "$391B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD CZE 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD CZE 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "PAK",
@@ -920,7 +1030,8 @@
       "sub": "Asia",
       "value": 407307214476,
       "display": "$407B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD PAK 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD PAK 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ZAF",
@@ -928,7 +1039,8 @@
       "sub": "Africa",
       "value": 427184325997,
       "display": "$427B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD ZAF 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD ZAF 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ROU",
@@ -936,7 +1048,8 @@
       "sub": "Europe",
       "value": 428677977855,
       "display": "$429B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD ROU 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD ROU 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BGD",
@@ -944,7 +1057,8 @@
       "sub": "Asia",
       "value": 456319229256,
       "display": "$456B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD BGD 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD BGD 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "COL",
@@ -952,7 +1066,8 @@
       "sub": "Americas",
       "value": 457410034203,
       "display": "$457B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD COL 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD COL 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "DNK",
@@ -960,7 +1075,8 @@
       "sub": "Europe",
       "value": 462526660468,
       "display": "$463B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD DNK 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD DNK 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MYS",
@@ -968,7 +1084,8 @@
       "sub": "Asia",
       "value": 472193128645,
       "display": "$472B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD MYS 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD MYS 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "PHL",
@@ -976,7 +1093,8 @@
       "sub": "Asia",
       "value": 487086123720,
       "display": "$487B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD PHL 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD PHL 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "VNM",
@@ -984,7 +1102,8 @@
       "sub": "Asia",
       "value": 514697215165,
       "display": "$515B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD VNM 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD VNM 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "NOR",
@@ -992,7 +1111,8 @@
       "sub": "Europe",
       "value": 530755719439,
       "display": "$531B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD NOR 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD NOR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ARE",
@@ -1000,7 +1120,8 @@
       "sub": "Asia",
       "value": 552324919096,
       "display": "$552B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD ARE 2024"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD ARE 2024",
+      "famePercentile": 0.5
     },
     {
       "id": "THA",
@@ -1008,7 +1129,8 @@
       "sub": "Asia",
       "value": 577009981112,
       "display": "$577B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD THA 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD THA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "AUT",
@@ -1016,7 +1138,8 @@
       "sub": "Europe",
       "value": 579470021095,
       "display": "$579B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD AUT 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD AUT 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "SGP",
@@ -1024,7 +1147,8 @@
       "sub": "Asia",
       "value": 603869516999,
       "display": "$604B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD SGP 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD SGP 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ISR",
@@ -1032,7 +1156,8 @@
       "sub": "Asia",
       "value": 610777842874,
       "display": "$611B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD ISR 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD ISR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "SWE",
@@ -1040,7 +1165,8 @@
       "sub": "Europe",
       "value": 668998664082,
       "display": "$669B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD SWE 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD SWE 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ARG",
@@ -1048,7 +1174,8 @@
       "sub": "Americas",
       "value": 683097891619,
       "display": "$683B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD ARG 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD ARG 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "IRL",
@@ -1056,7 +1183,8 @@
       "sub": "Europe",
       "value": 721701359046,
       "display": "$722B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD IRL 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD IRL 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BEL",
@@ -1064,7 +1192,8 @@
       "sub": "Europe",
       "value": 725466462860,
       "display": "$725B",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD BEL 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD BEL 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "POL",
@@ -1072,7 +1201,8 @@
       "sub": "Europe",
       "value": 1035491784197,
       "display": "$1.04T",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD POL 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD POL 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "CHE",
@@ -1080,7 +1210,8 @@
       "sub": "Europe",
       "value": 1043529899251,
       "display": "$1.04T",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD CHE 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD CHE 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "SAU",
@@ -1088,7 +1219,8 @@
       "sub": "Asia",
       "value": 1276942933333,
       "display": "$1.28T",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD SAU 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD SAU 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "NLD",
@@ -1096,7 +1228,8 @@
       "sub": "Europe",
       "value": 1332767651100,
       "display": "$1.33T",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD NLD 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD NLD 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "IDN",
@@ -1104,7 +1237,8 @@
       "sub": "Asia",
       "value": 1445642584164,
       "display": "$1.45T",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD IDN 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD IDN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "TUR",
@@ -1112,7 +1246,8 @@
       "sub": "Asia",
       "value": 1597293229287,
       "display": "$1.60T",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD TUR 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD TUR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "AUS",
@@ -1120,7 +1255,8 @@
       "sub": "Oceania",
       "value": 1798518933689,
       "display": "$1.80T",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD AUS 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD AUS 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "MEX",
@@ -1128,7 +1264,8 @@
       "sub": "Americas",
       "value": 1832641364776,
       "display": "$1.83T",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD MEX 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD MEX 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "KOR",
@@ -1136,7 +1273,8 @@
       "sub": "Asia",
       "value": 1872374961553,
       "display": "$1.87T",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD KOR 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD KOR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ESP",
@@ -1144,7 +1282,8 @@
       "sub": "Europe",
       "value": 1906453309986,
       "display": "$1.91T",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD ESP 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD ESP 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "BRA",
@@ -1152,7 +1291,8 @@
       "sub": "Americas",
       "value": 2279920092492,
       "display": "$2.28T",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD BRA 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD BRA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "CAN",
@@ -1160,7 +1300,8 @@
       "sub": "Americas",
       "value": 2319899772426,
       "display": "$2.32T",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD CAN 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD CAN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "ITA",
@@ -1168,7 +1309,8 @@
       "sub": "Europe",
       "value": 2551556954100,
       "display": "$2.55T",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD ITA 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD ITA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "RUS",
@@ -1176,7 +1318,8 @@
       "sub": "Europe",
       "value": 2561310169359,
       "display": "$2.56T",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD RUS 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD RUS 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "FRA",
@@ -1184,7 +1327,8 @@
       "sub": "Europe",
       "value": 3366315927447,
       "display": "$3.37T",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD FRA 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD FRA 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "IND",
@@ -1192,7 +1336,8 @@
       "sub": "Asia",
       "value": 3956067115772,
       "display": "$3.96T",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD IND 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD IND 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "GBR",
@@ -1200,7 +1345,8 @@
       "sub": "Europe",
       "value": 4002587541846,
       "display": "$4.00T",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD GBR 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD GBR 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "JPN",
@@ -1208,7 +1354,8 @@
       "sub": "Asia",
       "value": 4435162999977,
       "display": "$4.44T",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD JPN 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD JPN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "DEU",
@@ -1216,7 +1363,8 @@
       "sub": "Europe",
       "value": 5050922925047,
       "display": "$5.05T",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD DEU 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD DEU 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "CHN",
@@ -1224,7 +1372,8 @@
       "sub": "Asia",
       "value": 19498039388043,
       "display": "$19.5T",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD CHN 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD CHN 2025",
+      "famePercentile": 0.5
     },
     {
       "id": "USA",
@@ -1232,7 +1381,8 @@
       "sub": "Americas",
       "value": 30769700000000,
       "display": "$30.8T",
-      "sourceRef": "World Bank NY.GDP.MKTP.CD USA 2025"
+      "sourceRef": "World Bank NY.GDP.MKTP.CD USA 2025",
+      "famePercentile": 0.5
     }
   ]
 }

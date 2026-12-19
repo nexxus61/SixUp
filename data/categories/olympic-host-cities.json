@@ -133,6 +133,13 @@
       "retrievedAt": "2026-12-16T07:40:54Z",
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "bytes": 1475287
+    },
+    {
+      "name": "Wikidata API wbgetentities: sitelinks for famePercentile (olympic-host-cities, 31 items, 1 requests)",
+      "url": "https://www.wikidata.org/w/api.php",
+      "retrievedAt": "2026-12-19T20:51:39Z",
+      "sha256": "82b70ea0b0fead1fcd77fe5eb980a988ed6f48545f9685e43c36dc49594345d3",
+      "bytes": 315447
     }
   ],
   "generatedAt": "2026-12-16T07:40:54Z",
@@ -145,7 +152,8 @@
       "sub": "Summer Olympics · USA",
       "value": 1904,
       "display": "1904",
-      "sourceRef": "Wikidata Q8098 P580"
+      "sourceRef": "Wikidata Q8098 P580",
+      "famePercentile": 0.75
     },
     {
       "id": "Q8118",
@@ -153,7 +161,8 @@
       "sub": "Summer Olympics · Sweden",
       "value": 1912,
       "display": "1912",
-      "sourceRef": "Wikidata Q8118 P580"
+      "sourceRef": "Wikidata Q8118 P580",
+      "famePercentile": 0.65
     },
     {
       "id": "Q8128",
@@ -161,7 +170,8 @@
       "sub": "Summer Olympics · Belgium",
       "value": 1920,
       "display": "1920",
-      "sourceRef": "Wikidata Q8128 P580"
+      "sourceRef": "Wikidata Q8128 P580",
+      "famePercentile": 0.4667
     },
     {
       "id": "Q9583",
@@ -169,7 +179,8 @@
       "sub": "Winter Olympics · France",
       "value": 1924,
       "display": "1924",
-      "sourceRef": "Wikidata Q9583 P580"
+      "sourceRef": "Wikidata Q9583 P580",
+      "famePercentile": 0.3
     },
     {
       "id": "Q8138",
@@ -177,7 +188,8 @@
       "sub": "Summer Olympics · Netherlands",
       "value": 1928,
       "display": "1928",
-      "sourceRef": "Wikidata Q8138 P580"
+      "sourceRef": "Wikidata Q8138 P580",
+      "famePercentile": 0.5833
     },
     {
       "id": "Q8150",
@@ -185,7 +197,8 @@
       "sub": "Summer Olympics · Germany",
       "value": 1936,
       "display": "1936",
-      "sourceRef": "Wikidata Q8150 P580"
+      "sourceRef": "Wikidata Q8150 P580",
+      "famePercentile": 0.5833
     },
     {
       "id": "Q9600",
@@ -193,7 +206,8 @@
       "sub": "Winter Olympics · Germany",
       "value": 1936,
       "display": "1936",
-      "sourceRef": "Wikidata Q9600 P580"
+      "sourceRef": "Wikidata Q9600 P580",
+      "famePercentile": 0.05
     },
     {
       "id": "Q8407",
@@ -201,7 +215,8 @@
       "sub": "Summer Olympics · Finland",
       "value": 1952,
       "display": "1952",
-      "sourceRef": "Wikidata Q8407 P580"
+      "sourceRef": "Wikidata Q8407 P580",
+      "famePercentile": 0.3333
     },
     {
       "id": "Q9623",
@@ -209,7 +224,8 @@
       "sub": "Winter Olympics · Norway",
       "value": 1952,
       "display": "1952",
-      "sourceRef": "Wikidata Q9623 P580"
+      "sourceRef": "Wikidata Q9623 P580",
+      "famePercentile": 0.1
     },
     {
       "id": "Q8411",
@@ -217,7 +233,8 @@
       "sub": "Summer Olympics · Australia",
       "value": 1956,
       "display": "1956",
-      "sourceRef": "Wikidata Q8411 P580"
+      "sourceRef": "Wikidata Q8411 P580",
+      "famePercentile": 0.3833
     },
     {
       "id": "Q9634",
@@ -225,7 +242,8 @@
       "sub": "Winter Olympics · USA",
       "value": 1960,
       "display": "1960",
-      "sourceRef": "Wikidata Q9634 P580"
+      "sourceRef": "Wikidata Q9634 P580",
+      "famePercentile": 0.0
     },
     {
       "id": "Q8415",
@@ -233,7 +251,8 @@
       "sub": "Summer Olympics · Italy",
       "value": 1960,
       "display": "1960",
-      "sourceRef": "Wikidata Q8415 P580"
+      "sourceRef": "Wikidata Q8415 P580",
+      "famePercentile": 0.4667
     },
     {
       "id": "Q9642",
@@ -241,7 +260,8 @@
       "sub": "Winter Olympics · France",
       "value": 1968,
       "display": "1968",
-      "sourceRef": "Wikidata Q9642 P580"
+      "sourceRef": "Wikidata Q9642 P580",
+      "famePercentile": 0.05
     },
     {
       "id": "Q8429",
@@ -249,7 +269,8 @@
       "sub": "Summer Olympics · Mexico",
       "value": 1968,
       "display": "1968",
-      "sourceRef": "Wikidata Q8429 P580"
+      "sourceRef": "Wikidata Q8429 P580",
+      "famePercentile": 0.3833
     },
     {
       "id": "Q8438",
@@ -257,7 +278,8 @@
       "sub": "Summer Olympics · Germany",
       "value": 1972,
       "display": "1972",
-      "sourceRef": "Wikidata Q8438 P580"
+      "sourceRef": "Wikidata Q8438 P580",
+      "famePercentile": 0.65
     },
     {
       "id": "Q9646",
@@ -265,7 +287,8 @@
       "sub": "Winter Olympics · Japan",
       "value": 1972,
       "display": "1972",
-      "sourceRef": "Wikidata Q9646 P580"
+      "sourceRef": "Wikidata Q9646 P580",
+      "famePercentile": 0.1333
     },
     {
       "id": "Q8444",
@@ -273,7 +296,8 @@
       "sub": "Summer Olympics · Canada",
       "value": 1976,
       "display": "1976",
-      "sourceRef": "Wikidata Q8444 P580"
+      "sourceRef": "Wikidata Q8444 P580",
+      "famePercentile": 0.4667
     },
     {
       "id": "Q8450",
@@ -281,7 +305,8 @@
       "sub": "Summer Olympics · Russia",
       "value": 1980,
       "display": "1980",
-      "sourceRef": "Wikidata Q8450 P580"
+      "sourceRef": "Wikidata Q8450 P580",
+      "famePercentile": 0.8333
     },
     {
       "id": "Q9657",
@@ -289,7 +314,8 @@
       "sub": "Winter Olympics · Bosnia and Herzegovina",
       "value": 1984,
       "display": "1984",
-      "sourceRef": "Wikidata Q9657 P580"
+      "sourceRef": "Wikidata Q9657 P580",
+      "famePercentile": 0.2667
     },
     {
       "id": "Q9658",
@@ -297,7 +323,8 @@
       "sub": "Winter Olympics · Canada",
       "value": 1988,
       "display": "1988",
-      "sourceRef": "Wikidata Q9658 P580"
+      "sourceRef": "Wikidata Q9658 P580",
+      "famePercentile": 0.2333
     },
     {
       "id": "Q8470",
@@ -305,7 +332,8 @@
       "sub": "Summer Olympics · South Korea",
       "value": 1988,
       "display": "1988",
-      "sourceRef": "Wikidata Q8470 P580"
+      "sourceRef": "Wikidata Q8470 P580",
+      "famePercentile": 0.5333
     },
     {
       "id": "Q9660",
@@ -313,7 +341,8 @@
       "sub": "Winter Olympics · France",
       "value": 1992,
       "display": "1992",
-      "sourceRef": "Wikidata Q9660 P580"
+      "sourceRef": "Wikidata Q9660 P580",
+      "famePercentile": 0.1667
     },
     {
       "id": "Q8488",
@@ -321,7 +350,8 @@
       "sub": "Summer Olympics · Spain",
       "value": 1992,
       "display": "1992",
-      "sourceRef": "Wikidata Q8488 P580"
+      "sourceRef": "Wikidata Q8488 P580",
+      "famePercentile": 0.7
     },
     {
       "id": "Q8531",
@@ -329,7 +359,8 @@
       "sub": "Summer Olympics · USA",
       "value": 1996,
       "display": "1996",
-      "sourceRef": "Wikidata Q8531 P580"
+      "sourceRef": "Wikidata Q8531 P580",
+      "famePercentile": 0.75
     },
     {
       "id": "Q9664",
@@ -337,7 +368,8 @@
       "sub": "Winter Olympics · Japan",
       "value": 1998,
       "display": "1998",
-      "sourceRef": "Wikidata Q9664 P580"
+      "sourceRef": "Wikidata Q9664 P580",
+      "famePercentile": 0.2
     },
     {
       "id": "Q8544",
@@ -345,7 +377,8 @@
       "sub": "Summer Olympics · Australia",
       "value": 2000,
       "display": "2000",
-      "sourceRef": "Wikidata Q8544 P580"
+      "sourceRef": "Wikidata Q8544 P580",
+      "famePercentile": 0.8
     },
     {
       "id": "Q9672",
@@ -353,7 +386,8 @@
       "sub": "Winter Olympics · Italy",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q9672 P580"
+      "sourceRef": "Wikidata Q9672 P580",
+      "famePercentile": 0.8667
     },
     {
       "id": "Q9674",
@@ -361,7 +395,8 @@
       "sub": "Winter Olympics · Canada",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q9674 P580"
+      "sourceRef": "Wikidata Q9674 P580",
+      "famePercentile": 0.9333
     },
     {
       "id": "Q9678",
@@ -369,7 +404,8 @@
       "sub": "Winter Olympics · Russia",
       "value": 2014,
       "display": "2014",
-      "sourceRef": "Wikidata Q9678 P580"
+      "sourceRef": "Wikidata Q9678 P580",
+      "famePercentile": 0.9667
     },
     {
       "id": "Q8613",
@@ -377,7 +413,8 @@
       "sub": "Summer Olympics · Brazil",
       "value": 2016,
       "display": "2016",
-      "sourceRef": "Wikidata Q8613 P580"
+      "sourceRef": "Wikidata Q8613 P580",
+      "famePercentile": 1.0
     },
     {
       "id": "Q9680",
@@ -385,7 +422,8 @@
       "sub": "Winter Olympics · South Korea",
       "value": 2018,
       "display": "2018",
-      "sourceRef": "Wikidata Q9680 P580"
+      "sourceRef": "Wikidata Q9680 P580",
+      "famePercentile": 0.9
     }
   ]
 }

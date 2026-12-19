@@ -98,6 +98,13 @@
       "retrievedAt": "2026-12-16T07:01:34Z",
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "bytes": 1475287
+    },
+    {
+      "name": "Wikidata API wbgetentities: sitelinks for famePercentile (companies-founded, 120 items, 3 requests)",
+      "url": "https://www.wikidata.org/w/api.php",
+      "retrievedAt": "2026-12-19T20:50:58Z",
+      "sha256": "e4ab6b3e4a43e5132e5b90a27f24a79b3f8747efac6c7794893237e11ff16c76",
+      "bytes": 751688
     }
   ],
   "generatedAt": "2026-12-16T07:01:34Z",
@@ -110,7 +117,8 @@
       "sub": "Ireland",
       "value": 1759,
       "display": "1759",
-      "sourceRef": "Wikidata Q194297 P571"
+      "sourceRef": "Wikidata Q194297 P571",
+      "famePercentile": 0.0126
     },
     {
       "id": "Q212405",
@@ -118,7 +126,8 @@
       "sub": "Consumer goods · USA",
       "value": 1837,
       "display": "1837",
-      "sourceRef": "Wikidata Q212405 P571"
+      "sourceRef": "Wikidata Q212405 P571",
+      "famePercentile": 0.0126
     },
     {
       "id": "Q81230",
@@ -126,7 +135,8 @@
       "sub": "Tech · Germany",
       "value": 1847,
       "display": "1847",
-      "sourceRef": "Wikidata Q81230 P571"
+      "sourceRef": "Wikidata Q81230 P571",
+      "famePercentile": 0.5714
     },
     {
       "id": "Q206921",
@@ -134,7 +144,8 @@
       "sub": "Pharma · USA",
       "value": 1849,
       "display": "1849",
-      "sourceRef": "Wikidata Q206921 P571"
+      "sourceRef": "Wikidata Q206921 P571",
+      "famePercentile": 0.479
     },
     {
       "id": "Q152051",
@@ -142,7 +153,8 @@
       "sub": "Pharma · Germany",
       "value": 1863,
       "display": "1863",
-      "sourceRef": "Wikidata Q152051 P571"
+      "sourceRef": "Wikidata Q152051 P571",
+      "famePercentile": 0.1092
     },
     {
       "id": "Q1418",
@@ -150,7 +162,8 @@
       "sub": "Tech · Finland",
       "value": 1865,
       "display": "1865",
-      "sourceRef": "Wikidata Q1418 P571"
+      "sourceRef": "Wikidata Q1418 P571",
+      "famePercentile": 0.8697
     },
     {
       "id": "Q160746",
@@ -158,7 +171,8 @@
       "sub": "Food · Switzerland",
       "value": 1866,
       "display": "1866",
-      "sourceRef": "Wikidata Q160746 P571"
+      "sourceRef": "Wikidata Q160746 P571",
+      "famePercentile": 0.7731
     },
     {
       "id": "Q66048",
@@ -166,7 +180,8 @@
       "sub": "Insurance · Germany",
       "value": 1870,
       "display": "1870",
-      "sourceRef": "Wikidata Q66048 P571"
+      "sourceRef": "Wikidata Q66048 P571",
+      "famePercentile": 0.2689
     },
     {
       "id": "Q49125",
@@ -174,7 +189,8 @@
       "sub": "Tech · Japan",
       "value": 1875,
       "display": "1875",
-      "sourceRef": "Wikidata Q49125 P571"
+      "sourceRef": "Wikidata Q49125 P571",
+      "famePercentile": 0.4454
     },
     {
       "id": "Q486269",
@@ -182,7 +198,8 @@
       "sub": "Chemicals · USA",
       "value": 1880,
       "display": "1880",
-      "sourceRef": "Wikidata Q486269 P571"
+      "sourceRef": "Wikidata Q486269 P571",
+      "famePercentile": 0.0504
     },
     {
       "id": "Q156238",
@@ -190,7 +207,8 @@
       "sub": "Energy · USA",
       "value": 1882,
       "display": "1882",
-      "sourceRef": "Wikidata Q156238 P571"
+      "sourceRef": "Wikidata Q156238 P571",
+      "famePercentile": 0.3109
     },
     {
       "id": "Q234021",
@@ -198,7 +216,8 @@
       "sub": "Tech · Germany",
       "value": 1886,
       "display": "1886",
-      "sourceRef": "Wikidata Q234021 P571"
+      "sourceRef": "Wikidata Q234021 P571",
+      "famePercentile": 0.1723
     },
     {
       "id": "Q3295867",
@@ -206,7 +225,8 @@
       "sub": "Consumer goods · USA",
       "value": 1886,
       "display": "1886",
-      "sourceRef": "Wikidata Q3295867 P571"
+      "sourceRef": "Wikidata Q3295867 P571",
+      "famePercentile": 0.3866
     },
     {
       "id": "Q154950",
@@ -214,7 +234,8 @@
       "sub": "Energy · UK",
       "value": 1890,
       "display": "1890",
-      "sourceRef": "Wikidata Q154950 P571"
+      "sourceRef": "Wikidata Q154950 P571",
+      "famePercentile": 0.479
     },
     {
       "id": "Q170416",
@@ -222,7 +243,8 @@
       "sub": "Tech · Netherlands",
       "value": 1891,
       "display": "1891",
-      "sourceRef": "Wikidata Q170416 P571"
+      "sourceRef": "Wikidata Q170416 P571",
+      "famePercentile": 0.5294
     },
     {
       "id": "Q218115",
@@ -230,7 +252,8 @@
       "sub": "Fashion · France",
       "value": 1899,
       "display": "1899",
-      "sourceRef": "Wikidata Q218115 P571"
+      "sourceRef": "Wikidata Q218115 P571",
+      "famePercentile": 0.0504
     },
     {
       "id": "Q27597",
@@ -238,7 +261,8 @@
       "sub": "Automotive · Italy",
       "value": 1899,
       "display": "1899",
-      "sourceRef": "Wikidata Q27597 P571"
+      "sourceRef": "Wikidata Q27597 P571",
+      "famePercentile": 0.6975
     },
     {
       "id": "Q44294",
@@ -246,7 +270,8 @@
       "sub": "Automotive · USA",
       "value": 1903,
       "display": "1903",
-      "sourceRef": "Wikidata Q44294 P571"
+      "sourceRef": "Wikidata Q44294 P571",
+      "famePercentile": 0.916
     },
     {
       "id": "Q62288",
@@ -254,7 +279,8 @@
       "sub": "Construction · Switzerland",
       "value": 1905,
       "display": "1905",
-      "sourceRef": "Wikidata Q62288 P571"
+      "sourceRef": "Wikidata Q62288 P571",
+      "famePercentile": 0.1723
     },
     {
       "id": "Q81965",
@@ -262,7 +288,8 @@
       "sub": "Automotive · USA",
       "value": 1908,
       "display": "1908",
-      "sourceRef": "Wikidata Q81965 P571"
+      "sourceRef": "Wikidata Q81965 P571",
+      "famePercentile": 0.7395
     },
     {
       "id": "Q23317",
@@ -270,7 +297,8 @@
       "sub": "Automotive · Germany",
       "value": 1909,
       "display": "1909",
-      "sourceRef": "Wikidata Q23317 P571"
+      "sourceRef": "Wikidata Q23317 P571",
+      "famePercentile": 0.8992
     },
     {
       "id": "Q152057",
@@ -278,7 +306,8 @@
       "sub": "Energy · UK",
       "value": 1909,
       "display": "1909",
-      "sourceRef": "Wikidata Q152057 P571"
+      "sourceRef": "Wikidata Q152057 P571",
+      "famePercentile": 0.1092
     },
     {
       "id": "Q181642",
@@ -286,7 +315,8 @@
       "sub": "Automotive · Japan",
       "value": 1909,
       "display": "1909",
-      "sourceRef": "Wikidata Q181642 P571"
+      "sourceRef": "Wikidata Q181642 P571",
+      "famePercentile": 0.6261
     },
     {
       "id": "Q26921",
@@ -294,7 +324,8 @@
       "sub": "Automotive · Italy",
       "value": 1910,
       "display": "1910",
-      "sourceRef": "Wikidata Q26921 P571"
+      "sourceRef": "Wikidata Q26921 P571",
+      "famePercentile": 0.5294
     },
     {
       "id": "Q37156",
@@ -302,7 +333,8 @@
       "sub": "Tech · USA",
       "value": 1911,
       "display": "1911",
-      "sourceRef": "Wikidata Q37156 P571"
+      "sourceRef": "Wikidata Q37156 P571",
+      "famePercentile": 0.8824
     },
     {
       "id": "Q193136",
@@ -310,7 +342,8 @@
       "sub": "Fashion · Italy",
       "value": 1913,
       "display": "1913",
-      "sourceRef": "Wikidata Q193136 P571"
+      "sourceRef": "Wikidata Q193136 P571",
+      "famePercentile": 0.1723
     },
     {
       "id": "Q35962",
@@ -318,7 +351,8 @@
       "sub": "Automotive · Italy",
       "value": 1914,
       "display": "1914",
-      "sourceRef": "Wikidata Q35962 P571"
+      "sourceRef": "Wikidata Q35962 P571",
+      "famePercentile": 0.0126
     },
     {
       "id": "Q26678",
@@ -326,7 +360,8 @@
       "sub": "Automotive · Germany",
       "value": 1916,
       "display": "1916",
-      "sourceRef": "Wikidata Q26678 P571"
+      "sourceRef": "Wikidata Q26678 P571",
+      "famePercentile": 0.9286
     },
     {
       "id": "Q66",
@@ -334,7 +369,8 @@
       "sub": "Aerospace · USA",
       "value": 1916,
       "display": "1916",
-      "sourceRef": "Wikidata Q66 P571"
+      "sourceRef": "Wikidata Q66 P571",
+      "famePercentile": 0.8571
     },
     {
       "id": "Q1218180",
@@ -342,7 +378,8 @@
       "sub": "Japan",
       "value": 1917,
       "display": "1917",
-      "sourceRef": "Wikidata Q1218180 P571"
+      "sourceRef": "Wikidata Q1218180 P571",
+      "famePercentile": 0.1723
     },
     {
       "id": "Q53247",
@@ -350,7 +387,8 @@
       "sub": "Tech · Japan",
       "value": 1918,
       "display": "1918",
-      "sourceRef": "Wikidata Q53247 P571"
+      "sourceRef": "Wikidata Q53247 P571",
+      "famePercentile": 0.5714
     },
     {
       "id": "Q8766",
@@ -358,7 +396,8 @@
       "sub": "UK",
       "value": 1919,
       "display": "1919",
-      "sourceRef": "Wikidata Q8766 P571"
+      "sourceRef": "Wikidata Q8766 P571",
+      "famePercentile": 0.6387
     },
     {
       "id": "Q35996",
@@ -366,7 +405,8 @@
       "sub": "Automotive · Japan",
       "value": 1920,
       "display": "1920",
-      "sourceRef": "Wikidata Q35996 P571"
+      "sourceRef": "Wikidata Q35996 P571",
+      "famePercentile": 0.6134
     },
     {
       "id": "Q178516",
@@ -374,7 +414,8 @@
       "sub": "Fashion · Italy",
       "value": 1921,
       "display": "1921",
-      "sourceRef": "Wikidata Q178516 P571"
+      "sourceRef": "Wikidata Q178516 P571",
+      "famePercentile": 0.4454
     },
     {
       "id": "Q58707",
@@ -382,7 +423,8 @@
       "sub": "Airline · Russia",
       "value": 1923,
       "display": "1923",
-      "sourceRef": "Wikidata Q58707 P571"
+      "sourceRef": "Wikidata Q58707 P571",
+      "famePercentile": 0.4454
     },
     {
       "id": "Q7414",
@@ -390,7 +432,8 @@
       "sub": "Media · USA",
       "value": 1923,
       "display": "1923",
-      "sourceRef": "Wikidata Q7414 P571"
+      "sourceRef": "Wikidata Q7414 P571",
+      "famePercentile": 0.9664
     },
     {
       "id": "Q179200",
@@ -398,7 +441,8 @@
       "sub": "Media · USA",
       "value": 1924,
       "display": "1924",
-      "sourceRef": "Wikidata Q179200 P571"
+      "sourceRef": "Wikidata Q179200 P571",
+      "famePercentile": 0.5
     },
     {
       "id": "Q154037",
@@ -406,7 +450,8 @@
       "sub": "Energy · France",
       "value": 1924,
       "display": "1924",
-      "sourceRef": "Wikidata Q154037 P571"
+      "sourceRef": "Wikidata Q154037 P571",
+      "famePercentile": 0.1723
     },
     {
       "id": "Q188920",
@@ -414,7 +459,8 @@
       "sub": "Airline · USA",
       "value": 1925,
       "display": "1925",
-      "sourceRef": "Wikidata Q188920 P571"
+      "sourceRef": "Wikidata Q188920 P571",
+      "famePercentile": 0.4454
     },
     {
       "id": "Q36008",
@@ -422,7 +468,8 @@
       "sub": "Automotive · Germany",
       "value": 1926,
       "display": "1926",
-      "sourceRef": "Wikidata Q36008 P571"
+      "sourceRef": "Wikidata Q36008 P571",
+      "famePercentile": 0.9412
     },
     {
       "id": "Q174769",
@@ -430,7 +477,8 @@
       "sub": "Airline · USA",
       "value": 1926,
       "display": "1926",
-      "sourceRef": "Wikidata Q174769 P571"
+      "sourceRef": "Wikidata Q174769 P571",
+      "famePercentile": 0.5714
     },
     {
       "id": "Q163810",
@@ -438,7 +486,8 @@
       "sub": "Automotive · Sweden",
       "value": 1927,
       "display": "1927",
-      "sourceRef": "Wikidata Q163810 P571"
+      "sourceRef": "Wikidata Q163810 P571",
+      "famePercentile": 0.3866
     },
     {
       "id": "Q157062",
@@ -446,7 +495,8 @@
       "sub": "Consumer goods · UK / Netherlands",
       "value": 1929,
       "display": "1929",
-      "sourceRef": "Wikidata Q157062 P571"
+      "sourceRef": "Wikidata Q157062 P571",
+      "famePercentile": 0.0798
     },
     {
       "id": "Q524757",
@@ -454,7 +504,8 @@
       "sub": "Restaurants · USA",
       "value": 1930,
       "display": "1930",
-      "sourceRef": "Wikidata Q524757 P571"
+      "sourceRef": "Wikidata Q524757 P571",
+      "famePercentile": 0.8193
     },
     {
       "id": "Q40993",
@@ -462,7 +513,8 @@
       "sub": "Automotive · Germany",
       "value": 1931,
       "display": "1931",
-      "sourceRef": "Wikidata Q40993 P571"
+      "sourceRef": "Wikidata Q40993 P571",
+      "famePercentile": 0.7605
     },
     {
       "id": "Q20165",
@@ -470,7 +522,8 @@
       "sub": "Automotive · Japan",
       "value": 1933,
       "display": "1933",
-      "sourceRef": "Wikidata Q20165 P571"
+      "sourceRef": "Wikidata Q20165 P571",
+      "famePercentile": 0.7395
     },
     {
       "id": "Q4548",
@@ -478,7 +531,8 @@
       "sub": "Turkey",
       "value": 1933,
       "display": "1933",
-      "sourceRef": "Wikidata Q4548 P571"
+      "sourceRef": "Wikidata Q4548 P571",
+      "famePercentile": 0.7185
     },
     {
       "id": "Q38903",
@@ -486,7 +540,8 @@
       "sub": "Media · USA",
       "value": 1934,
       "display": "1934",
-      "sourceRef": "Wikidata Q38903 P571"
+      "sourceRef": "Wikidata Q38903 P571",
+      "famePercentile": 0.0798
     },
     {
       "id": "Q185339",
@@ -494,7 +549,8 @@
       "sub": "Airline · Canada",
       "value": 1937,
       "display": "1937",
-      "sourceRef": "Wikidata Q185339 P571"
+      "sourceRef": "Wikidata Q185339 P571",
+      "famePercentile": 0.2395
     },
     {
       "id": "Q62621",
@@ -502,7 +558,8 @@
       "sub": "Tech · Japan",
       "value": 1937,
       "display": "1937",
-      "sourceRef": "Wikidata Q62621 P571"
+      "sourceRef": "Wikidata Q62621 P571",
+      "famePercentile": 0.3109
     },
     {
       "id": "Q53268",
@@ -510,7 +567,8 @@
       "sub": "Automotive · Japan",
       "value": 1937,
       "display": "1937",
-      "sourceRef": "Wikidata Q53268 P571"
+      "sourceRef": "Wikidata Q53268 P571",
+      "famePercentile": 0.9748
     },
     {
       "id": "Q156578",
@@ -518,7 +576,8 @@
       "sub": "Automotive · Germany",
       "value": 1937,
       "display": "1937",
-      "sourceRef": "Wikidata Q156578 P571"
+      "sourceRef": "Wikidata Q156578 P571",
+      "famePercentile": 0.2395
     },
     {
       "id": "Q80978",
@@ -526,7 +585,8 @@
       "sub": "Tech · USA",
       "value": 1939,
       "display": "1939",
-      "sourceRef": "Wikidata Q80978 P571"
+      "sourceRef": "Wikidata Q80978 P571",
+      "famePercentile": 0.6555
     },
     {
       "id": "Q213271",
@@ -534,7 +594,8 @@
       "sub": "Azerbaijan",
       "value": 1940,
       "display": "1940",
-      "sourceRef": "Wikidata Q213271 P571"
+      "sourceRef": "Wikidata Q213271 P571",
+      "famePercentile": 0.5294
     },
     {
       "id": "Q38076",
@@ -542,7 +603,8 @@
       "sub": "Restaurants · USA",
       "value": 1940,
       "display": "1940",
-      "sourceRef": "Wikidata Q38076 P571"
+      "sourceRef": "Wikidata Q38076 P571",
+      "famePercentile": 0.958
     },
     {
       "id": "Q30113",
@@ -550,7 +612,8 @@
       "sub": "Automotive · USA",
       "value": 1941,
       "display": "1941",
-      "sourceRef": "Wikidata Q30113 P571"
+      "sourceRef": "Wikidata Q30113 P571",
+      "famePercentile": 0.1723
     },
     {
       "id": "Q35349",
@@ -558,7 +621,8 @@
       "sub": "Automotive · South Korea",
       "value": 1944,
       "display": "1944",
-      "sourceRef": "Wikidata Q35349 P571"
+      "sourceRef": "Wikidata Q35349 P571",
+      "famePercentile": 0.5966
     },
     {
       "id": "Q584601",
@@ -566,7 +630,8 @@
       "sub": "USA",
       "value": 1945,
       "display": "1945",
-      "sourceRef": "Wikidata Q584601 P571"
+      "sourceRef": "Wikidata Q584601 P571",
+      "famePercentile": 0.9076
     },
     {
       "id": "Q187854",
@@ -574,7 +639,8 @@
       "sub": "Airline · Denmark / Norway",
       "value": 1946,
       "display": "1946",
-      "sourceRef": "Wikidata Q187854 P571"
+      "sourceRef": "Wikidata Q187854 P571",
+      "famePercentile": 0.0504
     },
     {
       "id": "Q41187",
@@ -582,7 +648,8 @@
       "sub": "Tech · Japan",
       "value": 1946,
       "display": "1946",
-      "sourceRef": "Wikidata Q41187 P571"
+      "sourceRef": "Wikidata Q41187 P571",
+      "famePercentile": 0.8908
     },
     {
       "id": "Q27586",
@@ -590,7 +657,8 @@
       "sub": "Automotive · Italy",
       "value": 1947,
       "display": "1947",
-      "sourceRef": "Wikidata Q27586 P571"
+      "sourceRef": "Wikidata Q27586 P571",
+      "famePercentile": 0.8193
     },
     {
       "id": "Q188326",
@@ -598,7 +666,8 @@
       "sub": "Fashion · Sweden",
       "value": 1947,
       "display": "1947",
-      "sourceRef": "Wikidata Q188326 P571"
+      "sourceRef": "Wikidata Q188326 P571",
+      "famePercentile": 0.2689
     },
     {
       "id": "Q136778",
@@ -606,7 +675,8 @@
       "sub": "Conglomerate · South Korea",
       "value": 1947,
       "display": "1947",
-      "sourceRef": "Wikidata Q136778 P571"
+      "sourceRef": "Wikidata Q136778 P571",
+      "famePercentile": 0.5294
     },
     {
       "id": "Q9584",
@@ -614,7 +684,8 @@
       "sub": "Industrial · Japan",
       "value": 1948,
       "display": "1948",
-      "sourceRef": "Wikidata Q9584 P571"
+      "sourceRef": "Wikidata Q9584 P571",
+      "famePercentile": 0.8445
     },
     {
       "id": "Q35886",
@@ -622,7 +693,8 @@
       "sub": "Automotive · Italy",
       "value": 1948,
       "display": "1948",
-      "sourceRef": "Wikidata Q35886 P571"
+      "sourceRef": "Wikidata Q35886 P571",
+      "famePercentile": 0.6723
     },
     {
       "id": "Q157064",
@@ -630,7 +702,8 @@
       "sub": "Fashion · Germany",
       "value": 1948,
       "display": "1948",
-      "sourceRef": "Wikidata Q157064 P571"
+      "sourceRef": "Wikidata Q157064 P571",
+      "famePercentile": 0.2689
     },
     {
       "id": "Q1538507",
@@ -638,7 +711,8 @@
       "sub": "Restaurants · USA",
       "value": 1951,
       "display": "1951",
-      "sourceRef": "Wikidata Q1538507 P571"
+      "sourceRef": "Wikidata Q1538507 P571",
+      "famePercentile": 0.0126
     },
     {
       "id": "Q35339",
@@ -646,7 +720,8 @@
       "sub": "USA",
       "value": 1952,
       "display": "1952",
-      "sourceRef": "Wikidata Q35339 P571"
+      "sourceRef": "Wikidata Q35339 P571",
+      "famePercentile": 0.7395
     },
     {
       "id": "Q158888",
@@ -654,7 +729,8 @@
       "sub": "Industrial · Japan",
       "value": 1955,
       "display": "1955",
-      "sourceRef": "Wikidata Q158888 P571"
+      "sourceRef": "Wikidata Q158888 P571",
+      "famePercentile": 0.7857
     },
     {
       "id": "Q328840",
@@ -662,7 +738,8 @@
       "sub": "Finance · USA",
       "value": 1958,
       "display": "1958",
-      "sourceRef": "Wikidata Q328840 P571"
+      "sourceRef": "Wikidata Q328840 P571",
+      "famePercentile": 0.1092
     },
     {
       "id": "Q122741",
@@ -670,7 +747,8 @@
       "sub": "Video games · Japan",
       "value": 1960,
       "display": "1960",
-      "sourceRef": "Wikidata Q122741 P571"
+      "sourceRef": "Wikidata Q122741 P571",
+      "famePercentile": 0.3866
     },
     {
       "id": "Q334800",
@@ -678,7 +756,8 @@
       "sub": "Consumer goods · USA / Belgium",
       "value": 1961,
       "display": "1961",
-      "sourceRef": "Wikidata Q334800 P571"
+      "sourceRef": "Wikidata Q334800 P571",
+      "famePercentile": 0.1092
     },
     {
       "id": "Q483915",
@@ -686,7 +765,8 @@
       "sub": "Fashion · USA",
       "value": 1964,
       "display": "1964",
-      "sourceRef": "Wikidata Q483915 P571"
+      "sourceRef": "Wikidata Q483915 P571",
+      "famePercentile": 0.7185
     },
     {
       "id": "Q32245",
@@ -694,7 +774,8 @@
       "sub": "Airline · Singapore",
       "value": 1964,
       "display": "1964",
-      "sourceRef": "Wikidata Q32245 P571"
+      "sourceRef": "Wikidata Q32245 P571",
+      "famePercentile": 0.1092
     },
     {
       "id": "Q188822",
@@ -702,7 +783,8 @@
       "sub": "Philippines",
       "value": 1966,
       "display": "1966",
-      "sourceRef": "Wikidata Q188822 P571"
+      "sourceRef": "Wikidata Q188822 P571",
+      "famePercentile": 0.416
     },
     {
       "id": "Q55931",
@@ -710,7 +792,8 @@
       "sub": "Automotive · Germany / South Korea",
       "value": 1967,
       "display": "1967",
-      "sourceRef": "Wikidata Q55931 P571"
+      "sourceRef": "Wikidata Q55931 P571",
+      "famePercentile": 0.5
     },
     {
       "id": "Q248",
@@ -718,7 +801,8 @@
       "sub": "Tech · USA",
       "value": 1968,
       "display": "1968",
-      "sourceRef": "Wikidata Q248 P571"
+      "sourceRef": "Wikidata Q248 P571",
+      "famePercentile": 0.8319
     },
     {
       "id": "Q128896",
@@ -726,7 +810,8 @@
       "sub": "Tech · USA",
       "value": 1969,
       "display": "1969",
-      "sourceRef": "Wikidata Q128896 P571"
+      "sourceRef": "Wikidata Q128896 P571",
+      "famePercentile": 0.5714
     },
     {
       "id": "Q67",
@@ -734,7 +819,8 @@
       "sub": "Aerospace · France",
       "value": 1969,
       "display": "1969",
-      "sourceRef": "Wikidata Q67 P571"
+      "sourceRef": "Wikidata Q67 P571",
+      "famePercentile": 0.8067
     },
     {
       "id": "Q308952",
@@ -742,7 +828,8 @@
       "sub": "Malaysia",
       "value": 1972,
       "display": "1972",
-      "sourceRef": "Wikidata Q308952 P571"
+      "sourceRef": "Wikidata Q308952 P571",
+      "famePercentile": 0.2227
     },
     {
       "id": "Q552581",
@@ -750,7 +837,8 @@
       "sub": "Tech · Germany",
       "value": 1972,
       "display": "1972",
-      "sourceRef": "Wikidata Q552581 P571"
+      "sourceRef": "Wikidata Q552581 P571",
+      "famePercentile": 0.0504
     },
     {
       "id": "Q47099",
@@ -758,7 +846,8 @@
       "sub": "Media · Mexico",
       "value": 1973,
       "display": "1973",
-      "sourceRef": "Wikidata Q47099 P571"
+      "sourceRef": "Wikidata Q47099 P571",
+      "famePercentile": 0.8445
     },
     {
       "id": "Q2283",
@@ -766,7 +855,8 @@
       "sub": "Tech · USA",
       "value": 1975,
       "display": "1975",
-      "sourceRef": "Wikidata Q2283 P571"
+      "sourceRef": "Wikidata Q2283 P571",
+      "famePercentile": 0.9832
     },
     {
       "id": "Q312",
@@ -774,7 +864,8 @@
       "sub": "Tech · USA",
       "value": 1976,
       "display": "1976",
-      "sourceRef": "Wikidata Q312 P571"
+      "sourceRef": "Wikidata Q312 P571",
+      "famePercentile": 0.9916
     },
     {
       "id": "Q19900",
@@ -782,7 +873,8 @@
       "sub": "Tech · USA",
       "value": 1977,
       "display": "1977",
-      "sourceRef": "Wikidata Q19900 P571"
+      "sourceRef": "Wikidata Q19900 P571",
+      "famePercentile": 0.5714
     },
     {
       "id": "Q35907",
@@ -790,7 +882,8 @@
       "sub": "Automotive · UK",
       "value": 1978,
       "display": "1978",
-      "sourceRef": "Wikidata Q35907 P571"
+      "sourceRef": "Wikidata Q35907 P571",
+      "famePercentile": 0.1723
     },
     {
       "id": "Q11463",
@@ -798,7 +891,8 @@
       "sub": "Tech · USA",
       "value": 1982,
       "display": "1982",
-      "sourceRef": "Wikidata Q11463 P571"
+      "sourceRef": "Wikidata Q11463 P571",
+      "famePercentile": 0.6723
     },
     {
       "id": "Q173941",
@@ -806,7 +900,8 @@
       "sub": "Video games · USA",
       "value": 1982,
       "display": "1982",
-      "sourceRef": "Wikidata Q173941 P571"
+      "sourceRef": "Wikidata Q173941 P571",
+      "famePercentile": 0.3109
     },
     {
       "id": "Q4923294",
@@ -814,7 +909,8 @@
       "sub": "Media · Thailand",
       "value": 1983,
       "display": "1983",
-      "sourceRef": "Wikidata Q4923294 P571"
+      "sourceRef": "Wikidata Q4923294 P571",
+      "famePercentile": 0.1723
     },
     {
       "id": "Q14799",
@@ -822,7 +918,8 @@
       "sub": "Tech · China",
       "value": 1984,
       "display": "1984",
-      "sourceRef": "Wikidata Q14799 P571"
+      "sourceRef": "Wikidata Q14799 P571",
+      "famePercentile": 0.6261
     },
     {
       "id": "Q26070",
@@ -830,7 +927,8 @@
       "sub": "Fashion · Japan",
       "value": 1984,
       "display": "1984",
-      "sourceRef": "Wikidata Q26070 P571"
+      "sourceRef": "Wikidata Q26070 P571",
+      "famePercentile": 0.2227
     },
     {
       "id": "Q170614",
@@ -838,7 +936,8 @@
       "sub": "Ireland",
       "value": 1985,
       "display": "1985",
-      "sourceRef": "Wikidata Q170614 P571"
+      "sourceRef": "Wikidata Q170614 P571",
+      "famePercentile": 0.4454
     },
     {
       "id": "Q127552",
@@ -846,7 +945,8 @@
       "sub": "Media · USA",
       "value": 1986,
       "display": "1986",
-      "sourceRef": "Wikidata Q127552 P571"
+      "sourceRef": "Wikidata Q127552 P571",
+      "famePercentile": 0.7857
     },
     {
       "id": "Q160120",
@@ -854,7 +954,8 @@
       "sub": "Tech · China",
       "value": 1987,
       "display": "1987",
-      "sourceRef": "Wikidata Q160120 P571"
+      "sourceRef": "Wikidata Q160120 P571",
+      "famePercentile": 0.7983
     },
     {
       "id": "Q152864",
@@ -862,7 +963,8 @@
       "sub": "Tech · Taiwan",
       "value": 1989,
       "display": "1989",
-      "sourceRef": "Wikidata Q152864 P571"
+      "sourceRef": "Wikidata Q152864 P571",
+      "famePercentile": 0.3487
     },
     {
       "id": "Q30873",
@@ -870,7 +972,8 @@
       "sub": "Tech · USA",
       "value": 1989,
       "display": "1989",
-      "sourceRef": "Wikidata Q30873 P571"
+      "sourceRef": "Wikidata Q30873 P571",
+      "famePercentile": 0.605
     },
     {
       "id": "Q102673",
@@ -878,7 +981,8 @@
       "sub": "Tech · Russia",
       "value": 1989,
       "display": "1989",
-      "sourceRef": "Wikidata Q102673 P571"
+      "sourceRef": "Wikidata Q102673 P571",
+      "famePercentile": 0.5294
     },
     {
       "id": "Q182477",
@@ -886,7 +990,8 @@
       "sub": "Tech · USA",
       "value": 1993,
       "display": "1993",
-      "sourceRef": "Wikidata Q182477 P571"
+      "sourceRef": "Wikidata Q182477 P571",
+      "famePercentile": 0.6723
     },
     {
       "id": "Q1281055",
@@ -894,7 +999,8 @@
       "sub": "Media · Mexico",
       "value": 1993,
       "display": "1993",
-      "sourceRef": "Wikidata Q1281055 P571"
+      "sourceRef": "Wikidata Q1281055 P571",
+      "famePercentile": 0.6471
     },
     {
       "id": "Q3884",
@@ -902,7 +1008,8 @@
       "sub": "Tech · USA",
       "value": 1994,
       "display": "1994",
-      "sourceRef": "Wikidata Q3884 P571"
+      "sourceRef": "Wikidata Q3884 P571",
+      "famePercentile": 0.9496
     },
     {
       "id": "Q7240",
@@ -910,7 +1017,8 @@
       "sub": "Tech · USA",
       "value": 1995,
       "display": "1995",
-      "sourceRef": "Wikidata Q7240 P571"
+      "sourceRef": "Wikidata Q7240 P571",
+      "famePercentile": 0.2689
     },
     {
       "id": "Q58024",
@@ -918,7 +1026,8 @@
       "sub": "Tech · USA",
       "value": 1995,
       "display": "1995",
-      "sourceRef": "Wikidata Q58024 P571"
+      "sourceRef": "Wikidata Q58024 P571",
+      "famePercentile": 0.7605
     },
     {
       "id": "Q186012",
@@ -926,7 +1035,8 @@
       "sub": "Tech · Taiwan",
       "value": 1997,
       "display": "1997",
-      "sourceRef": "Wikidata Q186012 P571"
+      "sourceRef": "Wikidata Q186012 P571",
+      "famePercentile": 0.1723
     },
     {
       "id": "Q95",
@@ -934,7 +1044,8 @@
       "sub": "Tech · USA",
       "value": 1998,
       "display": "1998",
-      "sourceRef": "Wikidata Q95 P571"
+      "sourceRef": "Wikidata Q95 P571",
+      "famePercentile": 1.0
     },
     {
       "id": "Q27530",
@@ -942,7 +1053,8 @@
       "sub": "Automotive · Germany",
       "value": 1998,
       "display": "1998",
-      "sourceRef": "Wikidata Q27530 P571"
+      "sourceRef": "Wikidata Q27530 P571",
+      "famePercentile": 0.3866
     },
     {
       "id": "Q1359568",
@@ -950,7 +1062,8 @@
       "sub": "Tech · China",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q1359568 P571"
+      "sourceRef": "Wikidata Q1359568 P571",
+      "famePercentile": 0.2689
     },
     {
       "id": "Q14772",
@@ -958,7 +1071,8 @@
       "sub": "Tech · China",
       "value": 2000,
       "display": "2000",
-      "sourceRef": "Wikidata Q14772 P571"
+      "sourceRef": "Wikidata Q14772 P571",
+      "famePercentile": 0.3109
     },
     {
       "id": "Q2308012",
@@ -966,7 +1080,8 @@
       "sub": "Automotive · France",
       "value": 2000,
       "display": "2000",
-      "sourceRef": "Wikidata Q2308012 P571"
+      "sourceRef": "Wikidata Q2308012 P571",
+      "famePercentile": 0.3487
     },
     {
       "id": "Q5281",
@@ -974,7 +1089,8 @@
       "sub": "Tech · Russia",
       "value": 2000,
       "display": "2000",
-      "sourceRef": "Wikidata Q5281 P571"
+      "sourceRef": "Wikidata Q5281 P571",
+      "famePercentile": 0.416
     },
     {
       "id": "Q193701",
@@ -982,7 +1098,8 @@
       "sub": "USA",
       "value": 2002,
       "display": "2002",
-      "sourceRef": "Wikidata Q193701 P571"
+      "sourceRef": "Wikidata Q193701 P571",
+      "famePercentile": 0.9286
     },
     {
       "id": "Q478214",
@@ -990,7 +1107,8 @@
       "sub": "Automotive · USA",
       "value": 2003,
       "display": "2003",
-      "sourceRef": "Wikidata Q478214 P571"
+      "sourceRef": "Wikidata Q478214 P571",
+      "famePercentile": 0.8697
     },
     {
       "id": "Q380",
@@ -998,7 +1116,8 @@
       "sub": "Tech · USA",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q380 P571"
+      "sourceRef": "Wikidata Q380 P571",
+      "famePercentile": 0.6975
     },
     {
       "id": "Q2084900",
@@ -1006,7 +1125,8 @@
       "sub": "Tech · China",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q2084900 P571"
+      "sourceRef": "Wikidata Q2084900 P571",
+      "famePercentile": 0.0504
     },
     {
       "id": "Q35476",
@@ -1014,7 +1134,8 @@
       "sub": "Telecom · USA",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q35476 P571"
+      "sourceRef": "Wikidata Q35476 P571",
+      "famePercentile": 0.3487
     },
     {
       "id": "Q780442",
@@ -1022,7 +1143,8 @@
       "sub": "Tech · USA",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q780442 P571"
+      "sourceRef": "Wikidata Q780442 P571",
+      "famePercentile": 0.3866
     },
     {
       "id": "Q1636958",
@@ -1030,7 +1152,8 @@
       "sub": "Tech · China",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q1636958 P571"
+      "sourceRef": "Wikidata Q1636958 P571",
+      "famePercentile": 0.6975
     },
     {
       "id": "Q499962",
@@ -1038,7 +1161,8 @@
       "sub": "Tech · USA",
       "value": 2012,
       "display": "2012",
-      "sourceRef": "Wikidata Q499962 P571"
+      "sourceRef": "Wikidata Q499962 P571",
+      "famePercentile": 0.1723
     },
     {
       "id": "Q20800404",
@@ -1046,7 +1170,8 @@
       "sub": "Tech · USA",
       "value": 2015,
       "display": "2015",
-      "sourceRef": "Wikidata Q20800404 P571"
+      "sourceRef": "Wikidata Q20800404 P571",
+      "famePercentile": 0.479
     },
     {
       "id": "Q51779763",
@@ -1054,7 +1179,8 @@
       "sub": "Vietnam",
       "value": 2018,
       "display": "2018",
-      "sourceRef": "Wikidata Q51779763 P571"
+      "sourceRef": "Wikidata Q51779763 P571",
+      "famePercentile": 0.3109
     },
     {
       "id": "Q6039733",
@@ -1062,7 +1188,8 @@
       "sub": "Automotive · Turkey",
       "value": 2018,
       "display": "2018",
-      "sourceRef": "Wikidata Q6039733 P571"
+      "sourceRef": "Wikidata Q6039733 P571",
+      "famePercentile": 0.3487
     }
   ]
 }

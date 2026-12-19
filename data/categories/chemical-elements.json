@@ -31,6 +31,13 @@
       "sha256": "0e15e6244190311de4528daf5bb8189fe89650b65006e572eb5e7c6dc8235afe",
       "rawFile": "data/raw/qlever-elements.json",
       "querySha256": "a66612af0335c867d783bfb420a4cb6b5e848900f485fa47bbf58c2a9145ae8c"
+    },
+    {
+      "name": "Wikidata API wbgetentities: sitelinks for famePercentile (chemical-elements, 80 items, 2 requests)",
+      "url": "https://www.wikidata.org/w/api.php",
+      "retrievedAt": "2026-12-19T20:50:54Z",
+      "sha256": "7ea7a8d5febc2886b6b0f02827de5c72aaf45cc92f537515be8f44a146ee6b53",
+      "bytes": 977003
     }
   ],
   "generatedAt": "2026-12-15T19:05:14Z",
@@ -43,7 +50,8 @@
       "sub": "H · Nonmetal",
       "value": 1,
       "display": "Atomic #1",
-      "sourceRef": "PubChem periodic table Z=1; Wikidata Q556"
+      "sourceRef": "PubChem periodic table Z=1; Wikidata Q556",
+      "famePercentile": 0.962
     },
     {
       "id": "Q560",
@@ -51,7 +59,8 @@
       "sub": "He · Noble gas",
       "value": 2,
       "display": "Atomic #2",
-      "sourceRef": "PubChem periodic table Z=2; Wikidata Q560"
+      "sourceRef": "PubChem periodic table Z=2; Wikidata Q560",
+      "famePercentile": 0.8987
     },
     {
       "id": "Q568",
@@ -59,7 +68,8 @@
       "sub": "Li · Alkali metal",
       "value": 3,
       "display": "Atomic #3",
-      "sourceRef": "PubChem periodic table Z=3; Wikidata Q568"
+      "sourceRef": "PubChem periodic table Z=3; Wikidata Q568",
+      "famePercentile": 0.8608
     },
     {
       "id": "Q569",
@@ -67,7 +77,8 @@
       "sub": "Be · Alkaline earth metal",
       "value": 4,
       "display": "Atomic #4",
-      "sourceRef": "PubChem periodic table Z=4; Wikidata Q569"
+      "sourceRef": "PubChem periodic table Z=4; Wikidata Q569",
+      "famePercentile": 0.7848
     },
     {
       "id": "Q618",
@@ -75,7 +86,8 @@
       "sub": "B · Metalloid",
       "value": 5,
       "display": "Atomic #5",
-      "sourceRef": "PubChem periodic table Z=5; Wikidata Q618"
+      "sourceRef": "PubChem periodic table Z=5; Wikidata Q618",
+      "famePercentile": 0.6582
     },
     {
       "id": "Q623",
@@ -83,7 +95,8 @@
       "sub": "C · Nonmetal",
       "value": 6,
       "display": "Atomic #6",
-      "sourceRef": "PubChem periodic table Z=6; Wikidata Q623"
+      "sourceRef": "PubChem periodic table Z=6; Wikidata Q623",
+      "famePercentile": 0.9241
     },
     {
       "id": "Q627",
@@ -91,7 +104,8 @@
       "sub": "N · Nonmetal",
       "value": 7,
       "display": "Atomic #7",
-      "sourceRef": "PubChem periodic table Z=7; Wikidata Q627"
+      "sourceRef": "PubChem periodic table Z=7; Wikidata Q627",
+      "famePercentile": 0.8861
     },
     {
       "id": "Q629",
@@ -99,7 +113,8 @@
       "sub": "O · Nonmetal",
       "value": 8,
       "display": "Atomic #8",
-      "sourceRef": "PubChem periodic table Z=8; Wikidata Q629"
+      "sourceRef": "PubChem periodic table Z=8; Wikidata Q629",
+      "famePercentile": 0.9494
     },
     {
       "id": "Q650",
@@ -107,7 +122,8 @@
       "sub": "F · Halogen",
       "value": 9,
       "display": "Atomic #9",
-      "sourceRef": "PubChem periodic table Z=9; Wikidata Q650"
+      "sourceRef": "PubChem periodic table Z=9; Wikidata Q650",
+      "famePercentile": 0.6962
     },
     {
       "id": "Q654",
@@ -115,7 +131,8 @@
       "sub": "Ne · Noble gas",
       "value": 10,
       "display": "Atomic #10",
-      "sourceRef": "PubChem periodic table Z=10; Wikidata Q654"
+      "sourceRef": "PubChem periodic table Z=10; Wikidata Q654",
+      "famePercentile": 0.7658
     },
     {
       "id": "Q658",
@@ -123,7 +140,8 @@
       "sub": "Na · Alkali metal",
       "value": 11,
       "display": "Atomic #11",
-      "sourceRef": "PubChem periodic table Z=11; Wikidata Q658"
+      "sourceRef": "PubChem periodic table Z=11; Wikidata Q658",
+      "famePercentile": 0.8228
     },
     {
       "id": "Q660",
@@ -131,7 +149,8 @@
       "sub": "Mg · Alkaline earth metal",
       "value": 12,
       "display": "Atomic #12",
-      "sourceRef": "PubChem periodic table Z=12; Wikidata Q660"
+      "sourceRef": "PubChem periodic table Z=12; Wikidata Q660",
+      "famePercentile": 0.7405
     },
     {
       "id": "Q663",
@@ -139,7 +158,8 @@
       "sub": "Al · Post-transition metal",
       "value": 13,
       "display": "Atomic #13",
-      "sourceRef": "PubChem periodic table Z=13; Wikidata Q663"
+      "sourceRef": "PubChem periodic table Z=13; Wikidata Q663",
+      "famePercentile": 0.9114
     },
     {
       "id": "Q670",
@@ -147,7 +167,8 @@
       "sub": "Si · Metalloid",
       "value": 14,
       "display": "Atomic #14",
-      "sourceRef": "PubChem periodic table Z=14; Wikidata Q670"
+      "sourceRef": "PubChem periodic table Z=14; Wikidata Q670",
+      "famePercentile": 0.7405
     },
     {
       "id": "Q674",
@@ -155,7 +176,8 @@
       "sub": "P · Nonmetal",
       "value": 15,
       "display": "Atomic #15",
-      "sourceRef": "PubChem periodic table Z=15; Wikidata Q674"
+      "sourceRef": "PubChem periodic table Z=15; Wikidata Q674",
+      "famePercentile": 0.6962
     },
     {
       "id": "Q682",
@@ -163,7 +185,8 @@
       "sub": "S · Nonmetal",
       "value": 16,
       "display": "Atomic #16",
-      "sourceRef": "PubChem periodic table Z=16; Wikidata Q682"
+      "sourceRef": "PubChem periodic table Z=16; Wikidata Q682",
+      "famePercentile": 0.8734
     },
     {
       "id": "Q688",
@@ -171,7 +194,8 @@
       "sub": "Cl · Halogen",
       "value": 17,
       "display": "Atomic #17",
-      "sourceRef": "PubChem periodic table Z=17; Wikidata Q688"
+      "sourceRef": "PubChem periodic table Z=17; Wikidata Q688",
+      "famePercentile": 0.6709
     },
     {
       "id": "Q696",
@@ -179,7 +203,8 @@
       "sub": "Ar · Noble gas",
       "value": 18,
       "display": "Atomic #18",
-      "sourceRef": "PubChem periodic table Z=18; Wikidata Q696"
+      "sourceRef": "PubChem periodic table Z=18; Wikidata Q696",
+      "famePercentile": 0.6456
     },
     {
       "id": "Q703",
@@ -187,7 +212,8 @@
       "sub": "K · Alkali metal",
       "value": 19,
       "display": "Atomic #19",
-      "sourceRef": "PubChem periodic table Z=19; Wikidata Q703"
+      "sourceRef": "PubChem periodic table Z=19; Wikidata Q703",
+      "famePercentile": 0.7215
     },
     {
       "id": "Q706",
@@ -195,7 +221,8 @@
       "sub": "Ca · Alkaline earth metal",
       "value": 20,
       "display": "Atomic #20",
-      "sourceRef": "PubChem periodic table Z=20; Wikidata Q706"
+      "sourceRef": "PubChem periodic table Z=20; Wikidata Q706",
+      "famePercentile": 0.7975
     },
     {
       "id": "Q713",
@@ -203,7 +230,8 @@
       "sub": "Sc · Transition metal",
       "value": 21,
       "display": "Atomic #21",
-      "sourceRef": "PubChem periodic table Z=21; Wikidata Q713"
+      "sourceRef": "PubChem periodic table Z=21; Wikidata Q713",
+      "famePercentile": 0.4051
     },
     {
       "id": "Q716",
@@ -211,7 +239,8 @@
       "sub": "Ti · Transition metal",
       "value": 22,
       "display": "Atomic #22",
-      "sourceRef": "PubChem periodic table Z=22; Wikidata Q716"
+      "sourceRef": "PubChem periodic table Z=22; Wikidata Q716",
+      "famePercentile": 0.6329
     },
     {
       "id": "Q722",
@@ -219,7 +248,8 @@
       "sub": "V · Transition metal",
       "value": 23,
       "display": "Atomic #23",
-      "sourceRef": "PubChem periodic table Z=23; Wikidata Q722"
+      "sourceRef": "PubChem periodic table Z=23; Wikidata Q722",
+      "famePercentile": 0.5127
     },
     {
       "id": "Q725",
@@ -227,7 +257,8 @@
       "sub": "Cr · Transition metal",
       "value": 24,
       "display": "Atomic #24",
-      "sourceRef": "PubChem periodic table Z=24; Wikidata Q725"
+      "sourceRef": "PubChem periodic table Z=24; Wikidata Q725",
+      "famePercentile": 0.6139
     },
     {
       "id": "Q731",
@@ -235,7 +266,8 @@
       "sub": "Mn · Transition metal",
       "value": 25,
       "display": "Atomic #25",
-      "sourceRef": "PubChem periodic table Z=25; Wikidata Q731"
+      "sourceRef": "PubChem periodic table Z=25; Wikidata Q731",
+      "famePercentile": 0.557
     },
     {
       "id": "Q677",
@@ -243,7 +275,8 @@
       "sub": "Fe · Transition metal",
       "value": 26,
       "display": "Atomic #26",
-      "sourceRef": "PubChem periodic table Z=26; Wikidata Q677"
+      "sourceRef": "PubChem periodic table Z=26; Wikidata Q677",
+      "famePercentile": 0.9873
     },
     {
       "id": "Q740",
@@ -251,7 +284,8 @@
       "sub": "Co · Transition metal",
       "value": 27,
       "display": "Atomic #27",
-      "sourceRef": "PubChem periodic table Z=27; Wikidata Q740"
+      "sourceRef": "PubChem periodic table Z=27; Wikidata Q740",
+      "famePercentile": 0.5886
     },
     {
       "id": "Q744",
@@ -259,7 +293,8 @@
       "sub": "Ni · Transition metal",
       "value": 28,
       "display": "Atomic #28",
-      "sourceRef": "PubChem periodic table Z=28; Wikidata Q744"
+      "sourceRef": "PubChem periodic table Z=28; Wikidata Q744",
+      "famePercentile": 0.557
     },
     {
       "id": "Q753",
@@ -267,7 +302,8 @@
       "sub": "Cu · Transition metal",
       "value": 29,
       "display": "Atomic #29",
-      "sourceRef": "PubChem periodic table Z=29; Wikidata Q753"
+      "sourceRef": "PubChem periodic table Z=29; Wikidata Q753",
+      "famePercentile": 0.9367
     },
     {
       "id": "Q758",
@@ -275,7 +311,8 @@
       "sub": "Zn · Transition metal",
       "value": 30,
       "display": "Atomic #30",
-      "sourceRef": "PubChem periodic table Z=30; Wikidata Q758"
+      "sourceRef": "PubChem periodic table Z=30; Wikidata Q758",
+      "famePercentile": 0.7658
     },
     {
       "id": "Q861",
@@ -283,7 +320,8 @@
       "sub": "Ga · Post-transition metal",
       "value": 31,
       "display": "Atomic #31",
-      "sourceRef": "PubChem periodic table Z=31; Wikidata Q861"
+      "sourceRef": "PubChem periodic table Z=31; Wikidata Q861",
+      "famePercentile": 0.5127
     },
     {
       "id": "Q867",
@@ -291,7 +329,8 @@
       "sub": "Ge · Metalloid",
       "value": 32,
       "display": "Atomic #32",
-      "sourceRef": "PubChem periodic table Z=32; Wikidata Q867"
+      "sourceRef": "PubChem periodic table Z=32; Wikidata Q867",
+      "famePercentile": 0.3544
     },
     {
       "id": "Q871",
@@ -299,7 +338,8 @@
       "sub": "As · Metalloid",
       "value": 33,
       "display": "Atomic #33",
-      "sourceRef": "PubChem periodic table Z=33; Wikidata Q871"
+      "sourceRef": "PubChem periodic table Z=33; Wikidata Q871",
+      "famePercentile": 0.5886
     },
     {
       "id": "Q876",
@@ -307,7 +347,8 @@
       "sub": "Se · Nonmetal",
       "value": 34,
       "display": "Atomic #34",
-      "sourceRef": "PubChem periodic table Z=34; Wikidata Q876"
+      "sourceRef": "PubChem periodic table Z=34; Wikidata Q876",
+      "famePercentile": 0.4367
     },
     {
       "id": "Q879",
@@ -315,7 +356,8 @@
       "sub": "Br · Halogen",
       "value": 35,
       "display": "Atomic #35",
-      "sourceRef": "PubChem periodic table Z=35; Wikidata Q879"
+      "sourceRef": "PubChem periodic table Z=35; Wikidata Q879",
+      "famePercentile": 0.462
     },
     {
       "id": "Q888",
@@ -323,7 +365,8 @@
       "sub": "Kr · Noble gas",
       "value": 36,
       "display": "Atomic #36",
-      "sourceRef": "PubChem periodic table Z=36; Wikidata Q888"
+      "sourceRef": "PubChem periodic table Z=36; Wikidata Q888",
+      "famePercentile": 0.5316
     },
     {
       "id": "Q895",
@@ -331,7 +374,8 @@
       "sub": "Rb · Alkali metal",
       "value": 37,
       "display": "Atomic #37",
-      "sourceRef": "PubChem periodic table Z=37; Wikidata Q895"
+      "sourceRef": "PubChem periodic table Z=37; Wikidata Q895",
+      "famePercentile": 0.3544
     },
     {
       "id": "Q938",
@@ -339,7 +383,8 @@
       "sub": "Sr · Alkaline earth metal",
       "value": 38,
       "display": "Atomic #38",
-      "sourceRef": "PubChem periodic table Z=38; Wikidata Q938"
+      "sourceRef": "PubChem periodic table Z=38; Wikidata Q938",
+      "famePercentile": 0.4051
     },
     {
       "id": "Q941",
@@ -347,7 +392,8 @@
       "sub": "Y · Transition metal",
       "value": 39,
       "display": "Atomic #39",
-      "sourceRef": "PubChem periodic table Z=39; Wikidata Q941"
+      "sourceRef": "PubChem periodic table Z=39; Wikidata Q941",
+      "famePercentile": 0.1835
     },
     {
       "id": "Q1038",
@@ -355,7 +401,8 @@
       "sub": "Zr · Transition metal",
       "value": 40,
       "display": "Atomic #40",
-      "sourceRef": "PubChem periodic table Z=40; Wikidata Q1038"
+      "sourceRef": "PubChem periodic table Z=40; Wikidata Q1038",
+      "famePercentile": 0.1013
     },
     {
       "id": "Q1046",
@@ -363,7 +410,8 @@
       "sub": "Nb · Transition metal",
       "value": 41,
       "display": "Atomic #41",
-      "sourceRef": "PubChem periodic table Z=41; Wikidata Q1046"
+      "sourceRef": "PubChem periodic table Z=41; Wikidata Q1046",
+      "famePercentile": 0.2722
     },
     {
       "id": "Q1053",
@@ -371,7 +419,8 @@
       "sub": "Mo · Transition metal",
       "value": 42,
       "display": "Atomic #42",
-      "sourceRef": "PubChem periodic table Z=42; Wikidata Q1053"
+      "sourceRef": "PubChem periodic table Z=42; Wikidata Q1053",
+      "famePercentile": 0.2215
     },
     {
       "id": "Q1054",
@@ -379,7 +428,8 @@
       "sub": "Tc · Transition metal",
       "value": 43,
       "display": "Atomic #43",
-      "sourceRef": "PubChem periodic table Z=43; Wikidata Q1054"
+      "sourceRef": "PubChem periodic table Z=43; Wikidata Q1054",
+      "famePercentile": 0.1456
     },
     {
       "id": "Q1086",
@@ -387,7 +437,8 @@
       "sub": "Ru · Transition metal",
       "value": 44,
       "display": "Atomic #44",
-      "sourceRef": "PubChem periodic table Z=44; Wikidata Q1086"
+      "sourceRef": "PubChem periodic table Z=44; Wikidata Q1086",
+      "famePercentile": 0.1013
     },
     {
       "id": "Q1087",
@@ -395,7 +446,8 @@
       "sub": "Rh · Transition metal",
       "value": 45,
       "display": "Atomic #45",
-      "sourceRef": "PubChem periodic table Z=45; Wikidata Q1087"
+      "sourceRef": "PubChem periodic table Z=45; Wikidata Q1087",
+      "famePercentile": 0.1013
     },
     {
       "id": "Q1089",
@@ -403,7 +455,8 @@
       "sub": "Pd · Transition metal",
       "value": 46,
       "display": "Atomic #46",
-      "sourceRef": "PubChem periodic table Z=46; Wikidata Q1089"
+      "sourceRef": "PubChem periodic table Z=46; Wikidata Q1089",
+      "famePercentile": 0.2405
     },
     {
       "id": "Q1090",
@@ -411,7 +464,8 @@
       "sub": "Ag · Transition metal",
       "value": 47,
       "display": "Atomic #47",
-      "sourceRef": "PubChem periodic table Z=47; Wikidata Q1090"
+      "sourceRef": "PubChem periodic table Z=47; Wikidata Q1090",
+      "famePercentile": 0.9747
     },
     {
       "id": "Q1091",
@@ -419,7 +473,8 @@
       "sub": "Cd · Transition metal",
       "value": 48,
       "display": "Atomic #48",
-      "sourceRef": "PubChem periodic table Z=48; Wikidata Q1091"
+      "sourceRef": "PubChem periodic table Z=48; Wikidata Q1091",
+      "famePercentile": 0.4051
     },
     {
       "id": "Q1094",
@@ -427,7 +482,8 @@
       "sub": "In · Post-transition metal",
       "value": 49,
       "display": "Atomic #49",
-      "sourceRef": "PubChem periodic table Z=49; Wikidata Q1094"
+      "sourceRef": "PubChem periodic table Z=49; Wikidata Q1094",
+      "famePercentile": 0.1013
     },
     {
       "id": "Q1096",
@@ -435,7 +491,8 @@
       "sub": "Sn · Post-transition metal",
       "value": 50,
       "display": "Atomic #50",
-      "sourceRef": "PubChem periodic table Z=50; Wikidata Q1096"
+      "sourceRef": "PubChem periodic table Z=50; Wikidata Q1096",
+      "famePercentile": 0.8354
     },
     {
       "id": "Q1099",
@@ -443,7 +500,8 @@
       "sub": "Sb · Metalloid",
       "value": 51,
       "display": "Atomic #51",
-      "sourceRef": "PubChem periodic table Z=51; Wikidata Q1099"
+      "sourceRef": "PubChem periodic table Z=51; Wikidata Q1099",
+      "famePercentile": 0.3544
     },
     {
       "id": "Q1100",
@@ -451,7 +509,8 @@
       "sub": "Te · Metalloid",
       "value": 52,
       "display": "Atomic #52",
-      "sourceRef": "PubChem periodic table Z=52; Wikidata Q1100"
+      "sourceRef": "PubChem periodic table Z=52; Wikidata Q1100",
+      "famePercentile": 0.1835
     },
     {
       "id": "Q1103",
@@ -459,7 +518,8 @@
       "sub": "I · Halogen",
       "value": 53,
       "display": "Atomic #53",
-      "sourceRef": "PubChem periodic table Z=53; Wikidata Q1103"
+      "sourceRef": "PubChem periodic table Z=53; Wikidata Q1103",
+      "famePercentile": 0.6139
     },
     {
       "id": "Q1106",
@@ -467,7 +527,8 @@
       "sub": "Xe · Noble gas",
       "value": 54,
       "display": "Atomic #54",
-      "sourceRef": "PubChem periodic table Z=54; Wikidata Q1106"
+      "sourceRef": "PubChem periodic table Z=54; Wikidata Q1106",
+      "famePercentile": 0.3544
     },
     {
       "id": "Q1108",
@@ -475,7 +536,8 @@
       "sub": "Cs · Alkali metal",
       "value": 55,
       "display": "Atomic #55",
-      "sourceRef": "PubChem periodic table Z=55; Wikidata Q1108"
+      "sourceRef": "PubChem periodic table Z=55; Wikidata Q1108",
+      "famePercentile": 0.3544
     },
     {
       "id": "Q1112",
@@ -483,7 +545,8 @@
       "sub": "Ba · Alkaline earth metal",
       "value": 56,
       "display": "Atomic #56",
-      "sourceRef": "PubChem periodic table Z=56; Wikidata Q1112"
+      "sourceRef": "PubChem periodic table Z=56; Wikidata Q1112",
+      "famePercentile": 0.4873
     },
     {
       "id": "Q1801",
@@ -491,7 +554,8 @@
       "sub": "La · Lanthanide",
       "value": 57,
       "display": "Atomic #57",
-      "sourceRef": "PubChem periodic table Z=57; Wikidata Q1801"
+      "sourceRef": "PubChem periodic table Z=57; Wikidata Q1801",
+      "famePercentile": 0.0253
     },
     {
       "id": "Q1396",
@@ -499,7 +563,8 @@
       "sub": "Eu · Lanthanide",
       "value": 63,
       "display": "Atomic #63",
-      "sourceRef": "PubChem periodic table Z=63; Wikidata Q1396"
+      "sourceRef": "PubChem periodic table Z=63; Wikidata Q1396",
+      "famePercentile": 0.0
     },
     {
       "id": "Q1119",
@@ -507,7 +572,8 @@
       "sub": "Hf · Transition metal",
       "value": 72,
       "display": "Atomic #72",
-      "sourceRef": "PubChem periodic table Z=72; Wikidata Q1119"
+      "sourceRef": "PubChem periodic table Z=72; Wikidata Q1119",
+      "famePercentile": 0.1835
     },
     {
       "id": "Q1123",
@@ -515,7 +581,8 @@
       "sub": "Ta · Transition metal",
       "value": 73,
       "display": "Atomic #73",
-      "sourceRef": "PubChem periodic table Z=73; Wikidata Q1123"
+      "sourceRef": "PubChem periodic table Z=73; Wikidata Q1123",
+      "famePercentile": 0.1835
     },
     {
       "id": "Q743",
@@ -523,7 +590,8 @@
       "sub": "W · Transition metal",
       "value": 74,
       "display": "Atomic #74",
-      "sourceRef": "PubChem periodic table Z=74; Wikidata Q743"
+      "sourceRef": "PubChem periodic table Z=74; Wikidata Q743",
+      "famePercentile": 0.3038
     },
     {
       "id": "Q737",
@@ -531,7 +599,8 @@
       "sub": "Re · Transition metal",
       "value": 75,
       "display": "Atomic #75",
-      "sourceRef": "PubChem periodic table Z=75; Wikidata Q737"
+      "sourceRef": "PubChem periodic table Z=75; Wikidata Q737",
+      "famePercentile": 0.0253
     },
     {
       "id": "Q751",
@@ -539,7 +608,8 @@
       "sub": "Os · Transition metal",
       "value": 76,
       "display": "Atomic #76",
-      "sourceRef": "PubChem periodic table Z=76; Wikidata Q751"
+      "sourceRef": "PubChem periodic table Z=76; Wikidata Q751",
+      "famePercentile": 0.2215
     },
     {
       "id": "Q877",
@@ -547,7 +617,8 @@
       "sub": "Ir · Transition metal",
       "value": 77,
       "display": "Atomic #77",
-      "sourceRef": "PubChem periodic table Z=77; Wikidata Q877"
+      "sourceRef": "PubChem periodic table Z=77; Wikidata Q877",
+      "famePercentile": 0.2722
     },
     {
       "id": "Q880",
@@ -555,7 +626,8 @@
       "sub": "Pt · Transition metal",
       "value": 78,
       "display": "Atomic #78",
-      "sourceRef": "PubChem periodic table Z=78; Wikidata Q880"
+      "sourceRef": "PubChem periodic table Z=78; Wikidata Q880",
+      "famePercentile": 0.557
     },
     {
       "id": "Q897",
@@ -563,7 +635,8 @@
       "sub": "Au · Transition metal",
       "value": 79,
       "display": "Atomic #79",
-      "sourceRef": "PubChem periodic table Z=79; Wikidata Q897"
+      "sourceRef": "PubChem periodic table Z=79; Wikidata Q897",
+      "famePercentile": 1.0
     },
     {
       "id": "Q925",
@@ -571,7 +644,8 @@
       "sub": "Hg · Transition metal",
       "value": 80,
       "display": "Atomic #80",
-      "sourceRef": "PubChem periodic table Z=80; Wikidata Q925"
+      "sourceRef": "PubChem periodic table Z=80; Wikidata Q925",
+      "famePercentile": 0.8101
     },
     {
       "id": "Q932",
@@ -579,7 +653,8 @@
       "sub": "Tl · Post-transition metal",
       "value": 81,
       "display": "Atomic #81",
-      "sourceRef": "PubChem periodic table Z=81; Wikidata Q932"
+      "sourceRef": "PubChem periodic table Z=81; Wikidata Q932",
+      "famePercentile": 0.0253
     },
     {
       "id": "Q708",
@@ -587,7 +662,8 @@
       "sub": "Pb · Post-transition metal",
       "value": 82,
       "display": "Atomic #82",
-      "sourceRef": "PubChem periodic table Z=82; Wikidata Q708"
+      "sourceRef": "PubChem periodic table Z=82; Wikidata Q708",
+      "famePercentile": 0.8481
     },
     {
       "id": "Q942",
@@ -595,7 +671,8 @@
       "sub": "Bi · Post-transition metal",
       "value": 83,
       "display": "Atomic #83",
-      "sourceRef": "PubChem periodic table Z=83; Wikidata Q942"
+      "sourceRef": "PubChem periodic table Z=83; Wikidata Q942",
+      "famePercentile": 0.3165
     },
     {
       "id": "Q979",
@@ -603,7 +680,8 @@
       "sub": "Po · Metalloid",
       "value": 84,
       "display": "Atomic #84",
-      "sourceRef": "PubChem periodic table Z=84; Wikidata Q979"
+      "sourceRef": "PubChem periodic table Z=84; Wikidata Q979",
+      "famePercentile": 0.2722
     },
     {
       "id": "Q999",
@@ -611,7 +689,8 @@
       "sub": "At · Halogen",
       "value": 85,
       "display": "Atomic #85",
-      "sourceRef": "PubChem periodic table Z=85; Wikidata Q999"
+      "sourceRef": "PubChem periodic table Z=85; Wikidata Q999",
+      "famePercentile": 0.1456
     },
     {
       "id": "Q1133",
@@ -619,7 +698,8 @@
       "sub": "Rn · Noble gas",
       "value": 86,
       "display": "Atomic #86",
-      "sourceRef": "PubChem periodic table Z=86; Wikidata Q1133"
+      "sourceRef": "PubChem periodic table Z=86; Wikidata Q1133",
+      "famePercentile": 0.4367
     },
     {
       "id": "Q671",
@@ -627,7 +707,8 @@
       "sub": "Fr · Alkali metal",
       "value": 87,
       "display": "Atomic #87",
-      "sourceRef": "PubChem periodic table Z=87; Wikidata Q671"
+      "sourceRef": "PubChem periodic table Z=87; Wikidata Q671",
+      "famePercentile": 0.462
     },
     {
       "id": "Q1128",
@@ -635,7 +716,8 @@
       "sub": "Ra · Alkaline earth metal",
       "value": 88,
       "display": "Atomic #88",
-      "sourceRef": "PubChem periodic table Z=88; Wikidata Q1128"
+      "sourceRef": "PubChem periodic table Z=88; Wikidata Q1128",
+      "famePercentile": 0.4873
     },
     {
       "id": "Q1121",
@@ -643,7 +725,8 @@
       "sub": "Ac · Actinide",
       "value": 89,
       "display": "Atomic #89",
-      "sourceRef": "PubChem periodic table Z=89; Wikidata Q1121"
+      "sourceRef": "PubChem periodic table Z=89; Wikidata Q1121",
+      "famePercentile": 0.057
     },
     {
       "id": "Q1115",
@@ -651,7 +734,8 @@
       "sub": "Th · Actinide",
       "value": 90,
       "display": "Atomic #90",
-      "sourceRef": "PubChem periodic table Z=90; Wikidata Q1115"
+      "sourceRef": "PubChem periodic table Z=90; Wikidata Q1115",
+      "famePercentile": 0.1013
     },
     {
       "id": "Q1098",
@@ -659,7 +743,8 @@
       "sub": "U · Actinide",
       "value": 92,
       "display": "Atomic #92",
-      "sourceRef": "PubChem periodic table Z=92; Wikidata Q1098"
+      "sourceRef": "PubChem periodic table Z=92; Wikidata Q1098",
+      "famePercentile": 0.6962
     },
     {
       "id": "Q1105",
@@ -667,7 +752,8 @@
       "sub": "Np · Actinide",
       "value": 93,
       "display": "Atomic #93",
-      "sourceRef": "PubChem periodic table Z=93; Wikidata Q1105"
+      "sourceRef": "PubChem periodic table Z=93; Wikidata Q1105",
+      "famePercentile": 0.057
     },
     {
       "id": "Q1102",
@@ -675,7 +761,8 @@
       "sub": "Pu · Actinide",
       "value": 94,
       "display": "Atomic #94",
-      "sourceRef": "PubChem periodic table Z=94; Wikidata Q1102"
+      "sourceRef": "PubChem periodic table Z=94; Wikidata Q1102",
+      "famePercentile": 0.2722
     }
   ]
 }

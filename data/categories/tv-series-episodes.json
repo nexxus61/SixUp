@@ -112,6 +112,13 @@
       "retrievedAt": "2026-12-15T20:15:02Z",
       "sha256": "33f03ed7416fc779f3629d1b041c17c0a72d852d58ee51d7a85584b2517ea54d",
       "bytes": 10798
+    },
+    {
+      "name": "Wikidata API wbgetentities: sitelinks for famePercentile (tv-series-episodes, 100 items, 2 requests)",
+      "url": "https://www.wikidata.org/w/api.php",
+      "retrievedAt": "2026-12-19T20:51:53Z",
+      "sha256": "e6520118f92c53401eb9216cdeee916037d092c83fcbdcb34fe2dcbff0e18097",
+      "bytes": 628542
     }
   ],
   "generatedAt": "2026-12-15T20:14:46Z",
@@ -124,7 +131,8 @@
       "sub": "Historical · USA / UK",
       "value": 5,
       "display": "5 episodes",
-      "sourceRef": "Wikidata Q48741246 P1113 + P582"
+      "sourceRef": "Wikidata Q48741246 P1113 + P582",
+      "famePercentile": 0.5152
     },
     {
       "id": "Q65980217",
@@ -132,7 +140,8 @@
       "sub": "Superhero · USA",
       "value": 9,
       "display": "9 episodes",
-      "sourceRef": "Wikidata Q65980217 P1113 + P582"
+      "sourceRef": "Wikidata Q65980217 P1113 + P582",
+      "famePercentile": 0.1919
     },
     {
       "id": "Q208048",
@@ -140,7 +149,8 @@
       "sub": "Historical · USA",
       "value": 10,
       "display": "10 episodes",
-      "sourceRef": "Wikidata Q208048 P1113 + P582"
+      "sourceRef": "Wikidata Q208048 P1113 + P582",
+      "famePercentile": 0.3182
     },
     {
       "id": "Q64349029",
@@ -148,7 +158,8 @@
       "sub": "Superhero · USA",
       "value": 12,
       "display": "12 episodes",
-      "sourceRef": "Wikidata Q64349029 P1113 + P582"
+      "sourceRef": "Wikidata Q64349029 P1113 + P582",
+      "famePercentile": 0.1919
     },
     {
       "id": "Q192837",
@@ -156,7 +167,8 @@
       "sub": "Crime · UK",
       "value": 13,
       "display": "13 episodes",
-      "sourceRef": "Wikidata Q192837 P1113 + P582"
+      "sourceRef": "Wikidata Q192837 P1113 + P582",
+      "famePercentile": 0.8232
     },
     {
       "id": "Q484020",
@@ -164,7 +176,8 @@
       "sub": "Comedy · UK",
       "value": 14,
       "display": "14 episodes",
-      "sourceRef": "Wikidata Q484020 P1113 + P582"
+      "sourceRef": "Wikidata Q484020 P1113 + P582",
+      "famePercentile": 0.8687
     },
     {
       "id": "Q2668662",
@@ -172,7 +185,8 @@
       "sub": "Comedy · USA",
       "value": 15,
       "display": "15 episodes",
-      "sourceRef": "Wikidata Q2668662 P1113 + P582"
+      "sourceRef": "Wikidata Q2668662 P1113 + P582",
+      "famePercentile": 0.4192
     },
     {
       "id": "Q65258113",
@@ -180,7 +194,8 @@
       "sub": "Comedy · South Korea",
       "value": 16,
       "display": "16 episodes",
-      "sourceRef": "Wikidata Q65258113 P1113 + P582"
+      "sourceRef": "Wikidata Q65258113 P1113 + P582",
+      "famePercentile": 0.4798
     },
     {
       "id": "Q18652415",
@@ -188,7 +203,8 @@
       "sub": "Comedy · South Korea",
       "value": 16,
       "display": "16 episodes",
-      "sourceRef": "Wikidata Q18652415 P1113 + P582"
+      "sourceRef": "Wikidata Q18652415 P1113 + P582",
+      "famePercentile": 0.1919
     },
     {
       "id": "Q24859151",
@@ -196,7 +212,8 @@
       "sub": "Fantasy · South Korea",
       "value": 16,
       "display": "16 episodes",
-      "sourceRef": "Wikidata Q24859151 P1113 + P582"
+      "sourceRef": "Wikidata Q24859151 P1113 + P582",
+      "famePercentile": 0.3182
     },
     {
       "id": "Q79997183",
@@ -204,7 +221,8 @@
       "sub": "Drama · South Korea",
       "value": 16,
       "display": "16 episodes",
-      "sourceRef": "Wikidata Q79997183 P1113 + P582"
+      "sourceRef": "Wikidata Q79997183 P1113 + P582",
+      "famePercentile": 0.1919
     },
     {
       "id": "Q65272745",
@@ -212,7 +230,8 @@
       "sub": "Comedy · South Korea",
       "value": 16,
       "display": "16 episodes",
-      "sourceRef": "Wikidata Q65272745 P1113 + P582"
+      "sourceRef": "Wikidata Q65272745 P1113 + P582",
+      "famePercentile": 0.4192
     },
     {
       "id": "Q106582931",
@@ -220,7 +239,8 @@
       "sub": "Thriller · South Korea",
       "value": 22,
       "display": "22 episodes",
-      "sourceRef": "Wikidata Q106582931 P1113 + P582"
+      "sourceRef": "Wikidata Q106582931 P1113 + P582",
+      "famePercentile": 0.9545
     },
     {
       "id": "Q101244908",
@@ -228,7 +248,8 @@
       "sub": "Anime · Japan",
       "value": 26,
       "display": "26 episodes",
-      "sourceRef": "Wikidata Q101244908 P1113 + P582"
+      "sourceRef": "Wikidata Q101244908 P1113 + P582",
+      "famePercentile": 0.3182
     },
     {
       "id": "Q662",
@@ -236,7 +257,8 @@
       "sub": "Anime · Japan",
       "value": 26,
       "display": "26 episodes",
-      "sourceRef": "Wikidata Q662 P1113 + P582"
+      "sourceRef": "Wikidata Q662 P1113 + P582",
+      "famePercentile": 0.7879
     },
     {
       "id": "Q49019",
@@ -244,7 +266,8 @@
       "sub": "Historical · UK",
       "value": 27,
       "display": "27 episodes",
-      "sourceRef": "Wikidata Q49019 P1113 + P582"
+      "sourceRef": "Wikidata Q49019 P1113 + P582",
+      "famePercentile": 0.0202
     },
     {
       "id": "Q20642206",
@@ -252,7 +275,8 @@
       "sub": "Crime · USA",
       "value": 30,
       "display": "30 episodes",
-      "sourceRef": "Wikidata Q20642206 P1113 + P582"
+      "sourceRef": "Wikidata Q20642206 P1113 + P582",
+      "famePercentile": 0.096
     },
     {
       "id": "Q55632932",
@@ -260,7 +284,8 @@
       "sub": "Comedy · UK",
       "value": 32,
       "display": "32 episodes",
-      "sourceRef": "Wikidata Q55632932 P1113 + P582"
+      "sourceRef": "Wikidata Q55632932 P1113 + P582",
+      "famePercentile": 0.4192
     },
     {
       "id": "Q14944179",
@@ -268,7 +293,8 @@
       "sub": "Crime · UK",
       "value": 36,
       "display": "36 episodes",
-      "sourceRef": "Wikidata Q14944179 P1113 + P582"
+      "sourceRef": "Wikidata Q14944179 P1113 + P582",
+      "famePercentile": 0.6414
     },
     {
       "id": "Q17572811",
@@ -276,7 +302,8 @@
       "sub": "Sci-Fi · USA",
       "value": 36,
       "display": "36 episodes",
-      "sourceRef": "Wikidata Q17572811 P1113 + P582"
+      "sourceRef": "Wikidata Q17572811 P1113 + P582",
+      "famePercentile": 0.3586
     },
     {
       "id": "Q104750296",
@@ -284,7 +311,8 @@
       "sub": "Comedy · USA",
       "value": 40,
       "display": "40 episodes",
-      "sourceRef": "Wikidata Q104750296 P1113 + P582"
+      "sourceRef": "Wikidata Q104750296 P1113 + P582",
+      "famePercentile": 1.0
     },
     {
       "id": "Q550555",
@@ -292,7 +320,8 @@
       "sub": "Fantasy · USA",
       "value": 40,
       "display": "40 episodes",
-      "sourceRef": "Wikidata Q550555 P1113 + P582"
+      "sourceRef": "Wikidata Q550555 P1113 + P582",
+      "famePercentile": 0.702
     },
     {
       "id": "Q19798734",
@@ -300,7 +329,8 @@
       "sub": "Sci-Fi · USA",
       "value": 42,
       "display": "42 episodes",
-      "sourceRef": "Wikidata Q19798734 P1113 + P582"
+      "sourceRef": "Wikidata Q19798734 P1113 + P582",
+      "famePercentile": 0.8384
     },
     {
       "id": "Q18844729",
@@ -308,7 +338,8 @@
       "sub": "Thriller · USA",
       "value": 45,
       "display": "45 episodes",
-      "sourceRef": "Wikidata Q18844729 P1113 + P582"
+      "sourceRef": "Wikidata Q18844729 P1113 + P582",
+      "famePercentile": 0.096
     },
     {
       "id": "Q85987403",
@@ -316,7 +347,8 @@
       "sub": "Crime · South Korea",
       "value": 48,
       "display": "48 episodes",
-      "sourceRef": "Wikidata Q85987403 P1113 + P582"
+      "sourceRef": "Wikidata Q85987403 P1113 + P582",
+      "famePercentile": 0.4192
     },
     {
       "id": "Q18464203",
@@ -324,7 +356,8 @@
       "sub": "Thriller · USA",
       "value": 49,
       "display": "49 episodes",
-      "sourceRef": "Wikidata Q18464203 P1113 + P582"
+      "sourceRef": "Wikidata Q18464203 P1113 + P582",
+      "famePercentile": 0.0202
     },
     {
       "id": "Q21546165",
@@ -332,7 +365,8 @@
       "sub": "Comedy · Ukraine",
       "value": 51,
       "display": "51 episodes",
-      "sourceRef": "Wikidata Q21546165 P1113 + P582"
+      "sourceRef": "Wikidata Q21546165 P1113 + P582",
+      "famePercentile": 0.2677
     },
     {
       "id": "Q83071",
@@ -340,7 +374,8 @@
       "sub": "Historical · UK",
       "value": 52,
       "display": "52 episodes",
-      "sourceRef": "Wikidata Q83071 P1113 + P582"
+      "sourceRef": "Wikidata Q83071 P1113 + P582",
+      "famePercentile": 0.2677
     },
     {
       "id": "Q20707362",
@@ -348,7 +383,8 @@
       "sub": "Historical · USA / UK",
       "value": 60,
       "display": "60 episodes",
-      "sourceRef": "Wikidata Q20707362 P1113 + P582"
+      "sourceRef": "Wikidata Q20707362 P1113 + P582",
+      "famePercentile": 0.4192
     },
     {
       "id": "Q4533",
@@ -356,7 +392,8 @@
       "sub": "Comedy · USA",
       "value": 60,
       "display": "60 episodes",
-      "sourceRef": "Wikidata Q4533 P1113 + P582"
+      "sourceRef": "Wikidata Q4533 P1113 + P582",
+      "famePercentile": 0.6768
     },
     {
       "id": "Q1079",
@@ -364,7 +401,8 @@
       "sub": "Crime · USA",
       "value": 62,
       "display": "62 episodes",
-      "sourceRef": "Wikidata Q1079 P1113 + P582"
+      "sourceRef": "Wikidata Q1079 P1113 + P582",
+      "famePercentile": 0.9293
     },
     {
       "id": "Q14925221",
@@ -372,7 +410,8 @@
       "sub": "Crime · USA",
       "value": 63,
       "display": "63 episodes",
-      "sourceRef": "Wikidata Q14925221 P1113 + P582"
+      "sourceRef": "Wikidata Q14925221 P1113 + P582",
+      "famePercentile": 0.4798
     },
     {
       "id": "Q838588",
@@ -380,7 +419,8 @@
       "sub": "Comedy · USA",
       "value": 64,
       "display": "64 episodes",
-      "sourceRef": "Wikidata Q838588 P1113 + P582"
+      "sourceRef": "Wikidata Q838588 P1113 + P582",
+      "famePercentile": 0.596
     },
     {
       "id": "Q1176076",
@@ -388,7 +428,8 @@
       "sub": "Fantasy · UK",
       "value": 65,
       "display": "65 episodes",
-      "sourceRef": "Wikidata Q1176076 P1113 + P582"
+      "sourceRef": "Wikidata Q1176076 P1113 + P582",
+      "famePercentile": 0.1919
     },
     {
       "id": "Q23572",
@@ -396,7 +437,8 @@
       "sub": "Fantasy · USA",
       "value": 73,
       "display": "73 episodes",
-      "sourceRef": "Wikidata Q23572 P1113 + P582"
+      "sourceRef": "Wikidata Q23572 P1113 + P582",
+      "famePercentile": 0.9899
     },
     {
       "id": "Q83401",
@@ -404,7 +446,8 @@
       "sub": "Sci-Fi · USA",
       "value": 77,
       "display": "77 episodes",
-      "sourceRef": "Wikidata Q83401 P1113 + P582"
+      "sourceRef": "Wikidata Q83401 P1113 + P582",
+      "famePercentile": 0.7323
     },
     {
       "id": "Q904733",
@@ -412,7 +455,8 @@
       "sub": "Sci-Fi · USA",
       "value": 78,
       "display": "78 episodes",
-      "sourceRef": "Wikidata Q904733 P1113 + P582"
+      "sourceRef": "Wikidata Q904733 P1113 + P582",
+      "famePercentile": 0.0202
     },
     {
       "id": "Q1077",
@@ -420,7 +464,8 @@
       "sub": "Sci-Fi · USA",
       "value": 79,
       "display": "79 episodes",
-      "sourceRef": "Wikidata Q1077 P1113 + P582"
+      "sourceRef": "Wikidata Q1077 P1113 + P582",
+      "famePercentile": 0.3586
     },
     {
       "id": "Q8172269",
@@ -428,7 +473,8 @@
       "sub": "Comedy · USA",
       "value": 80,
       "display": "80 episodes",
-      "sourceRef": "Wikidata Q8172269 P1113 + P582"
+      "sourceRef": "Wikidata Q8172269 P1113 + P582",
+      "famePercentile": 0.9798
     },
     {
       "id": "Q323335",
@@ -436,7 +482,8 @@
       "sub": "Comedy · USA",
       "value": 80,
       "display": "80 episodes",
-      "sourceRef": "Wikidata Q323335 P1113 + P582"
+      "sourceRef": "Wikidata Q323335 P1113 + P582",
+      "famePercentile": 0.7576
     },
     {
       "id": "Q23628",
@@ -444,7 +491,8 @@
       "sub": "Crime · USA",
       "value": 86,
       "display": "86 episodes",
-      "sourceRef": "Wikidata Q23628 P1113 + P582"
+      "sourceRef": "Wikidata Q23628 P1113 + P582",
+      "famePercentile": 0.803
     },
     {
       "id": "Q203707",
@@ -452,7 +500,8 @@
       "sub": "Comedy · USA",
       "value": 87,
       "display": "87 episodes",
-      "sourceRef": "Wikidata Q203707 P1113 + P582"
+      "sourceRef": "Wikidata Q203707 P1113 + P582",
+      "famePercentile": 0.0202
     },
     {
       "id": "Q2579463",
@@ -460,7 +509,8 @@
       "sub": "Historical · Canada",
       "value": 89,
       "display": "89 episodes",
-      "sourceRef": "Wikidata Q2579463 P1113 + P582"
+      "sourceRef": "Wikidata Q2579463 P1113 + P582",
+      "famePercentile": 0.2677
     },
     {
       "id": "Q80044",
@@ -468,7 +518,8 @@
       "sub": "Crime · USA",
       "value": 90,
       "display": "90 episodes",
-      "sourceRef": "Wikidata Q80044 P1113 + P582"
+      "sourceRef": "Wikidata Q80044 P1113 + P582",
+      "famePercentile": 0.8838
     },
     {
       "id": "Q223977",
@@ -476,7 +527,8 @@
       "sub": "Drama · USA",
       "value": 92,
       "display": "92 episodes",
-      "sourceRef": "Wikidata Q223977 P1113 + P582"
+      "sourceRef": "Wikidata Q223977 P1113 + P582",
+      "famePercentile": 0.096
     },
     {
       "id": "Q35791",
@@ -484,7 +536,8 @@
       "sub": "Comedy · USA",
       "value": 94,
       "display": "94 episodes",
-      "sourceRef": "Wikidata Q35791 P1113 + P582"
+      "sourceRef": "Wikidata Q35791 P1113 + P582",
+      "famePercentile": 0.6869
     },
     {
       "id": "Q23577",
@@ -492,7 +545,8 @@
       "sub": "Crime · USA",
       "value": 96,
       "display": "96 episodes",
-      "sourceRef": "Wikidata Q23577 P1113 + P582"
+      "sourceRef": "Wikidata Q23577 P1113 + P582",
+      "famePercentile": 0.702
     },
     {
       "id": "Q126631",
@@ -500,7 +554,8 @@
       "sub": "Comedy · USA",
       "value": 98,
       "display": "98 episodes",
-      "sourceRef": "Wikidata Q126631 P1113 + P582"
+      "sourceRef": "Wikidata Q126631 P1113 + P582",
+      "famePercentile": 0.7323
     },
     {
       "id": "Q3815",
@@ -508,7 +563,8 @@
       "sub": "Sci-Fi · USA",
       "value": 100,
       "display": "100 episodes",
-      "sourceRef": "Wikidata Q3815 P1113 + P582"
+      "sourceRef": "Wikidata Q3815 P1113 + P582",
+      "famePercentile": 0.096
     },
     {
       "id": "Q13098946",
@@ -516,7 +572,8 @@
       "sub": "Sci-Fi · USA",
       "value": 100,
       "display": "100 episodes",
-      "sourceRef": "Wikidata Q13098946 P1113 + P582"
+      "sourceRef": "Wikidata Q13098946 P1113 + P582",
+      "famePercentile": 0.0202
     },
     {
       "id": "Q264221",
@@ -524,7 +581,8 @@
       "sub": "Comedy · USA",
       "value": 102,
       "display": "102 episodes",
-      "sourceRef": "Wikidata Q264221 P1113 + P582"
+      "sourceRef": "Wikidata Q264221 P1113 + P582",
+      "famePercentile": 0.096
     },
     {
       "id": "Q184342",
@@ -532,7 +590,8 @@
       "sub": "Comedy · USA",
       "value": 106,
       "display": "106 episodes",
-      "sourceRef": "Wikidata Q184342 P1113 + P582"
+      "sourceRef": "Wikidata Q184342 P1113 + P582",
+      "famePercentile": 0.2677
     },
     {
       "id": "Q7615342",
@@ -540,7 +599,8 @@
       "sub": "Sci-Fi · USA",
       "value": 108,
       "display": "108 episodes",
-      "sourceRef": "Wikidata Q7615342 P1113 + P582"
+      "sourceRef": "Wikidata Q7615342 P1113 + P582",
+      "famePercentile": 0.596
     },
     {
       "id": "Q152178",
@@ -548,7 +608,8 @@
       "sub": "Comedy · USA",
       "value": 121,
       "display": "121 episodes",
-      "sourceRef": "Wikidata Q152178 P1113 + P582"
+      "sourceRef": "Wikidata Q152178 P1113 + P582",
+      "famePercentile": 0.7323
     },
     {
       "id": "Q23567",
@@ -556,7 +617,8 @@
       "sub": "Sci-Fi · USA",
       "value": 121,
       "display": "121 episodes",
-      "sourceRef": "Wikidata Q23567 P1113 + P582"
+      "sourceRef": "Wikidata Q23567 P1113 + P582",
+      "famePercentile": 0.904
     },
     {
       "id": "Q189068",
@@ -564,7 +626,8 @@
       "sub": "Crime · USA",
       "value": 125,
       "display": "125 episodes",
-      "sourceRef": "Wikidata Q189068 P1113 + P582"
+      "sourceRef": "Wikidata Q189068 P1113 + P582",
+      "famePercentile": 0.4192
     },
     {
       "id": "Q38497",
@@ -572,7 +635,8 @@
       "sub": "Fantasy · USA",
       "value": 134,
       "display": "134 episodes",
-      "sourceRef": "Wikidata Q38497 P1113 + P582"
+      "sourceRef": "Wikidata Q38497 P1113 + P582",
+      "famePercentile": 0.8586
     },
     {
       "id": "Q23001951",
@@ -580,7 +644,8 @@
       "sub": "Drama · USA",
       "value": 137,
       "display": "137 episodes",
-      "sourceRef": "Wikidata Q23001951 P1113 + P582"
+      "sourceRef": "Wikidata Q23001951 P1113 + P582",
+      "famePercentile": 0.096
     },
     {
       "id": "Q183513",
@@ -588,7 +653,8 @@
       "sub": "Fantasy · USA",
       "value": 144,
       "display": "144 episodes",
-      "sourceRef": "Wikidata Q183513 P1113 + P582"
+      "sourceRef": "Wikidata Q183513 P1113 + P582",
+      "famePercentile": 0.5404
     },
     {
       "id": "Q73622",
@@ -596,7 +662,8 @@
       "sub": "Sci-Fi · USA",
       "value": 151,
       "display": "151 episodes",
-      "sourceRef": "Wikidata Q73622 P1113 + P582"
+      "sourceRef": "Wikidata Q73622 P1113 + P582",
+      "famePercentile": 0.8485
     },
     {
       "id": "Q204228",
@@ -604,7 +671,8 @@
       "sub": "Crime · USA",
       "value": 151,
       "display": "151 episodes",
-      "sourceRef": "Wikidata Q204228 P1113 + P582"
+      "sourceRef": "Wikidata Q204228 P1113 + P582",
+      "famePercentile": 0.5152
     },
     {
       "id": "Q13417244",
@@ -612,7 +680,8 @@
       "sub": "Comedy · USA",
       "value": 153,
       "display": "153 episodes",
-      "sourceRef": "Wikidata Q13417244 P1113 + P582"
+      "sourceRef": "Wikidata Q13417244 P1113 + P582",
+      "famePercentile": 0.4798
     },
     {
       "id": "Q193462",
@@ -620,7 +689,8 @@
       "sub": "Comedy · USA",
       "value": 153,
       "display": "153 episodes",
-      "sourceRef": "Wikidata Q193462 P1113 + P582"
+      "sourceRef": "Wikidata Q193462 P1113 + P582",
+      "famePercentile": 0.3182
     },
     {
       "id": "Q32450",
@@ -628,7 +698,8 @@
       "sub": "Thriller · USA",
       "value": 160,
       "display": "160 episodes",
-      "sourceRef": "Wikidata Q32450 P1113 + P582"
+      "sourceRef": "Wikidata Q32450 P1113 + P582",
+      "famePercentile": 0.1919
     },
     {
       "id": "Q201358",
@@ -636,7 +707,8 @@
       "sub": "Comedy · USA",
       "value": 166,
       "display": "166 episodes",
-      "sourceRef": "Wikidata Q201358 P1113 + P582"
+      "sourceRef": "Wikidata Q201358 P1113 + P582",
+      "famePercentile": 0.6616
     },
     {
       "id": "Q28537",
@@ -644,7 +716,8 @@
       "sub": "Fantasy · USA",
       "value": 171,
       "display": "171 episodes",
-      "sourceRef": "Wikidata Q28537 P1113 + P582"
+      "sourceRef": "Wikidata Q28537 P1113 + P582",
+      "famePercentile": 0.7778
     },
     {
       "id": "Q331031",
@@ -652,7 +725,8 @@
       "sub": "Action · USA",
       "value": 172,
       "display": "172 episodes",
-      "sourceRef": "Wikidata Q331031 P1113 + P582"
+      "sourceRef": "Wikidata Q331031 P1113 + P582",
+      "famePercentile": 0.5657
     },
     {
       "id": "Q156329",
@@ -660,7 +734,8 @@
       "sub": "Sci-Fi · USA",
       "value": 172,
       "display": "172 episodes",
-      "sourceRef": "Wikidata Q156329 P1113 + P582"
+      "sourceRef": "Wikidata Q156329 P1113 + P582",
+      "famePercentile": 0.096
     },
     {
       "id": "Q39037",
@@ -668,7 +743,8 @@
       "sub": "Fantasy · USA",
       "value": 172,
       "display": "172 episodes",
-      "sourceRef": "Wikidata Q39037 P1113 + P582"
+      "sourceRef": "Wikidata Q39037 P1113 + P582",
+      "famePercentile": 0.596
     },
     {
       "id": "Q386880",
@@ -676,7 +752,8 @@
       "sub": "Crime · USA",
       "value": 173,
       "display": "173 episodes",
-      "sourceRef": "Wikidata Q386880 P1113 + P582"
+      "sourceRef": "Wikidata Q386880 P1113 + P582",
+      "famePercentile": 0.2677
     },
     {
       "id": "Q486844",
@@ -684,7 +761,8 @@
       "sub": "Series · USA",
       "value": 173,
       "display": "173 episodes",
-      "sourceRef": "Wikidata Q486844 P1113 + P582"
+      "sourceRef": "Wikidata Q486844 P1113 + P582",
+      "famePercentile": 0.096
     },
     {
       "id": "Q23558",
@@ -692,7 +770,8 @@
       "sub": "Medical Drama · USA",
       "value": 177,
       "display": "177 episodes",
-      "sourceRef": "Wikidata Q23558 P1113 + P582"
+      "sourceRef": "Wikidata Q23558 P1113 + P582",
+      "famePercentile": 0.9192
     },
     {
       "id": "Q162371",
@@ -700,7 +779,8 @@
       "sub": "Fantasy · USA",
       "value": 178,
       "display": "178 episodes",
-      "sourceRef": "Wikidata Q162371 P1113 + P582"
+      "sourceRef": "Wikidata Q162371 P1113 + P582",
+      "famePercentile": 0.5657
     },
     {
       "id": "Q16290",
@@ -708,7 +788,8 @@
       "sub": "Sci-Fi · USA",
       "value": 178,
       "display": "178 episodes",
-      "sourceRef": "Wikidata Q16290 P1113 + P582"
+      "sourceRef": "Wikidata Q16290 P1113 + P582",
+      "famePercentile": 0.3586
     },
     {
       "id": "Q23733",
@@ -716,7 +797,8 @@
       "sub": "Comedy · USA",
       "value": 180,
       "display": "180 episodes",
-      "sourceRef": "Wikidata Q23733 P1113 + P582"
+      "sourceRef": "Wikidata Q23733 P1113 + P582",
+      "famePercentile": 0.4192
     },
     {
       "id": "Q15711398",
@@ -724,7 +806,8 @@
       "sub": "Sci-Fi · USA",
       "value": 184,
       "display": "184 episodes",
-      "sourceRef": "Wikidata Q15711398 P1113 + P582"
+      "sourceRef": "Wikidata Q15711398 P1113 + P582",
+      "famePercentile": 0.2677
     },
     {
       "id": "Q477959",
@@ -732,7 +815,8 @@
       "sub": "Comedy · UK",
       "value": 188,
       "display": "188 episodes",
-      "sourceRef": "Wikidata Q477959 P1113 + P582"
+      "sourceRef": "Wikidata Q477959 P1113 + P582",
+      "famePercentile": 0.1919
     },
     {
       "id": "Q56194",
@@ -740,7 +824,8 @@
       "sub": "Crime · USA",
       "value": 192,
       "display": "192 episodes",
-      "sourceRef": "Wikidata Q56194 P1113 + P582"
+      "sourceRef": "Wikidata Q56194 P1113 + P582",
+      "famePercentile": 0.7323
     },
     {
       "id": "Q208072",
@@ -748,7 +833,8 @@
       "sub": "Comedy · USA",
       "value": 200,
       "display": "200 episodes",
-      "sourceRef": "Wikidata Q208072 P1113 + P582"
+      "sourceRef": "Wikidata Q208072 P1113 + P582",
+      "famePercentile": 0.1919
     },
     {
       "id": "Q147235",
@@ -756,7 +842,8 @@
       "sub": "Comedy · USA",
       "value": 208,
       "display": "208 episodes",
-      "sourceRef": "Wikidata Q147235 P1113 + P582"
+      "sourceRef": "Wikidata Q147235 P1113 + P582",
+      "famePercentile": 0.8838
     },
     {
       "id": "Q77522",
@@ -764,7 +851,8 @@
       "sub": "Fantasy · USA",
       "value": 208,
       "display": "208 episodes",
-      "sourceRef": "Wikidata Q77522 P1113 + P582"
+      "sourceRef": "Wikidata Q77522 P1113 + P582",
+      "famePercentile": 0.4798
     },
     {
       "id": "Q187462",
@@ -772,7 +860,8 @@
       "sub": "Sci-Fi · USA",
       "value": 213,
       "display": "213 episodes",
-      "sourceRef": "Wikidata Q187462 P1113 + P582"
+      "sourceRef": "Wikidata Q187462 P1113 + P582",
+      "famePercentile": 0.5657
     },
     {
       "id": "Q180228",
@@ -780,7 +869,8 @@
       "sub": "Sci-Fi · USA",
       "value": 217,
       "display": "217 episodes",
-      "sourceRef": "Wikidata Q180228 P1113 + P582"
+      "sourceRef": "Wikidata Q180228 P1113 + P582",
+      "famePercentile": 0.6212
     },
     {
       "id": "Q2744",
@@ -788,7 +878,8 @@
       "sub": "Sci-Fi · USA",
       "value": 218,
       "display": "218 episodes",
-      "sourceRef": "Wikidata Q2744 P1113 + P582"
+      "sourceRef": "Wikidata Q2744 P1113 + P582",
+      "famePercentile": 0.904
     },
     {
       "id": "Q5415",
@@ -796,7 +887,8 @@
       "sub": "Fantasy · USA",
       "value": 222,
       "display": "222 episodes",
-      "sourceRef": "Wikidata Q5415 P1113 + P582"
+      "sourceRef": "Wikidata Q5415 P1113 + P582",
+      "famePercentile": 0.6212
     },
     {
       "id": "Q79784",
@@ -804,7 +896,8 @@
       "sub": "Comedy · USA",
       "value": 236,
       "display": "236 episodes",
-      "sourceRef": "Wikidata Q79784 P1113 + P582"
+      "sourceRef": "Wikidata Q79784 P1113 + P582",
+      "famePercentile": 0.9545
     },
     {
       "id": "Q207803",
@@ -812,7 +905,8 @@
       "sub": "Horror · USA",
       "value": 246,
       "display": "246 episodes",
-      "sourceRef": "Wikidata Q207803 P1113 + P582"
+      "sourceRef": "Wikidata Q207803 P1113 + P582",
+      "famePercentile": 0.1919
     },
     {
       "id": "Q16756",
@@ -820,7 +914,8 @@
       "sub": "Comedy · USA",
       "value": 250,
       "display": "250 episodes",
-      "sourceRef": "Wikidata Q16756 P1113 + P582"
+      "sourceRef": "Wikidata Q16756 P1113 + P582",
+      "famePercentile": 0.6414
     },
     {
       "id": "Q82617",
@@ -828,7 +923,8 @@
       "sub": "Sci-Fi · USA",
       "value": 261,
       "display": "261 episodes",
-      "sourceRef": "Wikidata Q82617 P1113 + P582"
+      "sourceRef": "Wikidata Q82617 P1113 + P582",
+      "famePercentile": 0.5152
     },
     {
       "id": "Q189267",
@@ -836,7 +932,8 @@
       "sub": "Comedy · USA",
       "value": 262,
       "display": "262 episodes",
-      "sourceRef": "Wikidata Q189267 P1113 + P582"
+      "sourceRef": "Wikidata Q189267 P1113 + P582",
+      "famePercentile": 0.6616
     },
     {
       "id": "Q213588",
@@ -844,7 +941,8 @@
       "sub": "Series · USA",
       "value": 268,
       "display": "268 episodes",
-      "sourceRef": "Wikidata Q213588 P1113 + P582"
+      "sourceRef": "Wikidata Q213588 P1113 + P582",
+      "famePercentile": 0.096
     },
     {
       "id": "Q53093",
@@ -852,7 +950,8 @@
       "sub": "Fantasy · USA",
       "value": 278,
       "display": "278 episodes",
-      "sourceRef": "Wikidata Q53093 P1113 + P582"
+      "sourceRef": "Wikidata Q53093 P1113 + P582",
+      "famePercentile": 0.803
     },
     {
       "id": "Q8539",
@@ -860,7 +959,8 @@
       "sub": "Comedy · USA",
       "value": 279,
       "display": "279 episodes",
-      "sourceRef": "Wikidata Q8539 P1113 + P582"
+      "sourceRef": "Wikidata Q8539 P1113 + P582",
+      "famePercentile": 0.9697
     },
     {
       "id": "Q1323981",
@@ -868,7 +968,8 @@
       "sub": "Comedy · Mexico",
       "value": 290,
       "display": "290 episodes",
-      "sourceRef": "Wikidata Q1323981 P1113 + P582"
+      "sourceRef": "Wikidata Q1323981 P1113 + P582",
+      "famePercentile": 0.096
     },
     {
       "id": "Q477916",
@@ -876,7 +977,8 @@
       "sub": "Anime · Japan",
       "value": 291,
       "display": "291 episodes",
-      "sourceRef": "Wikidata Q477916 P1113 + P582"
+      "sourceRef": "Wikidata Q477916 P1113 + P582",
+      "famePercentile": 0.7677
     },
     {
       "id": "Q888360",
@@ -884,7 +986,8 @@
       "sub": "Comedy · UK",
       "value": 298,
       "display": "298 episodes",
-      "sourceRef": "Wikidata Q888360 P1113 + P582"
+      "sourceRef": "Wikidata Q888360 P1113 + P582",
+      "famePercentile": 0.3586
     },
     {
       "id": "Q130585",
@@ -892,7 +995,8 @@
       "sub": "Fantasy · USA",
       "value": 327,
       "display": "327 episodes",
-      "sourceRef": "Wikidata Q130585 P1113 + P582"
+      "sourceRef": "Wikidata Q130585 P1113 + P582",
+      "famePercentile": 0.8232
     },
     {
       "id": "Q207375",
@@ -900,7 +1004,8 @@
       "sub": "Medical Drama · USA",
       "value": 331,
       "display": "331 episodes",
-      "sourceRef": "Wikidata Q207375 P1113 + P582"
+      "sourceRef": "Wikidata Q207375 P1113 + P582",
+      "famePercentile": 0.4192
     },
     {
       "id": "Q117396",
@@ -908,7 +1013,8 @@
       "sub": "Crime · USA",
       "value": 337,
       "display": "337 episodes",
-      "sourceRef": "Wikidata Q117396 P1113 + P582"
+      "sourceRef": "Wikidata Q117396 P1113 + P582",
+      "famePercentile": 0.5404
     },
     {
       "id": "Q41403",
@@ -916,7 +1022,8 @@
       "sub": "Series · UK",
       "value": 425,
       "display": "425 episodes",
-      "sourceRef": "Wikidata Q41403 P1113 + P582"
+      "sourceRef": "Wikidata Q41403 P1113 + P582",
+      "famePercentile": 0.9394
     }
   ]
 }

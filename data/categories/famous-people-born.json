@@ -175,6 +175,13 @@
       "retrievedAt": "2026-12-16T07:01:34Z",
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "bytes": 1475287
+    },
+    {
+      "name": "Wikidata API wbgetentities: sitelinks for famePercentile (famous-people-born, 125 items, 3 requests)",
+      "url": "https://www.wikidata.org/w/api.php",
+      "retrievedAt": "2026-12-19T20:51:04Z",
+      "sha256": "d1974814ef38acb5dcd8562fe1057d71ae71becb6445185eef3e6d725fb02a8f",
+      "bytes": 2496621
     }
   ],
   "generatedAt": "2026-12-16T07:01:34Z",
@@ -187,7 +194,8 @@
       "sub": "Inventor · Germany",
       "value": 1400,
       "display": "1400",
-      "sourceRef": "Wikidata Q8958 P569"
+      "sourceRef": "Wikidata Q8958 P569",
+      "famePercentile": 0.0806
     },
     {
       "id": "Q7322",
@@ -195,7 +203,8 @@
       "sub": "Explorer · Italy",
       "value": 1451,
       "display": "1451",
-      "sourceRef": "Wikidata Q7322 P569"
+      "sourceRef": "Wikidata Q7322 P569",
+      "famePercentile": 0.7298
     },
     {
       "id": "Q762",
@@ -203,7 +212,8 @@
       "sub": "Polymath · Italy",
       "value": 1452,
       "display": "1452",
-      "sourceRef": "Wikidata Q762 P569"
+      "sourceRef": "Wikidata Q762 P569",
+      "famePercentile": 0.9758
     },
     {
       "id": "Q1399",
@@ -211,7 +221,8 @@
       "sub": "Philosopher · Italy",
       "value": 1469,
       "display": "1469",
-      "sourceRef": "Wikidata Q1399 P569"
+      "sourceRef": "Wikidata Q1399 P569",
+      "famePercentile": 0.6694
     },
     {
       "id": "Q5580",
@@ -219,7 +230,8 @@
       "sub": "Mathematician · Germany",
       "value": 1471,
       "display": "1471",
-      "sourceRef": "Wikidata Q5580 P569"
+      "sourceRef": "Wikidata Q5580 P569",
+      "famePercentile": 0.1935
     },
     {
       "id": "Q619",
@@ -227,7 +239,8 @@
       "sub": "Physicist · Poland",
       "value": 1473,
       "display": "1473",
-      "sourceRef": "Wikidata Q619 P569"
+      "sourceRef": "Wikidata Q619 P569",
+      "famePercentile": 0.5484
     },
     {
       "id": "Q5592",
@@ -235,7 +248,8 @@
       "sub": "Painter · Italy",
       "value": 1475,
       "display": "1475",
-      "sourceRef": "Wikidata Q5592 P569"
+      "sourceRef": "Wikidata Q5592 P569",
+      "famePercentile": 0.879
     },
     {
       "id": "Q1496",
@@ -243,7 +257,8 @@
       "sub": "Explorer · Portugal",
       "value": 1480,
       "display": "1480",
-      "sourceRef": "Wikidata Q1496 P569"
+      "sourceRef": "Wikidata Q1496 P569",
+      "famePercentile": 0.3347
     },
     {
       "id": "Q5597",
@@ -251,7 +266,8 @@
       "sub": "Painter · Italy",
       "value": 1483,
       "display": "1483",
-      "sourceRef": "Wikidata Q5597 P569"
+      "sourceRef": "Wikidata Q5597 P569",
+      "famePercentile": 0.3347
     },
     {
       "id": "Q5682",
@@ -259,7 +275,8 @@
       "sub": "Writer · Spain",
       "value": 1547,
       "display": "1547",
-      "sourceRef": "Wikidata Q5682 P569"
+      "sourceRef": "Wikidata Q5682 P569",
+      "famePercentile": 0.7823
     },
     {
       "id": "Q37388",
@@ -267,7 +284,8 @@
       "sub": "Philosopher · UK",
       "value": 1561,
       "display": "1561",
-      "sourceRef": "Wikidata Q37388 P569"
+      "sourceRef": "Wikidata Q37388 P569",
+      "famePercentile": 0.1694
     },
     {
       "id": "Q307",
@@ -275,7 +293,8 @@
       "sub": "Physicist · Italy",
       "value": 1564,
       "display": "1564",
-      "sourceRef": "Wikidata Q307 P569"
+      "sourceRef": "Wikidata Q307 P569",
+      "famePercentile": 0.9194
     },
     {
       "id": "Q692",
@@ -283,7 +302,8 @@
       "sub": "Playwright · UK",
       "value": 1564,
       "display": "1564",
-      "sourceRef": "Wikidata Q692 P569"
+      "sourceRef": "Wikidata Q692 P569",
+      "famePercentile": 1.0
     },
     {
       "id": "Q8963",
@@ -291,7 +311,8 @@
       "sub": "Physicist · Germany",
       "value": 1572,
       "display": "1572",
-      "sourceRef": "Wikidata Q8963 P569"
+      "sourceRef": "Wikidata Q8963 P569",
+      "famePercentile": 0.1694
     },
     {
       "id": "Q9191",
@@ -299,7 +320,8 @@
       "sub": "Philosopher · France",
       "value": 1596,
       "display": "1596",
-      "sourceRef": "Wikidata Q9191 P569"
+      "sourceRef": "Wikidata Q9191 P569",
+      "famePercentile": 0.8347
     },
     {
       "id": "Q5598",
@@ -307,7 +329,8 @@
       "sub": "Painter · Netherlands",
       "value": 1606,
       "display": "1606",
-      "sourceRef": "Wikidata Q5598 P569"
+      "sourceRef": "Wikidata Q5598 P569",
+      "famePercentile": 0.4839
     },
     {
       "id": "Q687",
@@ -315,7 +338,8 @@
       "sub": "Playwright · France",
       "value": 1622,
       "display": "1622",
-      "sourceRef": "Wikidata Q687 P569"
+      "sourceRef": "Wikidata Q687 P569",
+      "famePercentile": 0.6492
     },
     {
       "id": "Q1290",
@@ -323,7 +347,8 @@
       "sub": "Physicist · France",
       "value": 1623,
       "display": "1623",
-      "sourceRef": "Wikidata Q1290 P569"
+      "sourceRef": "Wikidata Q1290 P569",
+      "famePercentile": 0.3347
     },
     {
       "id": "Q9353",
@@ -331,7 +356,8 @@
       "sub": "Physician · UK",
       "value": 1632,
       "display": "1632",
-      "sourceRef": "Wikidata Q9353 P569"
+      "sourceRef": "Wikidata Q9353 P569",
+      "famePercentile": 0.5323
     },
     {
       "id": "Q935",
@@ -339,7 +365,8 @@
       "sub": "Mathematician · UK",
       "value": 1643,
       "display": "1643",
-      "sourceRef": "Wikidata Q935 P569"
+      "sourceRef": "Wikidata Q935 P569",
+      "famePercentile": 0.9677
     },
     {
       "id": "Q5676",
@@ -347,7 +374,8 @@
       "sub": "Painter · Japan",
       "value": 1644,
       "display": "1644",
-      "sourceRef": "Wikidata Q5676 P569"
+      "sourceRef": "Wikidata Q5676 P569",
+      "famePercentile": 0.3992
     },
     {
       "id": "Q9047",
@@ -355,7 +383,8 @@
       "sub": "Philosopher · Germany",
       "value": 1646,
       "display": "1646",
-      "sourceRef": "Wikidata Q9047 P569"
+      "sourceRef": "Wikidata Q9047 P569",
+      "famePercentile": 0.5
     },
     {
       "id": "Q1339",
@@ -363,7 +392,8 @@
       "sub": "Composer · Germany",
       "value": 1685,
       "display": "1685",
-      "sourceRef": "Wikidata Q1339 P569"
+      "sourceRef": "Wikidata Q1339 P569",
+      "famePercentile": 0.8669
     },
     {
       "id": "Q9068",
@@ -371,7 +401,8 @@
       "sub": "Philosopher · France",
       "value": 1694,
       "display": "1694",
-      "sourceRef": "Wikidata Q9068 P569"
+      "sourceRef": "Wikidata Q9068 P569",
+      "famePercentile": 0.8669
     },
     {
       "id": "Q1043",
@@ -379,7 +410,8 @@
       "sub": "Biologist · Sweden",
       "value": 1707,
       "display": "1707",
-      "sourceRef": "Wikidata Q1043 P569"
+      "sourceRef": "Wikidata Q1043 P569",
+      "famePercentile": 0.5726
     },
     {
       "id": "Q7604",
@@ -387,7 +419,8 @@
       "sub": "Physicist · Germany / Russia",
       "value": 1707,
       "display": "1707",
-      "sourceRef": "Wikidata Q7604 P569"
+      "sourceRef": "Wikidata Q7604 P569",
+      "famePercentile": 0.2581
     },
     {
       "id": "Q6527",
@@ -395,7 +428,8 @@
       "sub": "Biologist · Switzerland",
       "value": 1712,
       "display": "1712",
-      "sourceRef": "Wikidata Q6527 P569"
+      "sourceRef": "Wikidata Q6527 P569",
+      "famePercentile": 0.6855
     },
     {
       "id": "Q9381",
@@ -403,7 +437,8 @@
       "sub": "Economist · UK",
       "value": 1723,
       "display": "1723",
-      "sourceRef": "Wikidata Q9381 P569"
+      "sourceRef": "Wikidata Q9381 P569",
+      "famePercentile": 0.6492
     },
     {
       "id": "Q9312",
@@ -411,7 +446,8 @@
       "sub": "Philosopher · Germany",
       "value": 1724,
       "display": "1724",
-      "sourceRef": "Wikidata Q9312 P569"
+      "sourceRef": "Wikidata Q9312 P569",
+      "famePercentile": 0.8347
     },
     {
       "id": "Q5432",
@@ -419,7 +455,8 @@
       "sub": "Painter · Spain",
       "value": 1746,
       "display": "1746",
-      "sourceRef": "Wikidata Q5432 P569"
+      "sourceRef": "Wikidata Q5432 P569",
+      "famePercentile": 0.1935
     },
     {
       "id": "Q5879",
@@ -427,7 +464,8 @@
       "sub": "Physicist · Germany",
       "value": 1749,
       "display": "1749",
-      "sourceRef": "Wikidata Q5879 P569"
+      "sourceRef": "Wikidata Q5879 P569",
+      "famePercentile": 0.9476
     },
     {
       "id": "Q254",
@@ -435,7 +473,8 @@
       "sub": "Composer · Austria",
       "value": 1756,
       "display": "1756",
-      "sourceRef": "Wikidata Q254 P569"
+      "sourceRef": "Wikidata Q254 P569",
+      "famePercentile": 0.9315
     },
     {
       "id": "Q22670",
@@ -443,7 +482,8 @@
       "sub": "Physician · Germany",
       "value": 1759,
       "display": "1759",
-      "sourceRef": "Wikidata Q22670 P569"
+      "sourceRef": "Wikidata Q22670 P569",
+      "famePercentile": 0.0806
     },
     {
       "id": "Q9235",
@@ -451,7 +491,8 @@
       "sub": "Philosopher · Germany",
       "value": 1770,
       "display": "1770",
-      "sourceRef": "Wikidata Q9235 P569"
+      "sourceRef": "Wikidata Q9235 P569",
+      "famePercentile": 0.3347
     },
     {
       "id": "Q255",
@@ -459,7 +500,8 @@
       "sub": "Composer · Austria",
       "value": 1770,
       "display": "1770",
-      "sourceRef": "Wikidata Q255 P569"
+      "sourceRef": "Wikidata Q255 P569",
+      "famePercentile": 0.9315
     },
     {
       "id": "Q36322",
@@ -467,7 +509,8 @@
       "sub": "Writer · UK",
       "value": 1775,
       "display": "1775",
-      "sourceRef": "Wikidata Q36322 P569"
+      "sourceRef": "Wikidata Q36322 P569",
+      "famePercentile": 0.4839
     },
     {
       "id": "Q6722",
@@ -475,7 +518,8 @@
       "sub": "Physicist · Germany",
       "value": 1777,
       "display": "1777",
-      "sourceRef": "Wikidata Q6722 P569"
+      "sourceRef": "Wikidata Q6722 P569",
+      "famePercentile": 0.3992
     },
     {
       "id": "Q5679",
@@ -483,7 +527,8 @@
       "sub": "Writer · UK",
       "value": 1788,
       "display": "1788",
-      "sourceRef": "Wikidata Q5679 P569"
+      "sourceRef": "Wikidata Q5679 P569",
+      "famePercentile": 0.5968
     },
     {
       "id": "Q8750",
@@ -491,7 +536,8 @@
       "sub": "Physicist · UK",
       "value": 1791,
       "display": "1791",
-      "sourceRef": "Wikidata Q8750 P569"
+      "sourceRef": "Wikidata Q8750 P569",
+      "famePercentile": 0.0444
     },
     {
       "id": "Q7200",
@@ -499,7 +545,8 @@
       "sub": "Writer · Russia",
       "value": 1799,
       "display": "1799",
-      "sourceRef": "Wikidata Q7200 P569"
+      "sourceRef": "Wikidata Q7200 P569",
+      "famePercentile": 0.7419
     },
     {
       "id": "Q535",
@@ -507,7 +554,8 @@
       "sub": "Writer · France",
       "value": 1802,
       "display": "1802",
-      "sourceRef": "Wikidata Q535 P569"
+      "sourceRef": "Wikidata Q535 P569",
+      "famePercentile": 0.9113
     },
     {
       "id": "Q5673",
@@ -515,7 +563,8 @@
       "sub": "Writer · Denmark",
       "value": 1805,
       "display": "1805",
-      "sourceRef": "Wikidata Q5673 P569"
+      "sourceRef": "Wikidata Q5673 P569",
+      "famePercentile": 0.75
     },
     {
       "id": "Q1035",
@@ -523,7 +572,8 @@
       "sub": "Explorer · UK",
       "value": 1809,
       "display": "1809",
-      "sourceRef": "Wikidata Q1035 P569"
+      "sourceRef": "Wikidata Q1035 P569",
+      "famePercentile": 0.9476
     },
     {
       "id": "Q16867",
@@ -531,7 +581,8 @@
       "sub": "Writer · USA",
       "value": 1809,
       "display": "1809",
-      "sourceRef": "Wikidata Q16867 P569"
+      "sourceRef": "Wikidata Q16867 P569",
+      "famePercentile": 0.6331
     },
     {
       "id": "Q1268",
@@ -539,7 +590,8 @@
       "sub": "Composer · Poland",
       "value": 1810,
       "display": "1810",
-      "sourceRef": "Wikidata Q1268 P569"
+      "sourceRef": "Wikidata Q1268 P569",
+      "famePercentile": 0.3831
     },
     {
       "id": "Q5686",
@@ -547,7 +599,8 @@
       "sub": "Biologist · UK",
       "value": 1812,
       "display": "1812",
-      "sourceRef": "Wikidata Q5686 P569"
+      "sourceRef": "Wikidata Q5686 P569",
+      "famePercentile": 0.7944
     },
     {
       "id": "Q7317",
@@ -555,7 +608,8 @@
       "sub": "Composer · Italy",
       "value": 1813,
       "display": "1813",
-      "sourceRef": "Wikidata Q7317 P569"
+      "sourceRef": "Wikidata Q7317 P569",
+      "famePercentile": 0.0161
     },
     {
       "id": "Q1511",
@@ -563,7 +617,8 @@
       "sub": "Composer · Germany",
       "value": 1813,
       "display": "1813",
-      "sourceRef": "Wikidata Q1511 P569"
+      "sourceRef": "Wikidata Q1511 P569",
+      "famePercentile": 0.4839
     },
     {
       "id": "Q991",
@@ -571,7 +626,8 @@
       "sub": "Philosopher · Russia",
       "value": 1821,
       "display": "1821",
-      "sourceRef": "Wikidata Q991 P569"
+      "sourceRef": "Wikidata Q991 P569",
+      "famePercentile": 0.8548
     },
     {
       "id": "Q529",
@@ -579,7 +635,8 @@
       "sub": "Chemist · France",
       "value": 1822,
       "display": "1822",
-      "sourceRef": "Wikidata Q529 P569"
+      "sourceRef": "Wikidata Q529 P569",
+      "famePercentile": 0.5726
     },
     {
       "id": "Q33977",
@@ -587,7 +644,8 @@
       "sub": "Writer · France",
       "value": 1828,
       "display": "1828",
-      "sourceRef": "Wikidata Q33977 P569"
+      "sourceRef": "Wikidata Q33977 P569",
+      "famePercentile": 0.2218
     },
     {
       "id": "Q7243",
@@ -595,7 +653,8 @@
       "sub": "Philosopher · Russia",
       "value": 1828,
       "display": "1828",
-      "sourceRef": "Wikidata Q7243 P569"
+      "sourceRef": "Wikidata Q7243 P569",
+      "famePercentile": 0.9597
     },
     {
       "id": "Q23810",
@@ -603,7 +662,8 @@
       "sub": "Chemist · Sweden",
       "value": 1833,
       "display": "1833",
-      "sourceRef": "Wikidata Q23810 P569"
+      "sourceRef": "Wikidata Q23810 P569",
+      "famePercentile": 0.2742
     },
     {
       "id": "Q9106",
@@ -611,7 +671,8 @@
       "sub": "Physicist · Russia",
       "value": 1834,
       "display": "1834",
-      "sourceRef": "Wikidata Q9106 P569"
+      "sourceRef": "Wikidata Q9106 P569",
+      "famePercentile": 0.0161
     },
     {
       "id": "Q7245",
@@ -619,7 +680,8 @@
       "sub": "Writer · USA",
       "value": 1835,
       "display": "1835",
-      "sourceRef": "Wikidata Q7245 P569"
+      "sourceRef": "Wikidata Q7245 P569",
+      "famePercentile": 0.8065
     },
     {
       "id": "Q7315",
@@ -627,7 +689,8 @@
       "sub": "Composer · Russia",
       "value": 1840,
       "display": "1840",
-      "sourceRef": "Wikidata Q7315 P569"
+      "sourceRef": "Wikidata Q7315 P569",
+      "famePercentile": 0.2742
     },
     {
       "id": "Q9358",
@@ -635,7 +698,8 @@
       "sub": "Philosopher · Germany",
       "value": 1844,
       "display": "1844",
-      "sourceRef": "Wikidata Q9358 P569"
+      "sourceRef": "Wikidata Q9358 P569",
+      "famePercentile": 0.8347
     },
     {
       "id": "Q4605",
@@ -643,7 +707,8 @@
       "sub": "Painter · France",
       "value": 1844,
       "display": "1844",
-      "sourceRef": "Wikidata Q4605 P569"
+      "sourceRef": "Wikidata Q4605 P569",
+      "famePercentile": 0.3065
     },
     {
       "id": "Q8743",
@@ -651,7 +716,8 @@
       "sub": "Physicist · USA",
       "value": 1847,
       "display": "1847",
-      "sourceRef": "Wikidata Q8743 P569"
+      "sourceRef": "Wikidata Q8743 P569",
+      "famePercentile": 0.8347
     },
     {
       "id": "Q5582",
@@ -659,7 +725,8 @@
       "sub": "Painter · Netherlands",
       "value": 1853,
       "display": "1853",
-      "sourceRef": "Wikidata Q5582 P569"
+      "sourceRef": "Wikidata Q5582 P569",
+      "famePercentile": 0.9032
     },
     {
       "id": "Q30875",
@@ -667,7 +734,8 @@
       "sub": "Writer · Ireland",
       "value": 1854,
       "display": "1854",
-      "sourceRef": "Wikidata Q30875 P569"
+      "sourceRef": "Wikidata Q30875 P569",
+      "famePercentile": 0.6331
     },
     {
       "id": "Q19185",
@@ -675,7 +743,8 @@
       "sub": "Playwright · Ireland",
       "value": 1856,
       "display": "1856",
-      "sourceRef": "Wikidata Q19185 P569"
+      "sourceRef": "Wikidata Q19185 P569",
+      "famePercentile": 0.1492
     },
     {
       "id": "Q9036",
@@ -683,7 +752,8 @@
       "sub": "Physicist · USA / Hungary",
       "value": 1856,
       "display": "1856",
-      "sourceRef": "Wikidata Q9036 P569"
+      "sourceRef": "Wikidata Q9036 P569",
+      "famePercentile": 0.6129
     },
     {
       "id": "Q9215",
@@ -691,7 +761,8 @@
       "sub": "Psychoanalyst · Austria",
       "value": 1856,
       "display": "1856",
-      "sourceRef": "Wikidata Q9215 P569"
+      "sourceRef": "Wikidata Q9215 P569",
+      "famePercentile": 0.8145
     },
     {
       "id": "Q9021",
@@ -699,7 +770,8 @@
       "sub": "Physicist · Germany",
       "value": 1858,
       "display": "1858",
-      "sourceRef": "Wikidata Q9021 P569"
+      "sourceRef": "Wikidata Q9021 P569",
+      "famePercentile": 0.1089
     },
     {
       "id": "Q35610",
@@ -707,7 +779,8 @@
       "sub": "Physician · UK",
       "value": 1859,
       "display": "1859",
-      "sourceRef": "Wikidata Q35610 P569"
+      "sourceRef": "Wikidata Q35610 P569",
+      "famePercentile": 0.1089
     },
     {
       "id": "Q5685",
@@ -715,7 +788,8 @@
       "sub": "Physician · Russia",
       "value": 1860,
       "display": "1860",
-      "sourceRef": "Wikidata Q5685 P569"
+      "sourceRef": "Wikidata Q5685 P569",
+      "famePercentile": 0.6935
     },
     {
       "id": "Q7241",
@@ -723,7 +797,8 @@
       "sub": "Philosopher · India",
       "value": 1861,
       "display": "1861",
-      "sourceRef": "Wikidata Q7241 P569"
+      "sourceRef": "Wikidata Q7241 P569",
+      "famePercentile": 0.7742
     },
     {
       "id": "Q8768",
@@ -731,7 +806,8 @@
       "sub": "Writer · USA",
       "value": 1863,
       "display": "1863",
-      "sourceRef": "Wikidata Q8768 P569"
+      "sourceRef": "Wikidata Q8768 P569",
+      "famePercentile": 0.4556
     },
     {
       "id": "Q34743",
@@ -739,7 +815,8 @@
       "sub": "Writer · UK",
       "value": 1865,
       "display": "1865",
-      "sourceRef": "Wikidata Q34743 P569"
+      "sourceRef": "Wikidata Q34743 P569",
+      "famePercentile": 0.2218
     },
     {
       "id": "Q7186",
@@ -747,7 +824,8 @@
       "sub": "Physicist · France",
       "value": 1867,
       "display": "1867",
-      "sourceRef": "Wikidata Q7186 P569"
+      "sourceRef": "Wikidata Q7186 P569",
+      "famePercentile": 0.7944
     },
     {
       "id": "Q12706",
@@ -755,7 +833,8 @@
       "sub": "Writer · Russia",
       "value": 1868,
       "display": "1868",
-      "sourceRef": "Wikidata Q12706 P569"
+      "sourceRef": "Wikidata Q12706 P569",
+      "famePercentile": 0.0444
     },
     {
       "id": "Q5589",
@@ -763,7 +842,8 @@
       "sub": "Painter · France",
       "value": 1869,
       "display": "1869",
-      "sourceRef": "Wikidata Q5589 P569"
+      "sourceRef": "Wikidata Q5589 P569",
+      "famePercentile": 0.0605
     },
     {
       "id": "Q7199",
@@ -771,7 +851,8 @@
       "sub": "Writer · France",
       "value": 1871,
       "display": "1871",
-      "sourceRef": "Wikidata Q7199 P569"
+      "sourceRef": "Wikidata Q7199 P569",
+      "famePercentile": 0.2903
     },
     {
       "id": "Q33760",
@@ -779,7 +860,8 @@
       "sub": "Mathematician · UK",
       "value": 1872,
       "display": "1872",
-      "sourceRef": "Wikidata Q33760 P569"
+      "sourceRef": "Wikidata Q33760 P569",
+      "famePercentile": 0.1492
     },
     {
       "id": "Q926",
@@ -787,7 +869,8 @@
       "sub": "Explorer · Norway",
       "value": 1872,
       "display": "1872",
-      "sourceRef": "Wikidata Q926 P569"
+      "sourceRef": "Wikidata Q926 P569",
+      "famePercentile": 0.246
     },
     {
       "id": "Q937",
@@ -795,7 +878,8 @@
       "sub": "Physicist · Germany",
       "value": 1879,
       "display": "1879",
-      "sourceRef": "Wikidata Q937 P569"
+      "sourceRef": "Wikidata Q937 P569",
+      "famePercentile": 0.9839
     },
     {
       "id": "Q5593",
@@ -803,7 +887,8 @@
       "sub": "Painter · Spain",
       "value": 1881,
       "display": "1881",
-      "sourceRef": "Wikidata Q5593 P569"
+      "sourceRef": "Wikidata Q5593 P569",
+      "famePercentile": 0.8952
     },
     {
       "id": "Q6882",
@@ -811,7 +896,8 @@
       "sub": "Writer · Ireland",
       "value": 1882,
       "display": "1882",
-      "sourceRef": "Wikidata Q6882 P569"
+      "sourceRef": "Wikidata Q6882 P569",
+      "famePercentile": 0.5161
     },
     {
       "id": "Q905",
@@ -819,7 +905,8 @@
       "sub": "Writer · Czechia",
       "value": 1883,
       "display": "1883",
-      "sourceRef": "Wikidata Q905 P569"
+      "sourceRef": "Wikidata Q905 P569",
+      "famePercentile": 0.7097
     },
     {
       "id": "Q9317",
@@ -827,7 +914,8 @@
       "sub": "Mathematician · UK",
       "value": 1883,
       "display": "1883",
-      "sourceRef": "Wikidata Q9317 P569"
+      "sourceRef": "Wikidata Q9317 P569",
+      "famePercentile": 0.1935
     },
     {
       "id": "Q7085",
@@ -835,7 +923,8 @@
       "sub": "Physicist · Denmark",
       "value": 1885,
       "display": "1885",
-      "sourceRef": "Wikidata Q7085 P569"
+      "sourceRef": "Wikidata Q7085 P569",
+      "famePercentile": 0.1694
     },
     {
       "id": "Q4724",
@@ -843,7 +932,8 @@
       "sub": "Painter · Switzerland",
       "value": 1887,
       "display": "1887",
-      "sourceRef": "Wikidata Q4724 P569"
+      "sourceRef": "Wikidata Q4724 P569",
+      "famePercentile": 0.3669
     },
     {
       "id": "Q882",
@@ -851,7 +941,8 @@
       "sub": "Singer · UK",
       "value": 1889,
       "display": "1889",
-      "sourceRef": "Wikidata Q882 P569"
+      "sourceRef": "Wikidata Q882 P569",
+      "famePercentile": 0.8871
     },
     {
       "id": "Q35064",
@@ -859,7 +950,8 @@
       "sub": "Writer · UK",
       "value": 1890,
       "display": "1890",
-      "sourceRef": "Wikidata Q35064 P569"
+      "sourceRef": "Wikidata Q35064 P569",
+      "famePercentile": 0.3669
     },
     {
       "id": "Q892",
@@ -867,7 +959,8 @@
       "sub": "Writer · UK",
       "value": 1892,
       "display": "1892",
-      "sourceRef": "Wikidata Q892 P569"
+      "sourceRef": "Wikidata Q892 P569",
+      "famePercentile": 0.4556
     },
     {
       "id": "Q7374",
@@ -875,7 +968,8 @@
       "sub": "Writer · UK",
       "value": 1899,
       "display": "1899",
-      "sourceRef": "Wikidata Q7374 P569"
+      "sourceRef": "Wikidata Q7374 P569",
+      "famePercentile": 0.2218
     },
     {
       "id": "Q23434",
@@ -883,7 +977,8 @@
       "sub": "Writer · USA",
       "value": 1899,
       "display": "1899",
-      "sourceRef": "Wikidata Q23434 P569"
+      "sourceRef": "Wikidata Q23434 P569",
+      "famePercentile": 0.5161
     },
     {
       "id": "Q909",
@@ -891,7 +986,8 @@
       "sub": "Writer · Argentina",
       "value": 1899,
       "display": "1899",
-      "sourceRef": "Wikidata Q909 P569"
+      "sourceRef": "Wikidata Q909 P569",
+      "famePercentile": 0.3065
     },
     {
       "id": "Q1779",
@@ -899,7 +995,8 @@
       "sub": "Singer · USA",
       "value": 1901,
       "display": "1901",
-      "sourceRef": "Wikidata Q1779 P569"
+      "sourceRef": "Wikidata Q1779 P569",
+      "famePercentile": 0.0161
     },
     {
       "id": "Q4612",
@@ -907,7 +1004,8 @@
       "sub": "Singer · Germany",
       "value": 1901,
       "display": "1901",
-      "sourceRef": "Wikidata Q4612 P569"
+      "sourceRef": "Wikidata Q4612 P569",
+      "famePercentile": 0.4234
     },
     {
       "id": "Q8704",
@@ -915,7 +1013,8 @@
       "sub": "Polymath · USA",
       "value": 1901,
       "display": "1901",
-      "sourceRef": "Wikidata Q8704 P569"
+      "sourceRef": "Wikidata Q8704 P569",
+      "famePercentile": 0.5887
     },
     {
       "id": "Q3335",
@@ -923,7 +1022,8 @@
       "sub": "Writer · UK",
       "value": 1903,
       "display": "1903",
-      "sourceRef": "Wikidata Q3335 P569"
+      "sourceRef": "Wikidata Q3335 P569",
+      "famePercentile": 0.5484
     },
     {
       "id": "Q5577",
@@ -931,7 +1031,8 @@
       "sub": "Painter · Spain",
       "value": 1904,
       "display": "1904",
-      "sourceRef": "Wikidata Q5577 P569"
+      "sourceRef": "Wikidata Q5577 P569",
+      "famePercentile": 0.7661
     },
     {
       "id": "Q9364",
@@ -939,7 +1040,8 @@
       "sub": "Philosopher · France",
       "value": 1905,
       "display": "1905",
-      "sourceRef": "Wikidata Q9364 P569"
+      "sourceRef": "Wikidata Q9364 P569",
+      "famePercentile": 0.4234
     },
     {
       "id": "Q5588",
@@ -947,7 +1049,8 @@
       "sub": "Painter · Mexico",
       "value": 1907,
       "display": "1907",
-      "sourceRef": "Wikidata Q5588 P569"
+      "sourceRef": "Wikidata Q5588 P569",
+      "famePercentile": 0.3831
     },
     {
       "id": "Q7197",
@@ -955,7 +1058,8 @@
       "sub": "Philosopher · France",
       "value": 1908,
       "display": "1908",
-      "sourceRef": "Wikidata Q7197 P569"
+      "sourceRef": "Wikidata Q7197 P569",
+      "famePercentile": 0.2218
     },
     {
       "id": "Q7251",
@@ -963,7 +1067,8 @@
       "sub": "Computer scientist · UK",
       "value": 1912,
       "display": "1912",
-      "sourceRef": "Wikidata Q7251 P569"
+      "sourceRef": "Wikidata Q7251 P569",
+      "famePercentile": 0.2742
     },
     {
       "id": "Q34670",
@@ -971,7 +1076,8 @@
       "sub": "Philosopher · France",
       "value": 1913,
       "display": "1913",
-      "sourceRef": "Wikidata Q34670 P569"
+      "sourceRef": "Wikidata Q34670 P569",
+      "famePercentile": 0.4556
     },
     {
       "id": "Q4616",
@@ -979,7 +1085,8 @@
       "sub": "Singer · USA",
       "value": 1926,
       "display": "1926",
-      "sourceRef": "Wikidata Q4616 P569"
+      "sourceRef": "Wikidata Q4616 P569",
+      "famePercentile": 0.7298
     },
     {
       "id": "Q5878",
@@ -987,7 +1094,8 @@
       "sub": "Writer · Colombia",
       "value": 1927,
       "display": "1927",
-      "sourceRef": "Wikidata Q5878 P569"
+      "sourceRef": "Wikidata Q5878 P569",
+      "famePercentile": 0.5161
     },
     {
       "id": "Q5603",
@@ -995,7 +1103,8 @@
       "sub": "Painter · USA",
       "value": 1928,
       "display": "1928",
-      "sourceRef": "Wikidata Q5603 P569"
+      "sourceRef": "Wikidata Q5603 P569",
+      "famePercentile": 0.0161
     },
     {
       "id": "Q9049",
@@ -1003,7 +1112,8 @@
       "sub": "Computer scientist · USA",
       "value": 1928,
       "display": "1928",
-      "sourceRef": "Wikidata Q9049 P569"
+      "sourceRef": "Wikidata Q9049 P569",
+      "famePercentile": 0.246
     },
     {
       "id": "Q1615",
@@ -1011,7 +1121,8 @@
       "sub": "Astronaut · USA",
       "value": 1930,
       "display": "1930",
-      "sourceRef": "Wikidata Q1615 P569"
+      "sourceRef": "Wikidata Q1615 P569",
+      "famePercentile": 0.6129
     },
     {
       "id": "Q7327",
@@ -1019,7 +1130,8 @@
       "sub": "Astronaut · Russia",
       "value": 1934,
       "display": "1934",
-      "sourceRef": "Wikidata Q7327 P569"
+      "sourceRef": "Wikidata Q7327 P569",
+      "famePercentile": 0.4556
     },
     {
       "id": "Q303",
@@ -1027,7 +1139,8 @@
       "sub": "Singer · USA",
       "value": 1935,
       "display": "1935",
-      "sourceRef": "Wikidata Q303 P569"
+      "sourceRef": "Wikidata Q303 P569",
+      "famePercentile": 0.5726
     },
     {
       "id": "Q1203",
@@ -1035,7 +1148,8 @@
       "sub": "Singer · UK",
       "value": 1940,
       "display": "1940",
-      "sourceRef": "Wikidata Q1203 P569"
+      "sourceRef": "Wikidata Q1203 P569",
+      "famePercentile": 0.1331
     },
     {
       "id": "Q12897",
@@ -1043,7 +1157,8 @@
       "sub": "Footballer · Brazil",
       "value": 1940,
       "display": "1940",
-      "sourceRef": "Wikidata Q12897 P569"
+      "sourceRef": "Wikidata Q12897 P569",
+      "famePercentile": 0.1089
     },
     {
       "id": "Q392",
@@ -1051,7 +1166,8 @@
       "sub": "Singer · USA",
       "value": 1941,
       "display": "1941",
-      "sourceRef": "Wikidata Q392 P569"
+      "sourceRef": "Wikidata Q392 P569",
+      "famePercentile": 0.1331
     },
     {
       "id": "Q36107",
@@ -1059,7 +1175,8 @@
       "sub": "Boxer · USA",
       "value": 1942,
       "display": "1942",
-      "sourceRef": "Wikidata Q36107 P569"
+      "sourceRef": "Wikidata Q36107 P569",
+      "famePercentile": 0.1089
     },
     {
       "id": "Q17714",
@@ -1067,7 +1184,8 @@
       "sub": "Physicist · UK",
       "value": 1942,
       "display": "1942",
-      "sourceRef": "Wikidata Q17714 P569"
+      "sourceRef": "Wikidata Q17714 P569",
+      "famePercentile": 0.4234
     },
     {
       "id": "Q5284",
@@ -1075,7 +1193,8 @@
       "sub": "Computer scientist · USA",
       "value": 1955,
       "display": "1955",
-      "sourceRef": "Wikidata Q5284 P569"
+      "sourceRef": "Wikidata Q5284 P569",
+      "famePercentile": 0.7581
     },
     {
       "id": "Q19837",
@@ -1083,7 +1202,8 @@
       "sub": "Computer scientist · USA",
       "value": 1955,
       "display": "1955",
-      "sourceRef": "Wikidata Q19837 P569"
+      "sourceRef": "Wikidata Q19837 P569",
+      "famePercentile": 0.6774
     },
     {
       "id": "Q1744",
@@ -1091,7 +1211,8 @@
       "sub": "Singer · USA",
       "value": 1958,
       "display": "1958",
-      "sourceRef": "Wikidata Q1744 P569"
+      "sourceRef": "Wikidata Q1744 P569",
+      "famePercentile": 0.3065
     },
     {
       "id": "Q2831",
@@ -1099,7 +1220,8 @@
       "sub": "Singer · USA",
       "value": 1958,
       "display": "1958",
-      "sourceRef": "Wikidata Q2831 P569"
+      "sourceRef": "Wikidata Q2831 P569",
+      "famePercentile": 0.9919
     },
     {
       "id": "Q34660",
@@ -1107,7 +1229,8 @@
       "sub": "Writer · UK",
       "value": 1965,
       "display": "1965",
-      "sourceRef": "Wikidata Q34660 P569"
+      "sourceRef": "Wikidata Q34660 P569",
+      "famePercentile": 0.0806
     },
     {
       "id": "Q181",
@@ -1115,7 +1238,8 @@
       "sub": "Computer scientist · USA",
       "value": 1966,
       "display": "1966",
-      "sourceRef": "Wikidata Q181 P569"
+      "sourceRef": "Wikidata Q181 P569",
+      "famePercentile": 0.7097
     },
     {
       "id": "Q317521",
@@ -1123,7 +1247,8 @@
       "sub": "Engineer · South Africa",
       "value": 1971,
       "display": "1971",
-      "sourceRef": "Wikidata Q317521 P569"
+      "sourceRef": "Wikidata Q317521 P569",
+      "famePercentile": 0.4234
     },
     {
       "id": "Q34424",
@@ -1131,7 +1256,8 @@
       "sub": "Singer · Colombia",
       "value": 1977,
       "display": "1977",
-      "sourceRef": "Wikidata Q34424 P569"
+      "sourceRef": "Wikidata Q34424 P569",
+      "famePercentile": 0.7097
     },
     {
       "id": "Q383541",
@@ -1139,7 +1265,8 @@
       "sub": "Singer · Sweden",
       "value": 1984,
       "display": "1984",
-      "sourceRef": "Wikidata Q383541 P569"
+      "sourceRef": "Wikidata Q383541 P569",
+      "famePercentile": 0.6129
     },
     {
       "id": "Q11571",
@@ -1147,7 +1274,8 @@
       "sub": "Footballer · Portugal",
       "value": 1985,
       "display": "1985",
-      "sourceRef": "Wikidata Q11571 P569"
+      "sourceRef": "Wikidata Q11571 P569",
+      "famePercentile": 0.5484
     },
     {
       "id": "Q19848",
@@ -1155,7 +1283,8 @@
       "sub": "Singer · USA",
       "value": 1986,
       "display": "1986",
-      "sourceRef": "Wikidata Q19848 P569"
+      "sourceRef": "Wikidata Q19848 P569",
+      "famePercentile": 0.3548
     },
     {
       "id": "Q615",
@@ -1163,7 +1292,8 @@
       "sub": "Footballer · Argentina",
       "value": 1987,
       "display": "1987",
-      "sourceRef": "Wikidata Q615 P569"
+      "sourceRef": "Wikidata Q615 P569",
+      "famePercentile": 0.6613
     },
     {
       "id": "Q26876",
@@ -1171,7 +1301,8 @@
       "sub": "Singer · USA",
       "value": 1989,
       "display": "1989",
-      "sourceRef": "Wikidata Q26876 P569"
+      "sourceRef": "Wikidata Q26876 P569",
+      "famePercentile": 0.0605
     },
     {
       "id": "Q34086",
@@ -1179,7 +1310,8 @@
       "sub": "Singer · Canada",
       "value": 1994,
       "display": "1994",
-      "sourceRef": "Wikidata Q34086 P569"
+      "sourceRef": "Wikidata Q34086 P569",
+      "famePercentile": 0.0161
     }
   ]
 }

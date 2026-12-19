@@ -112,6 +112,13 @@
       "retrievedAt": "2026-12-15T20:15:02Z",
       "sha256": "33f03ed7416fc779f3629d1b041c17c0a72d852d58ee51d7a85584b2517ea54d",
       "bytes": 10798
+    },
+    {
+      "name": "Wikidata API wbgetentities: sitelinks for famePercentile (tv-series-debut, 120 items, 3 requests)",
+      "url": "https://www.wikidata.org/w/api.php",
+      "retrievedAt": "2026-12-19T20:51:50Z",
+      "sha256": "0ac341e89502ccffb7f79363d1230a72b9a20f9b348a4697dd393fa76234b18f",
+      "bytes": 805647
     }
   ],
   "generatedAt": "2026-12-15T20:14:46Z",
@@ -124,7 +131,8 @@
       "sub": "Comedy · USA",
       "value": 1960,
       "display": "1960",
-      "sourceRef": "Wikidata Q201358 P580"
+      "sourceRef": "Wikidata Q201358 P580",
+      "famePercentile": 0.5882
     },
     {
       "id": "Q34316",
@@ -132,7 +140,8 @@
       "sub": "Sci-Fi · UK",
       "value": 1963,
       "display": "1963",
-      "sourceRef": "Wikidata Q34316 P580"
+      "sourceRef": "Wikidata Q34316 P580",
+      "famePercentile": 0.8992
     },
     {
       "id": "Q1077",
@@ -140,7 +149,8 @@
       "sub": "Sci-Fi · USA",
       "value": 1966,
       "display": "1966",
-      "sourceRef": "Wikidata Q1077 P580"
+      "sourceRef": "Wikidata Q1077 P580",
+      "famePercentile": 0.2311
     },
     {
       "id": "Q155629",
@@ -148,7 +158,8 @@
       "sub": "Comedy · USA",
       "value": 1969,
       "display": "1969",
-      "sourceRef": "Wikidata Q155629 P580"
+      "sourceRef": "Wikidata Q155629 P580",
+      "famePercentile": 0.8782
     },
     {
       "id": "Q501663",
@@ -156,7 +167,8 @@
       "sub": "Fantasy · UK",
       "value": 1984,
       "display": "1984",
-      "sourceRef": "Wikidata Q501663 P580"
+      "sourceRef": "Wikidata Q501663 P580",
+      "famePercentile": 0.8235
     },
     {
       "id": "Q264221",
@@ -164,7 +176,8 @@
       "sub": "Comedy · USA",
       "value": 1986,
       "display": "1986",
-      "sourceRef": "Wikidata Q264221 P580"
+      "sourceRef": "Wikidata Q264221 P580",
+      "famePercentile": 0.0042
     },
     {
       "id": "Q16290",
@@ -172,7 +185,8 @@
       "sub": "Sci-Fi · USA",
       "value": 1987,
       "display": "1987",
-      "sourceRef": "Wikidata Q16290 P580"
+      "sourceRef": "Wikidata Q16290 P580",
+      "famePercentile": 0.2311
     },
     {
       "id": "Q477916",
@@ -180,7 +194,8 @@
       "sub": "Anime · Japan",
       "value": 1989,
       "display": "1989",
-      "sourceRef": "Wikidata Q477916 P580"
+      "sourceRef": "Wikidata Q477916 P580",
+      "famePercentile": 0.6975
     },
     {
       "id": "Q23733",
@@ -188,7 +203,8 @@
       "sub": "Comedy · USA",
       "value": 1989,
       "display": "1989",
-      "sourceRef": "Wikidata Q23733 P580"
+      "sourceRef": "Wikidata Q23733 P580",
+      "famePercentile": 0.3025
     },
     {
       "id": "Q886",
@@ -196,7 +212,8 @@
       "sub": "Comedy · USA",
       "value": 1989,
       "display": "1989",
-      "sourceRef": "Wikidata Q886 P580"
+      "sourceRef": "Wikidata Q886 P580",
+      "famePercentile": 1.0
     },
     {
       "id": "Q484020",
@@ -204,7 +221,8 @@
       "sub": "Comedy · UK",
       "value": 1990,
       "display": "1990",
-      "sourceRef": "Wikidata Q484020 P580"
+      "sourceRef": "Wikidata Q484020 P580",
+      "famePercentile": 0.8151
     },
     {
       "id": "Q213588",
@@ -212,7 +230,8 @@
       "sub": "Series · USA",
       "value": 1992,
       "display": "1992",
-      "sourceRef": "Wikidata Q213588 P580"
+      "sourceRef": "Wikidata Q213588 P580",
+      "famePercentile": 0.0042
     },
     {
       "id": "Q2744",
@@ -220,7 +239,8 @@
       "sub": "Sci-Fi · USA",
       "value": 1993,
       "display": "1993",
-      "sourceRef": "Wikidata Q2744 P580"
+      "sourceRef": "Wikidata Q2744 P580",
+      "famePercentile": 0.8613
     },
     {
       "id": "Q207375",
@@ -228,7 +248,8 @@
       "sub": "Medical Drama · USA",
       "value": 1994,
       "display": "1994",
-      "sourceRef": "Wikidata Q207375 P580"
+      "sourceRef": "Wikidata Q207375 P580",
+      "famePercentile": 0.3025
     },
     {
       "id": "Q79784",
@@ -236,7 +257,8 @@
       "sub": "Comedy · USA",
       "value": 1994,
       "display": "1994",
-      "sourceRef": "Wikidata Q79784 P580"
+      "sourceRef": "Wikidata Q79784 P580",
+      "famePercentile": 0.937
     },
     {
       "id": "Q662",
@@ -244,7 +266,8 @@
       "sub": "Anime · Japan",
       "value": 1995,
       "display": "1995",
-      "sourceRef": "Wikidata Q662 P580"
+      "sourceRef": "Wikidata Q662 P580",
+      "famePercentile": 0.7143
     },
     {
       "id": "Q38497",
@@ -252,7 +275,8 @@
       "sub": "Fantasy · USA",
       "value": 1995,
       "display": "1995",
-      "sourceRef": "Wikidata Q38497 P580"
+      "sourceRef": "Wikidata Q38497 P580",
+      "famePercentile": 0.8067
     },
     {
       "id": "Q888360",
@@ -260,7 +284,8 @@
       "sub": "Comedy · UK",
       "value": 1997,
       "display": "1997",
-      "sourceRef": "Wikidata Q888360 P580"
+      "sourceRef": "Wikidata Q888360 P580",
+      "famePercentile": 0.2311
     },
     {
       "id": "Q183513",
@@ -268,7 +293,8 @@
       "sub": "Fantasy · USA",
       "value": 1997,
       "display": "1997",
-      "sourceRef": "Wikidata Q183513 P580"
+      "sourceRef": "Wikidata Q183513 P580",
+      "famePercentile": 0.437
     },
     {
       "id": "Q16538",
@@ -276,7 +302,8 @@
       "sub": "Comedy · USA",
       "value": 1997,
       "display": "1997",
-      "sourceRef": "Wikidata Q16538 P580"
+      "sourceRef": "Wikidata Q16538 P580",
+      "famePercentile": 0.9664
     },
     {
       "id": "Q187462",
@@ -284,7 +311,8 @@
       "sub": "Sci-Fi · USA",
       "value": 1997,
       "display": "1997",
-      "sourceRef": "Wikidata Q187462 P580"
+      "sourceRef": "Wikidata Q187462 P580",
+      "famePercentile": 0.4664
     },
     {
       "id": "Q41403",
@@ -292,7 +320,8 @@
       "sub": "Series · UK",
       "value": 1997,
       "display": "1997",
-      "sourceRef": "Wikidata Q41403 P580"
+      "sourceRef": "Wikidata Q41403 P580",
+      "famePercentile": 0.9202
     },
     {
       "id": "Q162371",
@@ -300,7 +329,8 @@
       "sub": "Fantasy · USA",
       "value": 1998,
       "display": "1998",
-      "sourceRef": "Wikidata Q162371 P580"
+      "sourceRef": "Wikidata Q162371 P580",
+      "famePercentile": 0.4664
     },
     {
       "id": "Q101244908",
@@ -308,7 +338,8 @@
       "sub": "Anime · Japan",
       "value": 1998,
       "display": "1998",
-      "sourceRef": "Wikidata Q101244908 P580"
+      "sourceRef": "Wikidata Q101244908 P580",
+      "famePercentile": 0.1807
     },
     {
       "id": "Q216843",
@@ -316,7 +347,8 @@
       "sub": "Comedy · France",
       "value": 1998,
       "display": "1998",
-      "sourceRef": "Wikidata Q216843 P580"
+      "sourceRef": "Wikidata Q216843 P580",
+      "famePercentile": 0.1807
     },
     {
       "id": "Q35791",
@@ -324,7 +356,8 @@
       "sub": "Comedy · USA",
       "value": 1998,
       "display": "1998",
-      "sourceRef": "Wikidata Q35791 P580"
+      "sourceRef": "Wikidata Q35791 P580",
+      "famePercentile": 0.6261
     },
     {
       "id": "Q208072",
@@ -332,7 +365,8 @@
       "sub": "Comedy · USA",
       "value": 1998,
       "display": "1998",
-      "sourceRef": "Wikidata Q208072 P580"
+      "sourceRef": "Wikidata Q208072 P580",
+      "famePercentile": 0.0588
     },
     {
       "id": "Q5930",
@@ -340,7 +374,8 @@
       "sub": "Comedy · USA",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q5930 P580"
+      "sourceRef": "Wikidata Q5930 P580",
+      "famePercentile": 0.8908
     },
     {
       "id": "Q73622",
@@ -348,7 +383,8 @@
       "sub": "Sci-Fi · USA",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q73622 P580"
+      "sourceRef": "Wikidata Q73622 P580",
+      "famePercentile": 0.7983
     },
     {
       "id": "Q83279",
@@ -356,7 +392,8 @@
       "sub": "Comedy · USA",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q83279 P580"
+      "sourceRef": "Wikidata Q83279 P580",
+      "famePercentile": 0.9916
     },
     {
       "id": "Q23628",
@@ -364,7 +401,8 @@
       "sub": "Crime · USA",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q23628 P580"
+      "sourceRef": "Wikidata Q23628 P580",
+      "famePercentile": 0.7311
     },
     {
       "id": "Q117396",
@@ -372,7 +410,8 @@
       "sub": "Crime · USA",
       "value": 2000,
       "display": "2000",
-      "sourceRef": "Wikidata Q117396 P580"
+      "sourceRef": "Wikidata Q117396 P580",
+      "famePercentile": 0.437
     },
     {
       "id": "Q331031",
@@ -380,7 +419,8 @@
       "sub": "Action · USA",
       "value": 2000,
       "display": "2000",
-      "sourceRef": "Wikidata Q331031 P580"
+      "sourceRef": "Wikidata Q331031 P580",
+      "famePercentile": 0.4664
     },
     {
       "id": "Q193462",
@@ -388,7 +428,8 @@
       "sub": "Comedy · USA",
       "value": 2000,
       "display": "2000",
-      "sourceRef": "Wikidata Q193462 P580"
+      "sourceRef": "Wikidata Q193462 P580",
+      "famePercentile": 0.1807
     },
     {
       "id": "Q56194",
@@ -396,7 +437,8 @@
       "sub": "Crime · USA",
       "value": 2001,
       "display": "2001",
-      "sourceRef": "Wikidata Q56194 P580"
+      "sourceRef": "Wikidata Q56194 P580",
+      "famePercentile": 0.6681
     },
     {
       "id": "Q208048",
@@ -404,7 +446,8 @@
       "sub": "Historical · USA",
       "value": 2001,
       "display": "2001",
-      "sourceRef": "Wikidata Q208048 P580"
+      "sourceRef": "Wikidata Q208048 P580",
+      "famePercentile": 0.1807
     },
     {
       "id": "Q485668",
@@ -412,7 +455,8 @@
       "sub": "Comedy · USA",
       "value": 2001,
       "display": "2001",
-      "sourceRef": "Wikidata Q485668 P580"
+      "sourceRef": "Wikidata Q485668 P580",
+      "famePercentile": 0.2311
     },
     {
       "id": "Q180228",
@@ -420,7 +464,8 @@
       "sub": "Sci-Fi · USA",
       "value": 2001,
       "display": "2001",
-      "sourceRef": "Wikidata Q180228 P580"
+      "sourceRef": "Wikidata Q180228 P580",
+      "famePercentile": 0.5294
     },
     {
       "id": "Q39037",
@@ -428,7 +473,8 @@
       "sub": "Fantasy · USA",
       "value": 2001,
       "display": "2001",
-      "sourceRef": "Wikidata Q39037 P580"
+      "sourceRef": "Wikidata Q39037 P580",
+      "famePercentile": 0.4958
     },
     {
       "id": "Q189068",
@@ -436,7 +482,8 @@
       "sub": "Crime · USA",
       "value": 2002,
       "display": "2002",
-      "sourceRef": "Wikidata Q189068 P580"
+      "sourceRef": "Wikidata Q189068 P580",
+      "famePercentile": 0.3025
     },
     {
       "id": "Q838588",
@@ -444,7 +491,8 @@
       "sub": "Comedy · USA",
       "value": 2002,
       "display": "2002",
-      "sourceRef": "Wikidata Q838588 P580"
+      "sourceRef": "Wikidata Q838588 P580",
+      "famePercentile": 0.4958
     },
     {
       "id": "Q4525",
@@ -452,7 +500,8 @@
       "sub": "Crime · USA",
       "value": 2003,
       "display": "2003",
-      "sourceRef": "Wikidata Q4525 P580"
+      "sourceRef": "Wikidata Q4525 P580",
+      "famePercentile": 0.4076
     },
     {
       "id": "Q232737",
@@ -460,7 +509,8 @@
       "sub": "Horror · USA",
       "value": 2003,
       "display": "2003",
-      "sourceRef": "Wikidata Q232737 P580"
+      "sourceRef": "Wikidata Q232737 P580",
+      "famePercentile": 0.8319
     },
     {
       "id": "Q189267",
@@ -468,7 +518,8 @@
       "sub": "Comedy · USA",
       "value": 2003,
       "display": "2003",
-      "sourceRef": "Wikidata Q189267 P580"
+      "sourceRef": "Wikidata Q189267 P580",
+      "famePercentile": 0.5882
     },
     {
       "id": "Q2668662",
@@ -476,7 +527,8 @@
       "sub": "Comedy · USA",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q2668662 P580"
+      "sourceRef": "Wikidata Q2668662 P580",
+      "famePercentile": 0.3025
     },
     {
       "id": "Q23558",
@@ -484,7 +536,8 @@
       "sub": "Medical Drama · USA",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q23558 P580"
+      "sourceRef": "Wikidata Q23558 P580",
+      "famePercentile": 0.8782
     },
     {
       "id": "Q23567",
@@ -492,7 +545,8 @@
       "sub": "Sci-Fi · USA",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q23567 P580"
+      "sourceRef": "Wikidata Q23567 P580",
+      "famePercentile": 0.8613
     },
     {
       "id": "Q938985",
@@ -500,7 +554,8 @@
       "sub": "Comedy · UK",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q938985 P580"
+      "sourceRef": "Wikidata Q938985 P580",
+      "famePercentile": 0.7311
     },
     {
       "id": "Q77522",
@@ -508,7 +563,8 @@
       "sub": "Fantasy · USA",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q77522 P580"
+      "sourceRef": "Wikidata Q77522 P580",
+      "famePercentile": 0.3697
     },
     {
       "id": "Q210311",
@@ -516,7 +572,8 @@
       "sub": "Comedy · USA",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q210311 P580"
+      "sourceRef": "Wikidata Q210311 P580",
+      "famePercentile": 0.0588
     },
     {
       "id": "Q207803",
@@ -524,7 +581,8 @@
       "sub": "Horror · USA",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q207803 P580"
+      "sourceRef": "Wikidata Q207803 P580",
+      "famePercentile": 0.0588
     },
     {
       "id": "Q202141",
@@ -532,7 +590,8 @@
       "sub": "Crime · USA",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q202141 P580"
+      "sourceRef": "Wikidata Q202141 P580",
+      "famePercentile": 0.5294
     },
     {
       "id": "Q438406",
@@ -540,7 +599,8 @@
       "sub": "Medical Drama · USA",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q438406 P580"
+      "sourceRef": "Wikidata Q438406 P580",
+      "famePercentile": 0.7773
     },
     {
       "id": "Q147235",
@@ -548,7 +608,8 @@
       "sub": "Comedy · USA",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q147235 P580"
+      "sourceRef": "Wikidata Q147235 P580",
+      "famePercentile": 0.8445
     },
     {
       "id": "Q80044",
@@ -556,7 +617,8 @@
       "sub": "Crime · USA",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q80044 P580"
+      "sourceRef": "Wikidata Q80044 P580",
+      "famePercentile": 0.8445
     },
     {
       "id": "Q130585",
@@ -564,7 +626,8 @@
       "sub": "Fantasy · USA",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q130585 P580"
+      "sourceRef": "Wikidata Q130585 P580",
+      "famePercentile": 0.7563
     },
     {
       "id": "Q23577",
@@ -572,7 +635,8 @@
       "sub": "Crime · USA",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q23577 P580"
+      "sourceRef": "Wikidata Q23577 P580",
+      "famePercentile": 0.6429
     },
     {
       "id": "Q126631",
@@ -580,7 +644,8 @@
       "sub": "Comedy · USA",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q126631 P580"
+      "sourceRef": "Wikidata Q126631 P580",
+      "famePercentile": 0.6681
     },
     {
       "id": "Q83401",
@@ -588,7 +653,8 @@
       "sub": "Sci-Fi · USA",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q83401 P580"
+      "sourceRef": "Wikidata Q83401 P580",
+      "famePercentile": 0.6681
     },
     {
       "id": "Q199853",
@@ -596,7 +662,8 @@
       "sub": "Drama · USA",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q199853 P580"
+      "sourceRef": "Wikidata Q199853 P580",
+      "famePercentile": 0.3697
     },
     {
       "id": "Q217679",
@@ -604,7 +671,8 @@
       "sub": "Sci-Fi",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q217679 P580"
+      "sourceRef": "Wikidata Q217679 P580",
+      "famePercentile": 0.6092
     },
     {
       "id": "Q477959",
@@ -612,7 +680,8 @@
       "sub": "Comedy · UK",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q477959 P580"
+      "sourceRef": "Wikidata Q477959 P580",
+      "famePercentile": 0.0588
     },
     {
       "id": "Q8539",
@@ -620,7 +689,8 @@
       "sub": "Comedy · USA",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q8539 P580"
+      "sourceRef": "Wikidata Q8539 P580",
+      "famePercentile": 0.9496
     },
     {
       "id": "Q184342",
@@ -628,7 +698,8 @@
       "sub": "Comedy · USA",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q184342 P580"
+      "sourceRef": "Wikidata Q184342 P580",
+      "famePercentile": 0.1303
     },
     {
       "id": "Q1079",
@@ -636,7 +707,8 @@
       "sub": "Crime · USA",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q1079 P580"
+      "sourceRef": "Wikidata Q1079 P580",
+      "famePercentile": 0.9076
     },
     {
       "id": "Q1176076",
@@ -644,7 +716,8 @@
       "sub": "Fantasy · UK",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q1176076 P580"
+      "sourceRef": "Wikidata Q1176076 P580",
+      "famePercentile": 0.0588
     },
     {
       "id": "Q204228",
@@ -652,7 +725,8 @@
       "sub": "Crime · USA",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q204228 P580"
+      "sourceRef": "Wikidata Q204228 P580",
+      "famePercentile": 0.4076
     },
     {
       "id": "Q323335",
@@ -660,7 +734,8 @@
       "sub": "Comedy · USA",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q323335 P580"
+      "sourceRef": "Wikidata Q323335 P580",
+      "famePercentile": 0.6891
     },
     {
       "id": "Q16494556",
@@ -668,7 +743,8 @@
       "sub": "Comedy · Brazil",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q16494556 P580"
+      "sourceRef": "Wikidata Q16494556 P580",
+      "famePercentile": 0.9202
     },
     {
       "id": "Q386880",
@@ -676,7 +752,8 @@
       "sub": "Crime · USA",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q386880 P580"
+      "sourceRef": "Wikidata Q386880 P580",
+      "famePercentile": 0.1303
     },
     {
       "id": "Q152178",
@@ -684,7 +761,8 @@
       "sub": "Comedy · USA",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q152178 P580"
+      "sourceRef": "Wikidata Q152178 P580",
+      "famePercentile": 0.6681
     },
     {
       "id": "Q2667119",
@@ -692,7 +770,8 @@
       "sub": "Animation · Russia",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q2667119 P580"
+      "sourceRef": "Wikidata Q2667119 P580",
+      "famePercentile": 0.6261
     },
     {
       "id": "Q16756",
@@ -700,7 +779,8 @@
       "sub": "Comedy · USA",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q16756 P580"
+      "sourceRef": "Wikidata Q16756 P580",
+      "famePercentile": 0.563
     },
     {
       "id": "Q28537",
@@ -708,7 +788,8 @@
       "sub": "Fantasy · USA",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q28537 P580"
+      "sourceRef": "Wikidata Q28537 P580",
+      "famePercentile": 0.7059
     },
     {
       "id": "Q53093",
@@ -716,7 +797,8 @@
       "sub": "Fantasy · USA",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q53093 P580"
+      "sourceRef": "Wikidata Q53093 P580",
+      "famePercentile": 0.7311
     },
     {
       "id": "Q83071",
@@ -724,7 +806,8 @@
       "sub": "Historical · UK",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q83071 P580"
+      "sourceRef": "Wikidata Q83071 P580",
+      "famePercentile": 0.1303
     },
     {
       "id": "Q5415",
@@ -732,7 +815,8 @@
       "sub": "Fantasy · USA",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q5415 P580"
+      "sourceRef": "Wikidata Q5415 P580",
+      "famePercentile": 0.5294
     },
     {
       "id": "Q32450",
@@ -740,7 +824,8 @@
       "sub": "Thriller · USA",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q32450 P580"
+      "sourceRef": "Wikidata Q32450 P580",
+      "famePercentile": 0.0588
     },
     {
       "id": "Q82617",
@@ -748,7 +833,8 @@
       "sub": "Sci-Fi · USA",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q82617 P580"
+      "sourceRef": "Wikidata Q82617 P580",
+      "famePercentile": 0.4076
     },
     {
       "id": "Q192837",
@@ -756,7 +842,8 @@
       "sub": "Crime · UK",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q192837 P580"
+      "sourceRef": "Wikidata Q192837 P580",
+      "famePercentile": 0.7563
     },
     {
       "id": "Q4533",
@@ -764,7 +851,8 @@
       "sub": "Comedy · USA",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q4533 P580"
+      "sourceRef": "Wikidata Q4533 P580",
+      "famePercentile": 0.6092
     },
     {
       "id": "Q53922",
@@ -772,7 +860,8 @@
       "sub": "Horror · USA",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q53922 P580"
+      "sourceRef": "Wikidata Q53922 P580",
+      "famePercentile": 0.563
     },
     {
       "id": "Q558112",
@@ -780,7 +869,8 @@
       "sub": "Sci-Fi · UK",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q558112 P580"
+      "sourceRef": "Wikidata Q558112 P580",
+      "famePercentile": 0.5882
     },
     {
       "id": "Q23572",
@@ -788,7 +878,8 @@
       "sub": "Fantasy · USA",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q23572 P580"
+      "sourceRef": "Wikidata Q23572 P580",
+      "famePercentile": 0.9748
     },
     {
       "id": "Q370185",
@@ -796,7 +887,8 @@
       "sub": "Legal Drama · USA",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q370185 P580"
+      "sourceRef": "Wikidata Q370185 P580",
+      "famePercentile": 0.2311
     },
     {
       "id": "Q906186",
@@ -804,7 +896,8 @@
       "sub": "Comedy · USA / UK",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q906186 P580"
+      "sourceRef": "Wikidata Q906186 P580",
+      "famePercentile": 0.3025
     },
     {
       "id": "Q552314",
@@ -812,7 +905,8 @@
       "sub": "Sci-Fi · USA",
       "value": 2012,
       "display": "2012",
-      "sourceRef": "Wikidata Q552314 P580"
+      "sourceRef": "Wikidata Q552314 P580",
+      "famePercentile": 0.3025
     },
     {
       "id": "Q550555",
@@ -820,7 +914,8 @@
       "sub": "Fantasy · USA",
       "value": 2012,
       "display": "2012",
-      "sourceRef": "Wikidata Q550555 P580"
+      "sourceRef": "Wikidata Q550555 P580",
+      "famePercentile": 0.6429
     },
     {
       "id": "Q13417244",
@@ -828,7 +923,8 @@
       "sub": "Comedy · USA",
       "value": 2013,
       "display": "2013",
-      "sourceRef": "Wikidata Q13417244 P580"
+      "sourceRef": "Wikidata Q13417244 P580",
+      "famePercentile": 0.3697
     },
     {
       "id": "Q8172269",
@@ -836,7 +932,8 @@
       "sub": "Comedy · USA",
       "value": 2013,
       "display": "2013",
-      "sourceRef": "Wikidata Q8172269 P580"
+      "sourceRef": "Wikidata Q8172269 P580",
+      "famePercentile": 0.958
     },
     {
       "id": "Q15106029",
@@ -844,7 +941,8 @@
       "sub": "Comedy · Canada",
       "value": 2013,
       "display": "2013",
-      "sourceRef": "Wikidata Q15106029 P580"
+      "sourceRef": "Wikidata Q15106029 P580",
+      "famePercentile": 0.3025
     },
     {
       "id": "Q14944179",
@@ -852,7 +950,8 @@
       "sub": "Crime · UK",
       "value": 2013,
       "display": "2013",
-      "sourceRef": "Wikidata Q14944179 P580"
+      "sourceRef": "Wikidata Q14944179 P580",
+      "famePercentile": 0.563
     },
     {
       "id": "Q15659308",
@@ -860,7 +959,8 @@
       "sub": "Comedy · USA",
       "value": 2013,
       "display": "2013",
-      "sourceRef": "Wikidata Q15659308 P580"
+      "sourceRef": "Wikidata Q15659308 P580",
+      "famePercentile": 0.7773
     },
     {
       "id": "Q7615342",
@@ -868,7 +968,8 @@
       "sub": "Sci-Fi · USA",
       "value": 2013,
       "display": "2013",
-      "sourceRef": "Wikidata Q7615342 P580"
+      "sourceRef": "Wikidata Q7615342 P580",
+      "famePercentile": 0.4958
     },
     {
       "id": "Q2579463",
@@ -876,7 +977,8 @@
       "sub": "Historical · Canada",
       "value": 2013,
       "display": "2013",
-      "sourceRef": "Wikidata Q2579463 P580"
+      "sourceRef": "Wikidata Q2579463 P580",
+      "famePercentile": 0.1303
     },
     {
       "id": "Q15711398",
@@ -884,7 +986,8 @@
       "sub": "Sci-Fi · USA",
       "value": 2014,
       "display": "2014",
-      "sourceRef": "Wikidata Q15711398 P580"
+      "sourceRef": "Wikidata Q15711398 P580",
+      "famePercentile": 0.1303
     },
     {
       "id": "Q14925221",
@@ -892,7 +995,8 @@
       "sub": "Crime · USA",
       "value": 2015,
       "display": "2015",
-      "sourceRef": "Wikidata Q14925221 P580"
+      "sourceRef": "Wikidata Q14925221 P580",
+      "famePercentile": 0.3697
     },
     {
       "id": "Q21546165",
@@ -900,7 +1004,8 @@
       "sub": "Comedy · Ukraine",
       "value": 2015,
       "display": "2015",
-      "sourceRef": "Wikidata Q21546165 P580"
+      "sourceRef": "Wikidata Q21546165 P580",
+      "famePercentile": 0.1303
     },
     {
       "id": "Q18652415",
@@ -908,7 +1013,8 @@
       "sub": "Comedy · South Korea",
       "value": 2016,
       "display": "2016",
-      "sourceRef": "Wikidata Q18652415 P580"
+      "sourceRef": "Wikidata Q18652415 P580",
+      "famePercentile": 0.0588
     },
     {
       "id": "Q24859151",
@@ -916,7 +1022,8 @@
       "sub": "Fantasy · South Korea",
       "value": 2016,
       "display": "2016",
-      "sourceRef": "Wikidata Q24859151 P580"
+      "sourceRef": "Wikidata Q24859151 P580",
+      "famePercentile": 0.1807
     },
     {
       "id": "Q19798734",
@@ -924,7 +1031,8 @@
       "sub": "Sci-Fi · USA",
       "value": 2016,
       "display": "2016",
-      "sourceRef": "Wikidata Q19798734 P580"
+      "sourceRef": "Wikidata Q19798734 P580",
+      "famePercentile": 0.7899
     },
     {
       "id": "Q20707362",
@@ -932,7 +1040,8 @@
       "sub": "Historical · USA / UK",
       "value": 2016,
       "display": "2016",
-      "sourceRef": "Wikidata Q20707362 P580"
+      "sourceRef": "Wikidata Q20707362 P580",
+      "famePercentile": 0.3025
     },
     {
       "id": "Q20642692",
@@ -940,7 +1049,8 @@
       "sub": "Comedy · USA",
       "value": 2016,
       "display": "2016",
-      "sourceRef": "Wikidata Q20642692 P580"
+      "sourceRef": "Wikidata Q20642692 P580",
+      "famePercentile": 0.0588
     },
     {
       "id": "Q17572811",
@@ -948,7 +1058,8 @@
       "sub": "Sci-Fi · USA",
       "value": 2016,
       "display": "2016",
-      "sourceRef": "Wikidata Q17572811 P580"
+      "sourceRef": "Wikidata Q17572811 P580",
+      "famePercentile": 0.2311
     },
     {
       "id": "Q29647346",
@@ -956,7 +1067,8 @@
       "sub": "Crime · Spain",
       "value": 2017,
       "display": "2017",
-      "sourceRef": "Wikidata Q29647346 P580"
+      "sourceRef": "Wikidata Q29647346 P580",
+      "famePercentile": 0.7563
     },
     {
       "id": "Q39071378",
@@ -964,7 +1076,8 @@
       "sub": "Action · USA / UK",
       "value": 2018,
       "display": "2018",
-      "sourceRef": "Wikidata Q39071378 P580"
+      "sourceRef": "Wikidata Q39071378 P580",
+      "famePercentile": 0.5294
     },
     {
       "id": "Q48741246",
@@ -972,7 +1085,8 @@
       "sub": "Historical · USA / UK",
       "value": 2019,
       "display": "2019",
-      "sourceRef": "Wikidata Q48741246 P580"
+      "sourceRef": "Wikidata Q48741246 P580",
+      "famePercentile": 0.4076
     },
     {
       "id": "Q65258113",
@@ -980,7 +1094,8 @@
       "sub": "Comedy · South Korea",
       "value": 2019,
       "display": "2019",
-      "sourceRef": "Wikidata Q65258113 P580"
+      "sourceRef": "Wikidata Q65258113 P580",
+      "famePercentile": 0.3697
     },
     {
       "id": "Q55632932",
@@ -988,7 +1103,8 @@
       "sub": "Comedy · UK",
       "value": 2019,
       "display": "2019",
-      "sourceRef": "Wikidata Q55632932 P580"
+      "sourceRef": "Wikidata Q55632932 P580",
+      "famePercentile": 0.3025
     },
     {
       "id": "Q56876444",
@@ -996,7 +1112,8 @@
       "sub": "Sci-Fi · USA",
       "value": 2019,
       "display": "2019",
-      "sourceRef": "Wikidata Q56876444 P580"
+      "sourceRef": "Wikidata Q56876444 P580",
+      "famePercentile": 0.1807
     },
     {
       "id": "Q79997183",
@@ -1004,7 +1121,8 @@
       "sub": "Drama · South Korea",
       "value": 2020,
       "display": "2020",
-      "sourceRef": "Wikidata Q79997183 P580"
+      "sourceRef": "Wikidata Q79997183 P580",
+      "famePercentile": 0.0588
     },
     {
       "id": "Q85987403",
@@ -1012,7 +1130,8 @@
       "sub": "Crime · South Korea",
       "value": 2020,
       "display": "2020",
-      "sourceRef": "Wikidata Q85987403 P580"
+      "sourceRef": "Wikidata Q85987403 P580",
+      "famePercentile": 0.3025
     },
     {
       "id": "Q65272745",
@@ -1020,7 +1139,8 @@
       "sub": "Comedy · South Korea",
       "value": 2020,
       "display": "2020",
-      "sourceRef": "Wikidata Q65272745 P580"
+      "sourceRef": "Wikidata Q65272745 P580",
+      "famePercentile": 0.3025
     },
     {
       "id": "Q104750296",
@@ -1028,7 +1148,8 @@
       "sub": "Comedy · USA",
       "value": 2021,
       "display": "2021",
-      "sourceRef": "Wikidata Q104750296 P580"
+      "sourceRef": "Wikidata Q104750296 P580",
+      "famePercentile": 0.9832
     },
     {
       "id": "Q64349029",
@@ -1036,7 +1157,8 @@
       "sub": "Superhero · USA",
       "value": 2021,
       "display": "2021",
-      "sourceRef": "Wikidata Q64349029 P580"
+      "sourceRef": "Wikidata Q64349029 P580",
+      "famePercentile": 0.0588
     },
     {
       "id": "Q106582931",
@@ -1044,7 +1166,8 @@
       "sub": "Thriller · South Korea",
       "value": 2021,
       "display": "2021",
-      "sourceRef": "Wikidata Q106582931 P580"
+      "sourceRef": "Wikidata Q106582931 P580",
+      "famePercentile": 0.937
     },
     {
       "id": "Q65980217",
@@ -1052,7 +1175,8 @@
       "sub": "Superhero · USA",
       "value": 2021,
       "display": "2021",
-      "sourceRef": "Wikidata Q65980217 P580"
+      "sourceRef": "Wikidata Q65980217 P580",
+      "famePercentile": 0.0588
     },
     {
       "id": "Q72930269",
@@ -1060,7 +1184,8 @@
       "sub": "Fantasy · USA",
       "value": 2022,
       "display": "2022",
-      "sourceRef": "Wikidata Q72930269 P580"
+      "sourceRef": "Wikidata Q72930269 P580",
+      "famePercentile": 0.437
     },
     {
       "id": "Q105553568",
@@ -1068,7 +1193,8 @@
       "sub": "Fantasy · USA",
       "value": 2022,
       "display": "2022",
-      "sourceRef": "Wikidata Q105553568 P580"
+      "sourceRef": "Wikidata Q105553568 P580",
+      "famePercentile": 0.4664
     },
     {
       "id": "Q87131973",
@@ -1076,7 +1202,8 @@
       "sub": "Thriller · USA",
       "value": 2023,
       "display": "2023",
-      "sourceRef": "Wikidata Q87131973 P580"
+      "sourceRef": "Wikidata Q87131973 P580",
+      "famePercentile": 0.5294
     }
   ]
 }

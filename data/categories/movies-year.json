@@ -77,6 +77,13 @@
       "retrievedAt": "2026-12-15T20:14:52Z",
       "sha256": "66b74fe63a916a1349f39df403fed3192dbfe8f9e607a93a9a4162c310da226b",
       "bytes": 67075
+    },
+    {
+      "name": "Wikidata API wbgetentities: sitelinks for famePercentile (movies-year, 120 items, 3 requests)",
+      "url": "https://www.wikidata.org/w/api.php",
+      "retrievedAt": "2026-12-19T20:51:39Z",
+      "sha256": "e4a02a37a3278e3c73dcbf43bf28f541972cc46ff5e59dc0030de6593b37eb29",
+      "bytes": 1187771
     }
   ],
   "generatedAt": "2026-12-15T20:14:46Z",
@@ -89,7 +96,8 @@
       "sub": "Ben Sharpsteen & Wilfred Jackson",
       "value": 1937,
       "display": "1937",
-      "sourceRef": "Wikidata Q134430 P577"
+      "sourceRef": "Wikidata Q134430 P577",
+      "famePercentile": 0.9454
     },
     {
       "id": "Q2875",
@@ -97,7 +105,8 @@
       "sub": "George Cukor & Victor Fleming",
       "value": 1939,
       "display": "1939",
-      "sourceRef": "Wikidata Q2875 P577"
+      "sourceRef": "Wikidata Q2875 P577",
+      "famePercentile": 0.7059
     },
     {
       "id": "Q943192",
@@ -105,7 +114,8 @@
       "sub": "Ben Sharpsteen & Wilfred Jackson",
       "value": 1940,
       "display": "1940",
-      "sourceRef": "Wikidata Q943192 P577"
+      "sourceRef": "Wikidata Q943192 P577",
+      "famePercentile": 0.2563
     },
     {
       "id": "Q4341553",
@@ -113,7 +123,8 @@
       "sub": "Ben Sharpsteen & Wilfred Jackson",
       "value": 1940,
       "display": "1940",
-      "sourceRef": "Wikidata Q4341553 P577"
+      "sourceRef": "Wikidata Q4341553 P577",
+      "famePercentile": 0.7647
     },
     {
       "id": "Q109116",
@@ -121,7 +132,8 @@
       "sub": "Charlie Chaplin",
       "value": 1940,
       "display": "1940",
-      "sourceRef": "Wikidata Q109116 P577"
+      "sourceRef": "Wikidata Q109116 P577",
+      "famePercentile": 0.1513
     },
     {
       "id": "Q24815",
@@ -129,7 +141,8 @@
       "sub": "Orson Welles",
       "value": 1941,
       "display": "1941",
-      "sourceRef": "Wikidata Q24815 P577"
+      "sourceRef": "Wikidata Q24815 P577",
+      "famePercentile": 0.3109
     },
     {
       "id": "Q43051",
@@ -137,7 +150,8 @@
       "sub": "James Algar & David Hand",
       "value": 1942,
       "display": "1942",
-      "sourceRef": "Wikidata Q43051 P577"
+      "sourceRef": "Wikidata Q43051 P577",
+      "famePercentile": 0.9034
     },
     {
       "id": "Q132689",
@@ -145,7 +159,8 @@
       "sub": "Michael Curtiz",
       "value": 1942,
       "display": "1942",
-      "sourceRef": "Wikidata Q132689 P577"
+      "sourceRef": "Wikidata Q132689 P577",
+      "famePercentile": 0.8529
     },
     {
       "id": "Q172284",
@@ -153,7 +168,8 @@
       "sub": "Wilfred Jackson & Clyde Geronimi",
       "value": 1955,
       "display": "1955",
-      "sourceRef": "Wikidata Q172284 P577"
+      "sourceRef": "Wikidata Q172284 P577",
+      "famePercentile": 0.8067
     },
     {
       "id": "Q215617",
@@ -161,7 +177,8 @@
       "sub": "Wolfgang Reitherman & Les Clark",
       "value": 1959,
       "display": "1959",
-      "sourceRef": "Wikidata Q215617 P577"
+      "sourceRef": "Wikidata Q215617 P577",
+      "famePercentile": 0.5966
     },
     {
       "id": "Q190086",
@@ -169,7 +186,8 @@
       "sub": "Billy Wilder",
       "value": 1959,
       "display": "1959",
-      "sourceRef": "Wikidata Q190086 P577"
+      "sourceRef": "Wikidata Q190086 P577",
+      "famePercentile": 0.1513
     },
     {
       "id": "Q165512",
@@ -177,7 +195,8 @@
       "sub": "Wolfgang Reitherman",
       "value": 1961,
       "display": "1961",
-      "sourceRef": "Wikidata Q165512 P577"
+      "sourceRef": "Wikidata Q165512 P577",
+      "famePercentile": 0.6471
     },
     {
       "id": "Q228186",
@@ -185,7 +204,8 @@
       "sub": "David Lean",
       "value": 1962,
       "display": "1962",
-      "sourceRef": "Wikidata Q228186 P577"
+      "sourceRef": "Wikidata Q228186 P577",
+      "famePercentile": 0.0168
     },
     {
       "id": "Q41483",
@@ -193,7 +213,8 @@
       "sub": "Sergio Leone",
       "value": 1966,
       "display": "1966",
-      "sourceRef": "Wikidata Q41483 P577"
+      "sourceRef": "Wikidata Q41483 P577",
+      "famePercentile": 0.6681
     },
     {
       "id": "Q184701",
@@ -201,7 +222,8 @@
       "sub": "Wolfgang Reitherman",
       "value": 1970,
       "display": "1970",
-      "sourceRef": "Wikidata Q184701 P577"
+      "sourceRef": "Wikidata Q184701 P577",
+      "famePercentile": 0.2017
     },
     {
       "id": "Q47703",
@@ -209,7 +231,8 @@
       "sub": "Francis Ford Coppola",
       "value": 1972,
       "display": "1972",
-      "sourceRef": "Wikidata Q47703 P577"
+      "sourceRef": "Wikidata Q47703 P577",
+      "famePercentile": 0.9664
     },
     {
       "id": "Q184768",
@@ -217,7 +240,8 @@
       "sub": "Francis Ford Coppola",
       "value": 1974,
       "display": "1974",
-      "sourceRef": "Wikidata Q184768 P577"
+      "sourceRef": "Wikidata Q184768 P577",
+      "famePercentile": 0.416
     },
     {
       "id": "Q47221",
@@ -225,7 +249,8 @@
       "sub": "Martin Scorsese",
       "value": 1976,
       "display": "1976",
-      "sourceRef": "Wikidata Q47221 P577"
+      "sourceRef": "Wikidata Q47221 P577",
+      "famePercentile": 0.063
     },
     {
       "id": "Q17738",
@@ -233,7 +258,8 @@
       "sub": "George Lucas",
       "value": 1977,
       "display": "1977",
-      "sourceRef": "Wikidata Q17738 P577"
+      "sourceRef": "Wikidata Q17738 P577",
+      "famePercentile": 0.7059
     },
     {
       "id": "Q39722",
@@ -241,7 +267,8 @@
       "sub": "Wolfgang Reitherman",
       "value": 1977,
       "display": "1977",
-      "sourceRef": "Wikidata Q39722 P577"
+      "sourceRef": "Wikidata Q39722 P577",
+      "famePercentile": 0.7059
     },
     {
       "id": "Q103569",
@@ -249,7 +276,8 @@
       "sub": "Ridley Scott",
       "value": 1979,
       "display": "1979",
-      "sourceRef": "Wikidata Q103569 P577"
+      "sourceRef": "Wikidata Q103569 P577",
+      "famePercentile": 0.3109
     },
     {
       "id": "Q182692",
@@ -257,7 +285,8 @@
       "sub": "Francis Ford Coppola",
       "value": 1979,
       "display": "1979",
-      "sourceRef": "Wikidata Q182692 P577"
+      "sourceRef": "Wikidata Q182692 P577",
+      "famePercentile": 0.3655
     },
     {
       "id": "Q181795",
@@ -265,7 +294,8 @@
       "sub": "Irvin Kershner",
       "value": 1980,
       "display": "1980",
-      "sourceRef": "Wikidata Q181795 P577"
+      "sourceRef": "Wikidata Q181795 P577",
+      "famePercentile": 0.3109
     },
     {
       "id": "Q174284",
@@ -273,7 +303,8 @@
       "sub": "Steven Spielberg",
       "value": 1981,
       "display": "1981",
-      "sourceRef": "Wikidata Q174284 P577"
+      "sourceRef": "Wikidata Q174284 P577",
+      "famePercentile": 0.1092
     },
     {
       "id": "Q40302",
@@ -281,7 +312,8 @@
       "sub": "Richard Rich & Art Stevens",
       "value": 1981,
       "display": "1981",
-      "sourceRef": "Wikidata Q40302 P577"
+      "sourceRef": "Wikidata Q40302 P577",
+      "famePercentile": 0.9748
     },
     {
       "id": "Q184843",
@@ -289,7 +321,8 @@
       "sub": "Ridley Scott",
       "value": 1982,
       "display": "1982",
-      "sourceRef": "Wikidata Q184843 P577"
+      "sourceRef": "Wikidata Q184843 P577",
+      "famePercentile": 0.3655
     },
     {
       "id": "Q181803",
@@ -297,7 +330,8 @@
       "sub": "Richard Marquand",
       "value": 1983,
       "display": "1983",
-      "sourceRef": "Wikidata Q181803 P577"
+      "sourceRef": "Wikidata Q181803 P577",
+      "famePercentile": 0.2563
     },
     {
       "id": "Q162255",
@@ -305,7 +339,8 @@
       "sub": "James Cameron",
       "value": 1984,
       "display": "1984",
-      "sourceRef": "Wikidata Q162255 P577"
+      "sourceRef": "Wikidata Q162255 P577",
+      "famePercentile": 0.7857
     },
     {
       "id": "Q91540",
@@ -313,7 +348,8 @@
       "sub": "Robert Zemeckis",
       "value": 1985,
       "display": "1985",
-      "sourceRef": "Wikidata Q91540 P577"
+      "sourceRef": "Wikidata Q91540 P577",
+      "famePercentile": 0.8277
     },
     {
       "id": "Q105598",
@@ -321,7 +357,8 @@
       "sub": "John McTiernan",
       "value": 1988,
       "display": "1988",
-      "sourceRef": "Wikidata Q105598 P577"
+      "sourceRef": "Wikidata Q105598 P577",
+      "famePercentile": 0.0168
     },
     {
       "id": "Q216929",
@@ -329,7 +366,8 @@
       "sub": "George Scribner",
       "value": 1988,
       "display": "1988",
-      "sourceRef": "Wikidata Q216929 P577"
+      "sourceRef": "Wikidata Q216929 P577",
+      "famePercentile": 0.7857
     },
     {
       "id": "Q106316",
@@ -337,7 +375,8 @@
       "sub": "Peter Weir",
       "value": 1989,
       "display": "1989",
-      "sourceRef": "Wikidata Q106316 P577"
+      "sourceRef": "Wikidata Q106316 P577",
+      "famePercentile": 0.416
     },
     {
       "id": "Q190135",
@@ -345,7 +384,8 @@
       "sub": "John Musker & Ron Clements",
       "value": 1989,
       "display": "1989",
-      "sourceRef": "Wikidata Q190135 P577"
+      "sourceRef": "Wikidata Q190135 P577",
+      "famePercentile": 0.9286
     },
     {
       "id": "Q105031",
@@ -353,7 +393,8 @@
       "sub": "Chris Columbus",
       "value": 1990,
       "display": "1990",
-      "sourceRef": "Wikidata Q105031 P577"
+      "sourceRef": "Wikidata Q105031 P577",
+      "famePercentile": 0.2017
     },
     {
       "id": "Q170564",
@@ -361,7 +402,8 @@
       "sub": "James Cameron",
       "value": 1991,
       "display": "1991",
-      "sourceRef": "Wikidata Q170564 P577"
+      "sourceRef": "Wikidata Q170564 P577",
+      "famePercentile": 0.5966
     },
     {
       "id": "Q133654",
@@ -369,7 +411,8 @@
       "sub": "Jonathan Demme",
       "value": 1991,
       "display": "1991",
-      "sourceRef": "Wikidata Q133654 P577"
+      "sourceRef": "Wikidata Q133654 P577",
+      "famePercentile": 0.8277
     },
     {
       "id": "Q167726",
@@ -377,7 +420,8 @@
       "sub": "Steven Spielberg",
       "value": 1993,
       "display": "1993",
-      "sourceRef": "Wikidata Q167726 P577"
+      "sourceRef": "Wikidata Q167726 P577",
+      "famePercentile": 0.7647
     },
     {
       "id": "Q483941",
@@ -385,7 +429,8 @@
       "sub": "Steven Spielberg",
       "value": 1993,
       "display": "1993",
-      "sourceRef": "Wikidata Q483941 P577"
+      "sourceRef": "Wikidata Q483941 P577",
+      "famePercentile": 0.8067
     },
     {
       "id": "Q134773",
@@ -393,7 +438,8 @@
       "sub": "Robert Zemeckis",
       "value": 1994,
       "display": "1994",
-      "sourceRef": "Wikidata Q134773 P577"
+      "sourceRef": "Wikidata Q134773 P577",
+      "famePercentile": 0.9832
     },
     {
       "id": "Q104123",
@@ -401,7 +447,8 @@
       "sub": "Quentin Tarantino",
       "value": 1994,
       "display": "1994",
-      "sourceRef": "Wikidata Q104123 P577"
+      "sourceRef": "Wikidata Q104123 P577",
+      "famePercentile": 0.8529
     },
     {
       "id": "Q172241",
@@ -409,7 +456,8 @@
       "sub": "Frank Darabont",
       "value": 1994,
       "display": "1994",
-      "sourceRef": "Wikidata Q172241 P577"
+      "sourceRef": "Wikidata Q172241 P577",
+      "famePercentile": 0.8529
     },
     {
       "id": "Q162729",
@@ -417,7 +465,8 @@
       "sub": "Mel Gibson",
       "value": 1995,
       "display": "1995",
-      "sourceRef": "Wikidata Q162729 P577"
+      "sourceRef": "Wikidata Q162729 P577",
+      "famePercentile": 0.5966
     },
     {
       "id": "Q171048",
@@ -425,7 +474,8 @@
       "sub": "John Lasseter",
       "value": 1995,
       "display": "1995",
-      "sourceRef": "Wikidata Q171048 P577"
+      "sourceRef": "Wikidata Q171048 P577",
+      "famePercentile": 0.9286
     },
     {
       "id": "Q486609",
@@ -433,7 +483,8 @@
       "sub": "Don Bluth & Gary Goldman",
       "value": 1997,
       "display": "1997",
-      "sourceRef": "Wikidata Q486609 P577"
+      "sourceRef": "Wikidata Q486609 P577",
+      "famePercentile": 0.6261
     },
     {
       "id": "Q19355",
@@ -441,7 +492,8 @@
       "sub": "Roberto Benigni",
       "value": 1997,
       "display": "1997",
-      "sourceRef": "Wikidata Q19355 P577"
+      "sourceRef": "Wikidata Q19355 P577",
+      "famePercentile": 0.1092
     },
     {
       "id": "Q44578",
@@ -449,7 +501,8 @@
       "sub": "James Cameron",
       "value": 1997,
       "display": "1997",
-      "sourceRef": "Wikidata Q44578 P577"
+      "sourceRef": "Wikidata Q44578 P577",
+      "famePercentile": 0.9916
     },
     {
       "id": "Q165817",
@@ -457,7 +510,8 @@
       "sub": "Steven Spielberg",
       "value": 1998,
       "display": "1998",
-      "sourceRef": "Wikidata Q165817 P577"
+      "sourceRef": "Wikidata Q165817 P577",
+      "famePercentile": 0.4538
     },
     {
       "id": "Q25139",
@@ -465,7 +519,8 @@
       "sub": "Sam Mendes",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q25139 P577"
+      "sourceRef": "Wikidata Q25139 P577",
+      "famePercentile": 0.1092
     },
     {
       "id": "Q190050",
@@ -473,7 +528,8 @@
       "sub": "David Fincher",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q190050 P577"
+      "sourceRef": "Wikidata Q190050 P577",
+      "famePercentile": 0.8067
     },
     {
       "id": "Q165713",
@@ -481,7 +537,8 @@
       "sub": "George Lucas",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q165713 P577"
+      "sourceRef": "Wikidata Q165713 P577",
+      "famePercentile": 0.5672
     },
     {
       "id": "Q208263",
@@ -489,7 +546,8 @@
       "sub": "Frank Darabont",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q208263 P577"
+      "sourceRef": "Wikidata Q208263 P577",
+      "famePercentile": 0.063
     },
     {
       "id": "Q83495",
@@ -497,7 +555,8 @@
       "sub": "Lilly & Lana Wachowski",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q83495 P577"
+      "sourceRef": "Wikidata Q83495 P577",
+      "famePercentile": 0.916
     },
     {
       "id": "Q187266",
@@ -505,7 +564,8 @@
       "sub": "John Lasseter & Lee Unkrich",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q187266 P577"
+      "sourceRef": "Wikidata Q187266 P577",
+      "famePercentile": 0.4958
     },
     {
       "id": "Q128518",
@@ -513,7 +573,8 @@
       "sub": "Ridley Scott",
       "value": 2000,
       "display": "2000",
-      "sourceRef": "Wikidata Q128518 P577"
+      "sourceRef": "Wikidata Q128518 P577",
+      "famePercentile": 0.8739
     },
     {
       "id": "Q164103",
@@ -521,7 +582,8 @@
       "sub": "Ron Howard",
       "value": 2001,
       "display": "2001",
-      "sourceRef": "Wikidata Q164103 P577"
+      "sourceRef": "Wikidata Q164103 P577",
+      "famePercentile": 0.4538
     },
     {
       "id": "Q484048",
@@ -529,7 +591,8 @@
       "sub": "Jean-Pierre Jeunet",
       "value": 2001,
       "display": "2001",
-      "sourceRef": "Wikidata Q484048 P577"
+      "sourceRef": "Wikidata Q484048 P577",
+      "famePercentile": 0.0168
     },
     {
       "id": "Q102438",
@@ -537,7 +600,8 @@
       "sub": "Chris Columbus",
       "value": 2001,
       "display": "2001",
-      "sourceRef": "Wikidata Q102438 P577"
+      "sourceRef": "Wikidata Q102438 P577",
+      "famePercentile": 0.7647
     },
     {
       "id": "Q187726",
@@ -545,7 +609,8 @@
       "sub": "Pete Docter & Lee Unkrich",
       "value": 2001,
       "display": "2001",
-      "sourceRef": "Wikidata Q187726 P577"
+      "sourceRef": "Wikidata Q187726 P577",
+      "famePercentile": 0.4748
     },
     {
       "id": "Q483815",
@@ -553,7 +618,8 @@
       "sub": "Andrew Adamson & Vicky Jenson",
       "value": 2001,
       "display": "2001",
-      "sourceRef": "Wikidata Q483815 P577"
+      "sourceRef": "Wikidata Q483815 P577",
+      "famePercentile": 0.9034
     },
     {
       "id": "Q155653",
@@ -561,7 +627,8 @@
       "sub": "Hayao Miyazaki",
       "value": 2001,
       "display": "2001",
-      "sourceRef": "Wikidata Q155653 P577"
+      "sourceRef": "Wikidata Q155653 P577",
+      "famePercentile": 0.8866
     },
     {
       "id": "Q127367",
@@ -569,7 +636,8 @@
       "sub": "Peter Jackson",
       "value": 2001,
       "display": "2001",
-      "sourceRef": "Wikidata Q127367 P577"
+      "sourceRef": "Wikidata Q127367 P577",
+      "famePercentile": 0.7059
     },
     {
       "id": "Q102244",
@@ -577,7 +645,8 @@
       "sub": "Chris Columbus",
       "value": 2002,
       "display": "2002",
-      "sourceRef": "Wikidata Q102244 P577"
+      "sourceRef": "Wikidata Q102244 P577",
+      "famePercentile": 0.6471
     },
     {
       "id": "Q305250",
@@ -585,7 +654,8 @@
       "sub": "Chris Wedge & Carlos Saldanha",
       "value": 2002,
       "display": "2002",
-      "sourceRef": "Wikidata Q305250 P577"
+      "sourceRef": "Wikidata Q305250 P577",
+      "famePercentile": 0.2017
     },
     {
       "id": "Q484442",
@@ -593,7 +663,8 @@
       "sub": "Sam Raimi",
       "value": 2002,
       "display": "2002",
-      "sourceRef": "Wikidata Q484442 P577"
+      "sourceRef": "Wikidata Q484442 P577",
+      "famePercentile": 0.3109
     },
     {
       "id": "Q181069",
@@ -601,7 +672,8 @@
       "sub": "George Lucas",
       "value": 2002,
       "display": "2002",
-      "sourceRef": "Wikidata Q181069 P577"
+      "sourceRef": "Wikidata Q181069 P577",
+      "famePercentile": 0.2017
     },
     {
       "id": "Q164963",
@@ -609,7 +681,8 @@
       "sub": "Peter Jackson",
       "value": 2002,
       "display": "2002",
-      "sourceRef": "Wikidata Q164963 P577"
+      "sourceRef": "Wikidata Q164963 P577",
+      "famePercentile": 0.4748
     },
     {
       "id": "Q132863",
@@ -617,7 +690,8 @@
       "sub": "Andrew Stanton & Lee Unkrich",
       "value": 2003,
       "display": "2003",
-      "sourceRef": "Wikidata Q132863 P577"
+      "sourceRef": "Wikidata Q132863 P577",
+      "famePercentile": 0.5966
     },
     {
       "id": "Q46717",
@@ -625,7 +699,8 @@
       "sub": "Gore Verbinski",
       "value": 2003,
       "display": "2003",
-      "sourceRef": "Wikidata Q46717 P577"
+      "sourceRef": "Wikidata Q46717 P577",
+      "famePercentile": 0.5672
     },
     {
       "id": "Q131074",
@@ -633,7 +708,8 @@
       "sub": "Peter Jackson",
       "value": 2003,
       "display": "2003",
-      "sourceRef": "Wikidata Q131074 P577"
+      "sourceRef": "Wikidata Q131074 P577",
+      "famePercentile": 0.6261
     },
     {
       "id": "Q102448",
@@ -641,7 +717,8 @@
       "sub": "Alfonso Cuarón",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q102448 P577"
+      "sourceRef": "Wikidata Q102448 P577",
+      "famePercentile": 0.5336
     },
     {
       "id": "Q213326",
@@ -649,7 +726,8 @@
       "sub": "Brad Bird",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q213326 P577"
+      "sourceRef": "Wikidata Q213326 P577",
+      "famePercentile": 0.3109
     },
     {
       "id": "Q166262",
@@ -657,7 +735,8 @@
       "sub": "Christopher Nolan",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q166262 P577"
+      "sourceRef": "Wikidata Q166262 P577",
+      "famePercentile": 0.3655
     },
     {
       "id": "Q160618",
@@ -665,7 +744,8 @@
       "sub": "Ang Lee",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q160618 P577"
+      "sourceRef": "Wikidata Q160618 P577",
+      "famePercentile": 0.3655
     },
     {
       "id": "Q102225",
@@ -673,7 +753,8 @@
       "sub": "Mike Newell",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q102225 P577"
+      "sourceRef": "Wikidata Q102225 P577",
+      "famePercentile": 0.5336
     },
     {
       "id": "Q174555",
@@ -681,7 +762,8 @@
       "sub": "Tom McGrath & Eric Darnell",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q174555 P577"
+      "sourceRef": "Wikidata Q174555 P577",
+      "famePercentile": 1.0
     },
     {
       "id": "Q42051",
@@ -689,7 +771,8 @@
       "sub": "George Lucas",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q42051 P577"
+      "sourceRef": "Wikidata Q42051 P577",
+      "famePercentile": 0.416
     },
     {
       "id": "Q5890",
@@ -697,7 +780,8 @@
       "sub": "James McTeigue",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q5890 P577"
+      "sourceRef": "Wikidata Q5890 P577",
+      "famePercentile": 0.7437
     },
     {
       "id": "Q182153",
@@ -705,7 +789,8 @@
       "sub": "John Lasseter & Joe Ranft",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q182153 P577"
+      "sourceRef": "Wikidata Q182153 P577",
+      "famePercentile": 0.2017
     },
     {
       "id": "Q161087",
@@ -713,7 +798,8 @@
       "sub": "Gore Verbinski",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q161087 P577"
+      "sourceRef": "Wikidata Q161087 P577",
+      "famePercentile": 0.3109
     },
     {
       "id": "Q172975",
@@ -721,7 +807,8 @@
       "sub": "Martin Scorsese",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q172975 P577"
+      "sourceRef": "Wikidata Q172975 P577",
+      "famePercentile": 0.1513
     },
     {
       "id": "Q131390",
@@ -729,7 +816,8 @@
       "sub": "Zack Snyder",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q131390 P577"
+      "sourceRef": "Wikidata Q131390 P577",
+      "famePercentile": 0.2563
     },
     {
       "id": "Q102235",
@@ -737,7 +825,8 @@
       "sub": "David Yates",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q102235 P577"
+      "sourceRef": "Wikidata Q102235 P577",
+      "famePercentile": 0.4958
     },
     {
       "id": "Q183081",
@@ -745,7 +834,8 @@
       "sub": "Ethan & Joel Coen",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q183081 P577"
+      "sourceRef": "Wikidata Q183081 P577",
+      "famePercentile": 0.063
     },
     {
       "id": "Q54274",
@@ -753,7 +843,8 @@
       "sub": "Gore Verbinski",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q54274 P577"
+      "sourceRef": "Wikidata Q54274 P577",
+      "famePercentile": 0.3655
     },
     {
       "id": "Q170035",
@@ -761,7 +852,8 @@
       "sub": "Brad Bird & Jan Pinkava",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q170035 P577"
+      "sourceRef": "Wikidata Q170035 P577",
+      "famePercentile": 0.5336
     },
     {
       "id": "Q192724",
@@ -769,7 +861,8 @@
       "sub": "Jon Favreau",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q192724 P577"
+      "sourceRef": "Wikidata Q192724 P577",
+      "famePercentile": 0.3109
     },
     {
       "id": "Q129193",
@@ -777,7 +870,8 @@
       "sub": "Mark Osborne & John Stevenson",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q129193 P577"
+      "sourceRef": "Wikidata Q129193 P577",
+      "famePercentile": 0.4538
     },
     {
       "id": "Q125076",
@@ -785,7 +879,8 @@
       "sub": "Danny Boyle & Loveleen Tandan",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q125076 P577"
+      "sourceRef": "Wikidata Q125076 P577",
+      "famePercentile": 0.5336
     },
     {
       "id": "Q163872",
@@ -793,7 +888,8 @@
       "sub": "Christopher Nolan",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q163872 P577"
+      "sourceRef": "Wikidata Q163872 P577",
+      "famePercentile": 0.8529
     },
     {
       "id": "Q104905",
@@ -801,7 +897,8 @@
       "sub": "Andrew Stanton",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q104905 P577"
+      "sourceRef": "Wikidata Q104905 P577",
+      "famePercentile": 0.7059
     },
     {
       "id": "Q24871",
@@ -809,7 +906,8 @@
       "sub": "James Cameron",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q24871 P577"
+      "sourceRef": "Wikidata Q24871 P577",
+      "famePercentile": 0.958
     },
     {
       "id": "Q161687",
@@ -817,7 +915,8 @@
       "sub": "David Yates",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q161687 P577"
+      "sourceRef": "Wikidata Q161687 P577",
+      "famePercentile": 0.4958
     },
     {
       "id": "Q153723",
@@ -825,7 +924,8 @@
       "sub": "Quentin Tarantino",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q153723 P577"
+      "sourceRef": "Wikidata Q153723 P577",
+      "famePercentile": 0.1092
     },
     {
       "id": "Q171300",
@@ -833,7 +933,8 @@
       "sub": "John Musker & Ron Clements",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q171300 P577"
+      "sourceRef": "Wikidata Q171300 P577",
+      "famePercentile": 0.1513
     },
     {
       "id": "Q174811",
@@ -841,7 +942,8 @@
       "sub": "Pete Docter & Bob Peterson",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q174811 P577"
+      "sourceRef": "Wikidata Q174811 P577",
+      "famePercentile": 0.3655
     },
     {
       "id": "Q161678",
@@ -849,7 +951,8 @@
       "sub": "David Yates",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q161678 P577"
+      "sourceRef": "Wikidata Q161678 P577",
+      "famePercentile": 0.2563
     },
     {
       "id": "Q25188",
@@ -857,7 +960,8 @@
       "sub": "Christopher Nolan",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q25188 P577"
+      "sourceRef": "Wikidata Q25188 P577",
+      "famePercentile": 0.7059
     },
     {
       "id": "Q188439",
@@ -865,7 +969,8 @@
       "sub": "Byron Howard & Nathan Greno",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q188439 P577"
+      "sourceRef": "Wikidata Q188439 P577",
+      "famePercentile": 0.5966
     },
     {
       "id": "Q160060",
@@ -873,7 +978,8 @@
       "sub": "Tom Hooper",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q160060 P577"
+      "sourceRef": "Wikidata Q160060 P577",
+      "famePercentile": 0.063
     },
     {
       "id": "Q187278",
@@ -881,7 +987,8 @@
       "sub": "Lee Unkrich",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q187278 P577"
+      "sourceRef": "Wikidata Q187278 P577",
+      "famePercentile": 0.416
     },
     {
       "id": "Q275120",
@@ -889,7 +996,8 @@
       "sub": "Joe Johnston",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q275120 P577"
+      "sourceRef": "Wikidata Q275120 P577",
+      "famePercentile": 0.063
     },
     {
       "id": "Q232009",
@@ -897,7 +1005,8 @@
       "sub": "David Yates",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q232009 P577"
+      "sourceRef": "Wikidata Q232009 P577",
+      "famePercentile": 0.1513
     },
     {
       "id": "Q126796",
@@ -905,7 +1014,8 @@
       "sub": "Steve Purcell & Brenda Chapman",
       "value": 2012,
       "display": "2012",
-      "sourceRef": "Wikidata Q126796 P577"
+      "sourceRef": "Wikidata Q126796 P577",
+      "famePercentile": 0.0168
     },
     {
       "id": "Q4941",
@@ -913,7 +1023,8 @@
       "sub": "Sam Mendes",
       "value": 2012,
       "display": "2012",
-      "sourceRef": "Wikidata Q4941 P577"
+      "sourceRef": "Wikidata Q4941 P577",
+      "famePercentile": 0.063
     },
     {
       "id": "Q182218",
@@ -921,7 +1032,8 @@
       "sub": "Joss Whedon",
       "value": 2012,
       "display": "2012",
-      "sourceRef": "Wikidata Q182218 P577"
+      "sourceRef": "Wikidata Q182218 P577",
+      "famePercentile": 0.6681
     },
     {
       "id": "Q3023357",
@@ -929,7 +1041,8 @@
       "sub": "Steve McQueen",
       "value": 2013,
       "display": "2013",
-      "sourceRef": "Wikidata Q3023357 P577"
+      "sourceRef": "Wikidata Q3023357 P577",
+      "famePercentile": 0.0168
     },
     {
       "id": "Q246283",
@@ -937,7 +1050,8 @@
       "sub": "Jennifer Lee & Chris Buck",
       "value": 2013,
       "display": "2013",
-      "sourceRef": "Wikidata Q246283 P577"
+      "sourceRef": "Wikidata Q246283 P577",
+      "famePercentile": 0.8866
     },
     {
       "id": "Q13091172",
@@ -945,7 +1059,8 @@
       "sub": "Chris Williams & Don Hall",
       "value": 2014,
       "display": "2014",
-      "sourceRef": "Wikidata Q13091172 P577"
+      "sourceRef": "Wikidata Q13091172 P577",
+      "famePercentile": 0.2563
     },
     {
       "id": "Q13417189",
@@ -953,7 +1068,8 @@
       "sub": "Christopher Nolan",
       "value": 2014,
       "display": "2014",
-      "sourceRef": "Wikidata Q13417189 P577"
+      "sourceRef": "Wikidata Q13417189 P577",
+      "famePercentile": 0.7437
     },
     {
       "id": "Q14171368",
@@ -961,7 +1077,8 @@
       "sub": "Joss Whedon",
       "value": 2015,
       "display": "2015",
-      "sourceRef": "Wikidata Q14171368 P577"
+      "sourceRef": "Wikidata Q14171368 P577",
+      "famePercentile": 0.2017
     },
     {
       "id": "Q6144664",
@@ -969,7 +1086,8 @@
       "sub": "Pete Docter & Ronnie del Carmen",
       "value": 2015,
       "display": "2015",
-      "sourceRef": "Wikidata Q6144664 P577"
+      "sourceRef": "Wikidata Q6144664 P577",
+      "famePercentile": 0.416
     },
     {
       "id": "Q11252497",
@@ -977,7 +1095,8 @@
       "sub": "Mehmet Kurtuluş",
       "value": 2016,
       "display": "2016",
-      "sourceRef": "Wikidata Q11252497 P577"
+      "sourceRef": "Wikidata Q11252497 P577",
+      "famePercentile": 0.9454
     },
     {
       "id": "Q18647981",
@@ -985,7 +1104,8 @@
       "sub": "John Musker & Ron Clements",
       "value": 2016,
       "display": "2016",
-      "sourceRef": "Wikidata Q18647981 P577"
+      "sourceRef": "Wikidata Q18647981 P577",
+      "famePercentile": 0.5336
     },
     {
       "id": "Q20751338",
@@ -993,7 +1113,8 @@
       "sub": "Ash Brannon",
       "value": 2016,
       "display": "2016",
-      "sourceRef": "Wikidata Q20751338 P577"
+      "sourceRef": "Wikidata Q20751338 P577",
+      "famePercentile": 0.1092
     },
     {
       "id": "Q15270647",
@@ -1001,7 +1122,8 @@
       "sub": "Rich Moore & Byron Howard",
       "value": 2016,
       "display": "2016",
-      "sourceRef": "Wikidata Q15270647 P577"
+      "sourceRef": "Wikidata Q15270647 P577",
+      "famePercentile": 0.7059
     },
     {
       "id": "Q23780914",
@@ -1009,7 +1131,8 @@
       "sub": "Anthony & Joe Russo",
       "value": 2018,
       "display": "2018",
-      "sourceRef": "Wikidata Q23780914 P577"
+      "sourceRef": "Wikidata Q23780914 P577",
+      "famePercentile": 0.416
     },
     {
       "id": "Q23781155",
@@ -1017,7 +1140,8 @@
       "sub": "Anthony & Joe Russo",
       "value": 2019,
       "display": "2019",
-      "sourceRef": "Wikidata Q23781155 P577"
+      "sourceRef": "Wikidata Q23781155 P577",
+      "famePercentile": 0.5336
     },
     {
       "id": "Q61448040",
@@ -1025,7 +1149,8 @@
       "sub": "Bong Joon-ho",
       "value": 2019,
       "display": "2019",
-      "sourceRef": "Wikidata Q61448040 P577"
+      "sourceRef": "Wikidata Q61448040 P577",
+      "famePercentile": 0.2563
     },
     {
       "id": "Q103372692",
@@ -1033,7 +1158,8 @@
       "sub": "Byron Howard & Jared Bush",
       "value": 2021,
       "display": "2021",
-      "sourceRef": "Wikidata Q103372692 P577"
+      "sourceRef": "Wikidata Q103372692 P577",
+      "famePercentile": 0.6471
     },
     {
       "id": "Q108839994",
@@ -1041,7 +1167,8 @@
       "sub": "Christopher Nolan",
       "value": 2023,
       "display": "2023",
-      "sourceRef": "Wikidata Q108839994 P577"
+      "sourceRef": "Wikidata Q108839994 P577",
+      "famePercentile": 0.2017
     }
   ]
 }

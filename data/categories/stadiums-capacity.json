@@ -105,6 +105,13 @@
       "retrievedAt": "2026-12-16T07:23:00Z",
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "bytes": 1475287
+    },
+    {
+      "name": "Wikidata API wbgetentities: sitelinks for famePercentile (stadiums-capacity, 110 items, 3 requests)",
+      "url": "https://www.wikidata.org/w/api.php",
+      "retrievedAt": "2026-12-19T20:51:45Z",
+      "sha256": "963aedffa1292ac621668719a58ff389660605465939e82124cce5100966fce6",
+      "bytes": 575407
     }
   ],
   "generatedAt": "2026-12-16T07:23:00Z",
@@ -117,7 +124,8 @@
       "sub": "UK",
       "value": 25700,
       "display": "25,700 seats",
-      "sourceRef": "Wikidata Q318043 P1083"
+      "sourceRef": "Wikidata Q318043 P1083",
+      "famePercentile": 0.078
     },
     {
       "id": "Q1066373",
@@ -125,7 +133,8 @@
       "sub": "UK",
       "value": 26255,
       "display": "26,255 seats",
-      "sourceRef": "Wikidata Q1066373 P1083"
+      "sourceRef": "Wikidata Q1066373 P1083",
+      "famePercentile": 0.5826
     },
     {
       "id": "Q31678",
@@ -133,7 +142,8 @@
       "sub": "UK",
       "value": 26445,
       "display": "26,445 seats",
-      "sourceRef": "Wikidata Q31678 P1083"
+      "sourceRef": "Wikidata Q31678 P1083",
+      "famePercentile": 0.2477
     },
     {
       "id": "Q500922",
@@ -141,7 +151,8 @@
       "sub": "UK",
       "value": 27740,
       "display": "27,740 seats",
-      "sourceRef": "Wikidata Q500922 P1083"
+      "sourceRef": "Wikidata Q500922 P1083",
+      "famePercentile": 0.1789
     },
     {
       "id": "Q746559",
@@ -149,7 +160,8 @@
       "sub": "Kazakhstan",
       "value": 30000,
       "display": "30,000 seats",
-      "sourceRef": "Wikidata Q746559 P1083"
+      "sourceRef": "Wikidata Q746559 P1083",
+      "famePercentile": 0.078
     },
     {
       "id": "Q380823",
@@ -157,7 +169,8 @@
       "sub": "UK",
       "value": 30852,
       "display": "30,852 seats",
-      "sourceRef": "Wikidata Q380823 P1083"
+      "sourceRef": "Wikidata Q380823 P1083",
+      "famePercentile": 0.3119
     },
     {
       "id": "Q194479",
@@ -165,7 +178,8 @@
       "sub": "Switzerland",
       "value": 32000,
       "display": "32,000 seats",
-      "sourceRef": "Wikidata Q194479 P1083"
+      "sourceRef": "Wikidata Q194479 P1083",
+      "famePercentile": 0.1789
     },
     {
       "id": "Q620031",
@@ -173,7 +187,8 @@
       "sub": "UK",
       "value": 32261,
       "display": "32,261 seats",
-      "sourceRef": "Wikidata Q620031 P1083"
+      "sourceRef": "Wikidata Q620031 P1083",
+      "famePercentile": 0.7385
     },
     {
       "id": "Q567339",
@@ -181,7 +196,8 @@
       "sub": "UK",
       "value": 32589,
       "display": "32,589 seats",
-      "sourceRef": "Wikidata Q567339 P1083"
+      "sourceRef": "Wikidata Q567339 P1083",
+      "famePercentile": 0.4495
     },
     {
       "id": "Q867902",
@@ -189,7 +205,8 @@
       "sub": "UK",
       "value": 33260,
       "display": "33,260 seats",
-      "sourceRef": "Wikidata Q867902 P1083"
+      "sourceRef": "Wikidata Q867902 P1083",
+      "famePercentile": 0.078
     },
     {
       "id": "Q1327235",
@@ -197,7 +214,8 @@
       "sub": "Brazil",
       "value": 34872,
       "display": "34,872 seats",
-      "sourceRef": "Wikidata Q1327235 P1083"
+      "sourceRef": "Wikidata Q1327235 P1083",
+      "famePercentile": 0.5826
     },
     {
       "id": "Q215399",
@@ -205,7 +223,8 @@
       "sub": "Ukraine",
       "value": 34915,
       "display": "34,915 seats",
-      "sourceRef": "Wikidata Q215399 P1083"
+      "sourceRef": "Wikidata Q215399 P1083",
+      "famePercentile": 0.0138
     },
     {
       "id": "Q127372",
@@ -213,7 +232,8 @@
       "sub": "France",
       "value": 36178,
       "display": "36,178 seats",
-      "sourceRef": "Wikidata Q127372 P1083"
+      "sourceRef": "Wikidata Q127372 P1083",
+      "famePercentile": 0.0138
     },
     {
       "id": "Q33003",
@@ -221,7 +241,8 @@
       "sub": "Denmark",
       "value": 38065,
       "display": "38,065 seats",
-      "sourceRef": "Wikidata Q33003 P1083"
+      "sourceRef": "Wikidata Q33003 P1083",
+      "famePercentile": 0.5826
     },
     {
       "id": "Q854122",
@@ -229,7 +250,8 @@
       "sub": "France",
       "value": 38223,
       "display": "38,223 seats",
-      "sourceRef": "Wikidata Q854122 P1083"
+      "sourceRef": "Wikidata Q854122 P1083",
+      "famePercentile": 0.078
     },
     {
       "id": "Q190010",
@@ -237,7 +259,8 @@
       "sub": "Switzerland",
       "value": 38512,
       "display": "38,512 seats",
-      "sourceRef": "Wikidata Q190010 P1083"
+      "sourceRef": "Wikidata Q190010 P1083",
+      "famePercentile": 0.3945
     },
     {
       "id": "Q39049425",
@@ -245,7 +268,8 @@
       "sub": "Qatar",
       "value": 40000,
       "display": "40,000 seats",
-      "sourceRef": "Wikidata Q39049425 P1083"
+      "sourceRef": "Wikidata Q39049425 P1083",
+      "famePercentile": 0.078
     },
     {
       "id": "Q968420",
@@ -253,7 +277,8 @@
       "sub": "UK",
       "value": 40157,
       "display": "40,157 seats",
-      "sourceRef": "Wikidata Q968420 P1083"
+      "sourceRef": "Wikidata Q968420 P1083",
+      "famePercentile": 0.8211
     },
     {
       "id": "Q182385",
@@ -261,7 +286,8 @@
       "sub": "Poland",
       "value": 41620,
       "display": "41,620 seats",
-      "sourceRef": "Wikidata Q182385 P1083"
+      "sourceRef": "Wikidata Q182385 P1083",
+      "famePercentile": 0.4495
     },
     {
       "id": "Q62149",
@@ -269,7 +295,8 @@
       "sub": "Italy",
       "value": 41700,
       "display": "41,700 seats",
-      "sourceRef": "Wikidata Q62149 P1083"
+      "sourceRef": "Wikidata Q62149 P1083",
+      "famePercentile": 0.6697
     },
     {
       "id": "Q187042",
@@ -277,7 +304,8 @@
       "sub": "South Africa",
       "value": 41733,
       "display": "41,733 seats",
-      "sourceRef": "Wikidata Q187042 P1083"
+      "sourceRef": "Wikidata Q187042 P1083",
+      "famePercentile": 0.4495
     },
     {
       "id": "Q171458",
@@ -285,7 +313,8 @@
       "sub": "UK",
       "value": 41875,
       "display": "41,875 seats",
-      "sourceRef": "Wikidata Q171458 P1083"
+      "sourceRef": "Wikidata Q171458 P1083",
+      "famePercentile": 0.922
     },
     {
       "id": "Q189337",
@@ -293,7 +322,8 @@
       "sub": "South Africa",
       "value": 42000,
       "display": "42,000 seats",
-      "sourceRef": "Wikidata Q189337 P1083"
+      "sourceRef": "Wikidata Q189337 P1083",
+      "famePercentile": 0.3119
     },
     {
       "id": "Q606803",
@@ -301,7 +331,8 @@
       "sub": "Brazil",
       "value": 42372,
       "display": "42,372 seats",
-      "sourceRef": "Wikidata Q606803 P1083"
+      "sourceRef": "Wikidata Q606803 P1083",
+      "famePercentile": 0.078
     },
     {
       "id": "Q181445",
@@ -309,7 +340,8 @@
       "sub": "South Africa",
       "value": 42486,
       "display": "42,486 seats",
-      "sourceRef": "Wikidata Q181445 P1083"
+      "sourceRef": "Wikidata Q181445 P1083",
+      "famePercentile": 0.3945
     },
     {
       "id": "Q190779",
@@ -317,7 +349,8 @@
       "sub": "Russia",
       "value": 42500,
       "display": "42,500 seats",
-      "sourceRef": "Wikidata Q190779 P1083"
+      "sourceRef": "Wikidata Q190779 P1083",
+      "famePercentile": 0.6697
     },
     {
       "id": "Q175339",
@@ -325,7 +358,8 @@
       "sub": "UK",
       "value": 42640,
       "display": "42,640 seats",
-      "sourceRef": "Wikidata Q175339 P1083"
+      "sourceRef": "Wikidata Q175339 P1083",
+      "famePercentile": 0.8624
     },
     {
       "id": "Q188706",
@@ -333,7 +367,8 @@
       "sub": "Poland",
       "value": 42771,
       "display": "42,771 seats",
-      "sourceRef": "Wikidata Q188706 P1083"
+      "sourceRef": "Wikidata Q188706 P1083",
+      "famePercentile": 0.078
     },
     {
       "id": "Q188699",
@@ -341,7 +376,8 @@
       "sub": "Poland",
       "value": 42873,
       "display": "42,873 seats",
-      "sourceRef": "Wikidata Q188699 P1083"
+      "sourceRef": "Wikidata Q188699 P1083",
+      "famePercentile": 0.2477
     },
     {
       "id": "Q641527",
@@ -349,7 +385,8 @@
       "sub": "Brazil",
       "value": 42924,
       "display": "42,924 seats",
-      "sourceRef": "Wikidata Q641527 P1083"
+      "sourceRef": "Wikidata Q641527 P1083",
+      "famePercentile": 0.3119
     },
     {
       "id": "Q187087",
@@ -357,7 +394,8 @@
       "sub": "South Africa",
       "value": 43500,
       "display": "43,500 seats",
-      "sourceRef": "Wikidata Q187087 P1083"
+      "sourceRef": "Wikidata Q187087 P1083",
+      "famePercentile": 0.3119
     },
     {
       "id": "Q275429",
@@ -365,7 +403,8 @@
       "sub": "Spain",
       "value": 43751,
       "display": "43,751 seats",
-      "sourceRef": "Wikidata Q275429 P1083"
+      "sourceRef": "Wikidata Q275429 P1083",
+      "famePercentile": 0.4495
     },
     {
       "id": "Q401643",
@@ -373,7 +412,8 @@
       "sub": "Qatar",
       "value": 44740,
       "display": "44,740 seats",
-      "sourceRef": "Wikidata Q401643 P1083"
+      "sourceRef": "Wikidata Q401643 P1083",
+      "famePercentile": 0.3119
     },
     {
       "id": "Q4439075",
@@ -381,7 +421,8 @@
       "sub": "Russia",
       "value": 44899,
       "display": "44,899 seats",
-      "sourceRef": "Wikidata Q4439075 P1083"
+      "sourceRef": "Wikidata Q4439075 P1083",
+      "famePercentile": 0.3945
     },
     {
       "id": "Q4439099",
@@ -389,7 +430,8 @@
       "sub": "Russia",
       "value": 44918,
       "display": "44,918 seats",
-      "sourceRef": "Wikidata Q4439099 P1083"
+      "sourceRef": "Wikidata Q4439099 P1083",
+      "famePercentile": 0.6697
     },
     {
       "id": "Q1343986",
@@ -397,7 +439,8 @@
       "sub": "Brazil",
       "value": 45000,
       "display": "45,000 seats",
-      "sourceRef": "Wikidata Q1343986 P1083"
+      "sourceRef": "Wikidata Q1343986 P1083",
+      "famePercentile": 0.0138
     },
     {
       "id": "Q4439101",
@@ -405,7 +448,8 @@
       "sub": "Russia",
       "value": 45000,
       "display": "45,000 seats",
-      "sourceRef": "Wikidata Q4439101 P1083"
+      "sourceRef": "Wikidata Q4439101 P1083",
+      "famePercentile": 0.7385
     },
     {
       "id": "Q1134439",
@@ -413,7 +457,8 @@
       "sub": "Qatar",
       "value": 45000,
       "display": "45,000 seats",
-      "sourceRef": "Wikidata Q1134439 P1083"
+      "sourceRef": "Wikidata Q1134439 P1083",
+      "famePercentile": 0.3945
     },
     {
       "id": "Q4533552",
@@ -421,7 +466,8 @@
       "sub": "Russia",
       "value": 45015,
       "display": "45,015 seats",
-      "sourceRef": "Wikidata Q4533552 P1083"
+      "sourceRef": "Wikidata Q4533552 P1083",
+      "famePercentile": 0.7156
     },
     {
       "id": "Q4439098",
@@ -429,7 +475,8 @@
       "sub": "Russia",
       "value": 45015,
       "display": "45,015 seats",
-      "sourceRef": "Wikidata Q4439098 P1083"
+      "sourceRef": "Wikidata Q4439098 P1083",
+      "famePercentile": 0.6697
     },
     {
       "id": "Q33993",
@@ -437,7 +484,8 @@
       "sub": "Russia",
       "value": 45105,
       "display": "45,105 seats",
-      "sourceRef": "Wikidata Q33993 P1083"
+      "sourceRef": "Wikidata Q33993 P1083",
+      "famePercentile": 0.8028
     },
     {
       "id": "Q181439",
@@ -445,7 +493,8 @@
       "sub": "South Africa",
       "value": 45158,
       "display": "45,158 seats",
-      "sourceRef": "Wikidata Q181439 P1083"
+      "sourceRef": "Wikidata Q181439 P1083",
+      "famePercentile": 0.4817
     },
     {
       "id": "Q1190634",
@@ -453,7 +502,8 @@
       "sub": "Russia",
       "value": 45360,
       "display": "45,360 seats",
-      "sourceRef": "Wikidata Q1190634 P1083"
+      "sourceRef": "Wikidata Q1190634 P1083",
+      "famePercentile": 0.844
     },
     {
       "id": "Q1362211",
@@ -461,7 +511,8 @@
       "sub": "Brazil",
       "value": 45440,
       "display": "45,440 seats",
-      "sourceRef": "Wikidata Q1362211 P1083"
+      "sourceRef": "Wikidata Q1362211 P1083",
+      "famePercentile": 0.0138
     },
     {
       "id": "Q4366184",
@@ -469,7 +520,8 @@
       "sub": "Russia",
       "value": 45568,
       "display": "45,568 seats",
-      "sourceRef": "Wikidata Q4366184 P1083"
+      "sourceRef": "Wikidata Q4366184 P1083",
+      "famePercentile": 0.5826
     },
     {
       "id": "Q151893",
@@ -477,7 +529,8 @@
       "sub": "Germany",
       "value": 46195,
       "display": "46,195 seats",
-      "sourceRef": "Wikidata Q151893 P1083"
+      "sourceRef": "Wikidata Q151893 P1083",
+      "famePercentile": 0.5826
     },
     {
       "id": "Q1362236",
@@ -485,7 +538,8 @@
       "sub": "Brazil",
       "value": 47252,
       "display": "47,252 seats",
-      "sourceRef": "Wikidata Q1362236 P1083"
+      "sourceRef": "Wikidata Q1362236 P1083",
+      "famePercentile": 0.6697
     },
     {
       "id": "Q6499360",
@@ -493,7 +547,8 @@
       "sub": "Brazil",
       "value": 47915,
       "display": "47,915 seats",
-      "sourceRef": "Wikidata Q6499360 P1083"
+      "sourceRef": "Wikidata Q6499360 P1083",
+      "famePercentile": 0.1789
     },
     {
       "id": "Q1050224",
@@ -501,7 +556,8 @@
       "sub": "Brazil",
       "value": 49055,
       "display": "49,055 seats",
-      "sourceRef": "Wikidata Q1050224 P1083"
+      "sourceRef": "Wikidata Q1050224 P1083",
+      "famePercentile": 0.3119
     },
     {
       "id": "Q202762",
@@ -509,7 +565,8 @@
       "sub": "Spain",
       "value": 49430,
       "display": "49,430 seats",
-      "sourceRef": "Wikidata Q202762 P1083"
+      "sourceRef": "Wikidata Q202762 P1083",
+      "famePercentile": 0.3945
     },
     {
       "id": "Q185741",
@@ -517,7 +574,8 @@
       "sub": "Austria",
       "value": 50000,
       "display": "50,000 seats",
-      "sourceRef": "Wikidata Q185741 P1083"
+      "sourceRef": "Wikidata Q185741 P1083",
+      "famePercentile": 0.5138
     },
     {
       "id": "Q772988",
@@ -525,7 +583,8 @@
       "sub": "Qatar",
       "value": 50500,
       "display": "50,500 seats",
-      "sourceRef": "Wikidata Q772988 P1083"
+      "sourceRef": "Wikidata Q772988 P1083",
+      "famePercentile": 0.5826
     },
     {
       "id": "Q222865",
@@ -533,7 +592,8 @@
       "sub": "Turkey",
       "value": 50530,
       "display": "50,530 seats",
-      "sourceRef": "Wikidata Q222865 P1083"
+      "sourceRef": "Wikidata Q222865 P1083",
+      "famePercentile": 0.1789
     },
     {
       "id": "Q157273",
@@ -541,7 +601,8 @@
       "sub": "Germany",
       "value": 51500,
       "display": "51,500 seats",
-      "sourceRef": "Wikidata Q157273 P1083"
+      "sourceRef": "Wikidata Q157273 P1083",
+      "famePercentile": 0.6697
     },
     {
       "id": "Q330298",
@@ -549,7 +610,8 @@
       "sub": "Netherlands",
       "value": 51577,
       "display": "51,577 seats",
-      "sourceRef": "Wikidata Q330298 P1083"
+      "sourceRef": "Wikidata Q330298 P1083",
+      "famePercentile": 0.1789
     },
     {
       "id": "Q244402",
@@ -557,7 +619,8 @@
       "sub": "Ireland",
       "value": 51700,
       "display": "51,700 seats",
-      "sourceRef": "Wikidata Q244402 P1083"
+      "sourceRef": "Wikidata Q244402 P1083",
+      "famePercentile": 0.1789
     },
     {
       "id": "Q181398",
@@ -565,7 +628,8 @@
       "sub": "South Africa",
       "value": 51762,
       "display": "51,762 seats",
-      "sourceRef": "Wikidata Q181398 P1083"
+      "sourceRef": "Wikidata Q181398 P1083",
+      "famePercentile": 0.4495
     },
     {
       "id": "Q193651",
@@ -573,7 +637,8 @@
       "sub": "UK",
       "value": 51866,
       "display": "51,866 seats",
-      "sourceRef": "Wikidata Q193651 P1083"
+      "sourceRef": "Wikidata Q193651 P1083",
+      "famePercentile": 0.7706
     },
     {
       "id": "Q191774",
@@ -581,7 +646,8 @@
       "sub": "UK",
       "value": 52305,
       "display": "52,305 seats",
-      "sourceRef": "Wikidata Q191774 P1083"
+      "sourceRef": "Wikidata Q191774 P1083",
+      "famePercentile": 0.8211
     },
     {
       "id": "Q81492",
@@ -589,7 +655,8 @@
       "sub": "Turkey",
       "value": 53387,
       "display": "53,387 seats",
-      "sourceRef": "Wikidata Q81492 P1083"
+      "sourceRef": "Wikidata Q81492 P1083",
+      "famePercentile": 0.8991
     },
     {
       "id": "Q612227",
@@ -597,7 +664,8 @@
       "sub": "Canada",
       "value": 54500,
       "display": "54,500 seats",
-      "sourceRef": "Wikidata Q612227 P1083"
+      "sourceRef": "Wikidata Q612227 P1083",
+      "famePercentile": 0.5826
     },
     {
       "id": "Q207109",
@@ -605,7 +673,8 @@
       "sub": "Netherlands",
       "value": 54990,
       "display": "54,990 seats",
-      "sourceRef": "Wikidata Q207109 P1083"
+      "sourceRef": "Wikidata Q207109 P1083",
+      "famePercentile": 0.6697
     },
     {
       "id": "Q478000",
@@ -613,7 +682,8 @@
       "sub": "Serbia",
       "value": 55538,
       "display": "55,538 seats",
-      "sourceRef": "Wikidata Q478000 P1083"
+      "sourceRef": "Wikidata Q478000 P1083",
+      "famePercentile": 0.1789
     },
     {
       "id": "Q958185",
@@ -621,7 +691,8 @@
       "sub": "Brazil",
       "value": 57876,
       "display": "57,876 seats",
-      "sourceRef": "Wikidata Q958185 P1083"
+      "sourceRef": "Wikidata Q958185 P1083",
+      "famePercentile": 0.4817
     },
     {
       "id": "Q179693",
@@ -629,7 +700,8 @@
       "sub": "Poland",
       "value": 58274,
       "display": "58,274 seats",
-      "sourceRef": "Wikidata Q179693 P1083"
+      "sourceRef": "Wikidata Q179693 P1083",
+      "famePercentile": 0.5826
     },
     {
       "id": "Q173559",
@@ -637,7 +709,8 @@
       "sub": "South Africa",
       "value": 58309,
       "display": "58,309 seats",
-      "sourceRef": "Wikidata Q173559 P1083"
+      "sourceRef": "Wikidata Q173559 P1083",
+      "famePercentile": 0.6697
     },
     {
       "id": "Q8507",
@@ -645,7 +718,8 @@
       "sub": "France",
       "value": 59286,
       "display": "59,286 seats",
-      "sourceRef": "Wikidata Q8507 P1083"
+      "sourceRef": "Wikidata Q8507 P1083",
+      "famePercentile": 0.3945
     },
     {
       "id": "Q723603",
@@ -653,7 +727,8 @@
       "sub": "Croatia",
       "value": 60000,
       "display": "60,000 seats",
-      "sourceRef": "Wikidata Q723603 P1083"
+      "sourceRef": "Wikidata Q723603 P1083",
+      "famePercentile": 0.1789
     },
     {
       "id": "Q152349",
@@ -661,7 +736,8 @@
       "sub": "Germany",
       "value": 60058,
       "display": "60,058 seats",
-      "sourceRef": "Wikidata Q152349 P1083"
+      "sourceRef": "Wikidata Q152349 P1083",
+      "famePercentile": 0.6697
     },
     {
       "id": "Q498245",
@@ -669,7 +745,8 @@
       "sub": "Uruguay",
       "value": 60235,
       "display": "60,235 seats",
-      "sourceRef": "Wikidata Q498245 P1083"
+      "sourceRef": "Wikidata Q498245 P1083",
+      "famePercentile": 0.1789
     },
     {
       "id": "Q163995",
@@ -677,7 +754,8 @@
       "sub": "UK",
       "value": 60338,
       "display": "60,338 seats",
-      "sourceRef": "Wikidata Q163995 P1083"
+      "sourceRef": "Wikidata Q163995 P1083",
+      "famePercentile": 0.922
     },
     {
       "id": "Q216037",
@@ -685,7 +763,8 @@
       "sub": "UK",
       "value": 60355,
       "display": "60,355 seats",
-      "sourceRef": "Wikidata Q216037 P1083"
+      "sourceRef": "Wikidata Q216037 P1083",
+      "famePercentile": 0.3119
     },
     {
       "id": "Q45671",
@@ -693,7 +772,8 @@
       "sub": "UK",
       "value": 61276,
       "display": "61,276 seats",
-      "sourceRef": "Wikidata Q45671 P1083"
+      "sourceRef": "Wikidata Q45671 P1083",
+      "famePercentile": 0.9404
     },
     {
       "id": "Q150961",
@@ -701,7 +781,8 @@
       "sub": "Germany",
       "value": 62271,
       "display": "62,271 seats",
-      "sourceRef": "Wikidata Q150961 P1083"
+      "sourceRef": "Wikidata Q150961 P1083",
+      "famePercentile": 0.789
     },
     {
       "id": "Q172190",
@@ -709,7 +790,8 @@
       "sub": "UK",
       "value": 62500,
       "display": "62,500 seats",
-      "sourceRef": "Wikidata Q172190 P1083"
+      "sourceRef": "Wikidata Q172190 P1083",
+      "famePercentile": 0.8899
     },
     {
       "id": "Q182081",
@@ -717,7 +799,8 @@
       "sub": "South Africa",
       "value": 62567,
       "display": "62,567 seats",
-      "sourceRef": "Wikidata Q182081 P1083"
+      "sourceRef": "Wikidata Q182081 P1083",
+      "famePercentile": 0.5138
     },
     {
       "id": "Q175289",
@@ -725,7 +808,8 @@
       "sub": "South Africa",
       "value": 62760,
       "display": "62,760 seats",
-      "sourceRef": "Wikidata Q175289 P1083"
+      "sourceRef": "Wikidata Q175289 P1083",
+      "famePercentile": 0.5826
     },
     {
       "id": "Q55074091",
@@ -733,7 +817,8 @@
       "sub": "UK",
       "value": 62850,
       "display": "62,850 seats",
-      "sourceRef": "Wikidata Q55074091 P1083"
+      "sourceRef": "Wikidata Q55074091 P1083",
+      "famePercentile": 0.2477
     },
     {
       "id": "Q131610",
@@ -741,7 +826,8 @@
       "sub": "Germany",
       "value": 63118,
       "display": "63,118 seats",
-      "sourceRef": "Wikidata Q131610 P1083"
+      "sourceRef": "Wikidata Q131610 P1083",
+      "famePercentile": 0.7385
     },
     {
       "id": "Q864339",
@@ -749,7 +835,8 @@
       "sub": "USA",
       "value": 64767,
       "display": "64,767 seats",
-      "sourceRef": "Wikidata Q864339 P1083"
+      "sourceRef": "Wikidata Q864339 P1083",
+      "famePercentile": 0.1789
     },
     {
       "id": "Q10285",
@@ -757,7 +844,8 @@
       "sub": "Italy",
       "value": 65000,
       "display": "65,000 seats",
-      "sourceRef": "Wikidata Q10285 P1083"
+      "sourceRef": "Wikidata Q10285 P1083",
+      "famePercentile": 1.0
     },
     {
       "id": "Q910370",
@@ -765,7 +853,8 @@
       "sub": "Brazil",
       "value": 66658,
       "display": "66,658 seats",
-      "sourceRef": "Wikidata Q910370 P1083"
+      "sourceRef": "Wikidata Q910370 P1083",
+      "famePercentile": 0.7706
     },
     {
       "id": "Q612736",
@@ -773,7 +862,8 @@
       "sub": "USA",
       "value": 67000,
       "display": "67,000 seats",
-      "sourceRef": "Wikidata Q612736 P1083"
+      "sourceRef": "Wikidata Q612736 P1083",
+      "famePercentile": 0.1789
     },
     {
       "id": "Q202150",
@@ -781,7 +871,8 @@
       "sub": "France",
       "value": 67394,
       "display": "67,394 seats",
-      "sourceRef": "Wikidata Q202150 P1083"
+      "sourceRef": "Wikidata Q202150 P1083",
+      "famePercentile": 0.7385
     },
     {
       "id": "Q7875112",
@@ -789,7 +880,8 @@
       "sub": "Portugal",
       "value": 68100,
       "display": "68,100 seats",
-      "sourceRef": "Wikidata Q7875112 P1083"
+      "sourceRef": "Wikidata Q7875112 P1083",
+      "famePercentile": 0.3945
     },
     {
       "id": "Q1052370",
@@ -797,7 +889,8 @@
       "sub": "USA",
       "value": 68532,
       "display": "68,532 seats",
-      "sourceRef": "Wikidata Q1052370 P1083"
+      "sourceRef": "Wikidata Q1052370 P1083",
+      "famePercentile": 0.078
     },
     {
       "id": "Q373355",
@@ -805,7 +898,8 @@
       "sub": "USA",
       "value": 68756,
       "display": "68,756 seats",
-      "sourceRef": "Wikidata Q373355 P1083"
+      "sourceRef": "Wikidata Q373355 P1083",
+      "famePercentile": 0.3119
     },
     {
       "id": "Q1050220",
@@ -813,7 +907,8 @@
       "sub": "Qatar",
       "value": 68895,
       "display": "68,895 seats",
-      "sourceRef": "Wikidata Q1050220 P1083"
+      "sourceRef": "Wikidata Q1050220 P1083",
+      "famePercentile": 0.3119
     },
     {
       "id": "Q336088",
@@ -821,7 +916,8 @@
       "sub": "Brazil",
       "value": 69910,
       "display": "69,910 seats",
-      "sourceRef": "Wikidata Q336088 P1083"
+      "sourceRef": "Wikidata Q336088 P1083",
+      "famePercentile": 0.5826
     },
     {
       "id": "Q19520501",
@@ -829,7 +925,8 @@
       "sub": "USA",
       "value": 70240,
       "display": "70,240 seats",
-      "sourceRef": "Wikidata Q19520501 P1083"
+      "sourceRef": "Wikidata Q19520501 P1083",
+      "famePercentile": 0.5138
     },
     {
       "id": "Q7007552",
@@ -837,7 +934,8 @@
       "sub": "USA",
       "value": 71000,
       "display": "71,000 seats",
-      "sourceRef": "Wikidata Q7007552 P1083"
+      "sourceRef": "Wikidata Q7007552 P1083",
+      "famePercentile": 0.078
     },
     {
       "id": "Q1058864",
@@ -845,7 +943,8 @@
       "sub": "USA",
       "value": 71054,
       "display": "71,054 seats",
-      "sourceRef": "Wikidata Q1058864 P1083"
+      "sourceRef": "Wikidata Q1058864 P1083",
+      "famePercentile": 0.078
     },
     {
       "id": "Q204496",
@@ -853,7 +952,8 @@
       "sub": "UK",
       "value": 73931,
       "display": "73,931 seats",
-      "sourceRef": "Wikidata Q204496 P1083"
+      "sourceRef": "Wikidata Q204496 P1083",
+      "famePercentile": 0.5138
     },
     {
       "id": "Q127429",
@@ -861,7 +961,8 @@
       "sub": "Germany",
       "value": 75024,
       "display": "75,024 seats",
-      "sourceRef": "Wikidata Q127429 P1083"
+      "sourceRef": "Wikidata Q127429 P1083",
+      "famePercentile": 0.9541
     },
     {
       "id": "Q83457",
@@ -869,7 +970,8 @@
       "sub": "UK",
       "value": 75731,
       "display": "75,731 seats",
-      "sourceRef": "Wikidata Q83457 P1083"
+      "sourceRef": "Wikidata Q83457 P1083",
+      "famePercentile": 0.9725
     },
     {
       "id": "Q544553",
@@ -877,7 +979,8 @@
       "sub": "USA",
       "value": 76416,
       "display": "76,416 seats",
-      "sourceRef": "Wikidata Q544553 P1083"
+      "sourceRef": "Wikidata Q544553 P1083",
+      "famePercentile": 0.1789
     },
     {
       "id": "Q202163",
@@ -885,7 +988,8 @@
       "sub": "Russia",
       "value": 78360,
       "display": "78,360 seats",
-      "sourceRef": "Wikidata Q202163 P1083"
+      "sourceRef": "Wikidata Q202163 P1083",
+      "famePercentile": 0.8807
     },
     {
       "id": "Q155174",
@@ -893,7 +997,8 @@
       "sub": "Brazil",
       "value": 78838,
       "display": "78,838 seats",
-      "sourceRef": "Wikidata Q155174 P1083"
+      "sourceRef": "Wikidata Q155174 P1083",
+      "famePercentile": 0.9862
     },
     {
       "id": "Q133525",
@@ -901,7 +1006,8 @@
       "sub": "China",
       "value": 80000,
       "display": "80,000 seats",
-      "sourceRef": "Wikidata Q133525 P1083"
+      "sourceRef": "Wikidata Q133525 P1083",
+      "famePercentile": 0.8716
     },
     {
       "id": "Q13205",
@@ -909,7 +1015,8 @@
       "sub": "France",
       "value": 81338,
       "display": "81,338 seats",
-      "sourceRef": "Wikidata Q13205 P1083"
+      "sourceRef": "Wikidata Q13205 P1083",
+      "famePercentile": 0.9083
     },
     {
       "id": "Q150928",
@@ -917,7 +1024,8 @@
       "sub": "Germany",
       "value": 81359,
       "display": "81,359 seats",
-      "sourceRef": "Wikidata Q150928 P1083"
+      "sourceRef": "Wikidata Q150928 P1083",
+      "famePercentile": 0.844
     },
     {
       "id": "Q10862290",
@@ -925,7 +1033,8 @@
       "sub": "USA",
       "value": 82500,
       "display": "82,500 seats",
-      "sourceRef": "Wikidata Q10862290 P1083"
+      "sourceRef": "Wikidata Q10862290 P1083",
+      "famePercentile": 0.5138
     },
     {
       "id": "Q164027",
@@ -933,7 +1042,8 @@
       "sub": "Spain",
       "value": 83186,
       "display": "83,186 seats",
-      "sourceRef": "Wikidata Q164027 P1083"
+      "sourceRef": "Wikidata Q164027 P1083",
+      "famePercentile": 0.9633
     },
     {
       "id": "Q1186333",
@@ -941,7 +1051,8 @@
       "sub": "Qatar",
       "value": 88966,
       "display": "88,966 seats",
-      "sourceRef": "Wikidata Q1186333 P1083"
+      "sourceRef": "Wikidata Q1186333 P1083",
+      "famePercentile": 0.7706
     },
     {
       "id": "Q1048774",
@@ -949,7 +1060,8 @@
       "sub": "Qatar",
       "value": 90000,
       "display": "90,000 seats",
-      "sourceRef": "Wikidata Q1048774 P1083"
+      "sourceRef": "Wikidata Q1048774 P1083",
+      "famePercentile": 0.3119
     },
     {
       "id": "Q128468",
@@ -957,7 +1069,8 @@
       "sub": "UK",
       "value": 90000,
       "display": "90,000 seats",
-      "sourceRef": "Wikidata Q128468 P1083"
+      "sourceRef": "Wikidata Q128468 P1083",
+      "famePercentile": 0.9404
     },
     {
       "id": "Q163521",
@@ -965,7 +1078,8 @@
       "sub": "South Africa",
       "value": 94736,
       "display": "94,736 seats",
-      "sourceRef": "Wikidata Q163521 P1083"
+      "sourceRef": "Wikidata Q163521 P1083",
+      "famePercentile": 0.844
     },
     {
       "id": "Q330136",
@@ -973,7 +1087,8 @@
       "sub": "Australia",
       "value": 100024,
       "display": "100,024 seats",
-      "sourceRef": "Wikidata Q330136 P1083"
+      "sourceRef": "Wikidata Q330136 P1083",
+      "famePercentile": 0.3119
     },
     {
       "id": "Q159848",
@@ -981,7 +1096,8 @@
       "sub": "Spain",
       "value": 105000,
       "display": "105,000 seats",
-      "sourceRef": "Wikidata Q159848 P1083"
+      "sourceRef": "Wikidata Q159848 P1083",
+      "famePercentile": 0.9862
     },
     {
       "id": "Q320454",
@@ -989,7 +1105,8 @@
       "sub": "Mexico",
       "value": 115000,
       "display": "115,000 seats",
-      "sourceRef": "Wikidata Q320454 P1083"
+      "sourceRef": "Wikidata Q320454 P1083",
+      "famePercentile": 0.8028
     }
   ]
 }

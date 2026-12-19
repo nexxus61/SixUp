@@ -28,6 +28,13 @@
       "retrievedAt": "2026-12-16T08:18:12Z",
       "sha256": "ea60cbc37fbd58f4b51cd0e38faa4b683a558cac252482e11217b023fe084616",
       "bytes": 131753
+    },
+    {
+      "name": "Wikidata API wbgetentities: sitelinks for famePercentile (paintings-year, 105 items, 3 requests)",
+      "url": "https://www.wikidata.org/w/api.php",
+      "retrievedAt": "2026-12-19T20:51:42Z",
+      "sha256": "50fd634922ff6b6a07fa54b0b1752ef141e2cbd040dbaa8e546546ad50239b34",
+      "bytes": 391277
     }
   ],
   "generatedAt": "2026-12-16T08:17:50Z",
@@ -40,7 +47,8 @@
       "sub": "Jan van Eyck & Hubert van Eyck",
       "value": 1432,
       "display": "1432",
-      "sourceRef": "Wikidata Q734834 P571"
+      "sourceRef": "Wikidata Q734834 P571",
+      "famePercentile": 0.7356
     },
     {
       "id": "Q220859",
@@ -48,7 +56,8 @@
       "sub": "Jan van Eyck",
       "value": 1434,
       "display": "1434",
-      "sourceRef": "Wikidata Q220859 P571"
+      "sourceRef": "Wikidata Q220859 P571",
+      "famePercentile": 0.8125
     },
     {
       "id": "Q568847",
@@ -56,7 +65,8 @@
       "sub": "Rogier van der Weyden",
       "value": 1435,
       "display": "1435",
-      "sourceRef": "Wikidata Q568847 P571"
+      "sourceRef": "Wikidata Q568847 P571",
+      "famePercentile": 0.0817
     },
     {
       "id": "Q1059211",
@@ -64,7 +74,8 @@
       "sub": "Leonardo da Vinci",
       "value": 1472,
       "display": "1472",
-      "sourceRef": "Wikidata Q1059211 P571"
+      "sourceRef": "Wikidata Q1059211 P571",
+      "famePercentile": 0.3365
     },
     {
       "id": "Q698015",
@@ -72,7 +83,8 @@
       "sub": "Leonardo da Vinci",
       "value": 1475,
       "display": "1475",
-      "sourceRef": "Wikidata Q698015 P571"
+      "sourceRef": "Wikidata Q698015 P571",
+      "famePercentile": 0.4279
     },
     {
       "id": "Q546297",
@@ -80,7 +92,8 @@
       "sub": "Andrea Mantegna",
       "value": 1483,
       "display": "1483",
-      "sourceRef": "Wikidata Q546297 P571"
+      "sourceRef": "Wikidata Q546297 P571",
+      "famePercentile": 0.4856
     },
     {
       "id": "Q2338404",
@@ -88,7 +101,8 @@
       "sub": "Leonardo da Vinci",
       "value": 1485,
       "display": "1485",
-      "sourceRef": "Wikidata Q2338404 P571"
+      "sourceRef": "Wikidata Q2338404 P571",
+      "famePercentile": 0.1538
     },
     {
       "id": "Q2293953",
@@ -96,7 +110,8 @@
       "sub": "Sandro Botticelli",
       "value": 1485,
       "display": "1485",
-      "sourceRef": "Wikidata Q2293953 P571"
+      "sourceRef": "Wikidata Q2293953 P571",
+      "famePercentile": 0.0817
     },
     {
       "id": "Q474338",
@@ -104,7 +119,8 @@
       "sub": "Leonardo da Vinci",
       "value": 1490,
       "display": "1490",
-      "sourceRef": "Wikidata Q474338 P571"
+      "sourceRef": "Wikidata Q474338 P571",
+      "famePercentile": 0.9038
     },
     {
       "id": "Q1327676",
@@ -112,7 +128,8 @@
       "sub": "Leonardo da Vinci",
       "value": 1490,
       "display": "1490",
-      "sourceRef": "Wikidata Q1327676 P571"
+      "sourceRef": "Wikidata Q1327676 P571",
+      "famePercentile": 0.3365
     },
     {
       "id": "Q656434",
@@ -120,7 +137,8 @@
       "sub": "Leonardo da Vinci",
       "value": 1495,
       "display": "1495",
-      "sourceRef": "Wikidata Q656434 P571"
+      "sourceRef": "Wikidata Q656434 P571",
+      "famePercentile": 0.5962
     },
     {
       "id": "Q2546309",
@@ -128,7 +146,8 @@
       "sub": "Albrecht Dürer",
       "value": 1500,
       "display": "1500",
-      "sourceRef": "Wikidata Q2546309 P571"
+      "sourceRef": "Wikidata Q2546309 P571",
+      "famePercentile": 0.2356
     },
     {
       "id": "Q2030685",
@@ -136,7 +155,8 @@
       "sub": "Raphael",
       "value": 1504,
       "display": "1504",
-      "sourceRef": "Wikidata Q2030685 P571"
+      "sourceRef": "Wikidata Q2030685 P571",
+      "famePercentile": 0.2356
     },
     {
       "id": "Q1212937",
@@ -144,7 +164,8 @@
       "sub": "Hans Holbein the Younger",
       "value": 1533,
       "display": "1533",
-      "sourceRef": "Wikidata Q1212937 P571"
+      "sourceRef": "Wikidata Q1212937 P571",
+      "famePercentile": 0.5577
     },
     {
       "id": "Q727875",
@@ -152,7 +173,8 @@
       "sub": "Titian",
       "value": 1538,
       "display": "1538",
-      "sourceRef": "Wikidata Q727875 P571"
+      "sourceRef": "Wikidata Q727875 P571",
+      "famePercentile": 0.7692
     },
     {
       "id": "Q644856",
@@ -160,7 +182,8 @@
       "sub": "Pieter Bruegel the Elder",
       "value": 1562,
       "display": "1562",
-      "sourceRef": "Wikidata Q644856 P571"
+      "sourceRef": "Wikidata Q644856 P571",
+      "famePercentile": 0.4279
     },
     {
       "id": "Q500985",
@@ -168,7 +191,8 @@
       "sub": "Pieter Bruegel the Elder",
       "value": 1565,
       "display": "1565",
-      "sourceRef": "Wikidata Q500985 P571"
+      "sourceRef": "Wikidata Q500985 P571",
+      "famePercentile": 0.7356
     },
     {
       "id": "Q1192570",
@@ -176,7 +200,8 @@
       "sub": "Pieter Bruegel the Elder",
       "value": 1568,
       "display": "1568",
-      "sourceRef": "Wikidata Q1192570 P571"
+      "sourceRef": "Wikidata Q1192570 P571",
+      "famePercentile": 0.3365
     },
     {
       "id": "Q1122842",
@@ -184,7 +209,8 @@
       "sub": "Pieter Bruegel the Elder",
       "value": 1568,
       "display": "1568",
-      "sourceRef": "Wikidata Q1122842 P571"
+      "sourceRef": "Wikidata Q1122842 P571",
+      "famePercentile": 0.1538
     },
     {
       "id": "Q603751",
@@ -192,7 +218,8 @@
       "sub": "Pieter Bruegel the Elder",
       "value": 1568,
       "display": "1568",
-      "sourceRef": "Wikidata Q603751 P571"
+      "sourceRef": "Wikidata Q603751 P571",
+      "famePercentile": 0.3365
     },
     {
       "id": "Q94802",
@@ -200,7 +227,8 @@
       "sub": "El Greco",
       "value": 1586,
       "display": "1586",
-      "sourceRef": "Wikidata Q94802 P571"
+      "sourceRef": "Wikidata Q94802 P571",
+      "famePercentile": 0.2356
     },
     {
       "id": "Q2293936",
@@ -208,7 +236,8 @@
       "sub": "Caravaggio",
       "value": 1595,
       "display": "1595",
-      "sourceRef": "Wikidata Q2293936 P571"
+      "sourceRef": "Wikidata Q2293936 P571",
+      "famePercentile": 0.1538
     },
     {
       "id": "Q883994",
@@ -216,7 +245,8 @@
       "sub": "El Greco",
       "value": 1596,
       "display": "1596",
-      "sourceRef": "Wikidata Q883994 P571"
+      "sourceRef": "Wikidata Q883994 P571",
+      "famePercentile": 0.1538
     },
     {
       "id": "Q2011510",
@@ -224,7 +254,8 @@
       "sub": "Caravaggio",
       "value": 1598,
       "display": "1598",
-      "sourceRef": "Wikidata Q2011510 P571"
+      "sourceRef": "Wikidata Q2011510 P571",
+      "famePercentile": 0.0192
     },
     {
       "id": "Q2470123",
@@ -232,7 +263,8 @@
       "sub": "Caravaggio",
       "value": 1598,
       "display": "1598",
-      "sourceRef": "Wikidata Q2470123 P571"
+      "sourceRef": "Wikidata Q2470123 P571",
+      "famePercentile": 0.2356
     },
     {
       "id": "Q969377",
@@ -240,7 +272,8 @@
       "sub": "Caravaggio",
       "value": 1600,
       "display": "1600",
-      "sourceRef": "Wikidata Q969377 P571"
+      "sourceRef": "Wikidata Q969377 P571",
+      "famePercentile": 0.524
     },
     {
       "id": "Q318947",
@@ -248,7 +281,8 @@
       "sub": "Caravaggio",
       "value": 1601,
       "display": "1601",
-      "sourceRef": "Wikidata Q318947 P571"
+      "sourceRef": "Wikidata Q318947 P571",
+      "famePercentile": 0.2356
     },
     {
       "id": "Q2727560",
@@ -256,7 +290,8 @@
       "sub": "Caravaggio",
       "value": 1608,
       "display": "1608",
-      "sourceRef": "Wikidata Q2727560 P571"
+      "sourceRef": "Wikidata Q2727560 P571",
+      "famePercentile": 0.3365
     },
     {
       "id": "Q661378",
@@ -264,7 +299,8 @@
       "sub": "Rembrandt",
       "value": 1632,
       "display": "1632",
-      "sourceRef": "Wikidata Q661378 P571"
+      "sourceRef": "Wikidata Q661378 P571",
+      "famePercentile": 0.8654
     },
     {
       "id": "Q2246489",
@@ -272,7 +308,8 @@
       "sub": "Rembrandt",
       "value": 1633,
       "display": "1633",
-      "sourceRef": "Wikidata Q2246489 P571"
+      "sourceRef": "Wikidata Q2246489 P571",
+      "famePercentile": 0.4856
     },
     {
       "id": "Q1133420",
@@ -280,7 +317,8 @@
       "sub": "Diego Velázquez",
       "value": 1634,
       "display": "1634",
-      "sourceRef": "Wikidata Q1133420 P571"
+      "sourceRef": "Wikidata Q1133420 P571",
+      "famePercentile": 0.6923
     },
     {
       "id": "Q1167932",
@@ -288,7 +326,8 @@
       "sub": "Rembrandt",
       "value": 1636,
       "display": "1636",
-      "sourceRef": "Wikidata Q1167932 P571"
+      "sourceRef": "Wikidata Q1167932 P571",
+      "famePercentile": 0.0192
     },
     {
       "id": "Q219831",
@@ -296,7 +335,8 @@
       "sub": "Rembrandt",
       "value": 1642,
       "display": "1642",
-      "sourceRef": "Wikidata Q219831 P571"
+      "sourceRef": "Wikidata Q219831 P571",
+      "famePercentile": 0.9615
     },
     {
       "id": "Q275349",
@@ -304,7 +344,8 @@
       "sub": "Diego Velázquez",
       "value": 1644,
       "display": "1644",
-      "sourceRef": "Wikidata Q275349 P571"
+      "sourceRef": "Wikidata Q275349 P571",
+      "famePercentile": 0.4279
     },
     {
       "id": "Q208758",
@@ -312,7 +353,8 @@
       "sub": "Diego Velázquez",
       "value": 1656,
       "display": "1656",
-      "sourceRef": "Wikidata Q208758 P571"
+      "sourceRef": "Wikidata Q208758 P571",
+      "famePercentile": 0.9519
     },
     {
       "id": "Q586035",
@@ -320,7 +362,8 @@
       "sub": "Johannes Vermeer",
       "value": 1658,
       "display": "1658",
-      "sourceRef": "Wikidata Q586035 P571"
+      "sourceRef": "Wikidata Q586035 P571",
+      "famePercentile": 0.4279
     },
     {
       "id": "Q167605",
@@ -328,7 +371,8 @@
       "sub": "Johannes Vermeer",
       "value": 1660,
       "display": "1660",
-      "sourceRef": "Wikidata Q167605 P571"
+      "sourceRef": "Wikidata Q167605 P571",
+      "famePercentile": 0.8413
     },
     {
       "id": "Q544315",
@@ -336,7 +380,8 @@
       "sub": "Johannes Vermeer",
       "value": 1664,
       "display": "1664",
-      "sourceRef": "Wikidata Q544315 P571"
+      "sourceRef": "Wikidata Q544315 P571",
+      "famePercentile": 0.524
     },
     {
       "id": "Q185372",
@@ -344,7 +389,8 @@
       "sub": "Johannes Vermeer",
       "value": 1665,
       "display": "1665",
-      "sourceRef": "Wikidata Q185372 P571"
+      "sourceRef": "Wikidata Q185372 P571",
+      "famePercentile": 0.9904
     },
     {
       "id": "Q969367",
@@ -352,7 +398,8 @@
       "sub": "Johannes Vermeer",
       "value": 1665,
       "display": "1665",
-      "sourceRef": "Wikidata Q969367 P571"
+      "sourceRef": "Wikidata Q969367 P571",
+      "famePercentile": 0.0817
     },
     {
       "id": "Q1651874",
@@ -360,7 +407,8 @@
       "sub": "Joseph Wright of Derby",
       "value": 1766,
       "display": "1766",
-      "sourceRef": "Wikidata Q1651874 P571"
+      "sourceRef": "Wikidata Q1651874 P571",
+      "famePercentile": 0.2356
     },
     {
       "id": "Q1167796",
@@ -368,7 +416,8 @@
       "sub": "Joseph Wright of Derby",
       "value": 1768,
       "display": "1768",
-      "sourceRef": "Wikidata Q1167796 P571"
+      "sourceRef": "Wikidata Q1167796 P571",
+      "famePercentile": 0.0192
     },
     {
       "id": "Q2629423",
@@ -376,7 +425,8 @@
       "sub": "Jean-Honoré Fragonard",
       "value": 1770,
       "display": "1770",
-      "sourceRef": "Wikidata Q2629423 P571"
+      "sourceRef": "Wikidata Q2629423 P571",
+      "famePercentile": 0.2356
     },
     {
       "id": "Q604761",
@@ -384,7 +434,8 @@
       "sub": "Thomas Gainsborough",
       "value": 1770,
       "display": "1770",
-      "sourceRef": "Wikidata Q604761 P571"
+      "sourceRef": "Wikidata Q604761 P571",
+      "famePercentile": 0.7356
     },
     {
       "id": "Q476458",
@@ -392,7 +443,8 @@
       "sub": "Jacques-Louis David",
       "value": 1784,
       "display": "1784",
-      "sourceRef": "Wikidata Q476458 P571"
+      "sourceRef": "Wikidata Q476458 P571",
+      "famePercentile": 0.7885
     },
     {
       "id": "Q1752990",
@@ -400,7 +452,8 @@
       "sub": "Jacques-Louis David",
       "value": 1787,
       "display": "1787",
-      "sourceRef": "Wikidata Q1752990 P571"
+      "sourceRef": "Wikidata Q1752990 P571",
+      "famePercentile": 0.9279
     },
     {
       "id": "Q636537",
@@ -408,7 +461,8 @@
       "sub": "Jacques-Louis David",
       "value": 1793,
       "display": "1793",
-      "sourceRef": "Wikidata Q636537 P571"
+      "sourceRef": "Wikidata Q636537 P571",
+      "famePercentile": 0.7692
     },
     {
       "id": "Q920030",
@@ -416,7 +470,8 @@
       "sub": "Francisco Goya",
       "value": 1800,
       "display": "1800",
-      "sourceRef": "Wikidata Q920030 P571"
+      "sourceRef": "Wikidata Q920030 P571",
+      "famePercentile": 0.3365
     },
     {
       "id": "Q2735507",
@@ -424,7 +479,8 @@
       "sub": "Francisco Goya",
       "value": 1800,
       "display": "1800",
-      "sourceRef": "Wikidata Q2735507 P571"
+      "sourceRef": "Wikidata Q2735507 P571",
+      "famePercentile": 0.1538
     },
     {
       "id": "Q1231009",
@@ -432,7 +488,8 @@
       "sub": "Jacques-Louis David",
       "value": 1807,
       "display": "1807",
-      "sourceRef": "Wikidata Q1231009 P571"
+      "sourceRef": "Wikidata Q1231009 P571",
+      "famePercentile": 0.6923
     },
     {
       "id": "Q1978815",
@@ -440,7 +497,8 @@
       "sub": "Jean-Auguste-Dominique Ingres",
       "value": 1814,
       "display": "1814",
-      "sourceRef": "Wikidata Q1978815 P571"
+      "sourceRef": "Wikidata Q1978815 P571",
+      "famePercentile": 0.5577
     },
     {
       "id": "Q1150997",
@@ -448,7 +506,8 @@
       "sub": "Francisco Goya",
       "value": 1819,
       "display": "1819",
-      "sourceRef": "Wikidata Q1150997 P571"
+      "sourceRef": "Wikidata Q1150997 P571",
+      "famePercentile": 0.6394
     },
     {
       "id": "Q212616",
@@ -456,7 +515,8 @@
       "sub": "Théodore Géricault",
       "value": 1819,
       "display": "1819",
-      "sourceRef": "Wikidata Q212616 P571"
+      "sourceRef": "Wikidata Q212616 P571",
+      "famePercentile": 0.8846
     },
     {
       "id": "Q2366825",
@@ -464,7 +524,8 @@
       "sub": "John Constable",
       "value": 1821,
       "display": "1821",
-      "sourceRef": "Wikidata Q2366825 P571"
+      "sourceRef": "Wikidata Q2366825 P571",
+      "famePercentile": 0.3365
     },
     {
       "id": "Q2354251",
@@ -472,7 +533,8 @@
       "sub": "Eugène Delacroix",
       "value": 1822,
       "display": "1822",
-      "sourceRef": "Wikidata Q2354251 P571"
+      "sourceRef": "Wikidata Q2354251 P571",
+      "famePercentile": 0.0817
     },
     {
       "id": "Q2290433",
@@ -480,7 +542,8 @@
       "sub": "Eugène Delacroix",
       "value": 1824,
       "display": "1824",
-      "sourceRef": "Wikidata Q2290433 P571"
+      "sourceRef": "Wikidata Q2290433 P571",
+      "famePercentile": 0.2356
     },
     {
       "id": "Q1133821",
@@ -488,7 +551,8 @@
       "sub": "Eugène Delacroix",
       "value": 1827,
       "display": "1827",
-      "sourceRef": "Wikidata Q1133821 P571"
+      "sourceRef": "Wikidata Q1133821 P571",
+      "famePercentile": 0.3365
     },
     {
       "id": "Q29530",
@@ -496,7 +560,8 @@
       "sub": "Eugène Delacroix",
       "value": 1830,
       "display": "1830",
-      "sourceRef": "Wikidata Q29530 P571"
+      "sourceRef": "Wikidata Q29530 P571",
+      "famePercentile": 0.9712
     },
     {
       "id": "Q2521909",
@@ -504,7 +569,8 @@
       "sub": "Karl Bryullov",
       "value": 1833,
       "display": "1833",
-      "sourceRef": "Wikidata Q2521909 P571"
+      "sourceRef": "Wikidata Q2521909 P571",
+      "famePercentile": 0.0817
     },
     {
       "id": "Q540488",
@@ -512,7 +578,8 @@
       "sub": "Gustave Courbet",
       "value": 1850,
       "display": "1850",
-      "sourceRef": "Wikidata Q540488 P571"
+      "sourceRef": "Wikidata Q540488 P571",
+      "famePercentile": 0.5577
     },
     {
       "id": "Q1070896",
@@ -520,7 +587,8 @@
       "sub": "Ivan Aivazovsky",
       "value": 1850,
       "display": "1850",
-      "sourceRef": "Wikidata Q1070896 P571"
+      "sourceRef": "Wikidata Q1070896 P571",
+      "famePercentile": 0.6394
     },
     {
       "id": "Q1065493",
@@ -528,7 +596,8 @@
       "sub": "John Everett Millais",
       "value": 1851,
       "display": "1851",
-      "sourceRef": "Wikidata Q1065493 P571"
+      "sourceRef": "Wikidata Q1065493 P571",
+      "famePercentile": 0.524
     },
     {
       "id": "Q1167178",
@@ -536,7 +605,8 @@
       "sub": "Gustave Courbet",
       "value": 1855,
       "display": "1855",
-      "sourceRef": "Wikidata Q1167178 P571"
+      "sourceRef": "Wikidata Q1167178 P571",
+      "famePercentile": 0.3365
     },
     {
       "id": "Q1215604",
@@ -544,7 +614,8 @@
       "sub": "Jean-Auguste-Dominique Ingres",
       "value": 1856,
       "display": "1856",
-      "sourceRef": "Wikidata Q1215604 P571"
+      "sourceRef": "Wikidata Q1215604 P571",
+      "famePercentile": 0.2356
     },
     {
       "id": "Q210277",
@@ -552,7 +623,8 @@
       "sub": "Édouard Manet",
       "value": 1862,
       "display": "1862",
-      "sourceRef": "Wikidata Q210277 P571"
+      "sourceRef": "Wikidata Q210277 P571",
+      "famePercentile": 0.0192
     },
     {
       "id": "Q2027662",
@@ -560,7 +632,8 @@
       "sub": "Jean-Auguste-Dominique Ingres",
       "value": 1862,
       "display": "1862",
-      "sourceRef": "Wikidata Q2027662 P571"
+      "sourceRef": "Wikidata Q2027662 P571",
+      "famePercentile": 0.0817
     },
     {
       "id": "Q152509",
@@ -568,7 +641,8 @@
       "sub": "Édouard Manet",
       "value": 1863,
       "display": "1863",
-      "sourceRef": "Wikidata Q152509 P571"
+      "sourceRef": "Wikidata Q152509 P571",
+      "famePercentile": 0.8654
     },
     {
       "id": "Q737062",
@@ -576,7 +650,8 @@
       "sub": "Édouard Manet",
       "value": 1863,
       "display": "1863",
-      "sourceRef": "Wikidata Q737062 P571"
+      "sourceRef": "Wikidata Q737062 P571",
+      "famePercentile": 0.8125
     },
     {
       "id": "Q334138",
@@ -584,7 +659,8 @@
       "sub": "Gustave Courbet",
       "value": 1866,
       "display": "1866",
-      "sourceRef": "Wikidata Q334138 P571"
+      "sourceRef": "Wikidata Q334138 P571",
+      "famePercentile": 0.9135
     },
     {
       "id": "Q326503",
@@ -592,7 +668,8 @@
       "sub": "Gustave Courbet",
       "value": 1866,
       "display": "1866",
-      "sourceRef": "Wikidata Q326503 P571"
+      "sourceRef": "Wikidata Q326503 P571",
+      "famePercentile": 0.524
     },
     {
       "id": "Q775407",
@@ -600,7 +677,8 @@
       "sub": "Édouard Manet",
       "value": 1868,
       "display": "1868",
-      "sourceRef": "Wikidata Q775407 P571"
+      "sourceRef": "Wikidata Q775407 P571",
+      "famePercentile": 0.1538
     },
     {
       "id": "Q175628",
@@ -608,7 +686,8 @@
       "sub": "Ilya Repin",
       "value": 1870,
       "display": "1870",
-      "sourceRef": "Wikidata Q175628 P571"
+      "sourceRef": "Wikidata Q175628 P571",
+      "famePercentile": 0.5962
     },
     {
       "id": "Q687182",
@@ -616,7 +695,8 @@
       "sub": "James McNeill Whistler",
       "value": 1871,
       "display": "1871",
-      "sourceRef": "Wikidata Q687182 P571"
+      "sourceRef": "Wikidata Q687182 P571",
+      "famePercentile": 0.4279
     },
     {
       "id": "Q328523",
@@ -624,7 +704,8 @@
       "sub": "Claude Monet",
       "value": 1872,
       "display": "1872",
-      "sourceRef": "Wikidata Q328523 P571"
+      "sourceRef": "Wikidata Q328523 P571",
+      "famePercentile": 0.9279
     },
     {
       "id": "Q1239950",
@@ -632,7 +713,8 @@
       "sub": "Edgar Degas",
       "value": 1875,
       "display": "1875",
-      "sourceRef": "Wikidata Q1239950 P571"
+      "sourceRef": "Wikidata Q1239950 P571",
+      "famePercentile": 0.3365
     },
     {
       "id": "Q683274",
@@ -640,7 +722,8 @@
       "sub": "Pierre-Auguste Renoir",
       "value": 1876,
       "display": "1876",
-      "sourceRef": "Wikidata Q683274 P571"
+      "sourceRef": "Wikidata Q683274 P571",
+      "famePercentile": 0.8413
     },
     {
       "id": "Q1245354",
@@ -648,7 +731,8 @@
       "sub": "Édouard Manet",
       "value": 1882,
       "display": "1882",
-      "sourceRef": "Wikidata Q1245354 P571"
+      "sourceRef": "Wikidata Q1245354 P571",
+      "famePercentile": 0.7356
     },
     {
       "id": "Q1217003",
@@ -656,7 +740,8 @@
       "sub": "Ivan Kramskoi",
       "value": 1883,
       "display": "1883",
-      "sourceRef": "Wikidata Q1217003 P571"
+      "sourceRef": "Wikidata Q1217003 P571",
+      "famePercentile": 0.1538
     },
     {
       "id": "Q1044742",
@@ -664,7 +749,8 @@
       "sub": "Georges Seurat",
       "value": 1884,
       "display": "1884",
-      "sourceRef": "Wikidata Q1044742 P571"
+      "sourceRef": "Wikidata Q1044742 P571",
+      "famePercentile": 0.5962
     },
     {
       "id": "Q2664039",
@@ -672,7 +758,8 @@
       "sub": "John Singer Sargent",
       "value": 1884,
       "display": "1884",
-      "sourceRef": "Wikidata Q2664039 P571"
+      "sourceRef": "Wikidata Q2664039 P571",
+      "famePercentile": 0.0817
     },
     {
       "id": "Q154469",
@@ -680,7 +767,8 @@
       "sub": "Vincent van Gogh",
       "value": 1885,
       "display": "1885",
-      "sourceRef": "Wikidata Q154469 P571"
+      "sourceRef": "Wikidata Q154469 P571",
+      "famePercentile": 0.9423
     },
     {
       "id": "Q1025704",
@@ -688,7 +776,8 @@
       "sub": "Vincent van Gogh",
       "value": 1888,
       "display": "1888",
-      "sourceRef": "Wikidata Q1025704 P571"
+      "sourceRef": "Wikidata Q1025704 P571",
+      "famePercentile": 0.7692
     },
     {
       "id": "Q1464531",
@@ -696,7 +785,8 @@
       "sub": "Vincent van Gogh",
       "value": 1888,
       "display": "1888",
-      "sourceRef": "Wikidata Q1464531 P571"
+      "sourceRef": "Wikidata Q1464531 P571",
+      "famePercentile": 0.6923
     },
     {
       "id": "Q14866847",
@@ -704,7 +794,8 @@
       "sub": "Vincent van Gogh",
       "value": 1888,
       "display": "1888",
-      "sourceRef": "Wikidata Q14866847 P571"
+      "sourceRef": "Wikidata Q14866847 P571",
+      "famePercentile": 0.4279
     },
     {
       "id": "Q674846",
@@ -712,7 +803,8 @@
       "sub": "Vincent van Gogh",
       "value": 1888,
       "display": "1888",
-      "sourceRef": "Wikidata Q674846 P571"
+      "sourceRef": "Wikidata Q674846 P571",
+      "famePercentile": 0.6923
     },
     {
       "id": "Q1926628",
@@ -720,7 +812,8 @@
       "sub": "Vincent van Gogh",
       "value": 1888,
       "display": "1888",
-      "sourceRef": "Wikidata Q1926628 P571"
+      "sourceRef": "Wikidata Q1926628 P571",
+      "famePercentile": 0.6394
     },
     {
       "id": "Q2200610",
@@ -728,7 +821,8 @@
       "sub": "Vincent van Gogh",
       "value": 1888,
       "display": "1888",
-      "sourceRef": "Wikidata Q2200610 P571"
+      "sourceRef": "Wikidata Q2200610 P571",
+      "famePercentile": 0.6394
     },
     {
       "id": "Q2282256",
@@ -736,7 +830,8 @@
       "sub": "Vincent van Gogh",
       "value": 1889,
       "display": "1889",
-      "sourceRef": "Wikidata Q2282256 P571"
+      "sourceRef": "Wikidata Q2282256 P571",
+      "famePercentile": 0.8125
     },
     {
       "id": "Q2666439",
@@ -744,7 +839,8 @@
       "sub": "Ivan Shishkin",
       "value": 1889,
       "display": "1889",
-      "sourceRef": "Wikidata Q2666439 P571"
+      "sourceRef": "Wikidata Q2666439 P571",
+      "famePercentile": 0.4279
     },
     {
       "id": "Q45585",
@@ -752,7 +848,8 @@
       "sub": "Vincent van Gogh",
       "value": 1889,
       "display": "1889",
-      "sourceRef": "Wikidata Q45585 P571"
+      "sourceRef": "Wikidata Q45585 P571",
+      "famePercentile": 1.0
     },
     {
       "id": "Q500951",
@@ -760,7 +857,8 @@
       "sub": "Paul Gauguin",
       "value": 1889,
       "display": "1889",
-      "sourceRef": "Wikidata Q500951 P571"
+      "sourceRef": "Wikidata Q500951 P571",
+      "famePercentile": 0.4856
     },
     {
       "id": "Q500554",
@@ -768,7 +866,8 @@
       "sub": "Vincent van Gogh",
       "value": 1890,
       "display": "1890",
-      "sourceRef": "Wikidata Q500554 P571"
+      "sourceRef": "Wikidata Q500554 P571",
+      "famePercentile": 0.2356
     },
     {
       "id": "Q1213917",
@@ -776,7 +875,8 @@
       "sub": "Vincent van Gogh",
       "value": 1890,
       "display": "1890",
-      "sourceRef": "Wikidata Q1213917 P571"
+      "sourceRef": "Wikidata Q1213917 P571",
+      "famePercentile": 0.6394
     },
     {
       "id": "Q634122",
@@ -784,7 +884,8 @@
       "sub": "Vincent van Gogh",
       "value": 1890,
       "display": "1890",
-      "sourceRef": "Wikidata Q634122 P571"
+      "sourceRef": "Wikidata Q634122 P571",
+      "famePercentile": 0.8125
     },
     {
       "id": "Q3869871",
@@ -792,7 +893,8 @@
       "sub": "Paul Gauguin",
       "value": 1892,
       "display": "1892",
-      "sourceRef": "Wikidata Q3869871 P571"
+      "sourceRef": "Wikidata Q3869871 P571",
+      "famePercentile": 0.4279
     },
     {
       "id": "Q1219263",
@@ -800,7 +902,8 @@
       "sub": "Henri Rousseau",
       "value": 1897,
       "display": "1897",
-      "sourceRef": "Wikidata Q1219263 P571"
+      "sourceRef": "Wikidata Q1219263 P571",
+      "famePercentile": 0.0817
     },
     {
       "id": "Q471289",
@@ -808,7 +911,8 @@
       "sub": "Hugo Simberg",
       "value": 1903,
       "display": "1903",
-      "sourceRef": "Wikidata Q471289 P571"
+      "sourceRef": "Wikidata Q471289 P571",
+      "famePercentile": 0.3365
     },
     {
       "id": "Q910199",
@@ -816,7 +920,8 @@
       "sub": "Pablo Picasso",
       "value": 1907,
       "display": "1907",
-      "sourceRef": "Wikidata Q910199 P571"
+      "sourceRef": "Wikidata Q910199 P571",
+      "famePercentile": 0.6394
     },
     {
       "id": "Q354396",
@@ -824,7 +929,8 @@
       "sub": "Gustav Klimt",
       "value": 1907,
       "display": "1907",
-      "sourceRef": "Wikidata Q354396 P571"
+      "sourceRef": "Wikidata Q354396 P571",
+      "famePercentile": 0.5769
     },
     {
       "id": "Q1061035",
@@ -832,7 +938,8 @@
       "sub": "René Magritte",
       "value": 1929,
       "display": "1929",
-      "sourceRef": "Wikidata Q1061035 P571"
+      "sourceRef": "Wikidata Q1061035 P571",
+      "famePercentile": 0.4856
     },
     {
       "id": "Q464782",
@@ -840,7 +947,8 @@
       "sub": "Grant Wood",
       "value": 1930,
       "display": "1930",
-      "sourceRef": "Wikidata Q464782 P571"
+      "sourceRef": "Wikidata Q464782 P571",
+      "famePercentile": 0.8654
     },
     {
       "id": "Q25729",
@@ -848,7 +956,8 @@
       "sub": "Salvador Dalí",
       "value": 1931,
       "display": "1931",
-      "sourceRef": "Wikidata Q25729 P571"
+      "sourceRef": "Wikidata Q25729 P571",
+      "famePercentile": 0.8942
     },
     {
       "id": "Q175036",
@@ -856,7 +965,8 @@
       "sub": "Pablo Picasso",
       "value": 1937,
       "display": "1937",
-      "sourceRef": "Wikidata Q175036 P571"
+      "sourceRef": "Wikidata Q175036 P571",
+      "famePercentile": 0.9808
     },
     {
       "id": "Q83872",
@@ -864,7 +974,8 @@
       "sub": "Edward Hopper",
       "value": 1942,
       "display": "1942",
-      "sourceRef": "Wikidata Q83872 P571"
+      "sourceRef": "Wikidata Q83872 P571",
+      "famePercentile": 0.6923
     },
     {
       "id": "Q2697937",
@@ -872,7 +983,8 @@
       "sub": "Andy Warhol",
       "value": 1962,
       "display": "1962",
-      "sourceRef": "Wikidata Q2697937 P571"
+      "sourceRef": "Wikidata Q2697937 P571",
+      "famePercentile": 0.0192
     }
   ]
 }

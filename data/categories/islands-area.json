@@ -77,6 +77,13 @@
       "retrievedAt": "2026-12-16T07:23:00Z",
       "sha256": "8209daa9fd26e842e84992739dfbfb272566b60357a6ee760955bb4e9f2cc18e",
       "bytes": 1475287
+    },
+    {
+      "name": "Wikidata API wbgetentities: sitelinks for famePercentile (islands-area, 120 items, 3 requests)",
+      "url": "https://www.wikidata.org/w/api.php",
+      "retrievedAt": "2026-12-19T20:51:15Z",
+      "sha256": "1bcf7f749ecfb53479ac1ce90916d98fa4d2e8b52650ef2cc959356fa19edea0",
+      "bytes": 878581
     }
   ],
   "generatedAt": "2026-12-16T07:23:00Z",
@@ -89,7 +96,8 @@
       "sub": "Italy",
       "value": 10,
       "display": "10 km²",
-      "sourceRef": "Wikidata Q173292 P2046"
+      "sourceRef": "Wikidata Q173292 P2046",
+      "famePercentile": 0.5882
     },
     {
       "id": "Q25528",
@@ -97,7 +105,8 @@
       "sub": "Netherlands",
       "value": 13,
       "display": "13 km²",
-      "sourceRef": "Wikidata Q25528 P2046"
+      "sourceRef": "Wikidata Q25528 P2046",
+      "famePercentile": 0.7353
     },
     {
       "id": "Q131148",
@@ -105,7 +114,8 @@
       "sub": "Italy",
       "value": 13,
       "display": "13 km²",
-      "sourceRef": "Wikidata Q131148 P2046"
+      "sourceRef": "Wikidata Q131148 P2046",
+      "famePercentile": 0.5336
     },
     {
       "id": "Q104784",
@@ -113,7 +123,8 @@
       "sub": "Australia",
       "value": 15,
       "display": "15 km²",
-      "sourceRef": "Wikidata Q104784 P2046"
+      "sourceRef": "Wikidata Q104784 P2046",
+      "famePercentile": 0.2689
     },
     {
       "id": "Q107338",
@@ -121,7 +132,8 @@
       "sub": "Italy",
       "value": 20,
       "display": "20 km²",
-      "sourceRef": "Wikidata Q107338 P2046"
+      "sourceRef": "Wikidata Q107338 P2046",
+      "famePercentile": 0.3109
     },
     {
       "id": "Q26180",
@@ -129,7 +141,8 @@
       "sub": "Netherlands",
       "value": 21,
       "display": "21 km²",
-      "sourceRef": "Wikidata Q26180 P2046"
+      "sourceRef": "Wikidata Q26180 P2046",
+      "famePercentile": 0.7605
     },
     {
       "id": "Q184851",
@@ -137,7 +150,8 @@
       "sub": "UK",
       "value": 30,
       "display": "30 km²",
-      "sourceRef": "Wikidata Q184851 P2046"
+      "sourceRef": "Wikidata Q184851 P2046",
+      "famePercentile": 0.1471
     },
     {
       "id": "Q25082",
@@ -145,7 +159,8 @@
       "sub": "Germany",
       "value": 31,
       "display": "31 km²",
-      "sourceRef": "Wikidata Q25082 P2046"
+      "sourceRef": "Wikidata Q25082 P2046",
+      "famePercentile": 0.0252
     },
     {
       "id": "Q2486",
@@ -153,7 +168,8 @@
       "sub": "Kiribati",
       "value": 31,
       "display": "31 km²",
-      "sourceRef": "Wikidata Q2486 P2046"
+      "sourceRef": "Wikidata Q2486 P2046",
+      "famePercentile": 0.1471
     },
     {
       "id": "Q190053",
@@ -161,7 +177,8 @@
       "sub": "Greece",
       "value": 34,
       "display": "34 km²",
-      "sourceRef": "Wikidata Q190053 P2046"
+      "sourceRef": "Wikidata Q190053 P2046",
+      "famePercentile": 0.2311
     },
     {
       "id": "Q123076",
@@ -169,7 +186,8 @@
       "sub": "USA",
       "value": 44,
       "display": "44 km²",
-      "sourceRef": "Wikidata Q123076 P2046"
+      "sourceRef": "Wikidata Q123076 P2046",
+      "famePercentile": 0.4412
     },
     {
       "id": "Q189387",
@@ -177,7 +195,8 @@
       "sub": "Italy",
       "value": 46,
       "display": "46 km²",
-      "sourceRef": "Wikidata Q189387 P2046"
+      "sourceRef": "Wikidata Q189387 P2046",
+      "famePercentile": 0.0924
     },
     {
       "id": "Q23408",
@@ -185,7 +204,8 @@
       "sub": "Norway",
       "value": 49,
       "display": "49 km²",
-      "sourceRef": "Wikidata Q23408 P2046"
+      "sourceRef": "Wikidata Q23408 P2046",
+      "famePercentile": 0.7101
     },
     {
       "id": "Q3107",
@@ -193,7 +213,8 @@
       "sub": "Germany",
       "value": 57,
       "display": "57 km²",
-      "sourceRef": "Wikidata Q3107 P2046"
+      "sourceRef": "Wikidata Q3107 P2046",
+      "famePercentile": 0.0546
     },
     {
       "id": "Q1260331",
@@ -201,7 +222,8 @@
       "sub": "India",
       "value": 60,
       "display": "60 km²",
-      "sourceRef": "Wikidata Q1260331 P2046"
+      "sourceRef": "Wikidata Q1260331 P2046",
+      "famePercentile": 0.0252
     },
     {
       "id": "Q170488",
@@ -209,7 +231,8 @@
       "sub": "Malta",
       "value": 67,
       "display": "67 km²",
-      "sourceRef": "Wikidata Q170488 P2046"
+      "sourceRef": "Wikidata Q170488 P2046",
+      "famePercentile": 0.3782
     },
     {
       "id": "Q129296",
@@ -217,7 +240,8 @@
       "sub": "Greece",
       "value": 79,
       "display": "79 km²",
-      "sourceRef": "Wikidata Q129296 P2046"
+      "sourceRef": "Wikidata Q129296 P2046",
+      "famePercentile": 0.5588
     },
     {
       "id": "Q19483",
@@ -225,7 +249,8 @@
       "sub": "China",
       "value": 80,
       "display": "80 km²",
-      "sourceRef": "Wikidata Q19483 P2046"
+      "sourceRef": "Wikidata Q19483 P2046",
+      "famePercentile": 0.0042
     },
     {
       "id": "Q191082",
@@ -233,7 +258,8 @@
       "sub": "Greece",
       "value": 87,
       "display": "87 km²",
-      "sourceRef": "Wikidata Q191082 P2046"
+      "sourceRef": "Wikidata Q191082 P2046",
+      "famePercentile": 0.0924
     },
     {
       "id": "Q25596",
@@ -241,7 +267,8 @@
       "sub": "France / Sint Maarten",
       "value": 87,
       "display": "87 km²",
-      "sourceRef": "Wikidata Q25596 P2046"
+      "sourceRef": "Wikidata Q25596 P2046",
+      "famePercentile": 0.6513
     },
     {
       "id": "Q46197",
@@ -249,7 +276,8 @@
       "sub": "realm of the United Kingdom",
       "value": 88,
       "display": "88 km²",
-      "sourceRef": "Wikidata Q46197 P2046"
+      "sourceRef": "Wikidata Q46197 P2046",
+      "famePercentile": 0.7101
     },
     {
       "id": "Q13353",
@@ -257,7 +285,8 @@
       "sub": "UK",
       "value": 102,
       "display": "102 km²",
-      "sourceRef": "Wikidata Q13353 P2046"
+      "sourceRef": "Wikidata Q13353 P2046",
+      "famePercentile": 0.9286
     },
     {
       "id": "Q190210",
@@ -265,7 +294,8 @@
       "sub": "Greece",
       "value": 106,
       "display": "106 km²",
-      "sourceRef": "Wikidata Q190210 P2046"
+      "sourceRef": "Wikidata Q190210 P2046",
+      "famePercentile": 0.2017
     },
     {
       "id": "Q51679",
@@ -273,7 +303,8 @@
       "sub": "USA",
       "value": 115,
       "display": "115 km²",
-      "sourceRef": "Wikidata Q51679 P2046"
+      "sourceRef": "Wikidata Q51679 P2046",
+      "famePercentile": 0.5168
     },
     {
       "id": "Q187471",
@@ -281,7 +312,8 @@
       "sub": "Greece",
       "value": 117,
       "display": "117 km²",
-      "sourceRef": "Wikidata Q187471 P2046"
+      "sourceRef": "Wikidata Q187471 P2046",
+      "famePercentile": 0.3109
     },
     {
       "id": "Q34497",
@@ -289,7 +321,8 @@
       "sub": "realm of the United Kingdom",
       "value": 121,
       "display": "121 km²",
-      "sourceRef": "Wikidata Q34497 P2046"
+      "sourceRef": "Wikidata Q34497 P2046",
+      "famePercentile": 0.9076
     },
     {
       "id": "Q46650",
@@ -297,7 +330,8 @@
       "sub": "Australia",
       "value": 128,
       "display": "128 km²",
-      "sourceRef": "Wikidata Q46650 P2046"
+      "sourceRef": "Wikidata Q46650 P2046",
+      "famePercentile": 0.0252
     },
     {
       "id": "Q31063",
@@ -305,7 +339,8 @@
       "sub": "Australia",
       "value": 135,
       "display": "135 km²",
-      "sourceRef": "Wikidata Q31063 P2046"
+      "sourceRef": "Wikidata Q31063 P2046",
+      "famePercentile": 0.916
     },
     {
       "id": "Q238752",
@@ -313,7 +348,8 @@
       "sub": "Antigua and Barbuda",
       "value": 161,
       "display": "161 km²",
-      "sourceRef": "Wikidata Q238752 P2046"
+      "sourceRef": "Wikidata Q238752 P2046",
+      "famePercentile": 0.3361
     },
     {
       "id": "Q14452",
@@ -321,7 +357,8 @@
       "sub": "Chile",
       "value": 164,
       "display": "164 km²",
-      "sourceRef": "Wikidata Q14452 P2046"
+      "sourceRef": "Wikidata Q14452 P2046",
+      "famePercentile": 0.9496
     },
     {
       "id": "Q201272",
@@ -329,7 +366,8 @@
       "sub": "Greece",
       "value": 194,
       "display": "194 km²",
-      "sourceRef": "Wikidata Q201272 P2046"
+      "sourceRef": "Wikidata Q201272 P2046",
+      "famePercentile": 0.0546
     },
     {
       "id": "Q45328",
@@ -337,7 +375,8 @@
       "sub": "Italy",
       "value": 223,
       "display": "223 km²",
-      "sourceRef": "Wikidata Q45328 P2046"
+      "sourceRef": "Wikidata Q45328 P2046",
+      "famePercentile": 0.6723
     },
     {
       "id": "Q270375",
@@ -345,7 +384,8 @@
       "sub": "Thailand",
       "value": 229,
       "display": "229 km²",
-      "sourceRef": "Wikidata Q270375 P2046"
+      "sourceRef": "Wikidata Q270375 P2046",
+      "famePercentile": 0.2017
     },
     {
       "id": "Q1036287",
@@ -353,7 +393,8 @@
       "sub": "Spain",
       "value": 269,
       "display": "269 km²",
-      "sourceRef": "Wikidata Q1036287 P2046"
+      "sourceRef": "Wikidata Q1036287 P2046",
+      "famePercentile": 0.0546
     },
     {
       "id": "Q316390",
@@ -361,7 +402,8 @@
       "sub": "Antigua and Barbuda",
       "value": 281,
       "display": "281 km²",
-      "sourceRef": "Wikidata Q316390 P2046"
+      "sourceRef": "Wikidata Q316390 P2046",
+      "famePercentile": 0.1471
     },
     {
       "id": "Q187027",
@@ -369,7 +411,8 @@
       "sub": "Greece",
       "value": 290,
       "display": "290 km²",
-      "sourceRef": "Wikidata Q187027 P2046"
+      "sourceRef": "Wikidata Q187027 P2046",
+      "famePercentile": 0.3613
     },
     {
       "id": "Q185111",
@@ -377,7 +420,8 @@
       "sub": "Trinidad and Tobago",
       "value": 300,
       "display": "300 km²",
-      "sourceRef": "Wikidata Q185111 P2046"
+      "sourceRef": "Wikidata Q185111 P2046",
+      "famePercentile": 0.0924
     },
     {
       "id": "Q105967",
@@ -385,7 +429,8 @@
       "sub": "Spain",
       "value": 370,
       "display": "370 km²",
-      "sourceRef": "Wikidata Q105967 P2046"
+      "sourceRef": "Wikidata Q105967 P2046",
+      "famePercentile": 0.3109
     },
     {
       "id": "Q14056",
@@ -393,7 +438,8 @@
       "sub": "Norway",
       "value": 377,
       "display": "377 km²",
-      "sourceRef": "Wikidata Q14056 P2046"
+      "sourceRef": "Wikidata Q14056 P2046",
+      "famePercentile": 0.7899
     },
     {
       "id": "Q9679",
@@ -401,7 +447,8 @@
       "sub": "UK",
       "value": 380,
       "display": "380 km²",
-      "sourceRef": "Wikidata Q9679 P2046"
+      "sourceRef": "Wikidata Q9679 P2046",
+      "famePercentile": 0.6849
     },
     {
       "id": "Q193331",
@@ -409,7 +456,8 @@
       "sub": "Kiribati",
       "value": 388,
       "display": "388 km²",
-      "sourceRef": "Wikidata Q193331 P2046"
+      "sourceRef": "Wikidata Q193331 P2046",
+      "famePercentile": 0.0924
     },
     {
       "id": "Q144880",
@@ -417,7 +465,8 @@
       "sub": "Greece",
       "value": 406,
       "display": "406 km²",
-      "sourceRef": "Wikidata Q144880 P2046"
+      "sourceRef": "Wikidata Q144880 P2046",
+      "famePercentile": 0.2689
     },
     {
       "id": "Q188527",
@@ -425,7 +474,8 @@
       "sub": "Greece",
       "value": 428,
       "display": "428 km²",
-      "sourceRef": "Wikidata Q188527 P2046"
+      "sourceRef": "Wikidata Q188527 P2046",
+      "famePercentile": 0.3992
     },
     {
       "id": "Q3255",
@@ -433,7 +483,8 @@
       "sub": "Germany / Poland",
       "value": 445,
       "display": "445 km²",
-      "sourceRef": "Wikidata Q3255 P2046"
+      "sourceRef": "Wikidata Q3255 P2046",
+      "famePercentile": 0.1471
     },
     {
       "id": "Q192483",
@@ -441,7 +492,8 @@
       "sub": "Greece",
       "value": 476,
       "display": "476 km²",
-      "sourceRef": "Wikidata Q192483 P2046"
+      "sourceRef": "Wikidata Q192483 P2046",
+      "famePercentile": 0.0546
     },
     {
       "id": "Q156882",
@@ -449,7 +501,8 @@
       "sub": "Greece",
       "value": 476,
       "display": "476 km²",
-      "sourceRef": "Wikidata Q156882 P2046"
+      "sourceRef": "Wikidata Q156882 P2046",
+      "famePercentile": 0.479
     },
     {
       "id": "Q188938",
@@ -457,7 +510,8 @@
       "sub": "Tunisia",
       "value": 514,
       "display": "514 km²",
-      "sourceRef": "Wikidata Q188938 P2046"
+      "sourceRef": "Wikidata Q188938 P2046",
+      "famePercentile": 0.1471
     },
     {
       "id": "Q16635",
@@ -465,7 +519,8 @@
       "sub": "USA",
       "value": 544,
       "display": "544 km²",
-      "sourceRef": "Wikidata Q16635 P2046"
+      "sourceRef": "Wikidata Q16635 P2046",
+      "famePercentile": 1.0
     },
     {
       "id": "Q52631",
@@ -473,7 +528,8 @@
       "sub": "Spain",
       "value": 577,
       "display": "577 km²",
-      "sourceRef": "Wikidata Q52631 P2046"
+      "sourceRef": "Wikidata Q52631 P2046",
+      "famePercentile": 0.7605
     },
     {
       "id": "Q769680",
@@ -481,7 +537,8 @@
       "sub": "Denmark",
       "value": 588,
       "display": "588 km²",
-      "sourceRef": "Wikidata Q769680 P2046"
+      "sourceRef": "Wikidata Q769680 P2046",
+      "famePercentile": 0.6303
     },
     {
       "id": "Q146695",
@@ -489,7 +546,8 @@
       "sub": "Vietnam",
       "value": 589,
       "display": "589 km²",
-      "sourceRef": "Wikidata Q146695 P2046"
+      "sourceRef": "Wikidata Q146695 P2046",
+      "famePercentile": 0.2689
     },
     {
       "id": "Q121378",
@@ -497,7 +555,8 @@
       "sub": "Greece",
       "value": 626,
       "display": "626 km²",
-      "sourceRef": "Wikidata Q121378 P2046"
+      "sourceRef": "Wikidata Q121378 P2046",
+      "famePercentile": 0.6849
     },
     {
       "id": "Q52636",
@@ -505,7 +564,8 @@
       "sub": "Spain",
       "value": 692,
       "display": "692 km²",
-      "sourceRef": "Wikidata Q52636 P2046"
+      "sourceRef": "Wikidata Q52636 P2046",
+      "famePercentile": 0.5882
     },
     {
       "id": "Q201689",
@@ -513,7 +573,8 @@
       "sub": "Spain",
       "value": 708,
       "display": "708 km²",
-      "sourceRef": "Wikidata Q201689 P2046"
+      "sourceRef": "Wikidata Q201689 P2046",
+      "famePercentile": 0.2689
     },
     {
       "id": "Q178488",
@@ -521,7 +582,8 @@
       "sub": "Greece",
       "value": 734,
       "display": "734 km²",
-      "sourceRef": "Wikidata Q178488 P2046"
+      "sourceRef": "Wikidata Q178488 P2046",
+      "famePercentile": 0.3361
     },
     {
       "id": "Q168159",
@@ -529,7 +591,8 @@
       "sub": "UK",
       "value": 749,
       "display": "749 km²",
-      "sourceRef": "Wikidata Q168159 P2046"
+      "sourceRef": "Wikidata Q168159 P2046",
+      "famePercentile": 0.479
     },
     {
       "id": "Q182432",
@@ -537,7 +600,8 @@
       "sub": "Spain",
       "value": 791,
       "display": "791 km²",
-      "sourceRef": "Wikidata Q182432 P2046"
+      "sourceRef": "Wikidata Q182432 P2046",
+      "famePercentile": 0.4412
     },
     {
       "id": "Q160483",
@@ -545,7 +609,8 @@
       "sub": "Greece",
       "value": 842,
       "display": "842 km²",
-      "sourceRef": "Wikidata Q160483 P2046"
+      "sourceRef": "Wikidata Q160483 P2046",
+      "famePercentile": 0.4412
     },
     {
       "id": "Q146530",
@@ -553,7 +618,8 @@
       "sub": "Estonia",
       "value": 989,
       "display": "989 km²",
-      "sourceRef": "Wikidata Q146530 P2046"
+      "sourceRef": "Wikidata Q146530 P2046",
+      "famePercentile": 0.3361
     },
     {
       "id": "Q42000",
@@ -561,7 +627,8 @@
       "sub": "France",
       "value": 1042,
       "display": "1,042 km²",
-      "sourceRef": "Wikidata Q42000 P2046"
+      "sourceRef": "Wikidata Q42000 P2046",
+      "famePercentile": 0.8235
     },
     {
       "id": "Q600614",
@@ -569,7 +636,8 @@
       "sub": "Japan",
       "value": 1208,
       "display": "1,208 km²",
-      "sourceRef": "Wikidata Q600614 P2046"
+      "sourceRef": "Wikidata Q600614 P2046",
+      "famePercentile": 0.5714
     },
     {
       "id": "Q239276",
@@ -577,7 +645,8 @@
       "sub": "Sweden",
       "value": 1347,
       "display": "1,347 km²",
-      "sourceRef": "Wikidata Q239276 P2046"
+      "sourceRef": "Wikidata Q239276 P2046",
+      "famePercentile": 0.3613
     },
     {
       "id": "Q43048",
@@ -585,7 +654,8 @@
       "sub": "Greece",
       "value": 1400,
       "display": "1,400 km²",
-      "sourceRef": "Wikidata Q43048 P2046"
+      "sourceRef": "Wikidata Q43048 P2046",
+      "famePercentile": 0.7983
     },
     {
       "id": "Q201026",
@@ -593,7 +663,8 @@
       "sub": "USA",
       "value": 1435,
       "display": "1,435 km²",
-      "sourceRef": "Wikidata Q201026 P2046"
+      "sourceRef": "Wikidata Q201026 P2046",
+      "famePercentile": 0.2017
     },
     {
       "id": "Q131347",
@@ -601,7 +672,8 @@
       "sub": "USA",
       "value": 1545,
       "display": "1,545 km²",
-      "sourceRef": "Wikidata Q131347 P2046"
+      "sourceRef": "Wikidata Q131347 P2046",
+      "famePercentile": 0.479
     },
     {
       "id": "Q178925",
@@ -609,7 +681,8 @@
       "sub": "Spain",
       "value": 1560,
       "display": "1,560 km²",
-      "sourceRef": "Wikidata Q178925 P2046"
+      "sourceRef": "Wikidata Q178925 P2046",
+      "famePercentile": 0.5882
     },
     {
       "id": "Q192534",
@@ -617,7 +690,8 @@
       "sub": "Spain",
       "value": 1633,
       "display": "1,633 km²",
-      "sourceRef": "Wikidata Q192534 P2046"
+      "sourceRef": "Wikidata Q192534 P2046",
+      "famePercentile": 0.3992
     },
     {
       "id": "Q128087",
@@ -625,7 +699,8 @@
       "sub": "Greece",
       "value": 1641,
       "display": "1,641 km²",
-      "sourceRef": "Wikidata Q128087 P2046"
+      "sourceRef": "Wikidata Q128087 P2046",
+      "famePercentile": 0.6134
     },
     {
       "id": "Q107393",
@@ -633,7 +708,8 @@
       "sub": "UK",
       "value": 1656,
       "display": "1,656 km²",
-      "sourceRef": "Wikidata Q107393 P2046"
+      "sourceRef": "Wikidata Q107393 P2046",
+      "famePercentile": 0.2437
     },
     {
       "id": "Q29151",
@@ -641,7 +717,8 @@
       "sub": "South Korea",
       "value": 1848,
       "display": "1,848 km²",
-      "sourceRef": "Wikidata Q29151 P2046"
+      "sourceRef": "Wikidata Q29151 P2046",
+      "famePercentile": 0.5
     },
     {
       "id": "Q188705",
@@ -649,7 +726,8 @@
       "sub": "USA",
       "value": 1883,
       "display": "1,883 km²",
-      "sourceRef": "Wikidata Q188705 P2046"
+      "sourceRef": "Wikidata Q188705 P2046",
+      "famePercentile": 0.2311
     },
     {
       "id": "Q205022",
@@ -657,7 +735,8 @@
       "sub": "Equatorial Guinea",
       "value": 1935,
       "display": "1,935 km²",
-      "sourceRef": "Wikidata Q205022 P2046"
+      "sourceRef": "Wikidata Q205022 P2046",
+      "famePercentile": 0.1471
     },
     {
       "id": "Q40846",
@@ -665,7 +744,8 @@
       "sub": "Spain",
       "value": 2034,
       "display": "2,034 km²",
-      "sourceRef": "Wikidata Q40846 P2046"
+      "sourceRef": "Wikidata Q40846 P2046",
+      "famePercentile": 0.8613
     },
     {
       "id": "Q17070",
@@ -673,7 +753,8 @@
       "sub": "France",
       "value": 2512,
       "display": "2,512 km²",
-      "sourceRef": "Wikidata Q17070 P2046"
+      "sourceRef": "Wikidata Q17070 P2046",
+      "famePercentile": 0.9916
     },
     {
       "id": "Q951302",
@@ -681,7 +762,8 @@
       "sub": "Estonia",
       "value": 2672,
       "display": "2,672 km²",
-      "sourceRef": "Wikidata Q951302 P2046"
+      "sourceRef": "Wikidata Q951302 P2046",
+      "famePercentile": 0.5168
     },
     {
       "id": "Q1027830",
@@ -689,7 +771,8 @@
       "sub": "Sweden",
       "value": 2968,
       "display": "2,968 km²",
-      "sourceRef": "Wikidata Q1027830 P2046"
+      "sourceRef": "Wikidata Q1027830 P2046",
+      "famePercentile": 0.7605
     },
     {
       "id": "Q26503",
@@ -697,7 +780,8 @@
       "sub": "Denmark",
       "value": 2985,
       "display": "2,985 km²",
-      "sourceRef": "Wikidata Q26503 P2046"
+      "sourceRef": "Wikidata Q26503 P2046",
+      "famePercentile": 0.3992
     },
     {
       "id": "Q18438",
@@ -705,7 +789,8 @@
       "sub": "USA",
       "value": 3566,
       "display": "3,566 km²",
-      "sourceRef": "Wikidata Q18438 P2046"
+      "sourceRef": "Wikidata Q18438 P2046",
+      "famePercentile": 0.5588
     },
     {
       "id": "Q8828",
@@ -713,7 +798,8 @@
       "sub": "Spain",
       "value": 3620,
       "display": "3,620 km²",
-      "sourceRef": "Wikidata Q8828 P2046"
+      "sourceRef": "Wikidata Q8828 P2046",
+      "famePercentile": 0.8403
     },
     {
       "id": "Q173096",
@@ -721,7 +807,8 @@
       "sub": "Greece",
       "value": 3670,
       "display": "3,670 km²",
-      "sourceRef": "Wikidata Q173096 P2046"
+      "sourceRef": "Wikidata Q173096 P2046",
+      "famePercentile": 0.3613
     },
     {
       "id": "Q82859",
@@ -729,7 +816,8 @@
       "sub": "Yemen",
       "value": 3796,
       "display": "3,796 km²",
-      "sourceRef": "Wikidata Q82859 P2046"
+      "sourceRef": "Wikidata Q82859 P2046",
+      "famePercentile": 0.605
     },
     {
       "id": "Q128323",
@@ -737,7 +825,8 @@
       "sub": "Trinidad and Tobago",
       "value": 4768,
       "display": "4,768 km²",
-      "sourceRef": "Wikidata Q128323 P2046"
+      "sourceRef": "Wikidata Q128323 P2046",
+      "famePercentile": 0.5
     },
     {
       "id": "Q4648",
@@ -745,7 +834,8 @@
       "sub": "Indonesia",
       "value": 5633,
       "display": "5,633 km²",
-      "sourceRef": "Wikidata Q4648 P2046"
+      "sourceRef": "Wikidata Q4648 P2046",
+      "famePercentile": 0.7605
     },
     {
       "id": "Q25535",
@@ -753,7 +843,8 @@
       "sub": "Denmark",
       "value": 7031,
       "display": "7,031 km²",
-      "sourceRef": "Wikidata Q25535 P2046"
+      "sourceRef": "Wikidata Q25535 P2046",
+      "famePercentile": 0.6303
     },
     {
       "id": "Q106594",
@@ -761,7 +852,8 @@
       "sub": "Russia",
       "value": 7600,
       "display": "7,600 km²",
-      "sourceRef": "Wikidata Q106594 P2046"
+      "sourceRef": "Wikidata Q106594 P2046",
+      "famePercentile": 0.2689
     },
     {
       "id": "Q34374",
@@ -769,7 +861,8 @@
       "sub": "Greece",
       "value": 8336,
       "display": "8,336 km²",
-      "sourceRef": "Wikidata Q34374 P2046"
+      "sourceRef": "Wikidata Q34374 P2046",
+      "famePercentile": 0.9286
     },
     {
       "id": "Q201766",
@@ -777,7 +870,8 @@
       "sub": "Papua New Guinea",
       "value": 9318,
       "display": "9,318 km²",
-      "sourceRef": "Wikidata Q201766 P2046"
+      "sourceRef": "Wikidata Q201766 P2046",
+      "famePercentile": 0.0042
     },
     {
       "id": "Q188489",
@@ -785,7 +879,8 @@
       "sub": "Canada",
       "value": 10311,
       "display": "10,311 km²",
-      "sourceRef": "Wikidata Q188489 P2046"
+      "sourceRef": "Wikidata Q188489 P2046",
+      "famePercentile": 0.2017
     },
     {
       "id": "Q68740",
@@ -793,7 +888,8 @@
       "sub": "USA",
       "value": 10434,
       "display": "10,434 km²",
-      "sourceRef": "Wikidata Q68740 P2046"
+      "sourceRef": "Wikidata Q68740 P2046",
+      "famePercentile": 0.4412
     },
     {
       "id": "Q148440",
@@ -801,7 +897,8 @@
       "sub": "Indonesia",
       "value": 13540,
       "display": "13,540 km²",
-      "sourceRef": "Wikidata Q148440 P2046"
+      "sourceRef": "Wikidata Q148440 P2046",
+      "famePercentile": 0.3992
     },
     {
       "id": "Q186367",
@@ -809,7 +906,8 @@
       "sub": "Indonesia",
       "value": 14386,
       "display": "14,386 km²",
-      "sourceRef": "Wikidata Q186367 P2046"
+      "sourceRef": "Wikidata Q186367 P2046",
+      "famePercentile": 0.1471
     },
     {
       "id": "Q13991",
@@ -817,7 +915,8 @@
       "sub": "Japan",
       "value": 18297,
       "display": "18,297 km²",
-      "sourceRef": "Wikidata Q13991 P2046"
+      "sourceRef": "Wikidata Q13991 P2046",
+      "famePercentile": 0.8613
     },
     {
       "id": "Q83067",
@@ -825,7 +924,8 @@
       "sub": "Indonesia / Timor-Leste",
       "value": 30777,
       "display": "30,777 km²",
-      "sourceRef": "Wikidata Q83067 P2046"
+      "sourceRef": "Wikidata Q83067 P2046",
+      "famePercentile": 0.7353
     },
     {
       "id": "Q170479",
@@ -833,7 +933,8 @@
       "sub": "Canada",
       "value": 32134,
       "display": "32,134 km²",
-      "sourceRef": "Wikidata Q170479 P2046"
+      "sourceRef": "Wikidata Q170479 P2046",
+      "famePercentile": 0.5336
     },
     {
       "id": "Q22502",
@@ -841,7 +942,8 @@
       "sub": "Taiwan",
       "value": 35883,
       "display": "35,883 km²",
-      "sourceRef": "Wikidata Q22502 P2046"
+      "sourceRef": "Wikidata Q22502 P2046",
+      "famePercentile": 0.6513
     },
     {
       "id": "Q59771",
@@ -849,7 +951,8 @@
       "sub": "Papua New Guinea",
       "value": 36520,
       "display": "36,520 km²",
-      "sourceRef": "Wikidata Q59771 P2046"
+      "sourceRef": "Wikidata Q59771 P2046",
+      "famePercentile": 0.4412
     },
     {
       "id": "Q13987",
@@ -857,7 +960,8 @@
       "sub": "Japan",
       "value": 36782,
       "display": "36,782 km²",
-      "sourceRef": "Wikidata Q13987 P2046"
+      "sourceRef": "Wikidata Q13987 P2046",
+      "famePercentile": 0.8739
     },
     {
       "id": "Q21162",
@@ -865,7 +969,8 @@
       "sub": "Norway",
       "value": 39044,
       "display": "39,044 km²",
-      "sourceRef": "Wikidata Q21162 P2046"
+      "sourceRef": "Wikidata Q21162 P2046",
+      "famePercentile": 0.2941
     },
     {
       "id": "Q193264",
@@ -873,7 +978,8 @@
       "sub": "Brazil",
       "value": 40100,
       "display": "40,100 km²",
-      "sourceRef": "Wikidata Q193264 P2046"
+      "sourceRef": "Wikidata Q193264 P2046",
+      "famePercentile": 0.1471
     },
     {
       "id": "Q186841",
@@ -881,7 +987,8 @@
       "sub": "Canada",
       "value": 55247,
       "display": "55,247 km²",
-      "sourceRef": "Wikidata Q186841 P2046"
+      "sourceRef": "Wikidata Q186841 P2046",
+      "famePercentile": 0.0924
     },
     {
       "id": "Q200226",
@@ -889,7 +996,8 @@
       "sub": "Canada",
       "value": 70028,
       "display": "70,028 km²",
-      "sourceRef": "Wikidata Q200226 P2046"
+      "sourceRef": "Wikidata Q200226 P2046",
+      "famePercentile": 0.2017
     },
     {
       "id": "Q7792",
@@ -897,7 +1005,8 @@
       "sub": "Russia",
       "value": 74718,
       "display": "74,718 km²",
-      "sourceRef": "Wikidata Q7792 P2046"
+      "sourceRef": "Wikidata Q7792 P2046",
+      "famePercentile": 0.8067
     },
     {
       "id": "Q25277",
@@ -905,7 +1014,8 @@
       "sub": "Dominican Republic / Haiti",
       "value": 76420,
       "display": "76,420 km²",
-      "sourceRef": "Wikidata Q25277 P2046"
+      "sourceRef": "Wikidata Q25277 P2046",
+      "famePercentile": 0.8319
     },
     {
       "id": "Q35581",
@@ -913,7 +1023,8 @@
       "sub": "Japan",
       "value": 77984,
       "display": "77,984 km²",
-      "sourceRef": "Wikidata Q35581 P2046"
+      "sourceRef": "Wikidata Q35581 P2046",
+      "famePercentile": 0.958
     },
     {
       "id": "Q22890",
@@ -921,7 +1032,8 @@
       "sub": "UK / Ireland",
       "value": 84421,
       "display": "84,421 km²",
-      "sourceRef": "Wikidata Q22890 P2046"
+      "sourceRef": "Wikidata Q22890 P2046",
+      "famePercentile": 0.9706
     },
     {
       "id": "Q124873",
@@ -929,7 +1041,8 @@
       "sub": "Philippines",
       "value": 97530,
       "display": "97,530 km²",
-      "sourceRef": "Wikidata Q124873 P2046"
+      "sourceRef": "Wikidata Q124873 P2046",
+      "famePercentile": 0.7815
     },
     {
       "id": "Q48335",
@@ -937,7 +1050,8 @@
       "sub": "Canada",
       "value": 108860,
       "display": "108,860 km²",
-      "sourceRef": "Wikidata Q48335 P2046"
+      "sourceRef": "Wikidata Q48335 P2046",
+      "famePercentile": 0.7101
     },
     {
       "id": "Q125384",
@@ -945,7 +1059,8 @@
       "sub": "Philippines",
       "value": 109965,
       "display": "109,965 km²",
-      "sourceRef": "Wikidata Q125384 P2046"
+      "sourceRef": "Wikidata Q125384 P2046",
+      "famePercentile": 0.8151
     },
     {
       "id": "Q118863",
@@ -953,7 +1068,8 @@
       "sub": "New Zealand",
       "value": 113729,
       "display": "113,729 km²",
-      "sourceRef": "Wikidata Q118863 P2046"
+      "sourceRef": "Wikidata Q118863 P2046",
+      "famePercentile": 0.7101
     },
     {
       "id": "Q3757",
@@ -961,7 +1077,8 @@
       "sub": "Indonesia",
       "value": 128297,
       "display": "128,297 km²",
-      "sourceRef": "Wikidata Q3757 P2046"
+      "sourceRef": "Wikidata Q3757 P2046",
+      "famePercentile": 0.9706
     },
     {
       "id": "Q120755",
@@ -969,7 +1086,8 @@
       "sub": "New Zealand",
       "value": 150437,
       "display": "150,437 km²",
-      "sourceRef": "Wikidata Q120755 P2046"
+      "sourceRef": "Wikidata Q120755 P2046",
+      "famePercentile": 0.6639
     },
     {
       "id": "Q3812",
@@ -977,7 +1095,8 @@
       "sub": "Indonesia",
       "value": 174600,
       "display": "174,600 km²",
-      "sourceRef": "Wikidata Q3812 P2046"
+      "sourceRef": "Wikidata Q3812 P2046",
+      "famePercentile": 0.8487
     },
     {
       "id": "Q146841",
@@ -985,7 +1104,8 @@
       "sub": "Canada",
       "value": 196235,
       "display": "196,235 km²",
-      "sourceRef": "Wikidata Q146841 P2046"
+      "sourceRef": "Wikidata Q146841 P2046",
+      "famePercentile": 0.5462
     },
     {
       "id": "Q158129",
@@ -993,7 +1113,8 @@
       "sub": "Canada",
       "value": 217291,
       "display": "217,291 km²",
-      "sourceRef": "Wikidata Q158129 P2046"
+      "sourceRef": "Wikidata Q158129 P2046",
+      "famePercentile": 0.4412
     },
     {
       "id": "Q13989",
@@ -1001,7 +1122,8 @@
       "sub": "Japan",
       "value": 227940,
       "display": "227,940 km²",
-      "sourceRef": "Wikidata Q13989 P2046"
+      "sourceRef": "Wikidata Q13989 P2046",
+      "famePercentile": 0.8992
     },
     {
       "id": "Q23666",
@@ -1009,7 +1131,8 @@
       "sub": "UK",
       "value": 228938,
       "display": "228,938 km²",
-      "sourceRef": "Wikidata Q23666 P2046"
+      "sourceRef": "Wikidata Q23666 P2046",
+      "famePercentile": 0.9832
     },
     {
       "id": "Q3492",
@@ -1017,7 +1140,8 @@
       "sub": "Indonesia",
       "value": 473481,
       "display": "473,481 km²",
-      "sourceRef": "Wikidata Q3492 P2046"
+      "sourceRef": "Wikidata Q3492 P2046",
+      "famePercentile": 0.9412
     },
     {
       "id": "Q81178",
@@ -1025,7 +1149,8 @@
       "sub": "Canada",
       "value": 507451,
       "display": "507,451 km²",
-      "sourceRef": "Wikidata Q81178 P2046"
+      "sourceRef": "Wikidata Q81178 P2046",
+      "famePercentile": 0.6303
     },
     {
       "id": "Q36117",
@@ -1033,7 +1158,8 @@
       "sub": "Brunei / Indonesia",
       "value": 748168,
       "display": "748,168 km²",
-      "sourceRef": "Wikidata Q36117 P2046"
+      "sourceRef": "Wikidata Q36117 P2046",
+      "famePercentile": 0.8908
     },
     {
       "id": "Q40285",
@@ -1041,7 +1167,8 @@
       "sub": "Indonesia / Papua New Guinea",
       "value": 785753,
       "display": "785,753 km²",
-      "sourceRef": "Wikidata Q40285 P2046"
+      "sourceRef": "Wikidata Q40285 P2046",
+      "famePercentile": 0.8824
     }
   ]
 }

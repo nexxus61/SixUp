@@ -28,6 +28,13 @@
       "retrievedAt": "2026-12-16T08:17:55Z",
       "sha256": "759c5b07c1dbf589fe913f1534e0938a95c3b9acc304100bdd5bb10b64b9e02c",
       "bytes": 344169
+    },
+    {
+      "name": "Wikidata API wbgetentities: sitelinks for famePercentile (video-games-year, 120 items, 3 requests)",
+      "url": "https://www.wikidata.org/w/api.php",
+      "retrievedAt": "2026-12-19T20:52:02Z",
+      "sha256": "271cecbd6600f0f1ca805338007cfaec30353413d8b4e2c589e1ff69500efb22",
+      "bytes": 530943
     }
   ],
   "generatedAt": "2026-12-16T08:17:50Z",
@@ -40,7 +47,8 @@
       "sub": "Atari, Inc.",
       "value": 1972,
       "display": "1972",
-      "sourceRef": "Wikidata Q216293 P577"
+      "sourceRef": "Wikidata Q216293 P577",
+      "famePercentile": 0.7689
     },
     {
       "id": "Q220665",
@@ -48,7 +56,8 @@
       "sub": "Taito",
       "value": 1978,
       "display": "1978",
-      "sourceRef": "Wikidata Q220665 P577"
+      "sourceRef": "Wikidata Q220665 P577",
+      "famePercentile": 0.5966
     },
     {
       "id": "Q173626",
@@ -56,7 +65,8 @@
       "sub": "Namco",
       "value": 1980,
       "display": "1980",
-      "sourceRef": "Wikidata Q173626 P577"
+      "sourceRef": "Wikidata Q173626 P577",
+      "famePercentile": 0.8992
     },
     {
       "id": "Q12384",
@@ -64,7 +74,8 @@
       "sub": "Nintendo",
       "value": 1981,
       "display": "1981",
-      "sourceRef": "Wikidata Q12384 P577"
+      "sourceRef": "Wikidata Q12384 P577",
+      "famePercentile": 0.5504
     },
     {
       "id": "Q11168",
@@ -72,7 +83,8 @@
       "sub": "Nintendo Entertainment Analysis & Development",
       "value": 1985,
       "display": "1985",
-      "sourceRef": "Wikidata Q11168 P577"
+      "sourceRef": "Wikidata Q11168 P577",
+      "famePercentile": 0.9412
     },
     {
       "id": "Q71910",
@@ -80,7 +92,8 @@
       "sub": "Alexey Pajitnov",
       "value": 1985,
       "display": "1985",
-      "sourceRef": "Wikidata Q71910 P577"
+      "sourceRef": "Wikidata Q71910 P577",
+      "famePercentile": 0.9832
     },
     {
       "id": "Q12395",
@@ -88,7 +101,8 @@
       "sub": "Nintendo",
       "value": 1986,
       "display": "1986",
-      "sourceRef": "Wikidata Q12395 P577"
+      "sourceRef": "Wikidata Q12395 P577",
+      "famePercentile": 0.2899
     },
     {
       "id": "Q639619",
@@ -96,7 +110,8 @@
       "sub": "Nintendo Entertainment Analysis & Development",
       "value": 1988,
       "display": "1988",
-      "sourceRef": "Wikidata Q639619 P577"
+      "sourceRef": "Wikidata Q639619 P577",
+      "famePercentile": 0.2899
     },
     {
       "id": "Q853143",
@@ -104,7 +119,8 @@
       "sub": "Nintendo Entertainment Analysis & Development",
       "value": 1990,
       "display": "1990",
-      "sourceRef": "Wikidata Q853143 P577"
+      "sourceRef": "Wikidata Q853143 P577",
+      "famePercentile": 0.2899
     },
     {
       "id": "Q368286",
@@ -112,7 +128,8 @@
       "sub": "MicroProse",
       "value": 1991,
       "display": "1991",
-      "sourceRef": "Wikidata Q368286 P577"
+      "sourceRef": "Wikidata Q368286 P577",
+      "famePercentile": 0.0252
     },
     {
       "id": "Q220960",
@@ -120,7 +137,8 @@
       "sub": "Blizzard North",
       "value": 1996,
       "display": "1996",
-      "sourceRef": "Wikidata Q220960 P577"
+      "sourceRef": "Wikidata Q220960 P577",
+      "famePercentile": 0.0252
     },
     {
       "id": "Q217423",
@@ -128,7 +146,8 @@
       "sub": "id Software",
       "value": 1996,
       "display": "1996",
-      "sourceRef": "Wikidata Q217423 P577"
+      "sourceRef": "Wikidata Q217423 P577",
+      "famePercentile": 0.0966
     },
     {
       "id": "Q216995",
@@ -136,7 +155,8 @@
       "sub": "Nintendo Entertainment Analysis & Development",
       "value": 1996,
       "display": "1996",
-      "sourceRef": "Wikidata Q216995 P577"
+      "sourceRef": "Wikidata Q216995 P577",
+      "famePercentile": 0.5504
     },
     {
       "id": "Q207786",
@@ -144,7 +164,8 @@
       "sub": "Bandai",
       "value": 1996,
       "display": "1996",
-      "sourceRef": "Wikidata Q207786 P577"
+      "sourceRef": "Wikidata Q207786 P577",
+      "famePercentile": 0.2899
     },
     {
       "id": "Q220767",
@@ -152,7 +173,8 @@
       "sub": "Ensemble Studios",
       "value": 1997,
       "display": "1997",
-      "sourceRef": "Wikidata Q220767 P577"
+      "sourceRef": "Wikidata Q220767 P577",
+      "famePercentile": 0.4538
     },
     {
       "id": "Q60102",
@@ -160,7 +182,8 @@
       "sub": "Black Isle Studios",
       "value": 1997,
       "display": "1997",
-      "sourceRef": "Wikidata Q60102 P577"
+      "sourceRef": "Wikidata Q60102 P577",
+      "famePercentile": 0.3782
     },
     {
       "id": "Q214232",
@@ -168,7 +191,8 @@
       "sub": "Square",
       "value": 1997,
       "display": "1997",
-      "sourceRef": "Wikidata Q214232 P577"
+      "sourceRef": "Wikidata Q214232 P577",
+      "famePercentile": 0.4538
     },
     {
       "id": "Q94501",
@@ -176,7 +200,8 @@
       "sub": "Rockstar North",
       "value": 1998,
       "display": "1998",
-      "sourceRef": "Wikidata Q94501 P577"
+      "sourceRef": "Wikidata Q94501 P577",
+      "famePercentile": 0.7059
     },
     {
       "id": "Q279744",
@@ -184,7 +209,8 @@
       "sub": "Valve Corporation",
       "value": 1998,
       "display": "1998",
-      "sourceRef": "Wikidata Q279744 P577"
+      "sourceRef": "Wikidata Q279744 P577",
+      "famePercentile": 0.8824
     },
     {
       "id": "Q6582527",
@@ -192,7 +218,8 @@
       "sub": "Konami",
       "value": 1998,
       "display": "1998",
-      "sourceRef": "Wikidata Q6582527 P577"
+      "sourceRef": "Wikidata Q6582527 P577",
+      "famePercentile": 0.4538
     },
     {
       "id": "Q165929",
@@ -200,7 +227,8 @@
       "sub": "Blizzard Entertainment",
       "value": 1998,
       "display": "1998",
-      "sourceRef": "Wikidata Q165929 P577"
+      "sourceRef": "Wikidata Q165929 P577",
+      "famePercentile": 0.8655
     },
     {
       "id": "Q34852",
@@ -208,7 +236,8 @@
       "sub": "Ensemble Studios",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q34852 P577"
+      "sourceRef": "Wikidata Q34852 P577",
+      "famePercentile": 0.6765
     },
     {
       "id": "Q163628",
@@ -216,7 +245,8 @@
       "sub": "Valve Corporation",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q163628 P577"
+      "sourceRef": "Wikidata Q163628 P577",
+      "famePercentile": 0.8319
     },
     {
       "id": "Q245006",
@@ -224,7 +254,8 @@
       "sub": "Square",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q245006 P577"
+      "sourceRef": "Wikidata Q245006 P577",
+      "famePercentile": 0.0252
     },
     {
       "id": "Q94460",
@@ -232,7 +263,8 @@
       "sub": "Rockstar North",
       "value": 1999,
       "display": "1999",
-      "sourceRef": "Wikidata Q94460 P577"
+      "sourceRef": "Wikidata Q94460 P577",
+      "famePercentile": 0.5966
     },
     {
       "id": "Q244033",
@@ -240,7 +272,8 @@
       "sub": "Blizzard North",
       "value": 2000,
       "display": "2000",
-      "sourceRef": "Wikidata Q244033 P577"
+      "sourceRef": "Wikidata Q244033 P577",
+      "famePercentile": 0.0966
     },
     {
       "id": "Q184816",
@@ -248,7 +281,8 @@
       "sub": "Maxis",
       "value": 2000,
       "display": "2000",
-      "sourceRef": "Wikidata Q184816 P577"
+      "sourceRef": "Wikidata Q184816 P577",
+      "famePercentile": 0.7689
     },
     {
       "id": "Q223381",
@@ -256,7 +290,8 @@
       "sub": "Square",
       "value": 2001,
       "display": "2001",
-      "sourceRef": "Wikidata Q223381 P577"
+      "sourceRef": "Wikidata Q223381 P577",
+      "famePercentile": 0.0966
     },
     {
       "id": "Q149106",
@@ -264,7 +299,8 @@
       "sub": "Rockstar North",
       "value": 2001,
       "display": "2001",
-      "sourceRef": "Wikidata Q149106 P577"
+      "sourceRef": "Wikidata Q149106 P577",
+      "famePercentile": 0.916
     },
     {
       "id": "Q276217",
@@ -272,7 +308,8 @@
       "sub": "Bungie & Gearbox Software",
       "value": 2001,
       "display": "2001",
-      "sourceRef": "Wikidata Q276217 P577"
+      "sourceRef": "Wikidata Q276217 P577",
+      "famePercentile": 0.3782
     },
     {
       "id": "Q1175156",
@@ -280,7 +317,8 @@
       "sub": "Remedy Entertainment",
       "value": 2001,
       "display": "2001",
-      "sourceRef": "Wikidata Q1175156 P577"
+      "sourceRef": "Wikidata Q1175156 P577",
+      "famePercentile": 0.5042
     },
     {
       "id": "Q187732",
@@ -288,7 +326,8 @@
       "sub": "Jagex",
       "value": 2001,
       "display": "2001",
-      "sourceRef": "Wikidata Q187732 P577"
+      "sourceRef": "Wikidata Q187732 P577",
+      "famePercentile": 0.1849
     },
     {
       "id": "Q271062",
@@ -296,7 +335,8 @@
       "sub": "Ensemble Studios & SkyBox Labs",
       "value": 2002,
       "display": "2002",
-      "sourceRef": "Wikidata Q271062 P577"
+      "sourceRef": "Wikidata Q271062 P577",
+      "famePercentile": 0.0966
     },
     {
       "id": "Q94671",
@@ -304,7 +344,8 @@
       "sub": "Rockstar North",
       "value": 2002,
       "display": "2002",
-      "sourceRef": "Wikidata Q94671 P577"
+      "sourceRef": "Wikidata Q94671 P577",
+      "famePercentile": 0.9412
     },
     {
       "id": "Q213217",
@@ -312,7 +353,8 @@
       "sub": "2K Czech",
       "value": 2002,
       "display": "2002",
-      "sourceRef": "Wikidata Q213217 P577"
+      "sourceRef": "Wikidata Q213217 P577",
+      "famePercentile": 0.6765
     },
     {
       "id": "Q207948",
@@ -320,7 +362,8 @@
       "sub": "Blizzard Entertainment",
       "value": 2002,
       "display": "2002",
-      "sourceRef": "Wikidata Q207948 P577"
+      "sourceRef": "Wikidata Q207948 P577",
+      "famePercentile": 0.5504
     },
     {
       "id": "Q211096",
@@ -328,7 +371,8 @@
       "sub": "Infinity Ward",
       "value": 2003,
       "display": "2003",
-      "sourceRef": "Wikidata Q211096 P577"
+      "sourceRef": "Wikidata Q211096 P577",
+      "famePercentile": 0.5042
     },
     {
       "id": "Q106827",
@@ -336,7 +380,8 @@
       "sub": "Linden Lab",
       "value": 2003,
       "display": "2003",
-      "sourceRef": "Wikidata Q106827 P577"
+      "sourceRef": "Wikidata Q106827 P577",
+      "famePercentile": 0.7059
     },
     {
       "id": "Q337865",
@@ -344,7 +389,8 @@
       "sub": "Crytek",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q337865 P577"
+      "sourceRef": "Wikidata Q337865 P577",
+      "famePercentile": 0.2899
     },
     {
       "id": "Q83265",
@@ -352,7 +398,8 @@
       "sub": "Rockstar North",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q83265 P577"
+      "sourceRef": "Wikidata Q83265 P577",
+      "famePercentile": 0.9706
     },
     {
       "id": "Q193581",
@@ -360,7 +407,8 @@
       "sub": "Valve Corporation",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q193581 P577"
+      "sourceRef": "Wikidata Q193581 P577",
+      "famePercentile": 0.8067
     },
     {
       "id": "Q182771",
@@ -368,7 +416,8 @@
       "sub": "Maxis",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q182771 P577"
+      "sourceRef": "Wikidata Q182771 P577",
+      "famePercentile": 0.6429
     },
     {
       "id": "Q170331",
@@ -376,7 +425,8 @@
       "sub": "Travian Games",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q170331 P577"
+      "sourceRef": "Wikidata Q170331 P577",
+      "famePercentile": 0.6429
     },
     {
       "id": "Q131007",
@@ -384,7 +434,8 @@
       "sub": "Blizzard Entertainment",
       "value": 2004,
       "display": "2004",
-      "sourceRef": "Wikidata Q131007 P577"
+      "sourceRef": "Wikidata Q131007 P577",
+      "famePercentile": 0.9412
     },
     {
       "id": "Q34869",
@@ -392,7 +443,8 @@
       "sub": "Ensemble Studios & Glu Mobile",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q34869 P577"
+      "sourceRef": "Wikidata Q34869 P577",
+      "famePercentile": 0.0252
     },
     {
       "id": "Q210298",
@@ -400,7 +452,8 @@
       "sub": "Infinity Ward & Aspyr",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q210298 P577"
+      "sourceRef": "Wikidata Q210298 P577",
+      "famePercentile": 0.1849
     },
     {
       "id": "Q2377",
@@ -408,7 +461,8 @@
       "sub": "Firaxis Games & Soren Johnson",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q2377 P577"
+      "sourceRef": "Wikidata Q2377 P577",
+      "famePercentile": 0.1849
     },
     {
       "id": "Q94778",
@@ -416,7 +470,8 @@
       "sub": "Rockstar Leeds",
       "value": 2005,
       "display": "2005",
-      "sourceRef": "Wikidata Q94778 P577"
+      "sourceRef": "Wikidata Q94778 P577",
+      "famePercentile": 0.5042
     },
     {
       "id": "Q308961",
@@ -424,7 +479,8 @@
       "sub": "Treyarch & Exakt Entertainment",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q308961 P577"
+      "sourceRef": "Wikidata Q308961 P577",
+      "famePercentile": 0.0966
     },
     {
       "id": "Q94640",
@@ -432,7 +488,8 @@
       "sub": "Rockstar Leeds",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q94640 P577"
+      "sourceRef": "Wikidata Q94640 P577",
+      "famePercentile": 0.2899
     },
     {
       "id": "Q219795",
@@ -440,7 +497,8 @@
       "sub": "EA Vancouver",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q219795 P577"
+      "sourceRef": "Wikidata Q219795 P577",
+      "famePercentile": 0.0966
     },
     {
       "id": "Q692989",
@@ -448,7 +506,8 @@
       "sub": "Roblox Corporation",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q692989 P577"
+      "sourceRef": "Wikidata Q692989 P577",
+      "famePercentile": 0.9706
     },
     {
       "id": "Q49607",
@@ -456,7 +515,8 @@
       "sub": "Bethesda Game Studios",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q49607 P577"
+      "sourceRef": "Wikidata Q49607 P577",
+      "famePercentile": 0.1849
     },
     {
       "id": "Q71936",
@@ -464,7 +524,8 @@
       "sub": "Nintendo Entertainment Analysis & Development",
       "value": 2006,
       "display": "2006",
-      "sourceRef": "Wikidata Q71936 P577"
+      "sourceRef": "Wikidata Q71936 P577",
+      "famePercentile": 0.1849
     },
     {
       "id": "Q200864",
@@ -472,7 +533,8 @@
       "sub": "Ubisoft Montreal",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q200864 P577"
+      "sourceRef": "Wikidata Q200864 P577",
+      "famePercentile": 0.7353
     },
     {
       "id": "Q57270",
@@ -480,7 +542,8 @@
       "sub": "Irrational Games",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q57270 P577"
+      "sourceRef": "Wikidata Q57270 P577",
+      "famePercentile": 0.6765
     },
     {
       "id": "Q76255",
@@ -488,7 +551,8 @@
       "sub": "Infinity Ward & Treyarch",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q76255 P577"
+      "sourceRef": "Wikidata Q76255 P577",
+      "famePercentile": 0.7689
     },
     {
       "id": "Q274897",
@@ -496,7 +560,8 @@
       "sub": "Valve Corporation",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q274897 P577"
+      "sourceRef": "Wikidata Q274897 P577",
+      "famePercentile": 0.7689
     },
     {
       "id": "Q215861",
@@ -504,7 +569,8 @@
       "sub": "GSC Game World",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q215861 P577"
+      "sourceRef": "Wikidata Q215861 P577",
+      "famePercentile": 0.1849
     },
     {
       "id": "Q382108",
@@ -512,7 +578,8 @@
       "sub": "Valve Corporation",
       "value": 2007,
       "display": "2007",
-      "sourceRef": "Wikidata Q382108 P577"
+      "sourceRef": "Wikidata Q382108 P577",
+      "famePercentile": 0.8824
     },
     {
       "id": "Q207797",
@@ -520,7 +587,8 @@
       "sub": "Treyarch & Arkane Studios",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q207797 P577"
+      "sourceRef": "Wikidata Q207797 P577",
+      "famePercentile": 0.5966
     },
     {
       "id": "Q221164",
@@ -528,7 +596,8 @@
       "sub": "Bethesda Game Studios",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q221164 P577"
+      "sourceRef": "Wikidata Q221164 P577",
+      "famePercentile": 0.3782
     },
     {
       "id": "Q94797",
@@ -536,7 +605,8 @@
       "sub": "Rockstar North",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q94797 P577"
+      "sourceRef": "Wikidata Q94797 P577",
+      "famePercentile": 0.958
     },
     {
       "id": "Q323981",
@@ -544,7 +614,8 @@
       "sub": "Valve Corporation",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q323981 P577"
+      "sourceRef": "Wikidata Q323981 P577",
+      "famePercentile": 0.4202
     },
     {
       "id": "Q210844",
@@ -552,7 +623,8 @@
       "sub": "Maxis",
       "value": 2008,
       "display": "2008",
-      "sourceRef": "Wikidata Q210844 P577"
+      "sourceRef": "Wikidata Q210844 P577",
+      "famePercentile": 0.5042
     },
     {
       "id": "Q4558721",
@@ -560,7 +632,8 @@
       "sub": "Rovio Entertainment",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q4558721 P577"
+      "sourceRef": "Wikidata Q4558721 P577",
+      "famePercentile": 0.2899
     },
     {
       "id": "Q211735",
@@ -568,7 +641,8 @@
       "sub": "Ubisoft Montreal",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q211735 P577"
+      "sourceRef": "Wikidata Q211735 P577",
+      "famePercentile": 0.1849
     },
     {
       "id": "Q486351",
@@ -576,7 +650,8 @@
       "sub": "Infinity Ward & Aspyr",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q486351 P577"
+      "sourceRef": "Wikidata Q486351 P577",
+      "famePercentile": 0.6429
     },
     {
       "id": "Q223341",
@@ -584,7 +659,8 @@
       "sub": "Riot Games",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q223341 P577"
+      "sourceRef": "Wikidata Q223341 P577",
+      "famePercentile": 0.8571
     },
     {
       "id": "Q49740",
@@ -592,7 +668,8 @@
       "sub": "Microsoft & Mojang Studios",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q49740 P577"
+      "sourceRef": "Wikidata Q49740 P577",
+      "famePercentile": 1.0
     },
     {
       "id": "Q379128",
@@ -600,7 +677,8 @@
       "sub": "PopCap Games",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q379128 P577"
+      "sourceRef": "Wikidata Q379128 P577",
+      "famePercentile": 0.4538
     },
     {
       "id": "Q185482",
@@ -608,7 +686,8 @@
       "sub": "Maxis & EA Mobile",
       "value": 2009,
       "display": "2009",
-      "sourceRef": "Wikidata Q185482 P577"
+      "sourceRef": "Wikidata Q185482 P577",
+      "famePercentile": 0.7059
     },
     {
       "id": "Q677351",
@@ -616,7 +695,8 @@
       "sub": "Ubisoft Montreal",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q677351 P577"
+      "sourceRef": "Wikidata Q677351 P577",
+      "famePercentile": 0.0252
     },
     {
       "id": "Q207986",
@@ -624,7 +704,8 @@
       "sub": "Treyarch",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q207986 P577"
+      "sourceRef": "Wikidata Q207986 P577",
+      "famePercentile": 0.2899
     },
     {
       "id": "Q59154",
@@ -632,7 +713,8 @@
       "sub": "2K Czech",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q59154 P577"
+      "sourceRef": "Wikidata Q59154 P577",
+      "famePercentile": 0.2899
     },
     {
       "id": "Q548203",
@@ -640,7 +722,8 @@
       "sub": "Rockstar San Diego",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q548203 P577"
+      "sourceRef": "Wikidata Q548203 P577",
+      "famePercentile": 0.5042
     },
     {
       "id": "Q590342",
@@ -648,7 +731,8 @@
       "sub": "Wargaming",
       "value": 2010,
       "display": "2010",
-      "sourceRef": "Wikidata Q590342 P577"
+      "sourceRef": "Wikidata Q590342 P577",
+      "famePercentile": 0.2899
     },
     {
       "id": "Q791454",
@@ -656,7 +740,8 @@
       "sub": "DICE",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q791454 P577"
+      "sourceRef": "Wikidata Q791454 P577",
+      "famePercentile": 0.0252
     },
     {
       "id": "Q486233",
@@ -664,7 +749,8 @@
       "sub": "Infinity Ward & Treyarch",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q486233 P577"
+      "sourceRef": "Wikidata Q486233 P577",
+      "famePercentile": 0.4538
     },
     {
       "id": "Q279446",
@@ -672,7 +758,8 @@
       "sub": "Valve Corporation",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q279446 P577"
+      "sourceRef": "Wikidata Q279446 P577",
+      "famePercentile": 0.5042
     },
     {
       "id": "Q332697",
@@ -680,7 +767,8 @@
       "sub": "505 Games & Re-Logic",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q332697 P577"
+      "sourceRef": "Wikidata Q332697 P577",
+      "famePercentile": 0.5042
     },
     {
       "id": "Q323862",
@@ -688,7 +776,8 @@
       "sub": "Bethesda Game Studios",
       "value": 2011,
       "display": "2011",
-      "sourceRef": "Wikidata Q323862 P577"
+      "sourceRef": "Wikidata Q323862 P577",
+      "famePercentile": 0.8403
     },
     {
       "id": "Q380918",
@@ -696,7 +785,8 @@
       "sub": "Treyarch",
       "value": 2012,
       "display": "2012",
-      "sourceRef": "Wikidata Q380918 P577"
+      "sourceRef": "Wikidata Q380918 P577",
+      "famePercentile": 0.0966
     },
     {
       "id": "Q8768018",
@@ -704,7 +794,8 @@
       "sub": "King",
       "value": 2012,
       "display": "2012",
-      "sourceRef": "Wikidata Q8768018 P577"
+      "sourceRef": "Wikidata Q8768018 P577",
+      "famePercentile": 0.3782
     },
     {
       "id": "Q13399098",
@@ -712,7 +803,8 @@
       "sub": "Supercell",
       "value": 2012,
       "display": "2012",
-      "sourceRef": "Wikidata Q13399098 P577"
+      "sourceRef": "Wikidata Q13399098 P577",
+      "famePercentile": 0.8487
     },
     {
       "id": "Q842146",
@@ -720,7 +812,8 @@
       "sub": "Valve Corporation",
       "value": 2012,
       "display": "2012",
-      "sourceRef": "Wikidata Q842146 P577"
+      "sourceRef": "Wikidata Q842146 P577",
+      "famePercentile": 0.7689
     },
     {
       "id": "Q244030",
@@ -728,7 +821,8 @@
       "sub": "Blizzard Entertainment",
       "value": 2012,
       "display": "2012",
-      "sourceRef": "Wikidata Q244030 P577"
+      "sourceRef": "Wikidata Q244030 P577",
+      "famePercentile": 0.1849
     },
     {
       "id": "Q2632206",
@@ -736,7 +830,8 @@
       "sub": "SCS Software",
       "value": 2012,
       "display": "2012",
-      "sourceRef": "Wikidata Q2632206 P577"
+      "sourceRef": "Wikidata Q2632206 P577",
+      "famePercentile": 0.3782
     },
     {
       "id": "Q796529",
@@ -744,7 +839,8 @@
       "sub": "Massive Entertainment",
       "value": 2012,
       "display": "2012",
-      "sourceRef": "Wikidata Q796529 P577"
+      "sourceRef": "Wikidata Q796529 P577",
+      "famePercentile": 0.5966
     },
     {
       "id": "Q9176944",
@@ -752,7 +848,8 @@
       "sub": "Kiloo & SYBO Games",
       "value": 2012,
       "display": "2012",
-      "sourceRef": "Wikidata Q9176944 P577"
+      "sourceRef": "Wikidata Q9176944 P577",
+      "famePercentile": 0.4202
     },
     {
       "id": "Q4052939",
@@ -760,7 +857,8 @@
       "sub": "Gaijin Entertainment",
       "value": 2012,
       "display": "2012",
-      "sourceRef": "Wikidata Q4052939 P577"
+      "sourceRef": "Wikidata Q4052939 P577",
+      "famePercentile": 0.2899
     },
     {
       "id": "Q6052688",
@@ -768,7 +866,8 @@
       "sub": "Ubisoft Montreal",
       "value": 2013,
       "display": "2013",
-      "sourceRef": "Wikidata Q6052688 P577"
+      "sourceRef": "Wikidata Q6052688 P577",
+      "famePercentile": 0.1849
     },
     {
       "id": "Q12147068",
@@ -776,7 +875,8 @@
       "sub": "Infinity Ward",
       "value": 2013,
       "display": "2013",
-      "sourceRef": "Wikidata Q12147068 P577"
+      "sourceRef": "Wikidata Q12147068 P577",
+      "famePercentile": 0.0966
     },
     {
       "id": "Q771541",
@@ -784,7 +884,8 @@
       "sub": "Valve Corporation",
       "value": 2013,
       "display": "2013",
-      "sourceRef": "Wikidata Q771541 P577"
+      "sourceRef": "Wikidata Q771541 P577",
+      "famePercentile": 0.7689
     },
     {
       "id": "Q17452",
@@ -792,7 +893,8 @@
       "sub": "Rockstar North",
       "value": 2013,
       "display": "2013",
-      "sourceRef": "Wikidata Q17452 P577"
+      "sourceRef": "Wikidata Q17452 P577",
+      "famePercentile": 0.9916
     },
     {
       "id": "Q1986744",
@@ -800,7 +902,8 @@
       "sub": "Naughty Dog",
       "value": 2013,
       "display": "2013",
-      "sourceRef": "Wikidata Q1986744 P577"
+      "sourceRef": "Wikidata Q1986744 P577",
+      "famePercentile": 0.7353
     },
     {
       "id": "Q16743064",
@@ -808,7 +911,8 @@
       "sub": "Sledgehammer Games",
       "value": 2014,
       "display": "2014",
-      "sourceRef": "Wikidata Q16743064 P577"
+      "sourceRef": "Wikidata Q16743064 P577",
+      "famePercentile": 0.0252
     },
     {
       "id": "Q15992359",
@@ -816,7 +920,8 @@
       "sub": "Ubisoft Montreal",
       "value": 2014,
       "display": "2014",
-      "sourceRef": "Wikidata Q15992359 P577"
+      "sourceRef": "Wikidata Q15992359 P577",
+      "famePercentile": 0.1849
     },
     {
       "id": "Q12579896",
@@ -824,7 +929,8 @@
       "sub": "Maxis & The Sims Studio",
       "value": 2014,
       "display": "2014",
-      "sourceRef": "Wikidata Q12579896 P577"
+      "sourceRef": "Wikidata Q12579896 P577",
+      "famePercentile": 0.5966
     },
     {
       "id": "Q20012932",
@@ -832,7 +938,8 @@
       "sub": "Matheus Valadares",
       "value": 2015,
       "display": "2015",
-      "sourceRef": "Wikidata Q20012932 P577"
+      "sourceRef": "Wikidata Q20012932 P577",
+      "famePercentile": 0.3782
     },
     {
       "id": "Q10493813",
@@ -840,7 +947,8 @@
       "sub": "Bethesda Game Studios",
       "value": 2015,
       "display": "2015",
-      "sourceRef": "Wikidata Q10493813 P577"
+      "sourceRef": "Wikidata Q10493813 P577",
+      "famePercentile": 0.0966
     },
     {
       "id": "Q4267401",
@@ -848,7 +956,8 @@
       "sub": "CD Projekt RED",
       "value": 2015,
       "display": "2015",
-      "sourceRef": "Wikidata Q4267401 P577"
+      "sourceRef": "Wikidata Q4267401 P577",
+      "famePercentile": 0.6765
     },
     {
       "id": "Q21039924",
@@ -856,7 +965,8 @@
       "sub": "Toby Fox & 8-4",
       "value": 2015,
       "display": "2015",
-      "sourceRef": "Wikidata Q21039924 P577"
+      "sourceRef": "Wikidata Q21039924 P577",
+      "famePercentile": 0.7227
     },
     {
       "id": "Q22095476",
@@ -864,7 +974,8 @@
       "sub": "Supercell",
       "value": 2016,
       "display": "2016",
-      "sourceRef": "Wikidata Q22095476 P577"
+      "sourceRef": "Wikidata Q22095476 P577",
+      "famePercentile": 0.5966
     },
     {
       "id": "Q15712701",
@@ -872,7 +983,8 @@
       "sub": "Paradox Development Studio",
       "value": 2016,
       "display": "2016",
-      "sourceRef": "Wikidata Q15712701 P577"
+      "sourceRef": "Wikidata Q15712701 P577",
+      "famePercentile": 0.3782
     },
     {
       "id": "Q20966579",
@@ -880,7 +992,8 @@
       "sub": "Niantic Games Team & Scopely",
       "value": 2016,
       "display": "2016",
-      "sourceRef": "Wikidata Q20966579 P577"
+      "sourceRef": "Wikidata Q20966579 P577",
+      "famePercentile": 0.916
     },
     {
       "id": "Q23013817",
@@ -888,7 +1001,8 @@
       "sub": "Eric Barone & ConcernedApe LLC",
       "value": 2016,
       "display": "2016",
-      "sourceRef": "Wikidata Q23013817 P577"
+      "sourceRef": "Wikidata Q23013817 P577",
+      "famePercentile": 0.2899
     },
     {
       "id": "Q349375",
@@ -896,7 +1010,8 @@
       "sub": "Epic Games",
       "value": 2017,
       "display": "2017",
-      "sourceRef": "Wikidata Q349375 P577"
+      "sourceRef": "Wikidata Q349375 P577",
+      "famePercentile": 0.8824
     },
     {
       "id": "Q28937399",
@@ -904,7 +1019,8 @@
       "sub": "PUBG Studios",
       "value": 2017,
       "display": "2017",
-      "sourceRef": "Wikidata Q28937399 P577"
+      "sourceRef": "Wikidata Q28937399 P577",
+      "famePercentile": 0.916
     },
     {
       "id": "Q17185964",
@@ -912,7 +1028,8 @@
       "sub": "Monolith Soft Inc.",
       "value": 2017,
       "display": "2017",
-      "sourceRef": "Wikidata Q17185964 P577"
+      "sourceRef": "Wikidata Q17185964 P577",
+      "famePercentile": 0.5966
     },
     {
       "id": "Q96417649",
@@ -920,7 +1037,8 @@
       "sub": "InnerSloth",
       "value": 2018,
       "display": "2018",
-      "sourceRef": "Wikidata Q96417649 P577"
+      "sourceRef": "Wikidata Q96417649 P577",
+      "famePercentile": 0.8193
     },
     {
       "id": "Q30330493",
@@ -928,7 +1046,8 @@
       "sub": "Supercell",
       "value": 2018,
       "display": "2018",
-      "sourceRef": "Wikidata Q30330493 P577"
+      "sourceRef": "Wikidata Q30330493 P577",
+      "famePercentile": 0.4202
     },
     {
       "id": "Q30015130",
@@ -936,7 +1055,8 @@
       "sub": "Ubisoft Montreal",
       "value": 2018,
       "display": "2018",
-      "sourceRef": "Wikidata Q30015130 P577"
+      "sourceRef": "Wikidata Q30015130 P577",
+      "famePercentile": 0.1849
     },
     {
       "id": "Q27438121",
@@ -944,7 +1064,8 @@
       "sub": "Rockstar San Diego",
       "value": 2018,
       "display": "2018",
-      "sourceRef": "Wikidata Q27438121 P577"
+      "sourceRef": "Wikidata Q27438121 P577",
+      "famePercentile": 0.7983
     },
     {
       "id": "Q61478103",
@@ -952,7 +1073,8 @@
       "sub": "Respawn Entertainment",
       "value": 2019,
       "display": "2019",
-      "sourceRef": "Wikidata Q61478103 P577"
+      "sourceRef": "Wikidata Q61478103 P577",
+      "famePercentile": 0.0966
     },
     {
       "id": "Q65059474",
@@ -960,7 +1082,8 @@
       "sub": "miHoYo",
       "value": 2020,
       "display": "2020",
-      "sourceRef": "Wikidata Q65059474 P577"
+      "sourceRef": "Wikidata Q65059474 P577",
+      "famePercentile": 0.8193
     },
     {
       "id": "Q27950674",
@@ -968,7 +1091,8 @@
       "sub": "Naughty Dog",
       "value": 2020,
       "display": "2020",
-      "sourceRef": "Wikidata Q27950674 P577"
+      "sourceRef": "Wikidata Q27950674 P577",
+      "famePercentile": 0.2899
     },
     {
       "id": "Q86919275",
@@ -976,7 +1100,8 @@
       "sub": "Riot Games",
       "value": 2020,
       "display": "2020",
-      "sourceRef": "Wikidata Q86919275 P577"
+      "sourceRef": "Wikidata Q86919275 P577",
+      "famePercentile": 0.5504
     },
     {
       "id": "Q110367996",
@@ -984,7 +1109,8 @@
       "sub": "Josh Wardle",
       "value": 2021,
       "display": "2021",
-      "sourceRef": "Wikidata Q110367996 P577"
+      "sourceRef": "Wikidata Q110367996 P577",
+      "famePercentile": 0.6429
     },
     {
       "id": "Q64826862",
@@ -992,7 +1118,8 @@
       "sub": "FromSoftware",
       "value": 2022,
       "display": "2022",
-      "sourceRef": "Wikidata Q64826862 P577"
+      "sourceRef": "Wikidata Q64826862 P577",
+      "famePercentile": 0.2899
     }
   ]
 }
