@@ -1,0 +1,365 @@
+// SixUp — spoiler-free share text and the 1080×1350 share card image (HTML5 canvas, no libraries).
+//
+// Nothing here reveals a card name, value or rank: the text and the image only carry the day, category,
+// score, time, shield result and, per slot, how far the player's card was from its true spot.
+
+import { formatDuration } from "../engine/index.js";
+import { splitSortLabel } from "./labels.js";
+import { LOGO_SRC } from "./logoBadge.js";
+
+export const SHARE_URL = "https://nexxus61.github.io/SixUp/";
+export const SHARE_URL_DISPLAY = "nexxus61.github.io/SixUp";
+export const CARD_WIDTH = 1080;
+export const CARD_HEIGHT = 1350;
+export const TONES = Object.freeze({
+  exact: { color: "#10B981", label: "Exact" },
+  near: { color: "#F59E0B", label: "1 off" },
+  far: { color: "#EF4444", label: "2+ off" },
+});
+
+function assertFinished(view) {
+  if (view?.status !== "finished") throw new TypeError("a finished game view is required");
+}
+
+/** "🛡️ Perfect Shield" or "💥 Shield Broken". */
+export function shieldLabel(view) {
+  return view.shieldIntact ? "🛡️ Perfect Shield" : "💥 Shield Broken";
+}
+
+/** "exact" | "near" | "far" for each of the player's 6 slots. */
+export function slotTones(view) {
+  return view.slots.map((slot) => {
+    const off = Math.abs(slot.delta);
+    return off === 0 ? "exact" : off === 1 ? "near" : "far";
+  });
+}
+
+/**
+ * Share text, e.g.
+ *   SixUp #12 · Capital Latitude
+ *   🏆 846 / 1000 · ⚡ 00:18.4 · 🛡️ Perfect Shield
+ *   🟩🟩🟨🟩🟩🟩
+ *   Can you beat my score? 👇
+ *   https://nexxus61.github.io/SixUp/
+ */
+export function formatShareText(view, shareUrl = SHARE_URL) {
+  assertFinished(view);
+  const practice = view.mode === "archive" ? " (Practice)" : "";
+  return [
+    `SixUp #${view.dayNumber}${practice} · ${view.title}`,
+    `🏆 ${view.score.total} / 1000 · ⚡ ${formatDuration(view.elapsedMs)} · ${shieldLabel(view)}`,
+    view.slots.map((slot) => slot.slotEmoji).join(""),
+    "Can you beat my score? 👇",
+    shareUrl,
+  ].join("\n");
+}
+
+/** Everything the image shows, as plain data (no card labels, values or ranks). */
+export function buildShareCardModel(view) {
+  assertFinished(view);
+  const { top, bottom } = splitSortLabel(view.sortLabel, view.direction);
+  return {
+    heading: `SixUp #${view.dayNumber}`,
+    practice: view.mode === "archive",
+    category: view.title,
+    direction: { top, bottom },
+    scoreText: String(view.score.total),
+    maxText: " / 1000",
+    timeText: formatDuration(view.elapsedMs),
+    shieldIntact: view.shieldIntact,
+    shieldText: view.shieldIntact ? "Perfect Shield" : "Shield Broken",
+    slots: slotTones(view).map((tone, i) => ({ slot: i + 1, tone })),
+    challenge: `Can you beat my ${view.score.total}?`,
+    url: SHARE_URL_DISPLAY,
+  };
+}
+
+export function shareFileName(view) {
+  return `sixup-day-${view.dayNumber}.png`;
+}
+
+// ---------------------------------------------------------------------------
+// Canvas drawing
+// ---------------------------------------------------------------------------
+const FONT_STACK = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+const font = (weight, size) => `${weight} ${size}px ${FONT_STACK}`;
+const C = {
+  bg: "#0D1117", card: "#161B22", border: "#2B3340", text: "#F0F6FC", muted: "#8B949E", soft: "#C9D1D9",
+  indigo: "#6366F1", indigoText: "#A5B4FC", indigoLink: "#818CF8", amber: "#FBBF24", green: "#34D399", red: "#F87171",
+};
+
+function roundRect(ctx, x, y, w, h, r) {
+  const radius = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
+}
+
+function fitText(ctx, text, maxWidth) {
+  if (ctx.measureText(text).width <= maxWidth) return text;
+  let cut = text;
+  while (cut.length > 1 && ctx.measureText(`${cut}…`).width > maxWidth) cut = cut.slice(0, -1);
+  return `${cut.trimEnd()}…`;
+}
+
+function triangle(ctx, x, cy, size, up, color) {
+  ctx.beginPath();
+  if (up) {
+    ctx.moveTo(x, cy + size * 0.45); ctx.lineTo(x + size, cy + size * 0.45); ctx.lineTo(x + size / 2, cy - size * 0.5);
+  } else {
+    ctx.moveTo(x, cy - size * 0.45); ctx.lineTo(x + size, cy - size * 0.45); ctx.lineTo(x + size / 2, cy + size * 0.5);
+  }
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function bolt(ctx, cx, cy, s, color) {
+  ctx.beginPath();
+  ctx.moveTo(cx + 0.1 * s, cy - 0.5 * s);
+  ctx.lineTo(cx - 0.32 * s, cy + 0.08 * s);
+  ctx.lineTo(cx - 0.02 * s, cy + 0.08 * s);
+  ctx.lineTo(cx - 0.12 * s, cy + 0.5 * s);
+  ctx.lineTo(cx + 0.32 * s, cy - 0.1 * s);
+  ctx.lineTo(cx + 0.02 * s, cy - 0.1 * s);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function shield(ctx, cx, cy, s, color, broken) {
+  ctx.save();
+  ctx.translate(cx - s / 2, cy - s / 2);
+  ctx.scale(s / 24, s / 24);
+  ctx.beginPath();
+  ctx.moveTo(12, 2.5); ctx.lineTo(4.5, 5.5); ctx.lineTo(4.5, 11.2);
+  ctx.bezierCurveTo(4.5, 15.8, 7.7, 19.6, 12, 21.5);
+  ctx.bezierCurveTo(16.3, 19.6, 19.5, 15.8, 19.5, 11.2);
+  ctx.lineTo(19.5, 5.5); ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.globalAlpha = 0.22; ctx.fill(); ctx.globalAlpha = 1;
+  ctx.lineWidth = 2; ctx.strokeStyle = color; ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.stroke();
+  ctx.beginPath();
+  if (broken) { ctx.moveTo(12.6, 5.6); ctx.lineTo(10.4, 10.6); ctx.lineTo(13.6, 12.6); ctx.lineTo(11.2, 17.4); }
+  else { ctx.moveTo(8.6, 12); ctx.lineTo(11, 14.4); ctx.lineTo(15.6, 9.6); }
+  ctx.stroke();
+  ctx.restore();
+}
+
+function pillWidth(ctx, text) {
+  ctx.font = font(700, 32);
+  return 26 + 36 + 14 + ctx.measureText(text).width + 30;
+}
+
+function pill(ctx, x, y, text, icon, textColor) {
+  const w = pillWidth(ctx, text);
+  roundRect(ctx, x, y, w, 68, 34);
+  ctx.fillStyle = "rgba(255, 255, 255, 0.035)";
+  ctx.fill();
+  ctx.lineWidth = 2; ctx.strokeStyle = C.border; ctx.stroke();
+  icon(x + 26 + 18, y + 34);
+  ctx.font = font(700, 32);
+  ctx.fillStyle = textColor;
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, x + 26 + 36 + 14, y + 35);
+  return w;
+}
+
+/**
+ * Draw the card. Pure drawing: needs a 2D context and, optionally, the loaded logo image.
+ * @param {CanvasRenderingContext2D} ctx
+ * @param {ReturnType<typeof buildShareCardModel>} model
+ * @param {CanvasImageSource|null} logo
+ */
+export function drawShareCard(ctx, model, logo = null) {
+  const W = CARD_WIDTH;
+  ctx.save();
+  ctx.textBaseline = "alphabetic";
+  ctx.textAlign = "left";
+
+  // background + faint indigo ambient glow at the top
+  ctx.fillStyle = C.bg;
+  ctx.fillRect(0, 0, W, CARD_HEIGHT);
+  const glow = ctx.createRadialGradient(W / 2, -40, 40, W / 2, -40, 820);
+  glow.addColorStop(0, "rgba(99, 102, 241, 0.30)");
+  glow.addColorStop(1, "rgba(99, 102, 241, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, CARD_HEIGHT);
+
+  // main card
+  roundRect(ctx, 56, 56, W - 112, CARD_HEIGHT - 112, 56);
+  ctx.fillStyle = C.card;
+  ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = C.border; ctx.stroke();
+
+  // header: logo, title, category, direction
+  const lx = 112; const ly = 112; const ls = 136;
+  ctx.save();
+  roundRect(ctx, lx, ly, ls, ls, 30);
+  ctx.fillStyle = C.bg; ctx.fill();
+  ctx.clip();
+  if (logo) ctx.drawImage(logo, lx, ly, ls, ls);
+  ctx.restore();
+  roundRect(ctx, lx, ly, ls, ls, 30);
+  ctx.lineWidth = 2; ctx.strokeStyle = "rgba(148, 163, 184, 0.28)"; ctx.stroke();
+
+  const tx = lx + ls + 34;
+  const textMax = W - 56 - 48 - tx;
+  ctx.font = font(800, 58);
+  ctx.fillStyle = C.text;
+  ctx.fillText(model.heading, tx, 168);
+  if (model.practice) {
+    const hw = ctx.measureText(model.heading).width;
+    ctx.font = font(700, 26);
+    const pw = ctx.measureText("Practice").width + 36;
+    roundRect(ctx, tx + hw + 18, 128, pw, 46, 23);
+    ctx.fillStyle = "rgba(99, 102, 241, 0.20)"; ctx.fill();
+    ctx.fillStyle = C.indigoText;
+    ctx.fillText("Practice", tx + hw + 36, 160);
+  }
+  ctx.font = font(650, 40);
+  ctx.fillStyle = C.soft;
+  ctx.fillText(fitText(ctx, model.category, textMax), tx, 220);
+
+  let dirSize = 30;
+  const dirWidth = () => {
+    ctx.font = font(700, dirSize);
+    return dirSize * 0.9 * 2 + ctx.measureText(` ${model.direction.top}  →  `).width
+      + ctx.measureText(` ${model.direction.bottom}`).width;
+  };
+  while (dirSize > 20 && dirWidth() > textMax) dirSize -= 2;
+  let dx = tx;
+  const dy = 262;
+  triangle(ctx, dx, dy - dirSize * 0.33, dirSize * 0.9, true, C.indigoLink);
+  dx += dirSize * 0.9;
+  ctx.fillStyle = C.indigoLink;
+  const first = ` ${model.direction.top}  →  `;
+  ctx.fillText(first, dx, dy);
+  dx += ctx.measureText(first).width;
+  triangle(ctx, dx, dy - dirSize * 0.33, dirSize * 0.9, false, C.indigoLink);
+  dx += dirSize * 0.9;
+  ctx.fillText(fitText(ctx, ` ${model.direction.bottom}`, W - 104 - dx), dx, dy);
+
+  ctx.fillStyle = C.border;
+  ctx.fillRect(112, 312, W - 224, 2);
+
+  // score
+  ctx.font = font(850, 220);
+  const sw = ctx.measureText(model.scoreText).width;
+  ctx.font = font(700, 64);
+  const mw = ctx.measureText(model.maxText).width;
+  const sx = (W - sw - mw) / 2;
+  ctx.font = font(850, 220);
+  ctx.fillStyle = C.text;
+  ctx.fillText(model.scoreText, sx, 538);
+  ctx.font = font(700, 64);
+  ctx.fillStyle = C.muted;
+  ctx.fillText(model.maxText, sx + sw, 538);
+
+  // time + shield pills
+  const shieldColor = model.shieldIntact ? C.green : C.red;
+  const w1 = pillWidth(ctx, model.timeText);
+  const w2 = pillWidth(ctx, model.shieldText);
+  let px = (W - w1 - 20 - w2) / 2;
+  px += pill(ctx, px, 576, model.timeText, (cx, cy) => bolt(ctx, cx, cy, 38, C.amber), C.text) + 20;
+  pill(ctx, px, 576, model.shieldText, (cx, cy) => shield(ctx, cx, cy, 38, shieldColor, !model.shieldIntact), shieldColor);
+
+  // six spoiler-free slot bars
+  const bx = 132; const bw = W - 264; const bh = 58; const gap = 14; const by = 686;
+  model.slots.forEach(({ slot, tone }, i) => {
+    const y = by + i * (bh + gap);
+    roundRect(ctx, bx, y, bw, bh, 18);
+    ctx.fillStyle = TONES[tone].color;
+    ctx.fill();
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "rgba(13, 17, 23, 0.92)";
+    ctx.font = font(800, 30);
+    ctx.textAlign = "left";
+    ctx.fillText(`#${slot}`, bx + 26, y + bh / 2 + 1);
+    ctx.font = font(700, 26);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "rgba(13, 17, 23, 0.72)";
+    ctx.fillText(TONES[tone].label, bx + bw - 26, y + bh / 2 + 1);
+  });
+
+  // challenge + link
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  ctx.font = font(800, 48);
+  ctx.fillStyle = C.text;
+  ctx.fillText(model.challenge, W / 2, 1180);
+  ctx.font = font(700, 34);
+  ctx.fillStyle = C.indigoLink;
+  ctx.fillText(model.url, W / 2, 1236);
+  ctx.restore();
+}
+
+/** Load an image (resolves null when it cannot be loaded, so the card still renders). */
+export function loadImage(src, ImageCtor = globalThis.Image) {
+  return new Promise((resolve) => {
+    if (typeof ImageCtor !== "function") { resolve(null); return; }
+    const img = new ImageCtor();
+    img.decoding = "async";
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+/** Render the card to a new 1080×1350 canvas. */
+export async function renderShareCardCanvas(view, { doc = document, logoSrc = LOGO_SRC } = {}) {
+  const model = buildShareCardModel(view);
+  const canvas = doc.createElement("canvas");
+  canvas.width = CARD_WIDTH;
+  canvas.height = CARD_HEIGHT;
+  const logo = await loadImage(logoSrc);
+  drawShareCard(canvas.getContext("2d"), model, logo);
+  return canvas;
+}
+
+/** PNG blob of the card. */
+export async function createShareCardBlob(view, options) {
+  const canvas = await renderShareCardCanvas(view, options);
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("could not encode the card"))), "image/png");
+  });
+}
+
+/** Save a blob through a temporary <a download> link. */
+export function downloadBlob(blob, fileName, doc = document, urlApi = URL) {
+  const href = urlApi.createObjectURL(blob);
+  const a = doc.createElement("a");
+  a.href = href;
+  a.download = fileName;
+  a.rel = "noopener";
+  a.style.display = "none";
+  doc.body.append(a);
+  a.click();
+  a.remove();
+  const timer = setTimeout(() => urlApi.revokeObjectURL(href), 4000);
+  timer?.unref?.();                                            // never keeps a test process alive
+}
+
+/**
+ * Share the PNG with the system share sheet when files can be shared, otherwise download it.
+ * @returns {Promise<"shared"|"cancelled"|"downloaded">}
+ */
+export async function shareCardFile({ blob, fileName, title, text, nav = globalThis.navigator, doc = globalThis.document,
+                                      FileCtor = globalThis.File, urlApi = URL }) {
+  const file = typeof FileCtor === "function" ? new FileCtor([blob], fileName, { type: "image/png" }) : null;
+  if (file && typeof nav?.share === "function" && typeof nav?.canShare === "function" && nav.canShare({ files: [file] })) {
+    try {
+      await nav.share({ files: [file], title, text });
+      return "shared";
+    } catch (error) {
+      if (error?.name === "AbortError") return "cancelled";       // the player closed the share sheet
+      // any other refusal (e.g. NotAllowedError): fall back to a download below
+    }
+  }
+  downloadBlob(blob, fileName, doc, urlApi);
+  return "downloaded";
+}

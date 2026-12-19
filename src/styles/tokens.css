@@ -34,6 +34,8 @@
   --backdrop: rgba(15, 23, 42, 0.45);
   --skeleton: #E2E8F0;
   --skeleton-shine: #F1F5F9;
+  --toast-bg: #FFFFFF;
+  --shadow-toast: 0 8px 24px rgba(15, 23, 42, 0.16);
 
   /* Geometry & type */
   --radius-card: 14px;
@@ -77,6 +79,8 @@
   --backdrop: rgba(1, 4, 9, 0.65);
   --skeleton: #1F2631;
   --skeleton-shine: #2B3340;
+  --toast-bg: #1F2631;
+  --shadow-toast: 0 10px 30px rgba(0, 0, 0, 0.55);
   --theme-color: #0D1117;
 }
 
@@ -102,6 +106,8 @@
     --backdrop: rgba(1, 4, 9, 0.65);
     --skeleton: #1F2631;
     --skeleton-shine: #2B3340;
+    --toast-bg: #1F2631;
+    --shadow-toast: 0 10px 30px rgba(0, 0, 0, 0.55);
   }
 }
 
