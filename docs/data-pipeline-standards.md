@@ -32,6 +32,23 @@ These rules apply to every `scripts/fetch_groupN_*.py` script (group1–group5).
   Use `FILTER(LANG(?label) IN ("en", "mul"))` for item, creator and class labels,
   never `= "en"` alone. In Python, prefer the `en` label when both exist.
 
+## Fame enrichment (`scripts/enrich_fame.py`, Phase 4B-3b)
+
+- The one exception to the QLever-only rule above: `famePercentile` reads Wikidata sitelinks
+  from the official Wikidata Action API, `https://www.wikidata.org/w/api.php`
+  (`action=wbgetentities`, `ids=Q1|Q2|…` with **at most 50 QIDs per request**,
+  `props=sitelinks`, `redirects=yes`, `format=json`). Only `www.wikidata.org` is contacted
+  (allow-list checked on redirects); `query.wikidata.org` and `en.wikipedia.org` never.
+- Every request carries the descriptive User-Agent
+  `SixUpDataPipeline/1.0 (https://github.com/nexxus61/SixUp)` (Wikidata API policy); requests
+  run one at a time with a 0.25 s pause between them.
+- HTTP 429 and 5xx: wait the `Retry-After` the server names (+1 s; fail fast above 120 s), else an
+  exponential backoff of 2, 4, 8, 16 s; at most 5 attempts per request. API `error` objects fail.
+- Fame = `len(entities[qid].sitelinks)`; a redirected QID counts its target entity (a redirect
+  returned without sitelinks is requested again under the target QID).
+- `--source qlever` keeps the earlier QLever path (rules above). Run it in GitHub Actions with the
+  manual **Enrich fame (Wikidata API)** workflow (`.github/workflows/enrich-fame.yml`).
+
 ## Network
 
 - Python standard library only.
