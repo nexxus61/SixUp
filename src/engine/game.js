@@ -1,6 +1,7 @@
 // SixUp engine — strategic lock state machine (pure, immutable: every action returns a new state).
 // Pure ES2022: no DOM, no storage, no network. Spec: docs/game-rules.md §3.
 
+import { applyMultiplier, isValidMultiplier } from "./difficulty.js";
 import { calculateScore, computeOrderAccuracy, formatShareCard } from "./scoring.js";
 
 export const SLOT_COUNT = 6;
@@ -18,16 +19,50 @@ const isLocked = (slot) => LOCKED.has(slot.lockState);
 const validIndex = (i) => Number.isInteger(i) && i >= 0 && i < SLOT_COUNT;
 
 /**
- * One puzzle object from selectDailyPuzzleSpec() and drawDailyHand().
+ * One puzzle object from selectDailyPuzzleSpec() and drawDailyHand() (or a buildDailyDifficulties() level).
  * @param {object} spec selectDailyPuzzleSpec(manifest, dayNumber)
- * @param {object} hand drawDailyHand(categoryData, spec.direction, spec.seed)
+ * @param {object} hand drawDailyHand(categoryData, spec.direction, spec.seed), or levels[level].hand
+ * @param {{difficulty: "easy"|"medium"|"hard", multiplier: number, difficultyStars: number}|null} [difficulty]
+ *   the chosen level (docs/game-rules.md §7); null = a classic puzzle (no level, multiplier 1.00).
  */
-export function createPuzzle(spec, hand) {
+export function createPuzzle(spec, hand, difficulty = null) {
+  const level = difficulty?.difficulty ?? null;
+  if (level !== null && !isValidMultiplier(difficulty.multiplier, level)) {
+    throw new RangeError(`multiplier ${difficulty.multiplier} is not valid for ${level}`);
+  }
   return {
     dayNumber: spec.dayNumber, dateUtc: spec.dateUtc, categoryId: spec.categoryId, title: spec.title,
     prompt: hand.prompt, unit: hand.unit, direction: hand.direction, sortLabel: hand.sortLabel ?? spec.sortLabel,
     cardsById: hand.cardsById, initialOrderIds: hand.initialOrderIds, solutionIds: hand.solutionIds,
     sourceNote: hand.sourceNote,
+    difficulty: level,
+    multiplier: level === null ? 1 : difficulty.multiplier,
+    difficultyStars: level === null ? null : difficulty.difficultyStars ?? null,
+  };
+}
+
+/** The puzzle's multiplier (1 for a classic puzzle or anything invalid). */
+export function puzzleMultiplier(puzzle) {
+  const level = puzzle?.difficulty ?? null;
+  return level !== null && isValidMultiplier(puzzle.multiplier, level) ? puzzle.multiplier : 1;
+}
+
+/**
+ * A finished game's result: the System 2 + 2·P base score and the final score with the multiplier.
+ * Shared by the state machine and by saved-game restoring, so both always agree.
+ */
+export function buildFinishResult({ puzzle, finalOrderIds, shieldIntact, preShieldCorrectCount, elapsedMs }) {
+  const { solutionIds } = puzzle;
+  const correctCount = finalOrderIds.filter((id, i) => id === solutionIds[i]).length;
+  const orderAccuracy = computeOrderAccuracy(finalOrderIds, solutionIds);
+  const score = calculateScore({
+    correctCount, shieldIntact, preShieldCorrectCount, orderAccuracyPairs: orderAccuracy.correctPairs, elapsedMs,
+  });
+  const multiplier = puzzleMultiplier(puzzle);
+  return {
+    finalOrderIds, correctCount, orderAccuracy, elapsedMs, score,
+    difficulty: puzzle.difficulty ?? null, multiplier, baseScore: score.total,
+    finalScore: applyMultiplier(score.total, multiplier),
   };
 }
 
@@ -98,16 +133,10 @@ export function swapSlots(state, indexA, indexB) {
 }
 
 function finishResult(state, slots, finishedAtMs) {
-  const finalOrderIds = slots.map((slot) => slot.cardId);
-  const { solutionIds } = state.puzzle;
-  const correctCount = finalOrderIds.filter((id, i) => id === solutionIds[i]).length;
-  const orderAccuracy = computeOrderAccuracy(finalOrderIds, solutionIds);
-  const elapsedMs = finishedAtMs - state.startedAtMs;
-  const score = calculateScore({
-    correctCount, shieldIntact: state.shieldIntact, preShieldCorrectCount: state.preShieldCorrectCount,
-    orderAccuracyPairs: orderAccuracy.correctPairs, elapsedMs,
+  return buildFinishResult({
+    puzzle: state.puzzle, finalOrderIds: slots.map((slot) => slot.cardId), shieldIntact: state.shieldIntact,
+    preShieldCorrectCount: state.preShieldCorrectCount, elapsedMs: finishedAtMs - state.startedAtMs,
   });
-  return { finalOrderIds, correctCount, orderAccuracy, elapsedMs, score };
 }
 
 /**
@@ -179,6 +208,7 @@ export function getPublicView(state) {
     sortLabel: p.sortLabel, shieldIntact: state.shieldIntact, preShieldCorrectCount: state.preShieldCorrectCount,
     shieldEvent: state.shieldEvent, shieldBreakCardId: state.shieldBreakCardId,
     lockedCount: state.slots.filter(isLocked).length, startedAtMs: state.startedAtMs,
+    difficulty: p.difficulty ?? null, multiplier: puzzleMultiplier(p), difficultyStars: p.difficultyStars ?? null,
   };
   if (state.status !== "finished") {
     return {
@@ -211,6 +241,8 @@ export function getPublicView(state) {
     correctCount: state.result.correctCount,
     orderAccuracy: state.result.orderAccuracy,
     score: state.result.score,
+    baseScore: state.result.score.total,
+    finalScore: applyMultiplier(state.result.score.total, puzzleMultiplier(p)),
     slots: state.slots.map((slot, slotIndex) => ({ slotIndex, lockState: slot.lockState, ...reveal(slot.cardId) })),
     actualOrder: p.solutionIds.map((cardId) => reveal(cardId)),
   };

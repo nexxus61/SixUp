@@ -4,9 +4,12 @@
 // in-memory fallback, it just does not remember anything after a reload.
 // A saved game is validated field by field on load; a finished game's result is recomputed with the engine
 // instead of being trusted, so a broken or edited save can neither crash the app nor change a score.
+// Phase 4B-3: a game started with a difficulty level keeps that level and its multiplier locked in its save
+// (`difficulty: { mode, multiplier, difficultyStars }`); the final score is always recomputed from them.
 
 import {
-  calculateScore, computeOrderAccuracy, generateSyncKey, hashSeed, normalizeSyncKey,
+  applyMultiplier, buildFinishResult, DIFFICULTY_LEVELS, generateSyncKey, hashSeed, isValidMultiplier,
+  normalizeSyncKey,
 } from "../engine/index.js";
 
 export const STORAGE_VERSION = 1;
@@ -16,12 +19,17 @@ export const KEYS = Object.freeze({
   syncKey: `${STORAGE_PREFIX}syncKey`,
   gamePrefix: `${STORAGE_PREFIX}game:`,
   history: `${STORAGE_PREFIX}history`,
+  difficulty: `${STORAGE_PREFIX}difficulty`,
   game: (mode, dayNumber) => `${STORAGE_PREFIX}game:${mode}:${dayNumber}`,
 });
 export const THEMES = Object.freeze(["system", "dark", "light"]);
+/** Difficulty picked on the briefing when the player has never chosen one. */
+export const DEFAULT_DIFFICULTY = "medium";
 const MODES = new Set(["daily", "archive"]);
 const LOCK_STATES = new Set(["unlocked", "locked-correct", "locked-neutral"]);
 const SLOT_COUNT = 6;
+const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+const isInt = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
 
 // ---------------------------------------------------------------------------
 // Storage backends
@@ -76,10 +84,35 @@ export function puzzleFingerprint(puzzle) {
                    puzzle.initialOrderIds.join(",")].join("|"));
 }
 
+/**
+ * The locked difficulty of a puzzle: { mode, multiplier, difficultyStars }, or null for a classic puzzle.
+ * (`mode` here is the difficulty level; the game's own `mode` stays "daily" / "archive".)
+ */
+export function difficultySnapshot(puzzle) {
+  const level = puzzle?.difficulty ?? null;
+  if (!DIFFICULTY_LEVELS.includes(level) || !isValidMultiplier(puzzle.multiplier, level)) return null;
+  const stars = puzzle.difficultyStars;
+  return { mode: level, multiplier: puzzle.multiplier, difficultyStars: isInt(stars, 1, 5) ? stars : null };
+}
+
+/**
+ * A saved difficulty snapshot, validated: { difficulty, multiplier, difficultyStars } (difficulty null and
+ * multiplier 1 for a classic save without one), or null when it is present but broken.
+ */
+export function cleanDifficulty(saved) {
+  if (saved === undefined || saved === null) return { difficulty: null, multiplier: 1, difficultyStars: null };
+  if (!isObject(saved) || !DIFFICULTY_LEVELS.includes(saved.mode) || !isValidMultiplier(saved.multiplier, saved.mode)) {
+    return null;
+  }
+  return { difficulty: saved.mode, multiplier: saved.multiplier,
+           difficultyStars: isInt(saved.difficultyStars, 1, 5) ? saved.difficultyStars : null };
+}
+
 /** The engine state without its puzzle (the puzzle is rebuilt from the data files on load). */
 export function serializeGameState(state) {
   return {
     mode: state.mode,
+    difficulty: difficultySnapshot(state.puzzle),
     slots: state.slots.map((s) => ({ cardId: s.cardId, lockState: s.lockState })),
     shieldIntact: state.shieldIntact,
     preShieldCorrectCount: state.preShieldCorrectCount,
@@ -92,8 +125,6 @@ export function serializeGameState(state) {
   };
 }
 
-const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
-const isInt = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
 
 /** Validate a warning badge against a state; returns a clean badge or null. */
 export function restoreWarningBadge(badge, state) {
@@ -117,6 +148,10 @@ export function restoreGameState(saved, puzzle) {
           startedAtMs, finishedAtMs, lockHistory } = saved;
   const solution = puzzle.solutionIds;
   if (!MODES.has(mode) || typeof shieldIntact !== "boolean" || !Number.isFinite(startedAtMs)) return null;
+  // The locked level and multiplier must be the ones the puzzle was rebuilt with.
+  const locked = cleanDifficulty(saved.difficulty);
+  const current = cleanDifficulty(difficultySnapshot(puzzle));
+  if (!locked || locked.difficulty !== current.difficulty || locked.multiplier !== current.multiplier) return null;
   if (status !== "playing" && status !== "finished") return null;
   if (!Array.isArray(slots) || slots.length !== SLOT_COUNT || !Array.isArray(lockHistory)) return null;
   if (!lockHistory.every((e) => isObject(e) && typeof e.type === "string")) return null;
@@ -153,14 +188,9 @@ export function restoreGameState(saved, puzzle) {
   let result = null;
   if (status === "finished") {
     if (!Number.isFinite(finishedAtMs) || finishedAtMs < startedAtMs) return null;
-    const finalOrderIds = [...ids];
-    const correctCount = finalOrderIds.filter((id, i) => id === solution[i]).length;
-    const orderAccuracy = computeOrderAccuracy(finalOrderIds, solution);
-    const elapsedMs = finishedAtMs - startedAtMs;
     try {
-      const score = calculateScore({ correctCount, shieldIntact, preShieldCorrectCount,
-                                     orderAccuracyPairs: orderAccuracy.correctPairs, elapsedMs });
-      result = { finalOrderIds, correctCount, orderAccuracy, elapsedMs, score };
+      result = buildFinishResult({ puzzle, finalOrderIds: [...ids], shieldIntact, preShieldCorrectCount,
+                                   elapsedMs: finishedAtMs - startedAtMs });
     } catch {
       return null;                                              // impossible combination (edited save)
     }
@@ -185,24 +215,50 @@ export function restoreGameState(saved, puzzle) {
   });
 }
 
+/** A save's difficulty snapshot equals the one of the rebuilt puzzle (classic = no snapshot). */
+function sameDifficulty(saved, puzzle) {
+  const a = cleanDifficulty(saved);
+  const b = cleanDifficulty(difficultySnapshot(puzzle));
+  return Boolean(a) && a.difficulty === b.difficulty && a.multiplier === b.multiplier;
+}
+
 // ---------------------------------------------------------------------------
 // Store
 // ---------------------------------------------------------------------------
-/** Score summary of a finished state (stored next to a finished save; never the answer). */
+/**
+ * Score summary of a finished state (stored next to a finished save; never the answer).
+ * score = baseScore (System 2 + 2·P, 0..1000); finalScore = baseScore × multiplier (docs/game-rules.md §7).
+ */
 export function summarizeFinishedState(state) {
   if (state?.status !== "finished" || !state.result) return null;
+  const snapshot = difficultySnapshot(state.puzzle);
+  const multiplier = snapshot ? snapshot.multiplier : 1;
   return {
-    score: state.result.score.total, shieldIntact: state.shieldIntact,
+    score: state.result.score.total, baseScore: state.result.score.total,
+    finalScore: applyMultiplier(state.result.score.total, multiplier),
+    difficulty: snapshot ? snapshot.mode : null, multiplier,
+    difficultyStars: snapshot ? snapshot.difficultyStars : null,
+    shieldIntact: state.shieldIntact,
     correctCount: state.result.correctCount, elapsedMs: state.result.elapsedMs,
   };
 }
 
+/**
+ * A clean summary or null. The final score is never trusted: it is recomputed from the base score and the
+ * level's multiplier. A summary without a level is a classic game (multiplier 1.00, final = base).
+ */
 function cleanSummary(summary) {
   if (!isObject(summary)) return null;
   const { score, shieldIntact, correctCount, elapsedMs } = summary;
   if (!isInt(score, 0, 1000) || typeof shieldIntact !== "boolean") return null;
+  const level = summary.difficulty ?? null;
+  const locked = level === null ? cleanDifficulty(null)
+    : cleanDifficulty({ mode: level, multiplier: summary.multiplier, difficultyStars: summary.difficultyStars });
+  if (!locked) return null;
   return {
-    score, shieldIntact,
+    score, baseScore: score, finalScore: applyMultiplier(score, locked.multiplier),
+    difficulty: locked.difficulty, multiplier: locked.multiplier, difficultyStars: locked.difficultyStars,
+    shieldIntact,
     correctCount: isInt(correctCount, 0, SLOT_COUNT) ? correctCount : null,
     elapsedMs: Number.isFinite(elapsedMs) && elapsedMs >= 0 ? elapsedMs : null,
   };
@@ -267,6 +323,16 @@ export function createLocalStore(storage = globalLocalStorage(), { now = () => D
       return write(KEYS.theme, theme);
     },
 
+    /** The difficulty level last picked on the briefing (default Medium). */
+    getDifficulty() {
+      const value = read(KEYS.difficulty);
+      return DIFFICULTY_LEVELS.includes(value) ? value : DEFAULT_DIFFICULTY;
+    },
+    setDifficulty(level) {
+      if (!DIFFICULTY_LEVELS.includes(level)) throw new RangeError(`difficulty must be one of ${DIFFICULTY_LEVELS.join(", ")}`);
+      return write(KEYS.difficulty, level);
+    },
+
     /** The saved recovery code, or a new one created (and saved) on first use. */
     getOrCreateSyncKey(generate = generateSyncKey) {
       const raw = read(KEYS.syncKey);
@@ -293,11 +359,26 @@ export function createLocalStore(storage = globalLocalStorage(), { now = () => D
     saveGame({ dayNumber, mode, state, warningBadge = null }) {
       const record = {
         v: STORAGE_VERSION, dayNumber, mode, categoryId: state.puzzle.categoryId,
+        difficulty: difficultySnapshot(state.puzzle),
         puzzleCheck: puzzleFingerprint(state.puzzle), savedAtMs: now(),
         state: serializeGameState(state), warningBadge: restoreWarningBadge(warningBadge, state),
         summary: summarizeFinishedState(state),
       };
       return write(KEYS.game(mode, dayNumber), JSON.stringify(record));
+    },
+
+    /**
+     * The locked difficulty of a saved game, read before its puzzle is built:
+     * null (nothing saved) | { difficulty: level|null, multiplier, difficultyStars } (null level = classic save).
+     * A broken snapshot reads as classic; loadGame() then rejects and deletes that save.
+     */
+    peekGame({ dayNumber, mode }) {
+      const record = readJson(KEYS.game(mode, dayNumber));
+      if (!isObject(record) || record.v !== STORAGE_VERSION || record.dayNumber !== dayNumber || record.mode !== mode
+          || !isObject(record.state)) {
+        return null;
+      }
+      return cleanDifficulty(record.difficulty) ?? cleanDifficulty(null);
     },
 
     /** { state, warningBadge } or null. A corrupt or mismatching save is deleted. */
@@ -314,7 +395,8 @@ export function createLocalStore(storage = globalLocalStorage(), { now = () => D
       }
       const ok = isObject(record) && record.v === STORAGE_VERSION && record.dayNumber === dayNumber
         && record.mode === mode && record.categoryId === puzzle.categoryId
-        && record.puzzleCheck === puzzleFingerprint(puzzle) && record.state?.mode === mode;
+        && record.puzzleCheck === puzzleFingerprint(puzzle) && record.state?.mode === mode
+        && sameDifficulty(record.difficulty, puzzle) && sameDifficulty(record.state?.difficulty, puzzle);
       const state = ok ? restoreGameState(record.state, puzzle) : null;
       if (!state) {
         remove(key);
@@ -326,7 +408,8 @@ export function createLocalStore(storage = globalLocalStorage(), { now = () => D
     /**
      * Status of a saved game without loading its puzzle (Archive list):
      * { status: "unplayed" } | { status: "playing" } | { status: "finished", score: number|null,
-     * shieldIntact: boolean|null }. score is null for saves written before summaries existed.
+     * shieldIntact: boolean|null } — plus { difficulty, multiplier, finalScore } for a game with a level.
+     * score (the 0..1000 base score) / finalScore are null for saves written before summaries existed.
      */
     getGameSummary({ dayNumber, mode }) {
       const record = readJson(KEYS.game(mode, dayNumber));
@@ -337,12 +420,18 @@ export function createLocalStore(storage = globalLocalStorage(), { now = () => D
       if (record.state.status === "playing") return { status: "playing" };
       if (record.state.status !== "finished") return { status: "unplayed" };
       const summary = cleanSummary(record.summary);
-      return {
+      const result = {
         status: "finished",
         score: summary ? summary.score : null,
         shieldIntact: summary ? summary.shieldIntact
           : typeof record.state.shieldIntact === "boolean" ? record.state.shieldIntact : null,
       };
+      const locked = cleanDifficulty(record.difficulty);
+      if (locked?.difficulty) {                      // a game with a level: its final score and multiplier too
+        Object.assign(result, { difficulty: locked.difficulty, multiplier: locked.multiplier,
+                                finalScore: summary ? applyMultiplier(summary.score, locked.multiplier) : null });
+      }
+      return result;
     },
 
     /**

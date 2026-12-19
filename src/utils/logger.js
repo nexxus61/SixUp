@@ -140,9 +140,11 @@ export function shortBrowser(userAgent = "") {
  */
 export function createDiagnosticSnapshot({
   appVersion, dayNumber = null, mode = "unknown", categoryId = null, viewport = "unknown", theme = "unknown",
-  userAgent = "", entries = [],
+  userAgent = "", entries = [], difficulty = undefined,
 } = {}) {
+  const level = difficulty === undefined ? null : difficultyLogDetail(difficulty);
   return {
+    ...(level ? { difficulty: level.difficulty, multiplier: level.multiplier } : {}),
     appVersion: String(appVersion ?? "unknown"),
     dayNumber: Number.isInteger(dayNumber) ? dayNumber : null,
     mode: redactText(String(mode)),
@@ -159,12 +161,34 @@ export function createDiagnosticSnapshot({
   };
 }
 
+/**
+ * Difficulty fields for log events and snapshots (Phase 4B-3): { difficulty, multiplier[, sigmaCat] }.
+ * difficulty is "easy" | "medium" | "hard" or "classic" (a game without a level); multiplier is rounded to
+ * 0.01; sigmaCat (the category's calibration) is added only when given as a finite number. Never cards,
+ * values or answers.
+ * @param {{difficulty?: string|null, multiplier?: number, sigmaCat?: number}|null} source a puzzle, a view or
+ *   any object with those fields
+ */
+export function difficultyLogDetail(source) {
+  const level = ["easy", "medium", "hard"].includes(source?.difficulty) ? source.difficulty : "classic";
+  const raw = Number(source?.multiplier);
+  const multiplier = level !== "classic" && Number.isFinite(raw) ? Math.round(raw * 100) / 100 : 1;
+  const detail = { difficulty: level, multiplier };
+  if (typeof source?.sigmaCat === "number" && Number.isFinite(source.sigmaCat)) detail.sigmaCat = source.sigmaCat;
+  return detail;
+}
+
+function levelText(snapshot) {
+  if (!snapshot.difficulty) return "";
+  return ` · ${snapshot.difficulty.toUpperCase()} ×${Number(snapshot.multiplier).toFixed(2)}`;
+}
+
 /** Plain-text lines of a snapshot (used in bug reports and crash reports). */
 export function formatSnapshot(snapshot) {
   const puzzle = snapshot.dayNumber ? `Day #${snapshot.dayNumber} · ${snapshot.mode}` : snapshot.mode;
   const lines = [
     `App: SixUp v${snapshot.appVersion}`,
-    `Puzzle: ${puzzle}${snapshot.categoryId ? ` · ${snapshot.categoryId}` : ""}`,
+    `Puzzle: ${puzzle}${snapshot.categoryId ? ` · ${snapshot.categoryId}` : ""}${levelText(snapshot)}`,
     `Screen: ${snapshot.viewport}`,
     `Theme: ${snapshot.theme}`,
     `Browser: ${snapshot.browser}`,
