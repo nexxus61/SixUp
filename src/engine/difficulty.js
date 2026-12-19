@@ -1,4 +1,5 @@
-// SixUp engine — difficulty layer (Phase 4B-3): Easy / Medium / Hard hands and the day's score multiplier.
+// SixUp engine — difficulty layer (Phase 4B-3, scale 4B-3c): Easy / Medium / Hard hands and the day's score
+// multiplier.
 // Pure ES2022: no DOM, no storage, no network. Spec: docs/game-rules.md §7.
 //
 // Model (per card i of the hand, inside its own category):
@@ -8,7 +9,9 @@
 //   σ_i     σ_cat · (0.04 + 0.20 · u_i); σ_cat = 1.0 unless a calibration override is passed (Phase 4C).
 //   P_ij    probability that a player orders the pair (i, j) the wrong way: Φ(−|z_i − z_j| / √(σ_i² + σ_j²)).
 //   E       expected wrong pairs = Σ P_ij over the 15 pairs of the 6-card hand (0 … 7.5).
-//   M       base(level) + 0.40 · clamp((E − lo) / (hi − lo)), clamped to [1.00, 1.75], rounded to 0.05.
+//   M       base(level) + range(level) · clamp((E − lo) / (hi − lo)), clamped to [1.00, 2.50], rounded to 0.05:
+//           Easy 1.00 + 0.40, Medium 1.30 + 0.65, Hard 1.70 + 0.80 (4B-3c).
+//   stars   1–5 straight from the rounded M: ≤ 1.20 → 1, 1.25–1.50 → 2, 1.55–1.85 → 3, 1.90–2.20 → 4, ≥ 2.25 → 5.
 // Φ uses only + − × ÷ (Abramowitz & Stegun 26.2.19, |error| < 1.5e-7) and the pair spread uses Math.sqrt;
 // both are exactly rounded IEEE-754 operations, so every device computes the same E, M and stars.
 
@@ -17,13 +20,24 @@ import { hashSeed } from "./prng.js";
 
 export const DIFFICULTY_LEVELS = Object.freeze(["easy", "medium", "hard"]);
 export const DIFFICULTY_LABELS = Object.freeze({ easy: "Easy", medium: "Medium", hard: "Hard" });
-/** S4 mode bases. */
-export const MODE_BASE_MULTIPLIER = Object.freeze({ easy: 1.0, medium: 1.15, hard: 1.35 });
-export const DYNAMIC_MAX = 0.4;
+/** Base (floor) multiplier of each level (4B-3c scale). */
+export const MODE_BASE_MULTIPLIER = Object.freeze({ easy: 1.0, medium: 1.3, hard: 1.7 });
+/** Dynamic part of each level: E at or above the level's `hi` adds this much (ceiling = base + range). */
+export const MODE_DYNAMIC_RANGE = Object.freeze({ easy: 0.4, medium: 0.65, hard: 0.8 });
 export const MULTIPLIER_MIN = 1.0;
-export const MULTIPLIER_MAX = 1.75;
+export const MULTIPLIER_MAX = 2.5;
 export const MULTIPLIER_STEPS_PER_UNIT = 20;                 // 0.05 steps
-export const MAX_FINAL_SCORE = 1750;                         // 1000 × 1.75
+export const MAX_FINAL_SCORE = 2500;                         // 1000 × 2.50
+/**
+ * The level ranges of the first difficulty scale (Phase 4B-3: Easy ×1.00–1.40, Medium ×1.15–1.55,
+ * Hard ×1.35–1.75). New days are dealt on the 4B-3c ranges only, but a game saved under that scale keeps
+ * its locked multiplier, so isValidMultiplier() still accepts these values for their level.
+ */
+export const LEGACY_MULTIPLIER_RANGES = Object.freeze({
+  easy: Object.freeze([1.0, 1.4]),
+  medium: Object.freeze([1.15, 1.55]),
+  hard: Object.freeze([1.35, 1.75]),
+});
 export const DEFAULT_SIGMA_CAT = 1.0;
 export const MAX_SIGMA_CAT = 4;
 export const SIGMA_FLOOR = 0.04;
@@ -32,12 +46,13 @@ export const NEUTRAL_FAME = 0.5;
 export const PAIR_COUNT = (HAND_SIZE * (HAND_SIZE - 1)) / 2;  // 15
 /**
  * Expected-error range of each level that spans its dynamic part (E at or below lo → +0.00, at or above
- * hi → +0.40). Calibrated on the 31 categories over 365 days (docs/game-rules.md §7).
+ * hi → the level's full MODE_DYNAMIC_RANGE). Calibrated on the 31 categories over 365 days so that each
+ * level sits at its ceiling on roughly 5–10 % of the days (docs/game-rules.md §7).
  */
 export const DIFFICULTY_TARGETS = Object.freeze({
-  easy: Object.freeze([0.3, 1.2]),
-  medium: Object.freeze([1.1, 1.95]),
-  hard: Object.freeze([2.2, 4.1]),
+  easy: Object.freeze([0.3, 0.85]),
+  medium: Object.freeze([1.1, 1.88]),
+  hard: Object.freeze([2.2, 3.95]),
 });
 /** Fame pools tried in order (share of the category, most famous first) until a valid hand is drawn. */
 export const FAME_POOLS = Object.freeze({
@@ -47,8 +62,11 @@ export const FAME_POOLS = Object.freeze({
 });
 /** Seeded candidate hands per level; Easy keeps the lowest E, Medium the median, Hard the highest. */
 export const CANDIDATE_HANDS = 12;
-/** Stars: 60 % multiplier position + 40 % E against this reference (E ≥ STAR_E_REF counts as maximal). */
-export const STAR_E_REF = 4;
+/**
+ * Stars straight from the rounded multiplier: the highest multiplier of 1★, 2★, 3★ and 4★
+ * (×1.20, ×1.50, ×1.85, ×2.20); anything above ×2.20 is 5★.
+ */
+export const STAR_CEILINGS = Object.freeze([1.2, 1.5, 1.85, 2.2]);
 
 const isLevel = (level) => DIFFICULTY_LEVELS.includes(level);
 
@@ -194,7 +212,7 @@ export function handExpectedErrors(model, cardIds) {
 // ---------------------------------------------------------------------------------------------------------
 // Multiplier, stars and final score
 // ---------------------------------------------------------------------------------------------------------
-/** Clamp to [1.00, 1.75] and round to 0.05 steps: Math.round(raw · 20) / 20. */
+/** Clamp to [1.00, 2.50] and round to 0.05 steps: Math.round(raw · 20) / 20. */
 export function roundMultiplier(raw) {
   if (typeof raw !== "number" || Number.isNaN(raw)) throw new TypeError("multiplier must be a number");
   const clamped = Math.min(MULTIPLIER_MAX, Math.max(MULTIPLIER_MIN, raw));
@@ -204,23 +222,31 @@ export function roundMultiplier(raw) {
 /** Whole 0.05 steps of a rounded multiplier (1.35 → 27). */
 export const multiplierSteps = (multiplier) => Math.round(multiplier * MULTIPLIER_STEPS_PER_UNIT);
 
-/** Allowed multiplier range of a level: [base, base + 0.40] inside [1.00, 1.75]. */
+/**
+ * Multiplier range of a level on the current scale: [base, base + range] inside [1.00, 2.50] —
+ * Easy [1.00, 1.40], Medium [1.30, 1.95], Hard [1.70, 2.50].
+ */
 export function multiplierRange(level) {
   assertLevel(level);
   const base = MODE_BASE_MULTIPLIER[level];
-  return [Math.max(MULTIPLIER_MIN, base), Math.min(MULTIPLIER_MAX, roundMultiplier(base + DYNAMIC_MAX))];
+  return [Math.max(MULTIPLIER_MIN, base),
+          Math.min(MULTIPLIER_MAX, roundMultiplier(base + MODE_DYNAMIC_RANGE[level]))];
 }
 
+const inRange = (value, [low, high]) => value >= low - 1e-9 && value <= high + 1e-9;
+
 /**
- * True for a multiplier that a level can produce: on the 0.05 grid and inside multiplierRange(level).
- * Without a level, any value of the 1.00 … 1.75 grid.
+ * True for a multiplier a game of that level may carry: on the 0.05 grid and inside multiplierRange(level)
+ * or the level's LEGACY_MULTIPLIER_RANGES entry (a game saved under the 4B-3 scale keeps its multiplier).
+ * Without a level, any value of the 1.00 … 2.50 grid.
  */
 export function isValidMultiplier(multiplier, level) {
   if (typeof multiplier !== "number" || !Number.isFinite(multiplier)) return false;
   const steps = multiplier * MULTIPLIER_STEPS_PER_UNIT;
   if (Math.abs(steps - Math.round(steps)) > 1e-9) return false;
-  const [low, high] = level === undefined ? [MULTIPLIER_MIN, MULTIPLIER_MAX] : (isLevel(level) ? multiplierRange(level) : [NaN, NaN]);
-  return multiplier >= low - 1e-9 && multiplier <= high + 1e-9;
+  if (level === undefined) return inRange(multiplier, [MULTIPLIER_MIN, MULTIPLIER_MAX]);
+  if (!isLevel(level)) return false;
+  return inRange(multiplier, multiplierRange(level)) || inRange(multiplier, LEGACY_MULTIPLIER_RANGES[level]);
 }
 
 /**
@@ -234,36 +260,34 @@ export function computeMultiplier(level, expected) {
   }
   const base = MODE_BASE_MULTIPLIER[level];
   const [lo, hi] = DIFFICULTY_TARGETS[level];
-  const dynamic = DYNAMIC_MAX * clamp01((expected - lo) / (hi - lo));
+  const dynamic = MODE_DYNAMIC_RANGE[level] * clamp01((expected - lo) / (hi - lo));
   const raw = base + dynamic;
   return { level, base, dynamic, raw, multiplier: roundMultiplier(raw) };
 }
 
 /**
- * 1–5 difficulty stars from the multiplier (60 %) and E (40 %).
- * @param {number} multiplier rounded multiplier (1.00 … 1.75)
- * @param {number} expected E
+ * 1–5 difficulty stars, straight from the multiplier (monotone; compared on whole 0.05 steps):
+ * ≤ ×1.20 → 1★, ×1.25–1.50 → 2★, ×1.55–1.85 → 3★, ×1.90–2.20 → 4★, ≥ ×2.25 → 5★.
+ * @param {number} multiplier 1.00 … 2.50 (clamped and rounded to the 0.05 grid first)
  */
-export function computeDifficultyStars(multiplier, expected) {
-  const m = clamp01((multiplier - MULTIPLIER_MIN) / (MULTIPLIER_MAX - MULTIPLIER_MIN));
-  const e = clamp01((Number.isFinite(expected) ? expected : 0) / STAR_E_REF);
-  const blend = 0.6 * m + 0.4 * e;
-  return Math.min(5, Math.max(1, 1 + Math.floor(blend * 5)));
+export function computeDifficultyStars(multiplier) {
+  const steps = multiplierSteps(roundMultiplier(multiplier));
+  return 1 + STAR_CEILINGS.filter((ceiling) => steps > multiplierSteps(ceiling)).length;
 }
 
 /**
  * finalScore = round(baseScore × multiplier), computed on whole 0.05 steps (baseScore × steps / 20) so a
  * true .5 always rounds up — the binary value of e.g. 1.15 is a hair below 1.15 and would round it down.
  * @param {number} baseScore 0..1000 (System 2 + 2·P)
- * @param {number} [multiplier] 1.00 … 1.75 (default 1)
+ * @param {number} [multiplier] 1.00 … 2.50 (default 1)
  */
 export function applyMultiplier(baseScore, multiplier = 1) {
   if (!Number.isInteger(baseScore) || baseScore < 0) throw new RangeError("baseScore must be an integer >= 0");
-  if (!isValidMultiplier(multiplier)) throw new RangeError(`multiplier must be on the 0.05 grid in 1.00 … 1.75 (got ${multiplier})`);
+  if (!isValidMultiplier(multiplier)) throw new RangeError(`multiplier must be on the 0.05 grid in 1.00 … 2.50 (got ${multiplier})`);
   return Math.round((baseScore * multiplierSteps(multiplier)) / MULTIPLIER_STEPS_PER_UNIT);
 }
 
-/** "×1.35" — always two decimals, built from the whole steps (no float formatting surprises). */
+/** "×2.35" — always two decimals, built from the whole steps (no float formatting surprises). */
 export function formatMultiplier(multiplier) {
   const steps = multiplierSteps(multiplier);
   const whole = Math.floor(steps / MULTIPLIER_STEPS_PER_UNIT);
@@ -342,8 +366,9 @@ export function drawDifficultyHand(categoryData, spec, level, { model } = {}) {
 
 /**
  * All three levels of one day, with their multipliers and stars. Levels are strictly ordered on the same
- * day: Medium is at least Easy + 0.05 and Hard at least Medium + 0.05 (stars never decrease), which
- * always stays inside each level's own [base, base + 0.40] range.
+ * day: Medium is at least Easy + 0.05 and Hard at least Medium + 0.05, which always stays inside each
+ * level's own range (Easy ≤ 1.40 → Medium ≤ 1.45 < 1.95; Medium ≤ 1.95 → Hard ≤ 2.00 < 2.50). Stars come
+ * from the final multiplier, so they never decrease from Easy to Hard either.
  * @param {object} categoryData the day's category file
  * @param {{dayNumber: number, dateUtc: string, categoryId: string, direction: "asc"|"desc"}} spec
  * @param {{sigmaOverrides?: Map<string, number>|Record<string, number>}} [options]
@@ -360,17 +385,14 @@ export function buildDailyDifficulties(categoryData, spec, { sigmaOverrides } = 
     const drawn = drawDifficultyHand(categoryData, spec, level, { model });
     const computed = computeMultiplier(level, drawn.expectedErrors);
     let steps = multiplierSteps(computed.multiplier);
-    let stars = computeDifficultyStars(computed.multiplier, drawn.expectedErrors);
-    if (previous) {
-      steps = Math.max(steps, previous.steps + 1);
-      stars = Math.max(stars, previous.stars);
-    }
+    if (previous !== null) steps = Math.max(steps, previous + 1);
     const multiplier = steps / MULTIPLIER_STEPS_PER_UNIT;
     levels[level] = {
-      level, hand: drawn.hand, expectedErrors: drawn.expectedErrors, multiplier, difficultyStars: stars,
-      base: computed.base, dynamic: Math.round((multiplier - computed.base) * 100) / 100, poolShare: drawn.poolShare, poolSize: drawn.poolSize,
+      level, hand: drawn.hand, expectedErrors: drawn.expectedErrors, multiplier,
+      difficultyStars: computeDifficultyStars(multiplier), base: computed.base,
+      dynamic: Math.round((multiplier - computed.base) * 100) / 100, poolShare: drawn.poolShare, poolSize: drawn.poolSize,
     };
-    previous = { steps, stars };
+    previous = steps;
   }
   return { categoryId: spec.categoryId, sigmaCat, levels };
 }
