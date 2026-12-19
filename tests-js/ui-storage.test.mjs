@@ -445,7 +445,7 @@ test("shell: index.html, manifest and icons use relative paths and the right set
   assert.match(html, /<meta name="viewport" content="[^"]*viewport-fit=cover/);
   assert.match(html, /<meta name="theme-color" content="#0D1117">/);
   assert.match(html, /<link rel="manifest" href="\.\/manifest\.webmanifest">/);
-  assert.match(html, /<link rel="apple-touch-icon" href="\.\/assets\/apple-touch-icon\.png">/);
+  assert.match(html, /<link rel="apple-touch-icon" href="\.\/assets\/apple-touch-icon\.png"[^>]*>/);
   assert.match(html, /<script type="module" src="\.\/src\/main\.js"><\/script>/);
   assert.ok(html.includes(`"${KEYS.theme}"`), "the pre-paint theme script reads the same storage key");
   for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
@@ -464,7 +464,9 @@ test("shell: index.html, manifest and icons use relative paths and the right set
     if (icon.type === "image/png") assert.deepEqual(pngSize(join(ROOT, icon.src)), icon.sizes.split("x").map(Number));
   }
   assert.deepEqual(pngSize(join(ROOT, "assets", "apple-touch-icon.png")), [180, 180]);
-  assert.match(readFileSync(join(ROOT, "assets", "icon.svg"), "utf8"), /fill="#0D1117"/);
+  assert.deepEqual(pngSize(join(ROOT, "assets", "favicon-32.png")), [32, 32]);
+  assert.deepEqual(pngSize(join(ROOT, "assets", "logo-badge.png")), [256, 256]);
+  assert.equal(existsSync(join(ROOT, "assets", "icon.svg")), false);
 });
 
 function sourceFiles(dir) {
@@ -482,7 +484,10 @@ test("shell: no Supabase, no network beyond the data files, no sounds, vibration
     assert.doesNotMatch(text, /navigator\.vibrate|new Audio\(|AudioContext/, file);
     assert.doesNotMatch(text, /addEventListener\(\s*["']key(down|up|press)/, file);
     assert.doesNotMatch(text, /fetch\(\s*["'`]\/|["'`]\/(data|src|assets)\//, `${file}: root-absolute path`);
-    assert.doesNotMatch(text, /https?:\/\/(?!nexxus61\.github\.io\/SixUp\/|www\.w3\.org\/2000\/svg)/, `${file}: external URL`);
+    // the only outside address is the Wikidata page a player may open to verify a card (never fetched)
+    const allowed = file.endsWith("sourceLinks.js") ? "|www\\.wikidata\\.org\\/wiki\\/" : "";
+    assert.doesNotMatch(text, new RegExp(`https?:\\/\\/(?!nexxus61\\.github\\.io\\/SixUp\\/|www\\.w3\\.org\\/2000\\/svg${allowed})`),
+      `${file}: external URL`);
   }
   const fetchers = files.filter((f) => /\bfetch(Fn)?\(/.test(readFileSync(f, "utf8")));
   assert.deepEqual(fetchers.map((f) => f.slice(ROOT.length + 1)), ["src/data/loader.js"]);

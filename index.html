@@ -11,9 +11,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="SixUp">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="./assets/icon-192.png" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" sizes="180x180">
   <script>
     // Apply the saved or device theme before the first paint (no flash). Keep in sync with src/ui/theme.js.
     (function () {
@@ -35,9 +35,12 @@
 <body>
   <div class="app" id="app" data-view="loading">
     <header class="topbar">
-      <div class="brand">
-        <span class="brand__title" id="brand-title">SixUp</span>
-        <span class="brand__sub" id="brand-sub">Daily sorting puzzle</span>
+      <div class="brand-row">
+        <span class="logo-badge logo-badge--static brand-logo" style="--lb-size:28px" aria-hidden="true"><span class="logo-badge__face"><img class="logo-badge__img" src="./assets/logo-badge.png" alt="" width="28" height="28" draggable="false"></span></span>
+        <div class="brand">
+          <span class="brand__title" id="brand-title">SixUp</span>
+          <span class="brand__sub" id="brand-sub">Daily sorting puzzle</span>
+        </div>
       </div>
       <div class="hud" id="hud" hidden>
         <span class="hud__timer" id="timer" role="timer" aria-label="Elapsed time">00:00.0</span>

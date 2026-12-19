@@ -3,17 +3,21 @@
 import { formatDuration } from "../engine/index.js";
 import { h, ICONS } from "./dom.js";
 import { rankChangeText, scoreBreakdownText, splitSortLabel } from "./labels.js";
+import { createLogoBadge } from "./logoBadge.js";
+import { sourceRefToUrl } from "./sourceLinks.js";
 
 /** Start screen, shown until the player presses Play. */
 export function renderBriefing({ puzzle, mode, dayNumber, onPlay }) {
   const { top, bottom } = splitSortLabel(puzzle.sortLabel, puzzle.direction);
   const archive = mode === "archive";
   return h("section", { class: "briefing", "aria-labelledby": "briefing-title" },
-    h("p", { class: "eyebrow", text: archive ? `ARCHIVE · DAY #${dayNumber} · PRACTICE` : "TODAY'S PUZZLE" }),
-    h("h1", { class: "briefing__title", id: "briefing-title", text: puzzle.title }),
-    h("div", { class: "direction-badge", "aria-label": `Order from ${top} at the top to ${bottom} at the bottom` },
-      h("span", { text: `▲ ${top}` }), h("span", { "aria-hidden": "true", text: "→" }), h("span", { text: `▼ ${bottom}` })),
-    puzzle.prompt ? h("p", { class: "briefing__prompt", text: puzzle.prompt }) : null,
+    h("div", { class: "briefing__head" },
+      createLogoBadge({ size: 72, animated: true, label: "SixUp logo" }),
+      h("p", { class: "eyebrow", text: archive ? `ARCHIVE · DAY #${dayNumber} · PRACTICE` : "TODAY'S PUZZLE" }),
+      h("h1", { class: "briefing__title", id: "briefing-title", text: puzzle.title }),
+      h("div", { class: "direction-badge", "aria-label": `Order from ${top} at the top to ${bottom} at the bottom` },
+        h("span", { text: `▲ ${top}` }), h("span", { "aria-hidden": "true", text: "→" }), h("span", { text: `▼ ${bottom}` })),
+      puzzle.prompt ? h("p", { class: "briefing__prompt", text: puzzle.prompt }) : null),
     h("div", { class: "rules" },
       h("h2", { class: "rules__title", text: "QUICK RULES" }),
       h("ul", { class: "rules__list" },
@@ -33,13 +37,33 @@ function revealTone(card) {
   return off === 0 ? "correct" : off === 1 ? "near" : "far";
 }
 
-/** Clean finish summary (4B-1): score, shield, breakdown, the 6 cards in true order, Copy Result. */
-export function renderFinish({ view, onCopy }) {
+function sourceLink(card) {
+  const href = sourceRefToUrl(card.sourceRef);
+  if (!href) return h("span", { class: "reveal__src-none", "aria-hidden": "true" });
+  return h("a", {
+    class: "reveal__src", href, target: "_blank", rel: "noopener noreferrer",
+    "aria-label": `Verify source for ${card.label}`, title: "Verify source", text: "↗",
+  });
+}
+
+/** True for a flawless finish (all six in place, or the maximum score). */
+export function isPerfectFinish(view) {
+  return view.correctCount === 6 || view.score.total === 1000;
+}
+
+/**
+ * Finish summary: score, shield, breakdown, the 6 cards in their true order with source links,
+ * Share Card + Copy Text, the category source note and the countdown to the next puzzle.
+ */
+export function renderFinish({ view, onShare, onCopy }) {
   const archive = view.mode === "archive";
   const shield = view.shieldIntact
     ? h("span", { class: "pill pill--shield", text: "🛡️ Perfect Shield" })
     : h("span", { class: "pill pill--broken", text: `💥 Shield (G₀: ${view.preShieldCorrectCount})` });
   return h("section", { class: "finish", "aria-labelledby": "finish-score" },
+    isPerfectFinish(view)
+      ? h("div", { class: "finish__logo" }, createLogoBadge({ size: 56, celebrate: true, label: "Perfect game" }))
+      : null,
     h("p", { class: "eyebrow", text: archive ? "PRACTICE RESULT" : "TODAY'S RESULT" }),
     h("h1", { class: "finish__score", id: "finish-score", "aria-label": `${view.score.total} out of 1000` },
       String(view.score.total), h("small", { text: " / 1000" })),
@@ -54,15 +78,21 @@ export function renderFinish({ view, onCopy }) {
         h("div", { class: "reveal__text" },
           h("span", { class: "reveal__label", text: card.label }),
           h("span", { class: "reveal__change", text: `${card.slotEmoji} ${rankChangeText(card)}` })),
-        h("span", { class: "reveal__value", text: card.display })))),
-    h("button", { class: "btn btn--primary btn--block", type: "button", id: "copy-btn", onclick: onCopy },
-      h("span", { class: "btn__icon", "aria-hidden": "true", html: ICONS.copy }), "Copy Result"),
+        h("span", { class: "reveal__value", text: card.display }),
+        sourceLink(card)))),
+    h("div", { class: "finish__actions" },
+      h("button", { class: "btn btn--primary", type: "button", id: "share-btn", onclick: onShare }, "Share Card"),
+      h("button", { class: "btn", type: "button", id: "copy-btn", onclick: onCopy },
+        h("span", { class: "btn__icon", "aria-hidden": "true", html: ICONS.copy }), "Copy Text")),
     view.sourceNote ? h("p", { class: "finish__note", text: `Source: ${view.sourceNote}` }) : null,
-    archive ? h("p", { class: "finish__note", text: "Practice game: not counted on leaderboards." }) : null);
+    archive ? h("p", { class: "finish__note", text: "Practice game: not counted on leaderboards." }) : null,
+    h("p", { class: "countdown", id: "countdown" },
+      "Next puzzle in ", h("span", { class: "countdown__time", id: "countdown-time", text: "--:--:--" })));
 }
 
 export function renderLoading() {
   return h("div", { class: "skeleton", role: "status", "aria-label": "Loading today's puzzle" },
+    h("div", { class: "skeleton__logo" }, createLogoBadge({ size: 56, breathe: true, label: null })),
     h("div", { class: "skeleton__bar" }),
     ...Array.from({ length: 6 }, () => h("div", { class: "skeleton__card" })),
     h("div", { class: "skeleton__bar" }));

@@ -7,9 +7,11 @@ import {
 import { ARCHIVE_WINDOW_DAYS, loadPuzzle, resolveAllowedDay } from "./data/loader.js";
 import { createLocalStore } from "./storage/localStore.js";
 import { createBoard } from "./ui/board.js";
+import { mountCountdown } from "./ui/countdown.js";
 import { ICONS } from "./ui/dom.js";
 import { rejectedDayMessage } from "./ui/labels.js";
 import { renderBriefing, renderError, renderFinish, renderLoading } from "./ui/screens.js";
+import { createShareCardBlob, formatShareText, shareCardFile, shareFileName } from "./ui/shareCard.js";
 import { initTheme } from "./ui/theme.js";
 import { showToast } from "./ui/toast.js";
 import { clearWarningOnMove, updateWarningOnLock, warningText } from "./ui/warningState.js";
@@ -29,6 +31,7 @@ const app = {
   today: 0, dayNumber: 0, mode: "daily", requestedDay: false,
   puzzle: null, state: null, badge: null, selected: null,
   timerId: 0, finishTimer: 0, loadToken: 0,
+  stopCountdown: null, shareBlob: null,
 };
 
 const board = createBoard({
@@ -49,7 +52,7 @@ async function boot() {
     params.delete("day");
     const query = params.toString();
     window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`);
-    showToast(rejectedDayMessage(resolved.reason), { ms: 3500 });
+    showToast(rejectedDayMessage(resolved.reason), { ms: 3500, type: "warning-yellow" });
   }
   app.dayNumber = resolved.dayNumber;
   app.mode = resolved.mode;
@@ -84,6 +87,8 @@ async function boot() {
 
 // ---------------------------------------------------------------- screens
 function show(view, node) {
+  app.stopCountdown?.();
+  app.stopCountdown = null;
   els.app.dataset.view = view;
   els.main.replaceChildren(node);
 }
@@ -93,7 +98,12 @@ function route() {
   if (!app.state) {
     show("briefing", renderBriefing({ puzzle: app.puzzle, mode: app.mode, dayNumber: app.dayNumber, onPlay: play }));
   } else if (app.state.status === "finished") {
-    show("finished", renderFinish({ view: getPublicView(app.state), onCopy: copyResult }));
+    const view = getPublicView(app.state);
+    show("finished", renderFinish({ view, onShare: shareResultCard, onCopy: copyResult }));
+    // Prepare the share image now, so the share sheet opens straight from the tap (iOS needs that).
+    app.shareBlob = createShareCardBlob(view).catch((error) => { console.error(error); return null; });
+    const timeNode = document.getElementById("countdown-time");
+    if (timeNode) app.stopCountdown = mountCountdown(timeNode, { onRollover: handleMidnight });
   } else {
     show("board", board.el);
     renderBoard();
@@ -208,7 +218,8 @@ function handleLock(slotIndex) {
   renderBoard();
   if (event.type === "shield-broken") {
     board.shake(slotIndex);
-    showToast(`Shield broken · ${warningText(app.badge)}`);
+    showToast(`Shield broken · ${warningText(app.badge)}`,
+      { type: app.badge?.severity === "yellow" ? "warning-yellow" : "warning-red" });
   }
   if (event.finished) {
     stopTimer();
@@ -218,9 +229,33 @@ function handleLock(slotIndex) {
 }
 
 async function copyResult() {
-  const text = getPublicView(app.state).shareText;
+  const text = formatShareText(getPublicView(app.state));
   const ok = await copyText(text);
-  showToast(ok ? "Result copied to clipboard" : "Couldn't copy — please try again");
+  showToast(ok ? "Result copied to clipboard" : "Couldn't copy — please try again",
+    { type: ok ? "success" : "warning-red" });
+}
+
+async function shareResultCard() {
+  const view = getPublicView(app.state);
+  const blob = await (app.shareBlob ?? createShareCardBlob(view));
+  if (!blob) {
+    showToast("Couldn't create the card — try Copy Text", { type: "warning-red" });
+    return;
+  }
+  const fileName = shareFileName(view);
+  try {
+    const outcome = await shareCardFile({ blob, fileName, title: `SixUp #${view.dayNumber}`, text: formatShareText(view) });
+    if (outcome === "downloaded") showToast(`Card saved as ${fileName}`, { type: "success" });
+  } catch (error) {
+    console.error(error);
+    showToast("Couldn't share the card — try Copy Text", { type: "warning-red" });
+  }
+}
+
+function handleMidnight() {
+  if (app.requestedDay) return;                              // archive days do not roll over
+  showToast("A new puzzle is ready!", { type: "success", ms: 3000 });
+  boot();
 }
 
 async function copyText(text) {
