@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SixUp — Daily Sorting Puzzle</title>
+  <meta name="description" content="SixUp: one daily puzzle, six cards, put them in order. Free, no sign-up.">
+  <meta name="theme-color" content="#0D1117">
+  <meta name="color-scheme" content="dark light">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SixUp">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <script>
+    // Apply the saved or device theme before the first paint (no flash). Keep in sync with src/ui/theme.js.
+    (function () {
+      var pref = "system";
+      try { pref = window.localStorage.getItem("sixup:v1:theme") || "system"; } catch (e) { /* storage blocked */ }
+      var dark = pref === "dark";
+      if (pref !== "dark" && pref !== "light") {
+        try { dark = window.matchMedia("(prefers-color-scheme: dark)").matches; } catch (e) { dark = false; }
+      }
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", dark ? "#0D1117" : "#F3F6FA");
+    })();
+  </script>
+  <link rel="stylesheet" href="./src/styles/tokens.css">
+  <link rel="stylesheet" href="./src/styles/main.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <div class="app" id="app" data-view="loading">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__title" id="brand-title">SixUp</span>
+        <span class="brand__sub" id="brand-sub">Daily sorting puzzle</span>
+      </div>
+      <div class="hud" id="hud" hidden>
+        <span class="hud__timer" id="timer" role="timer" aria-label="Elapsed time">00:00.0</span>
+        <span class="hud__shield hud__shield--intact" id="shield" role="img" aria-label="Warning shield intact"></span>
+      </div>
+      <div class="topbar__actions">
+        <button class="icon-btn" id="help-btn" type="button" aria-label="How to play" aria-haspopup="dialog">?</button>
+        <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch theme"></button>
+      </div>
+    </header>
+
+    <main class="main" id="main">
+      <noscript><p>SixUp needs JavaScript to run.</p></noscript>
+    </main>
+  </div>
+
+  <dialog class="sheet" id="howto" aria-labelledby="howto-title">
+    <div class="sheet__inner">
+      <div class="sheet__head">
+        <h2 id="howto-title">How to Play</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Close">✕</button>
+      </div>
+      <p>Every day there is one puzzle for everyone: six cards from one category. Put them in order, top to bottom,
+        in the direction shown (for example <strong>North → South</strong>).</p>
+      <ol>
+        <li><strong>Move cards.</strong> Drag a card by its body, or tap one card and then another to swap them.
+          Locked cards never move; the others slide around them.</li>
+        <li><strong>Lock cards one at a time</strong> with the lock button on the right when you are sure of a
+          card's spot.</li>
+        <li><strong>1 Warning Shield.</strong> Your first wrong lock bounces the card back and shows how far off it
+          was: <em>1 spot away</em> or <em>2+ spots away</em>. Correct locks stay locked. After the shield breaks,
+          locks give no hints.</li>
+        <li><strong>Lock the 5th card and the 6th locks itself.</strong> That ends the game and reveals the real
+          values and sources.</li>
+        <li><strong>Score up to 1000.</strong> All six right with the shield intact scores 880–1000. Correct cards,
+          correct pairs and correct locks before a shield break all count. The full speed bonus lasts 10 seconds,
+          then it fades.</li>
+      </ol>
+      <p class="muted">The timer starts when you press Play. A new puzzle arrives every day at midnight UTC. The top 3
+        players of each month are featured in the Hall of Fame.</p>
+      <button class="btn btn--primary btn--block" type="button" data-close>Got it</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

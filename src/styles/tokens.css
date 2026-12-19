@@ -1,0 +1,147 @@
+/* SixUp — design tokens (Concept C: Midnight Slate).
+   The theme follows the device (prefers-color-scheme) until the player picks one with the theme button;
+   index.html sets <html data-theme="dark|light"> before the first paint. */
+
+:root {
+  /* Light mode (also the default when nothing is known) */
+  color-scheme: light;
+  --bg: #F3F6FA;
+  --surface: #FFFFFF;
+  --elevated: #EEF2F7;
+  --border: #D8E0EA;
+  --text: #0F172A;
+  --muted: #475569;
+  --accent: #4F46E5;
+  --accent-hover: #4338CA;
+  --on-accent: #FFFFFF;
+  --accent-soft: rgba(79, 70, 229, 0.12);
+
+  --emerald: #10B981;
+  --correct-surface: rgba(16, 185, 129, 0.10);
+  --correct-icon: #059669;
+  --amber: #F59E0B;
+  --amber-text: #B45309;
+  --amber-glow: rgba(245, 158, 11, 0.35);
+  --red: #EF4444;
+  --red-text: #DC2626;
+  --red-glow: rgba(239, 68, 68, 0.32);
+  --slate: #64748B;
+  --neutral-surface: rgba(100, 116, 139, 0.10);
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-lift: 0 10px 24px rgba(15, 23, 42, 0.18);
+  --shadow-sheet: 0 -8px 32px rgba(15, 23, 42, 0.18);
+  --backdrop: rgba(15, 23, 42, 0.45);
+  --skeleton: #E2E8F0;
+  --skeleton-shine: #F1F5F9;
+
+  /* Geometry & type */
+  --radius-card: 14px;
+  --radius-sheet: 20px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
+          sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --fs-label: 15px;
+  --fs-sub: 12.5px;
+  --gap: 8px;
+  --card-min: 60px;
+  --column: 100%;
+  --page-pad: 14px;
+  --num-w: 22px;
+  --lock-w: 48px;
+  --theme-color: #F3F6FA;
+}
+
+/* Dark mode: chosen explicitly … */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0D1117;
+  --surface: #161B22;
+  --elevated: #1F2631;
+  --border: #2B3340;
+  --text: #F0F6FC;
+  --muted: #8B949E;
+  --accent: #6366F1;
+  --accent-hover: #818CF8;
+  --on-accent: #FFFFFF;
+  --accent-soft: rgba(99, 102, 241, 0.18);
+  --correct-surface: rgba(16, 185, 129, 0.12);
+  --correct-icon: #34D399;
+  --amber-text: #FBBF24;
+  --amber-glow: rgba(245, 158, 11, 0.40);
+  --red-text: #F87171;
+  --red-glow: rgba(239, 68, 68, 0.40);
+  --neutral-surface: rgba(100, 116, 139, 0.16);
+  --shadow-card: none;
+  --shadow-lift: 0 12px 28px rgba(0, 0, 0, 0.55);
+  --shadow-sheet: 0 -8px 32px rgba(0, 0, 0, 0.6);
+  --backdrop: rgba(1, 4, 9, 0.65);
+  --skeleton: #1F2631;
+  --skeleton-shine: #2B3340;
+  --theme-color: #0D1117;
+}
+
+/* … or by the device when no explicit theme was applied (e.g. scripts blocked) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #0D1117;
+    --surface: #161B22;
+    --elevated: #1F2631;
+    --border: #2B3340;
+    --text: #F0F6FC;
+    --muted: #8B949E;
+    --accent: #6366F1;
+    --accent-hover: #818CF8;
+    --accent-soft: rgba(99, 102, 241, 0.18);
+    --correct-surface: rgba(16, 185, 129, 0.12);
+    --correct-icon: #34D399;
+    --amber-text: #FBBF24;
+    --red-text: #F87171;
+    --neutral-surface: rgba(100, 116, 139, 0.16);
+    --shadow-card: none;
+    --backdrop: rgba(1, 4, 9, 0.65);
+    --skeleton: #1F2631;
+    --skeleton-shine: #2B3340;
+  }
+}
+
+/* Breakpoints: phone < 640px (defaults above), tablet 640–1024px, desktop > 1024px */
+@media (min-width: 640px) {
+  :root {
+    --column: 560px;
+    --card-min: 68px;
+    --page-pad: 20px;
+    --gap: 10px;
+    --fs-label: 16px;
+    --fs-sub: 13px;
+    --num-w: 26px;
+    --lock-w: 52px;
+  }
+}
+
+@media (min-width: 1025px) {
+  :root {
+    --column: 540px;
+    --card-min: 64px;
+  }
+}
+
+/* Short phone screens: tighter spacing so the whole board still fits without scrolling */
+@media (max-width: 639.98px) and (max-height: 700px) {
+  :root {
+    --gap: 6px;
+    --fs-label: 14.5px;
+    --fs-sub: 12px;
+    --page-pad: 12px;
+  }
+}
+
+/* Very short screens (e.g. a phone browser with both toolbars, or landscape): cards go below 60px */
+@media (max-width: 639.98px) and (max-height: 580px) {
+  :root {
+    --gap: 5px;
+    --card-min: 52px;
+    --fs-label: 14px;
+    --fs-sub: 11.5px;
+  }
+}
