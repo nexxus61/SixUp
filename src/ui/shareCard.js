@@ -2,9 +2,11 @@
 //
 // Nothing here reveals a card name, value or rank: the text and the image only carry the day, category,
 // score, time, shield result and, per slot, how far the player's card was from its true spot.
+// Phase 4B-4: every text in the active language (src/i18n/index.js); long Turkish lines shrink to fit the card.
 
 import { formatDuration, formatMultiplier } from "../engine/index.js";
-import { difficultyBadgeText, splitSortLabel } from "./labels.js";
+import { i18n, t } from "../i18n/index.js";
+import { difficultyBadgeText, localSortLabel, localTitle, splitSortLabel } from "./labels.js";
 import { LOGO_SRC } from "./logoBadge.js";
 
 export const SHARE_URL = "https://nexxus61.github.io/SixUp/";
@@ -21,9 +23,9 @@ function assertFinished(view) {
   if (view?.status !== "finished") throw new TypeError("a finished game view is required");
 }
 
-/** "🛡️ Perfect Shield" or "💥 Shield Broken". */
+/** "🛡️ Perfect Shield" or "💥 Shield Broken" (in the active language). */
 export function shieldLabel(view) {
-  return view.shieldIntact ? "🛡️ Perfect Shield" : "💥 Shield Broken";
+  return t(view.shieldIntact ? "share.perfectShield" : "share.brokenShield");
 }
 
 /** "exact" | "near" | "far" for each of the player's 6 slots. */
@@ -48,18 +50,18 @@ export function slotTones(view) {
  */
 export function formatShareText(view, shareUrl = SHARE_URL, { dayBest = null } = {}) {
   assertFinished(view);
-  const practice = view.mode === "archive" ? " (Practice)" : "";
+  const practice = view.mode === "archive" ? t("share.practice") : "";
   const level = leveled(view);
   const scorePart = level
-    ? `🏆 ${view.finalScore} pts · ${view.difficulty.toUpperCase()} ${formatMultiplier(effectiveOf(view))}`
+    ? `🏆 ${t("share.pts", { score: view.finalScore })} · ${i18n.levelUpper(view.difficulty)} ${formatMultiplier(effectiveOf(view))}`
     : `🏆 ${view.score.total} / 1000`;
   const best = otherBest(view, dayBest);
   return [
-    `SixUp #${view.dayNumber}${practice} · ${view.title}`,
+    `SixUp #${view.dayNumber}${practice} · ${localTitle(view.categoryId, view.title)}`,
     `${scorePart} · ⚡ ${formatDuration(view.elapsedMs)} · ${shieldLabel(view)}`,
     view.slots.map((slot) => slot.slotEmoji).join(""),
-    best ? `Today's best: ${best.finalScore} pts${best.difficulty ? ` · ${best.difficulty.toUpperCase()}` : ""}` : null,
-    "Can you beat my score? 👇",
+    best ? t("share.best", { score: best.finalScore }) + (best.difficulty ? ` · ${i18n.levelUpper(best.difficulty)}` : "") : null,
+    t("share.challenge"),
     shareUrl,
   ].filter((line) => line !== null).join("\n");
 }
@@ -86,25 +88,25 @@ function otherBest(view, dayBest) {
  */
 export function buildShareCardModel(view, { dayBest = null } = {}) {
   assertFinished(view);
-  const { top, bottom } = splitSortLabel(view.sortLabel, view.direction);
+  const { top, bottom } = splitSortLabel(localSortLabel(view), view.direction);
   const level = leveled(view);
   const score = level ? view.finalScore : view.score.total;
   const best = otherBest(view, dayBest);
   return {
     heading: `SixUp #${view.dayNumber}`,
     practice: view.mode === "archive",
-    category: view.title,
+    category: localTitle(view.categoryId, view.title),
     direction: { top, bottom },
     // "HARD · ×2.08 · base 832" (effective multiplier) — only for a game with a level
     ...(level ? { levelText: `${difficultyBadgeText({ difficulty: view.difficulty, multiplier: effectiveOf(view) })}`
-                             + ` · base ${view.score.total}` } : {}),
+                             + ` · ${t("card.base", { base: view.score.total })}` } : {}),
     scoreText: String(score),
-    maxText: level ? " pts" : " / 1000",
+    maxText: level ? t("card.pts") : " / 1000",
     timeText: formatDuration(view.elapsedMs),
     shieldIntact: view.shieldIntact,
-    shieldText: view.shieldIntact ? "Perfect Shield" : "Shield Broken",
+    shieldText: t(view.shieldIntact ? "card.perfectShield" : "card.brokenShield"),
     slots: slotTones(view).map((tone, i) => ({ slot: i + 1, tone })),
-    challenge: best ? `Today's best: ${best.finalScore}. Beat it?` : `Can you beat my ${score}?`,
+    challenge: best ? t("card.best", { score: best.finalScore }) : t("card.challenge", { score }),
     url: SHARE_URL_DISPLAY,
   };
 }
@@ -132,6 +134,20 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.arcTo(x, y + h, x, y, radius);
   ctx.arcTo(x, y, x + w, y, radius);
   ctx.closePath();
+}
+
+/**
+ * The largest font size from `size` down to `min` (2 px steps) at which `text` fits `maxWidth`; sets ctx.font.
+ * Long Turkish titles shrink first and are only cut with "…" (fitText) below the minimum.
+ */
+function fitFont(ctx, text, maxWidth, weight, size, min) {
+  let current = size;
+  ctx.font = font(weight, current);
+  while (current > min && ctx.measureText(text).width > maxWidth) {
+    current -= 2;
+    ctx.font = font(weight, current);
+  }
+  return current;
 }
 
 function fitText(ctx, text, maxWidth) {
@@ -185,19 +201,19 @@ function shield(ctx, cx, cy, s, color, broken) {
   ctx.restore();
 }
 
-function pillWidth(ctx, text) {
-  ctx.font = font(700, 32);
+function pillWidth(ctx, text, size = 32) {
+  ctx.font = font(700, size);
   return 26 + 36 + 14 + ctx.measureText(text).width + 30;
 }
 
-function pill(ctx, x, y, text, icon, textColor) {
-  const w = pillWidth(ctx, text);
+function pill(ctx, x, y, text, icon, textColor, size = 32) {
+  const w = pillWidth(ctx, text, size);
   roundRect(ctx, x, y, w, 68, 34);
   ctx.fillStyle = "rgba(255, 255, 255, 0.035)";
   ctx.fill();
   ctx.lineWidth = 2; ctx.strokeStyle = C.border; ctx.stroke();
   icon(x + 26 + 18, y + 34);
-  ctx.font = font(700, 32);
+  ctx.font = font(700, size);
   ctx.fillStyle = textColor;
   ctx.textBaseline = "middle";
   ctx.fillText(text, x + 26 + 36 + 14, y + 35);
@@ -248,15 +264,16 @@ export function drawShareCard(ctx, model, logo = null) {
   ctx.fillStyle = C.text;
   ctx.fillText(model.heading, tx, 168);
   if (model.practice) {
+    const practice = t("card.practice");
     const hw = ctx.measureText(model.heading).width;
     ctx.font = font(700, 26);
-    const pw = ctx.measureText("Practice").width + 36;
+    const pw = ctx.measureText(practice).width + 36;
     roundRect(ctx, tx + hw + 18, 128, pw, 46, 23);
     ctx.fillStyle = "rgba(99, 102, 241, 0.20)"; ctx.fill();
     ctx.fillStyle = C.indigoText;
-    ctx.fillText("Practice", tx + hw + 36, 160);
+    ctx.fillText(practice, tx + hw + 36, 160);
   }
-  ctx.font = font(650, 40);
+  fitFont(ctx, model.category, textMax, 650, 40, 28);
   ctx.fillStyle = C.soft;
   ctx.fillText(fitText(ctx, model.category, textMax), tx, 220);
 
@@ -312,13 +329,18 @@ export function drawShareCard(ctx, model, logo = null) {
   ctx.fillStyle = C.muted;
   ctx.fillText(model.maxText, sx + sw, model.levelText ? 552 : 538);
 
-  // time + shield pills
+  // time + shield pills (a longer shield text shrinks both pills' font until they fit the card)
   const shieldColor = model.shieldIntact ? C.green : C.red;
-  const w1 = pillWidth(ctx, model.timeText);
-  const w2 = pillWidth(ctx, model.shieldText);
+  let pillSize = 32;
+  while (pillSize > 24 && pillWidth(ctx, model.timeText, pillSize) + 20 + pillWidth(ctx, model.shieldText, pillSize) > W - 224) {
+    pillSize -= 2;
+  }
+  const w1 = pillWidth(ctx, model.timeText, pillSize);
+  const w2 = pillWidth(ctx, model.shieldText, pillSize);
   let px = (W - w1 - 20 - w2) / 2;
-  px += pill(ctx, px, 576, model.timeText, (cx, cy) => bolt(ctx, cx, cy, 38, C.amber), C.text) + 20;
-  pill(ctx, px, 576, model.shieldText, (cx, cy) => shield(ctx, cx, cy, 38, shieldColor, !model.shieldIntact), shieldColor);
+  px += pill(ctx, px, 576, model.timeText, (cx, cy) => bolt(ctx, cx, cy, 38, C.amber), C.text, pillSize) + 20;
+  pill(ctx, px, 576, model.shieldText, (cx, cy) => shield(ctx, cx, cy, 38, shieldColor, !model.shieldIntact),
+    shieldColor, pillSize);
 
   // six spoiler-free slot bars
   const bx = 132; const bw = W - 264; const bh = 58; const gap = 14; const by = 686;
@@ -335,15 +357,15 @@ export function drawShareCard(ctx, model, logo = null) {
     ctx.font = font(700, 26);
     ctx.textAlign = "right";
     ctx.fillStyle = "rgba(13, 17, 23, 0.72)";
-    ctx.fillText(TONES[tone].label, bx + bw - 26, y + bh / 2 + 1);
+    ctx.fillText(t(`card.${tone}`), bx + bw - 26, y + bh / 2 + 1);
   });
 
   // challenge + link
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
-  ctx.font = font(800, 48);
+  fitFont(ctx, model.challenge, W - 224, 800, 48, 32);
   ctx.fillStyle = C.text;
-  ctx.fillText(model.challenge, W / 2, 1180);
+  ctx.fillText(fitText(ctx, model.challenge, W - 224), W / 2, 1180);
   ctx.font = font(700, 34);
   ctx.fillStyle = C.indigoLink;
   ctx.fillText(model.url, W / 2, 1236);

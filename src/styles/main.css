@@ -4,6 +4,10 @@
 
 html, body { margin: 0; height: 100%; }
 
+/* Phase 4B-4: while Türkçe is still loading (index.html set lang="tr" before the first paint), the static English
+   texts stay invisible, so the page never flashes English; src/i18n/index.js adds .i18n-ready once a language is on. */
+html[lang="tr"]:not(.i18n-ready) :is([data-i18n], [data-i18n-html], .i18n-wait) { visibility: hidden; }
+
 body {
   background: var(--bg);
   color: var(--text);
@@ -552,6 +556,13 @@ html.is-scroll-locked, html.is-scroll-locked body { overflow: hidden; }
   font-size: 14px; font-weight: 750; cursor: pointer;
 }
 .segmented__btn.is-active { background: var(--accent); color: var(--on-accent); }
+.segmented__btn:disabled { cursor: progress; }
+
+/* Language / Dil switch (Phase 4B-4): a compact label + 2-way segmented control next to the theme */
+.lang-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.lang-row__label { font-size: 13px; font-weight: 750; color: var(--muted); }
+.segmented--compact { flex: 0 1 220px; min-width: 180px; }
+.segmented--compact .segmented__btn { min-height: 32px; font-size: 13.5px; }
 
 .row-btn {
   display: flex; align-items: center; gap: 10px; width: 100%;

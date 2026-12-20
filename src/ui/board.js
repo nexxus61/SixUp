@@ -8,8 +8,9 @@
 //  * The lock button is a separate touch target, so a drag or a tap on the card never locks it.
 
 import { reorderUnlocked } from "../engine/index.js";
+import { t } from "../i18n/index.js";
 import { h, ICONS } from "./dom.js";
-import { labelSizeClass, splitSortLabel } from "./labels.js";
+import { cardLabel, cardSub, labelSizeClass, localSortLabel, splitSortLabel } from "./labels.js";
 import { warningText } from "./warningState.js";
 
 const DRAG_THRESHOLD_PX = 8;
@@ -21,8 +22,8 @@ const DRAG_THRESHOLD_PX = 8;
 export function createBoard(handlers) {
   const anchorTop = h("div", { class: "anchor anchor--top" });
   const anchorBottom = h("div", { class: "anchor anchor--bottom" });
-  const list = h("ol", { class: "board", "aria-label": "Your order, slot 1 at the top" });
-  const el = h("section", { class: "board-wrap", "aria-label": "Game board" }, anchorTop, list, anchorBottom);
+  const list = h("ol", { class: "board" });
+  const el = h("section", { class: "board-wrap" }, anchorTop, list, anchorBottom);
 
   let model = null;          // { state, view, selected, badge }
   let drag = null;           // active pointer gesture
@@ -33,7 +34,12 @@ export function createBoard(handlers) {
   function render(next) {
     model = next;
     const { state, view, selected, badge } = next;
-    const { top, bottom } = splitSortLabel(state.puzzle.sortLabel, state.puzzle.direction);
+    // Phase 4B-4: names, sub-lines and anchors in the active language (re-rendered on a language switch; the
+    // state, the order and the locks are never touched here)
+    list.setAttribute("aria-label", t("board.list"));
+    el.setAttribute("aria-label", t("board.region"));
+    const { categoryId } = state.puzzle;
+    const { top, bottom } = splitSortLabel(localSortLabel(state.puzzle), state.puzzle.direction);
     anchorTop.replaceChildren(h("span", { class: "anchor__arrow", "aria-hidden": "true", text: "▲" }), top);
     anchorBottom.replaceChildren(h("span", { class: "anchor__arrow", "aria-hidden": "true", text: "▼" }), bottom);
     const playing = state.status === "playing";
@@ -44,24 +50,28 @@ export function createBoard(handlers) {
       const classes = ["card", `card--${slot.lockState}`];
       if (selected === i && unlocked) classes.push("is-selected");
       if (warned) classes.push(`warn--${warned.severity}`);
-      const stateText = unlocked ? "unlocked" : "locked";
+      const stateText = t(unlocked ? "board.unlocked" : "board.locked");
+      const label = cardLabel(categoryId, slot);
+      const sub = cardSub(categoryId, slot.sub);
       const card = h("div", {
         class: classes.join(" "),
         dataset: { slot: String(i), cardId: slot.cardId },
         role: "group",
-        "aria-label": `Slot ${i + 1}: ${slot.label}, ${stateText}${warned ? `, ${warningText(warned)}` : ""}`,
+        "aria-label": warned
+          ? t("board.cardWarned", { slot: i + 1, label, state: stateText, warning: warningText(warned) })
+          : t("board.card", { slot: i + 1, label, state: stateText }),
       },
       h("span", { class: "card__handle", "aria-hidden": "true", text: "⋮⋮" }),
       h("div", { class: "card__text" },
-        h("span", { class: `card__label ${labelSizeClass(slot.label)}`.trim(), text: slot.label }),
-        slot.sub ? h("span", { class: "card__sub", text: slot.sub }) : null),
+        h("span", { class: `card__label ${labelSizeClass(label)}`.trim(), text: label }),
+        sub ? h("span", { class: "card__sub", text: sub }) : null),
       warned ? h("span", { class: `card__badge badge--${warned.severity}`, text: warningText(warned) }) : null,
       h("button", {
         class: "lock-btn",
         type: "button",
         dataset: { slot: String(i) },
         disabled: !unlocked || !playing,
-        "aria-label": unlocked ? `Lock slot ${i + 1}: ${slot.label}` : `Slot ${i + 1} is locked`,
+        "aria-label": unlocked ? t("board.lock", { slot: i + 1, label }) : t("board.isLocked", { slot: i + 1 }),
         html: unlocked ? ICONS.lockOpen : ICONS.lockClosed,
       }));
       return h("li", { class: "slot" }, h("span", { class: "slot__num", "aria-hidden": "true", text: String(i + 1) }), card);

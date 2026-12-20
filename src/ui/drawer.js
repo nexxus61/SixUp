@@ -4,6 +4,7 @@
 // Closes on Esc, on a click on the backdrop and on any [data-close] button. While any drawer is open the page
 // behind it does not scroll; on close, focus returns to the control that opened it.
 
+import { t } from "../i18n/index.js";
 import { h, ICONS } from "./dom.js";
 
 /** Lock or unlock page scrolling depending on whether any dialog is still open. */
@@ -61,12 +62,13 @@ export function createDrawer({ id, title, className = "", onClose }) {
   const titleId = `${id}-title`;
   const heading = h("h2", { id: titleId, text: title });
   const body = h("div", { class: "drawer__body" });
+  const closeBtn = h("button", { class: "icon-btn icon-btn--sm", type: "button", "data-close": "",
+                                 "aria-label": t("nav.close"), html: ICONS.close });
   const dialog = h("dialog", { class: `sheet drawer ${className}`.trim(), id, "aria-labelledby": titleId },
     h("div", { class: "sheet__inner" },
       h("div", { class: "sheet__head" },
         heading,
-        h("button", { class: "icon-btn icon-btn--sm", type: "button", "data-close": "", "aria-label": "Close",
-                      html: ICONS.close })),
+        closeBtn),
       body));
   const { open, close } = wireDialog(dialog, { onClose });
   return {
@@ -74,6 +76,11 @@ export function createDrawer({ id, title, className = "", onClose }) {
     isOpen: () => dialog.open,
     /** Replace the body content. */
     setContent: (...nodes) => body.replaceChildren(...nodes.flat().filter(Boolean)),
+    /** New heading text and close label (language switch, Phase 4B-4). */
+    relabel(text) {
+      if (typeof text === "string") heading.textContent = text;
+      closeBtn.setAttribute("aria-label", t("nav.close"));
+    },
   };
 }
 

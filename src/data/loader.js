@@ -63,6 +63,18 @@ async function fetchJson(url, fetchFn) {
   }
 }
 
+/** Turkish card names (Phase 4B-4, scripts/build_i18n_tr.py); requested only while Türkçe is active. */
+export const TR_ITEMS_PATH = "data/i18n/tr.json";
+
+/**
+ * Load data/i18n/tr.json, the Turkish card-name map (src/i18n/index.js checks its shape). Never called for English.
+ * @param {{baseUrl: string|URL, fetchFn?: typeof fetch}} options
+ */
+export async function loadTurkishItems({ baseUrl, fetchFn = globalThis.fetch?.bind(globalThis) }) {
+  if (typeof fetchFn !== "function") throw new LoadError("fetch is not available");
+  return fetchJson(new URL(TR_ITEMS_PATH, new URL(baseUrl)), fetchFn);
+}
+
 /**
  * Load the category list (data/manifest.json).
  * @param {{baseUrl: string|URL, fetchFn?: typeof fetch}} options

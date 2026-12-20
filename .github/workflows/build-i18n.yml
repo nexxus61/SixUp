@@ -1,0 +1,120 @@
+name: Build Turkish card names (Wikidata)
+
+# One click (Phase 4B-4): reads the Turkish Wikidata labels of every card (official Wikidata Action API,
+# wbgetentities, props=labels&languages=tr; the 4 country categories by their enwiki title), applies the
+# 3 category groups and data/i18n/tr_overrides.json, writes data/i18n/tr.json and
+# data/reports/i18n-tr-report.md, runs every test with no skipped test allowed, writes the report to the
+# job summary and commits the two files to main. The data pool itself (data/categories, manifest) is
+# never changed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: build, test and summarise, but commit nothing"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# Shares the lock of the other data jobs: two data jobs never write to data/ at the same time.
+concurrency:
+  group: build-data
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash          # bash -eo pipefail: a failing command before `| tee` fails the step
+
+jobs:
+  build-i18n:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+
+      - name: Build data/i18n/tr.json (Wikidata Turkish labels, groups, overrides)
+        run: |
+          # Remove the previous report so a failed run never shows stale results. Fail-fast: on any
+          # error the script writes neither tr.json nor the report and the job stops here.
+          rm -f data/reports/i18n-tr-report.md
+          python -u scripts/build_i18n_tr.py
+
+      - name: Python tests (none may be skipped)
+        run: |
+          python -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/python-tests.log"
+          if grep -Eq "^OK \(.*skipped=" "$RUNNER_TEMP/python-tests.log"; then
+            echo "::error::Python tests were skipped."
+            exit 1
+          fi
+
+      - name: JavaScript tests (none may be skipped)
+        run: |
+          node --test --test-reporter=tap "tests-js/**/*.test.mjs" 2>&1 | tee "$RUNNER_TEMP/js-tests.log"
+          tests=$(sed -n 's/^# tests \([0-9]*\)$/\1/p' "$RUNNER_TEMP/js-tests.log")
+          pass=$(sed -n 's/^# pass \([0-9]*\)$/\1/p' "$RUNNER_TEMP/js-tests.log")
+          echo "JavaScript tests: ${pass}/${tests} passed"
+          if [ -z "$tests" ] || [ "$pass" != "$tests" ]; then
+            echo "::error::Not every JavaScript test passed (${pass}/${tests}); skipped tests count as not passed."
+            exit 1
+          fi
+
+      - name: Write report to job summary
+        if: always()
+        run: |
+          if [ -f data/reports/i18n-tr-report.md ]; then
+            cat data/reports/i18n-tr-report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "## No Turkish card-name report was produced" >> "$GITHUB_STEP_SUMMARY"
+            echo "Check the step logs above for the error." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Commit and push the Turkish card names
+        run: |
+          if [ -n "$(git status --porcelain -- data/categories data/manifest.json)" ]; then
+            echo "::error::The data pool changed; this workflow must never touch data/categories or data/manifest.json."
+            exit 1
+          fi
+          if [ -z "$(git status --porcelain -- data/i18n/tr.json data/reports/i18n-tr-report.md)" ]; then
+            echo "data/i18n/tr.json and the report are unchanged; nothing to commit."
+            exit 0
+          fi
+          git --no-pager diff --stat -- data/i18n/tr.json data/reports/i18n-tr-report.md
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "Dry run: the Turkish card names above are not committed."
+            echo "> Dry run: nothing was committed." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898728+github-actions[bot]@users.noreply.github.com"
+          git add -- data/i18n/tr.json data/reports/i18n-tr-report.md
+          git commit -m "data(i18n): build Turkish card names from Wikidata labels [skip ci]"
+
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "Pushed to main on attempt ${attempt}."
+              exit 0
+            fi
+            echo "Push rejected; rebasing on the latest main (attempt ${attempt})."
+            git pull --rebase origin main
+          done
+          echo "::error::Push failed after 3 attempts."
+          exit 1

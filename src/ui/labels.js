@@ -1,8 +1,10 @@
-// SixUp — small text helpers for the UI (pure, no DOM).
+// SixUp — small text helpers for the UI (pure, no DOM). Phase 4B-4: every text goes through the language layer
+// (src/i18n/index.js); in English the output is exactly the one of earlier phases.
 
 import { accuracyPercent, DIFFICULTY_LABELS, formatMultiplier, isValidBonusThreshold } from "../engine/index.js";
+import { i18n, t } from "../i18n/index.js";
 
-const GENERIC = { asc: ["Lowest", "Highest"], desc: ["Highest", "Lowest"] };
+const GENERIC = { asc: ["sort.lowest", "sort.highest"], desc: ["sort.highest", "sort.lowest"] };
 
 /**
  * Split a sort label such as "North → South" into the top and bottom anchor texts.
@@ -15,8 +17,40 @@ export function splitSortLabel(sortLabel, direction = "asc") {
   const parts = typeof sortLabel === "string" ? sortLabel.split("→").map((p) => p.trim()) : [];
   if (parts.length === 2 && parts[0] && parts[1]) return { top: parts[0], bottom: parts[1] };
   const [top, bottom] = GENERIC[direction] ?? GENERIC.asc;
-  return { top, bottom };
+  return { top: t(top), bottom: t(bottom) };
 }
+
+/**
+ * The sort label of a puzzle or view in the active language: the category's own direction text in English, its
+ * translation otherwise ("North → South" → "Kuzey → Güney").
+ * @param {{categoryId: string, direction: "asc"|"desc", sortLabel?: string}} puzzle
+ */
+export function localSortLabel(puzzle) {
+  return i18n.category(puzzle.categoryId, puzzle.direction, puzzle.sortLabel);
+}
+
+/** The category title in the active language (English: the data's own title). */
+export function localTitle(categoryId, title) {
+  return i18n.category(categoryId, "title", title);
+}
+
+/** The category prompt in the active language (English: the data's own prompt). */
+export function localPrompt(categoryId, prompt) {
+  return prompt ? i18n.category(categoryId, "prompt", prompt) : prompt;
+}
+
+/** A card's name in the active language (Türkçe: data/i18n/tr.json, else the English label). */
+export function cardLabel(categoryId, card) {
+  return i18n.getItemLabel(categoryId, { id: card.cardId ?? card.id, label: card.label });
+}
+
+/** A card's sub-line in the active language (generic words translated, names kept). */
+export function cardSub(categoryId, sub) {
+  return i18n.itemSub(categoryId, sub);
+}
+
+/** A level's name in the active language: "Hard" / "Zor" ("Classic" for anything else). */
+export const levelName = (level) => i18n.levelName(level);
 
 /**
  * CSS size class for a card label, so long names fit in two lines without being cut.
@@ -39,22 +73,22 @@ export function labelSizeClass(label) {
  */
 export function scoreBreakdownText(finishedView) {
   const { score, orderAccuracy, preShieldCorrectCount, shieldIntact } = finishedView;
-  const order = `Order ${orderAccuracy.correctPairs}/${orderAccuracy.totalPairs}`
+  const order = `${orderAccuracy.correctPairs}/${orderAccuracy.totalPairs}`
     + (score.orderAccuracyBonus ? ` +${score.orderAccuracyBonus}` : "");
   const g0 = shieldIntact ? "G₀ —" : `G₀ ${preShieldCorrectCount}${score.preShieldBonus ? ` +${score.preShieldBonus}` : ""}`;
-  return `Placement ${score.basePoints} · ${order} · ${g0} · Speed +${score.speedBonus}`;
+  return t("finish.breakdown", { placement: score.basePoints, order, g0, speed: score.speedBonus });
 }
 
 /** "You #3 → Actual #4" */
 export function rankChangeText(card) {
-  return `You #${card.playerRank} → Actual #${card.actualRank}`;
+  return t("finish.rankChange", { player: card.playerRank, actual: card.actualRank });
 }
 
 /** Short message for a refused ?day= request. */
 export function rejectedDayMessage(reason) {
-  if (reason === "future") return "That puzzle isn't out yet — here's today's.";
-  if (reason === "too-old") return "Only the last 7 days can be replayed — here's today's.";
-  return "That day isn't available — here's today's.";
+  if (reason === "future") return t("day.future");
+  if (reason === "too-old") return t("day.tooOld");
+  return t("day.invalid");
 }
 
 /** "★★★☆☆" for 1–5 difficulty stars ("" when unknown). */
@@ -63,20 +97,19 @@ export function starsText(stars) {
   return "★".repeat(stars) + "☆".repeat(5 - stars);
 }
 
-/** "HARD · ×1.35", or null for a classic game without a level. */
+/** "HARD · ×1.35" ("ZOR · ×1.35"), or null for a classic game without a level. */
 export function difficultyBadgeText({ difficulty, multiplier }) {
-  const label = DIFFICULTY_LABELS[difficulty];
-  return label ? `${label.toUpperCase()} · ${formatMultiplier(multiplier)}` : null;
+  return DIFFICULTY_LABELS[difficulty] ? `${i18n.levelUpper(difficulty)} · ${formatMultiplier(multiplier)}` : null;
 }
 
-/** "Up to ×2.50" — a level's maximum multiplier of the day (briefing cards and Play buttons). */
+/** "Up to ×2.50" ("En fazla ×2.50") — a level's maximum multiplier of the day (briefing cards, Play buttons). */
 export function upToText(multiplier) {
-  return `Up to ${formatMultiplier(multiplier)}`;
+  return t("level.upTo", { mult: formatMultiplier(multiplier) });
 }
 
-/** "Play Medium (Up to ×1.65)" — a finish-screen button for a level not played yet today. */
+/** "Play Medium (Up to ×1.65)" ("Orta Oyna (En fazla ×1.65)") — a finish-screen button for an open level. */
 export function playLevelText(level, multiplier) {
-  return `Play ${DIFFICULTY_LABELS[level]} (${upToText(multiplier)})`;
+  return t("level.play", { level: levelName(level), upTo: upToText(multiplier) });
 }
 
 /**
@@ -92,11 +125,13 @@ export function multiplierEquationText(finishedView) {
   if (!isValidBonusThreshold(finishedView.bonusThreshold)) {
     return `${base} ${formatMultiplier(finishedView.multiplier).replace("×", "× ")} = ${finishedView.finalScore}`;
   }
-  return `Base ${base} · Accuracy ${accuracyPercent(base, finishedView.bonusThreshold)}% → `
-    + `${formatMultiplier(finishedView.effectiveMultiplier)} = ${finishedView.finalScore}`;
+  return t("finish.equation", {
+    base, accuracy: i18n.percent(accuracyPercent(base, finishedView.bonusThreshold)),
+    mult: formatMultiplier(finishedView.effectiveMultiplier), final: finishedView.finalScore,
+  });
 }
 
-/** "✓ 1731 pts" — a level already finished today (briefing card / finish-screen chip). */
+/** "✓ 1731 pts" ("✓ 1731 puan") — a level already finished today (briefing card / finish-screen chip). */
 export function doneLevelText(summary) {
-  return Number.isInteger(summary?.finalScore) ? `✓ ${summary.finalScore} pts` : "✓ Done";
+  return Number.isInteger(summary?.finalScore) ? t("level.done", { score: summary.finalScore }) : t("level.doneNoScore");
 }
