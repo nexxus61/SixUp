@@ -587,6 +587,5 @@ already does; within 2 tools the two sets never give the same `toolTaxPct`. `SCO
 - Easy's directional hint is not priced separately (§7).
 - The range fallback (step 8) can exceed `1.5 · w` on 0.30 % of the cards (widest 0.528); the save records it.
 - Blind mode (4B-5c): the partial `errors` grows by the wrong blind locks, which the v2 formula reads only through
-  `shieldsBroken`; `scripts/export_telemetry.py` (locked pipeline) still skips rows with `errors > SHIELDS_MAX + 1`
-  (`bad-base-or-errors`), so blind partial hands are left out of the ΔM / C* export until it is extended by an explicit
-  decision.
+  `shieldsBroken`. `scripts/export_telemetry.py` (v1.1.0) accepts `errors ≤ MAX_ERRORS` (Easy / Medium 8, Hard 7), so
+  blind partial hands stay in the ΔM / C* export; only rows above `MAX_ERRORS` are skipped (`bad-base-or-errors`).

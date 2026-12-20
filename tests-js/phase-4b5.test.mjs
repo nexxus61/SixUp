@@ -1301,4 +1301,8 @@ test("4B-5c docs: the rules, How to Play and CLAUDE.md describe blind mode", asy
   assert.equal((sql.match(/new\.errors > sixup_private\.max_errors\(new\.mode\)/g) ?? []).length, 2);
   assert.match(sql, /new\.final_score := v_score\.final_score;/, "a stored final score is never trusted");
   assert.doesNotMatch(sql, /shields_max\(new\.mode\) \+ 1/);
+  // the telemetry export (scripts/export_telemetry.py) keeps blind partial hands: the same MAX_ERRORS
+  const exporter = readFileSync(join(ROOT, "scripts", "export_telemetry.py"), "utf8");
+  assert.ok(exporter.includes(`MAX_ERRORS = {"easy": ${MAX_ERRORS.easy}, "medium": ${MAX_ERRORS.medium}, "hard": ${MAX_ERRORS.hard}}`));
+  assert.ok(exporter.includes("not 0 <= errors <= MAX_ERRORS[mode]"));
 });

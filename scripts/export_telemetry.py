@@ -44,11 +44,15 @@ from datetime import datetime, timezone
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 # The locked v2 constants (src/engine/scoring.js, docs/game-rules.md §11) — read only here.
 MODES = ("easy", "medium", "hard")
 SHIELDS_MAX = {"easy": 2, "medium": 2, "hard": 1}
+# Phase 4B-5c (Blind Lock): the most errors a hand can end with — the shields, then up to 6 wrong blind locks judged at
+# the end (scoring.js MAX_ERRORS = SHIELDS_MAX + 6). A blind partial hand has SHIELDS_MAX + 2 … MAX_ERRORS errors; a
+# hand saved before 4B-5c ended at SHIELDS_MAX + 1. The v2 scoring reads errors only through shieldsBroken.
+MAX_ERRORS = {"easy": 8, "medium": 8, "hard": 7}
 TOOL_TAX_PCT = {"easy": 10, "medium": 7, "hard": 4}
 LEGACY_TOOL_TAX_PCT = {"easy": 3, "medium": 8, "hard": 12}
 MAX_TAXED_TOOLS = 2
@@ -178,7 +182,7 @@ def prepare_hands(rows: list[dict], salt: str = "") -> tuple[list[dict], dict]:
             skip("bad-mode")
             continue
         if not isinstance(base, int) or not 0 <= base <= MAX_BASE or not isinstance(errors, int) \
-                or not 0 <= errors <= SHIELDS_MAX[mode] + 1:
+                or not 0 <= errors <= MAX_ERRORS[mode]:
             skip("bad-base-or-errors")
             continue
         try:
@@ -377,7 +381,8 @@ def summarize(hands: list[dict], skipped: dict, *, source: str, iterations: int,
         "players": len({h["player"] for h in hands}),
         "skipped_rows": skipped,
         "reported_mismatches": sum(1 for h in hands if h["reported_mismatch"]),
-        "constants": {"tool_tax_pct": TOOL_TAX_PCT, "shields_max": SHIELDS_MAX, "bonus_threshold": BONUS_THRESHOLD},
+        "constants": {"tool_tax_pct": TOOL_TAX_PCT, "shields_max": SHIELDS_MAX, "max_errors": MAX_ERRORS,
+                      "bonus_threshold": BONUS_THRESHOLD},
         "delta_m_medium": delta_m_report(hands, iterations, seed),
         "c_star": c_star_report(hands),
     }

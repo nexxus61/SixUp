@@ -37,6 +37,9 @@ class ScoringParityTest(unittest.TestCase):
         self.assertEqual(et.TOOL_TAX_PCT, {"easy": 10, "medium": 7, "hard": 4})
         self.assertEqual(et.LEGACY_TOOL_TAX_PCT, {"easy": 3, "medium": 8, "hard": 12})
         self.assertEqual(et.SHIELDS_MAX, {"easy": 2, "medium": 2, "hard": 1})
+        # Phase 4B-5c: the shields, then up to 6 wrong blind locks (src/engine/scoring.js MAX_ERRORS)
+        self.assertEqual(et.MAX_ERRORS, {"easy": 8, "medium": 8, "hard": 7})
+        self.assertEqual(et.MAX_ERRORS, {m: et.SHIELDS_MAX[m] + 6 for m in et.MODES})
         self.assertEqual(et.BONUS_THRESHOLD, 400)
 
     def test_six_worked_examples(self):
@@ -91,6 +94,31 @@ class PrepareHandsTest(unittest.TestCase):
         self.assertEqual(second_shield["b_times_a"], 0.0)
         taxed = self.hands[2]                               # Medium, 1 tool (7 %)
         self.assertEqual((taxed["taxed_tools"], taxed["final_v2"], taxed["tax_free_final_v2"]), (1, 1303, 1398))
+
+    def test_blind_mode_partial_hands_are_kept(self):
+        # Phase 4B-5c: a blind partial hand ends with SHIELDS_MAX + 2 … MAX_ERRORS errors and must reach ΔM / C*
+        rows = [{"user_id": "u", "puzzle_date": "2026-12-20", "mode": mode, "base_score": base, "errors": errors,
+                 "max_multiplier": m_pct / 100, "tool_tax_pct": 0}
+                for mode, base, errors, m_pct in [("easy", 64, 8, 120), ("medium", 628, 4, 180), ("medium", 60, 8, 180),
+                                                  ("hard", 619, 3, 230), ("hard", 30, 7, 230), ("easy", 600, 3, 120),
+                                                  ("hard", 492, 2, 230)]]
+        hands, skipped = et.prepare_hands(rows)
+        self.assertEqual(skipped, {})
+        self.assertEqual(len(hands), 7)
+        self.assertTrue(all(not h["won"] for h in hands))
+        self.assertEqual([h["shields_broken"] for h in hands], [2, 2, 2, 1, 1, 2, 1])
+        medium = hands[1]                                   # 2nd-shield rule: no bonus, final = base (as the server)
+        self.assertEqual((medium["bonus_active"], medium["tax_free_final_v2"]), (False, 628))
+        hard = hands[3]                                     # Hard keeps its bonus above 400: ×1.47 → 910
+        self.assertEqual((hard["bonus_active"], hard["tax_free_final_v2"]), (True, 910))
+        self.assertEqual(hands[4]["tax_free_final_v2"], 30)
+
+    def test_errors_above_max_errors_are_skipped(self):
+        rows = [{"user_id": "u", "puzzle_date": "2026-12-20", "mode": mode, "base_score": 100, "errors": errors,
+                 "max_multiplier": 1.2 if mode == "easy" else 2.3, "tool_tax_pct": 0}
+                for mode, errors in [("easy", 9), ("medium", 9), ("hard", 8), ("hard", -1)]]
+        hands, skipped = et.prepare_hands(rows)
+        self.assertEqual((hands, skipped), ([], {"bad-base-or-errors": 4}))
 
     def test_players_are_pseudonymous(self):
         ids = {h["player"] for h in self.hands}
