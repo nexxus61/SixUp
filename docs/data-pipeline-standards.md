@@ -46,8 +46,51 @@ These rules apply to every `scripts/fetch_groupN_*.py` script (group1–group5).
   exponential backoff of 2, 4, 8, 16 s; at most 5 attempts per request. API `error` objects fail.
 - Fame = `len(entities[qid].sitelinks)`; a redirected QID counts its target entity (a redirect
   returned without sitelinks is requested again under the target QID).
-- `--source qlever` keeps the earlier QLever path (rules above). Run it in GitHub Actions with the
-  manual **Enrich fame (Wikidata API)** workflow (`.github/workflows/enrich-fame.yml`).
+- `--source qlever` keeps the earlier QLever path (rules above; it gives no enwiki titles, so the
+  popularity layer below is skipped). Run it in GitHub Actions with the manual
+  **Enrich fame (Wikidata + Pageviews)** workflow (`.github/workflows/enrich-fame.yml`).
+
+## Popularity layer (`scripts/enrich_fame.py`, Phase 4B-3d)
+
+Raw sitelinks over-rate items with many bot-made stubs in small wikis (`Go, Dog. Go!` above
+`Game of Thrones`, `Guam` above `Great Britain`), so `famePercentile` is a popularity score:
+
+1. **enwiki title:** `sitelinks.enwiki.title` of the same `wbgetentities` response (the 4 country
+   categories: the title their lookup matched). No extra request.
+2. **12-month median pageviews:** Wikimedia Pageviews API
+   `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/{title}/monthly/{start}/{end}`
+   (title with `_` for spaces, percent-encoded, `/` too), the last 12 complete calendar months (UTC)
+   before `--as-of`, agent `user` only (no bots, no automated traffic); the median of the monthly views
+   the API returns. 4 requests in flight, at least 0.05 s between two request starts (≤ 20 requests/s),
+   same User-Agent and 429 / 5xx backoff (`Retry-After` up to 60 s). A 404 is not an error: the item has
+   no pageviews.
+3. **Vital Articles:** English Wikipedia `action=query&prop=categories&titles=Talk:A|Talk:B|…&cllimit=max`
+   (`redirects=1`, `formatversion=2`, ≤ 50 titles per request, `continue` followed, 0.1 s between
+   requests). `Category:Wikipedia level-N vital articles` (or `… in <topic>`) gives the level; the best
+   level wins. Bonus on the 0–100 scale: level 1–3 **+20**, level 4 **+10**, level 5 **+5**, none 0. A
+   run that checks ≥ 200 titles and finds no vital article at all fails (renamed categories).
+4. **Score:** per category, `pageviews_percentile` = 100 × percentile rank of the median among the items
+   that have one (ties share their average rank). An item without an enwiki title or with a 404 uses
+   100 × its in-category sitelinks percentile instead. `score100 = min(100, pageviews_percentile +
+   vital_bonus)`, `famePercentile = round(score100 / 100, 4)` — the engine and validator schema are
+   unchanged.
+5. **Overrides last:** `data/fame_overrides.json` — `{"Q23572": 95, "country-area:USA": 80}`; a key is a
+   QID (the item's own `id` or `sourceRef` QID, in every category) or `category_id:item_id` (wins over
+   the QID); a value is a number 0–100 and replaces the score (`value / 100`); keys starting with `_` are
+   comments. An invalid file fails the run before any request; keys applied to no item are listed in
+   the report.
+
+Hosts: `www.wikidata.org` (sitelinks), `wikimedia.org` (pageviews), `en.wikipedia.org` (Talk: page
+categories) — each request only to its own host, checked on redirects; `query.wikidata.org` never.
+Every category gets one `sources` entry per source (sitelinks; pageviews with the window and a sha256
+over the per-title response digests; vital articles with the sha256 of the raw responses). Caches
+(`data/raw/fame/<id>.json`, `<id>.pageviews.json`, `<id>.vital.json`) serve `--resume` (pageviews title
+by title for the same window) and `--offline-raw`; `--sitelinks-only` skips steps 2–3.
+
+**Audit:** `data/raw/fame/components.json` keeps every item's inputs; `scripts/audit_fame.py` writes
+`docs/fame-audit-report.md` (items whose `famePercentile` moved ≥ 0.35 from their sitelinks percentile,
+top / bottom 3 per category) and a summary to `$GITHUB_STEP_SUMMARY`. Review the flagged items and fix
+wrong ones with overrides.
 
 ## Network
 
@@ -55,7 +98,8 @@ These rules apply to every `scripts/fetch_groupN_*.py` script (group1–group5).
 - Every HTTP request: at most 25 s and at most 2 short retries. Host allow-list,
   checked on redirects too.
 - Allowed open-data hosts: `qlever.dev` (Wikidata SPARQL), `gitlab.com` (REST Countries)
-  and `api.worldbank.org` (World Bank Open Data API).
+  and `api.worldbank.org` (World Bank Open Data API); the fame enrichment alone also uses
+  `www.wikidata.org`, `wikimedia.org` and `en.wikipedia.org` (sections above).
 - Raw downloads go to `data/raw/` (git-ignored); SHA-256 and retrieval time are
   written to the category JSON (`sources`) and the report.
 
