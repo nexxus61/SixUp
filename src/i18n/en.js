@@ -8,6 +8,7 @@
 export default Object.freeze({
   // ---- app shell (index.html, top bar, strips)
   "footer.privacy": "Privacy Policy",
+  "footer.terms": "Terms of Service",
   "app.name": "SixUp",
   "app.tagline": "Daily sorting puzzle",
   "app.documentTitle": "SixUp — Daily Sorting Puzzle",
@@ -269,6 +270,7 @@ export default Object.freeze({
   "settings.feedback": "Feedback",
   "settings.feedbackButton": "Report a Bug / Suggest an Idea",
   "settings.privacy": "Privacy Policy",
+  "settings.terms": "Terms of Service",
   "settings.version": "SixUp version {version}",
   // ---- account & leaderboard (Phase 4C-1)
   "nav.leaderboard": "Leaderboard",
