@@ -799,6 +799,11 @@ html.is-scroll-locked, html.is-scroll-locked body { overflow: hidden; }
 }
 .tool-chip--compare { flex: 0 0 auto; }
 
+@media (max-width: 359.98px) {
+  .hud__shield-icon, .hud__shield-icon svg { width: 15px; height: 15px; }
+  .hud__shields { gap: 0; }
+}
+
 .finish__rule-note {
   margin: 2px 0 0; font-size: 13px; font-weight: 650; color: var(--amber-text); text-align: center;
 }
