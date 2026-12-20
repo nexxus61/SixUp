@@ -1,13 +1,17 @@
 // SixUp — player statistics (pure: no DOM, no storage).
 //
 // Only finished, real Daily games count. Practice (archive) games, Sandbox games and broken records are
-// ignored. Input records are the entries of the local result history (src/storage/localStore.js):
-//   { dayNumber, mode: "daily", score, shieldIntact, categoryId, title, difficulty?, multiplier?, ... }
-// score is the 0..1000 base score. Phase 4B-3: Avg Score and Best use the final score (base × the game's
-// multiplier, recomputed here — a stored finalScore is never trusted); a game without a level counts as
-// Classic (×1.00). The 5-band distribution stays on the 0..1000 base score.
+// ignored. Input records are the entries of the local result history (src/storage/localStore.js), one per
+// finished game:
+//   { dayNumber, mode: "daily", score, shieldIntact, categoryId, title, difficulty?, multiplier?, bonusThreshold?, ... }
+// score is the 0..1000 base score. Phase 4B-3: Avg Score and Best use the final score (recomputed here — a
+// stored finalScore is never trusted); a game without a level counts as Classic (×1.00). Phase 4B-3e: up to
+// three games a day (Easy, Medium, Hard); the day's official result is its best game (highest final score,
+// src/utils/dayBest.js). Played, Avg Score, Streak, Shield Kept, Best, the 5-band distribution (on the
+// 0..1000 base score) and the average multiplier use the daily bests; the level summary counts every game.
 
-import { applyMultiplier, DIFFICULTY_LEVELS, isValidMultiplier } from "../engine/index.js";
+import { computeFinalScore, DIFFICULTY_LEVELS, isValidBonusThreshold, isValidMultiplier } from "../engine/index.js";
+import { pickDayBest } from "../utils/dayBest.js";
 
 export const SCORE_BUCKETS = Object.freeze([
   Object.freeze({ id: "900-1000", label: "900–1000", min: 900, max: 1000 }),
@@ -31,15 +35,44 @@ export function isCountableDailyRecord(record, todayDayNumber = Infinity) {
 }
 
 /**
- * Level and final score of a countable record: { difficulty: level|null, multiplier, finalScore }.
- * A record with a broken level or multiplier counts as Classic (×1.00, final = base).
+ * Level and score of a countable record: { difficulty: level|null, multiplier (max), maxMultiplier,
+ * effectiveMultiplier, accuracy, finalScore }. A record with a broken level, multiplier or threshold counts as
+ * Classic (×1.00, final = base); a record without a threshold is from before the accuracy brake (4B-3e).
  */
 export function recordFinal(record) {
   const level = record.difficulty;
-  if (DIFFICULTY_LEVELS.includes(level) && isValidMultiplier(record.multiplier, level)) {
-    return { difficulty: level, multiplier: record.multiplier, finalScore: applyMultiplier(record.score, record.multiplier) };
+  const threshold = record.bonusThreshold ?? null;
+  if (DIFFICULTY_LEVELS.includes(level) && isValidMultiplier(record.multiplier, level)
+      && (threshold === null || isValidBonusThreshold(threshold))) {
+    const final = computeFinalScore(record.score, record.multiplier, { bonusThreshold: threshold });
+    return { difficulty: level, multiplier: final.maxMultiplier, maxMultiplier: final.maxMultiplier,
+             effectiveMultiplier: final.effectiveMultiplier, accuracy: final.accuracy, finalScore: final.finalScore };
   }
-  return { difficulty: null, multiplier: 1, finalScore: record.score };
+  return { difficulty: null, multiplier: 1, maxMultiplier: 1, effectiveMultiplier: 1, accuracy: null,
+           finalScore: record.score };
+}
+
+/**
+ * The official result of every day: { dayNumber, best, games } per day, oldest first. games holds one
+ * game per level (the first record of a level wins; a classic game is its own slot); best is the game with the
+ * highest final score (src/utils/dayBest.js).
+ * @param {unknown[]} records history entries (anything else is ignored)
+ * @param {number} todayDayNumber
+ */
+export function dailyResults(records, todayDayNumber) {
+  const byDay = new Map();
+  for (const record of Array.isArray(records) ? records : []) {
+    if (!isCountableDailyRecord(record, todayDayNumber)) continue;
+    const game = { ...record, ...recordFinal(record) };
+    const slot = game.difficulty ?? "classic";
+    if (!byDay.has(game.dayNumber)) byDay.set(game.dayNumber, new Map());
+    const slots = byDay.get(game.dayNumber);
+    if (!slots.has(slot)) slots.set(slot, game);                 // one result per level and day
+  }
+  return [...byDay.entries()].sort((a, b) => a[0] - b[0]).map(([dayNumber, slots]) => {
+    const games = [...slots.values()];
+    return { dayNumber, games, best: pickDayBest(games) };
+  });
 }
 
 /** Score bucket id of a score (see SCORE_BUCKETS). */
@@ -72,46 +105,46 @@ export function computeStreaks(dayNumbers, todayDayNumber) {
 /**
  * @param {unknown[]} records history entries (anything else is ignored)
  * @param {number} todayDayNumber getDayNumber(new Date())
- * @returns {{played: number, avgScore: number, streak: number, bestStreak: number, shieldKeptPct: number,
- *            shieldKept: number, distribution: {id: string, label: string, count: number, ratio: number}[],
+ * @returns {{played: number, games: number, avgScore: number, streak: number, bestStreak: number,
+ *            shieldKeptPct: number, shieldKept: number,
+ *            distribution: {id: string, label: string, count: number, ratio: number}[],
  *            best: null|{score: number, dayNumber: number, title: string, categoryId: string|null,
- *                        baseScore?: number, difficulty?: string, multiplier?: number},
+ *                        baseScore?: number, difficulty?: string, multiplier?: number, effectiveMultiplier?: number},
  *            modes: {easy: number, medium: number, hard: number, classic: number}, avgMultiplier: number,
  *            empty: boolean}}
- *   avgScore and best.score are final scores; best carries baseScore / difficulty / multiplier when its
- *   game had a level. avgMultiplier is the mean multiplier (Classic = 1.00), rounded to 0.01.
+ *   played counts days; games counts every finished game. avgScore, best.score, the distribution, shieldKept
+ *   and avgMultiplier (mean effective multiplier, Classic = 1.00, rounded to 0.01) use each day's best game;
+ *   modes counts every game by level. best carries baseScore / difficulty / multiplier (the maximum) /
+ *   effectiveMultiplier when its game had a level.
  */
 export function computeStats(records, todayDayNumber) {
-  const byDay = new Map();
-  for (const record of Array.isArray(records) ? records : []) {
-    if (!isCountableDailyRecord(record, todayDayNumber)) continue;
-    if (!byDay.has(record.dayNumber)) byDay.set(record.dayNumber, record);   // one result per day
-  }
-  const games = [...byDay.values()].sort((a, b) => a.dayNumber - b.dayNumber)
-    .map((g) => ({ ...g, ...recordFinal(g) }));
-  const played = games.length;
-  const { current, best: bestStreak } = computeStreaks(games.map((g) => g.dayNumber), todayDayNumber);
+  const days = dailyResults(records, todayDayNumber);
+  const bests = days.map((day) => day.best);
+  const played = days.length;
+  const { current, best: bestStreak } = computeStreaks(days.map((d) => d.dayNumber), todayDayNumber);
   const counts = new Map(SCORE_BUCKETS.map((b) => [b.id, 0]));
-  for (const g of games) counts.set(scoreBucketId(g.score), counts.get(scoreBucketId(g.score)) + 1);
+  for (const g of bests) counts.set(scoreBucketId(g.score), counts.get(scoreBucketId(g.score)) + 1);
   const maxCount = Math.max(0, ...counts.values());
   const distribution = SCORE_BUCKETS.map((b) => ({
     id: b.id, label: b.label, count: counts.get(b.id), ratio: maxCount ? counts.get(b.id) / maxCount : 0,
   }));
   let best = null;
-  for (const g of games) {
+  for (const g of bests) {
     if (!best || g.finalScore > best.score) {              // ties keep the earliest day
       best = { score: g.finalScore, dayNumber: g.dayNumber, title: typeof g.title === "string" ? g.title : "",
                categoryId: typeof g.categoryId === "string" ? g.categoryId : null,
-               ...(g.difficulty ? { baseScore: g.score, difficulty: g.difficulty, multiplier: g.multiplier } : {}) };
+               ...(g.difficulty ? { baseScore: g.score, difficulty: g.difficulty, multiplier: g.maxMultiplier,
+                                    effectiveMultiplier: g.effectiveMultiplier } : {}) };
     }
   }
   const modes = { easy: 0, medium: 0, hard: 0, classic: 0 };
-  for (const g of games) modes[g.difficulty ?? "classic"] += 1;
-  const multiplierSteps = games.reduce((sum, g) => sum + Math.round(g.multiplier * 20), 0);
-  const shieldKept = games.filter((g) => g.shieldIntact).length;
+  for (const day of days) for (const g of day.games) modes[g.difficulty ?? "classic"] += 1;
+  const hundredths = bests.reduce((sum, g) => sum + Math.round(g.effectiveMultiplier * 100), 0);
+  const shieldKept = bests.filter((g) => g.shieldIntact).length;
   return {
     played,
-    avgScore: played ? Math.round(games.reduce((sum, g) => sum + g.finalScore, 0) / played) : 0,
+    games: days.reduce((sum, day) => sum + day.games.length, 0),
+    avgScore: played ? Math.round(bests.reduce((sum, g) => sum + g.finalScore, 0) / played) : 0,
     streak: current,
     bestStreak,
     shieldKept,
@@ -119,7 +152,7 @@ export function computeStats(records, todayDayNumber) {
     distribution,
     best,
     modes,
-    avgMultiplier: played ? Math.round((multiplierSteps / 20 / played) * 100) / 100 : 0,
+    avgMultiplier: played ? Math.round(hundredths / played) / 100 : 0,
     empty: played === 0,
   };
 }

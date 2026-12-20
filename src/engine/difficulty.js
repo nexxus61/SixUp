@@ -1,5 +1,5 @@
-// SixUp engine — difficulty layer (Phase 4B-3, scale 4B-3c): Easy / Medium / Hard hands and the day's score
-// multiplier.
+// SixUp engine — difficulty layer (Phase 4B-3, scale 4B-3c, accuracy brake and disjoint hands 4B-3e): Easy /
+// Medium / Hard hands, the day's maximum score multiplier and the accuracy-braked final score.
 // Pure ES2022: no DOM, no storage, no network. Spec: docs/game-rules.md §7.
 //
 // Model (per card i of the hand, inside its own category):
@@ -7,11 +7,15 @@
 //           rank, one item → 0.5; no 10–90 % clipping.
 //   u_i     unknownness = 1 − famePercentile_i (missing or invalid fame → 0.5).
 //   σ_i     σ_cat · (0.04 + 0.20 · u_i); σ_cat = 1.0 unless a calibration override is passed (Phase 4C).
-//   P_ij    probability that a player orders the pair (i, j) the wrong way: Φ(−|z_i − z_j| / √(σ_i² + σ_j²)).
+//   P_ij    probability that a player orders the pair (i, j) the wrong way: Φ(−|z_i − z_j| / √(σ_i² + σ_j²));
+//           equal values (z_i = z_j) → 0, since both orders are correct (4B-3e).
 //   E       expected wrong pairs = Σ P_ij over the 15 pairs of the 6-card hand (0 … 7.5).
 //   M       base(level) + range(level) · clamp((E − lo) / (hi − lo)), clamped to [1.00, 2.50], rounded to 0.05:
 //           Easy 1.00 + 0.40, Medium 1.30 + 0.65, Hard 1.70 + 0.80 (4B-3c).
 //   stars   1–5 straight from the rounded M: ≤ 1.20 → 1, 1.25–1.50 → 2, 1.55–1.85 → 3, 1.90–2.20 → 4, ≥ 2.25 → 5.
+//   hands   4B-3e: Easy, Medium and Hard of one day share no card (18 different cards, drawn in that order).
+//   score   4B-3e accuracy brake: M is the level's *maximum*; accuracy = clamp((base − 400) / 600, 0, 1),
+//           effectiveMultiplier = round2(1 + (M − 1) · accuracy), finalScore = round(base × effectiveMultiplier).
 // Φ uses only + − × ÷ (Abramowitz & Stegun 26.2.19, |error| < 1.5e-7) and the pair spread uses Math.sqrt;
 // both are exactly rounded IEEE-754 operations, so every device computes the same E, M and stars.
 
@@ -28,6 +32,20 @@ export const MULTIPLIER_MIN = 1.0;
 export const MULTIPLIER_MAX = 2.5;
 export const MULTIPLIER_STEPS_PER_UNIT = 20;                 // 0.05 steps
 export const MAX_FINAL_SCORE = 2500;                         // 1000 × 2.50
+/** Highest base score (System 2 + 2·P). */
+export const MAX_BASE_SCORE = 1000;
+/**
+ * Accuracy brake (Phase 4B-3e): a base score at or below this earns no bonus (×1.00); from here to 1000 the
+ * effective multiplier rises linearly to the level's maximum. Games store the threshold they were played with,
+ * so changing it later never changes an old score.
+ */
+export const BONUS_THRESHOLD = 400;
+/**
+ * Draw version (Phase 4B-3e): 2 = the three levels of a day share no card (6 + 6 + 6 = 18 different cards).
+ * Version 1 (4B-3 … 4B-3d) drew every level independently; saves of that time keep their hands.
+ */
+export const DRAW_VERSION = 2;
+export const LEGACY_DRAW_VERSION = 1;
 /**
  * The level ranges of the first difficulty scale (Phase 4B-3: Easy ×1.00–1.40, Medium ×1.15–1.55,
  * Hard ×1.35–1.75). New days are dealt on the 4B-3c ranges only, but a game saved under that scale keeps
@@ -48,11 +66,16 @@ export const PAIR_COUNT = (HAND_SIZE * (HAND_SIZE - 1)) / 2;  // 15
  * Expected-error range of each level that spans its dynamic part (E at or below lo → +0.00, at or above
  * hi → the level's full MODE_DYNAMIC_RANGE). Calibrated on the 31 categories over 365 days so that each
  * level sits at its ceiling on roughly 5–10 % of the days (docs/game-rules.md §7).
+ * Phase 4B-3e: re-tuned for the 4B-3d fame data (Wikipedia pageviews + Vital Articles; its dry run with the
+ * old draw gave mean E 0.43 / 1.35 / 2.94) and the disjoint 18-card draw (mean E ×1.00 / ×1.03 / ×1.04 on the
+ * same pool). Estimated ceiling share on that data: Easy 6–8 %, Medium 6–8 %, Hard 6–9 %. Until the
+ * enrichment workflow writes it, the pool still has the 4B-3c sitelinks ranks, whose E is higher: there
+ * Easy and Medium sit at their ceiling on about a quarter of the days (Hard ~9 %).
  */
 export const DIFFICULTY_TARGETS = Object.freeze({
-  easy: Object.freeze([0.3, 0.85]),
-  medium: Object.freeze([1.1, 1.88]),
-  hard: Object.freeze([2.2, 3.95]),
+  easy: Object.freeze([0.25, 0.68]),
+  medium: Object.freeze([1.0, 1.68]),
+  hard: Object.freeze([2.2, 4.05]),
 });
 /** Fame pools tried in order (share of the category, most famous first) until a valid hand is drawn. */
 export const FAME_POOLS = Object.freeze({
@@ -157,12 +180,13 @@ export function normalCdf(x) {
 }
 
 /**
- * P(the pair is ordered the wrong way) = Φ(−|z_i − z_j| / √(σ_i² + σ_j²)); equal z → 0.5.
+ * P(the pair is ordered the wrong way) = Φ(−|z_i − z_j| / √(σ_i² + σ_j²)). Equal z means equal values: both
+ * orders of the pair are correct, so it can never be ordered the wrong way → 0 (Phase 4B-3e; it was 0.5).
  */
 export function pairErrorProbability(zi, zj, sigmaI, sigmaJ) {
   const gap = zi > zj ? zi - zj : zj - zi;
   const spread = Math.sqrt(sigmaI * sigmaI + sigmaJ * sigmaJ);
-  if (gap === 0) return 0.5;
+  if (gap === 0) return 0;
   if (!(spread > 0)) return 0;
   return normalCdf(-gap / spread);
 }
@@ -287,12 +311,98 @@ export function applyMultiplier(baseScore, multiplier = 1) {
   return Math.round((baseScore * multiplierSteps(multiplier)) / MULTIPLIER_STEPS_PER_UNIT);
 }
 
-/** "×2.35" — always two decimals, built from the whole steps (no float formatting surprises). */
+/**
+ * "×2.35" / "×2.08" — always two decimals, built from whole hundredths (no float formatting surprises). Works
+ * for the 0.05 grid of the maximum multipliers and the 0.01 grid of the effective multipliers alike.
+ */
 export function formatMultiplier(multiplier) {
-  const steps = multiplierSteps(multiplier);
-  const whole = Math.floor(steps / MULTIPLIER_STEPS_PER_UNIT);
-  const cents = (steps % MULTIPLIER_STEPS_PER_UNIT) * 5;
-  return `×${whole}.${String(cents).padStart(2, "0")}`;
+  const hundredths = Math.round(multiplier * 100);
+  return `×${Math.floor(hundredths / 100)}.${String(hundredths % 100).padStart(2, "0")}`;
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// Accuracy brake (Phase 4B-3e)
+// ---------------------------------------------------------------------------------------------------------
+/** A bonus threshold a game may carry: an integer 0 … 999. */
+export const isValidBonusThreshold = (value) => Number.isInteger(value) && value >= 0 && value < MAX_BASE_SCORE;
+
+function assertBase(baseScore) {
+  if (!Number.isInteger(baseScore) || baseScore < 0 || baseScore > MAX_BASE_SCORE) {
+    throw new RangeError(`baseScore must be an integer in 0..${MAX_BASE_SCORE} (got ${baseScore})`);
+  }
+}
+
+function assertThreshold(threshold) {
+  if (!isValidBonusThreshold(threshold)) throw new RangeError(`bonus threshold must be an integer in 0..999 (got ${threshold})`);
+}
+
+/** accuracy = clamp((base − threshold) / (1000 − threshold), 0, 1). */
+export function computeAccuracy(baseScore, threshold = BONUS_THRESHOLD) {
+  assertBase(baseScore);
+  assertThreshold(threshold);
+  return Math.min(1, Math.max(0, (baseScore - threshold) / (MAX_BASE_SCORE - threshold)));
+}
+
+/** Whole percent of the accuracy, floored (100 % only at a base score of 1000): 832 → 72. Integers only. */
+export function accuracyPercent(baseScore, threshold = BONUS_THRESHOLD) {
+  assertBase(baseScore);
+  assertThreshold(threshold);
+  if (baseScore <= threshold) return 0;
+  return Math.floor((100 * (baseScore - threshold)) / (MAX_BASE_SCORE - threshold));
+}
+
+/**
+ * Effective multiplier in whole hundredths: round(100 · (1 + (M − 1) · accuracy)), computed with integers
+ * only, so a true …5 always rounds up and every device (and a server) gets the same value.
+ */
+function effectiveHundredths(baseScore, maxMultiplier, threshold) {
+  const maxHundredths = multiplierSteps(maxMultiplier) * 5;                 // 2.50 → 250
+  if (baseScore <= threshold) return 100;
+  if (baseScore >= MAX_BASE_SCORE) return maxHundredths;
+  const numerator = (maxHundredths - 100) * (baseScore - threshold);
+  const denominator = MAX_BASE_SCORE - threshold;
+  return 100 + Math.floor((2 * numerator + denominator) / (2 * denominator));
+}
+
+/**
+ * effectiveMultiplier = round2(1 + (maxMultiplier − 1) · accuracy): ×1.00 at or below the threshold, the
+ * level's maximum at 1000. maxMultiplier must be on the 0.05 grid of 1.00 … 2.50.
+ */
+export function computeEffectiveMultiplier(baseScore, maxMultiplier, threshold = BONUS_THRESHOLD) {
+  assertBase(baseScore);
+  assertThreshold(threshold);
+  if (!isValidMultiplier(maxMultiplier)) throw new RangeError(`multiplier must be on the 0.05 grid in 1.00 … 2.50 (got ${maxMultiplier})`);
+  return effectiveHundredths(baseScore, maxMultiplier, threshold) / 100;
+}
+
+/**
+ * The whole score of a finished game with a level (Phase 4B-3e):
+ *   accuracy            = clamp((base − threshold) / (1000 − threshold), 0, 1)
+ *   effectiveMultiplier = round2(1 + (maxMultiplier − 1) · accuracy)
+ *   finalScore          = round(base × effectiveMultiplier)
+ * Both roundings run on whole hundredths with integers (a true .5 rounds up), so the shown
+ * "Base 832 · Accuracy 72% → ×2.08 = 1731" always multiplies out exactly.
+ * bonusThreshold null = a game saved before the brake (4B-3 … 4B-3d): no brake, finalScore =
+ * round(base × maxMultiplier) and accuracy null.
+ * @param {number} baseScore 0..1000
+ * @param {number} [maxMultiplier] the level's day multiplier (1 for a classic game)
+ * @param {{bonusThreshold?: number|null}} [options]
+ * @returns {{baseScore: number, accuracy: number|null, maxMultiplier: number, effectiveMultiplier: number,
+ *            finalScore: number, bonusThreshold: number|null}}
+ */
+export function computeFinalScore(baseScore, maxMultiplier = 1, { bonusThreshold = BONUS_THRESHOLD } = {}) {
+  assertBase(baseScore);
+  if (!isValidMultiplier(maxMultiplier)) throw new RangeError(`multiplier must be on the 0.05 grid in 1.00 … 2.50 (got ${maxMultiplier})`);
+  if (bonusThreshold === null) {
+    return { baseScore, accuracy: null, maxMultiplier, effectiveMultiplier: maxMultiplier,
+             finalScore: applyMultiplier(baseScore, maxMultiplier), bonusThreshold: null };
+  }
+  assertThreshold(bonusThreshold);
+  const hundredths = effectiveHundredths(baseScore, maxMultiplier, bonusThreshold);
+  return {
+    baseScore, accuracy: computeAccuracy(baseScore, bonusThreshold), maxMultiplier,
+    effectiveMultiplier: hundredths / 100, finalScore: Math.round((baseScore * hundredths) / 100), bonusThreshold,
+  };
 }
 
 /** "Hard", or "Classic" for games from before the difficulty layer (no level). */
@@ -332,19 +442,24 @@ function pickCandidate(level, candidates) {
  * Draw one level's hand: up to CANDIDATE_HANDS seeded drawDailyHand() candidates from the level's fame
  * pool (widened step by step when no valid hand exists), then Easy keeps the lowest E (well known,
  * spread-out values), Medium the median, Hard the highest (less known, closer values).
+ * exclude: card ids that may not be dealt (the cards of the day's easier levels, Phase 4B-3e). The fame pools
+ * are cut on the whole category first, then the excluded cards are removed from them.
  * @returns {{level: string, hand: object, expectedErrors: number, poolShare: number, poolSize: number,
  *            candidateK: number}}
  */
-export function drawDifficultyHand(categoryData, spec, level, { model } = {}) {
+export function drawDifficultyHand(categoryData, spec, level, { model, exclude = null } = {}) {
   assertLevel(level);
   const items = categoryData?.items;
   if (!Array.isArray(items) || items.length < HAND_SIZE) {
     throw new RangeError(`category ${categoryData?.id}: needs at least ${HAND_SIZE} items`);
   }
   const categoryModelMap = model ?? categoryModel(categoryData);
+  const excluded = exclude ? new Set(exclude) : null;
   let lastError = null;
   for (const share of FAME_POOLS[level]) {
-    const pool = famePool(items, share);
+    const fame = famePool(items, share);
+    const pool = excluded ? fame.filter((item) => !excluded.has(item.id)) : fame;
+    if (pool.length < HAND_SIZE) continue;
     const subset = { ...categoryData, items: pool };
     const candidates = [];
     for (let k = 0; k < CANDIDATE_HANDS; k += 1) {
@@ -369,20 +484,30 @@ export function drawDifficultyHand(categoryData, spec, level, { model } = {}) {
  * day: Medium is at least Easy + 0.05 and Hard at least Medium + 0.05, which always stays inside each
  * level's own range (Easy ≤ 1.40 → Medium ≤ 1.45 < 1.95; Medium ≤ 1.95 → Hard ≤ 2.00 < 2.50). Stars come
  * from the final multiplier, so they never decrease from Easy to Hard either.
+ * Draw version 2 (default, Phase 4B-3e): the levels are drawn Easy → Medium → Hard and each one excludes the
+ * cards already dealt, so the day has 18 different cards (the smallest category has 31 items). Version 1
+ * rebuilds the independent 4B-3 … 4B-3d hands of a save from that time (their multiplier stays locked in the
+ * save; the version-1 E here is computed with today's model).
  * @param {object} categoryData the day's category file
  * @param {{dayNumber: number, dateUtc: string, categoryId: string, direction: "asc"|"desc"}} spec
- * @param {{sigmaOverrides?: Map<string, number>|Record<string, number>}} [options]
- * @returns {{categoryId: string, sigmaCat: number, levels: Record<string, {level: string, hand: object,
- *            expectedErrors: number, multiplier: number, difficultyStars: number, base: number,
+ * @param {{sigmaOverrides?: Map<string, number>|Record<string, number>, drawVersion?: 1|2}} [options]
+ * @returns {{categoryId: string, sigmaCat: number, drawVersion: number, levels: Record<string, {level: string,
+ *            hand: object, expectedErrors: number, multiplier: number, difficultyStars: number, base: number,
  *            dynamic: number, poolShare: number, poolSize: number}>}}
  */
-export function buildDailyDifficulties(categoryData, spec, { sigmaOverrides } = {}) {
+export function buildDailyDifficulties(categoryData, spec, { sigmaOverrides, drawVersion = DRAW_VERSION } = {}) {
+  if (drawVersion !== DRAW_VERSION && drawVersion !== LEGACY_DRAW_VERSION) {
+    throw new RangeError(`drawVersion must be ${LEGACY_DRAW_VERSION} or ${DRAW_VERSION} (got ${drawVersion})`);
+  }
   const sigmaCat = resolveSigmaCat(spec.categoryId, sigmaOverrides);
   const model = categoryModel(categoryData, { sigmaCat });
   const levels = {};
+  const dealt = [];
   let previous = null;
   for (const level of DIFFICULTY_LEVELS) {
-    const drawn = drawDifficultyHand(categoryData, spec, level, { model });
+    const exclude = drawVersion === DRAW_VERSION ? dealt : null;
+    const drawn = drawDifficultyHand(categoryData, spec, level, { model, exclude });
+    dealt.push(...drawn.hand.solutionIds);
     const computed = computeMultiplier(level, drawn.expectedErrors);
     let steps = multiplierSteps(computed.multiplier);
     if (previous !== null) steps = Math.max(steps, previous + 1);
@@ -394,7 +519,7 @@ export function buildDailyDifficulties(categoryData, spec, { sigmaOverrides } = 
     };
     previous = steps;
   }
-  return { categoryId: spec.categoryId, sigmaCat, levels };
+  return { categoryId: spec.categoryId, sigmaCat, drawVersion, levels };
 }
 
 /** Spoiler-free summary for the briefing: multiplier and stars per level (no cards, no values, no E). */

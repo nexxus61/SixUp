@@ -1,13 +1,15 @@
 #!/usr/bin/env node
-// SixUp — 365-day difficulty calibration summary (Phase 4B-3b, scale 4B-3c).
+// SixUp — 365-day difficulty calibration summary (Phase 4B-3b, scale 4B-3c, disjoint draw 4B-3e).
 //
 // Read-only: loads data/manifest.json and data/categories/*.json, builds the daily Easy / Medium / Hard
 // hands of days 1..N with the engine (src/engine/difficulty.js, docs/game-rules.md §7) and prints, per
 // level, the min / median / max multiplier, the mean E, the 1–5 star distribution and how often the level
 // sits at the ceiling of its own multiplier range (Easy ×1.40, Medium ×1.95, Hard ×2.50) — over all days
 // and over the days whose category carries real fame data (not every item at the neutral 0.5); the target
-// for the latter is roughly 5–10 % per level. No network, no writes except the optional GitHub Actions job
-// summary ($GITHUB_STEP_SUMMARY), to which the same Markdown is appended.
+// for the latter is roughly 5–10 % per level. Phase 4B-3e: it also checks that every day deals 18 different
+// cards (Easy, Medium and Hard share none) and names the fame data it ran on (Wikipedia pageviews + Vital
+// Articles from scripts/enrich_fame.py 4B-3d, or the older sitelinks ranks). No network, no writes except the
+// optional GitHub Actions job summary ($GITHUB_STEP_SUMMARY), to which the same Markdown is appended.
 //
 // Usage: node scripts/calibration_summary.mjs [--days 365] [--root PATH]
 
@@ -47,11 +49,18 @@ async function main() {
   // A category whose items all count as the neutral 0.5 has no real fame data (no QIDs, or not enriched yet).
   const neutralCategories = [...categories.values()].filter((c) => c.items.every((item) => famePercentileOf(item) === NEUTRAL_FAME))
     .map((c) => c.id).sort();
+  // 4B-3d data: enrich_fame.py adds a "Wikimedia Pageviews API: …" entry to the sources of every category.
+  const popularity = [...categories.values()].filter((c) => (c.sources ?? [])
+    .some((source) => String(source?.name ?? "").startsWith("Wikimedia Pageviews API"))).length;
+  const fameData = popularity === categories.size ? "Wikipedia pageviews + Vital Articles (4B-3d)"
+    : popularity === 0 ? "Wikidata sitelinks ranks (4B-3c; pageviews not written yet)"
+      : `mixed: pageviews on ${popularity}/${categories.size} categories`;
 
   const stats = Object.fromEntries(DIFFICULTY_LEVELS.map((level) => [level, {
     multipliers: [], realFameMultipliers: [], expected: 0, stars: 0, starCounts: [0, 0, 0, 0, 0],
   }]));
   let ordered = 0;
+  let disjoint = 0;
   let realFameDays = 0;
   for (let day = 1; day <= days; day += 1) {
     const spec = selectDailyPuzzleSpec(manifest, day);
@@ -60,6 +69,7 @@ async function main() {
     const { levels } = buildDailyDifficulties(categories.get(spec.categoryId), spec);
     const [e, m, h] = DIFFICULTY_LEVELS.map((level) => levels[level].multiplier);
     if (e < m && m < h) ordered += 1;
+    if (new Set(DIFFICULTY_LEVELS.flatMap((level) => levels[level].hand.solutionIds)).size === 18) disjoint += 1;
     for (const level of DIFFICULTY_LEVELS) {
       stats[level].multipliers.push(levels[level].multiplier);
       if (realFame) stats[level].realFameMultipliers.push(levels[level].multiplier);
@@ -93,9 +103,11 @@ async function main() {
     "",
     `- Pool: ${categories.size} categories, ${items.length} items, famePercentile on ${enriched}/${items.length} items` +
       (enriched === items.length ? "." : " (missing items count as neutral 0.5)."),
+    `- Fame data: ${fameData}.`,
     `- Categories with real fame data: ${categories.size - neutralCategories.length}/${categories.size}` +
       (neutralCategories.length ? ` (neutral 0.5 only: ${neutralCategories.join(", ")}).` : "."),
     `- Days with Easy < Medium < Hard multipliers: ${ordered}/${days}.`,
+    `- Days with 18 different cards (Easy, Medium and Hard share none): ${disjoint}/${days}.`,
     `- Days on a category with real fame data: ${realFameDays}/${days}; target at ceiling there: ` +
       `${CEILING_BAND_PCT[0]}–${CEILING_BAND_PCT[1]} % per level.`,
     "",
@@ -110,13 +122,19 @@ async function main() {
   ];
   if (outsideBand.length) {
     lines.push(`> Note: at the ceiling outside ${CEILING_BAND_PCT[0]}–${CEILING_BAND_PCT[1]} % on real-fame days: ` +
-      `${outsideBand.join(", ")} — re-check DIFFICULTY_TARGETS (docs/game-rules.md §7).`, "");
+      `${outsideBand.join(", ")} — ` + (popularity === 0
+      ? "expected on the sitelinks ranks: DIFFICULTY_TARGETS (4B-3e) are tuned for the pageviews data that the Enrich fame workflow writes."
+      : "re-check DIFFICULTY_TARGETS (docs/game-rules.md §7)."), "");
   }
   const markdown = lines.join("\n");
   console.log(markdown);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${markdown}\n`);
   if (ordered !== days) {
     console.error(`FAILED: Easy < Medium < Hard broke on ${days - ordered} day(s)`);
+    process.exitCode = 1;
+  }
+  if (disjoint !== days) {
+    console.error(`FAILED: a card repeats across the levels on ${days - disjoint} day(s)`);
     process.exitCode = 1;
   }
 }

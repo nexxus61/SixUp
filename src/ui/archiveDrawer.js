@@ -20,12 +20,17 @@ export function archiveDayList(todayDayNumber, windowDays = ARCHIVE_WINDOW_DAYS)
   return [todayDayNumber, ...getArchiveDayNumbers(todayDayNumber, windowDays)];
 }
 
-/** Badge text of a finished game: "1188 pts · ×1.35" with a level, "846 / 1000" for a classic game. */
+/**
+ * Badge text of a finished game: "1731 pts · ×2.08" with a level (the effective multiplier since 4B-3e, else
+ * the level's), "846 / 1000" for a classic game; "· 2/3" when more than one level of the day is finished.
+ */
 function finishedText(summary) {
+  const count = Number.isInteger(summary.finishedCount) && summary.finishedCount > 1 ? ` · ${summary.finishedCount}/3` : "";
   if (DIFFICULTY_LEVELS.includes(summary.difficulty) && Number.isInteger(summary.finalScore)) {
-    return `${summary.finalScore} pts · ${formatMultiplier(summary.multiplier)}`;
+    const multiplier = typeof summary.effectiveMultiplier === "number" ? summary.effectiveMultiplier : summary.multiplier;
+    return `${summary.finalScore} pts · ${formatMultiplier(multiplier)}${count}`;
   }
-  return Number.isInteger(summary.score) ? `${summary.score} / 1000` : "Completed";
+  return Number.isInteger(summary.score) ? `${summary.score} / 1000${count}` : `Completed${count}`;
 }
 
 /**
@@ -44,8 +49,9 @@ export function archiveBadge(summary) {
 
 /**
  * Rows of the drawer (pure apart from the injected getSummary).
- * Today shows the Daily save. A past day shows its Practice save, or — when it was never practised — the
- * result of the real Daily game played on that day.
+ * Today shows the Daily saves. A past day shows its Practice saves, or — when it was never practised — the
+ * result of the real Daily games played on that day. getSummary({ dayNumber, mode }) is the whole day
+ * (store.getGameSummary without a level): the game in progress, else the day's best game (4B-3e).
  * @param {{manifest: object, today: number, getSummary: (o: {dayNumber: number, mode: string}) => object}} input
  */
 export function buildArchiveRows({ manifest, today, getSummary }) {

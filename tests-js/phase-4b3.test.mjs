@@ -13,7 +13,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import {
-  CANDIDATE_HANDS, DIFFICULTY_LEVELS, DIFFICULTY_TARGETS, LEGACY_MULTIPLIER_RANGES, MAX_FINAL_SCORE,
+  BONUS_THRESHOLD, CANDIDATE_HANDS, DIFFICULTY_LEVELS, DRAW_VERSION, accuracyPercent, computeFinalScore, DIFFICULTY_TARGETS, LEGACY_MULTIPLIER_RANGES, MAX_FINAL_SCORE,
   MODE_BASE_MULTIPLIER, MODE_DYNAMIC_RANGE, MULTIPLIER_MAX, MULTIPLIER_MIN, NEUTRAL_FAME, STAR_CEILINGS, applyMultiplier, buildDailyDifficulties, categoryModel,
   computeDifficultyStars, computeMultiplier, createGameState, createPuzzle, difficultyLabel, difficultyPreview,
   difficultySeed, drawDailyHand, expectedErrors, famePercentileOf, famePool, formatMultiplier, formatShareCard,
@@ -45,6 +45,11 @@ const hasRealFame = (category) => !category.items.every((item) => famePercentile
 // so the checks that need real fame values wait for it (reported as skipped, never as passed).
 const POOL_ENRICHED = [...categories.values()].every((c) => c.items.every((item) => "famePercentile" in item));
 const NEEDS_FAME = POOL_ENRICHED ? {} : { skip: "pool not enriched yet: run scripts/enrich_fame.py" };
+// Phase 4B-3d data: scripts/enrich_fame.py adds a "Wikimedia Pageviews API: …" entry to the sources of every
+// category it ranks by pageviews + Vital Articles. Without it the pool still has the 4B-3c sitelinks ranks.
+const hasPopularity = (category) => (category.sources ?? [])
+  .some((source) => String(source?.name ?? "").startsWith("Wikimedia Pageviews API"));
+const POPULARITY_CATEGORIES = [...categories.values()].filter(hasPopularity).length;
 const specOf = (day) => selectDailyPuzzleSpec(manifest, day);
 const dayOf = (day, options) => buildDailyDifficulties(categories.get(specOf(day).categoryId), specOf(day), options);
 
@@ -136,7 +141,7 @@ test("Φ: rational approximation with + − × ÷ only, |error| < 2e-7, symmetri
 });
 
 test("expected errors: P_ij = Φ(−|Δz| / √(σ_i² + σ_j²)), E = Σ over the 15 pairs", () => {
-  assert.equal(pairErrorProbability(0.4, 0.4, 0.1, 0.1), 0.5);
+  assert.equal(pairErrorProbability(0.4, 0.4, 0.1, 0.1), 0, "equal values: both orders are right (4B-3e)");
   assert.ok(Math.abs(pairErrorProbability(0, 0.3, 0.1, 0.2) - normalCdf(-0.3 / Math.sqrt(0.05))) < 1e-15);
   assert.equal(pairErrorProbability(0.2, 0.9, 0.1, 0.1), pairErrorProbability(0.9, 0.2, 0.1, 0.1), "symmetric");
   // closer values and less known items → more expected errors
@@ -310,6 +315,21 @@ test("real pool: over a year the dynamic part spreads each level across its rang
   }
 });
 
+/**
+ * Ceiling band per level. DIFFICULTY_TARGETS (4B-3e) are tuned for the 4B-3d pageviews + Vital Articles data:
+ * there each level must sit at its ceiling on 5–10 % of the days. Until the Enrich fame workflow writes that
+ * data the pool keeps the 4B-3c sitelinks ranks, whose E is higher (Easy 0.57 / Medium 1.55 / Hard 3.20 with the
+ * disjoint draw): the transition band there is Easy and Medium 20–30 % (26.6 % / 28.2 % measured), Hard 5–10 %.
+ * A pool with pageviews on only some categories is never accepted.
+ */
+function ceilingBands() {
+  if (POPULARITY_CATEGORIES === categories.size) {
+    return { data: "pageviews + Vital Articles", bands: { easy: [5, 10], medium: [5, 10], hard: [5, 10] } };
+  }
+  assert.equal(POPULARITY_CATEGORIES, 0, `pageviews data on ${POPULARITY_CATEGORIES}/${categories.size} categories only`);
+  return { data: "sitelinks (transition)", bands: { easy: [20, 30], medium: [20, 30], hard: [5, 10] } };
+}
+
 test("real pool: each level sits at its ceiling on 5–10 % of the days with real fame data (no inflation)", NEEDS_FAME, () => {
   const atCeiling = { easy: 0, medium: 0, hard: 0 };
   let days = 0;
@@ -322,10 +342,30 @@ test("real pool: each level sits at its ceiling on 5–10 % of the days with rea
     }
   }
   assert.ok(days >= 300, `days with real fame data: ${days}`);
+  const { data, bands } = ceilingBands();
   for (const level of DIFFICULTY_LEVELS) {
     const pct = (100 * atCeiling[level]) / days;
-    assert.ok(pct >= 5 && pct <= 10, `${level}: at its ceiling on ${pct.toFixed(1)} % (${atCeiling[level]}/${days})`);
+    const [low, high] = bands[level];
+    assert.ok(pct >= low && pct <= high,
+      `${level} (${data} data): at its ceiling on ${pct.toFixed(1)} % (${atCeiling[level]}/${days}), band ${low}–${high} %`);
   }
+});
+
+test("real pool: the ceiling band follows the fame data (strict 5–10 % once pageviews are written)", () => {
+  const { data, bands } = ceilingBands();
+  if (POPULARITY_CATEGORIES === categories.size) {
+    assert.equal(data, "pageviews + Vital Articles");
+    for (const level of DIFFICULTY_LEVELS) assert.deepEqual(bands[level], [5, 10]);
+  } else {
+    assert.equal(POPULARITY_CATEGORIES, 0);
+    assert.deepEqual(bands.hard, [5, 10]);
+  }
+  // The detection reads the sources entry scripts/enrich_fame.py writes (PAGEVIEWS_SOURCE_PREFIX).
+  const script = readFileSync(join(ROOT, "scripts", "enrich_fame.py"), "utf8");
+  assert.match(script, /PAGEVIEWS_SOURCE_PREFIX = "Wikimedia Pageviews API/);
+  assert.ok(hasPopularity({ sources: [{ name: "Wikimedia Pageviews API: 12-month median user views for famePercentile (x)" }] }));
+  assert.ok(!hasPopularity({ sources: [{ name: "Wikidata API wbgetentities: sitelinks for famePercentile (x)" }] }));
+  assert.ok(!hasPopularity({}));
 });
 
 // ---------------------------------------------------------------------------- difficulty-aware draws
@@ -344,11 +384,19 @@ test("draws: Easy from the most famous pool, Hard from the whole pool with the h
   assert.ok(mean(fameOf("easy")) > mean(fameOf("hard")));
   assert.equal(levels.easy.poolShare, 0.4);
   assert.equal(levels.hard.poolShare, 1);
-  // Hard keeps the highest E of its seeded candidates
+  // Hard keeps the highest E of its seeded candidates, drawn from the cards Easy and Medium left (4B-3e)
   const model = categoryModel(category);
+  const dealt = new Set([...levels.easy.hand.solutionIds, ...levels.medium.hand.solutionIds]);
+  const rest = { ...category, items: category.items.filter((item) => !dealt.has(item.id)) };
   const candidates = Array.from({ length: CANDIDATE_HANDS }, (_, k) =>
-    handExpectedErrors(model, drawDailyHand(category, "asc", difficultySeed(SYN_SPEC, "hard", k)).solutionIds));
+    handExpectedErrors(model, drawDailyHand(rest, "asc", difficultySeed(SYN_SPEC, "hard", k)).solutionIds));
   assert.equal(levels.hard.expectedErrors, Math.max(...candidates));
+  // the independent draw of 4B-3 … 4B-3d (drawVersion 1) is kept for old saves
+  const legacy = buildDailyDifficulties(category, SYN_SPEC, { drawVersion: 1 });
+  const legacyCandidates = Array.from({ length: CANDIDATE_HANDS }, (_, k) =>
+    handExpectedErrors(model, drawDailyHand(category, "asc", difficultySeed(SYN_SPEC, "hard", k)).solutionIds));
+  assert.equal(legacy.levels.hard.expectedErrors, Math.max(...legacyCandidates));
+  assert.deepEqual(legacy.levels.easy.hand.solutionIds, levels.easy.hand.solutionIds, "Easy is drawn first: unchanged");
   for (const level of DIFFICULTY_LEVELS) {
     const hand = levels[level].hand;
     assert.equal(hand.solutionIds.length, 6);
@@ -436,10 +484,16 @@ test("game: the chosen level rides on the puzzle; result and view carry base, mu
   const hard = day.puzzleFor("hard");
   assert.equal(hard.difficulty, "hard");
   assert.ok(isValidMultiplier(hard.multiplier, "hard"));
+  assert.equal(hard.bonusThreshold, BONUS_THRESHOLD);
+  assert.equal(hard.drawVersion, DRAW_VERSION);
   const state = finish(hard);
   assert.equal(state.result.baseScore, state.result.score.total);
   assert.equal(state.result.multiplier, hard.multiplier);
-  assert.equal(state.result.finalScore, applyMultiplier(state.result.score.total, hard.multiplier));
+  assert.equal(state.result.maxMultiplier, hard.multiplier);
+  const expected = computeFinalScore(state.result.score.total, hard.multiplier);
+  assert.equal(state.result.finalScore, expected.finalScore);
+  assert.equal(state.result.effectiveMultiplier, expected.effectiveMultiplier);
+  assert.equal(state.result.accuracy, expected.accuracy);
   const playing = getPublicView(createGameState(hard, { startedAtMs: T0 }));
   assert.equal(playing.difficulty, "hard");
   assert.equal(playing.multiplier, hard.multiplier);
@@ -447,7 +501,9 @@ test("game: the chosen level rides on the puzzle; result and view carry base, mu
   const view = getPublicView(state);
   assert.equal(view.finalScore, state.result.finalScore);
   assert.equal(view.baseScore, state.result.score.total);
-  assert.match(view.shareText, new RegExp(`^${view.finalScore} pts · HARD ${formatMultiplier(hard.multiplier)} \\(${view.score.total} / 1000\\)`, "m"));
+  assert.equal(view.effectiveMultiplier, state.result.effectiveMultiplier);
+  assert.equal(view.bonusThreshold, BONUS_THRESHOLD);
+  assert.match(view.shareText, new RegExp(`^${view.finalScore} pts · HARD ${formatMultiplier(view.effectiveMultiplier)} \\(${view.score.total} / 1000\\)`, "m"));
   // a classic puzzle (no level) keeps the old result and share text
   const classic = createPuzzle(spec, drawDailyHand(categories.get(spec.categoryId), spec.direction, spec.seed));
   assert.equal(classic.difficulty, null);
@@ -480,6 +536,15 @@ test("loader: every day has three level puzzles; a save's locked multiplier wins
   const legacy = loaded.day.puzzleFor("medium", { multiplier: 1.15, difficultyStars: 2 });
   assert.equal(legacy.multiplier, 1.15, "a save from the 4B-3 scale keeps its locked multiplier");
   assert.equal(legacy.difficultyStars, 2);
+  // a save from before 4B-3e (drawVersion 1, no brake) gets its old independent hand and no brake back
+  const independent = buildDailyDifficulties(loaded.category, loaded.spec, { drawVersion: 1 });
+  const old = loaded.day.puzzleFor("hard", { multiplier: 2.5, difficultyStars: 5, bonusThreshold: null, drawVersion: 1 });
+  assert.deepEqual(old.solutionIds, independent.levels.hard.hand.solutionIds);
+  assert.equal(old.bonusThreshold, null);
+  assert.equal(old.drawVersion, 1);
+  const fresh = loaded.day.puzzleFor("hard", { multiplier: 2.5, difficultyStars: 5, bonusThreshold: 400, drawVersion: 2 });
+  assert.deepEqual(fresh.solutionIds, reference.levels.hard.hand.solutionIds);
+  assert.equal(fresh.bonusThreshold, 400);
   assert.throws(() => loaded.day.puzzleFor("expert"), RangeError);
 });
 
@@ -497,40 +562,57 @@ test("saves: the level and multiplier are locked in the save; mismatches and edi
   assert.equal(store.getDifficulty(), DEFAULT_DIFFICULTY);
 
   const hard = day.puzzleFor("hard");
-  assert.equal(store.peekGame({ dayNumber: 5, mode: "daily" }), null);
+  const lock = { difficulty: "hard", multiplier: hard.multiplier, difficultyStars: hard.difficultyStars,
+                 bonusThreshold: BONUS_THRESHOLD, drawVersion: DRAW_VERSION };
+  assert.equal(store.peekGame({ dayNumber: 5, mode: "daily", level: "hard" }), null);
   store.saveGame({ dayNumber: 5, mode: "daily", state: createGameState(hard, { startedAtMs: T0 }) });
-  const record = JSON.parse(backing.getItem(KEYS.game("daily", 5)));
-  assert.deepEqual(record.difficulty, { mode: "hard", multiplier: hard.multiplier, difficultyStars: hard.difficultyStars });
+  const key = KEYS.game("daily", 5, "hard");
+  assert.equal(key, "sixup:v1:game:daily:5:hard", "one save per level (4B-3e)");
+  const record = JSON.parse(backing.getItem(key));
+  assert.deepEqual(record.difficulty, { mode: "hard", multiplier: hard.multiplier, difficultyStars: hard.difficultyStars,
+                                        bonusThreshold: BONUS_THRESHOLD, drawVersion: DRAW_VERSION });
   assert.deepEqual(record.state.difficulty, record.difficulty);
-  assert.deepEqual(store.peekGame({ dayNumber: 5, mode: "daily" }),
-    { difficulty: "hard", multiplier: hard.multiplier, difficultyStars: hard.difficultyStars });
+  assert.deepEqual(store.peekGame({ dayNumber: 5, mode: "daily", level: "hard" }), lock);
+  assert.equal(store.peekGame({ dayNumber: 5, mode: "daily", level: "easy" }), null, "other levels are untouched");
   assert.ok(store.loadGame({ dayNumber: 5, mode: "daily", puzzle: hard }));
 
-  // finished: the summary stores base, multiplier and final score (recomputed, never trusted)
+  // finished: the summary stores base, accuracy, max / effective multiplier and final score (recomputed, never trusted)
   const done = finish(hard);
   store.saveGame({ dayNumber: 5, mode: "daily", state: done });
-  const saved = JSON.parse(backing.getItem(KEYS.game("daily", 5)));
+  const saved = JSON.parse(backing.getItem(key));
   assert.equal(saved.summary.baseScore, done.result.score.total);
   assert.equal(saved.summary.finalScore, done.result.finalScore);
   assert.equal(saved.summary.multiplier, hard.multiplier);
+  assert.equal(saved.summary.maxMultiplier, hard.multiplier);
+  assert.equal(saved.summary.effectiveMultiplier, done.result.effectiveMultiplier);
+  assert.equal(saved.summary.accuracy, done.result.accuracy);
+  assert.equal(saved.summary.bonusThreshold, BONUS_THRESHOLD);
   assert.equal(saved.summary.difficulty, "hard");
   const restored = store.loadGame({ dayNumber: 5, mode: "daily", puzzle: hard });
   assert.equal(restored.state.result.finalScore, done.result.finalScore);
   const summary = store.getGameSummary({ dayNumber: 5, mode: "daily" });
   assert.equal(summary.finalScore, done.result.finalScore);
-  assert.equal(archiveBadge(summary).text, `${done.result.finalScore} pts · ${formatMultiplier(hard.multiplier)}`);
+  assert.equal(archiveBadge(summary).text, `${done.result.finalScore} pts · ${formatMultiplier(done.result.effectiveMultiplier)}`);
+  // a tampered final score in the summary is ignored
+  saved.summary.finalScore = 2500;
+  backing.setItem(key, JSON.stringify(saved));
+  assert.equal(store.getGameSummary({ dayNumber: 5, mode: "daily", level: "hard" }).finalScore, done.result.finalScore);
 
-  // the same cards with another multiplier, or another level, never resume this save (it is removed)
-  const other = { ...hard, multiplier: hard.multiplier === 2.5 ? 2.45 : 2.5 };
-  assert.equal(store.loadGame({ dayNumber: 5, mode: "daily", puzzle: other }), null);
-  assert.equal(backing.getItem(KEYS.game("daily", 5)), null);
-  // an edited multiplier in the save is refused as well
-  store.saveGame({ dayNumber: 5, mode: "daily", state: done });
-  const edited = JSON.parse(backing.getItem(KEYS.game("daily", 5)));
-  edited.difficulty.multiplier = 1.74;
-  backing.setItem(KEYS.game("daily", 5), JSON.stringify(edited));
-  assert.deepEqual(store.peekGame({ dayNumber: 5, mode: "daily" }), cleanDifficulty(null), "broken snapshot reads as classic");
-  assert.equal(store.loadGame({ dayNumber: 5, mode: "daily", puzzle: hard }), null);
+  // the same cards with another multiplier, brake or draw never resume this save (it is removed)
+  for (const change of [{ multiplier: hard.multiplier === 2.5 ? 2.45 : 2.5 }, { bonusThreshold: 300 }, { drawVersion: 1 }]) {
+    store.saveGame({ dayNumber: 5, mode: "daily", state: done });
+    assert.equal(store.loadGame({ dayNumber: 5, mode: "daily", puzzle: { ...hard, ...change } }), null, JSON.stringify(change));
+    assert.equal(backing.getItem(key), null);
+  }
+  // an edited multiplier or threshold in the save is refused as well
+  for (const edit of [(d) => { d.multiplier = 1.74; }, (d) => { d.bonusThreshold = 1200; }, (d) => { d.drawVersion = 7; }]) {
+    store.saveGame({ dayNumber: 5, mode: "daily", state: done });
+    const edited = JSON.parse(backing.getItem(key));
+    edit(edited.difficulty);
+    backing.setItem(key, JSON.stringify(edited));
+    assert.deepEqual(store.peekGame({ dayNumber: 5, mode: "daily", level: "hard" }), cleanDifficulty(null), "broken snapshot");
+    assert.equal(store.loadGame({ dayNumber: 5, mode: "daily", puzzle: hard }), null);
+  }
   assert.equal(difficultySnapshot({ difficulty: "easy", multiplier: 1.6 }), null);
 });
 
@@ -547,9 +629,11 @@ test("saves from before levels: classic puzzle, multiplier 1.00, final = base", 
   delete record.state.difficulty;
   record.summary = { score: done.result.score.total, shieldIntact: done.shieldIntact };
   backing.setItem(KEYS.game("daily", 5), JSON.stringify(record));
-  assert.deepEqual(store.peekGame({ dayNumber: 5, mode: "daily" }), { difficulty: null, multiplier: 1, difficultyStars: null });
+  assert.deepEqual(store.peekGame({ dayNumber: 5, mode: "daily" }),
+    { difficulty: null, multiplier: 1, difficultyStars: null, bonusThreshold: null, drawVersion: null });
   const loaded = store.loadGame({ dayNumber: 5, mode: "daily", puzzle: classic });
   assert.equal(loaded.state.result.finalScore, done.result.score.total);
+  assert.equal(loaded.state.result.effectiveMultiplier, 1);
   assert.deepEqual(store.getGameSummary({ dayNumber: 5, mode: "daily" }),
     { status: "finished", score: done.result.score.total, shieldIntact: done.shieldIntact });
   // a level puzzle can never resume a classic save
@@ -568,18 +652,24 @@ test("stats: Avg Score and Best use the final score; the distribution stays on t
     rec(6, 1000, { difficulty: "hard", multiplier: 2.5 }),         // the maximum: 2500
     rec(7, 500, { difficulty: "medium", multiplier: 1.15 }),       // a 4B-3 save still counts: 575
   ];
+  // records without bonusThreshold are games from before the accuracy brake: final = round(base × M)
   const stats = computeStats(records, 7);
   assert.equal(stats.played, 7);
   assert.equal(stats.avgScore, Math.round((1800 + 950 + 990 + 910 + 600 + 2500 + 575) / 7));
   assert.deepEqual(stats.best, { score: 2500, dayNumber: 6, title: "T6", categoryId: null, baseScore: 1000,
-                                 difficulty: "hard", multiplier: 2.5 });
+                                 difficulty: "hard", multiplier: 2.5, effectiveMultiplier: 2.5 });
   assert.deepEqual(stats.distribution.map((b) => b.count), [3, 1, 2, 1, 0], "bands use the 0..1000 base score");
   assert.deepEqual(stats.modes, { easy: 1, medium: 2, hard: 2, classic: 2 });
   assert.equal(stats.avgMultiplier, 1.47);
-  assert.equal(modeSummaryText(stats), "Easy 1 · Medium 2 · Hard 2 · Classic 2 · Avg ×1.45");
-  assert.deepEqual(recordFinal(records[3]), { difficulty: "medium", multiplier: 1.3, finalScore: 910 });
-  assert.deepEqual(recordFinal(records[5]), { difficulty: "hard", multiplier: 2.5, finalScore: 2500 });
-  assert.deepEqual(recordFinal(records[6]), { difficulty: "medium", multiplier: 1.15, finalScore: 575 });
+  assert.equal(modeSummaryText(stats), "Easy 1 · Medium 2 · Hard 2 · Classic 2 · Avg ×1.47");
+  const legacyFinal = (difficulty, multiplier, finalScore) => ({ difficulty, multiplier, maxMultiplier: multiplier,
+    effectiveMultiplier: multiplier, accuracy: null, finalScore });
+  assert.deepEqual(recordFinal(records[3]), legacyFinal("medium", 1.3, 910));
+  assert.deepEqual(recordFinal(records[5]), legacyFinal("hard", 2.5, 2500));
+  assert.deepEqual(recordFinal(records[6]), legacyFinal("medium", 1.15, 575));
+  // with the brake (4B-3e): accuracy (832 − 400) / 600 = 72 % → ×2.08 → 1731
+  assert.deepEqual(recordFinal(rec(8, 832, { difficulty: "hard", multiplier: 2.5, bonusThreshold: 400 })),
+    { difficulty: "hard", multiplier: 2.5, maxMultiplier: 2.5, effectiveMultiplier: 2.08, accuracy: 0.72, finalScore: 1731 });
   // Practice and Sandbox games stay out, whatever their level
   const isolated = computeStats([
     rec(1, 990, { mode: "archive", difficulty: "hard", multiplier: 1.75 }),
@@ -593,7 +683,7 @@ test("history keeps the level; the final score is recomputed from base × multip
   assert.equal(store.recordDailyResult({ dayNumber: 3, score: 880, shieldIntact: true, difficulty: "hard",
                                          multiplier: 2.35, difficultyStars: 5, finalScore: 9999 }), true);
   const [entry] = store.getHistory();
-  assert.equal(entry.finalScore, 2068);
+  assert.equal(entry.finalScore, 2068, "no bonusThreshold: a game from before the brake keeps base × M");
   assert.equal(entry.baseScore, 880);
   assert.equal(entry.difficulty, "hard");
   assert.equal(entry.difficultyStars, 5);
@@ -616,7 +706,8 @@ test("Sandbox: no level preference, save or history is written; peekGame sees no
   const before = JSON.stringify(Object.fromEntries(Array.from({ length: backing.length }, (_, i) => [backing.key(i), backing.getItem(backing.key(i))])));
   sandbox.activate();
   assert.equal(guarded.setDifficulty("hard"), false);
-  assert.equal(guarded.peekGame({ dayNumber: 5, mode: "daily" }), null);
+  assert.equal(guarded.peekGame({ dayNumber: 5, mode: "daily", level: "easy" }), null);
+  assert.equal(guarded.getDaySummary({ dayNumber: 5, mode: "daily" }), null);
   const done = perfect(day.puzzleFor("hard"), "archive");
   assert.equal(guarded.saveGame({ dayNumber: 5, mode: "daily", state: done }), false);
   assert.equal(guarded.recordDailyResult({ dayNumber: 5, score: 1000, shieldIntact: true, difficulty: "hard",
@@ -625,7 +716,8 @@ test("Sandbox: no level preference, save or history is written; peekGame sees no
   assert.equal(after, before, "localStorage is byte-for-byte unchanged");
   assert.equal(guarded.getDifficulty(), "easy", "reads still pass through");
   sandbox.deactivate();
-  assert.equal(guarded.peekGame({ dayNumber: 5, mode: "daily" }).difficulty, "easy", "the real game is back");
+  assert.equal(guarded.peekGame({ dayNumber: 5, mode: "daily", level: "easy" }).difficulty, "easy", "the real game is back");
+  assert.equal(guarded.getDaySummary({ dayNumber: 5, mode: "daily" }).playing, "easy");
 });
 
 test("Practice: a level game in archive mode is never leaderboard-eligible nor counted", () => {
@@ -633,7 +725,7 @@ test("Practice: a level game in archive mode is never leaderboard-eligible nor c
   const day = createDayPuzzles({ spec, category: categories.get(spec.categoryId) });
   const state = perfect(day.puzzleFor("hard"), "archive");
   assert.equal(state.isLeaderboardEligible, false);
-  assert.equal(state.result.finalScore, applyMultiplier(1000, state.puzzle.multiplier));
+  assert.equal(state.result.finalScore, applyMultiplier(1000, state.puzzle.multiplier), "base 1000: the full maximum");
   const store = createLocalStore(createMemoryStorage(), { now: () => T0 });
   store.saveGame({ dayNumber: 3, mode: "archive", state });
   assert.equal(store.getHistory().length, 0);
@@ -658,11 +750,16 @@ test("UI texts: stars, level badge, equation, archive badge, share text and card
   const category = categories.get(spec.categoryId);
   const puzzle = createDayPuzzles({ spec, category }).puzzleFor("hard");
   const view = getPublicView(finish(puzzle));
-  assert.equal(multiplierEquationText(view), `${view.score.total} ${formatMultiplier(view.multiplier).replace("×", "× ")} = ${view.finalScore}`);
+  assert.equal(multiplierEquationText(view), `Base ${view.score.total} · Accuracy ${accuracyPercent(view.score.total)}% → `
+    + `${formatMultiplier(view.effectiveMultiplier)} = ${view.finalScore}`);
+  // a game from before the brake keeps its old line
+  assert.equal(multiplierEquationText({ ...view, bonusThreshold: null, effectiveMultiplier: view.multiplier,
+                                        finalScore: applyMultiplier(view.score.total, view.multiplier) }),
+    `${view.score.total} ${formatMultiplier(view.multiplier).replace("×", "× ")} = ${applyMultiplier(view.score.total, view.multiplier)}`);
   const text = formatShareText(view);
-  assert.match(text, new RegExp(`🏆 ${view.finalScore} pts · HARD ${formatMultiplier(view.multiplier)} · ⚡`));
+  assert.match(text, new RegExp(`🏆 ${view.finalScore} pts · HARD ${formatMultiplier(view.effectiveMultiplier)} · ⚡`));
   const model = buildShareCardModel(view);
-  assert.equal(model.levelText, `HARD · ${formatMultiplier(view.multiplier)} · base ${view.score.total}`);
+  assert.equal(model.levelText, `HARD · ${formatMultiplier(view.effectiveMultiplier)} · base ${view.score.total}`);
   assert.equal(model.scoreText, String(view.finalScore));
   assert.equal(model.maxText, " pts");
   assert.equal(model.challenge, `Can you beat my ${view.finalScore}?`);

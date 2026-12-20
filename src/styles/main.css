@@ -206,6 +206,14 @@ a.btn { text-decoration: none; }
   color: var(--accent);
 }
 .difficulty__option:has(.difficulty__input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* 4B-3e: a level already played today — its score and a tick; tap to see the result */
+.difficulty__option.is-done {
+  font: inherit; color: inherit; border-style: dashed; background: var(--elevated);
+}
+.difficulty__option.is-done:disabled { cursor: default; opacity: 0.85; }
+.difficulty__option.is-done:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.difficulty__done { color: var(--correct-icon); white-space: nowrap; }
+.is-progress .difficulty__done { color: var(--muted); }
 
 /* ---------------------------------------------------------------- board */
 .board-wrap {
@@ -357,8 +365,21 @@ a.btn { text-decoration: none; }
   margin: -4px 0 0; display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap;
   font-variant-numeric: tabular-nums;
 }
-.finish__math { font-weight: 700; color: var(--muted); font-size: 14px; }
+.finish__math {
+  margin: 0; flex-basis: 100%; text-align: center; font-weight: 750; color: var(--text); font-size: 14.5px;
+  overflow-wrap: anywhere;
+}
 .pill--level { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); letter-spacing: 0.04em; font-size: 13px; }
+.pill__stars { color: var(--amber-text); letter-spacing: 1px; font-size: 12px; }
+/* 4B-3e: the other levels of the day */
+.modes { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.modes__title { margin: 0; font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; color: var(--muted); }
+.modes__buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; }
+.btn--compact { min-height: 40px; padding: 0 14px; font-size: 14px; border-radius: 12px; }
+.mode-btn { flex: 1 1 200px; max-width: 280px; color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); }
+.mode-btn.is-done { color: var(--correct-icon); border-color: var(--border); border-style: dashed; }
+.mode-btn:disabled { cursor: default; opacity: 0.85; }
+.modes__best { margin: 0; font-size: 13px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 .finish__breakdown {
   margin: 0; text-align: center; color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums;
 }

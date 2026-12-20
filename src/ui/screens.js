@@ -3,7 +3,8 @@
 import { DIFFICULTY_LABELS, DIFFICULTY_LEVELS, formatDuration, formatMultiplier, MAX_SCORE } from "../engine/index.js";
 import { h, ICONS } from "./dom.js";
 import {
-  difficultyBadgeText, multiplierEquationText, rankChangeText, scoreBreakdownText, splitSortLabel, starsText,
+  doneLevelText, multiplierEquationText, playLevelText, rankChangeText, scoreBreakdownText, splitSortLabel, starsText,
+  upToText,
 } from "./labels.js";
 import { createLogoBadge } from "./logoBadge.js";
 import { sourceRefToUrl } from "./sourceLinks.js";
@@ -24,30 +25,49 @@ const BRIEFING_NOTE = {
   sandbox: "Sandbox game: nothing is saved.",
 };
 
+/** True when a level of the day can still be picked: no game of it is finished or in progress. */
+const isOpen = (games, level) => !games?.[level] || games[level].status === "unplayed";
+
 /**
  * Easy / Medium / Hard picker (native radio buttons: arrow keys and screen readers work without extra code).
- * Spoiler-free: each option shows only its level, 1–5 stars and the day's multiplier — never a card.
+ * Spoiler-free: each option shows only its level, 1–5 stars and the day's maximum multiplier ("Up to ×2.50")
+ * — never a card. Phase 4B-3e: a level already played today is a "✓ 1731 pts" card instead (a button that
+ * opens its result when onView is given); only the levels not played yet can be picked.
  * @param {{preview: Record<string, {multiplier: number, difficultyStars: number}>, selected: string,
- *          onSelect: (level: string) => void}} options
+ *          onSelect: (level: string) => void, games?: Record<string, {status: string, finalScore?: number|null}>,
+ *          onView?: (level: string) => void}} options
  */
-export function renderDifficultyPicker({ preview, selected, onSelect }) {
+export function renderDifficultyPicker({ preview, selected, onSelect, games = null, onView = null }) {
   const options = DIFFICULTY_LEVELS.map((level) => {
     const entry = preview[level];
+    const stars = entry.difficultyStars;
+    if (!isOpen(games, level)) {
+      const done = games[level].status === "finished";
+      const text = done ? doneLevelText(games[level]) : "In progress";
+      return h("button", {
+        class: `difficulty__option is-done${done ? "" : " is-progress"}`, type: "button", "data-level": level,
+        id: `difficulty-${level}`, disabled: done && onView ? null : "disabled",
+        "aria-label": `${DIFFICULTY_LABELS[level]}: ${done ? `played today, ${text.replace("✓ ", "")}. View result` : text}`,
+        onclick: done && onView ? () => onView(level) : null,
+      },
+      h("span", { class: "difficulty__name", text: DIFFICULTY_LABELS[level] }),
+      h("span", { class: "difficulty__stars", "aria-hidden": "true", text: starsText(stars) }),
+      h("span", { class: "difficulty__mult difficulty__done", text }));
+    }
     const input = h("input", {
       class: "difficulty__input", type: "radio", name: "difficulty", value: level, id: `difficulty-${level}`,
     });
     input.checked = level === selected;
-    const stars = entry.difficultyStars;
     return h("label", { class: `difficulty__option${level === selected ? " is-selected" : ""}`, for: `difficulty-${level}`,
                         "data-level": level },
       input,
       h("span", { class: "difficulty__name", text: DIFFICULTY_LABELS[level] }),
       h("span", { class: "difficulty__stars", "aria-hidden": "true", text: starsText(stars) }),
       h("span", { class: "visually-hidden", text: `, ${stars} of 5 stars, score multiplier ` }),
-      h("span", { class: "difficulty__mult", text: formatMultiplier(entry.multiplier) }));
+      h("span", { class: "difficulty__mult", text: upToText(entry.multiplier) }));
   });
   const fieldset = h("fieldset", { class: "difficulty", id: "difficulty-picker" },
-    h("legend", { class: "difficulty__legend", text: "DIFFICULTY · SCORE MULTIPLIER" }),
+    h("legend", { class: "difficulty__legend", text: "DIFFICULTY · MAX SCORE MULTIPLIER" }),
     h("div", { class: "difficulty__options" }, options));
   fieldset.addEventListener("change", (event) => {
     const level = event.target?.value;
@@ -86,7 +106,7 @@ export function renderBriefing({ puzzle, mode, dayNumber, onPlay, variant = scre
     BRIEFING_NOTE[variant] ? h("p", { class: "briefing__hint", text: BRIEFING_NOTE[variant] }) : null,
     h("button", { class: "btn btn--primary btn--block", type: "button", id: "play-btn", onclick: onPlay, text: "Play Puzzle" }),
     h("p", { class: "briefing__hint", text: difficulty
-      ? "Timer starts and your level locks when you press Play"
+      ? "Each level once a day · your best score counts · timer starts at Play"
       : "Timer starts when you press Play" }));
 }
 
@@ -111,21 +131,53 @@ export function isPerfectFinish(view) {
 
 /** Big score of the finish screen: the final score (with a level) or the 0..1000 score (classic). */
 function finishScore(view) {
-  const badge = difficultyBadgeText(view);
-  if (!badge) {
+  if (!DIFFICULTY_LABELS[view.difficulty] || !Number.isInteger(view.finalScore)) {
     return h("h1", { class: "finish__score", id: "finish-score", "aria-label": `${view.score.total} out of 1000` },
       String(view.score.total), h("small", { text: " / 1000" }));
   }
   return h("h1", { class: "finish__score", id: "finish-score",
-                   "aria-label": `${view.finalScore} points: ${view.score.total} out of 1000 times ${formatMultiplier(view.multiplier).slice(1)}` },
+                   "aria-label": `${view.finalScore} points: ${view.score.total} out of 1000 times ${formatMultiplier(view.effectiveMultiplier ?? view.multiplier).slice(1)}` },
     String(view.finalScore), h("small", { text: " pts" }));
 }
 
 /**
- * Finish summary: score, shield, breakdown, the 6 cards in their true order with source links,
- * Share Card + Copy Text, the category source note and the countdown to the next puzzle.
+ * "More modes today" (Phase 4B-3e): one compact button per other level — "Play Medium (Up to ×1.65)" for a
+ * level not played yet, "Easy ✓ 1102 pts" (opens that result) for one already finished — and the day's best
+ * once two or more levels are finished.
+ * @param {{current: string|null, preview: object, games: object|null, onPlay: (level: string) => void,
+ *          onView?: (level: string) => void, best?: {finalScore: number, difficulty: string|null}|null,
+ *          finishedCount?: number}} modes
  */
-export function renderFinish({ view, onShare, onCopy, variant = screenVariant(view.mode) }) {
+export function renderOtherModes({ current, preview, games, onPlay, onView = null, best = null, finishedCount = 0 }) {
+  const buttons = DIFFICULTY_LEVELS.filter((level) => level !== current).map((level) => {
+    if (isOpen(games, level)) {
+      return h("button", { class: "btn btn--compact mode-btn", type: "button", id: `play-${level}-btn`,
+                           "data-level": level, onclick: () => onPlay(level), text: playLevelText(level, preview[level].multiplier) });
+    }
+    const done = games[level].status === "finished";
+    return h("button", {
+      class: "btn btn--compact mode-btn is-done", type: "button", id: `view-${level}-btn`, "data-level": level,
+      disabled: done && onView ? null : "disabled", onclick: done && onView ? () => onView(level) : null,
+      text: `${DIFFICULTY_LABELS[level]} ${done ? doneLevelText(games[level]) : "· In progress"}`,
+    });
+  });
+  if (!buttons.length) return null;
+  const bestLine = best && finishedCount >= 2 && Number.isInteger(best.finalScore)
+    ? h("p", { class: "modes__best", id: "day-best", text: `Today's best: ${best.finalScore} pts`
+        + (DIFFICULTY_LABELS[best.difficulty] ? ` · ${DIFFICULTY_LABELS[best.difficulty].toUpperCase()}` : "") })
+    : null;
+  return h("section", { class: "modes", id: "other-modes", "aria-label": "Other levels today" },
+    h("p", { class: "modes__title", text: "MORE LEVELS TODAY" }),
+    h("div", { class: "modes__buttons" }, buttons),
+    bestLine);
+}
+
+/**
+ * Finish summary: score, the accuracy line, shield, breakdown, the other levels of the day, the 6 cards in
+ * their true order with source links, Share Card + Copy Text, the category source note and the countdown to
+ * the next puzzle. modes: renderOtherModes() options (omitted → no level buttons).
+ */
+export function renderFinish({ view, onShare, onCopy, variant = screenVariant(view.mode), modes = null }) {
   const eyebrow = variant === "sandbox" ? "SANDBOX RESULT" : variant === "practice" ? "PRACTICE RESULT" : "TODAY'S RESULT";
   const note = variant === "sandbox" ? "Sandbox game: not saved and never counted."
     : variant === "practice" ? "Practice game: not counted for stats, streaks or leaderboards." : null;
@@ -139,15 +191,19 @@ export function renderFinish({ view, onShare, onCopy, variant = screenVariant(vi
     h("p", { class: "eyebrow", text: eyebrow }),
     finishScore(view),
     multiplierEquationText(view)
-      ? h("p", { class: "finish__equation", id: "finish-equation" },
-        h("span", { class: `pill pill--level pill--${view.difficulty}`, text: difficultyBadgeText(view) }),
-        h("span", { class: "finish__math", text: `${multiplierEquationText(view)}` }))
+      ? h("div", { class: "finish__equation", id: "finish-equation" },
+        h("span", { class: `pill pill--level pill--${view.difficulty}` },
+          `${DIFFICULTY_LABELS[view.difficulty].toUpperCase()} `,
+          h("span", { class: "pill__stars", "aria-hidden": "true", text: starsText(view.difficultyStars) }),
+          ` · ${upToText(view.multiplier)}`),
+        h("p", { class: "finish__math", id: "finish-math", text: multiplierEquationText(view) }))
       : null,
     h("div", { class: "finish__meta" },
       shield,
       h("span", { class: "pill", text: `⏱ ${formatDuration(view.elapsedMs)}` }),
       h("span", { class: "pill", text: `${view.correctCount}/6 correct` })),
     h("p", { class: "finish__breakdown", text: scoreBreakdownText(view) }),
+    modes ? renderOtherModes({ current: view.difficulty, ...modes }) : null,
     h("ol", { class: "reveal", "aria-label": "The correct order" },
       view.actualOrder.map((card) => h("li", { class: `reveal__item reveal__item--${revealTone(card)}` },
         h("span", { class: "reveal__rank", text: `#${card.actualRank}` }),

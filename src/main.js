@@ -1,13 +1,15 @@
-// SixUp — app entry (Phase 4B-3). Playable PWA with local saves, a 3-icon top bar (Archive, Stats,
+// SixUp — app entry (Phase 4B-3e). Playable PWA with local saves, a 3-icon top bar (Archive, Stats,
 // Settings), Practice days, an internal diagnostic log with crash recovery, the isolated Admin Sandbox and
-// Easy / Medium / Hard levels with a daily score multiplier (picked on the briefing, locked at Play).
+// Easy / Medium / Hard levels with a daily maximum score multiplier (picked on the briefing, locked at Play).
+// Phase 4B-3e: each level can be played once a day (18 different cards); the day's best game counts.
 // No network calls besides the same-origin data files; the online leaderboard arrives in Phase 4C.
 
 import {
-  createGameState, formatDuration, getDayNumber, getPublicView, lockSlot, reorderUnlocked, swapSlots,
+  createGameState, DIFFICULTY_LABELS, DIFFICULTY_LEVELS, formatDuration, getDayNumber, getPublicView, lockSlot,
+  reorderUnlocked, swapSlots,
 } from "./engine/index.js";
 import { ARCHIVE_WINDOW_DAYS, loadManifest, loadPuzzle, resolveAllowedDay } from "./data/loader.js";
-import { createLocalStore } from "./storage/localStore.js";
+import { CLASSIC_SLOT, createLocalStore, summarizeFinishedState } from "./storage/localStore.js";
 import { openArchive } from "./ui/archiveDrawer.js";
 import { createBoard } from "./ui/board.js";
 import { copyText } from "./ui/clipboard.js";
@@ -30,6 +32,7 @@ import { clearWarningOnMove, updateWarningOnLock, warningText } from "./ui/warni
 import {
   createDiagnosticSnapshot, difficultyLogDetail, errorSummary, formatCrashReport, formatLogLine, logger,
 } from "./utils/logger.js";
+import { pickDayBest } from "./utils/dayBest.js";
 import { APP_VERSION } from "./version.js";
 
 const FINISH_DELAY_MS = 900;
@@ -54,6 +57,7 @@ const app = {
   manifest: null, puzzle: null, day: null, classicPuzzle: null, state: null, badge: null, selected: null,
   timerId: 0, finishTimer: 0, loadToken: 0,
   stopCountdown: null, shareBlob: null, crashed: false, backfilled: false,
+  sandboxGames: new Map(),                                  // Sandbox only: this session's finished levels (memory)
 };
 
 // ---------------------------------------------------------------- crash recovery
@@ -188,6 +192,7 @@ async function loadDay(dayNumber, mode) {
   app.sandbox = sandbox.isActive();
   Object.assign(app, { dayNumber, mode, puzzle: null, day: null, classicPuzzle: null, state: null, badge: null,
                        selected: null, shareBlob: null });
+  app.sandboxGames = new Map();
   if (!app.sandbox) {
     gameStore.pruneGames(app.today - ARCHIVE_WINDOW_DAYS);
     syncUrl();
@@ -207,42 +212,111 @@ async function loadDay(dayNumber, mode) {
   if (token !== app.loadToken) return;
   app.day = loaded.day;
   app.classicPuzzle = loaded.puzzle;
-  // A started game keeps the level and multiplier locked in its save; otherwise the last level picked.
-  const locked = gameStore.peekGame({ dayNumber, mode });
-  app.puzzle = puzzleFor(loaded, locked);
+  // Which game to show: one in progress (resumed with its locked level, multiplier and brake); else the
+  // day's best once all three levels are done; else an old classic result; else the briefing.
+  const games = dayGames();
+  const allDone = DIFFICULTY_LEVELS.every((level) => games.games[level].status === "finished");
+  const slot = games.playing
+    ?? (allDone ? games.best?.difficulty ?? null : null)
+    ?? (games.games[CLASSIC_SLOT].status === "finished" && games.finishedCount === 1 ? CLASSIC_SLOT : null);
+  const resumed = slot ? openSlot(slot, games) : false;
+  if (!resumed) app.puzzle = app.day.puzzleFor(defaultLevel(games));
   logger.info("puzzle-load", {
     day: dayNumber, mode: variant(), categoryId: app.puzzle.categoryId,
-    ...difficultyLogDetail({ ...app.puzzle, sigmaCat: app.day.sigmaCat }), resumed: Boolean(locked),
+    ...difficultyLogDetail({ ...app.puzzle, sigmaCat: app.day.sigmaCat }), resumed,
+    played: DIFFICULTY_LEVELS.filter((level) => games.games[level].status === "finished").length,
   });
-  const saved = gameStore.loadGame({ dayNumber, mode, puzzle: app.puzzle });
-  if (saved) {
-    app.state = saved.state;
-    app.badge = saved.warningBadge;
-    recordResult();
-  } else if (locked) {
-    app.puzzle = puzzleFor(loaded, null);                       // the save was broken and has been removed
-  }
   route();
   if (!app.sandbox) backfillHistory();
 }
 
+const EMPTY_GAME = Object.freeze({ status: "unplayed" });
+
 /**
- * The puzzle to show for a loaded day: a save's locked level (a classic save keeps the classic hand),
- * else the level last picked on the briefing (Medium by default).
- * @param {{puzzle: object, day: object}} loaded loadPuzzle() result
- * @param {null|{difficulty: string|null, multiplier: number, difficultyStars: number|null}} locked peekGame()
+ * The games of the shown day: { playing, best, games: { easy, medium, hard, classic }, finishedCount }.
+ * Real days read the saves (store.getDaySummary); the Sandbox reads only this session's games in memory.
  */
-function puzzleFor(loaded, locked) {
-  if (locked) return locked.difficulty ? loaded.day.puzzleFor(locked.difficulty, locked) : loaded.puzzle;
-  return loaded.day.puzzleFor(store.getDifficulty());
+function dayGames() {
+  const stored = app.sandbox ? null : gameStore.getDaySummary({ dayNumber: app.dayNumber, mode: app.mode });
+  if (stored) return stored;
+  const games = { easy: EMPTY_GAME, medium: EMPTY_GAME, hard: EMPTY_GAME, [CLASSIC_SLOT]: EMPTY_GAME };
+  for (const [level, state] of app.sandboxGames) {
+    games[level] = { status: "finished", difficulty: level, ...summarizeFinishedState(state), finishedAtMs: state.finishedAtMs };
+  }
+  const finished = DIFFICULTY_LEVELS.map((level) => games[level]).filter((g) => g.status === "finished");
+  return { status: finished.length ? "finished" : "unplayed", playing: null, best: pickDayBest(finished), games,
+           finishedCount: finished.length };
+}
+
+/**
+ * A level can still be played today: none of its games is finished or in progress. (In the Sandbox the
+ * games of the session count; Sandbox Tools → Replay still repeats the current level.)
+ */
+function isLevelOpen(level, games = dayGames()) {
+  return games.games[level]?.status === "unplayed";
+}
+
+/** The level picked on the briefing: the last one chosen when it is still open, else the first open one. */
+function defaultLevel(games) {
+  const preferred = store.getDifficulty();
+  if (isLevelOpen(preferred, games)) return preferred;
+  return DIFFICULTY_LEVELS.find((level) => isLevelOpen(level, games)) ?? preferred;
+}
+
+/**
+ * Load the saved game of one slot (a level or the old classic game) into app.state. Returns false when the
+ * save is missing or broken (a broken save is removed by the store).
+ */
+function openSlot(slot, games = dayGames()) {
+  if (app.sandbox) {
+    const state = app.sandboxGames.get(slot);
+    if (!state) return false;
+    Object.assign(app, { puzzle: state.puzzle, state, badge: null, selected: null });
+    return true;
+  }
+  const locked = slot === CLASSIC_SLOT ? null : games.games[slot]?.locked ?? null;
+  const puzzle = slot === CLASSIC_SLOT ? app.classicPuzzle : app.day.puzzleFor(slot, locked);
+  const saved = gameStore.loadGame({ dayNumber: app.dayNumber, mode: app.mode, puzzle });
+  if (!saved) return false;
+  Object.assign(app, { puzzle, state: saved.state, badge: saved.warningBadge, selected: null });
+  recordResult();
+  return true;
 }
 
 /** Briefing picker: switch the level before Play (never after — the level is locked with the game). */
 function selectDifficulty(level) {
-  if (app.state || !app.day) return;
+  if (app.state || !app.day || !isLevelOpen(level)) return;
   app.puzzle = app.day.puzzleFor(level);
   gameStore.setDifficulty(level);                               // remembered for next time (not in Sandbox)
   logger.info("difficulty-select", { day: app.dayNumber, mode: variant(), ...difficultyLogDetail(app.puzzle) });
+}
+
+/** Finish screen: start another level of the same day straight away (one tap; it starts its own timer). */
+function playLevel(level) {
+  if (!app.day || app.state?.status === "playing") return;
+  if (!isLevelOpen(level)) {
+    showToast(`${DIFFICULTY_LABELS[level]} is already played today`, { type: "warning-yellow" });
+    return;
+  }
+  stopTimer();
+  clearTimeout(app.finishTimer);
+  Object.assign(app, { state: null, badge: null, selected: null, shareBlob: null });
+  app.puzzle = app.day.puzzleFor(level);
+  gameStore.setDifficulty(level);
+  logger.info("level-switch", { day: app.dayNumber, mode: variant(), ...difficultyLogDetail(app.puzzle) });
+  play();
+}
+
+/** Briefing card / finish chip: show the result of a level already finished today. */
+function viewLevel(level) {
+  if (app.state?.status === "playing") return;
+  clearTimeout(app.finishTimer);
+  if (!openSlot(level)) {
+    showToast("That result isn't available any more", { type: "warning-yellow" });
+    return;
+  }
+  logger.info("level-view", { day: app.dayNumber, mode: variant(), ...difficultyLogDetail(app.puzzle) });
+  route();
 }
 
 /** Open a day from the Archive. Outside Sandbox the future-day guard applies as always. */
@@ -275,11 +349,13 @@ async function backfillHistory() {
     try {
       const loaded = await loadPuzzle({ dayNumber: day, baseUrl, manifest: await getManifest() });
       if (sandbox.isActive()) return;
-      const locked = store.peekGame({ dayNumber: day, mode: "daily" });
-      if (!locked) continue;
-      const puzzle = puzzleFor(loaded, locked);
-      const saved = store.loadGame({ dayNumber: day, mode: "daily", puzzle });
-      if (saved?.state.status === "finished") store.recordDailyResult(resultEntry(day, puzzle, saved.state));
+      for (const level of [...DIFFICULTY_LEVELS, null]) {
+        const locked = store.peekGame({ dayNumber: day, mode: "daily", level });
+        if (!locked) continue;
+        const puzzle = locked.difficulty ? loaded.day.puzzleFor(locked.difficulty, locked) : loaded.puzzle;
+        const saved = store.loadGame({ dayNumber: day, mode: "daily", puzzle });
+        if (saved?.state.status === "finished") store.recordDailyResult(resultEntry(day, puzzle, saved.state));
+      }
     } catch (error) {
       logger.warn("history-backfill-failed", { day, message: error?.message });
     }
@@ -287,13 +363,18 @@ async function backfillHistory() {
   if (days.length) logger.info("history-backfill", { days: days.length });
 }
 
-/** History entry of a finished game: base score plus its level and multiplier (final = base × multiplier). */
+/**
+ * History entry of a finished game: base score plus its level, maximum multiplier and brake threshold (the
+ * store recomputes accuracy, effective multiplier and final score from them).
+ */
 const resultEntry = (dayNumber, puzzle, state) => ({
   dayNumber, categoryId: puzzle.categoryId, title: puzzle.title, score: state.result.score.total,
   shieldIntact: state.shieldIntact, correctCount: state.result.correctCount, elapsedMs: state.result.elapsedMs,
   finishedAtMs: state.finishedAtMs,
   ...(puzzle.difficulty ? { difficulty: puzzle.difficulty, multiplier: puzzle.multiplier,
-                            difficultyStars: puzzle.difficultyStars } : {}),
+                            difficultyStars: puzzle.difficultyStars,
+                            ...(state.result.bonusThreshold === null ? {} : { bonusThreshold: state.result.bonusThreshold }) }
+    : {}),
 });
 
 /** A finished real Daily game goes into the Stats history (never Practice, never Sandbox). */
@@ -314,17 +395,22 @@ function route() {
   renderChrome();
   const screen = variant();
   if (!app.state) {
+    const games = app.day ? dayGames() : null;
     show("briefing", renderBriefing({
       puzzle: app.puzzle, mode: app.mode, dayNumber: app.dayNumber, variant: screen, onPlay: guard(play),
       difficulty: app.day
-        ? { preview: app.day.preview, selected: app.puzzle.difficulty ?? store.getDifficulty(), onSelect: guard(selectDifficulty) }
+        ? { preview: app.day.preview, selected: app.puzzle.difficulty ?? store.getDifficulty(), onSelect: guard(selectDifficulty),
+            games: games.games, onView: guard(viewLevel) }
         : null,
     }));
   } else if (app.state.status === "finished") {
     const view = getPublicView(app.state);
-    show("finished", renderFinish({ view, variant: screen, onShare: guard(shareResultCard), onCopy: guard(copyResult) }));
+    const games = app.day ? dayGames() : null;
+    const modes = games ? { preview: app.day.preview, games: games.games, onPlay: guard(playLevel),
+                            onView: guard(viewLevel), best: games.best, finishedCount: games.finishedCount } : null;
+    show("finished", renderFinish({ view, variant: screen, onShare: guard(shareResultCard), onCopy: guard(copyResult), modes }));
     // Prepare the share image now, so the share sheet opens straight from the tap (iOS needs that).
-    app.shareBlob = createShareCardBlob(view).catch((error) => {
+    app.shareBlob = createShareCardBlob(view, { dayBest: dayBestFor(games) }).catch((error) => {
       logger.warn("share-card-failed", { message: error?.message });
       return null;
     });
@@ -393,8 +479,19 @@ function save() {
   }
 }
 
+/** The day's best game for the share card and text, once two or more levels are finished; else null. */
+function dayBestFor(games = app.day ? dayGames() : null) {
+  return games && games.finishedCount >= 2 ? games.best : null;
+}
+
 function play() {
   if (app.state || !app.puzzle) return;
+  const level = app.puzzle.difficulty;
+  if (level && !isLevelOpen(level)) {                          // each level once a day (never twice by a stale tap)
+    showToast(`${DIFFICULTY_LABELS[level]} is already played today`, { type: "warning-yellow" });
+    route();
+    return;
+  }
   app.state = createGameState(app.puzzle, { startedAtMs: Date.now(), mode: engineMode() });
   app.badge = null;
   app.selected = null;
@@ -468,9 +565,11 @@ function handleLock(slotIndex) {
   if (event.finished) {
     logger.info("game-finish", {
       day: app.dayNumber, mode: variant(), score: state.result.score.total, finalScore: state.result.finalScore,
-      ...difficultyLogDetail(app.puzzle), elapsedMs: state.result.elapsedMs,
-      correctCount: state.result.correctCount, shieldIntact: state.shieldIntact,
+      ...difficultyLogDetail(app.puzzle), effectiveMultiplier: state.result.effectiveMultiplier,
+      accuracy: state.result.accuracy === null ? null : Math.round(state.result.accuracy * 1000) / 1000,
+      elapsedMs: state.result.elapsedMs, correctCount: state.result.correctCount, shieldIntact: state.shieldIntact,
     });
+    if (app.sandbox && app.puzzle.difficulty) app.sandboxGames.set(app.puzzle.difficulty, state);
     recordResult();
     stopTimer();
     clearTimeout(app.finishTimer);
@@ -479,7 +578,7 @@ function handleLock(slotIndex) {
 }
 
 async function copyResult() {
-  const ok = await copyText(formatShareText(getPublicView(app.state)));
+  const ok = await copyText(formatShareText(getPublicView(app.state), undefined, { dayBest: dayBestFor() }));
   logger.info("result-copy", { ok });
   showToast(ok ? "Result copied to clipboard" : "Couldn't copy — please try again",
     { type: ok ? "success" : "warning-red" });
@@ -487,7 +586,8 @@ async function copyResult() {
 
 async function shareResultCard() {
   const view = getPublicView(app.state);
-  const blob = await (app.shareBlob ?? createShareCardBlob(view));
+  const dayBest = dayBestFor();
+  const blob = await (app.shareBlob ?? createShareCardBlob(view, { dayBest }));
   if (!blob) {
     logger.warn("share", { outcome: "no-card" });
     showToast("Couldn't create the card — try Copy Text", { type: "warning-red" });
@@ -495,7 +595,8 @@ async function shareResultCard() {
   }
   const fileName = shareFileName(view);
   try {
-    const outcome = await shareCardFile({ blob, fileName, title: `SixUp #${view.dayNumber}`, text: formatShareText(view) });
+    const outcome = await shareCardFile({ blob, fileName, title: `SixUp #${view.dayNumber}`,
+                                          text: formatShareText(view, undefined, { dayBest }) });
     logger.info("share", { outcome });
     if (outcome === "downloaded") showToast(`Card saved as ${fileName}`, { type: "success" });
   } catch (error) {
