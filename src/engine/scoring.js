@@ -143,6 +143,13 @@ export const SCORING_VERSION = 2;
 export const LEGACY_SCORING_VERSION = 1;
 /** Shields per level: a hand ends (partial) once a wrong lock finds no shield left. */
 export const SHIELDS_MAX = Object.freeze({ easy: 2, medium: 2, hard: 1 });
+/**
+ * Most errors a v2 hand can end with (Phase 4B-5c, Blind Lock): the level's shields, then up to 6 wrong blind
+ * locks judged at the end (a blind-mode hand with a wrong blind lock always has at least 2: the cards swap places).
+ */
+export const MAX_ERRORS = Object.freeze({ easy: 8, medium: 8, hard: 7 });
+/** The largest MAX_ERRORS of any level (the mode-free checks of the base score and the shadow score). */
+const MAX_ERRORS_ANY = 8;
 /** Easy's wrong-lock hint also shows the direction (▲ / ▼) of the true slot; Medium / Hard: distance only. */
 export const SHIELD_DIRECTIONAL = Object.freeze({ easy: true, medium: false, hard: false });
 export const PERFECT_BASE = 880;
@@ -194,10 +201,10 @@ export function speedFactor(tSec) {
 /** Half-up rounding to an integer: a true .5 always rounds up (also for negatives: −2.5 → −2). */
 export const halfUp = (x) => Math.floor(x + 0.5);
 
-/** shieldsBroken = min(errors, SHIELDS_MAX[mode]); never above the level's shields. */
+/** shieldsBroken = min(errors, SHIELDS_MAX[mode]); never above the level's shields (wrong blind locks included). */
 export function shieldsBrokenFor(errors, mode) {
   assertMode(mode);
-  assertInt("errors", errors, 0, SHIELDS_MAX[mode] + 1);
+  assertInt("errors", errors, 0, MAX_ERRORS[mode]);
   return Math.min(errors, SHIELDS_MAX[mode]);
 }
 
@@ -222,7 +229,8 @@ function assertPartialParts({ s, p, l }) {
  *   won, b = 2 : halfUp(700 + 10·k + 49 · f(t))                   700..789
  *   partial    : halfUp(140·s + 2·p + 15·ℓ + 40 · f(t))           0..688
  * k = correct locks before the first error (0..4, the automatic 6th lock excluded; = G₀ of v1);
- * s = cards in their solution slot (0..4), p = correctly ordered pairs (0..14), ℓ = correct locks, t = seconds.
+ * s = cards in their solution slot (0..4), p = correctly ordered pairs (0..14), ℓ = correct locks (made with a
+ * shield left; blind locks never count, 4B-5c), t = seconds. A partial hand has errors up to MAX_ERRORS.
  * @param {{won: boolean, errors: number, k?: number, s?: number, p?: number, l?: number, t: number}} h
  */
 export function computeBaseScoreV2(h) {
@@ -234,7 +242,7 @@ export function computeBaseScoreV2(h) {
     assertInt("k", h.k, 0, 4);
     return halfUp(BAND_B[h.errors - 1] + W_K * h.k + W_F * F);
   }
-  assertInt("errors", h.errors, 1, 3);
+  assertInt("errors", h.errors, 1, MAX_ERRORS_ANY);
   assertPartialParts(h);
   const w = PARTIAL_WEIGHTS;
   return halfUp(w.slot * h.s + w.pair * h.p + w.lock * h.l + w.speed * F);
@@ -284,8 +292,9 @@ export function applyScoringV2({ baseScore, errors, taxedTools = 0 }, mode, mPct
 export function computeFinalScoreV2(h, mode, mPct) {
   assertMode(mode);
   if (h.won) assertInt("errors", h.errors, 0, SHIELDS_MAX[mode]);
-  else if (h.errors !== SHIELDS_MAX[mode] + 1) {
-    throw new RangeError(`a partial ${mode} hand ends at error ${SHIELDS_MAX[mode] + 1} (got ${h.errors})`);
+  else if (!Number.isInteger(h.errors) || h.errors <= SHIELDS_MAX[mode] || h.errors > MAX_ERRORS[mode]) {
+    // a blind-mode partial (4B-5c) has SHIELDS_MAX + 2 … MAX_ERRORS errors; SHIELDS_MAX + 1 = a pre-4B-5c hand
+    throw new RangeError(`a partial ${mode} hand has ${SHIELDS_MAX[mode] + 1}..${MAX_ERRORS[mode]} errors (got ${h.errors})`);
   }
   return applyScoringV2({ baseScore: computeBaseScoreV2(h), errors: h.errors, taxedTools: h.taxedTools ?? 0 },
     mode, mPct);
@@ -317,8 +326,9 @@ export function computeBaseScoreV1Parts({ won, errors, k = 0, s, p, t }) {
  * shadowScoreV1: the final score the same hand would have scored under the v1 rules, with the day's v1
  * multiplier mV1 and its accuracy brake, without any tool tax (C = 0).
  *   errors 0 (won): v1 perfect; errors 1 (won): v1 shield broken (700 + 15·k + 119·f);
- *   errors ≥ 2 (won with b = 2, or a partial finish at the 2nd / 3rd error): v1 ended the hand at the 2nd
- *   error, so the v1 partial formula runs on snapshotAtError2 { s, p, t } with G₀ = k (kBeforeFirstError) for its
+ *   errors ≥ 2 (won with b = 2, or a partial finish): v1 ended the hand at the 2nd error, so the v1 partial
+ *   formula runs on snapshotAtError2 { s, p, t } (4B-5c: on Hard, a blind partial's board at the end) with G₀ = k
+ *   (kBeforeFirstError) for its
  *   15-point term, exactly as the v1 calculateScore (the snapshot's ℓ is kept for the record only).
  * finalScore = round(base × round2(1 + (mV1 − 1) · accuracy)) on whole hundredths (computeFinalScore).
  * @param {{won: boolean, errors: number, k: number, t: number,
@@ -327,7 +337,7 @@ export function computeBaseScoreV1Parts({ won, errors, k = 0, s, p, t }) {
  * @returns {{base: number, finalScore: number}}
  */
 export function computeShadowScoreV1(h, mV1) {
-  assertInt("errors", h.errors, 0, 3);
+  assertInt("errors", h.errors, 0, MAX_ERRORS_ANY);
   let base;
   if (h.errors >= 2) {
     const snap = h.snapshotAtError2;

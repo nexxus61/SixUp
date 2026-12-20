@@ -154,6 +154,26 @@ function finishScore(view) {
 }
 
 /**
+ * The finish note on the 2nd-shield rule (Phase 4B-5c), or null when none is due:
+ *   won with the 2nd-shield rule                 → "2nd shield saved the run; multiplier bonus disabled."
+ *   partial with the 2nd-shield rule, base > 400 → "Multiplier bonus disabled after 2 broken shields."
+ *   partial with base ≤ 400                      → no note (below 400 there is no multiplier bonus anyway).
+ */
+export function secondShieldNoteKey(view) {
+  if (view?.scoringVersion !== 2 || !view.secondShieldRuleApplied) return null;
+  if (view.won) return "finish.secondShield";
+  const threshold = Number.isInteger(view.bonusThreshold) ? view.bonusThreshold : 400;
+  return view.score.total > threshold ? "finish.secondShieldLost" : null;
+}
+
+/** "Blind locks: 3 of 4 right" for a hand that ended in blind mode (Phase 4B-5c), else null. */
+export function blindResultText(view) {
+  const blind = (view?.slots ?? []).filter((slot) => slot.lockState === "blind-locked");
+  if (!blind.length) return null;
+  return t("finish.blindResult", { right: blind.filter((slot) => slot.correct).length, total: blind.length });
+}
+
+/**
  * "More modes today" (Phase 4B-3e): one compact button per other level — "Play Medium (Up to ×1.65)" for a
  * level not played yet, "Easy ✓ 1102 pts" (opens that result) for one already finished — and the day's best
  * once two or more levels are finished.
@@ -161,7 +181,8 @@ function finishScore(view) {
  *          onView?: (level: string) => void, best?: {finalScore: number, difficulty: string|null}|null,
  *          finishedCount?: number}} modes
  */
-export function renderOtherModes({ current, preview, games, onPlay, onView = null, best = null, finishedCount = 0 }) {
+export function renderOtherModes({ current, preview, games, onPlay, onView = null, best = null, finishedCount = 0,
+                                   practice = false }) {
   const buttons = DIFFICULTY_LEVELS.filter((level) => level !== current).map((level) => {
     if (isOpen(games, level)) {
       return h("button", { class: "btn btn--compact mode-btn", type: "button", id: `play-${level}-btn`,
@@ -179,8 +200,9 @@ export function renderOtherModes({ current, preview, games, onPlay, onView = nul
     ? h("p", { class: "modes__best", id: "day-best", text: t("modes.best", { score: best.finalScore })
         + (DIFFICULTY_LABELS[best.difficulty] ? ` · ${i18n.levelUpper(best.difficulty)}` : "") })
     : null;
-  return h("section", { class: "modes", id: "other-modes", "aria-label": t("modes.region") },
-    h("p", { class: "modes__title", text: t("modes.title") }),
+  // 4B-5c: a Practice (or Sandbox) day is not "today": its own heading
+  return h("section", { class: "modes", id: "other-modes", "aria-label": t(practice ? "modes.regionPractice" : "modes.region") },
+    h("p", { class: "modes__title", text: t(practice ? "modes.titlePractice" : "modes.title") }),
     h("div", { class: "modes__buttons" }, buttons),
     bestLine);
 }
@@ -195,6 +217,8 @@ export function renderFinish({ view, onShare, onCopy, variant = screenVariant(vi
   const note = variant === "sandbox" || variant === "practice" ? t(`finish.note.${variant}`) : null;
   const v2 = view.scoringVersion === 2;
   const clean = v2 ? view.errors === 0 : view.shieldIntact;
+  const noteKey = secondShieldNoteKey(view);
+  const blindText = v2 ? blindResultText(view) : null;
   const shield = v2
     ? h("span", { class: `pill ${clean ? "pill--shield" : "pill--broken"}`, id: "finish-shield", text: shieldResultText(view) })
     : clean
@@ -213,15 +237,16 @@ export function renderFinish({ view, onShare, onCopy, variant = screenVariant(vi
           h("span", { class: "pill__stars", "aria-hidden": "true", text: starsText(view.difficultyStars) }),
           ` · ${upToText(view.multiplier)}`),
         h("p", { class: "finish__math", id: "finish-math", text: multiplierEquationText(view) }),
-        v2 && view.secondShieldRuleApplied
-          ? h("p", { class: "finish__rule-note", id: "second-shield-note", text: t("finish.secondShield") }) : null)
+        noteKey ? h("p", { class: "finish__rule-note", id: "second-shield-note", text: t(noteKey) }) : null)
       : null,
     h("div", { class: "finish__meta" },
       shield,
       h("span", { class: "pill", text: `⏱ ${formatDuration(view.elapsedMs)}` }),
-      h("span", { class: "pill", text: t("finish.correct", { count: view.correctCount }) })),
+      h("span", { class: "pill", text: t("finish.correct", { count: view.correctCount }) }),
+      blindText ? h("span", { class: "pill pill--blind", id: "finish-blind", text: blindText }) : null),
     h("p", { class: "finish__breakdown", text: scoreBreakdownText(view) }),
-    modes ? renderOtherModes({ current: view.difficulty, ...modes }) : null,
+    modes ? renderOtherModes({ current: view.difficulty, practice: variant === "practice" || variant === "sandbox", ...modes })
+      : null,
     h("ol", { class: "reveal", "aria-label": t("finish.correctOrder") },
       view.actualOrder.map((card) => {
         const label = cardLabel(view.categoryId, card);

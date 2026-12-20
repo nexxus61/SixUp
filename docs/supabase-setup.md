@@ -15,6 +15,9 @@ database password somewhere safe (the game never needs it).
 1. Dashboard → your project → **SQL Editor** → **New query**.
 2. Paste the whole file [`supabase/migrations/001_phase_4c.sql`](../supabase/migrations/001_phase_4c.sql) and press
    **Run**. It ends with "Success. No rows returned". Running it again later is safe (it keeps the data).
+   Then do the same with [`supabase/migrations/002_phase_4b5c_blind_lock.sql`](../supabase/migrations/002_phase_4b5c_blind_lock.sql)
+   (Phase 4B-5c, blind mode: a hand can now end with up to 8 errors on Easy / Medium and 7 on Hard; without it the
+   server rejects those partial hands). Whenever 001 is run again, run 002 after it.
 3. Check:
    - **Table Editor** shows `profiles`, `daily_runs` and `telemetry_v2`, each marked **RLS enabled**;
    - **Database → Functions** shows `get_leaderboard_daily`, `get_leaderboard_weekly` and `get_leaderboard_monthly`
