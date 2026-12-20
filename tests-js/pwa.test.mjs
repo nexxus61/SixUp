@@ -42,7 +42,7 @@ test("icons: master logo moved to icons/, every generated icon has the right siz
     assert.equal(pngHasAlpha(file), false, `${name}: opaque (iOS / maskable)`);
   }
   assert.deepEqual(readdirSync(join(ROOT, "icons")).sort(), ["apple-touch-icon.png", "favicon-32.png", "icon-192.png",
-    "icon-512-maskable.png", "icon-512.png", "logo-source.png"]);
+    "icon-512-maskable.png", "icon-512.png", "logo-source.png", "og-card-tr.png", "og-card.png"]);
 });
 
 test("manifest: relative start_url / scope, standalone, palette colours, any + maskable icons", () => {
@@ -78,8 +78,22 @@ test("index.html: PWA / iOS tags, relative paths only and the Privacy Policy / T
     '<meta name="apple-mobile-web-app-title" content="SixUp">',
   ]) assert.ok(html.includes(tag), tag);
   const footer = /<footer class="site-footer"[^>]*>([\s\S]*?)<\/footer>/.exec(html)[1];
-  assert.match(footer, /<a class="site-footer__link" href="\.\/privacy\.html" data-i18n="footer\.privacy">Privacy Policy<\/a>\s*<a class="site-footer__link" href="\.\/terms\.html" data-i18n="footer\.terms">Terms of Service<\/a>/);
-  for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+  assert.match(footer, /<a class="site-footer__link" href="\.\/privacy\.html" data-i18n="footer\.privacy" data-i18n-href="\.\/privacy\.html">Privacy Policy<\/a>\s*<a class="site-footer__link" href="\.\/terms\.html" data-i18n="footer\.terms" data-i18n-href="\.\/terms\.html">Terms of Service<\/a>/);
+  // main.js points the footer links at the game's language (./privacy.html?lang=tr in Türkçe)
+  assert.match(read("src/main.js"), /querySelectorAll\("\[data-i18n-href\]"\)\) el\.setAttribute\("href", legalPageHref\(el\.dataset\.i18nHref, i18n\.getLanguage\(\)\)\)/);
+  // the only absolute hrefs are the canonical URL and its EN / TR alternates; every asset stays relative
+  const absolute = [
+    '<link rel="canonical" href="https://nexxus61.github.io/SixUp/">',
+    '<link rel="alternate" hreflang="en" href="https://nexxus61.github.io/SixUp/">',
+    '<link rel="alternate" hreflang="tr" href="https://nexxus61.github.io/SixUp/tr/">',
+    '<link rel="alternate" hreflang="x-default" href="https://nexxus61.github.io/SixUp/">',
+  ];
+  let relativeOnly = html;
+  for (const tag of absolute) {
+    assert.ok(relativeOnly.includes(tag), tag);
+    relativeOnly = relativeOnly.replace(tag, "");
+  }
+  for (const [, url] of relativeOnly.matchAll(/(?:href|src)="([^"]+)"/g)) {
     assert.ok(url.startsWith("./"), `relative path expected: ${url}`);
     assert.ok(existsSync(join(ROOT, url.split("?")[0])), `missing file: ${url}`);
   }
@@ -93,11 +107,11 @@ test("index.html: PWA / iOS tags, relative paths only and the Privacy Policy / T
 
 test("settings: the drawer links to ./privacy.html and ./terms.html in both languages", () => {
   const drawer = read("src/ui/settingsDrawer.js");
-  assert.match(drawer, /h\("a", \{ class: "row-btn", id: "settings-privacy", href: "\.\/privacy\.html" \}/);
+  assert.match(drawer, /h\("a", \{ class: "row-btn", id: "settings-privacy", href: legalPageHref\("\.\/privacy\.html", i18n\.getLanguage\(\)\) \}/);
   assert.match(drawer, /t\("settings\.privacy"\)/);
   assert.equal(en["settings.privacy"], "Privacy Policy");
   assert.equal(tr["settings.privacy"], "Gizlilik Politikası");
-  assert.match(drawer, /h\("a", \{ class: "row-btn", id: "settings-terms", href: "\.\/terms\.html" \}/);
+  assert.match(drawer, /h\("a", \{ class: "row-btn", id: "settings-terms", href: legalPageHref\("\.\/terms\.html", i18n\.getLanguage\(\)\) \}/);
   assert.match(drawer, /t\("settings\.terms"\)/);
   assert.ok(drawer.indexOf('id: "settings-privacy"') < drawer.indexOf('id: "settings-terms"'), "Terms right after Privacy");
   assert.equal(en["settings.terms"], "Terms of Service");
@@ -128,7 +142,8 @@ test("privacy.html: standalone, themed, relative assets and the content Google O
     "Cross-device score sync", "Leaderboards", "Game difficulty calibration",
     "no advertising, no advertising trackers", "never sold, rented or shared",
     "Google API Services User Data Policy", "Limited Use",
-    "Sign out", "Clear local data", "Full account and cloud data deletion", "Türkçe özet",
+    "Sign out", "Clear local data", "Full account and cloud data deletion", "within 30 days", "under 13",
+    "GDPR", "KVKK",
   ]) assert.ok(text.includes(phrase), `privacy policy mentions: ${phrase}`);
   assert.ok(html.includes('href="mailto:sametkadioglu1504@gmail.com'));
   assert.ok(html.includes('href="./terms.html"'), "links the Terms of Service");
@@ -161,7 +176,7 @@ test("terms.html: same shell as privacy.html, relative assets, cross-linked, and
     "no guarantee of data persistence", "Guest sessions", "Google Sign-In", "responsible for the activity",
     "reset or hidden", "bots, automated scripts", "validated server-side",
     "removed from the Daily, Weekly and Monthly leaderboards", "belong to the developer", "Wikidata", "Wikipedia",
-    "may be updated over time", "Türkçe özet",
+    "may be updated over time", "parent or guardian", "CC0", "not liable",
   ]) assert.ok(text.includes(phrase), `terms mention: ${phrase}`);
   assert.ok(html.includes('href="mailto:sametkadioglu1504@gmail.com"'));
   assert.doesNotMatch(html, /(?:href|src)="\/(?!\/)/, "no root-absolute path");

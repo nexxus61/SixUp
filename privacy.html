@@ -8,6 +8,19 @@
   <meta name="theme-color" content="#0D1117">
   <meta name="color-scheme" content="dark light">
   <link rel="canonical" href="https://nexxus61.github.io/SixUp/privacy.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SixUp">
+  <meta property="og:url" content="https://nexxus61.github.io/SixUp/privacy.html">
+  <meta property="og:title" content="Privacy Policy — SixUp">
+  <meta property="og:description" content="How SixUp, the free daily 6-card ranking trivia game, collects, uses and deletes data, including optional Google sign-in.">
+  <meta property="og:image" content="https://nexxus61.github.io/SixUp/icons/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SixUp logo with the title SixUp, the tagline Daily 6-Card Ranking Trivia, a Play Free button and six ranked cards">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy Policy — SixUp">
+  <meta name="twitter:description" content="How SixUp, the free daily 6-card ranking trivia game, collects, uses and deletes data, including optional Google sign-in.">
+  <meta name="twitter:image" content="https://nexxus61.github.io/SixUp/icons/og-card.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
@@ -25,6 +38,22 @@
       if (meta) meta.setAttribute("content", dark ? "#0D1117" : "#F8FAFC");
     })();
   </script>
+  <script>
+    // Language of this page, before the first paint: ?lang=en|tr, else the language saved in SixUp's Settings
+    // ("sixup_lang"), else English. No browser-language guess here: crawlers and first-time visitors always get
+    // the English text, which is the static HTML (both texts show, English first, when JavaScript is off).
+    (function () {
+      var lang = null;
+      try { lang = new URLSearchParams(window.location.search).get("lang"); } catch (e) { lang = null; }
+      if (lang !== "en" && lang !== "tr") {
+        lang = null;
+        try { lang = window.localStorage.getItem("sixup_lang"); } catch (e) { /* storage blocked */ }
+      }
+      if (lang !== "tr") lang = "en";
+      document.documentElement.setAttribute("lang", lang);
+      document.documentElement.setAttribute("data-doc-lang", lang);
+    })();
+  </script>
   <link rel="stylesheet" href="./src/styles/tokens.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -38,8 +67,18 @@
     .top { display: flex; align-items: center; gap: 10px; min-height: 52px; }
     .top img { width: 32px; height: 32px; border-radius: 9px; }
     .top__name { font-weight: 800; font-size: 17px; letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
+    .lang-switch {
+      margin-left: auto; display: inline-flex; flex: none; padding: 3px; gap: 2px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+    }
+    .lang-switch__opt {
+      min-width: 40px; padding: 4px 10px; border-radius: 999px; text-align: center; text-decoration: none;
+      color: var(--muted); font-size: 13px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.5;
+    }
+    .lang-switch__opt:hover { color: var(--text); background: var(--elevated); }
+    .lang-switch__opt[aria-current="true"] { color: var(--on-accent); background: var(--accent); }
     .top__back {
-      margin-left: auto; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      flex: none; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
       background: var(--surface); color: var(--text); font-size: 14px; font-weight: 700; text-decoration: none;
     }
     .top__back:hover { background: var(--elevated); }
@@ -56,10 +95,21 @@
     ul { margin: 8px 0; padding-left: 22px; }
     li { margin: 5px 0; }
     a { color: var(--accent); font-weight: 600; }
+    main a, .foot a { overflow-wrap: anywhere; }   /* long addresses wrap on 320 px phones */
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
     code { font-size: 0.9em; padding: 1px 5px; border-radius: 6px; background: var(--elevated); overflow-wrap: anywhere; }
-    .lang-jump { font-size: 14px; }
     .foot { margin-top: 26px; color: var(--muted); font-size: 13px; text-align: center; }
+    /* EN | TR: the script in <head> sets data-doc-lang before the first paint and only the chosen text shows;
+       without JavaScript there is no data-doc-lang, so English shows first and the Turkish text follows it. */
+    html[data-doc-lang="en"] [data-lang-block="tr"],
+    html[data-doc-lang="tr"] [data-lang-block="en"] { display: none; }
+    html:not([data-doc-lang]) .doc + .doc { margin-top: 36px; padding-top: 4px; border-top: 1px dashed var(--border); }
+    @media (max-width: 400px) {
+      .page { padding-left: 14px; padding-right: 14px; }
+      .top { gap: 8px; }
+      .top__name { display: none; }
+      .top__back { padding: 7px 12px; font-size: 13px; }
+    }
   </style>
 </head>
 <body>
@@ -67,14 +117,18 @@
     <header class="top">
       <img src="./icons/icon-192.png" alt="" width="32" height="32">
       <a class="top__name" href="./">SixUp</a>
-      <a class="top__back" href="./">← Back to the game</a>
+      <nav class="lang-switch" aria-label="Language / Dil">
+        <a class="lang-switch__opt" href="#en" hreflang="en" lang="en" title="English" data-lang-opt="en" aria-current="true">EN</a>
+        <a class="lang-switch__opt" href="#tr" hreflang="tr" lang="tr" title="Türkçe" data-lang-opt="tr">TR</a>
+      </nav>
+      <a class="top__back" href="./"><span aria-hidden="true">←</span> <span data-tr="Oyuna dön">Back to the game</span></a>
     </header>
 
     <main>
+      <div class="doc" id="en" lang="en" data-lang-block="en" data-title="Privacy Policy — SixUp">
       <h1>Privacy Policy</h1>
       <p class="meta">Effective date: 20 December 2026 · Applies to SixUp at
-        <a href="https://nexxus61.github.io/SixUp/">https://nexxus61.github.io/SixUp/</a>
-        · <a class="lang-jump" href="#tr" hreflang="tr">Türkçe özet ↓</a></p>
+        <a href="https://nexxus61.github.io/SixUp/">https://nexxus61.github.io/SixUp/</a></p>
 
       <section class="card card--summary" aria-labelledby="summary">
         <h2 id="summary">Summary</h2>
@@ -183,25 +237,177 @@
       <section class="card" aria-labelledby="changes">
         <h2 id="changes">8. Changes to this policy</h2>
         <p>If this policy changes, the new version will be published on this page with a new effective date.
-          The rules for using SixUp are in the <a href="./terms.html">Terms of Service</a>.</p>
+          The rules for using SixUp are in the <a href="./terms.html" data-lang-link="./terms.html">Terms of Service</a>.</p>
+      </section>
+      </div>
+
+      <div class="doc" id="tr" lang="tr" data-lang-block="tr" data-title="Gizlilik Politikası — SixUp">
+      <h1>Gizlilik Politikası</h1>
+      <p class="meta">Yürürlük tarihi: 20 Aralık 2026 ·
+        <a href="https://nexxus61.github.io/SixUp/">https://nexxus61.github.io/SixUp/</a> adresindeki SixUp için geçerlidir</p>
+
+      <section class="card card--summary" aria-labelledby="tr-summary">
+        <h2 id="tr-summary">Özet</h2>
+        <ul>
+          <li>SixUp'ı hesap açmadan oynayabilirsiniz. Oyun geçmişiniz ve ayarlarınız tarayıcınızda kalır.</li>
+          <li>Çevrimiçi liderlik tablosu kullanılabiliyorsa SixUp, günlük skorlarınızı kaydetmek için <strong>anonim bir misafir oturumu</strong> oluşturur.</li>
+          <li><strong>Google ile giriş isteğe bağlıdır.</strong> Bunu seçerseniz SixUp yalnızca Google hesabınızın e-posta adresini ve temel profil bilgilerinizi alır (<code>openid</code>, <code>email</code>, <code>profile</code> kapsamları).</li>
+          <li>Veriler yalnızca oyunu çalıştırmak için kullanılır: cihazlar arası skor senkronizasyonu, Günlük / Haftalık / Aylık liderlik tabloları ve zorluk kalibrasyonu.</li>
+          <li>Reklam yok, reklam izleyicisi yok, analiz çerezi yok. Kişisel verilerinizi asla satmayız, kiralamayız veya üçüncü tarafların kendi amaçları için onlarla paylaşmayız.</li>
+          <li>Verilerinizi dilediğiniz zaman sildirebilirsiniz: <a href="mailto:sametkadioglu1504@gmail.com">sametkadioglu1504@gmail.com</a> adresine e-posta gönderin.</li>
+        </ul>
       </section>
 
-      <section class="card" id="tr" lang="tr" aria-labelledby="tr-title">
-        <h2 id="tr-title">Türkçe özet</h2>
-        <ul>
-          <li>SixUp'ı hesap açmadan oynayabilirsiniz; oyun geçmişiniz ve ayarlarınız tarayıcınızın <code>localStorage</code> alanında kalır.</li>
-          <li>Çevrimiçi liderlik tablosu açıksa SixUp, günlük skorlarınızı kaydetmek için <strong>anonim bir misafir oturumu</strong> açar. Supabase'de şunlar saklanır: anonim oturum kimliği, isteğe bağlı takma ad, bitirilen günlük skorlar ve zorluk ayarı için oyun dengesi verileri (<code>telemetry_v2</code>).</li>
-          <li><strong>Google ile giriş isteğe bağlıdır.</strong> Seçerseniz yalnızca Google hesabınızın e-posta adresi ve temel profil bilgileri (<code>openid</code>, <code>email</code>, <code>profile</code>) alınır. E-postanız liderlik tablosunda asla gösterilmez.</li>
-          <li>Veriler yalnızca cihazlar arası skor senkronizasyonu, Günlük / Haftalık / Aylık liderlik tabloları ve oyun zorluğu ayarı için kullanılır. Reklam veya reklam izleyicisi yoktur; kişisel verileriniz satılmaz ve üçüncü taraflarla paylaşılmaz.</li>
-          <li>Altyapı: Supabase (veritabanı ve kimlik doğrulama) ve Google OAuth (isteğe bağlı giriş).</li>
-          <li>Ayarlar → Hesap ve Liderlik bölümünden çıkış yapabilir, tarayıcı ayarlarından site verilerini silebilirsiniz. Hesabınızın ve tüm bulut verilerinizin silinmesi için
-            <a href="mailto:sametkadioglu1504@gmail.com?subject=SixUp%20veri%20silme%20talebi">sametkadioglu1504@gmail.com</a> adresine e-posta gönderin.</li>
-        </ul>
-        <p class="meta">Bağlayıcı metin yukarıdaki İngilizce metindir.</p>
+      <section class="card" aria-labelledby="tr-who">
+        <h2 id="tr-who">1. Biz kimiz</h2>
+        <p>SixUp, bağımsız bir geliştirici tarafından geliştirilen ve GitHub Pages üzerinde barındırılan ücretsiz bir günlük sıralama bulmacası oyunudur.
+          Bu politika veya verileriniz hakkındaki her türlü soru için
+          <a href="mailto:sametkadioglu1504@gmail.com">sametkadioglu1504@gmail.com</a> adresinden bize ulaşabilirsiniz.</p>
       </section>
+
+      <section class="card" aria-labelledby="tr-collect">
+        <h2 id="tr-collect">2. SixUp hangi verileri toplar</h2>
+
+        <h3>a) Yalnızca cihazınızda saklanan veriler (<code>localStorage</code>)</h3>
+        <p>SixUp, hesap olmadan çalışabilmek için aşağıdakileri tarayıcınızın yerel depolama alanına kaydeder. Bu veriler, aşağıda açıklanan çevrimiçi özellikleri kullanmadığınız sürece bize gönderilmez:</p>
+        <ul>
+          <li>oyun ilerlemeniz ve geçmişiniz (kart sırası, kilitler, kullanılan araçlar, süreler, skorlar, seri ve istatistikler);</li>
+          <li>ayarlarınız: tema, dil ve tercih ettiğiniz zorluk seviyesi;</li>
+          <li>ilerlemenizi kendiniz başka bir cihaza taşımanızı sağlayan, rastgele oluşturulmuş bir Eşitleme Anahtarı (Sync Key);</li>
+          <li>çevrimiçi özellikler kullanıldığında: oturum açma belirteçleriniz (token) ve yüklenmeyi bekleyen sonuçların kuyruğu.</li>
+        </ul>
+
+        <h3>b) Bulut veritabanımızda saklanan veriler (Supabase)</h3>
+        <p>Çevrimiçi liderlik tablosu etkin olduğunda SixUp, sizi <strong>anonim bir misafir</strong> olarak oturum açtırır. Bunun için ad, e-posta veya kimliğinizi belirleyen başka bir bilgi gerekmez. Rastgele bir hesap kimliğine bağlı olarak şunlar saklanır:</p>
+        <ul>
+          <li><strong>Anonim misafir oturum kimliği</strong> — Supabase Auth tarafından oluşturulan rastgele bir tanımlayıcı;</li>
+          <li>Liderlik tablosu için seçtiğiniz <strong>isteğe bağlı takma ad</strong> (2–20 karakter); takma ad yoksa liderlik tablosunda “Player” ve ardından rastgele bir kod gösterilir;</li>
+          <li>Bitirilen Günlük bulmacaların <strong>günlük skorları</strong>: tarih ve seviye, temel puan, hatalar, çarpan, kullanılan araçlar ve son puan;</li>
+          <li><strong>Oyun dengesi telemetrisi</strong> (<code>telemetry_v2</code>): elin kazanılıp kazanılmadığı, hata ve kırılan kalkan sayısı, kullanılan araçlar ve puanlar gibi el başına oyun istatistikleri; yalnızca oyun zorluğunu ayarlamak için kullanılır;</li>
+          <li>dil ve tema tercihiniz; böylece cihazlar arasında sizinle birlikte gelir.</li>
+        </ul>
+        <p>Pratik oyunları, Sandbox oyunları ve bitirilmemiş oyunlar hiçbir zaman yüklenmez.</p>
+
+        <h3>c) Google hesabı verileri (yalnızca Google ile giriş yaparsanız)</h3>
+        <p>Google ile giriş tamamen isteğe bağlıdır ve yalnızca “Google ile Giriş Yap” düğmesine bastığınızda gerçekleşir. Giriş yaparsanız Google, <code>openid</code>, <code>email</code> ve <code>profile</code> kapsamlarına giren verileri (Supabase Auth aracılığıyla) SixUp ile paylaşır:</p>
+        <ul>
+          <li>Google hesabınızın <strong>e-posta adresi</strong>;</li>
+          <li><strong>temel profil bilgileriniz</strong>: Google hesap kimliğiniz, adınız ve profil fotoğrafınızın URL'si.</li>
+        </ul>
+        <p>SixUp; Gmail, kişiler, Drive, takvim veya diğer Google verilerinize erişim istemez. E-posta adresiniz ve Google adınız liderlik tablosunda asla gösterilmez — yalnızca seçtiğiniz takma ad gösterilir.</p>
+
+        <h3>d) Teknik veriler</h3>
+        <p>Her web sitesinde olduğu gibi barındırma ve veritabanı sağlayıcılarımız (GitHub Pages ve Supabase), hizmeti sunmak ve kötüye kullanıma karşı korumak için IP adresiniz ve tarayıcı türünüz gibi teknik verileri sunucu kayıtlarında işleyebilir. SixUp bu verileri sizi tanımlamak veya profilinizi çıkarmak için kullanmaz.</p>
+      </section>
+
+      <section class="card" aria-labelledby="tr-use">
+        <h2 id="tr-use">3. Veriler nasıl kullanılır</h2>
+        <ul>
+          <li><strong>Cihazlar arası skor senkronizasyonu:</strong> cihaz veya tarayıcı değiştirdiğinizde (özellikle Google ile girişten sonra) sonuçlarınızı korumak için;</li>
+          <li><strong>Liderlik tabloları:</strong> Günlük, Haftalık (7 günün en iyi 5'i) ve Aylık (30 günün en iyi 20'si) skorları sıralamak için;</li>
+          <li><strong>Oyun zorluğu kalibrasyonu:</strong> Kolay, Orta ve Zor seviyelerin ve çarpanlarının adil olduğunu toplu oyun istatistikleriyle kontrol etmek için.</li>
+        </ul>
+        <p>SixUp <strong>reklam, reklam izleyicisi veya üçüncü taraf analiz aracı kullanmaz</strong>. Kişisel verileriniz, pazarlama ya da üçüncü tarafların kendi amaçları için <strong>asla satılmaz, kiralanmaz veya paylaşılmaz</strong>.</p>
+        <p>SixUp'ın Google API'lerinden aldığı bilgileri kullanması, Sınırlı Kullanım (Limited Use) koşulları dahil olmak üzere
+          <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Hizmetleri Kullanıcı Verileri Politikası</a>'na (Google API Services User Data Policy) uygundur.</p>
+      </section>
+
+      <section class="card" aria-labelledby="tr-third">
+        <h2 id="tr-third">4. Üçüncü taraf altyapı</h2>
+        <p>SixUp, verileri yalnızca bizim adımıza ve oyunu çalıştırmak için işleyen şu hizmet sağlayıcılarını kullanır:</p>
+        <ul>
+          <li><strong>Supabase</strong> — veritabanı ve kimlik doğrulama (misafir oturumları, Google ile giriş, skorlar, liderlik tabloları). Bkz.
+            <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase Gizlilik Politikası</a>.</li>
+          <li><strong>Google OAuth</strong> — isteğe bağlı “Google ile Giriş Yap”. Bkz.
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Gizlilik Politikası</a>.</li>
+          <li><strong>GitHub Pages</strong> — web sitesi dosyalarının barındırılması. Bkz.
+            <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Gizlilik Bildirimi</a>.</li>
+        </ul>
+        <p>Wikidata (kart kaynakları) ve GitHub (hata bildirimleri) bağlantıları yalnızca siz dokunduğunuzda açılır; bir GitHub issue'suna yazdıklarınız herkese açıktır ve GitHub'ın koşullarına tabidir.</p>
+      </section>
+
+      <section class="card" aria-labelledby="tr-retention">
+        <h2 id="tr-retention">5. Depolama, güvenlik ve saklama süresi</h2>
+        <p>Bulut veritabanındaki veriler satır düzeyinde güvenlikle (row-level security) korunur: her hesap yalnızca kendi satırlarını okuyup yazabilir ve liderlik tabloları yalnızca sıra, takma ad ve puanı gösterir. Bağlantılar şifrelidir (HTTPS). Bulut verileri hesabınız var olduğu sürece saklanır ve silinmesini istediğinizde silinir (aşağıya bakın). Yerel veriler, siz temizleyene kadar cihazınızda kalır.</p>
+      </section>
+
+      <section class="card" aria-labelledby="tr-rights">
+        <h2 id="tr-rights">6. Seçenekleriniz, haklarınız ve verilerin silinmesi</h2>
+        <ul>
+          <li><strong>Çıkış yapma:</strong> <em>Ayarlar → Hesap ve Liderlik</em> bölümünü açıp <em>Çıkış Yap</em>'a basın. Bu, o cihazdaki oturumu sonlandırır.</li>
+          <li><strong>Yerel verileri temizleme:</strong> tarayıcı ayarlarınızdan bu sitenin verilerini temizleyin (örneğin “Tarama verilerini temizle → Çerezler ve site verileri” ya da Ana Ekran'daki SixUp uygulamasını kaldırarak). Bu, o cihazdaki yerel geçmişinizi, ayarlarınızı ve Eşitleme Anahtarınızı siler.</li>
+          <li><strong>Google erişimini iptal etme:</strong> SixUp'ın erişimini dilediğiniz zaman Google Hesabınızdan,
+            <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">myaccount.google.com/connections</a> adresinden kaldırabilirsiniz.</li>
+          <li><strong>Hesabın ve tüm bulut verilerinin silinmesi:</strong> giriş yaptığınız Google adresinden ya da takma adınızı belirterek, “SixUp veri silme talebi” konulu bir e-postayı
+            <a href="mailto:sametkadioglu1504@gmail.com?subject=SixUp%20veri%20silme%20talebi">sametkadioglu1504@gmail.com</a>
+            adresine gönderin. Hesabınızı, profilinizi, skorlarınızı ve telemetri verilerinizi 30 gün içinde siler ve e-postayla onaylarız.</li>
+          <li>Aynı adresten verilerinizin bir kopyasını veya düzeltilmesini de isteyebilirsiniz. Yaşadığınız yere bağlı olarak (örneğin AB Genel Veri Koruma Tüzüğü (GDPR) veya Türkiye'deki Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında), veri koruma otoritenize şikâyette bulunma hakkı da dahil olmak üzere başka haklarınız da olabilir.</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="tr-children">
+        <h2 id="tr-children">7. Çocuklar</h2>
+        <p>SixUp genel kitleye yönelik bir bulmaca oyunudur ve 13 yaşından küçük çocuklara yönelik değildir. 13 yaşından küçük çocuklardan bilerek kişisel veri toplamayız; bir çocuğun Google ile giriş yaptığını düşünüyorsanız bizimle iletişime geçin, verileri sileriz.</p>
+      </section>
+
+      <section class="card" aria-labelledby="tr-changes">
+        <h2 id="tr-changes">8. Bu politikadaki değişiklikler</h2>
+        <p>Bu politika değişirse yeni sürüm, yeni bir yürürlük tarihiyle bu sayfada yayımlanır.
+          SixUp'ın kullanım kuralları <a href="./terms.html" data-lang-link="./terms.html">Kullanım Koşulları</a>'nda yer alır.</p>
+        <p class="meta">Bu metin, İngilizce metnin Türkçe çevirisidir; iki metin arasında bir fark olursa İngilizce metin esas alınır.</p>
+      </section>
+      </div>
     </main>
 
-    <p class="foot"><a href="./">SixUp</a> · <a href="./terms.html">Terms of Service</a> · <a href="mailto:sametkadioglu1504@gmail.com">sametkadioglu1504@gmail.com</a></p>
+    <p class="foot"><a href="./">SixUp</a> · <a href="./terms.html" data-lang-link="./terms.html" data-tr="Kullanım Koşulları">Terms of Service</a> · <a href="mailto:sametkadioglu1504@gmail.com">sametkadioglu1504@gmail.com</a></p>
   </div>
+  <script>
+    // EN | TR switch (the same script in privacy.html and terms.html). English stays the static text; the
+    // <head> script already picked the language. A click saves it as SixUp's own "sixup_lang", so the game and
+    // the other legal page open in it too.
+    (function () {
+      var KEY = "sixup_lang";
+      var root = document.documentElement;
+      var texts = document.querySelectorAll("[data-tr]");
+      var options = document.querySelectorAll("[data-lang-opt]");
+      var links = document.querySelectorAll("[data-lang-link]");
+      var i;
+      for (i = 0; i < texts.length; i += 1) texts[i].setAttribute("data-en", texts[i].textContent);
+
+      function apply(lang) {
+        root.setAttribute("lang", lang);
+        root.setAttribute("data-doc-lang", lang);
+        var block = document.querySelector('[data-lang-block="' + lang + '"]');
+        if (block && block.getAttribute("data-title")) document.title = block.getAttribute("data-title");
+        for (i = 0; i < texts.length; i += 1) texts[i].textContent = texts[i].getAttribute("data-" + lang);
+        for (i = 0; i < options.length; i += 1) {
+          if (options[i].getAttribute("data-lang-opt") === lang) options[i].setAttribute("aria-current", "true");
+          else options[i].removeAttribute("aria-current");
+        }
+        // the other legal page opens in the same language, even when it cannot be saved
+        for (i = 0; i < links.length; i += 1) links[i].setAttribute("href", links[i].getAttribute("data-lang-link") + "?lang=" + lang);
+      }
+
+      function choose(lang) {
+        var saved = false;
+        try { window.localStorage.setItem(KEY, lang); saved = true; } catch (e) { /* storage blocked */ }
+        try {
+          var url = new URL(window.location.href);
+          if (saved) url.searchParams.delete("lang");
+          else url.searchParams.set("lang", lang);
+          if (url.href !== window.location.href) window.history.replaceState(null, "", url.href);
+        } catch (e) { /* no URL API: the page still switches */ }
+        apply(lang);
+      }
+
+      for (i = 0; i < options.length; i += 1) {
+        options[i].addEventListener("click", function (event) {
+          event.preventDefault();
+          choose(this.getAttribute("data-lang-opt") === "tr" ? "tr" : "en");
+        });
+      }
+      apply(root.getAttribute("data-doc-lang") === "tr" ? "tr" : "en");
+    })();
+  </script>
 </body>
 </html>

@@ -15,7 +15,7 @@ import {
 import {
   ARCHIVE_WINDOW_DAYS, loadManifest, loadPuzzle, loadTurkishItems, resolveAllowedDay,
 } from "./data/loader.js";
-import { i18n, t, tn } from "./i18n/index.js";
+import { i18n, legalPageHref, t, takeLanguageParam, tn } from "./i18n/index.js";
 import { pageCloudConfig, takeAuthCallback } from "./cloud/config.js";
 import { CLASSIC_SLOT, cleanHistoryEntry, createLocalStore, summarizeFinishedState } from "./storage/localStore.js";
 import { openArchive } from "./ui/archiveDrawer.js";
@@ -61,7 +61,12 @@ const baseUrl = new URL("./", document.baseURI);
 
 // Language first: Türkçe starts loading its texts and card names now, next to the manifest and the day's file
 // (loadDay waits for both, so a Turkish page never shows English first). English loads nothing extra.
+// A "?lang=en|tr" link (the /tr/ share bridge, the legal pages) picks the language and is saved like a Settings
+// choice; only "lang" leaves the address (an OAuth ?code= / #access_token=… stays for takeAuthCallback below).
+const languageLink = takeLanguageParam(window.location.href);
+if (languageLink) window.history.replaceState(window.history.state, "", languageLink.cleanUrl);
 const language = i18n.init({
+  urlLanguage: languageLink?.lang ?? null,
   loadItems: () => loadTurkishItems({ baseUrl }),
   onWarn: (event, detail) => logger.warn(event, detail),
 });
@@ -1021,6 +1026,8 @@ function applyStaticTexts() {
   for (const el of document.querySelectorAll("[data-i18n-html]")) el.innerHTML = t(el.dataset.i18nHtml);  // trusted dictionary markup
   for (const el of document.querySelectorAll("[data-i18n-aria]")) el.setAttribute("aria-label", t(el.dataset.i18nAria));
   for (const el of document.querySelectorAll("[data-i18n-title]")) el.setAttribute("title", t(el.dataset.i18nTitle));
+  // the footer's Privacy Policy / Terms of Service open in the game's language
+  for (const el of document.querySelectorAll("[data-i18n-href]")) el.setAttribute("href", legalPageHref(el.dataset.i18nHref, i18n.getLanguage()));
 }
 
 /**
