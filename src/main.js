@@ -78,6 +78,11 @@ const authReturn = takeAuthCallback(window.location.href);
 if (authReturn) window.history.replaceState(window.history.state, "", authReturn.cleanUrl);
 logger.info("cloud", { enabled: cloudConfig.enabled, reason: cloudConfig.reason ?? null, authReturn: authReturn?.callback.kind ?? null });
 const sandbox = createSandboxController();
+// The only way into the Sandbox: 5 quick taps on the version line, then the admin code (never logged) — or, while a
+// signed-in account the server lists as admin is active (rpc is_admin, cached per user id), no code at all.
+const adminGate = createAdminGate({
+  sandbox, isCloudAdmin: () => cloud?.isAdmin() === true, log: (level, event) => logger.log(level, event),
+});
 // Game saves go through the sandbox guard: while Sandbox is on, nothing is loaded from or written to storage.
 const gameStore = guardStore(store, () => sandbox.isActive());
 
@@ -182,20 +187,34 @@ const cloudReady = cloudConfig.enabled
       config: cloudConfig, store, callback: authReturn?.callback ?? null, log: cloudLog,
       redirectUrl: () => baseUrl.href,
       preferences: () => ({ locale: i18n.getLanguage(), theme: theme.getPreference() }),
-      onChange: () => { if (drawers.settings.isOpen()) settingsView?.refreshAccount(cloud); },
+      onChange: () => onCloudChange(),
       onHistoryChange: () => { if (drawers.stats.isOpen()) showStats(); },
     }))
     .then(({ cloud: started, callbackResult }) => {
       cloud = started;
-      if (drawers.settings.isOpen()) settingsView?.refreshAccount(cloud);
+      onCloudChange();
       guard(afterAuthReturn)(callbackResult);
       return cloud;
     })
     .catch((error) => {
       logger.warn("cloud-start-failed", { message: error?.message });
+      guard(revokeAdminSandbox)();
       return null;
     })
   : Promise.resolve(null);
+// No cloud on this page: a Sandbox an admin account opened earlier in this tab does not survive (before the first load).
+if (!cloudConfig.enabled) adminGate.revokeAdmin();
+
+/** Account or sync state changed: refresh Settings; a Sandbox opened by an admin account closes with its access. */
+function onCloudChange() {
+  if (drawers.settings.isOpen()) settingsView?.refreshAccount(cloud);
+  if (cloud) guard(revokeAdminSandbox)();
+}
+
+/** The admin account is gone (sign-out, another account, the server said no): close the Sandbox it opened. */
+function revokeAdminSandbox() {
+  if (adminGate.revokeAdmin()) afterSandboxOff();
+}
 
 /** The outcome of a return from Google: a toast, or the move to the Google account that already has scores. */
 async function afterAuthReturn({ outcome }) {
@@ -892,14 +911,15 @@ async function signOutCloud() {
   await cloud?.signOut();
   showToast(t("account.signedOutToast"), { type: "success" });
 }
-// The only way into the Sandbox: 5 quick taps on the version line, then the admin code (never logged).
-const adminGate = createAdminGate({ sandbox, log: (level, event) => logger.log(level, event) });
 
 function showSettings() {
   logger.info("drawer-open", { name: "settings" });
   settingsView = openSettings({
     drawer: drawers.settings, theme, store, copyText, toast: showToast, log,
-    account: cloudConfig.enabled ? { cloud, onGoogle: startGoogle, onSignOut: signOutCloud } : null,
+    account: cloudConfig.enabled ? {
+      cloud, onGoogle: startGoogle, onSignOut: signOutCloud,
+      admin: { isSandboxActive: () => sandbox.isActive(), onOpen: guard(openAdminTools) },
+    } : null,
     onHowTo: () => howto.open(),
     onFeedback: guard(() => {
       logger.info("drawer-open", { name: "feedback" });
@@ -908,6 +928,7 @@ function showSettings() {
     onVersionTap: guard(() => {
       const action = adminGate.tap();
       if (action === "exited") afterSandboxOff();             // already on: 5 taps close it, no code needed
+      else if (action === "admin") afterSandboxOn();          // a cloud admin: open at once, no code
       return action;
     }),
     onAdminUnlock: async (code) => {
@@ -922,10 +943,20 @@ function showSettings() {
       cloud?.pushPreferences();
     },
   });
+  cloud?.refreshAdmin();                                       // a known answer is asked again only when due
+}
+
+/** Settings → Open Sandbox / Sandbox Tools of a cloud admin (the gate checks the account again). */
+function openAdminTools() {
+  if (sandbox.isActive()) {
+    drawers.settings.close();
+    return showSandboxTools();
+  }
+  if (adminGate.openAsAdmin().ok) afterSandboxOn();
 }
 
 // ---------------------------------------------------------------- Admin Sandbox
-/** UI follow-up after the admin gate switched the Sandbox on (never called without a verified code). */
+/** UI follow-up after the admin gate switched the Sandbox on (never without a verified code or admin account). */
 function afterSandboxOn() {
   logger.warn("sandbox-on", { day: app.dayNumber });
   closeAllDialogs();

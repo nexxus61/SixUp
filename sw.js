@@ -34,6 +34,7 @@ const SHELL = [
   "./icons/apple-touch-icon.png",
   "./data/manifest.json",
   "./data/i18n/tr.json",
+  "./src/cloud/admin.js",
   "./src/cloud/config.js",
   "./src/cloud/index.js",
   "./src/cloud/leaderboard.js",

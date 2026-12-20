@@ -899,6 +899,9 @@ a.row-btn { text-decoration: none; }
   border-radius: 50%; background: var(--accent-soft); color: var(--accent); }
 .account__icon svg { width: 17px; height: 17px; }
 .account__status { margin: 0; min-width: 0; font-size: 14px; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
+.account__badge { flex: 0 0 auto; margin-left: auto; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--accent);
+  color: var(--accent); background: var(--accent-soft); font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+  text-transform: uppercase; }
 .account__sync { margin-top: -2px; }
 .account__actions { display: flex; justify-content: flex-end; }
 .account__actions:not(:has(:not([hidden]))) { display: none; }
