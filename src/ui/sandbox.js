@@ -161,11 +161,11 @@ export function createAdminGate({ sandbox, expectedHash = ADMIN_PASSPHRASE_SHA25
 }
 
 const WRITES = new Set(["saveGame", "recordDailyResult", "clearGame", "pruneGames", "setDifficulty"]);
-const READS = new Set(["loadGame", "peekGame"]);          // "nothing saved" while the Sandbox is on
+const READS = new Set(["loadGame", "peekGame", "getDaySummary"]);   // "nothing saved" while the Sandbox is on
 
 /**
  * A view of the local store for game code: while isActive() is true, writes do nothing (and report
- * false) and loadGame / peekGame return null, so a sandbox session can never change or resume real saves
+ * false) and loadGame / peekGame / getDaySummary return null, so a sandbox session can never change or resume real saves
  * (the difficulty preference is not written either).
  * Everything else (reads such as getHistory, getTheme) passes straight through.
  */

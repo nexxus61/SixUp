@@ -1,7 +1,9 @@
 // SixUp engine — strategic lock state machine (pure, immutable: every action returns a new state).
 // Pure ES2022: no DOM, no storage, no network. Spec: docs/game-rules.md §3.
 
-import { applyMultiplier, isValidMultiplier } from "./difficulty.js";
+import {
+  BONUS_THRESHOLD, computeFinalScore, DRAW_VERSION, isValidBonusThreshold, isValidMultiplier, LEGACY_DRAW_VERSION,
+} from "./difficulty.js";
 import { calculateScore, computeOrderAccuracy, formatShareCard } from "./scoring.js";
 
 export const SLOT_COUNT = 6;
@@ -22,13 +24,26 @@ const validIndex = (i) => Number.isInteger(i) && i >= 0 && i < SLOT_COUNT;
  * One puzzle object from selectDailyPuzzleSpec() and drawDailyHand() (or a buildDailyDifficulties() level).
  * @param {object} spec selectDailyPuzzleSpec(manifest, dayNumber)
  * @param {object} hand drawDailyHand(categoryData, spec.direction, spec.seed), or levels[level].hand
- * @param {{difficulty: "easy"|"medium"|"hard", multiplier: number, difficultyStars: number}|null} [difficulty]
+ * @param {{difficulty: "easy"|"medium"|"hard", multiplier: number, difficultyStars: number,
+ *          bonusThreshold?: number|null, drawVersion?: 1|2}|null} [difficulty]
  *   the chosen level (docs/game-rules.md §7); null = a classic puzzle (no level, multiplier 1.00).
+ *   multiplier is the level's maximum multiplier of the day. bonusThreshold (default BONUS_THRESHOLD) is the
+ *   accuracy brake of the game; null only for a game saved before the brake (no brake). drawVersion (default
+ *   DRAW_VERSION) tells which draw dealt the hand (1 = the independent 4B-3 … 4B-3d hands).
  */
 export function createPuzzle(spec, hand, difficulty = null) {
   const level = difficulty?.difficulty ?? null;
   if (level !== null && !isValidMultiplier(difficulty.multiplier, level)) {
     throw new RangeError(`multiplier ${difficulty.multiplier} is not valid for ${level}`);
+  }
+  const bonusThreshold = level === null ? null
+    : difficulty.bonusThreshold === undefined ? BONUS_THRESHOLD : difficulty.bonusThreshold;
+  if (bonusThreshold !== null && !isValidBonusThreshold(bonusThreshold)) {
+    throw new RangeError(`bonus threshold ${bonusThreshold} is not valid`);
+  }
+  const drawVersion = level === null ? null : difficulty.drawVersion ?? DRAW_VERSION;
+  if (drawVersion !== null && drawVersion !== DRAW_VERSION && drawVersion !== LEGACY_DRAW_VERSION) {
+    throw new RangeError(`draw version ${drawVersion} is not valid`);
   }
   return {
     dayNumber: spec.dayNumber, dateUtc: spec.dateUtc, categoryId: spec.categoryId, title: spec.title,
@@ -38,18 +53,36 @@ export function createPuzzle(spec, hand, difficulty = null) {
     difficulty: level,
     multiplier: level === null ? 1 : difficulty.multiplier,
     difficultyStars: level === null ? null : difficulty.difficultyStars ?? null,
+    bonusThreshold,
+    drawVersion,
   };
 }
 
-/** The puzzle's multiplier (1 for a classic puzzle or anything invalid). */
+/** The puzzle's (maximum) multiplier (1 for a classic puzzle or anything invalid). */
 export function puzzleMultiplier(puzzle) {
   const level = puzzle?.difficulty ?? null;
   return level !== null && isValidMultiplier(puzzle.multiplier, level) ? puzzle.multiplier : 1;
 }
 
+/** The puzzle's accuracy-brake threshold: null for a classic puzzle or a game from before the brake. */
+export function puzzleBonusThreshold(puzzle) {
+  const level = puzzle?.difficulty ?? null;
+  if (level === null || !isValidMultiplier(puzzle.multiplier, level)) return null;
+  return isValidBonusThreshold(puzzle.bonusThreshold) ? puzzle.bonusThreshold : null;
+}
+
 /**
- * A finished game's result: the System 2 + 2·P base score and the final score with the multiplier.
- * Shared by the state machine and by saved-game restoring, so both always agree.
+ * The score of a finished game on a puzzle: base score → accuracy, max / effective multiplier, final score
+ * (docs/game-rules.md §7). A classic puzzle scores ×1.00 (final = base, accuracy null).
+ */
+export function puzzleFinalScore(puzzle, baseScore) {
+  return computeFinalScore(baseScore, puzzleMultiplier(puzzle), { bonusThreshold: puzzleBonusThreshold(puzzle) });
+}
+
+/**
+ * A finished game's result: the System 2 + 2·P base score and the final score with the accuracy-braked
+ * multiplier. Shared by the state machine and by saved-game restoring, so both always agree.
+ * multiplier (= maxMultiplier) is the level's maximum; effectiveMultiplier is the one the score was earned with.
  */
 export function buildFinishResult({ puzzle, finalOrderIds, shieldIntact, preShieldCorrectCount, elapsedMs }) {
   const { solutionIds } = puzzle;
@@ -58,11 +91,12 @@ export function buildFinishResult({ puzzle, finalOrderIds, shieldIntact, preShie
   const score = calculateScore({
     correctCount, shieldIntact, preShieldCorrectCount, orderAccuracyPairs: orderAccuracy.correctPairs, elapsedMs,
   });
-  const multiplier = puzzleMultiplier(puzzle);
+  const final = puzzleFinalScore(puzzle, score.total);
   return {
     finalOrderIds, correctCount, orderAccuracy, elapsedMs, score,
-    difficulty: puzzle.difficulty ?? null, multiplier, baseScore: score.total,
-    finalScore: applyMultiplier(score.total, multiplier),
+    difficulty: puzzle.difficulty ?? null, multiplier: final.maxMultiplier, baseScore: score.total,
+    accuracy: final.accuracy, maxMultiplier: final.maxMultiplier, effectiveMultiplier: final.effectiveMultiplier,
+    bonusThreshold: final.bonusThreshold, finalScore: final.finalScore,
   };
 }
 
@@ -191,6 +225,12 @@ export function lockSlot(state, slotIndex, nowMs) {
   return { state: withSlots(state, slots, extra), event };
 }
 
+/** The score fields of a finished view / result: base, accuracy, max and effective multiplier, final score. */
+const scoreFields = (final) => ({
+  baseScore: final.baseScore, accuracy: final.accuracy, maxMultiplier: final.maxMultiplier,
+  effectiveMultiplier: final.effectiveMultiplier, finalScore: final.finalScore,
+});
+
 function emojiFor(distance) {
   return distance === 0 ? "🟩" : distance === 1 ? "🟨" : "🟥";
 }
@@ -209,6 +249,7 @@ export function getPublicView(state) {
     shieldEvent: state.shieldEvent, shieldBreakCardId: state.shieldBreakCardId,
     lockedCount: state.slots.filter(isLocked).length, startedAtMs: state.startedAtMs,
     difficulty: p.difficulty ?? null, multiplier: puzzleMultiplier(p), difficultyStars: p.difficultyStars ?? null,
+    bonusThreshold: puzzleBonusThreshold(p),
   };
   if (state.status !== "finished") {
     return {
@@ -241,8 +282,7 @@ export function getPublicView(state) {
     correctCount: state.result.correctCount,
     orderAccuracy: state.result.orderAccuracy,
     score: state.result.score,
-    baseScore: state.result.score.total,
-    finalScore: applyMultiplier(state.result.score.total, puzzleMultiplier(p)),
+    ...scoreFields(puzzleFinalScore(p, state.result.score.total)),
     slots: state.slots.map((slot, slotIndex) => ({ slotIndex, lockState: slot.lockState, ...reveal(slot.cardId) })),
     actualOrder: p.solutionIds.map((cardId) => reveal(cardId)),
   };

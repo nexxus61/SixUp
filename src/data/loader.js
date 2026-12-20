@@ -5,8 +5,8 @@
 // is kept for games saved before difficulty levels existed.
 
 import {
-  buildDailyDifficulties, createPuzzle, DIFFICULTY_LEVELS, difficultyPreview, drawDailyHand,
-  getArchiveDayNumbers, isValidMultiplier, selectDailyPuzzleSpec,
+  buildDailyDifficulties, createPuzzle, DIFFICULTY_LEVELS, difficultyPreview, drawDailyHand, DRAW_VERSION,
+  getArchiveDayNumbers, isValidBonusThreshold, isValidMultiplier, LEGACY_DRAW_VERSION, selectDailyPuzzleSpec,
 } from "../engine/index.js";
 
 export const ARCHIVE_WINDOW_DAYS = 7;
@@ -112,20 +112,26 @@ export async function loadPuzzle({
 }
 
 /**
- * The three difficulty puzzles of one day.
- * - preview: spoiler-free { easy|medium|hard: { label, multiplier, difficultyStars } } for the briefing.
- * - puzzleFor(level, locked?): the level's puzzle; `locked` is a save's { multiplier, difficultyStars },
- *   which wins over today's computation when it is valid for the level (the multiplier stays locked).
+ * The three difficulty puzzles of one day (Phase 4B-3e: 18 different cards, see buildDailyDifficulties).
+ * - preview: spoiler-free { easy|medium|hard: { label, multiplier, difficultyStars } } for the briefing
+ *   (multiplier = the level's maximum, shown as "Up to ×…").
+ * - puzzleFor(level, locked?): the level's puzzle; `locked` is a save's { multiplier, difficultyStars,
+ *   bonusThreshold, drawVersion } (storage cleanDifficulty()), which wins over today's computation when it is
+ *   valid for the level: the multiplier and the brake stay locked, and a save from before the disjoint draw
+ *   (drawVersion 1) gets its old independent hand back (built only when such a save is opened).
  * - details(): per level E, pool share and σ_cat (Sandbox preview only).
  * @param {{spec: object, category: object, sigmaOverrides?: object}} options
  */
 export function createDayPuzzles({ spec, category, sigmaOverrides }) {
-  let daily;
-  try {
-    daily = buildDailyDifficulties(category, spec, { sigmaOverrides });
-  } catch (error) {
-    throw new LoadError(`Could not draw difficulty levels for ${spec.categoryId}`, { cause: error });
-  }
+  const build = (drawVersion) => {
+    try {
+      return buildDailyDifficulties(category, spec, { sigmaOverrides, drawVersion });
+    } catch (error) {
+      throw new LoadError(`Could not draw difficulty levels for ${spec.categoryId}`, { cause: error });
+    }
+  };
+  const daily = build(DRAW_VERSION);
+  let legacy = null;                                  // the 4B-3 … 4B-3d hands, only for their old saves
   return {
     dayNumber: spec.dayNumber,
     categoryId: spec.categoryId,
@@ -134,12 +140,18 @@ export function createDayPuzzles({ spec, category, sigmaOverrides }) {
     preview: difficultyPreview(daily),
     puzzleFor(level, locked = null) {
       if (!DIFFICULTY_LEVELS.includes(level)) throw new RangeError(`unknown difficulty ${level}`);
-      const entry = daily.levels[level];
-      const keep = locked && isValidMultiplier(locked.multiplier, level);
+      const keep = Boolean(locked) && isValidMultiplier(locked.multiplier, level);
+      const drawVersion = keep && locked.drawVersion === LEGACY_DRAW_VERSION ? LEGACY_DRAW_VERSION : DRAW_VERSION;
+      if (drawVersion === LEGACY_DRAW_VERSION) legacy ??= build(LEGACY_DRAW_VERSION);
+      const entry = (drawVersion === LEGACY_DRAW_VERSION ? legacy : daily).levels[level];
+      const lockedThreshold = keep && (locked.bonusThreshold === null || isValidBonusThreshold(locked.bonusThreshold))
+        ? { bonusThreshold: locked.bonusThreshold } : {};
       return createPuzzle(spec, entry.hand, {
         difficulty: level,
         multiplier: keep ? locked.multiplier : entry.multiplier,
         difficultyStars: keep && Number.isInteger(locked.difficultyStars) ? locked.difficultyStars : entry.difficultyStars,
+        drawVersion,
+        ...lockedThreshold,
       });
     },
     details() {

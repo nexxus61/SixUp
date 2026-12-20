@@ -423,11 +423,11 @@ test("labels: one-line score breakdown for every tier", async () => {
   const { puzzle } = await load(5);
   let perfect = createGameState(puzzle, { startedAtMs: T0 });
   for (let i = 0; i < 5; i += 1) perfect = placeAndLock(perfect, i, T0 + 1000 * (i + 1)).state;
-  assert.equal(scoreBreakdownText(getPublicView(perfect)), "Base 880 · Order 15/15 · G₀ — · Speed +120");
+  assert.equal(scoreBreakdownText(getPublicView(perfect)), "Placement 880 · Order 15/15 · G₀ — · Speed +120");
   const { state } = await midGame();
   const partial = getPublicView(finishNeutral(state, T0 + 20_000));
   const s = partial.score;
-  assert.equal(scoreBreakdownText(partial), `Base ${s.basePoints} · Order ${partial.orderAccuracy.correctPairs}/15`
+  assert.equal(scoreBreakdownText(partial), `Placement ${s.basePoints} · Order ${partial.orderAccuracy.correctPairs}/15`
     + `${s.orderAccuracyBonus ? ` +${s.orderAccuracyBonus}` : ""} · G₀ 1 +15 · Speed +${s.speedBonus}`);
 });
 

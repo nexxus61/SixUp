@@ -6,11 +6,17 @@
 // instead of being trusted, so a broken or edited save can neither crash the app nor change a score.
 // Phase 4B-3: a game started with a difficulty level keeps that level and its multiplier locked in its save
 // (`difficulty: { mode, multiplier, difficultyStars }`); the final score is always recomputed from them.
+// Phase 4B-3e: Easy, Medium and Hard can each be played once per day, so every level has its own save
+// (`game:<mode>:<day>:<level>`); a save of the old one-game-per-day key (`game:<mode>:<day>`) is still read
+// as the game of its level (or as the classic game) and moves to the level key on its next save. The snapshot
+// also locks the accuracy brake (`bonusThreshold`, 400) and the draw (`drawVersion`, 2 = 18 different cards);
+// a snapshot without them is a game from before 4B-3e: no brake, and its old independent hand.
 
 import {
-  applyMultiplier, buildFinishResult, DIFFICULTY_LEVELS, generateSyncKey, hashSeed, isValidMultiplier,
-  normalizeSyncKey,
+  buildFinishResult, computeFinalScore, DIFFICULTY_LEVELS, DRAW_VERSION, generateSyncKey, hashSeed,
+  isValidBonusThreshold, isValidMultiplier, LEGACY_DRAW_VERSION, normalizeSyncKey,
 } from "../engine/index.js";
+import { pickDayBest } from "../utils/dayBest.js";
 
 export const STORAGE_VERSION = 1;
 export const STORAGE_PREFIX = `sixup:v${STORAGE_VERSION}:`;
@@ -20,8 +26,13 @@ export const KEYS = Object.freeze({
   gamePrefix: `${STORAGE_PREFIX}game:`,
   history: `${STORAGE_PREFIX}history`,
   difficulty: `${STORAGE_PREFIX}difficulty`,
-  game: (mode, dayNumber) => `${STORAGE_PREFIX}game:${mode}:${dayNumber}`,
+  /** One level's save (4B-3e); without a level: the old one-game-per-day key (classic and pre-4B-3e saves). */
+  game: (mode, dayNumber, level = null) => `${STORAGE_PREFIX}game:${mode}:${dayNumber}${level ? `:${level}` : ""}`,
 });
+/** The slot of a classic game (no level): the old one-game-per-day key. */
+export const CLASSIC_SLOT = "classic";
+const SLOTS = [...DIFFICULTY_LEVELS, CLASSIC_SLOT];
+const GAME_KEY = /^sixup:v\d+:game:(daily|archive):(\d+)(?::(easy|medium|hard))?$/;
 export const THEMES = Object.freeze(["system", "dark", "light"]);
 /** Difficulty picked on the briefing when the player has never chosen one. */
 export const DEFAULT_DIFFICULTY = "medium";
@@ -85,28 +96,46 @@ export function puzzleFingerprint(puzzle) {
 }
 
 /**
- * The locked difficulty of a puzzle: { mode, multiplier, difficultyStars }, or null for a classic puzzle.
- * (`mode` here is the difficulty level; the game's own `mode` stays "daily" / "archive".)
+ * The locked difficulty of a puzzle: { mode, multiplier, difficultyStars, bonusThreshold, drawVersion }, or null
+ * for a classic puzzle. (`mode` here is the difficulty level; the game's own `mode` stays "daily" / "archive";
+ * `multiplier` is the level's maximum multiplier.) A puzzle from before 4B-3e keeps its snapshot without the
+ * brake and the draw version, exactly as it was saved.
  */
 export function difficultySnapshot(puzzle) {
   const level = puzzle?.difficulty ?? null;
   if (!DIFFICULTY_LEVELS.includes(level) || !isValidMultiplier(puzzle.multiplier, level)) return null;
   const stars = puzzle.difficultyStars;
-  return { mode: level, multiplier: puzzle.multiplier, difficultyStars: isInt(stars, 1, 5) ? stars : null };
+  const snapshot = { mode: level, multiplier: puzzle.multiplier, difficultyStars: isInt(stars, 1, 5) ? stars : null };
+  if (isValidBonusThreshold(puzzle.bonusThreshold)) snapshot.bonusThreshold = puzzle.bonusThreshold;
+  if (puzzle.drawVersion === DRAW_VERSION) snapshot.drawVersion = DRAW_VERSION;
+  return snapshot;
 }
 
 /**
- * A saved difficulty snapshot, validated: { difficulty, multiplier, difficultyStars } (difficulty null and
- * multiplier 1 for a classic save without one), or null when it is present but broken.
+ * A saved difficulty snapshot, validated: { difficulty, multiplier, difficultyStars, bonusThreshold,
+ * drawVersion }, or null when it is present but broken. A classic save (no snapshot) is difficulty null,
+ * multiplier 1, bonusThreshold null and drawVersion null. A snapshot without bonusThreshold / drawVersion is a
+ * game from before 4B-3e: bonusThreshold null (no brake) and drawVersion 1 (its old independent hand).
  */
 export function cleanDifficulty(saved) {
-  if (saved === undefined || saved === null) return { difficulty: null, multiplier: 1, difficultyStars: null };
+  if (saved === undefined || saved === null) {
+    return { difficulty: null, multiplier: 1, difficultyStars: null, bonusThreshold: null, drawVersion: null };
+  }
   if (!isObject(saved) || !DIFFICULTY_LEVELS.includes(saved.mode) || !isValidMultiplier(saved.multiplier, saved.mode)) {
     return null;
   }
+  const threshold = saved.bonusThreshold ?? null;
+  if (threshold !== null && !isValidBonusThreshold(threshold)) return null;
+  const drawVersion = saved.drawVersion ?? LEGACY_DRAW_VERSION;
+  if (drawVersion !== LEGACY_DRAW_VERSION && drawVersion !== DRAW_VERSION) return null;
   return { difficulty: saved.mode, multiplier: saved.multiplier,
-           difficultyStars: isInt(saved.difficultyStars, 1, 5) ? saved.difficultyStars : null };
+           difficultyStars: isInt(saved.difficultyStars, 1, 5) ? saved.difficultyStars : null,
+           bonusThreshold: threshold, drawVersion };
 }
+
+/** Two cleaned snapshots lock the same game: level, maximum multiplier, brake and draw. */
+const sameLock = (a, b) => Boolean(a) && Boolean(b) && a.difficulty === b.difficulty && a.multiplier === b.multiplier
+  && a.bonusThreshold === b.bonusThreshold && a.drawVersion === b.drawVersion;
 
 /** The engine state without its puzzle (the puzzle is rebuilt from the data files on load). */
 export function serializeGameState(state) {
@@ -149,9 +178,7 @@ export function restoreGameState(saved, puzzle) {
   const solution = puzzle.solutionIds;
   if (!MODES.has(mode) || typeof shieldIntact !== "boolean" || !Number.isFinite(startedAtMs)) return null;
   // The locked level and multiplier must be the ones the puzzle was rebuilt with.
-  const locked = cleanDifficulty(saved.difficulty);
-  const current = cleanDifficulty(difficultySnapshot(puzzle));
-  if (!locked || locked.difficulty !== current.difficulty || locked.multiplier !== current.multiplier) return null;
+  if (!sameLock(cleanDifficulty(saved.difficulty), cleanDifficulty(difficultySnapshot(puzzle)))) return null;
   if (status !== "playing" && status !== "finished") return null;
   if (!Array.isArray(slots) || slots.length !== SLOT_COUNT || !Array.isArray(lockHistory)) return null;
   if (!lockHistory.every((e) => isObject(e) && typeof e.type === "string")) return null;
@@ -217,9 +244,7 @@ export function restoreGameState(saved, puzzle) {
 
 /** A save's difficulty snapshot equals the one of the rebuilt puzzle (classic = no snapshot). */
 function sameDifficulty(saved, puzzle) {
-  const a = cleanDifficulty(saved);
-  const b = cleanDifficulty(difficultySnapshot(puzzle));
-  return Boolean(a) && a.difficulty === b.difficulty && a.multiplier === b.multiplier;
+  return sameLock(cleanDifficulty(saved), cleanDifficulty(difficultySnapshot(puzzle)));
 }
 
 // ---------------------------------------------------------------------------
@@ -227,25 +252,28 @@ function sameDifficulty(saved, puzzle) {
 // ---------------------------------------------------------------------------
 /**
  * Score summary of a finished state (stored next to a finished save; never the answer).
- * score = baseScore (System 2 + 2·P, 0..1000); finalScore = baseScore × multiplier (docs/game-rules.md §7).
+ * score = baseScore (System 2 + 2·P, 0..1000); multiplier = maxMultiplier (the level's maximum);
+ * accuracy, effectiveMultiplier and finalScore follow from them and bonusThreshold (docs/game-rules.md §7).
  */
 export function summarizeFinishedState(state) {
   if (state?.status !== "finished" || !state.result) return null;
-  const snapshot = difficultySnapshot(state.puzzle);
-  const multiplier = snapshot ? snapshot.multiplier : 1;
+  const locked = cleanDifficulty(difficultySnapshot(state.puzzle));
+  const final = computeFinalScore(state.result.score.total, locked.multiplier, { bonusThreshold: locked.bonusThreshold });
   return {
-    score: state.result.score.total, baseScore: state.result.score.total,
-    finalScore: applyMultiplier(state.result.score.total, multiplier),
-    difficulty: snapshot ? snapshot.mode : null, multiplier,
-    difficultyStars: snapshot ? snapshot.difficultyStars : null,
+    score: final.baseScore, baseScore: final.baseScore, accuracy: final.accuracy,
+    maxMultiplier: final.maxMultiplier, multiplier: final.maxMultiplier, effectiveMultiplier: final.effectiveMultiplier,
+    finalScore: final.finalScore, bonusThreshold: final.bonusThreshold,
+    difficulty: locked.difficulty, difficultyStars: locked.difficultyStars,
     shieldIntact: state.shieldIntact,
     correctCount: state.result.correctCount, elapsedMs: state.result.elapsedMs,
   };
 }
 
 /**
- * A clean summary or null. The final score is never trusted: it is recomputed from the base score and the
- * level's multiplier. A summary without a level is a classic game (multiplier 1.00, final = base).
+ * A clean summary or null. The final score is never trusted: accuracy, the effective multiplier and the final
+ * score are recomputed from the base score, the level's maximum multiplier and the stored brake threshold (a
+ * summary without one is from before 4B-3e: no brake). A summary without a level is a classic game (×1.00,
+ * final = base).
  */
 function cleanSummary(summary) {
   if (!isObject(summary)) return null;
@@ -253,18 +281,21 @@ function cleanSummary(summary) {
   if (!isInt(score, 0, 1000) || typeof shieldIntact !== "boolean") return null;
   const level = summary.difficulty ?? null;
   const locked = level === null ? cleanDifficulty(null)
-    : cleanDifficulty({ mode: level, multiplier: summary.multiplier, difficultyStars: summary.difficultyStars });
+    : cleanDifficulty({ mode: level, multiplier: summary.multiplier ?? summary.maxMultiplier,
+                        difficultyStars: summary.difficultyStars, bonusThreshold: summary.bonusThreshold });
   if (!locked) return null;
+  const final = computeFinalScore(score, locked.multiplier, { bonusThreshold: locked.bonusThreshold });
   return {
-    score, baseScore: score, finalScore: applyMultiplier(score, locked.multiplier),
-    difficulty: locked.difficulty, multiplier: locked.multiplier, difficultyStars: locked.difficultyStars,
+    score, baseScore: score, accuracy: final.accuracy, maxMultiplier: final.maxMultiplier,
+    multiplier: final.maxMultiplier, effectiveMultiplier: final.effectiveMultiplier, finalScore: final.finalScore,
+    bonusThreshold: final.bonusThreshold, difficulty: locked.difficulty, difficultyStars: locked.difficultyStars,
     shieldIntact,
     correctCount: isInt(correctCount, 0, SLOT_COUNT) ? correctCount : null,
     elapsedMs: Number.isFinite(elapsedMs) && elapsedMs >= 0 ? elapsedMs : null,
   };
 }
 
-/** A clean history entry (one finished real Daily game) or null. */
+/** A clean history entry (one finished real Daily game of one level, or a classic game) or null. */
 export function cleanHistoryEntry(entry) {
   if (!isObject(entry)) return null;
   const { dayNumber, categoryId, title, finishedAtMs } = entry;
@@ -278,6 +309,9 @@ export function cleanHistoryEntry(entry) {
     finishedAtMs: Number.isFinite(finishedAtMs) ? finishedAtMs : null,
   };
 }
+
+/** "5:hard" — the history key of one game (4B-3e); "5" was the one-game-per-day key before. */
+const historyKey = (entry) => `${entry.dayNumber}:${entry.difficulty ?? CLASSIC_SLOT}`;
 
 /**
  * @param {Storage|null} [storage] defaults to window.localStorage; null or a broken storage falls back to memory
@@ -357,6 +391,7 @@ export function createLocalStore(storage = globalLocalStorage(), { now = () => D
     },
 
     saveGame({ dayNumber, mode, state, warningBadge = null }) {
+      const level = state.puzzle.difficulty ?? null;
       const record = {
         v: STORAGE_VERSION, dayNumber, mode, categoryId: state.puzzle.categoryId,
         difficulty: difficultySnapshot(state.puzzle),
@@ -364,35 +399,31 @@ export function createLocalStore(storage = globalLocalStorage(), { now = () => D
         state: serializeGameState(state), warningBadge: restoreWarningBadge(warningBadge, state),
         summary: summarizeFinishedState(state),
       };
-      return write(KEYS.game(mode, dayNumber), JSON.stringify(record));
+      const ok = write(KEYS.game(mode, dayNumber, level), JSON.stringify(record));
+      // A level game saved under the old one-game-per-day key now lives under its level key only.
+      const legacy = ok && level ? readRecord(KEYS.game(mode, dayNumber), dayNumber, mode) : null;
+      if (legacy && slotOfRecord(legacy) === level) remove(KEYS.game(mode, dayNumber));
+      return ok;
     },
 
     /**
-     * The locked difficulty of a saved game, read before its puzzle is built:
-     * null (nothing saved) | { difficulty: level|null, multiplier, difficultyStars } (null level = classic save).
-     * A broken snapshot reads as classic; loadGame() then rejects and deletes that save.
+     * The locked difficulty of a level's saved game, read before its puzzle is built:
+     * null (nothing saved) | { difficulty, multiplier, difficultyStars, bonusThreshold, drawVersion }.
+     * Without a level: the classic slot (the old one-game-per-day key) — a classic save reads as difficulty null;
+     * a broken snapshot there also reads as classic, and loadGame() then rejects and deletes that save.
      */
-    peekGame({ dayNumber, mode }) {
-      const record = readJson(KEYS.game(mode, dayNumber));
-      if (!isObject(record) || record.v !== STORAGE_VERSION || record.dayNumber !== dayNumber || record.mode !== mode
-          || !isObject(record.state)) {
-        return null;
-      }
-      return cleanDifficulty(record.difficulty) ?? cleanDifficulty(null);
+    peekGame({ dayNumber, mode, level = null }) {
+      const found = findSlot(dayNumber, mode, level ?? CLASSIC_SLOT);
+      if (!found) return null;
+      return cleanDifficulty(found.record.difficulty) ?? cleanDifficulty(null);
     },
 
-    /** { state, warningBadge } or null. A corrupt or mismatching save is deleted. */
+    /** { state, warningBadge } or null for the puzzle's level (or classic). A corrupt or mismatching save is deleted. */
     loadGame({ dayNumber, mode, puzzle }) {
-      const key = KEYS.game(mode, dayNumber);
-      const raw = read(key);
-      if (raw === null) return null;
-      let record;
-      try {
-        record = JSON.parse(raw);
-      } catch {
-        remove(key);
-        return null;
-      }
+      const slot = puzzle.difficulty ?? CLASSIC_SLOT;
+      const found = findSlot(dayNumber, mode, slot, { raw: true });
+      if (!found) return null;
+      const { key, record } = found;
       const ok = isObject(record) && record.v === STORAGE_VERSION && record.dayNumber === dayNumber
         && record.mode === mode && record.categoryId === puzzle.categoryId
         && record.puzzleCheck === puzzleFingerprint(puzzle) && record.state?.mode === mode
@@ -406,85 +437,114 @@ export function createLocalStore(storage = globalLocalStorage(), { now = () => D
     },
 
     /**
-     * Status of a saved game without loading its puzzle (Archive list):
-     * { status: "unplayed" } | { status: "playing" } | { status: "finished", score: number|null,
-     * shieldIntact: boolean|null } — plus { difficulty, multiplier, finalScore } for a game with a level.
+     * Status of one saved game without loading its puzzle:
+     * { status: "unplayed" } | { status: "playing", difficulty, locked } | { status: "finished", score, shieldIntact,
+     * difficulty, multiplier, maxMultiplier, effectiveMultiplier, accuracy, finalScore, difficultyStars,
+     * finishedAtMs, locked }.
      * score (the 0..1000 base score) / finalScore are null for saves written before summaries existed.
+     * Without a level: the whole day (see getDaySummary): the game in progress, else the day's best game.
      */
-    getGameSummary({ dayNumber, mode }) {
-      const record = readJson(KEYS.game(mode, dayNumber));
-      if (!isObject(record) || record.v !== STORAGE_VERSION || record.dayNumber !== dayNumber || record.mode !== mode
-          || !isObject(record.state)) {
+    getGameSummary({ dayNumber, mode, level }) {
+      if (level === undefined) {
+        const day = api.getDaySummary({ dayNumber, mode });
+        if (day.status === "playing") return { status: "playing" };
+        if (day.status === "finished") {
+          const { locked, difficulty, finishedAtMs, ...best } = day.best;
+          const count = day.finishedCount > 1 ? { finishedCount: day.finishedCount } : {};
+          return difficulty ? { ...best, difficulty, ...count } : { ...withoutLevelFields(best), ...count };
+        }
         return { status: "unplayed" };
       }
-      if (record.state.status === "playing") return { status: "playing" };
-      if (record.state.status !== "finished") return { status: "unplayed" };
-      const summary = cleanSummary(record.summary);
-      const result = {
-        status: "finished",
-        score: summary ? summary.score : null,
-        shieldIntact: summary ? summary.shieldIntact
-          : typeof record.state.shieldIntact === "boolean" ? record.state.shieldIntact : null,
-      };
-      const locked = cleanDifficulty(record.difficulty);
-      if (locked?.difficulty) {                      // a game with a level: its final score and multiplier too
-        Object.assign(result, { difficulty: locked.difficulty, multiplier: locked.multiplier,
-                                finalScore: summary ? applyMultiplier(summary.score, locked.multiplier) : null });
-      }
-      return result;
+      return slotSummary(findSlot(dayNumber, mode, level ?? CLASSIC_SLOT), level ?? CLASSIC_SLOT);
     },
 
     /**
-     * Remember a finished real Daily game for Stats (kept after the 7-day save pruning).
-     * The first result of a day is kept. Returns true when the entry is (already) stored.
+     * All games of one day (Phase 4B-3e): { status, playing, best, games, finishedCount }.
+     * games: { easy, medium, hard, classic } getGameSummary() of every slot. playing: the slot of a game in
+     * progress (null if none). best: the finished game with the highest final score (ties: finished first), or
+     * a finished game without a summary when none has a score; null when nothing is finished. status: "playing"
+     * when a game is in progress, else "finished" when one is finished, else "unplayed".
+     */
+    getDaySummary({ dayNumber, mode }) {
+      const games = {};
+      for (const slot of SLOTS) games[slot] = slotSummary(findSlot(dayNumber, mode, slot), slot);
+      const playing = SLOTS.find((slot) => games[slot].status === "playing") ?? null;
+      const finished = SLOTS.filter((slot) => games[slot].status === "finished").map((slot) => games[slot]);
+      const best = pickDayBest(finished) ?? finished[0] ?? null;
+      return {
+        status: playing ? "playing" : finished.length ? "finished" : "unplayed",
+        playing, best, games, finishedCount: finished.length,
+      };
+    },
+
+    /**
+     * Remember a finished real Daily game for Stats (kept after the 7-day save pruning): one entry per day
+     * and level (4B-3e). The first result of a game is kept. Returns true when the entry is (already) stored.
      */
     recordDailyResult(entry) {
       const clean = cleanHistoryEntry({ ...entry, mode: "daily" });
       if (!clean) return false;
       const map = readHistoryMap();
-      if (cleanHistoryEntry(map[clean.dayNumber])) return true;
-      map[clean.dayNumber] = clean;
+      const key = historyKey(clean);
+      if (cleanHistoryEntry(map[key])) return true;
+      const legacy = cleanHistoryEntry(map[clean.dayNumber]);       // the one-game-per-day entry of old
+      if (legacy && (legacy.difficulty ?? null) === (clean.difficulty ?? null)) return true;
+      map[key] = clean;
       return write(KEYS.history, JSON.stringify(map));
     },
 
-    /** Clean history entries, oldest day first (broken entries are skipped). */
+    /**
+     * Clean history entries (one per finished game), oldest day first, then by finish time (broken entries
+     * are skipped; an entry kept under both the old and the new key counts once).
+     */
     getHistory() {
-      return Object.values(readHistoryMap()).map(cleanHistoryEntry).filter(Boolean)
-        .sort((a, b) => a.dayNumber - b.dayNumber);
+      const seen = new Set();
+      const entries = [];
+      for (const raw of Object.values(readHistoryMap())) {
+        const entry = cleanHistoryEntry(raw);
+        if (!entry || seen.has(historyKey(entry))) continue;
+        seen.add(historyKey(entry));
+        entries.push(entry);
+      }
+      return entries.sort((a, b) => a.dayNumber - b.dayNumber
+        || (a.finishedAtMs ?? Infinity) - (b.finishedAtMs ?? Infinity));
     },
 
     /** Days with a finished Daily save but no history entry yet (saves from before the history existed). */
     listUnrecordedDailyDays() {
-      const recorded = new Set(api.getHistory().map((e) => e.dayNumber));
-      const days = [];
-      try {
-        for (let i = 0; i < backing.length; i += 1) {
-          const key = backing.key(i);
-          const match = /^sixup:v\d+:game:daily:(\d+)$/.exec(key ?? "");
-          if (!match || recorded.has(Number(match[1]))) continue;
-          if (api.getGameSummary({ dayNumber: Number(match[1]), mode: "daily" }).status === "finished") {
-            days.push(Number(match[1]));
-          }
-        }
-      } catch (error) {
-        report("list", KEYS.gamePrefix, error);
+      const recorded = new Set(api.getHistory().map(historyKey));
+      const days = new Set();
+      for (const key of gameKeys()) {
+        const match = GAME_KEY.exec(key);
+        if (!match || match[1] !== "daily") continue;
+        const dayNumber = Number(match[2]);
+        const record = readRecord(key, dayNumber, "daily");
+        if (record?.state.status !== "finished") continue;
+        const slot = match[3] ?? slotOfRecord(record);
+        if (!recorded.has(`${dayNumber}:${slot}`)) days.add(dayNumber);
       }
-      return days.sort((a, b) => a - b);
+      return [...days].sort((a, b) => a - b);
     },
 
-    clearGame({ dayNumber, mode }) {
-      remove(KEYS.game(mode, dayNumber));
+    /** Delete one level's save (or, without a level, every save of that day and mode). */
+    clearGame({ dayNumber, mode, level }) {
+      if (level === undefined) {
+        remove(KEYS.game(mode, dayNumber));
+        for (const each of DIFFICULTY_LEVELS) remove(KEYS.game(mode, dayNumber, each));
+        return;
+      }
+      const found = findSlot(dayNumber, mode, level ?? CLASSIC_SLOT, { raw: true });
+      if (found) remove(found.key);
     },
 
     /** Delete saved games older than oldestDayToKeep. Returns how many were removed. */
     pruneGames(oldestDayToKeep) {
-      const stale = [];
+      let stale;
       try {
-        for (let i = 0; i < backing.length; i += 1) {
-          const key = backing.key(i);
-          const match = key?.startsWith(KEYS.gamePrefix) ? /:(\d+)$/.exec(key) : null;
-          if (match && Number(match[1]) < oldestDayToKeep) stale.push(key);
-        }
+        stale = gameKeys().filter((key) => {
+          const match = GAME_KEY.exec(key);
+          return match && Number(match[2]) < oldestDayToKeep;
+        });
       } catch {
         return 0;
       }
@@ -492,5 +552,87 @@ export function createLocalStore(storage = globalLocalStorage(), { now = () => D
       return stale.length;
     },
   };
+
+  // ------------------------------------------------------------------- slots (Phase 4B-3e)
+  /** Every game key in storage (both key shapes). */
+  function gameKeys() {
+    const keys = [];
+    try {
+      for (let i = 0; i < backing.length; i += 1) {
+        const key = backing.key(i);
+        if (key?.startsWith(KEYS.gamePrefix)) keys.push(key);
+      }
+    } catch (error) {
+      report("list", KEYS.gamePrefix, error);
+    }
+    return keys;
+  }
+
+  /** A parsed save record of that day and mode (with a state object), or null. */
+  function readRecord(key, dayNumber, mode) {
+    const record = readJson(key);
+    return isObject(record) && record.v === STORAGE_VERSION && record.dayNumber === dayNumber && record.mode === mode
+      && isObject(record.state) ? record : null;
+  }
+
+  /**
+   * The save of one slot: { key, record } or null. A level's save is its level key, or else the old
+   * one-game-per-day key when that holds a game of this level; the classic slot is the old key holding a game
+   * without a (valid) level. raw: true also returns an unparsable / foreign record of the slot's own key, so
+   * loadGame() can delete it.
+   */
+  function findSlot(dayNumber, mode, slot, { raw = false } = {}) {
+    if (slot !== CLASSIC_SLOT) {
+      const key = KEYS.game(mode, dayNumber, slot);
+      const record = readRecord(key, dayNumber, mode);
+      if (record) return { key, record };
+      if (raw && read(key) !== null) return { key, record: readJson(key) };
+    }
+    const legacyKey = KEYS.game(mode, dayNumber);
+    const legacy = readRecord(legacyKey, dayNumber, mode);
+    if (legacy) return slotOfRecord(legacy) === slot ? { key: legacyKey, record: legacy } : null;
+    if (raw && slot === CLASSIC_SLOT && read(legacyKey) !== null) return { key: legacyKey, record: readJson(legacyKey) };
+    return null;
+  }
+
   return api;
+}
+
+/** The slot a save record belongs to: its level, or "classic" (no level, or a broken snapshot). */
+function slotOfRecord(record) {
+  return cleanDifficulty(record.difficulty)?.difficulty ?? CLASSIC_SLOT;
+}
+
+/** A classic summary carries no level fields (as before 4B-3e). */
+function withoutLevelFields(summary) {
+  const { difficulty, multiplier, maxMultiplier, effectiveMultiplier, accuracy, finalScore, difficultyStars,
+          locked, ...rest } = summary;
+  return rest;
+}
+
+/** getGameSummary() of one slot's { key, record } (or null). */
+function slotSummary(found, slot) {
+  if (!found) return { status: "unplayed" };
+  const { record } = found;
+  const locked = cleanDifficulty(record.difficulty) ?? cleanDifficulty(null);
+  const difficulty = slot === CLASSIC_SLOT ? null : slot;
+  if (record.state.status === "playing") return { status: "playing", difficulty, locked };
+  if (record.state.status !== "finished") return { status: "unplayed" };
+  const summary = cleanSummary(record.summary);
+  const final = summary && locked.difficulty === difficulty
+    ? computeFinalScore(summary.score, locked.multiplier, { bonusThreshold: locked.bonusThreshold }) : null;
+  const result = {
+    status: "finished",
+    score: summary ? summary.score : null,
+    shieldIntact: summary ? summary.shieldIntact
+      : typeof record.state.shieldIntact === "boolean" ? record.state.shieldIntact : null,
+    finishedAtMs: Number.isFinite(record.state.finishedAtMs) ? record.state.finishedAtMs : null,
+  };
+  if (!difficulty) return { ...result, finalScore: result.score };
+  return {
+    ...result, difficulty, multiplier: locked.multiplier, maxMultiplier: locked.multiplier,
+    difficultyStars: locked.difficultyStars,
+    accuracy: final ? final.accuracy : null, effectiveMultiplier: final ? final.effectiveMultiplier : null,
+    finalScore: final ? final.finalScore : null, locked,
+  };
 }

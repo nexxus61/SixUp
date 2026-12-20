@@ -41,22 +41,27 @@ export function slotTones(view) {
  *   🟩🟩🟨🟩🟩🟩
  *   Can you beat my score? 👇
  *   https://nexxus61.github.io/SixUp/
- * With a difficulty level the score part reads "🏆 1188 pts · HARD ×1.35" (final score, level, multiplier).
+ * With a difficulty level the score part reads "🏆 1731 pts · HARD ×2.08" (final score, level and the
+ * effective multiplier the score was earned with, Phase 4B-3e).
+ * dayBest: the day's best game ({ finalScore, difficulty }) when two or more levels are finished; when it is
+ * another game than this one, a "Today's best: 1950 pts · MEDIUM" line is added.
  */
-export function formatShareText(view, shareUrl = SHARE_URL) {
+export function formatShareText(view, shareUrl = SHARE_URL, { dayBest = null } = {}) {
   assertFinished(view);
   const practice = view.mode === "archive" ? " (Practice)" : "";
   const level = leveled(view);
   const scorePart = level
-    ? `🏆 ${view.finalScore} pts · ${view.difficulty.toUpperCase()} ${formatMultiplier(view.multiplier)}`
+    ? `🏆 ${view.finalScore} pts · ${view.difficulty.toUpperCase()} ${formatMultiplier(effectiveOf(view))}`
     : `🏆 ${view.score.total} / 1000`;
+  const best = otherBest(view, dayBest);
   return [
     `SixUp #${view.dayNumber}${practice} · ${view.title}`,
     `${scorePart} · ⚡ ${formatDuration(view.elapsedMs)} · ${shieldLabel(view)}`,
     view.slots.map((slot) => slot.slotEmoji).join(""),
+    best ? `Today's best: ${best.finalScore} pts${best.difficulty ? ` · ${best.difficulty.toUpperCase()}` : ""}` : null,
     "Can you beat my score? 👇",
     shareUrl,
-  ].join("\n");
+  ].filter((line) => line !== null).join("\n");
 }
 
 /** True when the view carries a difficulty level and a final score (Phase 4B-3). */
@@ -64,26 +69,42 @@ function leveled(view) {
   return Boolean(difficultyBadgeText(view)) && Number.isInteger(view.finalScore);
 }
 
-/** Everything the image shows, as plain data (no card labels, values or ranks). */
-export function buildShareCardModel(view) {
+/** The multiplier the final score was earned with (the effective one since 4B-3e, else the level's). */
+const effectiveOf = (view) => (typeof view.effectiveMultiplier === "number" ? view.effectiveMultiplier : view.multiplier);
+
+/** The day's best game when it is a different, higher-scoring game than the shared one, else null. */
+function otherBest(view, dayBest) {
+  if (!dayBest || !Number.isInteger(dayBest.finalScore)) return null;
+  const own = leveled(view) ? view.finalScore : view.score.total;
+  const same = (dayBest.difficulty ?? null) === (view.difficulty ?? null);
+  return !same && dayBest.finalScore > own ? dayBest : null;
+}
+
+/**
+ * Everything the image shows, as plain data (no card labels, values or ranks).
+ * dayBest (optional): the day's best game; the challenge line then names the day's best final score.
+ */
+export function buildShareCardModel(view, { dayBest = null } = {}) {
   assertFinished(view);
   const { top, bottom } = splitSortLabel(view.sortLabel, view.direction);
   const level = leveled(view);
   const score = level ? view.finalScore : view.score.total;
+  const best = otherBest(view, dayBest);
   return {
     heading: `SixUp #${view.dayNumber}`,
     practice: view.mode === "archive",
     category: view.title,
     direction: { top, bottom },
-    // "HARD · ×1.35 · base 880" — only for a game with a level
-    ...(level ? { levelText: `${difficultyBadgeText(view)} · base ${view.score.total}` } : {}),
+    // "HARD · ×2.08 · base 832" (effective multiplier) — only for a game with a level
+    ...(level ? { levelText: `${difficultyBadgeText({ difficulty: view.difficulty, multiplier: effectiveOf(view) })}`
+                             + ` · base ${view.score.total}` } : {}),
     scoreText: String(score),
     maxText: level ? " pts" : " / 1000",
     timeText: formatDuration(view.elapsedMs),
     shieldIntact: view.shieldIntact,
     shieldText: view.shieldIntact ? "Perfect Shield" : "Shield Broken",
     slots: slotTones(view).map((tone, i) => ({ slot: i + 1, tone })),
-    challenge: `Can you beat my ${score}?`,
+    challenge: best ? `Today's best: ${best.finalScore}. Beat it?` : `Can you beat my ${score}?`,
     url: SHARE_URL_DISPLAY,
   };
 }
@@ -342,8 +363,8 @@ export function loadImage(src, ImageCtor = globalThis.Image) {
 }
 
 /** Render the card to a new 1080×1350 canvas. */
-export async function renderShareCardCanvas(view, { doc = document, logoSrc = LOGO_SRC } = {}) {
-  const model = buildShareCardModel(view);
+export async function renderShareCardCanvas(view, { doc = document, logoSrc = LOGO_SRC, dayBest = null } = {}) {
+  const model = buildShareCardModel(view, { dayBest });
   const canvas = doc.createElement("canvas");
   canvas.width = CARD_WIDTH;
   canvas.height = CARD_HEIGHT;

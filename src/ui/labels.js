@@ -1,6 +1,6 @@
 // SixUp — small text helpers for the UI (pure, no DOM).
 
-import { DIFFICULTY_LABELS, formatMultiplier } from "../engine/index.js";
+import { accuracyPercent, DIFFICULTY_LABELS, formatMultiplier, isValidBonusThreshold } from "../engine/index.js";
 
 const GENERIC = { asc: ["Lowest", "Highest"], desc: ["Highest", "Lowest"] };
 
@@ -31,7 +31,9 @@ export function labelSizeClass(label) {
 }
 
 /**
- * One-line score breakdown: "Base 420 · Order 12/15 +24 · G₀ 1 +15 · Speed +27".
+ * One-line breakdown of the 0..1000 base score: "Placement 420 · Order 12/15 +24 · G₀ 1 +15 · Speed +27"
+ * (placement = the tier points: 880, 700 or 140 per card in place; 4B-3e renamed it from "Base", which now
+ * names the whole 0..1000 score in the accuracy line).
  * @param {{score: object, orderAccuracy: {correctPairs: number, totalPairs: number}, preShieldCorrectCount: number,
  *          shieldIntact: boolean}} finishedView
  */
@@ -40,7 +42,7 @@ export function scoreBreakdownText(finishedView) {
   const order = `Order ${orderAccuracy.correctPairs}/${orderAccuracy.totalPairs}`
     + (score.orderAccuracyBonus ? ` +${score.orderAccuracyBonus}` : "");
   const g0 = shieldIntact ? "G₀ —" : `G₀ ${preShieldCorrectCount}${score.preShieldBonus ? ` +${score.preShieldBonus}` : ""}`;
-  return `Base ${score.basePoints} · ${order} · ${g0} · Speed +${score.speedBonus}`;
+  return `Placement ${score.basePoints} · ${order} · ${g0} · Speed +${score.speedBonus}`;
 }
 
 /** "You #3 → Actual #4" */
@@ -67,8 +69,34 @@ export function difficultyBadgeText({ difficulty, multiplier }) {
   return label ? `${label.toUpperCase()} · ${formatMultiplier(multiplier)}` : null;
 }
 
-/** "880 × 1.35 = 1188" (base score, multiplier, final score), or null for a classic game. */
+/** "Up to ×2.50" — a level's maximum multiplier of the day (briefing cards and Play buttons). */
+export function upToText(multiplier) {
+  return `Up to ${formatMultiplier(multiplier)}`;
+}
+
+/** "Play Medium (Up to ×1.65)" — a finish-screen button for a level not played yet today. */
+export function playLevelText(level, multiplier) {
+  return `Play ${DIFFICULTY_LABELS[level]} (${upToText(multiplier)})`;
+}
+
+/**
+ * The one-line score equation of a finished game with a level (Phase 4B-3e accuracy brake):
+ *   "Base 832 · Accuracy 72% → ×2.08 = 1731"   ("Base 320 · Accuracy 0% → ×1.00 = 320" at or below 400)
+ * A game from before the brake (no bonusThreshold) keeps its old line "880 × 1.35 = 1188"; a classic game → null.
+ * @param {{difficulty: string|null, finalScore: number, score: {total: number}, multiplier: number,
+ *          effectiveMultiplier?: number, bonusThreshold?: number|null}} finishedView
+ */
 export function multiplierEquationText(finishedView) {
   if (!DIFFICULTY_LABELS[finishedView.difficulty] || !Number.isInteger(finishedView.finalScore)) return null;
-  return `${finishedView.score.total} ${formatMultiplier(finishedView.multiplier).replace("×", "× ")} = ${finishedView.finalScore}`;
+  const base = finishedView.score.total;
+  if (!isValidBonusThreshold(finishedView.bonusThreshold)) {
+    return `${base} ${formatMultiplier(finishedView.multiplier).replace("×", "× ")} = ${finishedView.finalScore}`;
+  }
+  return `Base ${base} · Accuracy ${accuracyPercent(base, finishedView.bonusThreshold)}% → `
+    + `${formatMultiplier(finishedView.effectiveMultiplier)} = ${finishedView.finalScore}`;
+}
+
+/** "✓ 1731 pts" — a level already finished today (briefing card / finish-screen chip). */
+export function doneLevelText(summary) {
+  return Number.isInteger(summary?.finalScore) ? `✓ ${summary.finalScore} pts` : "✓ Done";
 }

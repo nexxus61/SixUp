@@ -97,8 +97,9 @@ export function formatDuration(elapsedMs) {
  *   🟩🟨🟥🟩🟩🟩  💥 Shield (G₀: 1)            (or "🛡️ Perfect Shield")
  *   512 / 1000 · 00:40.2 · Order 12/15
  *   https://nexxus61.github.io/SixUp/
- * A game with a difficulty level (docs/game-rules.md §7) shows the final score on that line instead:
- *   691 pts · HARD ×1.35 (512 / 1000) · 00:40.2 · Order 12/15
+ * A game with a difficulty level (docs/game-rules.md §7) shows the final score and the effective
+ * (accuracy-braked) multiplier it was earned with on that line instead:
+ *   1731 pts · HARD ×2.08 (832 / 1000) · 00:40.2 · Order 12/15
  * No card label, value or rank is included.
  */
 export function formatShareCard(finishedView, shareUrl = SHARE_URL) {
@@ -118,5 +119,6 @@ export function formatShareCard(finishedView, shareUrl = SHARE_URL) {
 function scoreText(v) {
   const level = DIFFICULTY_LABELS[v.difficulty];
   if (!level || !Number.isInteger(v.finalScore)) return `${v.score.total} / ${MAX_SCORE}`;
-  return `${v.finalScore} pts · ${level.toUpperCase()} ${formatMultiplier(v.multiplier)} (${v.score.total} / ${MAX_SCORE})`;
+  const multiplier = typeof v.effectiveMultiplier === "number" ? v.effectiveMultiplier : v.multiplier;
+  return `${v.finalScore} pts · ${level.toUpperCase()} ${formatMultiplier(multiplier)} (${v.score.total} / ${MAX_SCORE})`;
 }
