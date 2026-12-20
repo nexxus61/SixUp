@@ -439,6 +439,7 @@ const scoreFields = (final) => ({
 const v2ResultFields = (r) => ({
   baseScore: r.baseScore, accuracy: null, maxMultiplier: r.maxMultiplier, effectiveMultiplier: r.effectiveMultiplier,
   finalScore: r.finalScore, won: r.won, shieldsBroken: r.shieldsBroken, kBeforeFirstError: r.kBeforeFirstError,
+  correctLocks: r.correctLocks,
   secondShieldRuleApplied: r.secondShieldRuleApplied, toolTaxPct: r.toolTaxPct, effBeforeTax: r.effBeforeTax,
   toolsUsed: r.toolsUsed, errorLog: r.errorLog, snapshotAtError2: r.snapshotAtError2, mV1: r.mV1,
   shadowScoreV1: r.shadowScoreV1, approxShown: r.approxShown, rangeShown: r.rangeShown,

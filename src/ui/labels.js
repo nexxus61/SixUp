@@ -2,7 +2,7 @@
 // (src/i18n/index.js); in English the output is exactly the one of earlier phases.
 
 import { accuracyPercent, DIFFICULTY_LABELS, formatMultiplier, isValidBonusThreshold } from "../engine/index.js";
-import { i18n, t } from "../i18n/index.js";
+import { i18n, t, tn } from "../i18n/index.js";
 
 const GENERIC = { asc: ["sort.lowest", "sort.highest"], desc: ["sort.highest", "sort.lowest"] };
 
@@ -72,11 +72,45 @@ export function labelSizeClass(label) {
  *          shieldIntact: boolean}} finishedView
  */
 export function scoreBreakdownText(finishedView) {
+  if (finishedView.scoringVersion === 2) return scoreBreakdownTextV2(finishedView);
   const { score, orderAccuracy, preShieldCorrectCount, shieldIntact } = finishedView;
   const order = `${orderAccuracy.correctPairs}/${orderAccuracy.totalPairs}`
     + (score.orderAccuracyBonus ? ` +${score.orderAccuracyBonus}` : "");
   const g0 = shieldIntact ? "G₀ —" : `G₀ ${preShieldCorrectCount}${score.preShieldBonus ? ` +${score.preShieldBonus}` : ""}`;
   return t("finish.breakdown", { placement: score.basePoints, order, g0, speed: score.speedBonus });
+}
+
+/**
+ * v2 breakdown (Phase 4B-5). Won: "Placement 790 · Clean locks 3 +30 · Speed +42" (band, correct locks before
+ * the first error); partial: "In place 3/6 +420 · Order 10/15 +20 · Locks 2 +30 · Speed +18".
+ */
+function scoreBreakdownTextV2(view) {
+  const { score, orderAccuracy } = view;
+  if (view.won) {
+    const k = Math.min(view.kBeforeFirstError ?? 0, 4);
+    const locks = view.errors === 0 ? "—" : `${k}${score.preShieldBonus ? ` +${score.preShieldBonus}` : ""}`;
+    return t("finish.breakdownWon", { placement: score.basePoints, locks, speed: score.speedBonus });
+  }
+  return t("finish.breakdownPartial", {
+    placement: `${view.correctCount}/6 +${score.basePoints}`,
+    order: `${orderAccuracy.correctPairs}/${orderAccuracy.totalPairs} +${score.orderAccuracyBonus}`,
+    locks: `${view.correctLocks} +${score.preShieldBonus}`, speed: score.speedBonus,
+  });
+}
+
+/** v2 shield result: "🛡️ Perfect Shield" / "💥 1/2 shields" / "💥 Out of shields" (prefix: finish | share | card). */
+export function shieldResultText(view, prefix = "finish") {
+  if (view.errors === 0) return t(`${prefix}.perfectShield`);
+  if (view.won) return t(`${prefix}.shieldsWon`, { broken: view.shieldsBroken, max: view.shieldsMax });
+  return t(`${prefix}.outOfShields`);
+}
+
+/** v2 multiplier: "×1.15", or with tools "×1.15 (incl. −3% tool)" ("×1.15 (araç −%3 dahil)"). */
+export function multiplierWithToolsText(view) {
+  const mult = formatMultiplier(view.effectiveMultiplier);
+  const count = Array.isArray(view.toolsUsed) ? view.toolsUsed.length : 0;
+  if (!count || !view.toolTaxPct) return mult;
+  return tn("finish.multTools", count, { mult, tax: t("tools.tax", { pct: view.toolTaxPct }) });
 }
 
 /** "You #3 → Actual #4" */
@@ -122,6 +156,9 @@ export function playLevelText(level, multiplier) {
 export function multiplierEquationText(finishedView) {
   if (!DIFFICULTY_LABELS[finishedView.difficulty] || !Number.isInteger(finishedView.finalScore)) return null;
   const base = finishedView.score.total;
+  if (finishedView.scoringVersion === 2) {               // one multiplier, tools included (Phase 4B-5)
+    return t("finish.equationV2", { base, mult: multiplierWithToolsText(finishedView), final: finishedView.finalScore });
+  }
   if (!isValidBonusThreshold(finishedView.bonusThreshold)) {
     return `${base} ${formatMultiplier(finishedView.multiplier).replace("×", "× ")} = ${finishedView.finalScore}`;
   }

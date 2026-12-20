@@ -1,15 +1,18 @@
 // SixUp — briefing, finish summary, loading skeleton and error screens. Phase 4B-4: every text in the active
 // language (src/i18n/index.js), card names and values included; rendering again after a language switch is safe.
 
-import { DIFFICULTY_LABELS, DIFFICULTY_LEVELS, formatDuration, formatMultiplier, MAX_SCORE } from "../engine/index.js";
+import {
+  DIFFICULTY_LABELS, DIFFICULTY_LEVELS, formatDuration, formatMultiplier, isV2Puzzle, MAX_SCORE,
+} from "../engine/index.js";
 import { i18n, t } from "../i18n/index.js";
 import { h, ICONS } from "./dom.js";
 import {
   cardLabel, doneLevelText, levelName, localPrompt, localSortLabel, localTitle, multiplierEquationText, playLevelText,
-  rankChangeText, scoreBreakdownText, splitSortLabel, starsText, upToText,
+  rankChangeText, scoreBreakdownText, shieldResultText, splitSortLabel, starsText, upToText,
 } from "./labels.js";
 import { createLogoBadge } from "./logoBadge.js";
 import { sourceRefToUrl } from "./sourceLinks.js";
+import { levelToolsStrip } from "./toolLabels.js";
 
 /** "daily" | "practice" | "sandbox" for a game mode and the sandbox flag. */
 export function screenVariant(mode, sandbox = false) {
@@ -76,6 +79,8 @@ export function renderDifficultyPicker({ preview, selected, onSelect, games = nu
     const level = event.target?.value;
     if (!DIFFICULTY_LEVELS.includes(level)) return;
     for (const option of options) option.classList.toggle("is-selected", option.dataset.level === level);
+    const strip = fieldset.parentNode?.querySelector("#level-strip");
+    if (strip) strip.textContent = levelToolsStrip(level) ?? "";
     onSelect?.(level);
   });
   return fieldset;
@@ -89,6 +94,9 @@ export function renderBriefing({ puzzle, mode, dayNumber, onPlay, variant = scre
   const { top, bottom } = splitSortLabel(localSortLabel(puzzle), puzzle.direction);
   const eyebrow = (BRIEFING_EYEBROW[variant] ?? BRIEFING_EYEBROW.daily)(dayNumber);
   const prompt = localPrompt(puzzle.categoryId, puzzle.prompt);
+  const v2 = isV2Puzzle(puzzle);
+  // Phase 4B-5: one line under the picker for the selected level ("2 shields · exact value −3% · compare −3%")
+  const stripText = difficulty && v2 ? levelToolsStrip(difficulty.selected) : null;
   return h("section", { class: "briefing", "aria-labelledby": "briefing-title" },
     h("div", { class: "briefing__head" },
       createLogoBadge({ size: 72, animated: true, label: t("briefing.logo") }),
@@ -102,11 +110,13 @@ export function renderBriefing({ puzzle, mode, dayNumber, onPlay, variant = scre
       h("ul", { class: "rules__list" },
         h("li", { text: t("briefing.rule.move") }),
         h("li", { text: t("briefing.rule.lock") }),
-        h("li", { text: t("briefing.rule.shield") }),
+        v2 ? h("li", { text: t("briefing.rule.shields") }) : h("li", { text: t("briefing.rule.shield") }),
+        v2 ? h("li", { text: t("briefing.rule.tools") }) : null,
         h("li", { text: t("briefing.rule.finish") }),
         h("li", { text: t("briefing.rule.speed") }),
         h("li", { class: "hof-note", text: t("briefing.rule.hof") }))),
     difficulty ? renderDifficultyPicker(difficulty) : null,
+    stripText ? h("p", { class: "level-strip", id: "level-strip", text: stripText }) : null,
     BRIEFING_NOTE[variant] ? h("p", { class: "briefing__hint", text: BRIEFING_NOTE[variant]() }) : null,
     h("button", { class: "btn btn--primary btn--block", type: "button", id: "play-btn", onclick: onPlay,
                   text: t("briefing.play") }),
@@ -184,9 +194,13 @@ export function renderOtherModes({ current, preview, games, onPlay, onView = nul
 export function renderFinish({ view, onShare, onCopy, variant = screenVariant(view.mode), modes = null }) {
   const eyebrow = t(`finish.eyebrow.${variant === "sandbox" || variant === "practice" ? variant : "daily"}`);
   const note = variant === "sandbox" || variant === "practice" ? t(`finish.note.${variant}`) : null;
-  const shield = view.shieldIntact
-    ? h("span", { class: "pill pill--shield", text: t("finish.perfectShield") })
-    : h("span", { class: "pill pill--broken", text: t("finish.brokenShield", { count: view.preShieldCorrectCount }) });
+  const v2 = view.scoringVersion === 2;
+  const clean = v2 ? view.errors === 0 : view.shieldIntact;
+  const shield = v2
+    ? h("span", { class: `pill ${clean ? "pill--shield" : "pill--broken"}`, id: "finish-shield", text: shieldResultText(view) })
+    : clean
+      ? h("span", { class: "pill pill--shield", text: t("finish.perfectShield") })
+      : h("span", { class: "pill pill--broken", text: t("finish.brokenShield", { count: view.preShieldCorrectCount }) });
   return h("section", { class: "finish", "aria-labelledby": "finish-score" },
     isPerfectFinish(view)
       ? h("div", { class: "finish__logo" }, createLogoBadge({ size: 56, celebrate: true, label: t("finish.perfectLogo") }))
@@ -199,7 +213,9 @@ export function renderFinish({ view, onShare, onCopy, variant = screenVariant(vi
           `${i18n.levelUpper(view.difficulty)} `,
           h("span", { class: "pill__stars", "aria-hidden": "true", text: starsText(view.difficultyStars) }),
           ` · ${upToText(view.multiplier)}`),
-        h("p", { class: "finish__math", id: "finish-math", text: multiplierEquationText(view) }))
+        h("p", { class: "finish__math", id: "finish-math", text: multiplierEquationText(view) }),
+        v2 && view.secondShieldRuleApplied
+          ? h("p", { class: "finish__rule-note", id: "second-shield-note", text: t("finish.secondShield") }) : null)
       : null,
     h("div", { class: "finish__meta" },
       shield,

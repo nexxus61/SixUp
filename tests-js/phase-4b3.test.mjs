@@ -755,7 +755,11 @@ test("UI texts: stars, level badge, equation, archive badge, share text and card
 
   const spec = specOf(5);
   const category = categories.get(spec.categoryId);
-  const puzzle = createDayPuzzles({ spec, category }).puzzleFor("hard");
+  // 4B-5: the v1 (accuracy brake) lines of a game saved before scoring v2; v2 lines: tests-js/phase-4b5.test.mjs
+  const day = createDayPuzzles({ spec, category });
+  const today = day.puzzleFor("hard");
+  const puzzle = day.puzzleFor("hard", { multiplier: today.multiplier, difficultyStars: today.difficultyStars,
+                                        bonusThreshold: BONUS_THRESHOLD, drawVersion: DRAW_VERSION, scoringVersion: 1 });
   const view = getPublicView(finish(puzzle));
   assert.equal(multiplierEquationText(view), `Base ${view.score.total} · Accuracy ${accuracyPercent(view.score.total)}% → `
     + `${formatMultiplier(view.effectiveMultiplier)} = ${view.finalScore}`);

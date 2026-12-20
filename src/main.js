@@ -7,13 +7,13 @@
 // game state, timer, shield and card order, and never changes the day's cards, levels or scores.
 
 import {
-  createGameState, DIFFICULTY_LEVELS, formatDuration, getDayNumber, getPublicView, lockSlot,
-  reorderUnlocked, swapSlots,
+  createGameState, DIFFICULTY_LEVELS, formatDuration, getDayNumber, getPublicView, isV2Puzzle, lockSlot,
+  reorderUnlocked, swapSlots, useGameTool,
 } from "./engine/index.js";
 import {
   ARCHIVE_WINDOW_DAYS, loadManifest, loadPuzzle, loadTurkishItems, resolveAllowedDay,
 } from "./data/loader.js";
-import { i18n, t } from "./i18n/index.js";
+import { i18n, t, tn } from "./i18n/index.js";
 import { CLASSIC_SLOT, createLocalStore, summarizeFinishedState } from "./storage/localStore.js";
 import { openArchive } from "./ui/archiveDrawer.js";
 import { createBoard } from "./ui/board.js";
@@ -23,7 +23,7 @@ import { createSimulatedCrash, renderCrashScreen } from "./ui/crashScreen.js";
 import { ICONS } from "./ui/dom.js";
 import { closeAllDialogs, createDrawer, wireDialog } from "./ui/drawer.js";
 import { openFeedback } from "./ui/feedback.js";
-import { levelName, localTitle, rejectedDayMessage } from "./ui/labels.js";
+import { cardLabel, levelName, localTitle, rejectedDayMessage } from "./ui/labels.js";
 import {
   createAdminGate, createSandboxController, guardStore, openSandboxTools,
 } from "./ui/sandbox.js";
@@ -33,7 +33,9 @@ import { createShareCardBlob, formatShareText, shareCardFile, shareFileName } fr
 import { openStats } from "./ui/statsDrawer.js";
 import { initTheme } from "./ui/theme.js";
 import { showToast } from "./ui/toast.js";
-import { clearWarningOnMove, updateWarningOnLock, warningText } from "./ui/warningState.js";
+import { compareResultText, toolBadges } from "./ui/toolLabels.js";
+import { createToolbar } from "./ui/toolbar.js";
+import { clearWarningOnMove, updateWarningOnLock, warningFromLockEvent, warningText } from "./ui/warningState.js";
 import {
   createDiagnosticSnapshot, difficultyLogDetail, errorSummary, formatCrashReport, formatLogLine, logger,
 } from "./utils/logger.js";
@@ -68,6 +70,7 @@ const gameStore = guardStore(store, () => sandbox.isActive());
 const app = {
   today: 0, dayNumber: 0, mode: "daily", sandbox: false,
   manifest: null, puzzle: null, day: null, classicPuzzle: null, state: null, badge: null, selected: null,
+  toolPick: null,                                           // v2: { type, first } while a tool waits for its card(s)
   timerId: 0, finishTimer: 0, loadToken: 0,
   stopCountdown: null, shareBlob: null, crashed: false, backfilled: false,
   sandboxGames: new Map(),                                  // Sandbox only: this session's finished levels (memory)
@@ -155,6 +158,10 @@ const board = createBoard({
   onLock: guard(handleLock),
   onDragStart: () => { app.selected = null; },
 });
+
+// Phase 4B-5: the tactical tool bar sits under the board (v2 hands only; hidden otherwise).
+const toolbar = createToolbar({ onPick: guard(handleToolPick), onCancel: guard(cancelToolPick) });
+board.el.append(toolbar.el);
 
 const variant = () => screenVariant(app.mode, app.sandbox);
 /** Engine mode of a new game: Sandbox games are never leaderboard-eligible. */
@@ -427,6 +434,7 @@ function show(view, node) {
 }
 
 function route() {
+  if (app.state?.status !== "playing") app.toolPick = null;
   renderChrome();
   const screen = variant();
   if (!app.state) {
@@ -459,7 +467,11 @@ function route() {
 }
 
 function renderBoard() {
-  board.render({ state: app.state, view: getPublicView(app.state), selected: app.selected, badge: app.badge });
+  const view = getPublicView(app.state);
+  const v2 = isV2Puzzle(app.state.puzzle);
+  board.render({ state: app.state, view, selected: app.selected, badge: app.badge,
+                 toolBadges: v2 ? toolBadges(app.state.toolsUsed, app.state.puzzle) : null, pick: app.toolPick });
+  toolbar.render({ tools: v2 ? view.tools : null, pick: app.toolPick, playing: app.state.status === "playing" });
   renderHud();
 }
 
@@ -482,10 +494,20 @@ function renderHud() {
   const state = app.state;
   els.hud.hidden = !state;
   if (!state) return;
-  const intact = state.shieldIntact;
-  els.shield.className = `hud__shield hud__shield--${intact ? "intact" : "broken"}`;
-  els.shield.innerHTML = intact ? ICONS.shield : ICONS.shieldBroken;
-  els.shield.setAttribute("aria-label", t(intact ? "hud.shieldIntact" : "hud.shieldBroken"));
+  if (isV2Puzzle(state.puzzle)) {                            // Phase 4B-5: one icon per shield of the level
+    const max = state.puzzle.shieldsMax;
+    const left = Math.max(0, max - state.errors);
+    els.shield.className = `hud__shield hud__shields${left === 0 ? " hud__shield--broken" : ""}`;
+    els.shield.innerHTML = Array.from({ length: max }, (_, i) => (i < left
+      ? `<span class="hud__shield-icon is-intact">${ICONS.shield}</span>`
+      : `<span class="hud__shield-icon is-broken">${ICONS.shieldBroken}</span>`)).join("");
+    els.shield.setAttribute("aria-label", t("hud.shields", { left, max }));
+  } else {
+    const intact = state.shieldIntact;
+    els.shield.className = `hud__shield hud__shield--${intact ? "intact" : "broken"}`;
+    els.shield.innerHTML = intact ? ICONS.shield : ICONS.shieldBroken;
+    els.shield.setAttribute("aria-label", t(intact ? "hud.shieldIntact" : "hud.shieldBroken"));
+  }
   if (state.status === "finished") els.timer.textContent = formatDuration(state.result.elapsedMs);
   else tick();
 }
@@ -562,6 +584,10 @@ function commitMove(next, type, from, to) {
 function handleTap(slotIndex) {
   const state = app.state;
   if (state?.status !== "playing") return;
+  if (app.toolPick) {
+    handleToolTarget(slotIndex);
+    return;
+  }
   if (state.slots[slotIndex].lockState !== "unlocked") {
     app.selected = null;
     renderBoard();
@@ -586,6 +612,7 @@ function handleLock(slotIndex) {
   const { state, event } = lockSlot(app.state, slotIndex, Date.now());
   if (event.type === "noop") return;
   app.state = state;
+  app.toolPick = null;
   app.badge = updateWarningOnLock(app.badge, event, state);
   if (app.selected === slotIndex || event.autoLockedSlot?.slotIndex === app.selected || event.finished) {
     app.selected = null;
@@ -595,8 +622,13 @@ function handleLock(slotIndex) {
   renderBoard();
   if (event.type === "shield-broken") {
     board.shake(slotIndex);
-    showToast(t("toast.shieldBroken", { warning: warningText(app.badge) }),
+    const left = isV2Puzzle(state.puzzle) ? ` · ${tn("toast.shieldsLeft", event.shieldsLeft)}` : "";
+    showToast(t("toast.shieldBroken", { warning: warningText(app.badge) }) + left,
       { type: app.badge?.severity === "yellow" ? "warning-yellow" : "warning-red" });
+  } else if (event.type === "out-of-shields") {               // v2: no shield left, the hand ends (partial)
+    board.shake(slotIndex);
+    showToast(t("toast.outOfShields", { warning: warningText(warningFromLockEvent({ ...event, type: "shield-broken" })) }),
+      { type: "warning-red" });
   }
   if (event.finished) {
     logger.info("game-finish", {
@@ -604,12 +636,78 @@ function handleLock(slotIndex) {
       ...difficultyLogDetail(app.puzzle), effectiveMultiplier: state.result.effectiveMultiplier,
       accuracy: state.result.accuracy === null ? null : Math.round(state.result.accuracy * 1000) / 1000,
       elapsedMs: state.result.elapsedMs, correctCount: state.result.correctCount, shieldIntact: state.shieldIntact,
+      ...(isV2Puzzle(state.puzzle) ? {
+        scoringVersion: 2, errors: state.result.errors, won: state.result.won, toolTaxPct: state.result.toolTaxPct,
+        secondShieldRuleApplied: state.result.secondShieldRuleApplied, shadowScoreV1: state.result.shadowScoreV1,
+      } : {}),
     });
     if (app.sandbox && app.puzzle.difficulty) app.sandboxGames.set(app.puzzle.difficulty, state);
     recordResult();
     stopTimer();
     clearTimeout(app.finishTimer);
     app.finishTimer = window.setTimeout(guard(route), FINISH_DELAY_MS);
+  }
+}
+
+// ---------------------------------------------------------------- tactical tools (Phase 4B-5, v2 hands)
+const TOOL_REFUSALS = { "locked-target": "tools.refused.locked", "both-locked": "tools.refused.bothLocked",
+                        "already-used": "tools.refused.used" };
+
+/** Tap on a tool button: start picking its card(s); a second tap on the same tool cancels. */
+function handleToolPick(type) {
+  if (app.state?.status !== "playing" || !isV2Puzzle(app.state.puzzle)) return;
+  app.toolPick = app.toolPick?.type === type ? null : { type, first: null };
+  app.selected = null;
+  renderBoard();
+}
+
+function cancelToolPick() {
+  if (!app.toolPick) return;
+  app.toolPick = null;
+  renderBoard();
+}
+
+/** A card tap while a tool is picking: the value tool's card, or the 1st / 2nd card of a compare. */
+function handleToolTarget(slotIndex) {
+  const pick = app.toolPick;
+  const slot = app.state.slots[slotIndex];
+  const id = slot.cardId;
+  let targets;
+  if (pick.type === "compare") {
+    if (!pick.first) {
+      app.toolPick = { ...pick, first: id };
+      renderBoard();
+      return;
+    }
+    if (pick.first === id) {                                   // the same card again: pick the first one anew
+      app.toolPick = { ...pick, first: null };
+      renderBoard();
+      return;
+    }
+    targets = [pick.first, id];
+  } else {
+    targets = [id];
+  }
+  const { state, event } = useGameTool(app.state, { type: pick.type, targets }, Date.now());
+  if (event.type === "noop") {
+    logger.info("tool-refused", { type: pick.type, reason: event.reason });
+    if (event.reason === "locked-target" || event.reason === "both-locked") {
+      if (pick.type === "compare") app.toolPick = { ...pick, first: null };
+    } else {
+      app.toolPick = null;
+    }
+    showToast(t(TOOL_REFUSALS[event.reason] ?? "tools.refused.used"), { type: "warning-yellow" });
+    renderBoard();
+    return;
+  }
+  app.state = state;
+  app.toolPick = null;
+  logger.info("tool-use", { type: event.entry.type, taxPct: event.entry.taxPct, usedAtSec: event.entry.usedAtSec });
+  save();
+  renderBoard();
+  if (event.entry.type === "compare") {
+    const { categoryId, cardsById } = state.puzzle;
+    showToast(compareResultText(event.entry, (cardId) => cardLabel(categoryId, cardsById[cardId])), { type: "success", ms: 3200 });
   }
 }
 
