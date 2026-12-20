@@ -192,18 +192,65 @@ class FakeWikidataTitles:
         return FakeResponse(json.dumps(body).encode("utf-8"))
 
 
-class Router:
-    """Sends each request to the fake of its host."""
+class FakeRedirects:
+    """Serves action=query&redirects=1 (Phase 4B-3f) from {title: target} or {title: (target, fragment)}.
 
-    def __init__(self, wikidata, pageviews, vital):
-        self.by_host = {"www.wikidata.org": wikidata, "wikimedia.org": pageviews, "en.wikipedia.org": vital}
+    `normalize` maps a requested title to its normalized form first; a page in `missing` does not exist.
+    Every other title is an existing article that is not a redirect.
+    """
+
+    def __init__(self, redirects: dict | None = None, normalize: dict | None = None, missing=()):
+        self.redirects = {k: (v if isinstance(v, tuple) else (v, None)) for k, v in (redirects or {}).items()}
+        self.normalize, self.missing = normalize or {}, set(missing)
+        self.queries: list[dict[str, str]] = []
+        self.requests = []
 
     def __call__(self, request, timeout, source):
-        host = urllib.parse.urlsplit(request.full_url).hostname
-        return self.by_host[host](request, timeout, source)
+        ef.check_host(request.full_url, source)
+        self.requests.append(request)
+        query = {k: v[0] for k, v in urllib.parse.parse_qs(urllib.parse.urlsplit(request.full_url).query).items()}
+        self.queries.append(query)
+        assert (query["action"], query["redirects"], query["format"]) == ("query", "1", "json"), query
+        assert "prop" not in query, query
+        requested = query["titles"].split("|")
+        assert 1 <= len(requested) <= 50, len(requested)
+        normalized = [{"from": t, "to": self.normalize[t]} for t in requested if t in self.normalize]
+        titles = [self.normalize.get(t, t) for t in requested]
+        redirected = []
+        for t in titles:
+            if t in self.redirects:
+                entry = {"from": t, "to": self.redirects[t][0]}
+                if self.redirects[t][1]:
+                    entry["tofragment"] = self.redirects[t][1]
+                redirected.append(entry)
+        pages = []
+        for t in dict.fromkeys(self.redirects.get(t, (t, None))[0] for t in titles):
+            page = {"ns": 0, "title": t}
+            if t in self.missing:
+                page["missing"] = True
+            else:
+                page["pageid"] = 1000 + len(pages)
+            pages.append(page)
+        body = {"batchcomplete": True, "query": {"normalized": normalized, "redirects": redirected, "pages": pages}}
+        return FakeResponse(json.dumps(body).encode("utf-8"))
+
+
+class Router:
+    """Sends each request to the fake of its host; en.wikipedia.org: Talk: categories (prop=categories) to the
+    vital fake, redirect resolution (4B-3f) to the redirects fake (by default: no title is a redirect)."""
+
+    def __init__(self, wikidata, pageviews, vital, redirects=None):
+        self.by_host = {"www.wikidata.org": wikidata, "wikimedia.org": pageviews, "en.wikipedia.org": vital}
+        self.redirects = redirects if redirects is not None else FakeRedirects()
+
+    def __call__(self, request, timeout, source):
+        parts = urllib.parse.urlsplit(request.full_url)
+        if parts.hostname == "en.wikipedia.org" and "prop" not in urllib.parse.parse_qs(parts.query):
+            return self.redirects(request, timeout, source)
+        return self.by_host[parts.hostname](request, timeout, source)
 
     def count(self) -> int:
-        return sum(len(fake.requests) for fake in self.by_host.values())
+        return sum(len(fake.requests) for fake in self.by_host.values()) + len(self.redirects.requests)
 
 
 def category(cid: str, items: list[dict]) -> dict:
@@ -466,15 +513,17 @@ class PopularityCommandLine(unittest.TestCase):
         self.assertEqual(self.fame("countries-x"), {"AAA": 0.5, "BBB": 1.0, "CCC": 0.5}, "overrides reach neutral items")
         alpha = json.loads((self.cats / "alpha-height.json").read_text(encoding="utf-8"))
         names = [s["name"] for s in alpha["sources"]]
-        self.assertEqual(len(names), 4)
+        self.assertEqual(len(names), 5)
         self.assertTrue(names[1].startswith(ef.WIKIDATA_SOURCE_PREFIX))
-        self.assertEqual(names[2], f"{ef.PAGEVIEWS_SOURCE_PREFIX} (alpha-height, 5 titles, 2025-12..2026-11, 4 with data)")
-        self.assertEqual(names[3], f"{ef.VITAL_SOURCE_PREFIX} (alpha-height, 5 titles, 1 requests)")
+        self.assertEqual(names[2], f"{ef.REDIRECTS_SOURCE_PREFIX} (alpha-height, 5 titles, 0 redirected, 1 requests)")
+        self.assertEqual(names[3], f"{ef.PAGEVIEWS_SOURCE_PREFIX} (alpha-height, 5 titles, 2025-12..2026-11, 4 with data)")
+        self.assertEqual(names[4], f"{ef.VITAL_SOURCE_PREFIX} (alpha-height, 5 titles, 1 requests)")
         for entry in alpha["sources"]:
             self.assertEqual(set(entry), {"name", "url", "retrievedAt", "sha256", "bytes"})
             self.assertEqual(len(entry["sha256"]), 64)
-        self.assertEqual(alpha["sources"][2]["url"], ef.PAGEVIEWS_API_URL)
-        self.assertEqual(alpha["sources"][3]["url"], "https://en.wikipedia.org/w/api.php")
+        self.assertEqual(alpha["sources"][2]["url"], "https://en.wikipedia.org/w/api.php")
+        self.assertEqual(alpha["sources"][3]["url"], ef.PAGEVIEWS_API_URL)
+        self.assertEqual(alpha["sources"][4]["url"], "https://en.wikipedia.org/w/api.php")
         pv_fake = router.by_host["wikimedia.org"]
         self.assertEqual(sorted(pv_fake.titles), ["Item A", "Item B", "Item C", "Item D", "Item E"])
         components = json.loads((self.root / "data" / "raw" / "fame" / "components.json").read_text(encoding="utf-8"))
@@ -534,14 +583,15 @@ class PopularityCommandLine(unittest.TestCase):
     def test_sitelinks_only_skips_pageviews_and_vital(self):
         router = self.router()
         self.assertEqual(self.run_main(router, "--sitelinks-only"), 0)
-        self.assertEqual((len(router.by_host["wikimedia.org"].requests), len(router.by_host["en.wikipedia.org"].requests)),
-                         (0, 0))
+        self.assertEqual((len(router.by_host["wikimedia.org"].requests), len(router.by_host["en.wikipedia.org"].requests),
+                          len(router.redirects.requests)), (0, 0, 0))
         self.assertEqual(self.fame(), {"Q100": 0.0, "Q101": 0.8, "Q102": 0.9, "Q103": 0.6, "Q104": 0.3, "Q105": 1.0})
         alpha = json.loads((self.cats / "alpha-height.json").read_text(encoding="utf-8"))
         self.assertEqual(len(alpha["sources"]), 2)
-        # a full run after it adds the two popularity entries; a sitelinks-only run removes them again
+        # a full run after it adds the three popularity entries (redirects, pageviews, vital articles); a
+        # sitelinks-only run removes them again
         self.assertEqual(self.run_main(self.router()), 0)
-        self.assertEqual(len(json.loads((self.cats / "alpha-height.json").read_text(encoding="utf-8"))["sources"]), 4)
+        self.assertEqual(len(json.loads((self.cats / "alpha-height.json").read_text(encoding="utf-8"))["sources"]), 5)
         self.assertEqual(self.run_main(self.router(), "--sitelinks-only"), 0)
         self.assertEqual(len(json.loads((self.cats / "alpha-height.json").read_text(encoding="utf-8"))["sources"]), 2)
 

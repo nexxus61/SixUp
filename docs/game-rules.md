@@ -120,7 +120,7 @@ Speed factor: `S(t) = 1` for `t ≤ 10 s`, else `S(t) = 1 / (1 + (t − 10) / 60
   The breakdown of the base score now starts with `Placement` (the tier points: 880, 700 or 140 per card in
   place) so that "Base" only names the 0..1000 score.
 
-## 7. Difficulty Levels & Score Multiplier (Phase 4B-3, scale 4B-3c, accuracy brake 4B-3e)
+## 7. Difficulty Levels & Score Multiplier (Phase 4B-3, scale 4B-3c, accuracy brake 4B-3e, targets 4B-3f)
 
 - **Levels.** Before Play the player picks **Easy**, **Medium** or **Hard** (default: the last level picked
   while it is still open, Medium the first time). The briefing shows each level's maximum multiplier
@@ -154,6 +154,12 @@ Speed factor: `S(t) = 1` for `t ≤ 10 s`, else `S(t) = 1 / (1 + (t − 10) / 60
   neutral: every item 0.5. Missing or invalid values also count as 0.5; a category whose items are all 0.5
   draws all three levels from the whole category, and they differ only by `E` (lowest, median, highest
   candidate).
+  - *4B-3d / 4B-3f:* once the Enrich fame workflow has written the popularity data, `famePercentile` is
+    `round(min(100, pageviews percentile + Vital Articles bonus) / 100, 4)` (12-month median Wikipedia
+    pageviews of the item's enwiki article, in-category percentile; +20 / +10 / +5 for Vital Articles level
+    1–3 / 4 / 5; `data/fame_overrides.json` last). *4B-3f:* the Pageviews API does not follow redirects, so every
+    enwiki title is first resolved to its target article (`action=query&redirects=1`, 50 titles per request)
+    and the pageviews and Vital Articles level are read under that target (`Taiwan Island` → its article).
 - **Model** (per card *i*, inside its own category):
   - `z_i` = percentile rank of the value: `rank / (n − 1)` over the whole category (0-based ascending ranks;
     equal values share their average rank; one item → 0.5). No 10–90 % clipping.
@@ -184,11 +190,12 @@ Speed factor: `S(t) = 1` for `t ≤ 10 s`, else `S(t) = 1 / (1 + (t − 10) / 60
 
   | Level | base | dynamic range | `E` range `lo … hi` | Multiplier range |
   |---|---|---|---|---|
-  | Easy | ×1.00 | +0.40 | 0.25 … 0.68 | ×1.00 … ×1.40 |
-  | Medium | ×1.30 | +0.65 | 1.00 … 1.68 | ×1.30 … ×1.95 |
+  | Easy | ×1.00 | +0.40 | 0.25 … 0.72 | ×1.00 … ×1.40 |
+  | Medium | ×1.30 | +0.65 | 1.00 … 1.73 | ×1.30 … ×1.95 |
   | Hard | ×1.70 | +0.80 | 2.20 … 4.05 | ×1.70 … ×2.50 |
 
-  (`E` ranges of 4B-3e; 4B-3c used Easy 0.30 … 0.85, Medium 1.10 … 1.88, Hard 2.20 … 3.95.)
+  (`E` ranges of 4B-3f; 4B-3e used Easy 0.25 … 0.68, Medium 1.00 … 1.68 and the same Hard range; 4B-3c used
+  Easy 0.30 … 0.85, Medium 1.10 … 1.88, Hard 2.20 … 3.95.)
 
   On every day the levels are strictly ordered: Medium ≥ Easy + 0.05 and Hard ≥ Medium + 0.05 (this always stays
   inside each level's own range: Easy ≤ ×1.40 → Medium ≤ ×1.45; Medium ≤ ×1.95 → Hard ≤ ×2.00). The `E` ranges are
@@ -202,9 +209,18 @@ Speed factor: `S(t) = 1` for `t ≤ 10 s`, else `S(t) = 1 / (1 + (t − 10) / 60
     disjoint draw so that the old draw reproduces those ceiling shares gives an estimated 7–9 % at the ceiling
     per level with the ranges above (5–7 % if only the mean `E` is scaled). Until the Enrich fame workflow
     writes the pageviews data the pool keeps the 4B-3c sitelinks ranks, whose `E` is higher (0.57 / 1.55 /
-    3.20): there Easy and Medium sit at their ceiling on about a quarter of the days and Hard on ~9 %. The
-    tests check 5–10 % per level on the pageviews data and a 20–30 % / 20–30 % / 5–10 % transition band on
-    the sitelinks ranks.
+    3.20): there Easy and Medium sat at their ceiling on about a quarter of the days and Hard on ~9 %.
+  - *4B-3f fine-tuning:* the first real pageviews run (Enrich fame, `dry_run: false`, after 4B-3e) measured
+    Easy at its ceiling on 10.1 % (37/365, mean `E` 0.43), Medium on 11.8 % (43/365, mean `E` 1.40) and Hard on
+    8.5 % (31/365, mean `E` 3.07). Hard stays as it is; Easy's `hi` moves 0.68 → 0.72 and Medium's 1.68 → 1.73.
+    A level reaches its ceiling once the rounded multiplier does, i.e. from `E ≥ lo + 0.9375 · (hi − lo)` for
+    Easy (0.653 → 0.691) and `E ≥ lo + (0.625 / 0.65) · (hi − lo)` for Medium (1.654 → 1.702). Mapping the per-day
+    `E` tail of the 365 days onto the measured shares (both a pure scale and a scale + shift fitted to the mean
+    `E`) gives Easy 27–28 days (7.4–7.7 %) and Medium 27–28 days (7.4–7.7 %), clear of both 5 % and 10 %. (A
+    Medium `hi` of 1.76–1.80 would land at 4.9–6.6 %: the Medium tail is dense, since Medium keeps the median
+    candidate.) On the sitelinks ranks the new ranges put Easy at its ceiling on 20.8 %, Medium on 19.5 % and Hard
+    on 9.0 % of the days. The tests check 5–10 % per level on the pageviews data and a 15–25 % / 15–25 % / 5–10 %
+    transition band on the sitelinks ranks.
 - **Stars (1–5).** Straight from the final (rounded) multiplier, monotone:
 
   | Stars | Multiplier |

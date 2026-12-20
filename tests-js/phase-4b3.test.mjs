@@ -316,10 +316,12 @@ test("real pool: over a year the dynamic part spreads each level across its rang
 });
 
 /**
- * Ceiling band per level. DIFFICULTY_TARGETS (4B-3e) are tuned for the 4B-3d pageviews + Vital Articles data:
- * there each level must sit at its ceiling on 5–10 % of the days. Until the Enrich fame workflow writes that
- * data the pool keeps the 4B-3c sitelinks ranks, whose E is higher (Easy 0.57 / Medium 1.55 / Hard 3.20 with the
- * disjoint draw): the transition band there is Easy and Medium 20–30 % (26.6 % / 28.2 % measured), Hard 5–10 %.
+ * Ceiling band per level. DIFFICULTY_TARGETS (4B-3e, Easy / Medium re-tuned 4B-3f) are tuned for the 4B-3d
+ * pageviews + Vital Articles data: there each level must sit at its ceiling on 5–10 % of the days (4B-3f aims at
+ * ~7–8 % for Easy and Medium; the first real run of the 4B-3e targets gave 10.1 % / 11.8 % / 8.5 %). Until the
+ * Enrich fame workflow writes that data the pool keeps the 4B-3c sitelinks ranks, whose E is higher (Easy 0.57 /
+ * Medium 1.55 / Hard 3.20 with the disjoint draw): the transition band there is Easy and Medium 15–25 % (20.8 % /
+ * 19.5 % measured with the 4B-3f targets; 26.6 % / 28.2 % with the 4B-3e ones), Hard 5–10 % (9.0 %).
  * A pool with pageviews on only some categories is never accepted.
  */
 function ceilingBands() {
@@ -327,7 +329,7 @@ function ceilingBands() {
     return { data: "pageviews + Vital Articles", bands: { easy: [5, 10], medium: [5, 10], hard: [5, 10] } };
   }
   assert.equal(POPULARITY_CATEGORIES, 0, `pageviews data on ${POPULARITY_CATEGORIES}/${categories.size} categories only`);
-  return { data: "sitelinks (transition)", bands: { easy: [20, 30], medium: [20, 30], hard: [5, 10] } };
+  return { data: "sitelinks (transition)", bands: { easy: [15, 25], medium: [15, 25], hard: [5, 10] } };
 }
 
 test("real pool: each level sits at its ceiling on 5–10 % of the days with real fame data (no inflation)", NEEDS_FAME, () => {
