@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SixUp - Phase 4B-3 / 4B-3b / 4B-3c / 4B-3d: fame enrichment of the verified data pool.
+"""SixUp - Phase 4B-3 / 4B-3b / 4B-3c / 4B-3d / 4B-3f: fame enrichment of the verified data pool.
 
 Adds `famePercentile` (0..1, 1 = most famous) to every item of every data/categories/*.json file,
 for the difficulty layer of the game engine (src/engine/difficulty.js, docs/game-rules.md §7).
@@ -16,6 +16,13 @@ Phase 4B-3d (default) — a popularity score per item, in four steps:
      with at least PAGEVIEWS_INTERVAL_S between two request starts (<= 20 requests/s), the same
      User-Agent and 429 / 5xx backoff. A title the API answers with 404 (or without a month in the
      window), and an item without an enwiki title, falls back to its in-category sitelinks percentile.
+  1b. Redirects (Phase 4B-3f): the Pageviews API does not follow Wikipedia redirects (a redirect title such
+     as "Taiwan Island" only gets the few views of the redirect page itself), so the unique enwiki titles are
+     resolved first, in one batched pass per category:
+       https://en.wikipedia.org/w/api.php?action=query&redirects=1&titles=A|B|…&format=json&formatversion=2
+     (<= 50 titles per request, `normalized` and `redirects` followed, also to a section `#…` of the target).
+     Pageviews and the Vital Articles lookup then use the target (canonical) title; a title that is not a
+     redirect, or whose target is missing, stays as it is. The report lists the resolved titles.
   3. Vital Articles bonus: the categories of the English Wikipedia `Talk:` pages
        https://en.wikipedia.org/w/api.php?action=query&prop=categories&titles=Talk:A|Talk:B|…&cllimit=max
      (<= 50 titles per request, `continue` followed) give the level of `Wikipedia level-N vital articles`
@@ -40,7 +47,7 @@ Rules (docs/data-pipeline-standards.md):
       --source qlever: the earlier QLever SPARQL path (one flat `VALUES` query per category,
           <= 150 QIDs, 1.5 s between queries). It gives no enwiki titles, so every item keeps its
           sitelinks percentile (plus overrides).
-    Hosts: www.wikidata.org (sitelinks), wikimedia.org (pageviews), en.wikipedia.org (Talk: categories),
+    Hosts: www.wikidata.org (sitelinks), wikimedia.org (pageviews), en.wikipedia.org (redirects, Talk: categories),
     qlever.dev (--source qlever) — each request only to its own host (allow-list checked on redirects too);
     query.wikidata.org never.
   * Every request: a time limit and at most 5 attempts; HTTP 429 and 5xx are retried after the
@@ -87,10 +94,11 @@ Usage:
   python scripts/enrich_fame.py [--root PATH] [--source wikidata|qlever] [--offline-raw DIR]
                                 [--user-agent TEXT] [--resume] [--sitelinks-only] [--as-of YYYY-MM-DD]
                                 [--overrides PATH]
-    --offline-raw DIR  read the per-category caches from DIR/<category>.json (+ .pageviews.json and
-                       .vital.json) instead of the network (e.g. data/raw/fame from an earlier run).
-    --resume           reuse the caches in data/raw/fame/ of an earlier, interrupted run: sitelinks and
-                       vital caches when they cover every QID / title, pageviews title by title (same
+    --offline-raw DIR  read the per-category caches from DIR/<category>.json (+ .redirects.json,
+                       .pageviews.json and .vital.json) instead of the network (e.g. data/raw/fame from an
+                       earlier run); without a .redirects.json the titles are used unresolved.
+    --resume           reuse the caches in data/raw/fame/ of an earlier, interrupted run: sitelinks,
+                       redirects and vital caches when they cover every QID / title, pageviews title by title (same
                        12-month window); request only the rest.
     --as-of DATE       the pageviews window ends with the last complete month before DATE (default: today, UTC).
 """
@@ -118,7 +126,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SCRIPT_VERSION = "1.3.0"
+SCRIPT_VERSION = "1.4.0"
 GENERATOR = f"scripts/enrich_fame.py v{SCRIPT_VERSION}"
 FIELD = "famePercentile"
 NEUTRAL_FAME = 0.5
@@ -157,6 +165,12 @@ ENWIKI_API_URL = "https://en.wikipedia.org/w/api.php"
 VITAL_BATCH = 50                           # titles per action=query request
 VITAL_MAX_CONTINUE = 20                    # `continue` rounds per batch
 VITAL_CACHE_FORMAT = "sixup-fame-vital/1"
+# Phase 4B-3f: the Pageviews API counts a title as it is (a redirect page gets only the views of the
+# redirect itself), so every enwiki title is resolved to its target article first.
+REDIRECT_BATCH = 50                        # titles per action=query&redirects=1 request
+REDIRECT_MAX_HOPS = 5                      # normalized / redirect steps followed per title
+REDIRECTS_CACHE_FORMAT = "sixup-fame-redirects/1"
+REDIRECT_EXAMPLES = 5                      # examples per category in the report
 VITAL_CATEGORY_RE = re.compile(r"^Category:Wikipedia level-([1-5]) vital articles(?: in .+)?$")
 VITAL_BONUS = {1: 20, 2: 20, 3: 20, 4: 10, 5: 5}   # on the 0..100 scale; not vital -> 0
 VITAL_MIN_TITLES_FOR_GUARD = 200           # this many titles and no vital article at all -> fail
@@ -172,8 +186,9 @@ QLEVER_SOURCE_PREFIX = "QLever Wikidata SPARQL: sitelinks for famePercentile"
 WIKIDATA_TITLE_SOURCE_PREFIX = "Wikidata API wbgetentities (enwiki titles): sitelinks for famePercentile"
 PAGEVIEWS_SOURCE_PREFIX = "Wikimedia Pageviews API: 12-month median user views for famePercentile"
 VITAL_SOURCE_PREFIX = "English Wikipedia API: Vital Articles levels (Talk page categories) for famePercentile"
+REDIRECTS_SOURCE_PREFIX = "English Wikipedia API: redirect targets of the enwiki titles for famePercentile"
 FAME_SOURCE_PREFIXES = (WIKIDATA_SOURCE_PREFIX, WIKIDATA_TITLE_SOURCE_PREFIX, QLEVER_SOURCE_PREFIX,
-                        PAGEVIEWS_SOURCE_PREFIX, VITAL_SOURCE_PREFIX)
+                        PAGEVIEWS_SOURCE_PREFIX, VITAL_SOURCE_PREFIX, REDIRECTS_SOURCE_PREFIX)
 
 # Phase 4B-3c: categories without QIDs whose items are looked up by English Wikipedia title.
 TITLE_SITE = "enwiki"
@@ -859,6 +874,93 @@ def pageviews_digest(titles: list[str], records: dict[str, dict]) -> str:
 
 
 # --------------------------------------------------------------------------
+# Phase 4B-3f: enwiki redirects resolved before the pageviews requests
+# --------------------------------------------------------------------------
+def redirects_url(titles: list[str]) -> str:
+    """action=query&redirects=1 for 1..50 article titles (no prop: only the resolution is needed)."""
+    if not titles or len(titles) > REDIRECT_BATCH:
+        raise DataError(f"a redirects batch needs 1..{REDIRECT_BATCH} titles (got {len(titles)})")
+    if any(not str(t).strip() or "|" in str(t) for t in titles):
+        raise DataError("invalid title in batch (empty or containing '|')")
+    params = {"action": "query", "redirects": "1", "titles": "|".join(titles), "format": "json",
+              "formatversion": "2"}
+    return ENWIKI_API_URL + "?" + urllib.parse.urlencode(params)
+
+
+def parse_redirects(data: bytes, requested: list[str], label: str) -> dict[str, dict]:
+    """{requested title: {"target": canonical title, "fragment": section or None}} of one response.
+
+    The requested title is followed through `normalized` and `redirects` (at most REDIRECT_MAX_HOPS
+    steps) to its page. A title whose page is missing or invalid, or that leads off the wiki
+    (`interwiki`), keeps itself as its target (it is looked up as it is, as before Phase 4B-3f). An API
+    `error` raises FetchError.
+    """
+    try:
+        parsed = json.loads(data.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError) as exc:
+        raise FetchError(f"{label}: response is not JSON — first 300 chars: {data[:300]!r}") from exc
+    if isinstance(parsed, dict) and isinstance(parsed.get("error"), dict):
+        error = parsed["error"]
+        raise FetchError(f"{label}: API error {error.get('code')!r}: {error.get('info')!r}")
+    query = parsed.get("query") if isinstance(parsed, dict) else None
+    if not isinstance(query, dict):
+        keys = ", ".join(sorted(parsed)) if isinstance(parsed, dict) else type(parsed).__name__
+        raise FetchError(f"{label}: no `query` object (top-level keys: {keys}); first 300 chars: {data[:300]!r}")
+
+    def entries(block: str):
+        value = query.get(block)
+        value = value.values() if isinstance(value, dict) else value if isinstance(value, list) else []
+        return [e for e in value if isinstance(e, dict) and e.get("from") and e.get("to")]
+
+    normalized = {str(e["from"]): str(e["to"]) for e in entries("normalized")}
+    redirects = {str(e["from"]): (str(e["to"]), str(e["tofragment"]) if e.get("tofragment") else None)
+                 for e in entries("redirects")}
+    interwiki = {str(e.get("title")) for e in (query.get("interwiki") or []) if isinstance(e, dict)}
+    pages = query.get("pages")
+    pages = pages.values() if isinstance(pages, dict) else pages if isinstance(pages, list) else []
+    existing = {str(p["title"]) for p in pages                        # formatversion 1 marks them with ""
+                if isinstance(p, dict) and p.get("title") and "missing" not in p and "invalid" not in p}
+    out: dict[str, dict] = {}
+    for title in requested:
+        target, fragment = title, None
+        for _ in range(REDIRECT_MAX_HOPS):
+            if target in normalized:
+                target = normalized[target]
+            elif target in redirects:
+                target, fragment = redirects[target]
+            else:
+                break
+        if target == title or target in interwiki or target not in existing:
+            out[title] = {"target": title, "fragment": None}
+        else:
+            out[title] = {"target": target, "fragment": fragment}
+    return out
+
+
+def fetch_redirect_targets(titles: list[str], *, user_agent: str, label: str, pacer: Pacer
+                           ) -> tuple[dict[str, dict], list[bytes]]:
+    """({title: {"target", "fragment"}} for every unique title, the raw responses in request order)."""
+    unique = list(dict.fromkeys(titles))
+    targets: dict[str, dict] = {}
+    responses: list[bytes] = []
+    for batch in chunked(unique, REDIRECT_BATCH):
+        pacer.wait()
+        request_label = f"{label} [request {len(responses) + 1}, {len(batch)} titles]"
+        status, data = http_fetch(redirects_url(batch), user_agent=user_agent, label=request_label,
+                                  source=SOURCE_ENWIKI)
+        if status != 200:
+            raise FetchError(f"{request_label}: HTTP {status}")
+        responses.append(data)
+        targets.update(parse_redirects(data, batch, request_label))
+    return targets, responses
+
+
+def redirected_titles(targets: dict[str, dict]) -> list[tuple[str, str, str | None]]:
+    """[(title, target, fragment)] of the titles that resolve to another page, in title order."""
+    return [(t, r["target"], r.get("fragment")) for t, r in targets.items() if r["target"] != t]
+
+
+# --------------------------------------------------------------------------
 # Phase 4B-3d: Wikipedia Vital Articles (categories of the Talk: pages)
 # --------------------------------------------------------------------------
 def talk_title(title: str) -> str:
@@ -1351,6 +1453,58 @@ def pageviews_for_category(cid: str, titles: list[str], window: dict, *, user_ag
     return {"window": window, "retrievedAt": retrieved, "requests": requests, "titles": records}
 
 
+def load_redirects_cache(path: Path) -> dict:
+    """{"targets": {title: {"target", "fragment"}}, "sha256", "bytes", "retrievedAt", "requests"} of a
+    <category>.redirects.json."""
+    parsed = _read_json(path, "redirects")
+    if not isinstance(parsed, dict) or parsed.get("format") != REDIRECTS_CACHE_FORMAT:
+        raise FetchError(f"{path}: not a {REDIRECTS_CACHE_FORMAT} cache")
+    targets = parsed.get("targets")
+    if not (isinstance(targets, dict) and all(
+            isinstance(r, dict) and isinstance(r.get("target"), str) and r["target"].strip()
+            and (r.get("fragment") is None or isinstance(r.get("fragment"), str)) for r in targets.values())):
+        raise FetchError(f"{path}: invalid `targets`")
+    for key in ("sha256", "retrievedAt"):
+        if not isinstance(parsed.get(key), str) or not parsed[key]:
+            raise FetchError(f"{path}: cache lacks `{key}`")
+    return {"targets": {t: {"target": r["target"], "fragment": r.get("fragment")} for t, r in targets.items()},
+            "sha256": parsed["sha256"], "bytes": int(parsed.get("bytes", 0)),
+            "retrievedAt": parsed["retrievedAt"], "requests": int(parsed.get("requests", 0))}
+
+
+def redirects_for_category(cid: str, titles: list[str], *, user_agent: str, offline_raw: Path | None,
+                           resume: bool, raw_dir: Path, pacer: Pacer) -> dict | None:
+    """The redirects cache of a category (see load_redirects_cache), from the network or a cache covering
+    every title. --offline-raw without DIR/<cid>.redirects.json (caches of a run before Phase 4B-3f): None,
+    the titles are then used as they are."""
+    unique = list(dict.fromkeys(titles))
+    name = f"{cid}.redirects.json"
+    if offline_raw is not None:
+        if not (offline_raw / name).is_file():
+            print(f"  [offline] {cid}: no {name}; enwiki titles are used unresolved", flush=True)
+            return None
+        cache = load_redirects_cache(offline_raw / name)
+        if not all(t in cache["targets"] for t in unique):
+            raise FetchError(f"{offline_raw / name}: does not cover every title")
+        return cache
+    if resume and (raw_dir / name).is_file():
+        try:
+            cache = load_redirects_cache(raw_dir / name)
+        except FetchError:
+            cache = None
+        if cache is not None and all(t in cache["targets"] for t in unique):
+            print(f"  [cached] {cid}: reusing {raw_dir / name}", flush=True)
+            return cache
+    targets, responses = fetch_redirect_targets(unique, user_agent=user_agent,
+                                                label=f"{REDIRECTS_SOURCE_PREFIX} ({cid})", pacer=pacer)
+    cache = {"targets": targets, "sha256": responses_digest(responses), "bytes": sum(len(r) for r in responses),
+             "retrievedAt": utc_now_iso(), "requests": len(responses)}
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    (raw_dir / name).write_text(json.dumps(dict(cache, format=REDIRECTS_CACHE_FORMAT, endpoint=ENWIKI_API_URL),
+                                           indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    return cache
+
+
 def load_vital_cache(path: Path) -> dict:
     """{"levels": {title: 0..5}, "sha256", "bytes", "retrievedAt", "requests"} of a <category>.vital.json."""
     parsed = _read_json(path, "vital")
@@ -1408,6 +1562,8 @@ def popularity_report_lines(rows: list[dict], popularity: dict) -> list[str]:
              "pageviews_percentile = in-category percentile (0-100, ties share their average rank) of the 12-month "
              "median; without an enwiki title or pageviews (404) the item's sitelinks percentile stands in.",
              "- Vital Articles bonus: level 1-3 +20, level 4 +10, level 5 +5.",
+             "- Redirects (Phase 4B-3f): every enwiki title is resolved first (`action=query&redirects=1`, 50 titles "
+             "per request); pageviews and the Vital Articles lookup use the target article's title.",
              f"- Overrides (`{popularity.get('overridesFile', 'data/fame_overrides.json')}`) are applied last "
              "(value / 100).", "",
              "| Category | Items | enwiki titles | Pageviews | Fallback (sitelinks) | Vital 1-3 / 4 / 5 | Overrides |",
@@ -1418,6 +1574,15 @@ def popularity_report_lines(rows: list[dict], popularity: dict) -> list[str]:
             continue
         lines.append(f"| {r['id']} | {r['n']} | {pop['titles']} | {pop['withViews']} | {pop['fallback']} | "
                      f"{pop['vital13']} / {pop['vital4']} / {pop['vital5']} | {pop['overrides']} |")
+    lines += ["", redirect_summary_line(rows)]
+    redirected = [r for r in rows if (r.get("popularity") or {}).get("redirects")]
+    if redirected:
+        lines += ["", "## Redirected enwiki titles (Phase 4B-3f: pageviews of the target)", ""]
+        for r in redirected:
+            pairs = r["popularity"]["redirects"]
+            shown = ", ".join(redirect_label(t, target, fragment) for t, target, fragment in pairs[:REDIRECT_EXAMPLES])
+            more = f" (and {len(pairs) - REDIRECT_EXAMPLES} more)" if len(pairs) > REDIRECT_EXAMPLES else ""
+            lines.append(f"- **{r['id']}** — {len(pairs)}: {shown}{more}")
     unused = popularity.get("unused") or []
     lines += ["", f"- Overrides applied to no item (no match, or a `category_id:item_id` key took precedence): "
                   f"{', '.join(unused) if unused else 'none'}."]
@@ -1433,9 +1598,26 @@ def popularity_report_lines(rows: list[dict], popularity: dict) -> list[str]:
     return lines
 
 
+def redirect_label(title: str, target: str, fragment: str | None) -> str:
+    """"Taiwan Island → Taiwan" (a redirect to a section: "A → B#Section")."""
+    return f"{title} → {target}" + (f"#{fragment}" if fragment else "")
+
+
+def redirect_summary_line(rows: list[dict]) -> str:
+    """One line: how many items were read under their redirect target, with up to 5 examples."""
+    pops = [r["popularity"] for r in rows if r.get("popularity")]
+    items = sum(p.get("redirected", 0) for p in pops)
+    pairs = [pair for p in pops for pair in p.get("redirects") or []]
+    sections = sum(1 for _, _, fragment in pairs if fragment)
+    examples = ", ".join(redirect_label(*pair) for pair in pairs[:REDIRECT_EXAMPLES])
+    return (f"- Redirects resolved (Phase 4B-3f): {items} item(s) in {sum(1 for p in pops if p.get('redirected'))} "
+            f"categories ({len(pairs)} unique enwiki titles, {sections} to a section) were read under their target "
+            f"title" + (f" — e.g. {examples}." if examples else "."))
+
+
 def write_report(path: Path, rows: list[dict], generated_at: str, popularity: dict | None = None) -> None:
     lines = [
-        "# SixUp — Fame enrichment report (Phase 4B-3b / 4B-3c / 4B-3d)", "",
+        "# SixUp — Fame enrichment report (Phase 4B-3b / 4B-3c / 4B-3d / 4B-3f)", "",
         f"- Generator: `{GENERATOR}`; generated {generated_at}.",
         "- Field: `famePercentile` = in-category percentile rank of Wikidata sitelinks "
         "(`len(sitelinks)` from the Wikidata API `wbgetentities`, or `wikibase:sitelinks` via QLever); "
@@ -1493,11 +1675,25 @@ def window_label(window: dict) -> str:
     return f"{month_label(window['months'][0])}..{month_label(window['months'][-1])}"
 
 
-def popularity_sources(cid: str, unique_titles: list[str], pv: dict, vital: dict) -> list[dict]:
-    """The `sources` entries of the pageviews and the vital articles requests of one category."""
+def popularity_sources(cid: str, unique_titles: list[str], pv: dict, vital: dict,
+                       redirects: dict | None = None, enwiki_titles: list[str] | None = None) -> list[dict]:
+    """The `sources` entries of the redirects (4B-3f), pageviews and vital articles requests of one category.
+
+    unique_titles are the titles pageviews and vital articles were read for (the redirect targets);
+    enwiki_titles the unique enwiki titles of the items, as resolved by `redirects` (None: no resolution).
+    """
     records = pv["titles"]
     with_data = sum(1 for t in unique_titles if records[t]["views"])
-    return [
+    entries: list[dict] = []
+    if redirects is not None:
+        names = enwiki_titles or []
+        moved = sum(1 for t in names if redirects["targets"][t]["target"] != t)
+        entries.append({
+            "name": f"{REDIRECTS_SOURCE_PREFIX} ({cid}, {len(names)} titles, {moved} redirected, "
+                    f"{redirects['requests']} requests)",
+            "url": ENWIKI_API_URL, "retrievedAt": redirects["retrievedAt"], "sha256": redirects["sha256"],
+            "bytes": redirects["bytes"]})
+    return entries + [
         {"name": f"{PAGEVIEWS_SOURCE_PREFIX} ({cid}, {len(unique_titles)} titles, {window_label(pv['window'])}, "
                  f"{with_data} with data)",
          "url": PAGEVIEWS_API_URL, "retrievedAt": pv["retrievedAt"],
@@ -1542,6 +1738,7 @@ def main(argv: list[str] | None = None) -> int:
     pacer = Pacer(SOURCES[args.source]["pause"])
     pv_pacer = RatePacer(PAGEVIEWS_INTERVAL_S)
     vital_pacer = Pacer(SOURCES[SOURCE_ENWIKI]["pause"])
+    redirect_pacer = Pacer(SOURCES[SOURCE_ENWIKI]["pause"])
     window = pageviews_window(args.as_of or dt.datetime.now(dt.timezone.utc).date())
     overrides_path = args.overrides or args.root / OVERRIDES_PATH
     outputs: list[tuple[Path, str]] = []
@@ -1608,24 +1805,37 @@ def main(argv: list[str] | None = None) -> int:
             levels = [0] * n
             present = list(dict.fromkeys(t for t in enwiki if t))
             pv_with_data = 0
+            canonical: list[str | None] = list(enwiki)
+            moved: list[tuple[str, str, str | None]] = []
             if present and not args.sitelinks_only:
-                pv = pageviews_for_category(cid, present, window, user_agent=args.user_agent,
+                # Phase 4B-3f: resolve redirects first; pageviews and vital articles use the target title
+                redirects = redirects_for_category(cid, present, user_agent=args.user_agent,
+                                                   offline_raw=args.offline_raw, resume=args.resume,
+                                                   raw_dir=raw_dir, pacer=redirect_pacer)
+                target_of = ({t: redirects["targets"][t]["target"] for t in present} if redirects is not None
+                             else {t: t for t in present})
+                canonical = [target_of[t] if t else None for t in enwiki]
+                if redirects is not None:
+                    moved = redirected_titles({t: redirects["targets"][t] for t in present})
+                targets = list(dict.fromkeys(target_of[t] for t in present))
+                pv = pageviews_for_category(cid, targets, window, user_agent=args.user_agent,
                                             offline_raw=args.offline_raw, resume=args.resume, raw_dir=raw_dir,
                                             pacer=pv_pacer)
                 used_window = pv["window"]
-                medians = [median_views(pv["titles"][t]["views"]) if t else None for t in enwiki]
-                pv_with_data = sum(1 for t in present if pv["titles"][t]["views"])
-                vital = vital_for_category(cid, present, user_agent=args.user_agent, offline_raw=args.offline_raw,
+                medians = [median_views(pv["titles"][t]["views"]) if t else None for t in canonical]
+                pv_with_data = sum(1 for t in targets if pv["titles"][t]["views"])
+                vital = vital_for_category(cid, targets, user_agent=args.user_agent, offline_raw=args.offline_raw,
                                            resume=args.resume, raw_dir=raw_dir, pacer=vital_pacer)
-                levels = [vital["levels"][t] if t else 0 for t in enwiki]
-                vital_checked += len(present)
-                vital_found += sum(1 for t in present if vital["levels"][t])
-                enriched["sources"] = list(enriched.get("sources", [])) + popularity_sources(cid, present, pv, vital)
+                levels = [vital["levels"][t] if t else 0 for t in canonical]
+                vital_checked += len(targets)
+                vital_found += sum(1 for t in targets if vital["levels"][t])
+                enriched["sources"] = list(enriched.get("sources", [])) + popularity_sources(
+                    cid, targets, pv, vital, redirects, present)
             scores = popularity_scores(sitelinks_pct, medians, levels)
             comp_items = []
             applied = 0
-            for item, title, count, slp, median, level, score in zip(items, enwiki, counts, sitelinks_pct,
-                                                                      medians, levels, scores):
+            for item, title, target, count, slp, median, level, score in zip(
+                    items, enwiki, canonical, counts, sitelinks_pct, medians, levels, scores):
                 override = override_for(overrides, cid, item)
                 if override is not None:
                     used_overrides.add(override[0])
@@ -1638,6 +1848,7 @@ def main(argv: list[str] | None = None) -> int:
                 item[FIELD] = fame
                 comp_items.append({
                     "id": item.get("id"), "label": item.get("label"), "qid": item_qid(item), "enwikiTitle": title,
+                    "pageviewsTitle": target,
                     "sitelinks": count, "sitelinksPercentile": slp, "pageviewsMedian": median,
                     "pageviewsPercentile": None if score["pageviewsPercentile"] is None
                     else round(score["pageviewsPercentile"], 2),
@@ -1650,6 +1861,7 @@ def main(argv: list[str] | None = None) -> int:
                 "uniqueWithViews": pv_with_data, "fallback": sum(1 for m in medians if m is None),
                 "vital13": sum(1 for lv in levels if 1 <= lv <= 3), "vital4": levels.count(4),
                 "vital5": levels.count(5), "overrides": applied,
+                "redirected": sum(1 for t, c in zip(enwiki, canonical) if t and c != t), "redirects": moved,
                 "fame": [item[FIELD] for item in items]}
             check_unchanged(data, enriched)
             outputs.append((path, dump_category(enriched)))
@@ -1673,9 +1885,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  [warn] override {key!r} was applied to no item", flush=True)
     enriched_count = sum(1 for r in rows if not r["neutral"])
     unmatched_count = sum(len(r.get("unmatched", [])) for r in rows)
+    redirected_count = sum((r.get("popularity") or {}).get("redirected", 0) for r in rows)
+    if mode != "sitelinks-only":
+        print(redirect_summary_line(rows), flush=True)
     print(f"PASSED: {len(rows)} categories ({enriched_count} by sitelinks, {len(rows) - enriched_count} neutral, "
           f"{unmatched_count} unmatched title(s) at 0.5; mode {mode}; {len(used_overrides)} override(s); "
-          f"{pacer.requests} sitelinks, {pv_pacer.requests} pageviews and {vital_pacer.requests} vital requests); "
+          f"{redirected_count} item(s) read under their redirect target; {pacer.requests} sitelinks, "
+          f"{redirect_pacer.requests} redirects, {pv_pacer.requests} pageviews and {vital_pacer.requests} vital "
+          "requests); "
           "now run scripts/validate_data_pool.py and scripts/audit_fame.py")
     return 0
 

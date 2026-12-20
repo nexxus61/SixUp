@@ -1,5 +1,6 @@
-// SixUp engine — difficulty layer (Phase 4B-3, scale 4B-3c, accuracy brake and disjoint hands 4B-3e): Easy /
-// Medium / Hard hands, the day's maximum score multiplier and the accuracy-braked final score.
+// SixUp engine — difficulty layer (Phase 4B-3, scale 4B-3c, accuracy brake and disjoint hands 4B-3e, targets
+// re-tuned 4B-3f): Easy / Medium / Hard hands, the day's maximum score multiplier and the accuracy-braked final
+// score.
 // Pure ES2022: no DOM, no storage, no network. Spec: docs/game-rules.md §7.
 //
 // Model (per card i of the hand, inside its own category):
@@ -71,10 +72,15 @@ export const PAIR_COUNT = (HAND_SIZE * (HAND_SIZE - 1)) / 2;  // 15
  * same pool). Estimated ceiling share on that data: Easy 6–8 %, Medium 6–8 %, Hard 6–9 %. Until the
  * enrichment workflow writes it, the pool still has the 4B-3c sitelinks ranks, whose E is higher: there
  * Easy and Medium sit at their ceiling on about a quarter of the days (Hard ~9 %).
+ * Phase 4B-3f: the first real pageviews run (Enrich fame, dry_run false) put Easy at its ceiling on 10.1 %
+ * (37/365, mean E 0.43), Medium on 11.8 % (43/365, mean E 1.40) and Hard on 8.5 % (31/365, mean E 3.07). Easy's
+ * hi moved 0.68 → 0.72 and Medium's 1.68 → 1.73 (Hard unchanged): mapping the per-day E tail of the current pool
+ * onto those measured shares puts both at about 7–8 % (Easy 27–28 days, Medium 27–28 days). On the sitelinks
+ * ranks (transition) Easy now sits at its ceiling on 20.8 % and Medium on 19.5 % of the days.
  */
 export const DIFFICULTY_TARGETS = Object.freeze({
-  easy: Object.freeze([0.25, 0.68]),
-  medium: Object.freeze([1.0, 1.68]),
+  easy: Object.freeze([0.25, 0.72]),
+  medium: Object.freeze([1.0, 1.73]),
   hard: Object.freeze([2.2, 4.05]),
 });
 /** Fame pools tried in order (share of the category, most famous first) until a valid hand is drawn. */

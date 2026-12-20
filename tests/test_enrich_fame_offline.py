@@ -744,7 +744,7 @@ class TitleCommandLine(unittest.TestCase):
         self.assertEqual(fame["Togo"], 0.0)
         self.assertEqual(fame["Atlantis"], 0.5)
         self.assertEqual(fame["Ireland"], round(5 / 9, 4))
-        source = area["sources"][-3]
+        source = area["sources"][-4]
         self.assertEqual(source["name"], f"{ef.WIKIDATA_TITLE_SOURCE_PREFIX} (country-area, 11 items, 2 requests)")
         self.assertEqual(source["url"], ef.WIKIDATA_API_URL)
         self.assertEqual(set(source), {"name", "url", "retrievedAt", "sha256", "bytes"})
@@ -761,12 +761,14 @@ class TitleCommandLine(unittest.TestCase):
         self.assertEqual((cache["mode"], cache["requests"], cache["unmatched"]), ("titles", 2, ["Atlantis"]))
         self.assertEqual(cache["qids"]["United States"], "Q500")
         self.assertEqual(cache["enwiki"]["United States"], "United States")
-        # 4B-3d: the matched enwiki titles were asked for pageviews (10 titles) and vital levels (1 batch)
+        # 4B-3d: the matched enwiki titles were asked for pageviews (10 titles) and vital levels (1 batch);
+        # 4B-3f: first resolved in one redirects batch (none of them is a redirect here)
         self.assertEqual(sum(1 for url in self.popularity if "wikimedia.org" in url), 10)
         self.assertIn("/user/Republic_of_Ireland/monthly/", " ".join(self.popularity))
-        self.assertEqual([s["name"].split(":")[0] for s in area["sources"][-3:]],
-                         ["Wikidata API wbgetentities (enwiki titles)", "Wikimedia Pageviews API",
-                          "English Wikipedia API"])
+        self.assertEqual([s["name"].split(":")[0] for s in area["sources"][-4:]],
+                         ["Wikidata API wbgetentities (enwiki titles)", "English Wikipedia API",
+                          "Wikimedia Pageviews API", "English Wikipedia API"])
+        self.assertTrue(area["sources"][-3]["name"].startswith(ef.REDIRECTS_SOURCE_PREFIX), "4B-3f redirects")
 
         first = self.snapshot()
         idle = FakeTitleWikidata({})
