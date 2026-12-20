@@ -42,7 +42,7 @@ test("icons: master logo moved to icons/, every generated icon has the right siz
     assert.equal(pngHasAlpha(file), false, `${name}: opaque (iOS / maskable)`);
   }
   assert.deepEqual(readdirSync(join(ROOT, "icons")).sort(), ["apple-touch-icon.png", "favicon-32.png", "icon-192.png",
-    "icon-512-maskable.png", "icon-512.png", "logo-source.png", "og-card.png"]);
+    "icon-512-maskable.png", "icon-512.png", "logo-source.png", "og-card-tr.png", "og-card.png"]);
 });
 
 test("manifest: relative start_url / scope, standalone, palette colours, any + maskable icons", () => {
@@ -81,10 +81,19 @@ test("index.html: PWA / iOS tags, relative paths only and the Privacy Policy / T
   assert.match(footer, /<a class="site-footer__link" href="\.\/privacy\.html" data-i18n="footer\.privacy" data-i18n-href="\.\/privacy\.html">Privacy Policy<\/a>\s*<a class="site-footer__link" href="\.\/terms\.html" data-i18n="footer\.terms" data-i18n-href="\.\/terms\.html">Terms of Service<\/a>/);
   // main.js points the footer links at the game's language (./privacy.html?lang=tr in Türkçe)
   assert.match(read("src/main.js"), /querySelectorAll\("\[data-i18n-href\]"\)\) el\.setAttribute\("href", legalPageHref\(el\.dataset\.i18nHref, i18n\.getLanguage\(\)\)\)/);
-  // the one absolute href is the canonical URL (share previews); every asset stays relative
-  const canonical = '<link rel="canonical" href="https://nexxus61.github.io/SixUp/">';
-  assert.ok(html.includes(canonical));
-  for (const [, url] of html.replace(canonical, "").matchAll(/(?:href|src)="([^"]+)"/g)) {
+  // the only absolute hrefs are the canonical URL and its EN / TR alternates; every asset stays relative
+  const absolute = [
+    '<link rel="canonical" href="https://nexxus61.github.io/SixUp/">',
+    '<link rel="alternate" hreflang="en" href="https://nexxus61.github.io/SixUp/">',
+    '<link rel="alternate" hreflang="tr" href="https://nexxus61.github.io/SixUp/tr/">',
+    '<link rel="alternate" hreflang="x-default" href="https://nexxus61.github.io/SixUp/">',
+  ];
+  let relativeOnly = html;
+  for (const tag of absolute) {
+    assert.ok(relativeOnly.includes(tag), tag);
+    relativeOnly = relativeOnly.replace(tag, "");
+  }
+  for (const [, url] of relativeOnly.matchAll(/(?:href|src)="([^"]+)"/g)) {
     assert.ok(url.startsWith("./"), `relative path expected: ${url}`);
     assert.ok(existsSync(join(ROOT, url.split("?")[0])), `missing file: ${url}`);
   }

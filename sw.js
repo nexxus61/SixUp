@@ -11,7 +11,9 @@
 //   - anything that is not a GET, or not on this origin: Supabase (*.supabase.co: auth, REST, RPC), Google
 //     OAuth (accounts.google.com, …), Wikidata and GitHub links;
 //   - anything outside this scope;
-//   - URLs that carry an OAuth result (?code=, ?error=, ?access_token=, …): the app must read them live.
+//   - URLs that carry an OAuth result (?code=, ?error=, ?access_token=, …): the app must read them live;
+//   - the Turkish share bridge tr/ (tr/index.html): it only redirects to ./?lang=tr, so the browser loads it
+//     itself (never the app shell in its place, which would break its ../ paths).
 //     (A "#access_token=…" fragment never reaches a Service Worker, and the page reads it itself.)
 
 const CACHE_PREFIX = "sixup-";
@@ -92,6 +94,9 @@ const SHELL = [
 const AUTH_PARAMS = ["code", "state", "error", "error_code", "error_description", "access_token", "refresh_token",
   "provider_token", "token_hash", "type"];
 
+/** Folders inside the scope the Service Worker never answers for (the Turkish share bridge). */
+const BYPASS = ["./tr/"];
+
 const scopeUrl = () => new URL(self.registration?.scope ?? "./", self.location.href);
 
 /** Whether this Service Worker may answer the request at all. */
@@ -101,6 +106,7 @@ function handles(request) {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return false;               // Supabase, Google, Wikidata, GitHub …
   if (!url.href.startsWith(scopeUrl().href)) return false;
+  if (BYPASS.some((path) => url.href.startsWith(new URL(path, scopeUrl()).href))) return false;
   const hash = new URLSearchParams(url.hash.replace(/^#/, ""));
   if (AUTH_PARAMS.some((key) => url.searchParams.has(key) || hash.has(key))) return false;
   if (/\/auth\/|\/callback\b/i.test(url.pathname)) return false;

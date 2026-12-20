@@ -67,6 +67,44 @@ export function readSavedLanguage(storage) {
   }
 }
 
+/** The language a "?lang=en|tr" link asks for ("en" | "tr"), or null. Same rule as index.html's pre-paint script. */
+export function languageFromSearch(search) {
+  const match = /[?&]lang=(en|tr)(?:&|$)/.exec(typeof search === "string" ? search : "");
+  return match ? match[1] : null;
+}
+
+const paramKey = (part) => {
+  const key = part.split("=")[0].replace(/\+/g, " ");
+  try {
+    return decodeURIComponent(key);
+  } catch {
+    return key;
+  }
+};
+
+/**
+ * A "?lang=…" link (the /tr/ share bridge, the legal pages): { lang, cleanUrl }. cleanUrl is the address without
+ * its lang parameter(s); every other query parameter and the #fragment stay byte for byte, so an OAuth return
+ * (?code=…&state=…, #access_token=…) is left for takeAuthCallback(). lang is "en" | "tr", or null for an unknown
+ * value (removed all the same). null when the address has no lang parameter.
+ */
+export function takeLanguageParam(href) {
+  if (typeof href !== "string") return null;
+  const hashAt = href.indexOf("#");
+  const beforeHash = hashAt === -1 ? href : href.slice(0, hashAt);
+  const hash = hashAt === -1 ? "" : href.slice(hashAt);
+  const queryAt = beforeHash.indexOf("?");
+  if (queryAt === -1) return null;
+  const parts = beforeHash.slice(queryAt + 1).split("&");
+  const isLang = (part) => paramKey(part) === "lang";
+  if (!parts.some(isLang)) return null;
+  const query = parts.filter((part) => part !== "" && !isLang(part)).join("&");
+  return {
+    lang: languageFromSearch(beforeHash.slice(queryAt)),
+    cleanUrl: `${beforeHash.slice(0, queryAt)}${query ? `?${query}` : ""}${hash}`,
+  };
+}
+
 /**
  * A link from the game to privacy.html or terms.html in the game's language. Those pages show English unless
  * "?lang=tr" asks otherwise or Türkçe was saved in Settings, so a Turkish game (saved or detected) passes it on.
@@ -246,10 +284,24 @@ export function createI18n(options = {}) {
   }
 
   const api = {
-    /** Detect the language, set <html lang> and start loading its files. { lang, source, ready: Promise }. */
+    /**
+     * Detect the language, set <html lang> and start loading its files. { lang, source, ready: Promise }.
+     * urlLanguage: the language of a "?lang=en|tr" link (takeLanguageParam). It wins and is saved like a
+     * Settings choice (source "link"); anything else is ignored.
+     */
     init(overrides = {}) {
-      Object.assign(deps, overrides);
-      const detected = detectLanguage({ storage: storage(), navigator: deps.navigator ?? globalThis.navigator });
+      const { urlLanguage, ...rest } = overrides;                // one start only: never kept in deps
+      Object.assign(deps, rest);
+      const fromLink = isLanguage(urlLanguage) ? urlLanguage : null;
+      if (fromLink) {
+        try {
+          storage()?.setItem?.(LANGUAGE_STORAGE_KEY, fromLink);
+        } catch {
+          warn("i18n-save-failed", { lang: fromLink });
+        }
+      }
+      const detected = fromLink ? { lang: fromLink, source: "link" }
+        : detectLanguage({ storage: storage(), navigator: deps.navigator ?? globalThis.navigator });
       root()?.setAttribute?.("lang", detected.lang);
       const done = detected.lang === DEFAULT_LANGUAGE
         ? Promise.resolve().then(() => apply(DEFAULT_LANGUAGE))

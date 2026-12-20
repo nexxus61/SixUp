@@ -448,10 +448,20 @@ test("shell: index.html, manifest and icons use relative paths and the right set
   assert.match(html, /<link rel="apple-touch-icon" href="\.\/icons\/apple-touch-icon\.png">/);
   assert.match(html, /<script type="module" src="\.\/src\/main\.js"><\/script>/);
   assert.ok(html.includes(`"${KEYS.theme}"`), "the pre-paint theme script reads the same storage key");
-  // the one absolute href: the canonical URL of the published game (share previews); every asset stays relative
-  const canonical = '<link rel="canonical" href="https://nexxus61.github.io/SixUp/">';
-  assert.ok(html.includes(canonical));
-  for (const [, url] of html.replace(canonical, "").matchAll(/(?:href|src)="([^"]+)"/g)) {
+  // the only absolute hrefs: the canonical URL of the published game and its EN / TR alternates (share
+  // previews, search); every asset stays relative
+  const absolute = [
+    '<link rel="canonical" href="https://nexxus61.github.io/SixUp/">',
+    '<link rel="alternate" hreflang="en" href="https://nexxus61.github.io/SixUp/">',
+    '<link rel="alternate" hreflang="tr" href="https://nexxus61.github.io/SixUp/tr/">',
+    '<link rel="alternate" hreflang="x-default" href="https://nexxus61.github.io/SixUp/">',
+  ];
+  let relativeOnly = html;
+  for (const tag of absolute) {
+    assert.ok(relativeOnly.includes(tag), tag);
+    relativeOnly = relativeOnly.replace(tag, "");
+  }
+  for (const [, url] of relativeOnly.matchAll(/(?:href|src)="([^"]+)"/g)) {
     assert.ok(url.startsWith("./"), `relative path expected: ${url}`);
     assert.ok(existsSync(join(ROOT, url.split("?")[0])), `missing file: ${url}`);
   }

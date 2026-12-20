@@ -87,7 +87,8 @@ no app store needed.
 bulmacayı oynar: bir kategoriden altı kart (yüzölçümüne göre ülkeler, çıkış yılına göre filmler, kuzeyden
 güneye başkentler…) — görevin onları doğru sıraya dizmek.
 
-[**▶ Hemen Oyna**](https://nexxus61.github.io/SixUp/) — ücretsiz, üyelik gerekmez.
+[**▶ Hemen Oyna**](https://nexxus61.github.io/SixUp/tr/) — ücretsiz, üyelik gerekmez. Bu bağlantı oyunu doğrudan Türkçe açar;
+arkadaşlarınla paylaşınca da Türkçe önizleme kartı görünür.
 
 - 🃏 **Her gün üç seviye:** **Kolay**, **Orta** ve **Zor** — her biri kendi altı kartıyla; zorluk arttıkça çarpan büyür.
 - 🛡️ **Kalkanlar ve Kör Mod:** yanlış kilit bir kalkanı kırar ve ipucu verir. Son kalkan da kırılırsa **Kör Mod**
@@ -105,7 +106,7 @@ gerçek değerler açılır. Her gün 00:00 UTC'de (Türkiye saatiyle 03:00) yen
 #### Ana Ekrana Ekle (uygulama olarak yükle)
 
 **iPhone ve iPad (Safari)**
-1. **[nexxus61.github.io/SixUp](https://nexxus61.github.io/SixUp/)** adresini **Safari**'de aç.
+1. **[nexxus61.github.io/SixUp/tr](https://nexxus61.github.io/SixUp/tr/)** adresini **Safari**'de aç.
 2. **Paylaş** düğmesine dokun (yukarı oklu kare).
 3. Aşağı kaydırıp **Ana Ekrana Ekle**'ye dokun.
 4. **Ekle**'ye dokun — SixUp simgesi ana ekranında.

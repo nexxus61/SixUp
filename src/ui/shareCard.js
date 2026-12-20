@@ -11,6 +11,14 @@ import { LOGO_SRC } from "./logoBadge.js";
 
 export const SHARE_URL = "https://nexxus61.github.io/SixUp/";
 export const SHARE_URL_DISPLAY = "nexxus61.github.io/SixUp";
+/** The Turkish share bridge (tr/index.html): a Turkish link preview, then the game in Türkçe (../?lang=tr). */
+export const SHARE_URL_TR = "https://nexxus61.github.io/SixUp/tr/";
+export const SHARE_URL_DISPLAY_TR = "nexxus61.github.io/SixUp/tr";
+
+/** The playable link of a shared result: the Turkish bridge in Türkçe, the game itself in English. */
+export const shareUrlFor = (lang) => (lang === "tr" ? SHARE_URL_TR : SHARE_URL);
+/** The short address printed on the share card image, in the same language. */
+export const shareUrlDisplayFor = (lang) => (lang === "tr" ? SHARE_URL_DISPLAY_TR : SHARE_URL_DISPLAY);
 export const CARD_WIDTH = 1080;
 export const CARD_HEIGHT = 1350;
 export const TONES = Object.freeze({
@@ -49,13 +57,13 @@ export function slotTones(view) {
  *   🏆 846 / 1000 · ⚡ 00:18.4 · 🛡️ Perfect Shield
  *   🟩🟩🟨🟩🟩🟩
  *   Can you beat my score? 👇
- *   https://nexxus61.github.io/SixUp/
+ *   https://nexxus61.github.io/SixUp/          (https://nexxus61.github.io/SixUp/tr/ in Türkçe)
  * With a difficulty level the score part reads "🏆 1731 pts · HARD ×2.08" (final score, level and the
  * effective multiplier the score was earned with, Phase 4B-3e).
  * dayBest: the day's best game ({ finalScore, difficulty }) when two or more levels are finished; when it is
  * another game than this one, a "Today's best: 1950 pts · MEDIUM" line is added.
  */
-export function formatShareText(view, shareUrl = SHARE_URL, { dayBest = null } = {}) {
+export function formatShareText(view, shareUrl = shareUrlFor(i18n.getLanguage()), { dayBest = null } = {}) {
   assertFinished(view);
   const practice = view.mode === "archive" ? t("share.practice") : "";
   const level = leveled(view);
@@ -116,7 +124,7 @@ export function buildShareCardModel(view, { dayBest = null } = {}) {
     toolsUsed: usedTools(view),                             // 🔍 marker (Phase 4B-5)
     slots: slotTones(view).map((tone, i) => ({ slot: i + 1, tone })),
     challenge: best ? t("card.best", { score: best.finalScore }) : t("card.challenge", { score }),
-    url: SHARE_URL_DISPLAY,
+    url: shareUrlDisplayFor(i18n.getLanguage()),
   };
 }
 

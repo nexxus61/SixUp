@@ -6,6 +6,9 @@
   <title>SixUp — Daily Sorting Puzzle</title>
   <meta name="description" content="SixUp is a free daily 6-card ranking trivia game: put six cards in order on Easy, Medium or Hard and climb the global leaderboards. No sign-up needed.">
   <link rel="canonical" href="https://nexxus61.github.io/SixUp/">
+  <link rel="alternate" hreflang="en" href="https://nexxus61.github.io/SixUp/">
+  <link rel="alternate" hreflang="tr" href="https://nexxus61.github.io/SixUp/tr/">
+  <link rel="alternate" hreflang="x-default" href="https://nexxus61.github.io/SixUp/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SixUp">
   <meta property="og:url" content="https://nexxus61.github.io/SixUp/">
@@ -51,10 +54,14 @@
     // Phase 4B-4: pick the language before the first paint, so a Turkish page never flashes English.
     // Same rule as detectLanguage() in src/i18n/index.js (keep the two in sync): a choice saved in Settings
     // ("sixup_lang" = "en" | "tr") wins, else the browser's first language ("tr", "tr-TR", … → "tr"), else "en".
-    // Nothing is written here: only the Settings switch saves a language.
+    // A "?lang=en|tr" link (the /tr/ share bridge, the legal pages) comes first; main.js saves it and takes it
+    // off the address (languageFromSearch() in src/i18n/index.js reads it the same way).
+    // Nothing is written here: only the Settings switch and main.js save a language.
     (function () {
       var lang = null;
-      try { lang = window.localStorage.getItem("sixup_lang"); } catch (e) { /* storage blocked */ }
+      var link = /[?&]lang=(en|tr)(?:&|$)/.exec(window.location.search || "");
+      if (link) lang = link[1];
+      else try { lang = window.localStorage.getItem("sixup_lang"); } catch (e) { /* storage blocked */ }
       if (lang !== "en" && lang !== "tr") {
         var tags = navigator.languages || [];
         var tag = "";
