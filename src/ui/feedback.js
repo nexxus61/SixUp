@@ -8,6 +8,7 @@
 // snapshot only carries the whitelisted fields of createDiagnosticSnapshot() and redacted log lines.
 
 import { formatSnapshot, redactText } from "../utils/logger.js";
+import { t } from "../i18n/index.js";
 import { h } from "./dom.js";
 
 export const ISSUE_URL = "https://github.com/nexxus61/SixUp/issues/new";
@@ -78,26 +79,26 @@ export function openFeedback({ drawer, getSnapshot, copyText, toast, log }) {
   let kind = "bug";
   const tabs = Object.entries(FEEDBACK_KINDS).map(([id, k]) => h("button", {
     class: "segmented__btn", type: "button", role: "tab", id: `feedback-tab-${id}`, dataset: { kind: id },
-    "aria-controls": "feedback-panel", text: k.label,
+    "aria-controls": "feedback-panel", text: t(`feedback.${id}`),
   }));
   const summary = h("input", {
     class: "field__input", id: "feedback-summary", type: "text", maxlength: String(ISSUE_TITLE_MAX),
-    autocomplete: "off", placeholder: "Short summary (optional)",
+    autocomplete: "off", placeholder: t("feedback.summaryPlaceholder"),
   });
   const details = h("textarea", {
     class: "field__input field__input--area", id: "feedback-details", rows: "4", maxlength: "4000",
-    placeholder: "What happened? What did you expect?",
+    placeholder: t("feedback.detailsBug"),
   });
   const attach = h("input", { type: "checkbox", id: "feedback-attach", checked: true });
   const attachRow = h("label", { class: "check", for: "feedback-attach" }, attach,
-    h("span", {}, "Attach diagnostic snapshot",
-      h("small", { class: "check__hint", text: "App version, puzzle day, screen, theme, browser and the last 20 log events. Never your sync key or any answer." })));
+    h("span", {}, t("feedback.attach"),
+      h("small", { class: "check__hint", text: t("feedback.attachHint") })));
   const error = h("p", { class: "field__error", id: "feedback-error", role: "alert", hidden: true });
   const issueLink = h("a", {
     class: "btn btn--primary", id: "feedback-issue", href: ISSUE_URL, target: "_blank", rel: "noopener noreferrer",
-    text: "Open GitHub Issue",
+    text: t("feedback.openIssue"),
   });
-  const copyBtn = h("button", { class: "btn", type: "button", id: "feedback-copy", text: "Copy Report" });
+  const copyBtn = h("button", { class: "btn", type: "button", id: "feedback-copy", text: t("feedback.copy") });
 
   const report = () => formatReport({
     kind, summary: summary.value, details: details.value,
@@ -111,14 +112,14 @@ export function openFeedback({ drawer, getSnapshot, copyText, toast, log }) {
       tab.classList.toggle("is-active", on);
     });
     attachRow.hidden = kind !== "bug";
-    details.placeholder = kind === "bug" ? "What happened? What did you expect?" : "Describe your idea";
+    details.placeholder = t(kind === "bug" ? "feedback.detailsBug" : "feedback.detailsIdea");
     issueLink.href = buildIssueUrl({ kind, summary: summary.value, body: report() });
     if (hasText()) error.hidden = true;
   };
   const requireText = (event) => {
     if (hasText()) return true;
     event?.preventDefault();
-    error.textContent = "Please add a short summary or some details first.";
+    error.textContent = t("feedback.needText");
     error.hidden = false;
     (summary.value ? details : summary).focus();
     return false;
@@ -138,18 +139,18 @@ export function openFeedback({ drawer, getSnapshot, copyText, toast, log }) {
     if (!requireText()) return;
     const ok = await copyText(report());
     log?.("feedback-copy", { kind, ok });
-    toast(ok ? "Report copied to clipboard" : "Couldn't copy — please try again", { type: ok ? "success" : "warning-red" });
+    toast(ok ? t("feedback.copied") : t("toast.copyFailed"), { type: ok ? "success" : "warning-red" });
   });
 
   drawer.setContent(
-    h("div", { class: "segmented", role: "tablist", "aria-label": "Report type" }, tabs),
+    h("div", { class: "segmented", role: "tablist", "aria-label": t("feedback.type") }, tabs),
     h("div", { class: "form", id: "feedback-panel", role: "tabpanel" },
-      h("label", { class: "field" }, h("span", { class: "field__label", text: "Summary" }), summary),
-      h("label", { class: "field" }, h("span", { class: "field__label", text: "Details" }), details),
+      h("label", { class: "field" }, h("span", { class: "field__label", text: t("feedback.summary") }), summary),
+      h("label", { class: "field" }, h("span", { class: "field__label", text: t("feedback.details") }), details),
       attachRow,
       error,
       h("div", { class: "form__actions" }, copyBtn, issueLink),
-      h("p", { class: "form__note", text: "GitHub opens in a new tab. Nothing is sent until you submit it there." })));
+      h("p", { class: "form__note", text: t("feedback.note") })));
   refresh();
   drawer.open();
 }

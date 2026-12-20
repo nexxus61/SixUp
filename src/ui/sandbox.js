@@ -17,7 +17,9 @@ import {
 } from "../engine/index.js";
 import { createMemoryStorage } from "../storage/localStore.js";
 import { formatLogLine } from "../utils/logger.js";
+import { i18n, t } from "../i18n/index.js";
 import { h } from "./dom.js";
+import { levelName, localTitle } from "./labels.js";
 
 export const SANDBOX_SESSION_KEY = "sixup:v1:sandbox";
 export const SANDBOX_TAPS = 5;
@@ -205,17 +207,21 @@ export function findCategoryDay(manifest, categoryId, nearDay) {
 // ---------------------------------------------------------------------------- Tools drawer (DOM)
 /**
  * Text rows of the Sandbox difficulty preview (pure): one per level with its multiplier, stars, E and pool.
- * @param {{dayNumber: number, title: string, sigmaCat: number, rows: {level: string, multiplier: number,
- *          difficultyStars: number, expectedErrors: number, poolShare: number, poolSize: number}[]}} details
+ * Texts in the active language (Phase 4B-4); `categoryId`, when given, localizes the title.
+ * @param {{dayNumber: number, title: string, categoryId?: string, sigmaCat: number, rows: {level: string,
+ *          multiplier: number, difficultyStars: number, expectedErrors: number, poolShare: number,
+ *          poolSize: number}[]}} details
  */
 export function difficultyPreviewLines(details) {
+  const title = details.categoryId ? localTitle(details.categoryId, details.title) : details.title;
   return {
-    heading: `Day #${details.dayNumber} · ${details.title} · σ_cat ${details.sigmaCat.toFixed(2)}`,
+    heading: t("tools.heading", { day: details.dayNumber, title, sigma: details.sigmaCat.toFixed(2) }),
     rows: details.rows.map((row) => ({
       level: row.level,
-      text: `${DIFFICULTY_LABELS[row.level]} ${formatMultiplier(row.multiplier)} · ${"★".repeat(row.difficultyStars)}`
-        + `${"☆".repeat(5 - row.difficultyStars)} · E ${row.expectedErrors.toFixed(2)} · `
-        + `${row.poolShare >= 1 ? "full pool" : `top ${Math.round(row.poolShare * 100)}%`} (${row.poolSize})`,
+      text: `${DIFFICULTY_LABELS[row.level] ? levelName(row.level) : row.level} ${formatMultiplier(row.multiplier)} · `
+        + `${"★".repeat(row.difficultyStars)}${"☆".repeat(5 - row.difficultyStars)} · E ${row.expectedErrors.toFixed(2)} · `
+        + `${row.poolShare >= 1 ? t("tools.fullPool") : t("tools.topPool", { pct: Math.round(row.poolShare * 100) })}`
+        + ` (${row.poolSize})`,
     })),
   };
 }
@@ -230,12 +236,15 @@ export function openSandboxTools({
   drawer, manifest, today, currentDay, logger, onReplay, onJump, onCopyLog, onTestCrash,
   difficulty = null, onPreviewDay = null,
 }) {
-  const categories = manifest ? [...manifest.categories].sort((a, b) => a.title.localeCompare(b.title)) : [];
-  const select = h("select", { class: "field__input", id: "sandbox-category", "aria-label": "Category" },
+  const categories = manifest
+    ? manifest.categories.map((c) => ({ id: c.id, title: localTitle(c.id, c.title) }))
+      .sort((a, b) => i18n.compare(a.title, b.title))
+    : [];
+  const select = h("select", { class: "field__input", id: "sandbox-category", "aria-label": t("tools.categoryAria") },
     categories.map((c) => h("option", { value: c.id, text: c.title })));
   const dayInput = h("input", {
     class: "field__input", id: "sandbox-day", type: "number", inputmode: "numeric", min: "1",
-    max: String(MAX_SANDBOX_DAY), value: String(currentDay), "aria-label": "Day number",
+    max: String(MAX_SANDBOX_DAY), value: String(currentDay), "aria-label": t("tools.dayAria"),
   });
   const hint = h("p", { class: "form__note", id: "sandbox-jump-hint" });
   const error = h("p", { class: "field__error", role: "alert", hidden: true });
@@ -243,7 +252,7 @@ export function openSandboxTools({
   const describe = (day) => {
     if (!manifest || !day) return "";
     const when = day === today ? "today" : day > today ? "future" : "past";
-    return `Day #${day} · ${getUtcDateString(day)} UTC · ${when}`;
+    return t("tools.describe", { day, date: getUtcDateString(day), when: t(`tools.when.${when}`) });
   };
   const syncFromDay = () => {
     const day = parseSandboxDay(dayInput.value);
@@ -264,7 +273,7 @@ export function openSandboxTools({
   const previewList = h("ul", { class: "preview-list", id: "sandbox-preview", role: "list" });
   const showPreview = (details) => {
     if (!details) {
-      previewHeading.textContent = "No puzzle loaded.";
+      previewHeading.textContent = t("tools.noPuzzle");
       previewList.replaceChildren();
       return;
     }
@@ -280,7 +289,7 @@ export function openSandboxTools({
     onclick: async () => {
       const day = parseSandboxDay(dayInput.value);
       if (!day) {
-        error.textContent = `Enter a day number from 1 to ${MAX_SANDBOX_DAY}.`;
+        error.textContent = t("tools.dayRange", { max: MAX_SANDBOX_DAY });
         error.hidden = false;
         return;
       }
@@ -288,13 +297,13 @@ export function openSandboxTools({
       try {
         showPreview(await onPreviewDay(day));
       } catch (failure) {
-        previewHeading.textContent = `Preview failed: ${failure?.message ?? failure}`;
+        previewHeading.textContent = t("tools.previewFailed", { message: failure?.message ?? failure });
         previewList.replaceChildren();
       } finally {
         previewButton.disabled = false;
       }
     },
-    text: "Preview Levels for Day #",
+    text: t("tools.previewButton"),
   }) : null;
 
   const list = h("ol", { class: "log-list", id: "sandbox-log", "aria-live": "off" });
@@ -311,38 +320,38 @@ export function openSandboxTools({
 
   drawer.setContent(
     h("section", { class: "settings-block" },
-      h("h3", { class: "settings-block__title", text: "Replay" }),
+      h("h3", { class: "settings-block__title", text: t("tools.replay") }),
       h("button", { class: "btn btn--block", type: "button", id: "sandbox-replay", onclick: onReplay,
-                    text: "Replay Current Puzzle" })),
+                    text: t("tools.replayButton") })),
     h("section", { class: "settings-block" },
-      h("h3", { class: "settings-block__title", text: "Jump to Day / Category" }),
+      h("h3", { class: "settings-block__title", text: t("tools.jump") }),
       h("div", { class: "jump" },
-        h("label", { class: "field" }, h("span", { class: "field__label", text: "Category (31)" }), select),
-        h("label", { class: "field jump__day" }, h("span", { class: "field__label", text: "Day #" }), dayInput)),
+        h("label", { class: "field" }, h("span", { class: "field__label", text: t("tools.category", { count: categories.length }) }), select),
+        h("label", { class: "field jump__day" }, h("span", { class: "field__label", text: t("tools.day") }), dayInput)),
       hint, error,
       h("button", {
         class: "btn btn--primary btn--block", type: "button", id: "sandbox-jump",
         onclick: () => {
           const day = parseSandboxDay(dayInput.value);
           if (!day) {
-            error.textContent = `Enter a day number from 1 to ${MAX_SANDBOX_DAY}.`;
+            error.textContent = t("tools.dayRange", { max: MAX_SANDBOX_DAY });
             error.hidden = false;
             return;
           }
           onJump(day);
         },
-        text: "Load Puzzle",
+        text: t("tools.load"),
       })),
     h("section", { class: "settings-block" },
-      h("h3", { class: "settings-block__title", text: "Difficulty Preview" }),
+      h("h3", { class: "settings-block__title", text: t("tools.preview") }),
       previewHeading, previewList, previewButton),
     h("section", { class: "settings-block" },
       h("div", { class: "settings-block__row" },
-        h("h3", { class: "settings-block__title", text: "Live Diagnostic Log" }), count),
+        h("h3", { class: "settings-block__title", text: t("tools.log") }), count),
       list,
       h("div", { class: "form__actions" },
-        h("button", { class: "btn", type: "button", id: "sandbox-copy-log", onclick: onCopyLog, text: "Copy Log" }),
+        h("button", { class: "btn", type: "button", id: "sandbox-copy-log", onclick: onCopyLog, text: t("tools.copyLog") }),
         h("button", { class: "btn btn--danger", type: "button", id: "sandbox-test-crash", onclick: onTestCrash,
-                      text: "Test Crash Screen" }))));
+                      text: t("tools.testCrash") }))));
   drawer.open();
 }

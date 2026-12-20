@@ -3,12 +3,17 @@
 // Easy / Medium / Hard levels with a daily maximum score multiplier (picked on the briefing, locked at Play).
 // Phase 4B-3e: each level can be played once a day (18 different cards); the day's best game counts.
 // No network calls besides the same-origin data files; the online leaderboard arrives in Phase 4C.
+// Phase 4B-4: English / Türkçe (src/i18n/). The language only changes texts: switching it mid-game keeps the
+// game state, timer, shield and card order, and never changes the day's cards, levels or scores.
 
 import {
-  createGameState, DIFFICULTY_LABELS, DIFFICULTY_LEVELS, formatDuration, getDayNumber, getPublicView, lockSlot,
+  createGameState, DIFFICULTY_LEVELS, formatDuration, getDayNumber, getPublicView, lockSlot,
   reorderUnlocked, swapSlots,
 } from "./engine/index.js";
-import { ARCHIVE_WINDOW_DAYS, loadManifest, loadPuzzle, resolveAllowedDay } from "./data/loader.js";
+import {
+  ARCHIVE_WINDOW_DAYS, loadManifest, loadPuzzle, loadTurkishItems, resolveAllowedDay,
+} from "./data/loader.js";
+import { i18n, t } from "./i18n/index.js";
 import { CLASSIC_SLOT, createLocalStore, summarizeFinishedState } from "./storage/localStore.js";
 import { openArchive } from "./ui/archiveDrawer.js";
 import { createBoard } from "./ui/board.js";
@@ -18,7 +23,7 @@ import { renderCrashScreen } from "./ui/crashScreen.js";
 import { ICONS } from "./ui/dom.js";
 import { closeAllDialogs, createDrawer, wireDialog } from "./ui/drawer.js";
 import { openFeedback } from "./ui/feedback.js";
-import { rejectedDayMessage } from "./ui/labels.js";
+import { levelName, localTitle, rejectedDayMessage } from "./ui/labels.js";
 import {
   createAdminGate, createSandboxController, guardStore, openSandboxTools,
 } from "./ui/sandbox.js";
@@ -45,6 +50,14 @@ const els = {
   sandboxBar: $("sandbox-bar"), sandboxTools: $("sandbox-tools-btn"), sandboxExit: $("sandbox-exit-btn"),
 };
 const baseUrl = new URL("./", document.baseURI);
+
+// Language first: Türkçe starts loading its texts and card names now, next to the manifest and the day's file
+// (loadDay waits for both, so a Turkish page never shows English first). English loads nothing extra.
+const language = i18n.init({
+  loadItems: () => loadTurkishItems({ baseUrl }),
+  onWarn: (event, detail) => logger.warn(event, detail),
+});
+logger.info("language", { lang: language.lang, source: language.source });
 
 const store = createLocalStore(undefined, { onError: (info) => logger.warn("storage-error", info) });
 store.getOrCreateSyncKey();                                 // anonymous recovery code (Settings, Phase 4C)
@@ -85,7 +98,7 @@ function crash(error) {
     onReload: () => window.location.reload(),
     onCopy: async () => {
       const ok = await copyText(formatCrashReport({ error, snapshot: snapshot() }));
-      showToast(ok ? "Error report copied" : "Couldn't copy — please try again", { type: ok ? "success" : "warning-red" });
+      showToast(ok ? t("toast.crashCopied") : t("toast.copyFailed"), { type: ok ? "success" : "warning-red" });
     },
   });
 }
@@ -126,12 +139,14 @@ window.addEventListener("unhandledrejection", (event) => {
 // ---------------------------------------------------------------- theme, drawers, board
 const theme = initTheme({ store, onChange: (change) => logger.info("theme-change", change) });
 const howto = wireDialog(els.howto);
+const DRAWER_TITLES = { archive: "archive.title", stats: "stats.title", settings: "settings.title",
+                        feedback: "feedback.title", tools: "tools.title" };
 const drawers = {
-  archive: createDrawer({ id: "archive-drawer", title: "Archive", className: "drawer--archive" }),
-  stats: createDrawer({ id: "stats-drawer", title: "Stats", className: "drawer--stats" }),
-  settings: createDrawer({ id: "settings-drawer", title: "Settings", className: "drawer--settings" }),
-  feedback: createDrawer({ id: "feedback-drawer", title: "Report a Bug / Suggest an Idea", className: "drawer--feedback" }),
-  tools: createDrawer({ id: "sandbox-tools", title: "Sandbox Tools", className: "drawer--tools" }),
+  archive: createDrawer({ id: "archive-drawer", title: t(DRAWER_TITLES.archive), className: "drawer--archive" }),
+  stats: createDrawer({ id: "stats-drawer", title: t(DRAWER_TITLES.stats), className: "drawer--stats" }),
+  settings: createDrawer({ id: "settings-drawer", title: t(DRAWER_TITLES.settings), className: "drawer--settings" }),
+  feedback: createDrawer({ id: "feedback-drawer", title: t(DRAWER_TITLES.feedback), className: "drawer--feedback" }),
+  tools: createDrawer({ id: "sandbox-tools", title: t(DRAWER_TITLES.tools), className: "drawer--tools" }),
 };
 
 const board = createBoard({
@@ -176,7 +191,7 @@ function boot() {
     const query = params.toString();
     window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`);
     logger.warn("day-rejected", { reason: resolved.reason });
-    showToast(rejectedDayMessage(resolved.reason), { ms: 3500, type: "warning-yellow" });
+    language.ready.then(guard(() => showToast(rejectedDayMessage(resolved.reason), { ms: 3500, type: "warning-yellow" })));
   }
   return loadDay(resolved.dayNumber, resolved.mode);
 }
@@ -191,7 +206,7 @@ async function loadDay(dayNumber, mode) {
   app.today = getDayNumber(new Date());
   app.sandbox = sandbox.isActive();
   Object.assign(app, { dayNumber, mode, puzzle: null, day: null, classicPuzzle: null, state: null, badge: null,
-                       selected: null, shareBlob: null });
+                       selected: null, shareBlob: null, loadError: null });
   app.sandboxGames = new Map();
   if (!app.sandbox) {
     gameStore.pruneGames(app.today - ARCHIVE_WINDOW_DAYS);
@@ -202,11 +217,16 @@ async function loadDay(dayNumber, mode) {
   const token = ++app.loadToken;
   let loaded;
   try {
-    loaded = await loadPuzzle({ dayNumber, baseUrl, manifest: await getManifest() });
+    // the language's files (Türkçe only) load in parallel and never fail this (they fall back to English)
+    [loaded] = await Promise.all([
+      getManifest().then((manifest) => loadPuzzle({ dayNumber, baseUrl, manifest })),
+      language.ready,
+    ]);
   } catch (error) {
     if (token !== app.loadToken) return;
     logger.error("puzzle-load-failed", { day: dayNumber, mode: variant(), message: error?.message });
-    show("error", renderError({ onRetry: guard(() => loadDay(dayNumber, mode)), detail: error?.message }));
+    app.loadError = { dayNumber, mode, detail: error?.message };
+    showError();
     return;
   }
   if (token !== app.loadToken) return;
@@ -228,6 +248,12 @@ async function loadDay(dayNumber, mode) {
   });
   route();
   if (!app.sandbox) backfillHistory();
+}
+
+/** The error screen of a failed load (again after a language switch). */
+function showError() {
+  const { dayNumber, mode, detail } = app.loadError;
+  show("error", renderError({ onRetry: guard(() => loadDay(dayNumber, mode)), detail }));
 }
 
 const EMPTY_GAME = Object.freeze({ status: "unplayed" });
@@ -295,7 +321,7 @@ function selectDifficulty(level) {
 function playLevel(level) {
   if (!app.day || app.state?.status === "playing") return;
   if (!isLevelOpen(level)) {
-    showToast(`${DIFFICULTY_LABELS[level]} is already played today`, { type: "warning-yellow" });
+    showToast(t("level.alreadyPlayed", { level: levelName(level) }), { type: "warning-yellow" });
     return;
   }
   stopTimer();
@@ -312,7 +338,7 @@ function viewLevel(level) {
   if (app.state?.status === "playing") return;
   clearTimeout(app.finishTimer);
   if (!openSlot(level)) {
-    showToast("That result isn't available any more", { type: "warning-yellow" });
+    showToast(t("toast.resultGone"), { type: "warning-yellow" });
     return;
   }
   logger.info("level-view", { day: app.dayNumber, mode: variant(), ...difficultyLogDetail(app.puzzle) });
@@ -430,12 +456,13 @@ function renderBoard() {
 
 /** Top bar text, Practice strip and Sandbox bar. */
 function renderChrome() {
-  els.brandTitle.textContent = app.dayNumber ? `SixUp #${app.dayNumber}` : "SixUp";
-  els.brandSub.textContent = app.puzzle ? app.puzzle.title : "Loading…";
-  document.title = app.puzzle ? `SixUp #${app.dayNumber} — ${app.puzzle.title}` : "SixUp — Daily Sorting Puzzle";
+  els.brandTitle.textContent = app.dayNumber ? t("app.dayTitle", { day: app.dayNumber }) : t("app.name");
+  const title = app.puzzle ? localTitle(app.puzzle.categoryId, app.puzzle.title) : null;
+  els.brandSub.textContent = title ?? t("app.loading");
+  document.title = title ? `${t("app.dayTitle", { day: app.dayNumber })} — ${title}` : t("app.documentTitle");
   const practice = !app.sandbox && app.mode === "archive";
   els.practiceStrip.hidden = !practice;
-  els.practiceLabel.textContent = practice ? `Practice · Day #${app.dayNumber}` : "";
+  els.practiceLabel.textContent = practice ? t("practice.strip", { day: app.dayNumber }) : "";
   els.sandboxBar.hidden = !app.sandbox;
   els.app.classList.toggle("is-practice", practice);
   els.app.classList.toggle("is-sandbox", app.sandbox);
@@ -449,7 +476,7 @@ function renderHud() {
   const intact = state.shieldIntact;
   els.shield.className = `hud__shield hud__shield--${intact ? "intact" : "broken"}`;
   els.shield.innerHTML = intact ? ICONS.shield : ICONS.shieldBroken;
-  els.shield.setAttribute("aria-label", intact ? "Warning shield intact" : "Warning shield broken");
+  els.shield.setAttribute("aria-label", t(intact ? "hud.shieldIntact" : "hud.shieldBroken"));
   if (state.status === "finished") els.timer.textContent = formatDuration(state.result.elapsedMs);
   else tick();
 }
@@ -488,7 +515,7 @@ function play() {
   if (app.state || !app.puzzle) return;
   const level = app.puzzle.difficulty;
   if (level && !isLevelOpen(level)) {                          // each level once a day (never twice by a stale tap)
-    showToast(`${DIFFICULTY_LABELS[level]} is already played today`, { type: "warning-yellow" });
+    showToast(t("level.alreadyPlayed", { level: levelName(level) }), { type: "warning-yellow" });
     route();
     return;
   }
@@ -559,7 +586,7 @@ function handleLock(slotIndex) {
   renderBoard();
   if (event.type === "shield-broken") {
     board.shake(slotIndex);
-    showToast(`Shield broken · ${warningText(app.badge)}`,
+    showToast(t("toast.shieldBroken", { warning: warningText(app.badge) }),
       { type: app.badge?.severity === "yellow" ? "warning-yellow" : "warning-red" });
   }
   if (event.finished) {
@@ -580,7 +607,7 @@ function handleLock(slotIndex) {
 async function copyResult() {
   const ok = await copyText(formatShareText(getPublicView(app.state), undefined, { dayBest: dayBestFor() }));
   logger.info("result-copy", { ok });
-  showToast(ok ? "Result copied to clipboard" : "Couldn't copy — please try again",
+  showToast(ok ? t("toast.resultCopied") : t("toast.copyFailed"),
     { type: ok ? "success" : "warning-red" });
 }
 
@@ -590,24 +617,24 @@ async function shareResultCard() {
   const blob = await (app.shareBlob ?? createShareCardBlob(view, { dayBest }));
   if (!blob) {
     logger.warn("share", { outcome: "no-card" });
-    showToast("Couldn't create the card — try Copy Text", { type: "warning-red" });
+    showToast(t("toast.cardFailed"), { type: "warning-red" });
     return;
   }
   const fileName = shareFileName(view);
   try {
-    const outcome = await shareCardFile({ blob, fileName, title: `SixUp #${view.dayNumber}`,
+    const outcome = await shareCardFile({ blob, fileName, title: t("app.dayTitle", { day: view.dayNumber }),
                                           text: formatShareText(view, undefined, { dayBest }) });
     logger.info("share", { outcome });
-    if (outcome === "downloaded") showToast(`Card saved as ${fileName}`, { type: "success" });
+    if (outcome === "downloaded") showToast(t("toast.cardSaved", { file: fileName }), { type: "success" });
   } catch (error) {
     logger.warn("share", { outcome: "failed", message: error?.message });
-    showToast("Couldn't share the card — try Copy Text", { type: "warning-red" });
+    showToast(t("toast.shareFailed"), { type: "warning-red" });
   }
 }
 
 function handleMidnight() {
   if (app.mode !== "daily") return;                         // Practice days do not roll over
-  showToast("A new puzzle is ready!", { type: "success", ms: 3000 });
+  showToast(t("toast.newPuzzle"), { type: "success", ms: 3000 });
   logger.info("day-rollover");
   loadDay(getDayNumber(new Date()), "daily");
 }
@@ -666,6 +693,11 @@ function showSettings() {
       if (result.ok) guard(afterSandboxOn)();
       return result;
     },
+    onLanguage: async (next) => {
+      const from = i18n.getLanguage();
+      await i18n.setLanguage(next);                            // saves "sixup_lang"; refreshLanguage re-renders
+      logger.info("language-change", { from, to: next });
+    },
   });
 }
 
@@ -674,7 +706,7 @@ function showSettings() {
 function afterSandboxOn() {
   logger.warn("sandbox-on", { day: app.dayNumber });
   closeAllDialogs();
-  showToast("Sandbox on · scores are not saved", { type: "warning-yellow", ms: 3000 });
+  showToast(t("toast.sandboxOn"), { type: "warning-yellow", ms: 3000 });
   loadDay(app.dayNumber || getDayNumber(new Date()), app.mode);  // same day, fresh, in memory only
 }
 
@@ -686,13 +718,13 @@ function exitSandbox() {
 function afterSandboxOff() {
   logger.info("sandbox-off");
   closeAllDialogs();
-  showToast("Sandbox off · your real game is back", { type: "success", ms: 3000 });
+  showToast(t("toast.sandboxOff"), { type: "success", ms: 3000 });
   loadDay(getDayNumber(new Date()), "daily");                    // the real daily game, from storage
 }
 
 /** Sandbox Tools preview of one day: every level's multiplier, stars, E and pool (no cards). */
 const difficultyDetails = (day) => ({
-  dayNumber: day.dayNumber, title: day.title, sigmaCat: day.sigmaCat, rows: day.details(),
+  dayNumber: day.dayNumber, title: day.title, categoryId: day.categoryId, sigmaCat: day.sigmaCat, rows: day.details(),
 });
 
 async function showSandboxTools() {
@@ -719,7 +751,7 @@ async function showSandboxTools() {
     }),
     onCopyLog: guard(async () => {
       const ok = await copyText(logger.entries().map(formatLogLine).join("\n"));
-      showToast(ok ? "Log copied" : "Couldn't copy — please try again", { type: ok ? "success" : "warning-red" });
+      showToast(ok ? t("toast.logCopied") : t("toast.copyFailed"), { type: ok ? "success" : "warning-red" });
     }),
     onTestCrash: () => {
       logger.warn("sandbox-test-crash");
@@ -727,6 +759,40 @@ async function showSandboxTools() {
     },
   });
 }
+
+// ---------------------------------------------------------------- language (Phase 4B-4)
+/** The static texts of index.html (top bar, strips, How to Play) in the active language. */
+function applyStaticTexts() {
+  for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
+  for (const el of document.querySelectorAll("[data-i18n-html]")) el.innerHTML = t(el.dataset.i18nHtml);  // trusted dictionary markup
+  for (const el of document.querySelectorAll("[data-i18n-aria]")) el.setAttribute("aria-label", t(el.dataset.i18nAria));
+  for (const el of document.querySelectorAll("[data-i18n-title]")) el.setAttribute("title", t(el.dataset.i18nTitle));
+}
+
+/**
+ * Re-render every text in the new language without touching the game: the state, the running timer
+ * (real clock), the shield, the card order and the level stay as they are. Open drawers are relabelled; the
+ * Settings drawer (where the switch lives) is filled again; a half-written feedback form keeps its text.
+ */
+function refreshLanguage() {
+  applyStaticTexts();
+  for (const [name, drawer] of Object.entries(drawers)) drawer.relabel(t(DRAWER_TITLES[name]));
+  renderChrome();
+  const view = els.app.dataset.view;
+  if (view === "board" && app.state) renderBoard();
+  else if ((view === "briefing" || view === "finished") && app.puzzle) route();
+  else if (view === "error" && app.loadError) showError();
+  else if (view === "loading") show("loading", renderLoading());
+  if (drawers.settings.isOpen()) {
+    const lang = i18n.getLanguage();
+    showSettings();
+    drawers.settings.el.querySelector(`[data-lang="${lang}"]`)?.focus();
+  }
+  if (drawers.archive.isOpen()) showArchive();
+  if (drawers.stats.isOpen()) showStats();
+  if (drawers.tools.isOpen()) showSandboxTools();
+}
+i18n.onChange(guard(refreshLanguage));
 
 // ---------------------------------------------------------------- wiring
 els.archiveBtn.innerHTML = ICONS.calendar;

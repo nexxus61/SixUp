@@ -7,6 +7,8 @@
 //   3. the warned card is locked again without being moved, or the game finishes.
 // If two unrelated cards swap and the warned card stays in its slot, the badge stays.
 
+import { t } from "../i18n/index.js";
+
 /** @typedef {{cardId: string, slotIndex: number, severity: "yellow"|"red", distance: number}} WarningBadge */
 
 /**
@@ -46,8 +48,8 @@ export function updateWarningOnLock(badge, event, nextState) {
   return clearWarningOnMove(badge, nextState);
 }
 
-/** Text shown on the badge. */
+/** Text shown on the badge ("1 spot away" / "2+ spots away", in the active language). */
 export function warningText(badge) {
   if (!badge) return "";
-  return badge.severity === "yellow" ? "1 spot away" : "2+ spots away";
+  return t(badge.severity === "yellow" ? "warning.near" : "warning.far");
 }
