@@ -109,13 +109,20 @@ export function formatShareCard(finishedView, shareUrl = SHARE_URL) {
   if (v?.status !== "finished") throw new TypeError("formatShareCard needs a finished game view");
   const archive = v.mode === "archive" ? " (Archive)" : "";
   const squares = v.slots.map((slot) => slot.slotEmoji).join("");
-  const shield = v.shieldIntact ? "🛡️ Perfect Shield" : `💥 Shield (G₀: ${v.preShieldCorrectCount})`;
+  const shield = v.scoringVersion === SCORING_VERSION ? shieldTextV2(v) : v.shieldIntact ? "🛡️ Perfect Shield" : `💥 Shield (G₀: ${v.preShieldCorrectCount})`;
   return [
     `SixUp #${v.dayNumber}${archive} — ${v.title}`,
     `${squares}  ${shield}`,
     `${scoreText(v)} · ${formatDuration(v.elapsedMs)} · Order ${v.orderAccuracy.correctPairs}/${v.orderAccuracy.totalPairs}`,
     shareUrl,
   ].join("\n");
+}
+
+/** v2 shield text: 🛡️ Perfect Shield / 💥 b/max shields / 💥 Out of shields; ` 🔍` when a tool was used. */
+function shieldTextV2(v) {
+  const text = v.errors === 0 ? "🛡️ Perfect Shield"
+    : v.won ? `💥 ${v.shieldsBroken}/${v.shieldsMax} shields` : "💥 Out of shields";
+  return (Array.isArray(v.toolsUsed) && v.toolsUsed.length > 0) ? `${text} 🔍` : text;
 }
 
 function scoreText(v) {

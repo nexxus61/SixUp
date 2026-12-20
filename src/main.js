@@ -401,7 +401,16 @@ const resultEntry = (dayNumber, puzzle, state) => ({
                             difficultyStars: puzzle.difficultyStars,
                             ...(state.result.bonusThreshold === null ? {} : { bonusThreshold: state.result.bonusThreshold }) }
     : {}),
+  ...(state.result.scoringVersion === 2 ? v2RecordFields(summarizeFinishedState(state)) : {}),
 });
+
+/** Phase 4B-5: the v2 record fields of a finished game for its history entry. */
+function v2RecordFields(summary) {
+  const { scoringVersion, errors, shieldsBroken, kBeforeFirstError, errorLog, toolsUsed, toolTaxPct, effBeforeTax,
+          secondShieldRuleApplied, approxShown, rangeShown, snapshotAtError2, mV1, shadowScoreV1 } = summary;
+  return { scoringVersion, errors, shieldsBroken, kBeforeFirstError, errorLog, toolsUsed, toolTaxPct, effBeforeTax,
+           secondShieldRuleApplied, approxShown, rangeShown, snapshotAtError2, mV1, shadowScoreV1 };
+}
 
 /** A finished real Daily game goes into the Stats history (never Practice, never Sandbox). */
 function recordResult() {

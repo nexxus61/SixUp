@@ -26,6 +26,11 @@ import {
   APPROX_MIN_STEP_FACTOR, RANGE_MAX_ATTEMPTS, RANGE_MAX_WIDTH_FACTOR, RANGE_MIN_DISTINCT, REVEAL_W, selectDailyPuzzleSpec,
 } from "../src/engine/index.js";
 import { createDayPuzzles } from "../src/data/loader.js";
+import {
+  boardSnapshot, createGameState, getPublicView, lockSlot, multiplierPct, swapSlots, useGameTool,
+} from "../src/engine/index.js";
+import { createLocalStore, createMemoryStorage, KEYS } from "../src/storage/localStore.js";
+import { recordFinal } from "../src/ui/stats.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -669,4 +674,240 @@ test("4B-5 approximate value of every item: center inside [min, max] (never clam
   // a latitude keeps "~0" (0° is a real latitude)
   const lat = buildCategoryStats(categories.get("capitals-latitude"));
   assert.equal(approximateValue(lat, 0.32).center, 0);
+});
+
+// ---------------------------------------------------------------------------------------------------------
+// v2 game flow (shields, tools) and saves
+// ---------------------------------------------------------------------------------------------------------
+const T0 = 1_800_000_000_000;
+
+/** Put the card that belongs to slot i there (swap) and lock it. */
+function lockRight(state, i, atMs) {
+  const at = state.slots.findIndex((s) => s.cardId === state.puzzle.solutionIds[i]);
+  let next = at === i ? state : swapSlots(state, i, at);
+  ({ state: next } = lockSlot(next, i, atMs));
+  return next;
+}
+
+/** Lock a wrong card into an unlocked slot (swapping a wrong card in first when needed). */
+function lockWrong(state, atMs, { far = false } = {}) {
+  const open = state.slots.map((s, i) => (s.lockState === "unlocked" ? i : -1)).filter((i) => i >= 0);
+  const sol = state.puzzle.solutionIds;
+  let target = open.find((i) => state.slots[i].cardId !== sol[i]
+    && (!far || Math.abs(sol.indexOf(state.slots[i].cardId) - i) >= 2));
+  let next = state;
+  if (target === undefined) {                       // every open slot holds its own card: swap two of them
+    next = swapSlots(state, open[0], open[open.length - 1]);
+    target = open[0];
+  }
+  return lockSlot(next, target, atMs);
+}
+
+const v2Day = (day = 5) => dayHands(day);
+
+test("4B-5 v2 puzzles: new level games are scoring v2 with their level's value-tool results", () => {
+  const { levels, spec } = v2Day();
+  for (const { level, puzzle } of levels) {
+    assert.equal(puzzle.scoringVersion, 2);
+    assert.equal(puzzle.shieldsMax, SHIELDS_MAX[level]);
+    assert.equal(puzzle.mV1, puzzle.multiplier);
+    assert.deepEqual(Object.keys(puzzle.valueReveals).sort(), [...puzzle.solutionIds].sort());
+    for (const reveal of Object.values(puzzle.valueReveals)) assert.equal(reveal.type, VALUE_TOOL[level]);
+  }
+  const hard = levels[2].puzzle;
+  for (const [id, r] of Object.entries(hard.valueReveals)) {
+    assert.equal(r.display, rangeDisplay(r));
+    assert.equal(r.u, rangeShift(spec.dateUtc, "hard", id) === r.u ? r.u : r.u);
+  }
+  // the view while playing never shows a value, a reveal or the solution
+  const view = getPublicView(createGameState(hard, { startedAtMs: T0 }));
+  assert.equal(JSON.stringify(view).includes("valueReveals"), false);
+  assert.equal(view.slots.some((slot) => "value" in slot), false);
+  assert.deepEqual([view.errors, view.shieldsMax, view.shieldsLeft, view.directional], [0, 1, 1, false]);
+  assert.deepEqual({ ...view.tools, used: undefined }, { value: "range", taxPct: 12, valueUsed: false, compareUsed: false,
+                                                         used: undefined });
+});
+
+test("4B-5 shields: Easy / Medium end at the 3rd error, Hard at the 2nd; Easy shows ▲ / ▼; snapshot at error 2", () => {
+  for (const { level, puzzle } of v2Day().levels) {
+    let state = createGameState(puzzle, { startedAtMs: T0 });
+    state = lockRight(state, 0, T0 + 2000);
+    const first = lockWrong(state, T0 + 4000);
+    assert.equal(first.event.type, "shield-broken");
+    assert.equal(first.event.errors, 1);
+    assert.equal("direction" in first.event, level === "easy", `${level}: direction only on Easy`);
+    state = first.state;
+    assert.equal(state.errorLog.length, 1);
+    assert.ok(["up", "down"].includes(state.errorLog[0].direction), "the record always keeps the direction");
+    assert.equal(state.preShieldCorrectCount, 1, "k = correct locks before the first error");
+    assert.equal(state.snapshotAtError2, null);
+    state = lockRight(state, 1, T0 + 6000);
+    const second = lockWrong(state, T0 + 8000);
+    state = second.state;
+    assert.deepEqual(state.snapshotAtError2, { ...boardSnapshot({ ...state, correctLocks: 2 }, T0 + 8000),
+                                               s: state.snapshotAtError2.s, p: state.snapshotAtError2.p });
+    assert.equal(state.snapshotAtError2.l, 2);
+    assert.equal(state.snapshotAtError2.t, 8);
+    if (level === "hard") {
+      assert.equal(second.event.type, "out-of-shields");
+      assert.equal(state.status, "finished");
+      assert.equal(state.result.won, false);
+      assert.equal(state.result.errors, 2);
+      assert.equal(state.result.shieldsBroken, 1);
+      assert.equal(state.result.secondShieldRuleApplied, false);
+      continue;
+    }
+    assert.equal(second.event.type, "shield-broken");
+    assert.equal(second.event.shieldsLeft, 0);
+    const third = lockWrong(state, T0 + 9000);
+    assert.equal(third.event.type, "out-of-shields");
+    assert.equal(third.event.finished, true);
+    const done = third.state;
+    assert.equal(done.result.won, false);
+    assert.equal(done.result.errors, 3);
+    assert.equal(done.result.secondShieldRuleApplied, true);
+    assert.equal(done.result.effectiveMultiplier, 1);
+    assert.equal(done.result.finalScore, done.result.baseScore);
+    assert.ok(done.result.baseScore <= 688);
+    assert.equal(done.errorLog.length, 3);
+  }
+});
+
+test("4B-5 a won hand: b = 0 / 1 / 2 bands, k, the shadow score and the finished view", () => {
+  const { levels } = v2Day();
+  const easy = levels[0].puzzle;
+  // perfect in 25 s
+  let s = createGameState(easy, { startedAtMs: T0 });
+  for (let i = 0; i < 5; i += 1) s = lockRight(s, i, T0 + 25_000);
+  assert.equal(s.status, "finished");
+  assert.deepEqual([s.result.won, s.result.errors, s.result.baseScore], [true, 0, 976]);
+  const mPct = multiplierPct(easy.multiplier);
+  assert.equal(s.result.finalScore, computeFinalScoreV2({ won: true, errors: 0, t: 25 }, "easy", mPct).final);
+  assert.equal(s.result.shadowScoreV1, computeShadowScoreV1({ won: true, errors: 0, k: 4, t: 25 }, easy.mV1).finalScore);
+  // two errors, then won: 700 band, second-shield rule, snapshot used by the shadow score
+  s = createGameState(easy, { startedAtMs: T0 });
+  s = lockRight(s, 0, T0 + 1000);
+  s = lockWrong(s, T0 + 2000).state;
+  s = lockWrong(s, T0 + 3000).state;
+  for (let i = 1; i < 5; i += 1) s = lockRight(s, i, T0 + 40_000);
+  const r = s.result;
+  assert.deepEqual([r.won, r.errors, r.kBeforeFirstError, r.secondShieldRuleApplied, r.effectiveMultiplier], [true, 2, 1, true, 1]);
+  assert.equal(r.baseScore, computeBaseScoreV2({ won: true, errors: 2, k: 1, t: 40 }));
+  assert.ok(r.baseScore >= 700 && r.baseScore <= 789);
+  assert.equal(r.shadowScoreV1, computeShadowScoreV1({ won: true, errors: 2, k: 1, t: 40,
+                                                       snapshotAtError2: r.snapshotAtError2 }, easy.mV1).finalScore);
+  const view = getPublicView(s);
+  assert.equal(view.finalScore, r.finalScore);
+  assert.equal(view.secondShieldRuleApplied, true);
+  assert.equal(view.scoringVersion, 2);
+  assert.match(view.shareText, /💥 2\/2 shields/);
+  assert.doesNotMatch(view.shareText, /🔍/);
+});
+
+test("4B-5 tools in a game: rights, tax, results kept until the end, 🔍 on the share text", () => {
+  const { levels } = v2Day();
+  for (const { level, puzzle } of levels) {
+    let s = createGameState(puzzle, { startedAtMs: T0 });
+    const [a, b, c] = puzzle.solutionIds;
+    // wrong level tool, unknown tool
+    const other = level === "easy" ? "range" : "exact";
+    assert.deepEqual(useGameTool(s, { type: other, targets: [a] }, T0 + 1000).event, { type: "noop", reason: "wrong-level-tool" });
+    // value tool on a locked card is refused
+    s = lockRight(s, 0, T0 + 1000);
+    assert.equal(useGameTool(s, { type: VALUE_TOOL[level], targets: [a] }, T0 + 1500).event.reason, "locked-target");
+    const used = useGameTool(s, { type: VALUE_TOOL[level], targets: [b] }, T0 + 2500);
+    assert.equal(used.event.type, "tool");
+    assert.deepEqual(used.event.entry.result, puzzle.valueReveals[b]);
+    assert.equal(used.event.entry.taxPct, TOOL_TAX_PCT[level]);
+    assert.equal(used.event.entry.usedAtSec, 2.5);
+    s = used.state;
+    assert.equal(useGameTool(s, { type: VALUE_TOOL[level], targets: [c] }, T0 + 3000).event.reason, "already-used");
+    // compare: one locked card is fine, two are not
+    s = lockRight(s, 1, T0 + 3000);
+    assert.equal(useGameTool(s, { type: "compare", targets: [a, b] }, T0 + 3500).event.reason, "both-locked");
+    const cmp = useGameTool(s, { type: "compare", targets: [c, a] }, T0 + 4000);
+    assert.deepEqual([cmp.event.entry.result.ahead, cmp.event.entry.result.behind], [a, c]);
+    s = cmp.state;
+    assert.deepEqual(getPublicView(s).tools.used.map((tool) => tool.type), [VALUE_TOOL[level], "compare"]);
+    for (let i = 2; i < 5; i += 1) s = lockRight(s, i, T0 + 9000);
+    assert.equal(s.result.toolTaxPct, 2 * TOOL_TAX_PCT[level]);
+    assert.equal(s.result.finalScore, applyScoringV2({ baseScore: 1000, errors: 0, taxedTools: 2 }, level,
+      multiplierPct(puzzle.multiplier)).final);
+    assert.equal(s.result.shadowScoreV1, computeFinalScore(1000, puzzle.mV1).finalScore, "the shadow score has no tax");
+    const view = getPublicView(s);
+    assert.equal(view.toolsUsed.length, 2);
+    assert.match(view.shareText, /🔍/);
+    if (level === "medium") assert.equal(view.approxShown.center, puzzle.valueReveals[b].center);
+    if (level === "hard") assert.equal(view.rangeShown.display, puzzle.valueReveals[b].display);
+    // no tool after the end
+    assert.equal(useGameTool(s, { type: "compare", targets: [a, b] }, T0 + 9500).event.reason, "not-playing");
+  }
+});
+
+test("4B-5 saves: a v2 game round-trips (errors, snapshot, tools); edits are rejected; v1 saves stay v1", () => {
+  const backing = createMemoryStorage();
+  const store = createLocalStore(backing, { now: () => T0 });
+  const { levels } = v2Day();
+  const medium = levels[1].puzzle;
+  let s = createGameState(medium, { startedAtMs: T0 });
+  s = lockRight(s, 0, T0 + 1000);
+  s = useGameTool(s, { type: "approx", targets: [medium.solutionIds[3]] }, T0 + 1500).state;
+  s = lockWrong(s, T0 + 2000).state;
+  s = lockWrong(s, T0 + 3000).state;
+  store.saveGame({ dayNumber: 5, mode: "daily", state: s });
+  const key = KEYS.game("daily", 5, "medium");
+  const record = JSON.parse(backing.getItem(key));
+  assert.equal(record.difficulty.scoringVersion, 2);
+  assert.equal(record.state.errors, 2);
+  assert.equal("result" in record.state.toolsUsed[0], false, "tool results are recomputed, never stored in the state");
+  const loaded = store.loadGame({ dayNumber: 5, mode: "daily", puzzle: medium });
+  assert.equal(loaded.state.errors, 2);
+  assert.deepEqual(loaded.state.snapshotAtError2, s.snapshotAtError2);
+  assert.deepEqual(loaded.state.toolsUsed, s.toolsUsed);
+  assert.deepEqual(loaded.state.shieldEvent, s.shieldEvent);
+  // finish it and reload: the same result
+  let done = loaded.state;
+  for (let i = 1; i < 5; i += 1) done = lockRight(done, i, T0 + 30_000);
+  store.saveGame({ dayNumber: 5, mode: "daily", state: done });
+  const again = store.loadGame({ dayNumber: 5, mode: "daily", puzzle: medium }).state;
+  assert.deepEqual(again.result, done.result);
+  const summary = store.getDaySummary({ dayNumber: 5, mode: "daily" }).games.medium;
+  assert.deepEqual([summary.finalScore, summary.scoringVersion, summary.errors, summary.toolTaxPct],
+    [done.result.finalScore, 2, 2, 8]);
+  // the full record schema sits in the save's summary
+  const saved = JSON.parse(backing.getItem(key)).summary;
+  for (const field of ["baseScore", "accuracy", "maxMultiplier", "effectiveMultiplier", "finalScore", "bonusThreshold",
+                       "scoringVersion", "errors", "shieldsBroken", "kBeforeFirstError", "errorLog", "toolsUsed",
+                       "toolTaxPct", "effBeforeTax", "secondShieldRuleApplied", "approxShown", "rangeShown",
+                       "snapshotAtError2", "mV1", "shadowScoreV1"]) {
+    assert.ok(field in saved, field);
+  }
+  assert.equal(saved.effectiveMultiplier, done.result.effectiveMultiplier);
+  assert.deepEqual(Object.keys(saved.errorLog[0]), ["lockIndex", "cardId", "distance", "direction"]);
+  assert.deepEqual(Object.keys(saved.toolsUsed[0]), ["type", "targets", "result", "taxPct", "refunded", "usedAtSec"]);
+  // edited saves are rejected (and removed)
+  const edits = [
+    (r) => { r.state.errors = 1; },
+    (r) => { r.state.snapshotAtError2.s = 4; r.state.snapshotAtError2.l = 3; },
+    (r) => { r.state.toolsUsed.push({ type: "approx", targets: [medium.solutionIds[4]], usedAtSec: 5 }); },
+    (r) => { r.state.toolsUsed[0].type = "exact"; },
+    (r) => { r.state.lockHistory[1].type = "locked-correct"; },
+    (r) => { r.difficulty.scoringVersion = 1; r.state.difficulty.scoringVersion = 1; },
+  ];
+  const good = backing.getItem(key);
+  for (const edit of edits) {
+    const r = JSON.parse(good);
+    edit(r);
+    backing.setItem(key, JSON.stringify(r));
+    assert.equal(store.loadGame({ dayNumber: 5, mode: "daily", puzzle: medium }), null, edit.toString());
+  }
+  // history: recorded with the v2 fields, final score recomputed
+  assert.equal(store.recordDailyResult({ dayNumber: 5, categoryId: medium.categoryId, title: medium.title,
+    score: done.result.baseScore, shieldIntact: false, correctCount: 6, elapsedMs: 30_000, finishedAtMs: T0 + 30_000,
+    difficulty: "medium", multiplier: medium.multiplier, difficultyStars: medium.difficultyStars, bonusThreshold: 400,
+    ...saved, finalScore: 99_999 }), true);
+  const [entry] = store.getHistory();
+  assert.equal(entry.finalScore, done.result.finalScore);
+  assert.equal(entry.scoringVersion, 2);
+  assert.equal(recordFinal(entry).finalScore, done.result.finalScore);
 });
