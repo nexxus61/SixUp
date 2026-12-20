@@ -206,7 +206,7 @@ test("4B-5 docs: the v2 rules document and CLAUDE.md carry the spec", () => {
   for (const phrase of ["locked v2 specification", "## 12. Test invariants", "SHIELDS_MAX", "0.888", "1.338", "+51 %",
                         "**2.07**", "**3.53**", "**5.00**", "4.2 %", "14.8 %", "21.4 %",
                         "**1122** / 1161", "**684** / 743", "**1312** / 1519 / 1726", "**522** / 590", "**940**", "**688**",
-                        "1004", "20 / 6,570 (0.30 %, widest 0.528)", "kBeforeFirstError", "ΔM", "snapshotAtError2",
+                        "1004", "20 / 6,570 (0.30 %, widest 0.528)", "kBeforeFirstError", "ΔM", "**untaxed** v2 final score", "a_i = max(0, (B_i − 400) / 600)", "snapshotAtError2",
                         "2nd shield saved the run; multiplier bonus disabled.", "`[min, max]` rule", "Year guard"]) {
     assert.ok(rules.includes(phrase), `game-rules.md: ${phrase}`);
   }

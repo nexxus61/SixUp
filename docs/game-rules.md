@@ -484,8 +484,9 @@ v1. New hands are v2.
   brake and `mV1`. *Note:* the v1 15-point term uses `kBeforeFirstError` (`G₀`, exactly v1's `calculateScore`),
   while v2's partial formula uses `ℓ` (correct locks at the end).
 - **Medium calibration** (after at least 2,000 Medium hands):
-  `ΔM = −Σ(F_i − 1.10 · S_i) / Σ_active(B_i · a_i)`, with `F_i` the v2 `finalScore`, `S_i` its `shadowScoreV1`,
-  `B_i` the base score and `a_i = (B_i − 400) / 600` of the hands whose bonus is active. Applied only if a player-level
+  `ΔM = −Σ(F_i − 1.10 · S_i) / Σ_active(B_i · a_i)`, with `F_i` the **untaxed** v2 final score of hand *i* (`C = 0`, no
+  tool tax: `S_i` is untaxed too, so the tools cancel out), `S_i` its `shadowScoreV1`, `B_i` its base score and
+  `a_i = max(0, (B_i − 400) / 600)`; `Σ_active` runs over the hands whose bonus is active. Applied only if a player-level
   bootstrap 95 % CI excludes 0 and `|ΔM| ≥ 0.02`; rounded to 0.01; a fixed offset `[1.30 + ΔM, 1.95 + ΔM]`, at most
   −0.10 in total; the 365-day `Easy < Medium` test must still pass. Model expectation: `ΔM ≈ −0.06`. The `b = 2` rate
   is a monitoring indicator only.
