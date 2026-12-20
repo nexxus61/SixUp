@@ -1,8 +1,11 @@
-name: Enrich fame (Wikidata API)
+name: Enrich fame (Wikidata + Pageviews)
 
-# One click: adds famePercentile to every item of data/categories/*.json from Wikidata sitelinks
-# (official Wikidata Action API, wbgetentities), refreshes data/manifest.json, runs every test with
-# no skipped test allowed, prints the 365-day difficulty calibration and commits the data to main.
+# One click: adds famePercentile to every item of data/categories/*.json (Phase 4B-3d): Wikidata
+# sitelinks and enwiki titles (official Wikidata Action API, wbgetentities), the 12-month median of the
+# Wikimedia Pageviews API (`user` agent), the Wikipedia Vital Articles bonus (Talk: page categories) and
+# data/fame_overrides.json; refreshes data/manifest.json, writes the fame audit (docs/fame-audit-report.md
+# + job summary), runs every test with no skipped test allowed, prints the 365-day difficulty calibration
+# and commits the data to main.
 
 on:
   workflow_dispatch:
@@ -47,14 +50,21 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Enrich famePercentile (Wikidata API wbgetentities)
+      - name: Enrich famePercentile (sitelinks, pageviews, vital articles, overrides)
         run: |
           # Remove the previous report so a failed run never shows stale results. Fail-fast: on any
           # error the script writes no category file and the job stops here.
           rm -f data/reports/fame-report.md
           python -u scripts/enrich_fame.py
 
+      - name: Fame audit (sitelinks percentile vs famePercentile)
+        run: |
+          # Lists the items that moved by >= 0.35 and the 3 most / least known per category in
+          # docs/fame-audit-report.md and appends a short summary to the job summary.
+          python -u scripts/audit_fame.py
+
       - name: Validate data pool and refresh manifest
+        id: validate
         run: python -u scripts/validate_data_pool.py
 
       - name: Python tests (none may be skipped)
@@ -77,6 +87,9 @@ jobs:
           fi
 
       - name: 365-day difficulty calibration
+        # Also after a failed test (e.g. the 5-10 % ceiling band): the numbers of the new data are what a
+        # DIFFICULTY_TARGETS re-tune needs. The commit step below still runs only when everything passed.
+        if: ${{ !cancelled() && steps.validate.outcome == 'success' }}
         run: node scripts/calibration_summary.mjs --days 365
 
       - name: Write fame report to job summary
@@ -104,10 +117,10 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898728+github-actions[bot]@users.noreply.github.com"
-          # The two reports document this run (sitelinks digests, audit of the new manifest).
+          # The reports document this run (source digests, audit of the new manifest, fame audit).
           git add -- data/categories/*.json data/manifest.json \
-            data/reports/fame-report.md data/reports/pool-audit-report.md
-          git commit -m "data(fame): enrich pool sitelinks via Wikidata API [skip ci]"
+            data/reports/fame-report.md data/reports/pool-audit-report.md docs/fame-audit-report.md
+          git commit -m "data(fame): enrich pool fame via pageviews + vital articles [skip ci]"
 
           for attempt in 1 2 3; do
             if git push origin HEAD:main; then

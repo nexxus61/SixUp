@@ -1,19 +1,48 @@
 #!/usr/bin/env python3
-"""SixUp - Phase 4B-3 / 4B-3b / 4B-3c: fame enrichment of the verified data pool.
+"""SixUp - Phase 4B-3 / 4B-3b / 4B-3c / 4B-3d: fame enrichment of the verified data pool.
 
 Adds `famePercentile` (0..1, 1 = most famous) to every item of every data/categories/*.json file,
 for the difficulty layer of the game engine (src/engine/difficulty.js, docs/game-rules.md §7).
 
+Phase 4B-3d (default) — a popularity score per item, in four steps:
+  1. enwiki title + sitelinks: the Wikidata API `wbgetentities` (props=sitelinks) request of 4B-3b / 4B-3c
+     already returns `sitelinks.enwiki.title`; it is kept next to the sitelinks count (the 4 country
+     categories get it from their title lookup).
+  2. 12-month median pageviews: for every enwiki title the Wikimedia Pageviews API
+       https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/
+       {title}/monthly/{start}/{end}
+     over the last 12 complete calendar months (UTC, before --as-of), real users only (`user` agent, no
+     bots); the median of the monthly views the API returns. PAGEVIEWS_WORKERS requests run at a time
+     with at least PAGEVIEWS_INTERVAL_S between two request starts (<= 20 requests/s), the same
+     User-Agent and 429 / 5xx backoff. A title the API answers with 404 (or without a month in the
+     window), and an item without an enwiki title, falls back to its in-category sitelinks percentile.
+  3. Vital Articles bonus: the categories of the English Wikipedia `Talk:` pages
+       https://en.wikipedia.org/w/api.php?action=query&prop=categories&titles=Talk:A|Talk:B|…&cllimit=max
+     (<= 50 titles per request, `continue` followed) give the level of `Wikipedia level-N vital articles`
+     (also `… vital articles in <topic>`): level 1-3 -> +20, level 4 -> +10, level 5 -> +5, none -> 0
+     (on the 0..100 scale). A run that checks >= VITAL_MIN_TITLES_FOR_GUARD titles and finds no vital
+     article at all fails (the category names have changed).
+  4. Per category: pageviews_percentile = 100 x percentile rank of the median among the items that have
+     one (ties share their average rank; an item without one uses 100 x its sitelinks percentile);
+     score100 = min(100, pageviews_percentile + vital_bonus); famePercentile = round(score100 / 100, 4).
+  Last: data/fame_overrides.json ({"Q23572": 95, "country-area:USA": 80}, values 0..100; keys starting
+  with "_" are comments) replaces the result of any matching item with value / 100 — a
+  "category_id:item_id" key before a QID key (the item's own QID, from `id` or `sourceRef`).
+  --sitelinks-only skips steps 2-3 (the 4B-3c ranking; overrides still apply).
+
 Rules (docs/data-pipeline-standards.md):
-  * Python standard library only (urllib.request, json, time). Two sources, one at a time:
+  * Python standard library only (urllib.request, json, time, concurrent.futures). Sitelinks sources,
+    one at a time:
       --source wikidata (default, Phase 4B-3b): the official Wikidata Action API
           https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q1|Q2|…&props=sitelinks&format=json
           at most 50 QIDs per request, ~0.25 s between requests, a descriptive User-Agent
-          (Wikidata API policy). Only www.wikidata.org is contacted.
+          (Wikidata API policy).
       --source qlever: the earlier QLever SPARQL path (one flat `VALUES` query per category,
-          <= 150 QIDs, 1.5 s between queries). Only qlever.dev is contacted.
-    en.wikipedia.org and query.wikidata.org are never contacted; the host allow-list is checked on
-    redirects too.
+          <= 150 QIDs, 1.5 s between queries). It gives no enwiki titles, so every item keeps its
+          sitelinks percentile (plus overrides).
+    Hosts: www.wikidata.org (sitelinks), wikimedia.org (pageviews), en.wikipedia.org (Talk: categories),
+    qlever.dev (--source qlever) — each request only to its own host (allow-list checked on redirects too);
+    query.wikidata.org never.
   * Every request: a time limit and at most 5 attempts; HTTP 429 and 5xx are retried after the
     `Retry-After` the server asks for (fail fast when it asks for more than the source's maximum wait)
     or after an exponential backoff (2, 4, 8, 16 s).
@@ -31,47 +60,57 @@ Rules (docs/data-pipeline-standards.md):
     (USA -> United States, Czechia -> Czech Republic, DR Congo -> Democratic Republic of the Congo, …;
     a batch of titles is matched exactly, Wikipedia redirects are not followed). A title the batch does
     not match is asked once more on its own with normalize=yes (Wikidata then resolves it against
-    en.wikipedia on its side; this script still contacts www.wikidata.org only). Fame = len(sitelinks)
-    of the matched item, ranked like every other category. A title that still has no match keeps the
-    category median 0.5 (listed in the report); more than MAX_UNMATCHED_SHARE unmatched items fail.
-  * famePercentile = in-category percentile rank of the sitelinks count: rank / (n - 1) with
+    en.wikipedia on its side). Fame = len(sitelinks) of the matched item, ranked like every other
+    category. A title that still has no match keeps the category median 0.5 (listed in the report);
+    more than MAX_UNMATCHED_SHARE unmatched items fail.
+  * sitelinks percentile = in-category percentile rank of the sitelinks count: rank / (n - 1) with
     0-based ranks of the ascending order; equal counts share their average rank; one item -> 0.5.
-    Rounded to 4 decimals.
   * Any other category without QIDs (and the title categories with --source qlever) gets the neutral
     0.5 for every item.
   * Nothing else changes: no item is added, removed or reordered and no value, label or display text
-    is touched. Each enriched category gets one `sources` entry for its sitelinks requests (replacing an
-    earlier fame entry of either source on a re-run). Raw responses and a per-category cache go to
-    data/raw/fame/ (git-ignored); data/reports/fame-report.md lists the digests, counts, redirects and
-    the most / least known items per category.
-  * Fail-fast: if any request fails or any QID has no sitelinks count, no category file is written.
+    is touched. Each enriched category gets one `sources` entry per source it used (sitelinks, pageviews,
+    vital articles; replacing the earlier fame entries on a re-run). Raw responses and per-category caches
+    go to data/raw/fame/ (git-ignored); data/raw/fame/components.json keeps every item's inputs for
+    scripts/audit_fame.py; data/reports/fame-report.md lists the digests, counts, redirects, the
+    popularity coverage and the most / least known items per category.
+  * Fail-fast: if any request fails (a pageviews 404 is not a failure), any QID has no sitelinks count
+    or data/fame_overrides.json is invalid, no category file is written.
 
 After a run (or after any pool builder rewrote a category file) run:
   python scripts/enrich_fame.py           # (again) — the pool builders do not keep famePercentile
   python scripts/validate_data_pool.py    # refreshes data/manifest.json (sha256 of every file)
+  python scripts/audit_fame.py            # docs/fame-audit-report.md (sitelinks vs famePercentile)
 The validator blocks the manifest while only some files carry famePercentile (schema drift).
-The GitHub Actions workflow .github/workflows/enrich-fame.yml runs both, then every test.
+The GitHub Actions workflow .github/workflows/enrich-fame.yml runs all three, then every test.
 
 Usage:
   python scripts/enrich_fame.py [--root PATH] [--source wikidata|qlever] [--offline-raw DIR]
-                                [--user-agent TEXT] [--resume]
-    --offline-raw DIR  read the per-category caches from DIR/<category>.json instead of the network
-                       (e.g. data/raw/fame from an earlier run, either source); same output, no network call.
-    --resume           request only the categories whose data/raw/fame/<category>.json (from an earlier,
-                       interrupted run of the same source) is missing or lacks a QID; reuse the others.
+                                [--user-agent TEXT] [--resume] [--sitelinks-only] [--as-of YYYY-MM-DD]
+                                [--overrides PATH]
+    --offline-raw DIR  read the per-category caches from DIR/<category>.json (+ .pageviews.json and
+                       .vital.json) instead of the network (e.g. data/raw/fame from an earlier run).
+    --resume           reuse the caches in data/raw/fame/ of an earlier, interrupted run: sitelinks and
+                       vital caches when they cover every QID / title, pageviews title by title (same
+                       12-month window); request only the rest.
+    --as-of DATE       the pageviews window ends with the last complete month before DATE (default: today, UTC).
 """
 
 from __future__ import annotations
 
 import argparse
+import calendar
+import concurrent.futures
 import datetime as dt
 import email.utils
 import hashlib
 import http.client
 import json
+import math
 import re
 import socket
+import statistics
 import sys
+import threading
 import time
 import unicodedata
 import urllib.error
@@ -79,7 +118,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SCRIPT_VERSION = "1.2.0"
+SCRIPT_VERSION = "1.3.0"
 GENERATOR = f"scripts/enrich_fame.py v{SCRIPT_VERSION}"
 FIELD = "famePercentile"
 NEUTRAL_FAME = 0.5
@@ -102,14 +141,39 @@ WIKIDATA_CACHE_FORMAT = "sixup-fame-wbgetentities/1"
 QLEVER_URL = "https://qlever.dev/api/wikidata"
 MAX_BATCH = 150                            # QLever: QIDs per VALUES query
 
-BLOCKED_HOSTS = frozenset({"en.wikipedia.org", "query.wikidata.org"})
+BLOCKED_HOSTS = frozenset({"query.wikidata.org"})
+
+# Phase 4B-3d: popularity layer (pageviews + Vital Articles) and manual overrides.
+SOURCE_PAGEVIEWS = "pageviews"             # network profile only (not a --source choice)
+SOURCE_ENWIKI = "enwiki"                   # network profile only (not a --source choice)
+SITELINK_SOURCES = (SOURCE_WIKIDATA, SOURCE_QLEVER)
+PAGEVIEWS_API_URL = ("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/"
+                     "en.wikipedia/all-access/user")
+PAGEVIEWS_MONTHS = 12
+PAGEVIEWS_WORKERS = 4                      # requests in flight at a time
+PAGEVIEWS_INTERVAL_S = 0.05                # >= 0.05 s between two request starts (<= 20 requests/s)
+PAGEVIEWS_CACHE_FORMAT = "sixup-fame-pageviews/1"
+ENWIKI_API_URL = "https://en.wikipedia.org/w/api.php"
+VITAL_BATCH = 50                           # titles per action=query request
+VITAL_MAX_CONTINUE = 20                    # `continue` rounds per batch
+VITAL_CACHE_FORMAT = "sixup-fame-vital/1"
+VITAL_CATEGORY_RE = re.compile(r"^Category:Wikipedia level-([1-5]) vital articles(?: in .+)?$")
+VITAL_BONUS = {1: 20, 2: 20, 3: 20, 4: 10, 5: 5}   # on the 0..100 scale; not vital -> 0
+VITAL_MIN_TITLES_FOR_GUARD = 200           # this many titles and no vital article at all -> fail
+SCORE_MAX = 100.0
+COMPONENTS_FORMAT = "sixup-fame-components/1"
+OVERRIDES_PATH = Path("data") / "fame_overrides.json"
+OVERRIDE_ITEM_KEY_RE = re.compile(r"^([a-z0-9][a-z0-9-]*):(\S(?:.*\S)?)$")
 
 QID_RE = re.compile(r"^Q[1-9]\d*$")
 SOURCE_REF_QID_RE = re.compile(r"\bWikidata (Q[1-9]\d*)\b")
 WIKIDATA_SOURCE_PREFIX = "Wikidata API wbgetentities: sitelinks for famePercentile"
 QLEVER_SOURCE_PREFIX = "QLever Wikidata SPARQL: sitelinks for famePercentile"
 WIKIDATA_TITLE_SOURCE_PREFIX = "Wikidata API wbgetentities (enwiki titles): sitelinks for famePercentile"
-FAME_SOURCE_PREFIXES = (WIKIDATA_SOURCE_PREFIX, WIKIDATA_TITLE_SOURCE_PREFIX, QLEVER_SOURCE_PREFIX)
+PAGEVIEWS_SOURCE_PREFIX = "Wikimedia Pageviews API: 12-month median user views for famePercentile"
+VITAL_SOURCE_PREFIX = "English Wikipedia API: Vital Articles levels (Talk page categories) for famePercentile"
+FAME_SOURCE_PREFIXES = (WIKIDATA_SOURCE_PREFIX, WIKIDATA_TITLE_SOURCE_PREFIX, QLEVER_SOURCE_PREFIX,
+                        PAGEVIEWS_SOURCE_PREFIX, VITAL_SOURCE_PREFIX)
 
 # Phase 4B-3c: categories without QIDs whose items are looked up by English Wikipedia title.
 TITLE_SITE = "enwiki"
@@ -171,7 +235,8 @@ COUNTRY_TITLE_ALIASES = {
 }
 
 # Per-source network settings: allowed hosts, request URL, Accept header, time limit per request,
-# the longest Retry-After that is waited out, and the pause between two requests.
+# the longest Retry-After that is waited out, and the pause between two requests. `wikidata` and `qlever`
+# are the --source choices (sitelinks); `pageviews` and `enwiki` are the 4B-3d popularity requests.
 SOURCES = {
     SOURCE_WIKIDATA: {"hosts": frozenset({"www.wikidata.org"}), "url": WIKIDATA_API_URL,
                       "accept": "application/json", "timeout": 60, "max_wait": 120, "pause": 0.25,
@@ -179,6 +244,13 @@ SOURCES = {
     SOURCE_QLEVER: {"hosts": frozenset({"qlever.dev"}), "url": QLEVER_URL,
                     "accept": "application/sparql-results+json", "timeout": 25, "max_wait": 35, "pause": 1.5,
                     "prefix": QLEVER_SOURCE_PREFIX, "label": "QLever sitelinks"},
+    SOURCE_PAGEVIEWS: {"hosts": frozenset({"wikimedia.org"}), "url": PAGEVIEWS_API_URL,
+                       "accept": "application/json", "timeout": 30, "max_wait": 60,
+                       "pause": PAGEVIEWS_INTERVAL_S, "prefix": PAGEVIEWS_SOURCE_PREFIX,
+                       "label": "Wikimedia pageviews"},
+    SOURCE_ENWIKI: {"hosts": frozenset({"en.wikipedia.org"}), "url": ENWIKI_API_URL,
+                    "accept": "application/json", "timeout": 60, "max_wait": 120, "pause": 0.1,
+                    "prefix": VITAL_SOURCE_PREFIX, "label": "English Wikipedia vital articles"},
 }
 
 SPARQL_PREFIXES = """PREFIX wd: <http://www.wikidata.org/entity/>
@@ -270,12 +342,37 @@ class Pacer:
         self.requests += 1
 
 
-def http_fetch(url: str, *, user_agent: str, label: str, source: str = DEFAULT_SOURCE) -> tuple[int, bytes]:
+class RatePacer:
+    """Thread-safe pacing for concurrent requests: at least `interval_s` between two request starts.
+
+    Every call reserves the next free start slot under a lock, then sleeps (outside the lock) until it.
+    """
+
+    def __init__(self, interval_s: float, clock=time.monotonic):
+        self.interval_s = interval_s
+        self.clock = clock
+        self.requests = 0
+        self._next: float | None = None
+        self._lock = threading.Lock()
+
+    def wait(self) -> None:
+        with self._lock:
+            now = self.clock()
+            start = now if self._next is None else max(now, self._next)
+            self._next = start + self.interval_s
+            self.requests += 1
+        if start > now:
+            _sleep(start - now)
+
+
+def http_fetch(url: str, *, user_agent: str, label: str, source: str = DEFAULT_SOURCE,
+               accept_statuses: frozenset[int] = frozenset(), log_ok: bool = True) -> tuple[int, bytes]:
     """GET with a per-request time limit and at most HTTP_MAX_ATTEMPTS attempts.
 
     429 / 5xx (and 408 / 425, network errors): wait `Retry-After` (+1 s) when the server names a wait,
     else the exponential backoff, and try again; a wait above the source's maximum fails fast.
-    Any other HTTP error fails at once.
+    An HTTP error in `accept_statuses` (e.g. a pageviews 404) is returned as (status, body); any other
+    HTTP error fails at once.
     """
     check_host(url, source)
     config = SOURCES[source]
@@ -297,9 +394,16 @@ def http_fetch(url: str, *, user_agent: str, label: str, source: str = DEFAULT_S
                         break
                     chunks.append(chunk)
                 status = int(getattr(response, "status", 0) or 0)
-                print(f"  [ok] {label} (HTTP {status}, {time.monotonic() - started:.1f} s)", flush=True)
+                if log_ok:
+                    print(f"  [ok] {label} (HTTP {status}, {time.monotonic() - started:.1f} s)", flush=True)
                 return status, b"".join(chunks)
         except urllib.error.HTTPError as exc:
+            if exc.code in accept_statuses:
+                try:
+                    body = exc.read()
+                except Exception:  # pragma: no cover - best effort only
+                    body = b""
+                return exc.code, body or b""
             try:
                 body = exc.read(300).decode("utf-8", "replace").strip()
             except Exception:  # pragma: no cover - best effort only
@@ -433,13 +537,21 @@ def wbgetentities_url(qids: list[str]) -> str:
     return WIKIDATA_API_URL + "?" + urllib.parse.urlencode(params)
 
 
-def parse_wbgetentities(data: bytes, requested: list[str], label: str
+def enwiki_title_of(links) -> str | None:
+    """The English Wikipedia title in a `sitelinks` object (cleaned), or None."""
+    own = links.get(TITLE_SITE) if isinstance(links, dict) else None
+    title = own.get("title") if isinstance(own, dict) else None
+    return clean_title(title) if isinstance(title, str) and title.strip() else None
+
+
+def parse_wbgetentities(data: bytes, requested: list[str], label: str, *, enwiki: dict[str, str] | None = None
                         ) -> tuple[dict[str, int], dict[str, str], dict[str, str]]:
     """(sitelinks, redirects, unresolved) for the requested QIDs of one wbgetentities response.
 
     sitelinks:  {requested QID: len(entity.sitelinks)} — for a redirect, the target entity's count.
     redirects:  {requested QID: target QID} for every redirected QID.
     unresolved: {requested QID: target QID} for redirects returned without sitelinks (fetch the target).
+    enwiki:     when given, filled with {requested QID: sitelinks.enwiki.title} (Phase 4B-3d).
     A missing entity is left out (the caller fails on it). An API `error` raises FetchError.
     """
     try:
@@ -478,16 +590,21 @@ def parse_wbgetentities(data: bytes, requested: list[str], label: str
         links = record.get("sitelinks")
         if isinstance(links, (dict, list)):       # an entity without sitelinks may come back as []
             sitelinks[qid] = len(links)
+            title = enwiki_title_of(links)
+            if enwiki is not None and title:
+                enwiki[qid] = title
         elif target != qid:
             unresolved[qid] = target
     return sitelinks, redirects, unresolved
 
 
-def fetch_wikidata_sitelinks(qids: list[str], *, user_agent: str, label: str, pacer: Pacer
+def fetch_wikidata_sitelinks(qids: list[str], *, user_agent: str, label: str, pacer: Pacer,
+                             enwiki: dict[str, str] | None = None
                              ) -> tuple[dict[str, int], dict[str, str], list[bytes]]:
     """Sitelinks counts of `qids` from wbgetentities, 50 QIDs per request, redirects followed.
 
-    Returns ({QID: sitelinks}, {QID: redirect target}, the raw responses in request order).
+    Returns ({QID: sitelinks}, {QID: redirect target}, the raw responses in request order); `enwiki`,
+    when given, is filled with {QID: English Wikipedia title} (of the redirect target for a redirect).
     """
     sitelinks: dict[str, int] = {}
     redirects: dict[str, str] = {}
@@ -505,10 +622,13 @@ def fetch_wikidata_sitelinks(qids: list[str], *, user_agent: str, label: str, pa
             if status != 200:
                 raise FetchError(f"{request_label}: HTTP {status}")
             responses.append(data)
-            counts, moved, unresolved = parse_wbgetentities(data, batch, request_label)
+            titles: dict[str, str] = {}
+            counts, moved, unresolved = parse_wbgetentities(data, batch, request_label, enwiki=titles)
             for rid, count in counts.items():
                 for origin in wanted[rid]:
                     sitelinks[origin] = count
+                    if enwiki is not None and rid in titles:
+                        enwiki[origin] = titles[rid]
             for rid, target in moved.items():
                 for origin in wanted[rid]:
                     redirects[origin] = target
@@ -540,13 +660,14 @@ def wbgetentities_titles_url(titles: list[str], *, site: str = TITLE_SITE, norma
     return WIKIDATA_API_URL + "?" + urllib.parse.urlencode(params)
 
 
-def parse_wbgetentities_titles(data: bytes, requested: list[str], label: str, *, site: str = TITLE_SITE
-                               ) -> dict[str, tuple[str, int]]:
+def parse_wbgetentities_titles(data: bytes, requested: list[str], label: str, *, site: str = TITLE_SITE,
+                               enwiki: dict[str, str] | None = None) -> dict[str, tuple[str, int]]:
     """{requested title: (QID, len(sitelinks))} for the titles of one wbgetentities response.
 
     An entity is matched through its own `site` sitelink title (compared as clean_title()); a
     `normalized` block (normalize=yes) maps a requested title to the title that was looked up. Titles
-    the API reports as missing are left out. An API `error` raises FetchError.
+    the API reports as missing are left out. An API `error` raises FetchError. `enwiki`, when given, is
+    filled with {requested title: the matched entity's own `site` title} (Phase 4B-3d).
     """
     try:
         parsed = json.loads(data.decode("utf-8"))
@@ -579,19 +700,24 @@ def parse_wbgetentities_titles(data: bytes, requested: list[str], label: str, *,
     out: dict[str, tuple[str, int]] = {}
     for title in requested:
         key = clean_title(title)
-        match = by_title.get(normalized.get(key, key)) or by_title.get(key)
+        found = normalized.get(key, key) if normalized.get(key, key) in by_title else key
+        match = by_title.get(found)
         if match is not None:
             out[title] = match
+            if enwiki is not None:
+                enwiki[title] = found
     return out
 
 
-def fetch_title_sitelinks(titles: list[str], *, user_agent: str, label: str, pacer: Pacer
+def fetch_title_sitelinks(titles: list[str], *, user_agent: str, label: str, pacer: Pacer,
+                          enwiki: dict[str, str] | None = None
                           ) -> tuple[dict[str, int], dict[str, str], list[str], list[bytes]]:
     """Sitelinks counts of English Wikipedia titles from wbgetentities, 50 titles per request.
 
     Titles the exact batch lookup misses are asked once more, one at a time, with normalize=yes (at most
     MAX_SINGLE_TITLE_REQUESTS of them). Returns ({title: sitelinks}, {title: QID}, the titles still
-    unmatched, the raw responses in request order).
+    unmatched, the raw responses in request order); `enwiki`, when given, is filled with
+    {title: the matched article's exact enwiki title}.
     """
     counts: dict[str, int] = {}
     qids: dict[str, str] = {}
@@ -607,7 +733,7 @@ def fetch_title_sitelinks(titles: list[str], *, user_agent: str, label: str, pac
         if status != 200:
             raise FetchError(f"{request_label}: HTTP {status}")
         responses.append(data)
-        for title, (qid, count) in parse_wbgetentities_titles(data, batch, request_label).items():
+        for title, (qid, count) in parse_wbgetentities_titles(data, batch, request_label, enwiki=enwiki).items():
             counts[title], qids[title] = count, qid
 
     for batch in chunked(wanted):
@@ -624,6 +750,287 @@ def responses_digest(responses: list[bytes]) -> str:
     for data in responses:
         digest.update(data)
     return digest.hexdigest()
+
+
+# --------------------------------------------------------------------------
+# Phase 4B-3d: 12-month median pageviews (Wikimedia Pageviews API)
+# --------------------------------------------------------------------------
+def pageviews_window(as_of: dt.date, months: int = PAGEVIEWS_MONTHS) -> dict:
+    """The last `months` complete calendar months before `as_of`'s month.
+
+    {"start": "YYYYMM0100", "end": "YYYYMMDD00" (last day of the last month), "months": ["YYYYMM", …]}.
+    """
+    if months < 1:
+        raise ValueError("months must be >= 1")
+    year, month = as_of.year, as_of.month
+    keys: list[str] = []
+    for _ in range(months):
+        month -= 1
+        if month == 0:
+            year, month = year - 1, 12
+        keys.append(f"{year:04d}{month:02d}")
+    keys.reverse()
+    last_year, last_month = int(keys[-1][:4]), int(keys[-1][4:])
+    last_day = calendar.monthrange(last_year, last_month)[1]
+    return {"start": f"{keys[0]}0100", "end": f"{keys[-1]}{last_day:02d}00", "months": keys}
+
+
+def pageviews_url(title: str, window: dict) -> str:
+    """The per-article monthly `user` (no bots) request of one English Wikipedia title."""
+    text = clean_title(title)
+    if not text:
+        raise DataError("empty title for a pageviews request")
+    encoded = urllib.parse.quote(text.replace(" ", "_"), safe="")
+    return f"{PAGEVIEWS_API_URL}/{encoded}/monthly/{window['start']}/{window['end']}"
+
+
+def parse_pageviews(data: bytes, window: dict, label: str) -> dict[str, int]:
+    """{YYYYMM: views} of the window's months in one Pageviews API response (other months ignored)."""
+    try:
+        parsed = json.loads(data.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError) as exc:
+        raise FetchError(f"{label}: response is not JSON — first 300 chars: {data[:300]!r}") from exc
+    items = parsed.get("items") if isinstance(parsed, dict) else None
+    if not isinstance(items, list):
+        keys = ", ".join(sorted(parsed)) if isinstance(parsed, dict) else type(parsed).__name__
+        raise FetchError(f"{label}: no `items` list (top-level keys: {keys}); first 300 chars: {data[:300]!r}")
+    wanted = set(window["months"])
+    views: dict[str, int] = {}
+    for entry in items:
+        if not isinstance(entry, dict):
+            continue
+        month = str(entry.get("timestamp", ""))[:6]
+        count = entry.get("views")
+        if month in wanted and isinstance(count, int) and not isinstance(count, bool) and count >= 0:
+            views[month] = count
+    return views
+
+
+def median_views(views: dict[str, int]) -> float | None:
+    """The median of the monthly views (None when no month has data)."""
+    return float(statistics.median(views.values())) if views else None
+
+
+def fetch_pageviews(titles: list[str], window: dict, *, user_agent: str, label: str, pacer: RatePacer,
+                    workers: int = PAGEVIEWS_WORKERS) -> dict[str, dict]:
+    """{title: {"status", "views", "sha256", "bytes"}} for every title, `workers` requests at a time.
+
+    A 404 (no such article, or no data in the window) is a record with status 404 and no views; any
+    other failure raises FetchError (the pending requests are cancelled).
+    """
+    unique = list(dict.fromkeys(titles))
+    results: dict[str, dict] = {}
+
+    def one(title: str) -> dict:
+        pacer.wait()
+        status, data = http_fetch(pageviews_url(title, window), user_agent=user_agent,
+                                  label=f"{label} [{title}]", source=SOURCE_PAGEVIEWS,
+                                  accept_statuses=frozenset({404}), log_ok=False)
+        if status == 404:
+            views: dict[str, int] = {}
+        elif status == 200:
+            views = parse_pageviews(data, window, f"{label} [{title}]")
+        else:
+            raise FetchError(f"{label} [{title}]: HTTP {status}")
+        return {"status": status, "views": views, "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
+
+    if not unique:
+        return results
+    pool = concurrent.futures.ThreadPoolExecutor(max_workers=max(1, workers))
+    try:
+        futures = {pool.submit(one, title): title for title in unique}
+        for done, future in enumerate(concurrent.futures.as_completed(futures), 1):
+            results[futures[future]] = future.result()
+            if done % 500 == 0 or done == len(unique):
+                print(f"  [pageviews] {label}: {done}/{len(unique)} titles", flush=True)
+    except BaseException:
+        pool.shutdown(wait=True, cancel_futures=True)
+        raise
+    pool.shutdown(wait=True)
+    return {title: results[title] for title in unique}
+
+
+def pageviews_digest(titles: list[str], records: dict[str, dict]) -> str:
+    """sha256 over "title<TAB>response sha256" lines, in title order (one line per unique title)."""
+    digest = hashlib.sha256()
+    for title in dict.fromkeys(titles):
+        digest.update(f"{title}\t{records[title]['sha256']}\n".encode("utf-8"))
+    return digest.hexdigest()
+
+
+# --------------------------------------------------------------------------
+# Phase 4B-3d: Wikipedia Vital Articles (categories of the Talk: pages)
+# --------------------------------------------------------------------------
+def talk_title(title: str) -> str:
+    return "Talk:" + clean_title(title)
+
+
+def vital_url(talk_titles: list[str], cont: dict | None = None) -> str:
+    """action=query&prop=categories for 1..50 Talk: titles (cllimit=max), with a `continue` block."""
+    if not talk_titles or len(talk_titles) > VITAL_BATCH:
+        raise DataError(f"a vital articles batch needs 1..{VITAL_BATCH} titles (got {len(talk_titles)})")
+    if any(not str(t).strip() or "|" in str(t) for t in talk_titles):
+        raise DataError("invalid title in batch (empty or containing '|')")
+    params = {"action": "query", "prop": "categories", "titles": "|".join(talk_titles), "cllimit": "max",
+              "redirects": "1", "format": "json", "formatversion": "2"}
+    params.update({str(k): str(v) for k, v in (cont or {}).items()})
+    return ENWIKI_API_URL + "?" + urllib.parse.urlencode(params)
+
+
+def vital_level_of(category_title: str) -> int | None:
+    """1..5 for `Category:Wikipedia level-N vital articles` (or `… in <topic>`), else None."""
+    match = VITAL_CATEGORY_RE.match(str(category_title).strip())
+    return int(match.group(1)) if match else None
+
+
+def vital_bonus(level: int | None) -> int:
+    """Level 1-3 -> 20, level 4 -> 10, level 5 -> 5, anything else -> 0."""
+    return VITAL_BONUS.get(level or 0, 0)
+
+
+def parse_vital(data: bytes, requested: list[str], label: str) -> tuple[dict[str, set[int]], dict | None]:
+    """({requested Talk: title: vital levels seen in this response}, the `continue` block or None).
+
+    Requested titles are followed through `normalized` and `redirects` to their page. An API `error`
+    raises FetchError.
+    """
+    try:
+        parsed = json.loads(data.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError) as exc:
+        raise FetchError(f"{label}: response is not JSON — first 300 chars: {data[:300]!r}") from exc
+    if isinstance(parsed, dict) and isinstance(parsed.get("error"), dict):
+        error = parsed["error"]
+        raise FetchError(f"{label}: API error {error.get('code')!r}: {error.get('info')!r}")
+    query = parsed.get("query") if isinstance(parsed, dict) else None
+    if not isinstance(query, dict):
+        keys = ", ".join(sorted(parsed)) if isinstance(parsed, dict) else type(parsed).__name__
+        raise FetchError(f"{label}: no `query` object (top-level keys: {keys}); first 300 chars: {data[:300]!r}")
+    moves: dict[str, str] = {}
+    for block in ("normalized", "redirects"):
+        entries = query.get(block)
+        entries = entries.values() if isinstance(entries, dict) else entries if isinstance(entries, list) else []
+        for entry in entries:
+            if isinstance(entry, dict) and entry.get("from") and entry.get("to"):
+                moves[str(entry["from"])] = str(entry["to"])
+    pages = query.get("pages")
+    pages = pages.values() if isinstance(pages, dict) else pages if isinstance(pages, list) else []
+    levels_by_page: dict[str, set[int]] = {}
+    for page in pages:
+        if not isinstance(page, dict) or not page.get("title"):
+            continue
+        found = levels_by_page.setdefault(str(page["title"]), set())
+        for cat in page.get("categories") or []:
+            level = vital_level_of(cat.get("title", "")) if isinstance(cat, dict) else None
+            if level is not None:
+                found.add(level)
+    out: dict[str, set[int]] = {}
+    for title in requested:
+        target, hops = title, 0
+        while target in moves and hops < 5:
+            target, hops = moves[target], hops + 1
+        out[title] = set(levels_by_page.get(target, set()))
+    cont = parsed.get("continue")
+    return out, (cont if isinstance(cont, dict) and cont else None)
+
+
+def fetch_vital_levels(titles: list[str], *, user_agent: str, label: str, pacer: Pacer
+                       ) -> tuple[dict[str, int], list[bytes]]:
+    """({title: vital level 1..5, or 0 when not vital}, the raw responses in request order).
+
+    50 Talk: titles per request; a `continue` block is followed (at most VITAL_MAX_CONTINUE rounds).
+    The best (lowest) level wins when a page sits in several.
+    """
+    unique = list(dict.fromkeys(titles))
+    levels: dict[str, int] = {}
+    responses: list[bytes] = []
+    for batch in chunked(unique, VITAL_BATCH):
+        talk = [talk_title(t) for t in batch]
+        found: dict[str, set[int]] = {t: set() for t in talk}
+        cont: dict | None = None
+        for rounds in range(VITAL_MAX_CONTINUE + 1):
+            pacer.wait()
+            request_label = f"{label} [request {len(responses) + 1}, {len(batch)} titles]"
+            status, data = http_fetch(vital_url(talk, cont), user_agent=user_agent, label=request_label,
+                                      source=SOURCE_ENWIKI)
+            if status != 200:
+                raise FetchError(f"{request_label}: HTTP {status}")
+            responses.append(data)
+            seen, cont = parse_vital(data, talk, request_label)
+            for t, more in seen.items():
+                found[t] |= more
+            if cont is None:
+                break
+        else:
+            raise FetchError(f"{label}: more than {VITAL_MAX_CONTINUE} `continue` rounds for one batch")
+        for title, t in zip(batch, talk):
+            levels[title] = min(found[t]) if found[t] else 0
+    return levels, responses
+
+
+# --------------------------------------------------------------------------
+# Phase 4B-3d: score and overrides
+# --------------------------------------------------------------------------
+def popularity_scores(sitelinks_pct: list[float], medians: list[float | None], levels: list[int]) -> list[dict]:
+    """Per item: {"pageviewsPercentile", "vitalBonus", "score100"} on the 0..100 scale.
+
+    pageviewsPercentile = 100 x percentile rank of the median among the items that have one (ties share
+    their average rank); an item without one uses 100 x its sitelinks percentile (None is reported).
+    score100 = min(100, that percentile + vital bonus).
+    """
+    if not len(sitelinks_pct) == len(medians) == len(levels):
+        raise DataError("popularity inputs differ in length")
+    with_views = [i for i, m in enumerate(medians) if m is not None]
+    pv: list[float | None] = [None] * len(medians)
+    for i, rank in zip(with_views, percentile_ranks([medians[i] for i in with_views])):
+        pv[i] = rank * 100
+    out = []
+    for i, fallback in enumerate(sitelinks_pct):
+        base = pv[i] if pv[i] is not None else fallback * 100
+        bonus = vital_bonus(levels[i])
+        out.append({"pageviewsPercentile": pv[i], "vitalBonus": bonus, "score100": min(SCORE_MAX, base + bonus)})
+    return out
+
+
+def load_overrides(path: Path) -> dict[str, float]:
+    """{key: 0..100} from data/fame_overrides.json; a missing file is {}; keys starting with "_" are comments.
+
+    A key is a QID ("Q23572") or "category_id:item_id"; a value is a number 0..100. Anything else is a
+    DataError (the run fails before writing).
+    """
+    if not path.exists():
+        return {}
+    try:
+        parsed = json.loads(path.read_text(encoding="utf-8"))
+    except (UnicodeDecodeError, ValueError) as exc:
+        raise DataError(f"{path}: not valid JSON ({exc})") from exc
+    if not isinstance(parsed, dict):
+        raise DataError(f"{path}: the top level must be an object")
+    out: dict[str, float] = {}
+    for key, value in parsed.items():
+        if key.startswith("_"):
+            continue
+        if not (QID_RE.match(key) or OVERRIDE_ITEM_KEY_RE.match(key)):
+            raise DataError(f"{path}: key {key!r} is neither a QID nor 'category_id:item_id'")
+        if (isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value)
+                or not 0 <= value <= SCORE_MAX):
+            raise DataError(f"{path}: {key!r} must be a number from 0 to 100 (is {value!r})")
+        out[key] = float(value)
+    return out
+
+
+def override_for(overrides: dict[str, float], cid: str, item: dict) -> tuple[str, float] | None:
+    """(key, 0..100) of the override for an item: "category_id:item_id" first, then the item's QID."""
+    key = f"{cid}:{item.get('id')}"
+    if key in overrides:
+        return key, overrides[key]
+    qid = item_qid(item)
+    if qid and qid in overrides:
+        return qid, overrides[qid]
+    return None
+
+
+def fame_from_score(score100: float) -> float:
+    return round(min(SCORE_MAX, max(0.0, score100)) / SCORE_MAX, DECIMALS)
 
 
 def enrich_category(data: dict, sitelinks: dict[str, int] | None, source: dict | None) -> dict:
@@ -708,11 +1115,24 @@ def check_unchanged(before: dict, after: dict) -> None:
 # --------------------------------------------------------------------------
 # Run
 # --------------------------------------------------------------------------
+def _enwiki_map(parsed: dict, path: Path) -> dict[str, str] | None:
+    """The `enwikiTitles` map of a cache (None when the cache predates Phase 4B-3d)."""
+    titles = parsed.get("enwikiTitles")
+    if titles is None:
+        return None
+    if not (isinstance(titles, dict) and all(isinstance(k, str) and isinstance(v, str) and v.strip()
+                                             for k, v in titles.items())):
+        raise FetchError(f"{path}: invalid `enwikiTitles` in the cache")
+    return dict(titles)
+
+
 def load_cache(path: Path) -> dict:
-    """A per-category cache of either source as {source, sitelinks, redirects, sha256, bytes, retrievedAt, requests}.
+    """A per-category cache of either source as {source, sitelinks, redirects, enwiki, sha256, bytes, retrievedAt, requests}.
 
     Wikidata API: the JSON cache this script writes (format WIKIDATA_CACHE_FORMAT; a title category's
     cache, format TITLE_CACHE_FORMAT, is keyed by title and adds `mode: "titles"`, `qids` and `unmatched`).
+    `enwiki` ({QID or title: English Wikipedia title}, Phase 4B-3d) is None for a cache written before
+    4B-3d and for QLever.
     QLever: the raw SPARQL JSON response (+ <category>.meta.json with its retrieval time).
     """
     data = path.read_bytes()
@@ -733,7 +1153,8 @@ def load_cache(path: Path) -> dict:
             if not isinstance(parsed.get(key), str) or not parsed[key]:
                 raise FetchError(f"{path}: cache lacks `{key}`")
         return {"source": SOURCE_WIKIDATA, "mode": "titles", "sitelinks": sitelinks, "qids": dict(qids),
-                "unmatched": list(unmatched), "redirects": {}, "sha256": parsed["sha256"],
+                "unmatched": list(unmatched), "redirects": {}, "enwiki": _enwiki_map(parsed, path),
+                "sha256": parsed["sha256"],
                 "bytes": int(parsed.get("bytes", 0)), "retrievedAt": parsed["retrievedAt"],
                 "requests": int(parsed.get("requests", 0))}
     if isinstance(parsed, dict) and parsed.get("format") == WIKIDATA_CACHE_FORMAT:
@@ -746,14 +1167,14 @@ def load_cache(path: Path) -> dict:
             if not isinstance(parsed.get(key), str) or not parsed[key]:
                 raise FetchError(f"{path}: cache lacks `{key}`")
         return {"source": SOURCE_WIKIDATA, "sitelinks": sitelinks, "redirects": dict(redirects),
-                "sha256": parsed["sha256"], "bytes": int(parsed.get("bytes", 0)),
+                "enwiki": _enwiki_map(parsed, path), "sha256": parsed["sha256"], "bytes": int(parsed.get("bytes", 0)),
                 "retrievedAt": parsed["retrievedAt"], "requests": int(parsed.get("requests", 0))}
     sitelinks = parse_sitelinks(data, str(path))
     retrieved = None
     meta_path = path.with_name(path.stem + ".meta.json")
     if meta_path.exists():
         retrieved = json.loads(meta_path.read_text(encoding="utf-8")).get("retrievedAt")
-    return {"source": SOURCE_QLEVER, "sitelinks": sitelinks, "redirects": {},
+    return {"source": SOURCE_QLEVER, "sitelinks": sitelinks, "redirects": {}, "enwiki": None,
             "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data),
             "retrievedAt": retrieved or utc_now_iso(), "requests": 1}
 
@@ -777,10 +1198,11 @@ def fetch_category(cid: str, qids: list[str], *, source: str, user_agent: str, o
     if offline_raw is not None:
         cache = load_cache(offline_raw / f"{cid}.json")
     elif source == SOURCE_WIKIDATA:
+        enwiki: dict[str, str] = {}
         sitelinks, redirects, responses = fetch_wikidata_sitelinks(qids, user_agent=user_agent, label=label,
-                                                                   pacer=pacer)
+                                                                   pacer=pacer, enwiki=enwiki)
         retrieved = utc_now_iso()
-        cache = {"source": SOURCE_WIKIDATA, "sitelinks": sitelinks, "redirects": redirects,
+        cache = {"source": SOURCE_WIKIDATA, "sitelinks": sitelinks, "redirects": redirects, "enwiki": enwiki,
                  "sha256": responses_digest(responses), "bytes": sum(len(r) for r in responses),
                  "retrievedAt": retrieved, "requests": len(responses)}
         batch_dir = raw_dir / "wbgetentities"
@@ -789,8 +1211,9 @@ def fetch_category(cid: str, qids: list[str], *, source: str, user_agent: str, o
             (batch_dir / f"{cid}-{n:02d}.json").write_bytes(data)
         document = {"format": WIKIDATA_CACHE_FORMAT, "endpoint": WIKIDATA_API_URL, "retrievedAt": retrieved,
                     "requests": len(responses), "sha256": cache["sha256"], "bytes": cache["bytes"],
-                    "sitelinks": sitelinks, "redirects": redirects}
-        (raw_dir / f"{cid}.json").write_text(json.dumps(document, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+                    "sitelinks": sitelinks, "redirects": redirects, "enwikiTitles": enwiki}
+        (raw_dir / f"{cid}.json").write_text(json.dumps(document, indent=1, sort_keys=True, ensure_ascii=False) + "\n",
+                                             encoding="utf-8")
         (raw_dir / f"{cid}.meta.json").write_text(json.dumps({"retrievedAt": retrieved}) + "\n", encoding="utf-8")
     else:
         pacer.wait()
@@ -815,11 +1238,12 @@ def fetch_title_category(cid: str, titles: list[str], *, user_agent: str, offlin
             raise FetchError(f"{offline_raw / (cid + '.json')}: not a title cache")
         return cache
     label = f"{WIKIDATA_TITLE_SOURCE_PREFIX} ({cid}, {len(titles)} items)"
+    enwiki: dict[str, str] = {}
     counts, qids, unmatched, responses = fetch_title_sitelinks(titles, user_agent=user_agent, label=label,
-                                                               pacer=pacer)
+                                                               pacer=pacer, enwiki=enwiki)
     retrieved = utc_now_iso()
     cache = {"source": SOURCE_WIKIDATA, "mode": "titles", "sitelinks": counts, "qids": qids,
-             "unmatched": unmatched, "redirects": {}, "sha256": responses_digest(responses),
+             "unmatched": unmatched, "redirects": {}, "enwiki": enwiki, "sha256": responses_digest(responses),
              "bytes": sum(len(r) for r in responses), "retrievedAt": retrieved, "requests": len(responses)}
     batch_dir = raw_dir / "wbgetentities"
     batch_dir.mkdir(parents=True, exist_ok=True)
@@ -827,18 +1251,21 @@ def fetch_title_category(cid: str, titles: list[str], *, user_agent: str, offlin
         (batch_dir / f"{cid}-{n:02d}.json").write_bytes(data)
     document = {"format": TITLE_CACHE_FORMAT, "endpoint": WIKIDATA_API_URL, "site": TITLE_SITE,
                 "retrievedAt": retrieved, "requests": len(responses), "sha256": cache["sha256"],
-                "bytes": cache["bytes"], "sitelinks": counts, "qids": qids, "unmatched": unmatched}
+                "bytes": cache["bytes"], "sitelinks": counts, "qids": qids, "unmatched": unmatched,
+                "enwikiTitles": enwiki}
     (raw_dir / f"{cid}.json").write_text(json.dumps(document, indent=1, sort_keys=True, ensure_ascii=False) + "\n",
                                          encoding="utf-8")
     (raw_dir / f"{cid}.meta.json").write_text(json.dumps({"retrievedAt": retrieved}) + "\n", encoding="utf-8")
     return cache
 
 
-def cached_covers(raw_dir: Path, cid: str, qids: list[str], source: str | None = None) -> bool:
+def cached_covers(raw_dir: Path, cid: str, qids: list[str], source: str | None = None,
+                  need_enwiki: bool = False) -> bool:
     """True when an earlier run's cache for `cid` (and its meta file) has a count for every QID.
 
     With `source`, the cache must also come from that source (a resumed run never mixes sources). For a
-    title category, pass its titles: a title the earlier run left unmatched counts as covered.
+    title category, pass its titles: a title the earlier run left unmatched counts as covered. With
+    `need_enwiki`, a cache written before Phase 4B-3d (no enwiki titles) does not count.
     """
     path, meta = raw_dir / f"{cid}.json", raw_dir / f"{cid}.meta.json"
     if not (path.is_file() and meta.is_file()):
@@ -849,12 +1276,166 @@ def cached_covers(raw_dir: Path, cid: str, qids: list[str], source: str | None =
         return False
     if source is not None and cache["source"] != source:
         return False
+    if need_enwiki and cache.get("enwiki") is None:
+        return False
     return all(q in cache["sitelinks"] or q in cache.get("unmatched", ()) for q in qids)
 
 
-def write_report(path: Path, rows: list[dict], generated_at: str) -> None:
+def _read_json(path: Path, label: str):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (UnicodeDecodeError, ValueError) as exc:
+        raise FetchError(f"{path}: {label} cache is not JSON") from exc
+
+
+def load_pageviews_cache(path: Path) -> dict:
+    """{"window", "retrievedAt", "requests", "titles": {title: record}} of a <category>.pageviews.json."""
+    parsed = _read_json(path, "pageviews")
+    if not isinstance(parsed, dict) or parsed.get("format") != PAGEVIEWS_CACHE_FORMAT:
+        raise FetchError(f"{path}: not a {PAGEVIEWS_CACHE_FORMAT} cache")
+    window, titles = parsed.get("window"), parsed.get("titles")
+    if not (isinstance(window, dict) and isinstance(window.get("months"), list)
+            and isinstance(window.get("start"), str) and isinstance(window.get("end"), str)):
+        raise FetchError(f"{path}: invalid `window`")
+    if not isinstance(titles, dict):
+        raise FetchError(f"{path}: invalid `titles`")
+    for title, record in titles.items():
+        views = record.get("views") if isinstance(record, dict) else None
+        if not (isinstance(views, dict) and record.get("status") in (200, 404)
+                and isinstance(record.get("sha256"), str) and all(isinstance(n, int) and n >= 0 for n in views.values())):
+            raise FetchError(f"{path}: invalid record for {title!r}")
+    if not isinstance(parsed.get("retrievedAt"), str) or not parsed["retrievedAt"]:
+        raise FetchError(f"{path}: cache lacks `retrievedAt`")
+    return {"window": window, "retrievedAt": parsed["retrievedAt"], "requests": int(parsed.get("requests", 0)),
+            "titles": titles}
+
+
+def pageviews_for_category(cid: str, titles: list[str], window: dict, *, user_agent: str,
+                           offline_raw: Path | None, resume: bool, raw_dir: Path, pacer: RatePacer,
+                           workers: int = PAGEVIEWS_WORKERS) -> dict:
+    """{"window", "retrievedAt", "requests", "titles": {title: record}} for the unique titles of a category.
+
+    --offline-raw: read DIR/<cid>.pageviews.json (its own window; it must cover every title).
+    --resume: reuse the records of data/raw/fame/<cid>.pageviews.json with the same window; fetch the rest.
+    """
+    unique = list(dict.fromkeys(titles))
+    name = f"{cid}.pageviews.json"
+    if offline_raw is not None:
+        cache = load_pageviews_cache(offline_raw / name)
+        missing = [t for t in unique if t not in cache["titles"]]
+        if missing:
+            raise FetchError(f"{offline_raw / name}: no pageviews for {len(missing)} title(s): {', '.join(missing[:5])}")
+        return cache
+    reused: dict[str, dict] = {}
+    previous = None
+    if resume and (raw_dir / name).is_file():
+        try:
+            previous = load_pageviews_cache(raw_dir / name)
+        except FetchError:
+            previous = None
+        if previous is not None and previous["window"].get("months") == window["months"]:
+            reused = {t: previous["titles"][t] for t in unique if t in previous["titles"]}
+    todo = [t for t in unique if t not in reused]
+    if reused:
+        print(f"  [cached] {cid}: reusing pageviews of {len(reused)}/{len(unique)} titles", flush=True)
+    label = f"{PAGEVIEWS_SOURCE_PREFIX} ({cid})"
+    fetched = fetch_pageviews(todo, window, user_agent=user_agent, label=label, pacer=pacer, workers=workers)
+    records = {t: (reused.get(t) or fetched[t]) for t in unique}
+    retrieved = utc_now_iso() if todo or previous is None else previous["retrievedAt"]
+    requests = len(todo) + (previous["requests"] if reused and previous else 0)
+    document = {"format": PAGEVIEWS_CACHE_FORMAT, "endpoint": PAGEVIEWS_API_URL, "window": window,
+                "retrievedAt": retrieved, "requests": requests, "titles": records}
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    (raw_dir / name).write_text(json.dumps(document, indent=1, sort_keys=True, ensure_ascii=False) + "\n",
+                                encoding="utf-8")
+    return {"window": window, "retrievedAt": retrieved, "requests": requests, "titles": records}
+
+
+def load_vital_cache(path: Path) -> dict:
+    """{"levels": {title: 0..5}, "sha256", "bytes", "retrievedAt", "requests"} of a <category>.vital.json."""
+    parsed = _read_json(path, "vital")
+    if not isinstance(parsed, dict) or parsed.get("format") != VITAL_CACHE_FORMAT:
+        raise FetchError(f"{path}: not a {VITAL_CACHE_FORMAT} cache")
+    levels = parsed.get("levels")
+    if not (isinstance(levels, dict) and all(isinstance(n, int) and not isinstance(n, bool) and 0 <= n <= 5
+                                             for n in levels.values())):
+        raise FetchError(f"{path}: invalid `levels`")
+    for key in ("sha256", "retrievedAt"):
+        if not isinstance(parsed.get(key), str) or not parsed[key]:
+            raise FetchError(f"{path}: cache lacks `{key}`")
+    return {"levels": levels, "sha256": parsed["sha256"], "bytes": int(parsed.get("bytes", 0)),
+            "retrievedAt": parsed["retrievedAt"], "requests": int(parsed.get("requests", 0))}
+
+
+def vital_for_category(cid: str, titles: list[str], *, user_agent: str, offline_raw: Path | None, resume: bool,
+                       raw_dir: Path, pacer: Pacer) -> dict:
+    """The vital cache of a category (see load_vital_cache), from the network or a cache covering every title."""
+    unique = list(dict.fromkeys(titles))
+    name = f"{cid}.vital.json"
+    for folder, allowed in ((offline_raw, True), (raw_dir if resume else None, False)):
+        if folder is None:
+            continue
+        try:
+            cache = load_vital_cache(folder / name)
+        except (FetchError, OSError):
+            if allowed:
+                raise
+            continue
+        if all(t in cache["levels"] for t in unique):
+            if not allowed:
+                print(f"  [cached] {cid}: reusing {folder / name}", flush=True)
+            return cache
+        if allowed:
+            raise FetchError(f"{folder / name}: does not cover every title")
+    levels, responses = fetch_vital_levels(unique, user_agent=user_agent, label=f"{VITAL_SOURCE_PREFIX} ({cid})",
+                                           pacer=pacer)
+    cache = {"levels": levels, "sha256": responses_digest(responses), "bytes": sum(len(r) for r in responses),
+             "retrievedAt": utc_now_iso(), "requests": len(responses)}
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    (raw_dir / name).write_text(json.dumps(dict(cache, format=VITAL_CACHE_FORMAT, endpoint=ENWIKI_API_URL),
+                                           indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    return cache
+
+
+def popularity_report_lines(rows: list[dict], popularity: dict) -> list[str]:
+    """The Phase 4B-3d section of the fame report: formula, coverage per category, overrides."""
+    window = popularity.get("window")
+    lines = ["", "## Popularity layer (Phase 4B-3d)", "",
+             f"- Mode: `{popularity['mode']}`"
+             + (f"; pageviews window {window_label(window)} (12 complete months, `user` agent, median of the "
+                "monthly views)" if window else "") + ".",
+             "- `score100 = min(100, pageviews_percentile + vital_bonus)`; `famePercentile = round(score100 / 100, 4)`. "
+             "pageviews_percentile = in-category percentile (0-100, ties share their average rank) of the 12-month "
+             "median; without an enwiki title or pageviews (404) the item's sitelinks percentile stands in.",
+             "- Vital Articles bonus: level 1-3 +20, level 4 +10, level 5 +5.",
+             f"- Overrides (`{popularity.get('overridesFile', 'data/fame_overrides.json')}`) are applied last "
+             "(value / 100).", "",
+             "| Category | Items | enwiki titles | Pageviews | Fallback (sitelinks) | Vital 1-3 / 4 / 5 | Overrides |",
+             "|---|---:|---:|---:|---:|---|---:|"]
+    for r in rows:
+        pop = r.get("popularity")
+        if pop is None:
+            continue
+        lines.append(f"| {r['id']} | {r['n']} | {pop['titles']} | {pop['withViews']} | {pop['fallback']} | "
+                     f"{pop['vital13']} / {pop['vital4']} / {pop['vital5']} | {pop['overrides']} |")
+    unused = popularity.get("unused") or []
+    lines += ["", f"- Overrides applied to no item (no match, or a `category_id:item_id` key took precedence): "
+                  f"{', '.join(unused) if unused else 'none'}."]
+    lines += ["", "## Most and least known (famePercentile)", ""]
+    for r in rows:
+        pop = r.get("popularity")
+        if pop is None or r["neutral"]:
+            continue
+        ranked = sorted(zip(pop["fame"], r["labels"]), key=lambda t: (-t[0], t[1]))
+        top = ", ".join(f"{label} ({fame:.2f})" for fame, label in ranked[:3])
+        low = ", ".join(f"{label} ({fame:.2f})" for fame, label in ranked[-3:])
+        lines.append(f"- **{r['id']}** — most: {top}; least: {low}")
+    return lines
+
+
+def write_report(path: Path, rows: list[dict], generated_at: str, popularity: dict | None = None) -> None:
     lines = [
-        "# SixUp — Fame enrichment report (Phase 4B-3b / 4B-3c)", "",
+        "# SixUp — Fame enrichment report (Phase 4B-3b / 4B-3c / 4B-3d)", "",
         f"- Generator: `{GENERATOR}`; generated {generated_at}.",
         "- Field: `famePercentile` = in-category percentile rank of Wikidata sitelinks "
         "(`len(sitelinks)` from the Wikidata API `wbgetentities`, or `wikibase:sitelinks` via QLever); "
@@ -897,20 +1478,60 @@ def write_report(path: Path, rows: list[dict], generated_at: str) -> None:
         top = ", ".join(f"{label} ({n})" for n, label in ranked[:3])
         low = ", ".join(f"{label} ({n})" for n, label in ranked[-3:])
         lines.append(f"- **{r['id']}** — most: {top}; least: {low}")
+    if popularity is not None:
+        lines += popularity_report_lines(rows, popularity)
     lines.append("")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
+def month_label(key: str) -> str:
+    return f"{key[:4]}-{key[4:]}"
+
+
+def window_label(window: dict) -> str:
+    return f"{month_label(window['months'][0])}..{month_label(window['months'][-1])}"
+
+
+def popularity_sources(cid: str, unique_titles: list[str], pv: dict, vital: dict) -> list[dict]:
+    """The `sources` entries of the pageviews and the vital articles requests of one category."""
+    records = pv["titles"]
+    with_data = sum(1 for t in unique_titles if records[t]["views"])
+    return [
+        {"name": f"{PAGEVIEWS_SOURCE_PREFIX} ({cid}, {len(unique_titles)} titles, {window_label(pv['window'])}, "
+                 f"{with_data} with data)",
+         "url": PAGEVIEWS_API_URL, "retrievedAt": pv["retrievedAt"],
+         "sha256": pageviews_digest(unique_titles, records),
+         "bytes": sum(int(records[t].get("bytes", 0)) for t in unique_titles)},
+        {"name": f"{VITAL_SOURCE_PREFIX} ({cid}, {len(unique_titles)} titles, {vital['requests']} requests)",
+         "url": ENWIKI_API_URL, "retrievedAt": vital["retrievedAt"], "sha256": vital["sha256"],
+         "bytes": vital["bytes"]},
+    ]
+
+
+def write_components(path: Path, categories: list[dict], *, window: dict | None, mode: str, generated_at: str) -> None:
+    """data/raw/fame/components.json: every item's inputs and result, for scripts/audit_fame.py."""
+    document = {"format": COMPONENTS_FORMAT, "generator": GENERATOR, "generatedAt": generated_at, "mode": mode,
+                "window": window, "categories": categories}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(document, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
-    parser.add_argument("--source", choices=sorted(SOURCES), default=DEFAULT_SOURCE,
+    parser.add_argument("--source", choices=SITELINK_SOURCES, default=DEFAULT_SOURCE,
                         help="wikidata = official Wikidata API wbgetentities (default); qlever = QLever SPARQL")
     parser.add_argument("--offline-raw", type=Path, default=None)
     parser.add_argument("--user-agent", default=USER_AGENT)
     parser.add_argument("--resume", action="store_true",
-                        help="reuse data/raw/fame/<id>.json of the same source when it covers every QID")
+                        help="reuse the caches in data/raw/fame/ of an earlier run (same source, same window)")
+    parser.add_argument("--sitelinks-only", action="store_true",
+                        help="skip pageviews and vital articles (the 4B-3c sitelinks ranking; overrides still apply)")
+    parser.add_argument("--as-of", type=dt.date.fromisoformat, default=None,
+                        help="pageviews window = the 12 complete months before this date (default: today, UTC)")
+    parser.add_argument("--overrides", type=Path, default=None,
+                        help="override file (default: data/fame_overrides.json under --root)")
     args = parser.parse_args(argv)
     folder = args.root / "data" / "categories"
     files = sorted(folder.glob("*.json"))
@@ -919,9 +1540,18 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     raw_dir = args.root / "data" / "raw" / "fame"
     pacer = Pacer(SOURCES[args.source]["pause"])
+    pv_pacer = RatePacer(PAGEVIEWS_INTERVAL_S)
+    vital_pacer = Pacer(SOURCES[SOURCE_ENWIKI]["pause"])
+    window = pageviews_window(args.as_of or dt.datetime.now(dt.timezone.utc).date())
+    overrides_path = args.overrides or args.root / OVERRIDES_PATH
     outputs: list[tuple[Path, str]] = []
     rows = []
+    components: list[dict] = []
+    used_overrides: set[str] = set()
+    vital_checked = vital_found = 0
+    used_window: dict | None = None
     try:
+        overrides = load_overrides(overrides_path)
         for path in files:
             data = json.loads(path.read_text(encoding="utf-8"))
             cid = data["id"]
@@ -930,16 +1560,19 @@ def main(argv: list[str] | None = None) -> int:
                 titles = [item_title(item) for item in data["items"]]
                 unique = list(dict.fromkeys(titles))
                 offline = args.offline_raw
-                if offline is None and args.resume and cached_covers(raw_dir, cid, unique, args.source):
+                if offline is None and args.resume and cached_covers(raw_dir, cid, unique, args.source,
+                                                                     need_enwiki=not args.sitelinks_only):
                     offline = raw_dir
                     print(f"  [cached] {cid}: reusing {raw_dir / (cid + '.json')}", flush=True)
                 cache = fetch_title_category(cid, unique, user_agent=args.user_agent, offline_raw=offline,
                                              raw_dir=raw_dir, pacer=pacer)
                 source = source_entry(cid, len(titles), cache)
                 enriched, unmatched = enrich_category_by_title(data, cache["sitelinks"], source)
+                enwiki = [(cache.get("enwiki") or {}).get(t) for t in titles]
+                counts = [cache["sitelinks"].get(t) for t in titles]
                 rows.append({"id": cid, "n": len(titles), "neutral": False, "mode": "titles",
                              "sha256": source["sha256"], "source": cache["source"], "requests": cache["requests"],
-                             "redirects": {}, "counts": [cache["sitelinks"].get(t) for t in titles],
+                             "redirects": {}, "counts": counts,
                              "labels": [item["label"] for item in data["items"]], "unmatched": unmatched,
                              "aliases": [(item["label"], t) for item, t in zip(data["items"], titles)
                                          if t != clean_title(item["label"])]})
@@ -947,34 +1580,103 @@ def main(argv: list[str] | None = None) -> int:
                 if cid in TITLE_CATEGORIES:
                     print(f"  [neutral] {cid}: title lookups need --source wikidata; every item gets 0.5", flush=True)
                 enriched = enrich_category(data, None, None)
+                enwiki, counts = [None] * len(qids), [None] * len(qids)
                 rows.append({"id": cid, "n": len(qids), "neutral": True})
             else:
                 unique = list(dict.fromkeys(q for q in qids if q))
                 offline = args.offline_raw
-                if offline is None and args.resume and cached_covers(raw_dir, cid, unique, args.source):
+                if offline is None and args.resume and cached_covers(
+                        raw_dir, cid, unique, args.source,
+                        need_enwiki=not args.sitelinks_only and args.source == SOURCE_WIKIDATA):
                     offline = raw_dir
                     print(f"  [cached] {cid}: reusing {raw_dir / (cid + '.json')}", flush=True)
                 sitelinks, source, cache = fetch_category(cid, unique, source=args.source, user_agent=args.user_agent,
                                                           offline_raw=offline, raw_dir=raw_dir, pacer=pacer)
                 enriched = enrich_category(data, sitelinks, source)
+                enwiki = [(cache.get("enwiki") or {}).get(q) for q in qids]
+                counts = [sitelinks[q] for q in qids]
                 rows.append({"id": cid, "n": len(qids), "neutral": False, "sha256": source["sha256"],
                              "source": cache["source"], "requests": cache["requests"],
                              "redirects": {q: t for q, t in cache["redirects"].items() if q in unique},
-                             "counts": [sitelinks[q] for q in qids],
-                             "labels": [item["label"] for item in data["items"]]})
+                             "counts": counts, "labels": [item["label"] for item in data["items"]]})
+
+            # Phase 4B-3d: pageviews + vital articles, then the overrides
+            items = enriched["items"]
+            sitelinks_pct = [item[FIELD] for item in items]
+            n = len(items)
+            medians: list[float | None] = [None] * n
+            levels = [0] * n
+            present = list(dict.fromkeys(t for t in enwiki if t))
+            pv_with_data = 0
+            if present and not args.sitelinks_only:
+                pv = pageviews_for_category(cid, present, window, user_agent=args.user_agent,
+                                            offline_raw=args.offline_raw, resume=args.resume, raw_dir=raw_dir,
+                                            pacer=pv_pacer)
+                used_window = pv["window"]
+                medians = [median_views(pv["titles"][t]["views"]) if t else None for t in enwiki]
+                pv_with_data = sum(1 for t in present if pv["titles"][t]["views"])
+                vital = vital_for_category(cid, present, user_agent=args.user_agent, offline_raw=args.offline_raw,
+                                           resume=args.resume, raw_dir=raw_dir, pacer=vital_pacer)
+                levels = [vital["levels"][t] if t else 0 for t in enwiki]
+                vital_checked += len(present)
+                vital_found += sum(1 for t in present if vital["levels"][t])
+                enriched["sources"] = list(enriched.get("sources", [])) + popularity_sources(cid, present, pv, vital)
+            scores = popularity_scores(sitelinks_pct, medians, levels)
+            comp_items = []
+            applied = 0
+            for item, title, count, slp, median, level, score in zip(items, enwiki, counts, sitelinks_pct,
+                                                                      medians, levels, scores):
+                override = override_for(overrides, cid, item)
+                if override is not None:
+                    used_overrides.add(override[0])
+                    applied += 1
+                    fame = fame_from_score(override[1])
+                elif score["pageviewsPercentile"] is None and score["vitalBonus"] == 0:
+                    fame = slp                                   # nothing to add: the sitelinks percentile as is
+                else:
+                    fame = fame_from_score(score["score100"])
+                item[FIELD] = fame
+                comp_items.append({
+                    "id": item.get("id"), "label": item.get("label"), "qid": item_qid(item), "enwikiTitle": title,
+                    "sitelinks": count, "sitelinksPercentile": slp, "pageviewsMedian": median,
+                    "pageviewsPercentile": None if score["pageviewsPercentile"] is None
+                    else round(score["pageviewsPercentile"], 2),
+                    "vitalLevel": level, "vitalBonus": score["vitalBonus"], "score100": round(score["score100"], 2),
+                    "override": None if override is None else {"key": override[0], "value": override[1]},
+                    "famePercentile": fame})
+            components.append({"id": cid, "title": data.get("title", cid), "items": comp_items})
+            rows[-1]["popularity"] = {
+                "titles": sum(1 for t in enwiki if t), "withViews": sum(1 for m in medians if m is not None),
+                "uniqueWithViews": pv_with_data, "fallback": sum(1 for m in medians if m is None),
+                "vital13": sum(1 for lv in levels if 1 <= lv <= 3), "vital4": levels.count(4),
+                "vital5": levels.count(5), "overrides": applied,
+                "fame": [item[FIELD] for item in items]}
             check_unchanged(data, enriched)
             outputs.append((path, dump_category(enriched)))
+        if vital_checked >= VITAL_MIN_TITLES_FOR_GUARD and vital_found == 0:
+            raise DataError(f"no vital article among {vital_checked} Talk: pages — have the "
+                            "'Wikipedia level-N vital articles' categories been renamed?")
     except (FetchError, DataError, OSError, KeyError, ValueError) as exc:
         print(f"FAILED (nothing written): {exc}", file=sys.stderr)
         return 1
     for path, text in outputs:                      # fail-fast: write only after every category passed
         path.write_text(text, encoding="utf-8")
-    write_report(args.root / "data" / "reports" / "fame-report.md", rows, utc_now_iso())
+    generated = utc_now_iso()
+    unused = sorted(set(overrides) - used_overrides)
+    mode = "sitelinks-only" if args.sitelinks_only or used_window is None else "pageviews+vital"
+    write_report(args.root / "data" / "reports" / "fame-report.md", rows, generated,
+                 popularity={"mode": mode, "window": used_window, "unused": unused,
+                             "overridesFile": str(overrides_path.relative_to(args.root))
+                             if overrides_path.is_relative_to(args.root) else str(overrides_path)})
+    write_components(raw_dir / "components.json", components, window=used_window, mode=mode, generated_at=generated)
+    for key in unused:
+        print(f"  [warn] override {key!r} was applied to no item", flush=True)
     enriched_count = sum(1 for r in rows if not r["neutral"])
     unmatched_count = sum(len(r.get("unmatched", [])) for r in rows)
     print(f"PASSED: {len(rows)} categories ({enriched_count} by sitelinks, {len(rows) - enriched_count} neutral, "
-          f"{unmatched_count} unmatched title(s) at 0.5; "
-          f"{pacer.requests} network requests); now run scripts/validate_data_pool.py to refresh data/manifest.json")
+          f"{unmatched_count} unmatched title(s) at 0.5; mode {mode}; {len(used_overrides)} override(s); "
+          f"{pacer.requests} sitelinks, {pv_pacer.requests} pageviews and {vital_pacer.requests} vital requests); "
+          "now run scripts/validate_data_pool.py and scripts/audit_fame.py")
     return 0
 
 

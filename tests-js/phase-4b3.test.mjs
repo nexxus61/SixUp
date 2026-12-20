@@ -706,27 +706,21 @@ test("data pool: famePercentile is on every item or on none (never a half-enrich
   assert.equal(flags.size, 1);
 });
 
-test("data pool: every item carries famePercentile; country categories neutral or ranked by title", NEEDS_FAME, () => {
+test("data pool: every item carries famePercentile; country categories neutral or ranked", NEEDS_FAME, () => {
   for (const [id, category] of categories) {
     const fames = category.items.map((item) => item.famePercentile);
     assert.ok(fames.every((f) => typeof f === "number" && f >= 0 && f <= 1), id);
-    if (!hasRealFame(category)) assert.ok(TITLE_CATEGORIES.has(id), `${id}: only the country categories may be all 0.5`);
-    else if (TITLE_CATEGORIES.has(id)) {
-      // ranked by English Wikipedia title (4B-3c); a few unmatched titles may keep the median 0.5
-      assert.ok(Math.min(...fames) <= 0.05 && Math.max(...fames) >= 0.95, id);
-      assert.ok(new Set(fames).size > fames.length / 2, id);
-    } else {
-      // Percentile ranks: k items tied at the bottom share rank (k − 1) / 2 / (n − 1), k tied at the top
-      // 1 − (k − 1) / 2 / (n − 1) — so without ties the range is exactly 0 … 1.
-      const n = fames.length;
-      const [low, high] = [Math.min(...fames), Math.max(...fames)];
-      const tiedLow = fames.filter((f) => f === low).length;
-      const tiedHigh = fames.filter((f) => f === high).length;
-      const near = (actual, expected) => Math.abs(actual - expected) <= 5e-5 + 1e-12;   // stored with 4 decimals
-      assert.ok(low < high, id);
-      assert.ok(near(low, (tiedLow - 1) / 2 / (n - 1)), `${id}: lowest rank ${low}`);
-      assert.ok(near(high, 1 - (tiedHigh - 1) / 2 / (n - 1)), `${id}: highest rank ${high}`);
+    if (!hasRealFame(category)) {
+      assert.ok(TITLE_CATEGORIES.has(id), `${id}: only the country categories may be all 0.5`);
+      continue;
     }
+    // Ranked by sitelinks (4B-3c: percentile ranks, 0 … 1 up to ties) or by the 4B-3d score
+    // min(100, pageviews percentile + Vital Articles bonus) / 100 — the least known item may then carry a
+    // bonus of up to 0.20 (every country is a vital article) and several items may share 1.0.
+    const [low, high] = [Math.min(...fames), Math.max(...fames)];
+    assert.ok(low <= 0.25, `${id}: lowest ${low}`);
+    assert.ok(high >= 0.9, `${id}: highest ${high}`);
+    assert.ok(new Set(fames).size > Math.floor(fames.length / 5), `${id}: ${new Set(fames).size} distinct values`);
   }
 });
 

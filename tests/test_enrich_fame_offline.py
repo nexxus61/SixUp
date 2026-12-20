@@ -13,7 +13,9 @@ Synthetic category files in a temporary folder and fake responses cover both sou
 Shared: percentile ranks with ties, QIDs from `id` or `sourceRef`, the neutral 0.5 for other categories
 without QIDs, fail-fast (nothing written), idempotent re-runs and the "nothing but famePercentile changes"
 guarantee. RealPool checks the committed pool: famePercentile on every item or on none, and its ranges
-(the country categories either still all at 0.5 or ranked by title lookups).
+(the country categories either still all at 0.5 or ranked). The Phase 4B-3d popularity layer (pageviews,
+Vital Articles, overrides) and scripts/audit_fame.py are tested in test_fame_popularity_offline.py; the
+fakes here answer its requests with no data, so the sitelinks expectations still hold.
 
 Run:  python -m unittest discover -s tests -v
 """
@@ -707,10 +709,21 @@ class TitleCommandLine(unittest.TestCase):
         return {p.name: p.read_bytes() for p in sorted(self.cats.glob("*.json"))}
 
     def router(self, title_fake):
+        """Wikidata by QID or by title; the 4B-3d popularity requests get no data (pageviews 404, no vital
+        article), so every item keeps its sitelinks percentile. They are counted in self.popularity."""
         qid_fake = FakeWikidata(self.counts)
+        self.popularity: list[str] = []
 
         def route(request, timeout, source):
+            host = urllib.parse.urlsplit(request.full_url).hostname
             query = urllib.parse.parse_qs(urllib.parse.urlsplit(request.full_url).query)
+            if host in ("wikimedia.org", "en.wikipedia.org"):
+                ef.check_host(request.full_url, source)
+                self.popularity.append(request.full_url)
+                if host == "wikimedia.org":
+                    raise http_error(404, body=b'{"title": "Not found."}')
+                pages = [{"ns": 1, "title": t, "missing": True} for t in query["titles"][0].split("|")]
+                return FakeResponse(json.dumps({"batchcomplete": True, "query": {"pages": pages}}).encode())
             return (title_fake if "titles" in query else qid_fake)(request, timeout, source)
         return route
 
@@ -731,7 +744,7 @@ class TitleCommandLine(unittest.TestCase):
         self.assertEqual(fame["Togo"], 0.0)
         self.assertEqual(fame["Atlantis"], 0.5)
         self.assertEqual(fame["Ireland"], round(5 / 9, 4))
-        source = area["sources"][-1]
+        source = area["sources"][-3]
         self.assertEqual(source["name"], f"{ef.WIKIDATA_TITLE_SOURCE_PREFIX} (country-area, 11 items, 2 requests)")
         self.assertEqual(source["url"], ef.WIKIDATA_API_URL)
         self.assertEqual(set(source), {"name", "url", "retrievedAt", "sha256", "bytes"})
@@ -747,11 +760,19 @@ class TitleCommandLine(unittest.TestCase):
         cache = ef.load_cache(raw / "country-area.json")
         self.assertEqual((cache["mode"], cache["requests"], cache["unmatched"]), ("titles", 2, ["Atlantis"]))
         self.assertEqual(cache["qids"]["United States"], "Q500")
+        self.assertEqual(cache["enwiki"]["United States"], "United States")
+        # 4B-3d: the matched enwiki titles were asked for pageviews (10 titles) and vital levels (1 batch)
+        self.assertEqual(sum(1 for url in self.popularity if "wikimedia.org" in url), 10)
+        self.assertIn("/user/Republic_of_Ireland/monthly/", " ".join(self.popularity))
+        self.assertEqual([s["name"].split(":")[0] for s in area["sources"][-3:]],
+                         ["Wikidata API wbgetentities (enwiki titles)", "Wikimedia Pageviews API",
+                          "English Wikipedia API"])
 
         first = self.snapshot()
         idle = FakeTitleWikidata({})
         self.assertEqual(self.run_main(self.router(idle), "--resume"), 0)
         self.assertEqual(idle.requests, [], "--resume reuses the title cache")
+        self.assertEqual(self.popularity, [], "… and the pageviews and vital caches")
         self.assertEqual(self.snapshot(), first)
         self.assertEqual(self.run_main(self.router(FakeTitleWikidata({})), "--offline-raw", str(raw)), 0)
         self.assertEqual(self.snapshot(), first)
@@ -801,7 +822,12 @@ def _pool_enriched() -> bool:
 
 
 class RealPool(unittest.TestCase):
-    """The committed pool (read-only): famePercentile on every item or on none."""
+    """The committed pool (read-only): famePercentile on every item or on none.
+
+    The ranges hold for the 4B-3c sitelinks ranks and for the 4B-3d scores alike (the top item at or near
+    1, the bottom item near 0 — a vital article at the bottom can sit at 0.05 … 0.20 —, many distinct
+    values); overrides are few.
+    """
 
     def test_fame_is_on_every_item_or_on_none(self):
         pool = _real_pool()
@@ -816,19 +842,12 @@ class RealPool(unittest.TestCase):
             self.assertTrue(all(isinstance(f, float) and 0 <= f <= 1 for f in fames), data["id"])
             if data["id"] in TITLE_CATEGORIES and set(fames) == {0.5}:
                 continue                    # not looked up by title yet (before the 4B-3c enrichment run)
-            if data["id"] in TITLE_CATEGORIES:
-                # ranked by enwiki title lookups: the matched items span (almost) 0 … 1 — ties at an end
-                # share their average rank — and a few unmatched items may sit at the median 0.5
-                self.assertLessEqual(min(fames), 0.05, data["id"])
-                self.assertGreaterEqual(max(fames), 0.95, data["id"])
-                self.assertGreater(len(set(fames)), len(fames) // 2, data["id"])
-            else:
-                # k items tied at the bottom share rank (k - 1) / 2 / (n - 1), k tied at the top
-                # 1 - (k - 1) / 2 / (n - 1): without ties the range is exactly 0.0 … 1.0
-                n, low, high = len(fames), min(fames), max(fames)
-                self.assertLess(low, high, data["id"])
-                self.assertEqual(low, round((fames.count(low) - 1) / 2 / (n - 1), ef.DECIMALS), data["id"])
-                self.assertEqual(high, round(1 - (fames.count(high) - 1) / 2 / (n - 1), ef.DECIMALS), data["id"])
+            # ranked by sitelinks (4B-3c) or by pageviews + vital bonus (4B-3d); every country is a vital
+            # article, so a country category's least known item may carry a bonus of up to 0.20
+            self.assertLessEqual(min(fames), 0.25, data["id"])
+            self.assertGreaterEqual(max(fames), 0.9, data["id"])
+            self.assertGreater(len(set(fames)), len(fames) // 5, data["id"])
+            if data["id"] not in TITLE_CATEGORIES:
                 self.assertTrue(all(ef.item_qid(item) for item in data["items"]), data["id"])
 
 
