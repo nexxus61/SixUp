@@ -444,8 +444,8 @@ test("shell: index.html, manifest and icons use relative paths and the right set
   const html = readFileSync(join(ROOT, "index.html"), "utf8");
   assert.match(html, /<meta name="viewport" content="[^"]*viewport-fit=cover/);
   assert.match(html, /<meta name="theme-color" content="#0D1117">/);
-  assert.match(html, /<link rel="manifest" href="\.\/manifest\.webmanifest\?v=2">/);
-  assert.match(html, /<link rel="apple-touch-icon" sizes="180x180" href="\.\/assets\/apple-touch-icon\.png\?v=2">/);
+  assert.match(html, /<link rel="manifest" href="\.\/manifest\.webmanifest">/);
+  assert.match(html, /<link rel="apple-touch-icon" href="\.\/icons\/apple-touch-icon\.png">/);
   assert.match(html, /<script type="module" src="\.\/src\/main\.js"><\/script>/);
   assert.ok(html.includes(`"${KEYS.theme}"`), "the pre-paint theme script reads the same storage key");
   for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
@@ -464,8 +464,8 @@ test("shell: index.html, manifest and icons use relative paths and the right set
     assert.ok(icon.src.startsWith("./") && existsSync(file), icon.src);
     if (icon.type === "image/png") assert.deepEqual(pngSize(file), icon.sizes.split("x").map(Number));
   }
-  assert.deepEqual(pngSize(join(ROOT, "assets", "apple-touch-icon.png")), [180, 180]);
-  assert.deepEqual(pngSize(join(ROOT, "assets", "favicon-32.png")), [32, 32]);
+  assert.deepEqual(pngSize(join(ROOT, "icons", "apple-touch-icon.png")), [180, 180]);
+  assert.deepEqual(pngSize(join(ROOT, "icons", "favicon-32.png")), [32, 32]);
   assert.deepEqual(pngSize(join(ROOT, "assets", "logo-badge.png")), [256, 256]);
   assert.equal(existsSync(join(ROOT, "assets", "icon.svg")), false);
 });
@@ -490,7 +490,9 @@ test("shell: Supabase only in src/cloud/, no network beyond the data files and t
     // the only outside addresses are pages a player may open with a click (never fetched): the Wikidata page
     // that verifies a card, and the GitHub "new issue" form of a bug report / idea
     const allowed = file.endsWith("sourceLinks.js") ? "|www\\.wikidata\\.org\\/wiki\\/"
-      : file.endsWith("feedback.js") ? "|github\\.com\\/nexxus61\\/SixUp\\/issues\\/new" : "";
+      : file.endsWith("feedback.js") ? "|github\\.com\\/nexxus61\\/SixUp\\/issues\\/new"
+      // the configured Supabase project URL (docs/supabase-setup.md); the client reads it, never fetched elsewhere
+      : file.endsWith(join("src", "cloud", "config.js")) ? "|[a-z0-9]{20}\\.supabase\\.co\\b" : "";
     assert.doesNotMatch(text, new RegExp(`https?:\\/\\/(?!nexxus61\\.github\\.io\\/SixUp\\/|www\\.w3\\.org\\/2000\\/svg${allowed})`),
       `${file}: external URL`);
   }

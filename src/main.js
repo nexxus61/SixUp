@@ -45,6 +45,7 @@ import {
 } from "./utils/logger.js";
 import { pickDayBest } from "./utils/dayBest.js";
 import { APP_VERSION } from "./version.js";
+import { registerServiceWorker } from "./pwa.js";
 
 const FINISH_DELAY_MS = 900;
 const $ = (id) => document.getElementById(id);
@@ -1047,3 +1048,4 @@ logger.info("app-open", {
 });
 if (!store.persistent) logger.warn("storage-unavailable");
 guard(boot)();
+registerServiceWorker({ log: (level, event, detail) => logger[level]?.(event, detail) });
