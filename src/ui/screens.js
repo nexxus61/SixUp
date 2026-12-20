@@ -95,7 +95,7 @@ export function renderBriefing({ puzzle, mode, dayNumber, onPlay, variant = scre
   const eyebrow = (BRIEFING_EYEBROW[variant] ?? BRIEFING_EYEBROW.daily)(dayNumber);
   const prompt = localPrompt(puzzle.categoryId, puzzle.prompt);
   const v2 = isV2Puzzle(puzzle);
-  // Phase 4B-5: one line under the picker for the selected level ("2 shields · exact value −3% · compare −3%")
+  // Phase 4B-5: one line under the picker for the selected level ("2 shields · exact value −10% · compare −10%")
   const stripText = difficulty && v2 ? levelToolsStrip(difficulty.selected) : null;
   return h("section", { class: "briefing", "aria-labelledby": "briefing-title" },
     h("div", { class: "briefing__head" },

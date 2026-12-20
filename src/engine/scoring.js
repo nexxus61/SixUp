@@ -158,8 +158,16 @@ export const MAX_PARTIAL_BASE = 688;
 /** Effective multiplier once the second shield broke (shieldsBroken ≥ 2): ×1.00, in whole percent. */
 export const SECOND_SHIELD_EFF = 1.0;
 export const SECOND_SHIELD_EFF_PCT = 100;
-/** Tax of one tactical tool, in whole percent of the effective multiplier. */
-export const TOOL_TAX_PCT = Object.freeze({ easy: 3, medium: 8, hard: 12 });
+/**
+ * Tax of one tactical tool, in whole percent of the effective multiplier (Phase 4B-5b): the strongest hint pays
+ * the most (Easy exact value), Hard's range stays cheap so the level keeps its appeal.
+ */
+export const TOOL_TAX_PCT = Object.freeze({ easy: 10, medium: 7, hard: 4 });
+/**
+ * The 4B-5 rates (PR #38). A v2 save whose toolTaxPct is a whole number of these (never one of TOOL_TAX_PCT: the
+ * two sets share only 0) is read as that many tools and rescored at TOOL_TAX_PCT, as the game replay does.
+ */
+export const LEGACY_TOOL_TAX_PCT = Object.freeze({ easy: 3, medium: 8, hard: 12 });
 /** Taxed tools per hand: 1 value tool + 1 pairwise compare. */
 export const MAX_TAXED_TOOLS = 2;
 /** The level's value tool. */
@@ -333,13 +341,31 @@ export function computeShadowScoreV1(h, mV1) {
 }
 
 /**
+ * The number of taxed tools behind a stored toolTaxPct C, at most MAX_TAXED_TOOLS: C / TOOL_TAX_PCT[mode], else
+ * (a 4B-5 save) C / LEGACY_TOOL_TAX_PCT[mode]. Within 2 tools the two rates never give the same C (Hard's legacy
+ * 12 / 24 would be 3 / 6 current tools). A whole number of current tools above the limit is returned as is
+ * (applyScoringV2 refuses it); anything else throws a RangeError.
+ */
+export function taxedToolsFromPct(C, mode) {
+  assertMode(mode);
+  if (!Number.isInteger(C) || C < 0) throw new RangeError(`toolTaxPct ${C} is not a whole number of ${mode} tools`);
+  const tax = TOOL_TAX_PCT[mode];
+  const legacy = LEGACY_TOOL_TAX_PCT[mode];
+  if (C % tax === 0 && C / tax <= MAX_TAXED_TOOLS) return C / tax;
+  if (C % legacy === 0 && C / legacy <= MAX_TAXED_TOOLS) return C / legacy;
+  if (C % tax === 0) return C / tax;
+  throw new RangeError(`toolTaxPct ${C} is not a whole number of ${mode} tools`);
+}
+
+/**
  * The final score of a stored game, recomputed from its own fields (a stored finalScore is never trusted):
- *   scoringVersion 2 → applyScoringV2(baseScore, errors, toolTaxPct / TOOL_TAX_PCT) with the stored maximum;
+ *   scoringVersion 2 → applyScoringV2(baseScore, errors, taxedToolsFromPct(toolTaxPct)) with the stored maximum
+ *                      (a 4B-5 tax is rescored at the current TOOL_TAX_PCT);
  *   no scoringVersion (v1) → the 4B-3e accuracy brake with the stored bonusThreshold;
  *   no bonusThreshold (saved before 4B-3e) → no brake, round(base × M) on whole 0.05 steps.
  * @param {{scoringVersion?: number, difficulty?: string|null, baseScore: number, maxMultiplier?: number,
  *          bonusThreshold?: number|null, errors?: number, toolTaxPct?: number}} record
- * @returns {{scoringVersion: number, finalScore: number, effectiveMultiplier: number}}
+ * @returns {{scoringVersion: number, finalScore: number, effectiveMultiplier: number, toolTaxPct?: number}}
  */
 export function recomputeRecordScore(record) {
   const multiplier = record.maxMultiplier ?? 1;
@@ -347,12 +373,11 @@ export function recomputeRecordScore(record) {
     const mode = record.difficulty;
     assertMode(mode);
     if (!isValidMultiplier(multiplier, mode)) throw new RangeError(`multiplier ${multiplier} is not valid for ${mode}`);
-    const tax = TOOL_TAX_PCT[mode];
-    const C = record.toolTaxPct ?? 0;
-    if (!Number.isInteger(C) || C < 0 || C % tax !== 0) throw new RangeError(`toolTaxPct ${C} is not a whole number of ${mode} tools`);
-    const scored = applyScoringV2({ baseScore: record.baseScore, errors: record.errors, taxedTools: C / tax },
+    const taxedTools = taxedToolsFromPct(record.toolTaxPct ?? 0, mode);
+    const scored = applyScoringV2({ baseScore: record.baseScore, errors: record.errors, taxedTools },
       mode, multiplierPct(multiplier));
-    return { scoringVersion: SCORING_VERSION, finalScore: scored.final, effectiveMultiplier: scored.effShown };
+    return { scoringVersion: SCORING_VERSION, finalScore: scored.final, effectiveMultiplier: scored.effShown,
+             toolTaxPct: scored.toolTaxPct };
   }
   const threshold = isValidBonusThreshold(record.bonusThreshold) ? record.bonusThreshold : null;
   const final = computeFinalScore(record.baseScore, multiplier, { bonusThreshold: threshold });

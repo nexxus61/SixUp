@@ -105,7 +105,7 @@ export function shieldResultText(view, prefix = "finish") {
   return t(`${prefix}.outOfShields`);
 }
 
-/** v2 multiplier: "×1.15", or with tools "×1.15 (incl. −3% tool)" ("×1.15 (araç −%3 dahil)"). */
+/** v2 multiplier: "×1.15", or with tools "×1.07 (incl. −10% tool)" ("×1.07 (araç −%10 dahil)"). */
 export function multiplierWithToolsText(view) {
   const mult = formatMultiplier(view.effectiveMultiplier);
   const count = Array.isArray(view.toolsUsed) ? view.toolsUsed.length : 0;

@@ -1,7 +1,7 @@
 // SixUp — tactical tool bar under the board (Phase 4B-5, v2 hands only).
 //
 // Two buttons: the level's value tool (Easy exact value, Medium approx value, Hard range) and the pairwise
-// compare, each with its tax on the multiplier above its name (−3% / −8% / −12%). A used tool stays disabled.
+// compare, each with its tax on the multiplier above its name (−10% / −7% / −4%). A used tool stays disabled.
 // Picking targets: tap a tool, then a card (compare: two cards). While picking, the row shows what to tap and
 // a Cancel button in place of the buttons (and tapping the tool again cancels too): one tap ends it.
 
