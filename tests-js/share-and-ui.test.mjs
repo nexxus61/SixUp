@@ -126,7 +126,7 @@ test("share card model: data only, no card names, values or ranks", () => {
   assert.deepEqual(model, {
     heading: "SixUp #12", practice: true, category: "Synthetic Heights",
     direction: { top: "Lowest", bottom: "Highest" }, scoreText: String(view.score.total), maxText: " / 1000",
-    timeText: "00:40.2", shieldIntact: false, shieldText: "Shield Broken",
+    timeText: "00:40.2", shieldIntact: false, shieldText: "Shield Broken", toolsUsed: false,
     slots: [{ slot: 1, tone: "exact" }, { slot: 2, tone: "exact" }, { slot: 3, tone: "near" },
             { slot: 4, tone: "near" }, { slot: 5, tone: "near" }, { slot: 6, tone: "near" }],
     challenge: `Can you beat my ${view.score.total}?`, url: "nexxus61.github.io/SixUp",

@@ -741,6 +741,73 @@ html.is-scroll-locked, html.is-scroll-locked body { overflow: hidden; }
 .toast--warning-yellow { --toast-border: #F59E0B; }
 .toast--warning-red { --toast-border: #EF4444; }
 
+/* ---------------------------------------------------------------- Phase 4B-5: shields and tactical tools */
+.hud__shields { width: auto; gap: 1px; }
+.hud__shield-icon { display: inline-flex; width: 18px; height: 18px; }
+.hud__shield-icon svg { width: 18px; height: 18px; }
+.hud__shield-icon.is-intact { color: var(--emerald); }
+.hud__shield-icon.is-broken { color: var(--red-text); opacity: 0.75; }
+
+.level-strip {
+  margin: -6px 0 -2px; text-align: center;
+  font-size: 12.5px; font-weight: 650; line-height: 1.3; color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.toolbar {
+  display: flex; align-items: stretch; gap: 8px;
+  padding-left: calc(var(--num-w) + 8px);
+  min-height: 46px;
+}
+.toolbar[hidden] { display: none; }
+.tool-btn {
+  flex: 1 1 0; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  padding: 3px 8px; min-height: 46px;
+  font: inherit; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  cursor: pointer; touch-action: manipulation;
+}
+.tool-btn__tax { font-size: 11px; font-weight: 800; line-height: 1.2; color: var(--amber-text); font-variant-numeric: tabular-nums; }
+.tool-btn__name {
+  font-size: 13.5px; font-weight: 700; line-height: 1.2;
+  max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tool-btn:disabled { cursor: default; opacity: 0.5; }
+.tool-btn.is-used .tool-btn__tax { color: var(--correct-icon); }
+.toolbar__hint {
+  flex: 1; min-width: 0; margin: 0;
+  display: flex; align-items: center;
+  padding: 4px 12px; border-radius: 12px;
+  border: 1px dashed var(--accent); background: var(--accent-soft);
+  font-size: 13.5px; font-weight: 650; line-height: 1.25;
+}
+.toolbar__cancel { flex: 0 0 auto; min-height: 46px; }
+
+.card.is-pickable { border-style: dashed; border-color: var(--accent); }
+.card.is-picked { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.card__tools {
+  position: absolute; bottom: -9px; left: 22px; z-index: 1;
+  display: flex; gap: 4px; max-width: calc(100% - var(--lock-w) - 30px);
+  pointer-events: none;
+}
+.tool-chip {
+  padding: 0 7px; border-radius: 999px; border: 1px solid var(--accent);
+  background: var(--surface); color: var(--text);
+  font-size: 11px; font-weight: 800; line-height: 1.45; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums;
+}
+.tool-chip--compare { flex: 0 0 auto; }
+
+@media (max-width: 359.98px) {
+  .hud__shield-icon, .hud__shield-icon svg { width: 15px; height: 15px; }
+  .hud__shields { gap: 0; }
+}
+
+.finish__rule-note {
+  margin: 2px 0 0; font-size: 13px; font-weight: 650; color: var(--amber-text); text-align: center;
+}
+
 /* ---------------------------------------------------------------- breakpoints */
 /* Phone (< 640px): dialogs open as bottom sheets */
 @media (max-width: 639.98px) {

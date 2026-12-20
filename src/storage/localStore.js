@@ -11,10 +11,18 @@
 // as the game of its level (or as the classic game) and moves to the level key on its next save. The snapshot
 // also locks the accuracy brake (`bonusThreshold`, 400) and the draw (`drawVersion`, 2 = 18 different cards);
 // a snapshot without them is a game from before 4B-3e: no brake, and its old independent hand.
+// Phase 4B-5: the snapshot also locks `scoringVersion` (2 = shields per level and tactical tools); a snapshot
+// without it is a v1 game and keeps the v1 rules. A v2 save stores errors, errorLog, correctLocks,
+// snapshotAtError2 and toolsUsed; on load they are checked against a replay of the lock history and the tools'
+// results are recomputed from the puzzle (never trusted). Summaries and history entries carry the v2 record
+// fields (scoringVersion, errors, shieldsBroken, kBeforeFirstError, toolTaxPct, effBeforeTax,
+// secondShieldRuleApplied, toolsUsed, approxShown, rangeShown, snapshotAtError2, mV1, shadowScoreV1); the final
+// score is always recomputed with recomputeRecordScore().
 
 import {
-  buildFinishResult, computeFinalScore, DIFFICULTY_LEVELS, DRAW_VERSION, generateSyncKey, hashSeed,
-  isValidBonusThreshold, isValidMultiplier, LEGACY_DRAW_VERSION, normalizeSyncKey,
+  buildFinishResult, checkToolUse, compareCards, computeFinalScore, DIFFICULTY_LEVELS, DRAW_VERSION, generateSyncKey,
+  hashSeed, isValidBonusThreshold, isValidMultiplier, isV2Puzzle, LEGACY_DRAW_VERSION, LEGACY_SCORING_VERSION,
+  normalizeSyncKey, recomputeRecordScore, SCORING_VERSION, SHIELD_DIRECTIONAL, SHIELDS_MAX, TOOL_TAX_PCT,
 } from "../engine/index.js";
 import { pickDayBest } from "../utils/dayBest.js";
 
@@ -38,6 +46,7 @@ export const THEMES = Object.freeze(["system", "dark", "light"]);
 export const DEFAULT_DIFFICULTY = "medium";
 const MODES = new Set(["daily", "archive"]);
 const LOCK_STATES = new Set(["unlocked", "locked-correct", "locked-neutral"]);
+const TOOL_TYPES = new Set(["exact", "approx", "range", "compare"]);
 const SLOT_COUNT = 6;
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const isInt = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
@@ -108,6 +117,7 @@ export function difficultySnapshot(puzzle) {
   const snapshot = { mode: level, multiplier: puzzle.multiplier, difficultyStars: isInt(stars, 1, 5) ? stars : null };
   if (isValidBonusThreshold(puzzle.bonusThreshold)) snapshot.bonusThreshold = puzzle.bonusThreshold;
   if (puzzle.drawVersion === DRAW_VERSION) snapshot.drawVersion = DRAW_VERSION;
+  if (puzzle.scoringVersion === SCORING_VERSION) snapshot.scoringVersion = SCORING_VERSION;
   return snapshot;
 }
 
@@ -119,7 +129,8 @@ export function difficultySnapshot(puzzle) {
  */
 export function cleanDifficulty(saved) {
   if (saved === undefined || saved === null) {
-    return { difficulty: null, multiplier: 1, difficultyStars: null, bonusThreshold: null, drawVersion: null };
+    return { difficulty: null, multiplier: 1, difficultyStars: null, bonusThreshold: null, drawVersion: null,
+             scoringVersion: LEGACY_SCORING_VERSION };
   }
   if (!isObject(saved) || !DIFFICULTY_LEVELS.includes(saved.mode) || !isValidMultiplier(saved.multiplier, saved.mode)) {
     return null;
@@ -128,14 +139,17 @@ export function cleanDifficulty(saved) {
   if (threshold !== null && !isValidBonusThreshold(threshold)) return null;
   const drawVersion = saved.drawVersion ?? LEGACY_DRAW_VERSION;
   if (drawVersion !== LEGACY_DRAW_VERSION && drawVersion !== DRAW_VERSION) return null;
+  const scoringVersion = saved.scoringVersion ?? LEGACY_SCORING_VERSION;
+  if (scoringVersion !== LEGACY_SCORING_VERSION && scoringVersion !== SCORING_VERSION) return null;
+  if (scoringVersion === SCORING_VERSION && threshold === null) return null;
   return { difficulty: saved.mode, multiplier: saved.multiplier,
            difficultyStars: isInt(saved.difficultyStars, 1, 5) ? saved.difficultyStars : null,
-           bonusThreshold: threshold, drawVersion };
+           bonusThreshold: threshold, drawVersion, scoringVersion };
 }
 
 /** Two cleaned snapshots lock the same game: level, maximum multiplier, brake and draw. */
 const sameLock = (a, b) => Boolean(a) && Boolean(b) && a.difficulty === b.difficulty && a.multiplier === b.multiplier
-  && a.bonusThreshold === b.bonusThreshold && a.drawVersion === b.drawVersion;
+  && a.bonusThreshold === b.bonusThreshold && a.drawVersion === b.drawVersion && a.scoringVersion === b.scoringVersion;
 
 /** The engine state without its puzzle (the puzzle is rebuilt from the data files on load). */
 export function serializeGameState(state) {
@@ -151,6 +165,11 @@ export function serializeGameState(state) {
     startedAtMs: state.startedAtMs,
     finishedAtMs: state.finishedAtMs,
     lockHistory: state.lockHistory.map((entry) => ({ ...entry })),
+    ...(isV2Puzzle(state.puzzle) ? {
+      errors: state.errors, errorLog: state.errorLog.map((e) => ({ ...e })), correctLocks: state.correctLocks,
+      snapshotAtError2: state.snapshotAtError2 ? { ...state.snapshotAtError2 } : null,
+      toolsUsed: state.toolsUsed.map((tool) => ({ type: tool.type, targets: [...tool.targets], usedAtSec: tool.usedAtSec })),
+    } : {}),
   };
 }
 
@@ -173,6 +192,7 @@ export function restoreWarningBadge(badge, state) {
  */
 export function restoreGameState(saved, puzzle) {
   if (!isObject(saved) || !puzzle) return null;
+  if (isV2Puzzle(puzzle)) return restoreGameStateV2(saved, puzzle);
   const { mode, slots, shieldIntact, preShieldCorrectCount, shieldEvent, shieldBreakCardId, status,
           startedAtMs, finishedAtMs, lockHistory } = saved;
   const solution = puzzle.solutionIds;
@@ -242,6 +262,132 @@ export function restoreGameState(saved, puzzle) {
   });
 }
 
+
+/**
+ * A v2 save (Phase 4B-5), rebuilt by replaying its lock history against the puzzle: every lock entry must be
+ * what the engine would have done with that card in that slot (a wrong card is an error, a right one locks), and
+ * errors, errorLog, correctLocks and G₀ must match the replay. snapshotAtError2 is present exactly from the 2nd
+ * error on, with s / p / t in range and ℓ as replayed. Tools are re-checked in order (level tool, once each,
+ * targets) and their results recomputed from the puzzle; the saved results are never read.
+ */
+function restoreGameStateV2(saved, puzzle) {
+  const { mode, slots, status, startedAtMs, finishedAtMs, lockHistory, errors, errorLog, correctLocks,
+          snapshotAtError2, toolsUsed } = saved;
+  const solution = puzzle.solutionIds;
+  const level = puzzle.difficulty;
+  const max = SHIELDS_MAX[level];
+  if (!MODES.has(mode) || !Number.isFinite(startedAtMs)) return null;
+  if (!sameLock(cleanDifficulty(saved.difficulty), cleanDifficulty(difficultySnapshot(puzzle)))) return null;
+  if (status !== "playing" && status !== "finished") return null;
+  if (!Array.isArray(slots) || slots.length !== SLOT_COUNT || !Array.isArray(lockHistory)) return null;
+  if (!Array.isArray(errorLog) || !Array.isArray(toolsUsed)) return null;
+  const ids = slots.map((s) => (isObject(s) ? s.cardId : undefined));
+  if ([...ids].sort().join("\u0000") !== [...solution].sort().join("\u0000")) return null;
+  if (!slots.every((s) => s.lockState === "unlocked" || s.lockState === "locked-correct")) return null;
+  for (let i = 0; i < SLOT_COUNT; i += 1) {
+    if (slots[i].lockState === "locked-correct" && slots[i].cardId !== solution[i]) return null;
+  }
+  // replay the lock history
+  let replayErrors = 0;
+  let k = 0;
+  let l = 0;
+  let lastWrong = null;
+  const replayLog = [];
+  const locked = new Set();
+  for (const [index, entry] of lockHistory.entries()) {
+    if (!isObject(entry) || !isInt(entry.slotIndex, 0, SLOT_COUNT - 1) || !solution.includes(entry.cardId)
+        || !Number.isFinite(entry.atMs)) return null;
+    const trueIndex = solution.indexOf(entry.cardId);
+    if (entry.type === "locked-correct" || entry.type === "auto-locked-correct") {
+      if (entry.slotIndex !== trueIndex || locked.has(entry.cardId)) return null;
+      locked.add(entry.cardId);
+      if (entry.type === "locked-correct") {
+        l += 1;
+        if (replayErrors === 0) k += 1;
+      } else if (locked.size !== SLOT_COUNT) return null;
+    } else if (entry.type === "shield-broken" || entry.type === "out-of-shields") {
+      if (entry.slotIndex === trueIndex || locked.has(entry.cardId)) return null;
+      replayErrors += 1;
+      const out = replayErrors > max;
+      if (out !== (entry.type === "out-of-shields") || (out && index !== lockHistory.length - 1)) return null;
+      const distance = Math.abs(entry.slotIndex - trueIndex);
+      replayLog.push({ lockIndex: index, cardId: entry.cardId, distance,
+                       direction: trueIndex < entry.slotIndex ? "up" : "down" });
+      lastWrong = { entry, distance };
+    } else {
+      return null;
+    }
+  }
+  const won = locked.size === SLOT_COUNT;
+  const outOfShields = replayErrors > max;
+  if ((status === "finished") !== (won || outOfShields)) return null;
+  if (slots.filter((s) => s.lockState === "locked-correct").length !== locked.size) return null;
+  if (errors !== replayErrors || correctLocks !== l || saved.preShieldCorrectCount !== k) return null;
+  if (JSON.stringify(errorLog) !== JSON.stringify(replayLog)) return null;
+  // snapshot at the 2nd error
+  let snapshot = null;
+  if (replayErrors >= 2) {
+    if (!isObject(snapshotAtError2)) return null;
+    const { s, p, l: snapL, t } = snapshotAtError2;
+    const second = lockHistory[replayLog[1].lockIndex];
+    const locksBefore = lockHistory.slice(0, replayLog[1].lockIndex).filter((e) => e.type === "locked-correct").length;
+    if (!isInt(s, snapL, 4) || !isInt(p, 0, 14) || snapL !== locksBefore || !Number.isFinite(t)
+        || Math.abs(t - (second.atMs - startedAtMs) / 1000) > 1e-6) return null;
+    snapshot = { s, p, l: snapL, t };
+  } else if (snapshotAtError2 !== null && snapshotAtError2 !== undefined) {
+    return null;
+  }
+  // tools, re-checked in order and recomputed from the puzzle
+  const tools = [];
+  for (const tool of toolsUsed) {
+    if (!isObject(tool) || !TOOL_TYPES.has(tool.type) || !Array.isArray(tool.targets)
+        || !Number.isFinite(tool.usedAtSec) || tool.usedAtSec < 0) return null;
+    const check = checkToolUse({ mode: level, type: tool.type, targets: tool.targets, toolsUsed: tools,
+                                 cardIds: solution });
+    if (!check.ok) return null;
+    const result = tool.type === "compare"
+      ? compareCards(puzzle.cardsById[tool.targets[0]], puzzle.cardsById[tool.targets[1]], puzzle.direction)
+      : puzzle.valueReveals?.[tool.targets[0]];
+    if (!result || (tool.type !== "compare" && result.type !== tool.type)) return null;
+    tools.push({ type: tool.type, targets: [...tool.targets], result: structuredClone(result),
+                 taxPct: TOOL_TAX_PCT[level], refunded: false, usedAtSec: tool.usedAtSec });
+  }
+  // the last shield event, as the engine shows it
+  let shieldEvent = null;
+  if (lastWrong) {
+    const { entry, distance } = lastWrong;
+    const trueIndex = solution.indexOf(entry.cardId);
+    shieldEvent = { cardId: entry.cardId, attemptedSlot: entry.slotIndex, distance,
+                    severity: distance === 1 ? "yellow" : "red", atMs: entry.atMs, errors: replayErrors,
+                    shieldsLeft: Math.max(0, max - replayErrors),
+                    ...(SHIELD_DIRECTIONAL[level] ? { direction: trueIndex < entry.slotIndex ? "up" : "down" } : {}) };
+  }
+  const base = {
+    puzzle: structuredClone(puzzle), mode, isLeaderboardEligible: mode === "daily",
+    slots: slots.map((s) => ({ cardId: s.cardId, lockState: s.lockState })),
+    shieldIntact: replayErrors === 0, preShieldCorrectCount: k, shieldEvent,
+    shieldBreakCardId: lastWrong ? lastWrong.entry.cardId : null, status, startedAtMs,
+    finishedAtMs: null, lockHistory: lockHistory.map((e) => ({ ...e })), result: null,
+    errors: replayErrors, errorLog: replayLog, correctLocks: l, snapshotAtError2: snapshot, toolsUsed: tools,
+  };
+  if (status === "finished") {
+    if (!Number.isFinite(finishedAtMs) || finishedAtMs < startedAtMs) return null;
+    try {
+      base.result = buildFinishResult({
+        puzzle, finalOrderIds: [...ids], shieldIntact: replayErrors === 0, preShieldCorrectCount: k,
+        elapsedMs: finishedAtMs - startedAtMs, errors: replayErrors, correctLocks: l, snapshotAtError2: snapshot,
+        toolsUsed: tools, errorLog: replayLog, won,
+      });
+    } catch {
+      return null;
+    }
+    base.finishedAtMs = finishedAtMs;
+  } else if (finishedAtMs !== null) {
+    return null;
+  }
+  return deepFreeze(base);
+}
+
 /** A save's difficulty snapshot equals the one of the rebuilt puzzle (classic = no snapshot). */
 function sameDifficulty(saved, puzzle) {
   return sameLock(cleanDifficulty(saved), cleanDifficulty(difficultySnapshot(puzzle)));
@@ -257,6 +403,7 @@ function sameDifficulty(saved, puzzle) {
  */
 export function summarizeFinishedState(state) {
   if (state?.status !== "finished" || !state.result) return null;
+  if (state.result.scoringVersion === SCORING_VERSION) return summarizeV2(state);
   const locked = cleanDifficulty(difficultySnapshot(state.puzzle));
   const final = computeFinalScore(state.result.score.total, locked.multiplier, { bonusThreshold: locked.bonusThreshold });
   return {
@@ -266,6 +413,61 @@ export function summarizeFinishedState(state) {
     difficulty: locked.difficulty, difficultyStars: locked.difficultyStars,
     shieldIntact: state.shieldIntact,
     correctCount: state.result.correctCount, elapsedMs: state.result.elapsedMs,
+  };
+}
+
+
+/** The v2 record fields of a finished v2 game (Phase 4B-5 save schema), next to the 4B-3e score fields. */
+function summarizeV2(state) {
+  const r = state.result;
+  const locked = cleanDifficulty(difficultySnapshot(state.puzzle));
+  return {
+    score: r.baseScore, baseScore: r.baseScore, accuracy: null, maxMultiplier: r.maxMultiplier,
+    multiplier: r.maxMultiplier, effectiveMultiplier: r.effectiveMultiplier, finalScore: r.finalScore,
+    bonusThreshold: r.bonusThreshold, difficulty: locked.difficulty, difficultyStars: locked.difficultyStars,
+    shieldIntact: state.shieldIntact, correctCount: r.correctCount, elapsedMs: r.elapsedMs,
+    scoringVersion: SCORING_VERSION, errors: r.errors, shieldsBroken: r.shieldsBroken,
+    kBeforeFirstError: r.kBeforeFirstError, errorLog: structuredClone(r.errorLog),
+    toolsUsed: r.toolsUsed.map((tool) => ({ type: tool.type, targets: [...tool.targets], result: structuredClone(tool.result),
+                                            taxPct: tool.taxPct, refunded: tool.refunded, usedAtSec: tool.usedAtSec })),
+    toolTaxPct: r.toolTaxPct, effBeforeTax: r.effBeforeTax, secondShieldRuleApplied: r.secondShieldRuleApplied,
+    approxShown: r.approxShown, rangeShown: r.rangeShown, snapshotAtError2: r.snapshotAtError2,
+    mV1: r.mV1, shadowScoreV1: r.shadowScoreV1,
+  };
+}
+
+/**
+ * The v2 fields of a stored summary, validated (or null when broken). The final score and the shown multiplier
+ * are recomputed (recomputeRecordScore); the other record fields are kept as stored when well-formed.
+ */
+function cleanV2Fields(summary, level, multiplier) {
+  const { errors, toolTaxPct } = summary;
+  if (!DIFFICULTY_LEVELS.includes(level) || !isInt(errors, 0, SHIELDS_MAX[level] + 1)) return null;
+  if (!isInt(toolTaxPct, 0, 2 * TOOL_TAX_PCT[level]) || toolTaxPct % TOOL_TAX_PCT[level] !== 0) return null;
+  let scored;
+  try {
+    scored = recomputeRecordScore({ scoringVersion: SCORING_VERSION, difficulty: level, baseScore: summary.score,
+                                    maxMultiplier: multiplier, errors, toolTaxPct });
+  } catch {
+    return null;
+  }
+  const shieldsBroken = Math.min(errors, SHIELDS_MAX[level]);
+  const snap = summary.snapshotAtError2;
+  const cleanSnap = isObject(snap) && isInt(snap.s, 0, 4) && isInt(snap.p, 0, 14) && isInt(snap.l, 0, 4)
+    && Number.isFinite(snap.t) ? { s: snap.s, p: snap.p, l: snap.l, t: snap.t } : null;
+  const shown = (value) => (isObject(value) ? structuredClone(value) : null);
+  return {
+    scoringVersion: SCORING_VERSION, errors, shieldsBroken, toolTaxPct,
+    kBeforeFirstError: isInt(summary.kBeforeFirstError, 0, 5) ? summary.kBeforeFirstError : null,
+    errorLog: Array.isArray(summary.errorLog) ? summary.errorLog.filter(isObject).map((e) => ({ ...e })) : [],
+    toolsUsed: Array.isArray(summary.toolsUsed) ? summary.toolsUsed.filter(isObject).map((e) => structuredClone(e)) : [],
+    effBeforeTax: Number.isFinite(summary.effBeforeTax) ? summary.effBeforeTax : null,
+    secondShieldRuleApplied: shieldsBroken >= 2,
+    approxShown: shown(summary.approxShown), rangeShown: shown(summary.rangeShown),
+    snapshotAtError2: errors >= 2 ? cleanSnap : null,
+    mV1: isValidMultiplier(summary.mV1, level) ? summary.mV1 : null,
+    shadowScoreV1: isInt(summary.shadowScoreV1, 0, 2500) ? summary.shadowScoreV1 : null,
+    finalScore: scored.finalScore, effectiveMultiplier: scored.effectiveMultiplier,
   };
 }
 
@@ -284,6 +486,19 @@ function cleanSummary(summary) {
     : cleanDifficulty({ mode: level, multiplier: summary.multiplier ?? summary.maxMultiplier,
                         difficultyStars: summary.difficultyStars, bonusThreshold: summary.bonusThreshold });
   if (!locked) return null;
+  if (summary.scoringVersion === SCORING_VERSION) {
+    if (locked.difficulty === null || locked.bonusThreshold === null) return null;
+    const v2 = cleanV2Fields(summary, locked.difficulty, locked.multiplier);
+    if (!v2) return null;
+    return {
+      score, baseScore: score, accuracy: null, maxMultiplier: locked.multiplier, multiplier: locked.multiplier,
+      bonusThreshold: locked.bonusThreshold, difficulty: locked.difficulty, difficultyStars: locked.difficultyStars,
+      shieldIntact: v2.errors === 0,
+      correctCount: isInt(correctCount, 0, SLOT_COUNT) ? correctCount : null,
+      elapsedMs: Number.isFinite(elapsedMs) && elapsedMs >= 0 ? elapsedMs : null,
+      ...v2,
+    };
+  }
   const final = computeFinalScore(score, locked.multiplier, { bonusThreshold: locked.bonusThreshold });
   return {
     score, baseScore: score, accuracy: final.accuracy, maxMultiplier: final.maxMultiplier,
@@ -619,8 +834,9 @@ function slotSummary(found, slot) {
   if (record.state.status === "playing") return { status: "playing", difficulty, locked };
   if (record.state.status !== "finished") return { status: "unplayed" };
   const summary = cleanSummary(record.summary);
-  const final = summary && locked.difficulty === difficulty
-    ? computeFinalScore(summary.score, locked.multiplier, { bonusThreshold: locked.bonusThreshold }) : null;
+  const final = !summary || locked.difficulty !== difficulty ? null
+    : summary.scoringVersion === SCORING_VERSION ? summary
+      : computeFinalScore(summary.score, locked.multiplier, { bonusThreshold: locked.bonusThreshold });
   const result = {
     status: "finished",
     score: summary ? summary.score : null,
@@ -634,5 +850,8 @@ function slotSummary(found, slot) {
     difficultyStars: locked.difficultyStars,
     accuracy: final ? final.accuracy : null, effectiveMultiplier: final ? final.effectiveMultiplier : null,
     finalScore: final ? final.finalScore : null, locked,
+    ...(summary?.scoringVersion === SCORING_VERSION
+      ? { scoringVersion: SCORING_VERSION, errors: summary.errors, toolTaxPct: summary.toolTaxPct,
+          toolCount: summary.toolsUsed.length } : {}),
   };
 }

@@ -6,7 +6,7 @@
 
 import { formatDuration, formatMultiplier } from "../engine/index.js";
 import { i18n, t } from "../i18n/index.js";
-import { difficultyBadgeText, localSortLabel, localTitle, splitSortLabel } from "./labels.js";
+import { difficultyBadgeText, localSortLabel, localTitle, shieldResultText, splitSortLabel } from "./labels.js";
 import { LOGO_SRC } from "./logoBadge.js";
 
 export const SHARE_URL = "https://nexxus61.github.io/SixUp/";
@@ -23,10 +23,17 @@ function assertFinished(view) {
   if (view?.status !== "finished") throw new TypeError("a finished game view is required");
 }
 
-/** "🛡️ Perfect Shield" or "💥 Shield Broken" (in the active language). */
+/**
+ * "🛡️ Perfect Shield" or "💥 Shield Broken" (in the active language). v2 hands (Phase 4B-5): "💥 1/2 shields" /
+ * "💥 Out of shields", and " 🔍" when a tactical tool was used (no effect on the score shown).
+ */
 export function shieldLabel(view) {
+  if (view.scoringVersion === 2) return `${shieldResultText(view, "share")}${usedTools(view) ? " 🔍" : ""}`;
   return t(view.shieldIntact ? "share.perfectShield" : "share.brokenShield");
 }
+
+/** True when a v2 hand used at least one tactical tool. */
+export const usedTools = (view) => view.scoringVersion === 2 && Array.isArray(view.toolsUsed) && view.toolsUsed.length > 0;
 
 /** "exact" | "near" | "far" for each of the player's 6 slots. */
 export function slotTones(view) {
@@ -103,8 +110,10 @@ export function buildShareCardModel(view, { dayBest = null } = {}) {
     scoreText: String(score),
     maxText: level ? t("card.pts") : " / 1000",
     timeText: formatDuration(view.elapsedMs),
-    shieldIntact: view.shieldIntact,
-    shieldText: t(view.shieldIntact ? "card.perfectShield" : "card.brokenShield"),
+    shieldIntact: view.scoringVersion === 2 ? view.errors === 0 : view.shieldIntact,
+    shieldText: view.scoringVersion === 2 ? shieldResultText(view, "card")
+      : t(view.shieldIntact ? "card.perfectShield" : "card.brokenShield"),
+    toolsUsed: usedTools(view),                             // 🔍 marker (Phase 4B-5)
     slots: slotTones(view).map((tone, i) => ({ slot: i + 1, tone })),
     challenge: best ? t("card.best", { score: best.finalScore }) : t("card.challenge", { score }),
     url: SHARE_URL_DISPLAY,
@@ -199,6 +208,23 @@ function shield(ctx, cx, cy, s, color, broken) {
   else { ctx.moveTo(8.6, 12); ctx.lineTo(11, 14.4); ctx.lineTo(15.6, 9.6); }
   ctx.stroke();
   ctx.restore();
+}
+
+/** 🔍 marker (Phase 4B-5): a magnifier in a round 68 px pill, drawn (no emoji font needed). */
+const TOOL_PILL = 68;
+function toolPill(ctx, x, y) {
+  roundRect(ctx, x, y, TOOL_PILL, TOOL_PILL, TOOL_PILL / 2);
+  ctx.fillStyle = "rgba(99, 102, 241, 0.20)";
+  ctx.fill();
+  ctx.lineWidth = 2; ctx.strokeStyle = "rgba(99, 102, 241, 0.55)"; ctx.stroke();
+  const cx = x + TOOL_PILL / 2 - 4; const cy = y + TOOL_PILL / 2 - 4;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+  ctx.lineWidth = 5; ctx.strokeStyle = C.indigoText; ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(cx + 9.5, cy + 9.5); ctx.lineTo(cx + 20, cy + 20);
+  ctx.lineCap = "round"; ctx.stroke();
+  ctx.lineCap = "butt";
 }
 
 function pillWidth(ctx, text, size = 32) {
@@ -331,16 +357,19 @@ export function drawShareCard(ctx, model, logo = null) {
 
   // time + shield pills (a longer shield text shrinks both pills' font until they fit the card)
   const shieldColor = model.shieldIntact ? C.green : C.red;
+  const extra = model.toolsUsed ? TOOL_PILL + 20 : 0;       // the 🔍 pill after the shield (Phase 4B-5)
   let pillSize = 32;
-  while (pillSize > 24 && pillWidth(ctx, model.timeText, pillSize) + 20 + pillWidth(ctx, model.shieldText, pillSize) > W - 224) {
+  while (pillSize > 24
+         && pillWidth(ctx, model.timeText, pillSize) + 20 + pillWidth(ctx, model.shieldText, pillSize) + extra > W - 224) {
     pillSize -= 2;
   }
   const w1 = pillWidth(ctx, model.timeText, pillSize);
   const w2 = pillWidth(ctx, model.shieldText, pillSize);
-  let px = (W - w1 - 20 - w2) / 2;
+  let px = (W - w1 - 20 - w2 - extra) / 2;
   px += pill(ctx, px, 576, model.timeText, (cx, cy) => bolt(ctx, cx, cy, 38, C.amber), C.text, pillSize) + 20;
-  pill(ctx, px, 576, model.shieldText, (cx, cy) => shield(ctx, cx, cy, 38, shieldColor, !model.shieldIntact),
-    shieldColor, pillSize);
+  px += pill(ctx, px, 576, model.shieldText, (cx, cy) => shield(ctx, cx, cy, 38, shieldColor, !model.shieldIntact),
+    shieldColor, pillSize) + 20;
+  if (model.toolsUsed) toolPill(ctx, px, 576);
 
   // six spoiler-free slot bars
   const bx = 132; const bw = W - 264; const bh = 58; const gap = 14; const by = 686;

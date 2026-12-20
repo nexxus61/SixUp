@@ -9,7 +9,10 @@
 
 import { t } from "../i18n/index.js";
 
-/** @typedef {{cardId: string, slotIndex: number, severity: "yellow"|"red", distance: number}} WarningBadge */
+/**
+ * @typedef {{cardId: string, slotIndex: number, severity: "yellow"|"red", distance: number,
+ *            direction?: "up"|"down"}} WarningBadge (direction: Easy v2 hands only, towards the true slot)
+ */
 
 /**
  * Badge from a lockSlot() event, or null for any other event.
@@ -18,7 +21,8 @@ import { t } from "../i18n/index.js";
  */
 export function warningFromLockEvent(event) {
   if (event?.type !== "shield-broken") return null;
-  return { cardId: event.cardId, slotIndex: event.slotIndex, severity: event.severity, distance: event.distance };
+  const badge = { cardId: event.cardId, slotIndex: event.slotIndex, severity: event.severity, distance: event.distance };
+  return event.direction === "up" || event.direction === "down" ? { ...badge, direction: event.direction } : badge;
 }
 
 /**
@@ -48,8 +52,14 @@ export function updateWarningOnLock(badge, event, nextState) {
   return clearWarningOnMove(badge, nextState);
 }
 
-/** Text shown on the badge ("1 spot away" / "2+ spots away", in the active language). */
+/**
+ * Text shown on the badge ("1 spot away" / "2+ spots away", in the active language); Easy v2 hands put the
+ * direction of the true slot first ("▲ 1 spot away": the card belongs higher, towards slot 1).
+ */
 export function warningText(badge) {
   if (!badge) return "";
-  return t(badge.severity === "yellow" ? "warning.near" : "warning.far");
+  const text = t(badge.severity === "yellow" ? "warning.near" : "warning.far");
+  if (badge.direction === "up") return `▲ ${text}`;
+  if (badge.direction === "down") return `▼ ${text}`;
+  return text;
 }

@@ -142,7 +142,10 @@ test("accuracy brake: shown equation multiplies out exactly for every base score
 });
 
 test("accuracy brake: game result, public view and share text carry base, accuracy, max / effective multiplier", () => {
-  const hard = dayPuzzles(5).puzzleFor("hard");
+  // 4B-5: the accuracy brake of a v1 game (saved before scoring v2)
+  const today = dayPuzzles(5).puzzleFor("hard");
+  const hard = dayPuzzles(5).puzzleFor("hard", { multiplier: today.multiplier, difficultyStars: today.difficultyStars,
+                                                 bonusThreshold: 400, drawVersion: 2, scoringVersion: 1 });
   const state = finish(hard);
   const view = getPublicView(state);
   const expected = computeFinalScore(view.score.total, hard.multiplier);
@@ -294,7 +297,7 @@ test("storage: one save per level; each level is resumed on its own; the day sum
   assert.equal(summary.games.easy.effectiveMultiplier, easy.result.effectiveMultiplier);
   assert.equal(summary.games.medium.status, "playing");
   assert.deepEqual(summary.games.medium.locked, cleanDifficulty({ mode: "medium", multiplier: day.puzzleFor("medium").multiplier,
-    difficultyStars: day.puzzleFor("medium").difficultyStars, bonusThreshold: 400, drawVersion: 2 }));
+    difficultyStars: day.puzzleFor("medium").difficultyStars, bonusThreshold: 400, drawVersion: 2, scoringVersion: 2 }));
   assert.equal(summary.games[CLASSIC_SLOT].status, "unplayed");
   // each level loads only with its own puzzle
   assert.equal(store.loadGame({ dayNumber: 5, mode: "daily", puzzle: day.puzzleFor("easy") }).state.result.finalScore,
@@ -340,7 +343,7 @@ test("storage: an old one-game-per-day save (before 4B-3e) is read as its level,
 
   const locked = store.peekGame({ dayNumber: 4, mode: "daily", level: "hard" });
   assert.deepEqual(locked, { difficulty: "hard", multiplier: puzzle.multiplier, difficultyStars: puzzle.difficultyStars,
-                             bonusThreshold: null, drawVersion: 1 });
+                             bonusThreshold: null, drawVersion: 1, scoringVersion: 1 });
   assert.equal(store.peekGame({ dayNumber: 4, mode: "daily" }), null, "not a classic game");
   // the loader rebuilds the old independent hand from the lock
   const rebuilt = createDayPuzzles({ spec, category }).puzzleFor("hard", locked);

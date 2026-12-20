@@ -10,7 +10,9 @@
 // src/utils/dayBest.js). Played, Avg Score, Streak, Shield Kept, Best, the 5-band distribution (on the
 // 0..1000 base score) and the average multiplier use the daily bests; the level summary counts every game.
 
-import { computeFinalScore, DIFFICULTY_LEVELS, isValidBonusThreshold, isValidMultiplier } from "../engine/index.js";
+import {
+  computeFinalScore, DIFFICULTY_LEVELS, isValidBonusThreshold, isValidMultiplier, recomputeRecordScore, SCORING_VERSION,
+} from "../engine/index.js";
 import { pickDayBest } from "../utils/dayBest.js";
 
 export const SCORE_BUCKETS = Object.freeze([
@@ -42,6 +44,16 @@ export function isCountableDailyRecord(record, todayDayNumber = Infinity) {
 export function recordFinal(record) {
   const level = record.difficulty;
   const threshold = record.bonusThreshold ?? null;
+  if (record.scoringVersion === SCORING_VERSION && DIFFICULTY_LEVELS.includes(level)) {
+    try {                                    // Phase 4B-5: v2 records (errors, tool tax) — recomputed, never trusted
+      const v2 = recomputeRecordScore({ ...record, baseScore: record.score, maxMultiplier: record.multiplier });
+      return { difficulty: level, multiplier: record.multiplier, maxMultiplier: record.multiplier,
+               effectiveMultiplier: v2.effectiveMultiplier, accuracy: null, finalScore: v2.finalScore };
+    } catch {
+      return { difficulty: null, multiplier: 1, maxMultiplier: 1, effectiveMultiplier: 1, accuracy: null,
+               finalScore: record.score };
+    }
+  }
   if (DIFFICULTY_LEVELS.includes(level) && isValidMultiplier(record.multiplier, level)
       && (threshold === null || isValidBonusThreshold(threshold))) {
     const final = computeFinalScore(record.score, record.multiplier, { bonusThreshold: threshold });

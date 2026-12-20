@@ -25,7 +25,7 @@ export function createBoard(handlers) {
   const list = h("ol", { class: "board" });
   const el = h("section", { class: "board-wrap" }, anchorTop, list, anchorBottom);
 
-  let model = null;          // { state, view, selected, badge }
+  let model = null;          // { state, view, selected, badge, toolBadges?, pick? }
   let drag = null;           // active pointer gesture
 
   const cardEls = () => [...list.querySelectorAll(".card")];
@@ -33,7 +33,7 @@ export function createBoard(handlers) {
   // -------------------------------------------------------------------- rendering
   function render(next) {
     model = next;
-    const { state, view, selected, badge } = next;
+    const { state, view, selected, badge, toolBadges = null, pick = null } = next;
     // Phase 4B-4: names, sub-lines and anchors in the active language (re-rendered on a language switch; the
     // state, the order and the locks are never touched here)
     list.setAttribute("aria-label", t("board.list"));
@@ -50,22 +50,27 @@ export function createBoard(handlers) {
       const classes = ["card", `card--${slot.lockState}`];
       if (selected === i && unlocked) classes.push("is-selected");
       if (warned) classes.push(`warn--${warned.severity}`);
+      if (pick) classes.push(pick.first === slot.cardId ? "is-picked" : "is-pickable");
+      const chips = toolBadges?.get(slot.cardId) ?? [];
       const stateText = t(unlocked ? "board.unlocked" : "board.locked");
       const label = cardLabel(categoryId, slot);
       const sub = cardSub(categoryId, slot.sub);
+      const toolsAria = chips.map((chip) => t("tools.badgeAria", { tool: t(`tools.name.${chip.kind}`), result: chip.text }));
       const card = h("div", {
         class: classes.join(" "),
         dataset: { slot: String(i), cardId: slot.cardId },
         role: "group",
-        "aria-label": warned
+        "aria-label": [warned
           ? t("board.cardWarned", { slot: i + 1, label, state: stateText, warning: warningText(warned) })
-          : t("board.card", { slot: i + 1, label, state: stateText }),
+          : t("board.card", { slot: i + 1, label, state: stateText }), ...toolsAria].join(", "),
       },
       h("span", { class: "card__handle", "aria-hidden": "true", text: "⋮⋮" }),
       h("div", { class: "card__text" },
         h("span", { class: `card__label ${labelSizeClass(label)}`.trim(), text: label }),
         sub ? h("span", { class: "card__sub", text: sub }) : null),
       warned ? h("span", { class: `card__badge badge--${warned.severity}`, text: warningText(warned) }) : null,
+      chips.length ? h("span", { class: "card__tools", "aria-hidden": "true" },
+        chips.map((chip) => h("span", { class: `tool-chip tool-chip--${chip.kind}`, text: chip.text }))) : null,
       h("button", {
         class: "lock-btn",
         type: "button",

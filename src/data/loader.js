@@ -3,11 +3,18 @@
 // both at "/" and under the GitHub Pages sub-path "/SixUp/") and builds the puzzle with the engine.
 // Phase 4B-3: every day also has an Easy, a Medium and a Hard puzzle (createDayPuzzles); the classic hand
 // is kept for games saved before difficulty levels existed.
+// Phase 4B-5: a new level game is a scoring-v2 game (shields per level, tactical tools); its value-tool results
+// (exact / approximate value / shifted range of every card) are computed here from the whole category, because
+// the engine's game never sees the category file. A save without scoringVersion keeps the v1 rules.
 
 import {
   buildDailyDifficulties, createPuzzle, DIFFICULTY_LEVELS, difficultyPreview, drawDailyHand, DRAW_VERSION,
-  getArchiveDayNumbers, isValidBonusThreshold, isValidMultiplier, LEGACY_DRAW_VERSION, selectDailyPuzzleSpec,
+  getArchiveDayNumbers, isValidBonusThreshold, isValidMultiplier, LEGACY_DRAW_VERSION, LEGACY_SCORING_VERSION,
+  SCORING_VERSION, selectDailyPuzzleSpec, VALUE_TOOL,
 } from "../engine/index.js";
+import {
+  approximateValue, buildCategoryStats, exactValue, rangeDisplay, rangeShift, shiftedRange,
+} from "../engine/tools.js";
 
 export const ARCHIVE_WINDOW_DAYS = 7;
 export const MANIFEST_PATH = "data/manifest.json";
@@ -158,12 +165,17 @@ export function createDayPuzzles({ spec, category, sigmaOverrides }) {
       const entry = (drawVersion === LEGACY_DRAW_VERSION ? legacy : daily).levels[level];
       const lockedThreshold = keep && (locked.bonusThreshold === null || isValidBonusThreshold(locked.bonusThreshold))
         ? { bonusThreshold: locked.bonusThreshold } : {};
+      const scoringVersion = keep ? (locked.scoringVersion ?? LEGACY_SCORING_VERSION) : SCORING_VERSION;
+      const multiplier = keep ? locked.multiplier : entry.multiplier;
       return createPuzzle(spec, entry.hand, {
         difficulty: level,
-        multiplier: keep ? locked.multiplier : entry.multiplier,
+        multiplier,
         difficultyStars: keep && Number.isInteger(locked.difficultyStars) ? locked.difficultyStars : entry.difficultyStars,
         drawVersion,
         ...lockedThreshold,
+        scoringVersion,
+        ...(scoringVersion === SCORING_VERSION
+          ? { mV1: multiplier, valueReveals: valueReveals(category, spec, level, entry.hand) } : {}),
       });
     },
     details() {
@@ -175,4 +187,27 @@ export function createDayPuzzles({ spec, category, sigmaOverrides }) {
       });
     },
   };
+}
+
+/**
+ * The level's value-tool result for every card of a hand (Phase 4B-5): Easy the exact value, Medium the
+ * approximate value, Hard the shifted range (u from the day, level and card; the other 5 cards are the collision
+ * set). Deterministic: every player gets the same results on the same day and level.
+ * @returns {Record<string, object>} cardId → result
+ */
+export function valueReveals(category, spec, level, hand) {
+  const stats = buildCategoryStats(category);
+  const type = VALUE_TOOL[level];
+  const reveals = {};
+  for (const id of hand.solutionIds) {
+    const { value } = hand.cardsById[id];
+    if (type === "exact") reveals[id] = exactValue(value);
+    else if (type === "approx") reveals[id] = approximateValue(stats, value);
+    else {
+      const otherValues = hand.solutionIds.filter((other) => other !== id).map((other) => hand.cardsById[other].value);
+      const range = shiftedRange(stats, value, { u: rangeShift(spec.dateUtc, level, id), otherValues });
+      reveals[id] = { ...range, display: rangeDisplay(range) };
+    }
+  }
+  return reveals;
 }

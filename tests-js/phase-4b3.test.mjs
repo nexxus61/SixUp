@@ -483,7 +483,12 @@ test("finalScore = round(baseScore × multiplier), exact on the 0.05 grid (a tru
 test("game: the chosen level rides on the puzzle; result and view carry base, multiplier and final score", () => {
   const spec = specOf(5);
   const day = createDayPuzzles({ spec, category: categories.get(spec.categoryId) });
-  const hard = day.puzzleFor("hard");
+  // 4B-5: v1 rules (a game saved before scoring v2); v2 games are covered by tests-js/phase-4b5.test.mjs
+  const today = day.puzzleFor("hard");
+  const hard = day.puzzleFor("hard", { multiplier: today.multiplier, difficultyStars: today.difficultyStars,
+                                      bonusThreshold: BONUS_THRESHOLD, drawVersion: DRAW_VERSION, scoringVersion: 1 });
+  assert.equal(today.scoringVersion, 2);
+  assert.equal(hard.scoringVersion, 1);
   assert.equal(hard.difficulty, "hard");
   assert.ok(isValidMultiplier(hard.multiplier, "hard"));
   assert.equal(hard.bonusThreshold, BONUS_THRESHOLD);
@@ -565,14 +570,14 @@ test("saves: the level and multiplier are locked in the save; mismatches and edi
 
   const hard = day.puzzleFor("hard");
   const lock = { difficulty: "hard", multiplier: hard.multiplier, difficultyStars: hard.difficultyStars,
-                 bonusThreshold: BONUS_THRESHOLD, drawVersion: DRAW_VERSION };
+                 bonusThreshold: BONUS_THRESHOLD, drawVersion: DRAW_VERSION, scoringVersion: 2 };
   assert.equal(store.peekGame({ dayNumber: 5, mode: "daily", level: "hard" }), null);
   store.saveGame({ dayNumber: 5, mode: "daily", state: createGameState(hard, { startedAtMs: T0 }) });
   const key = KEYS.game("daily", 5, "hard");
   assert.equal(key, "sixup:v1:game:daily:5:hard", "one save per level (4B-3e)");
   const record = JSON.parse(backing.getItem(key));
   assert.deepEqual(record.difficulty, { mode: "hard", multiplier: hard.multiplier, difficultyStars: hard.difficultyStars,
-                                        bonusThreshold: BONUS_THRESHOLD, drawVersion: DRAW_VERSION });
+                                        bonusThreshold: BONUS_THRESHOLD, drawVersion: DRAW_VERSION, scoringVersion: 2 });
   assert.deepEqual(record.state.difficulty, record.difficulty);
   assert.deepEqual(store.peekGame({ dayNumber: 5, mode: "daily", level: "hard" }), lock);
   assert.equal(store.peekGame({ dayNumber: 5, mode: "daily", level: "easy" }), null, "other levels are untouched");
@@ -632,7 +637,7 @@ test("saves from before levels: classic puzzle, multiplier 1.00, final = base", 
   record.summary = { score: done.result.score.total, shieldIntact: done.shieldIntact };
   backing.setItem(KEYS.game("daily", 5), JSON.stringify(record));
   assert.deepEqual(store.peekGame({ dayNumber: 5, mode: "daily" }),
-    { difficulty: null, multiplier: 1, difficultyStars: null, bonusThreshold: null, drawVersion: null });
+    { difficulty: null, multiplier: 1, difficultyStars: null, bonusThreshold: null, drawVersion: null, scoringVersion: 1 });
   const loaded = store.loadGame({ dayNumber: 5, mode: "daily", puzzle: classic });
   assert.equal(loaded.state.result.finalScore, done.result.score.total);
   assert.equal(loaded.state.result.effectiveMultiplier, 1);
@@ -750,7 +755,11 @@ test("UI texts: stars, level badge, equation, archive badge, share text and card
 
   const spec = specOf(5);
   const category = categories.get(spec.categoryId);
-  const puzzle = createDayPuzzles({ spec, category }).puzzleFor("hard");
+  // 4B-5: the v1 (accuracy brake) lines of a game saved before scoring v2; v2 lines: tests-js/phase-4b5.test.mjs
+  const day = createDayPuzzles({ spec, category });
+  const today = day.puzzleFor("hard");
+  const puzzle = day.puzzleFor("hard", { multiplier: today.multiplier, difficultyStars: today.difficultyStars,
+                                        bonusThreshold: BONUS_THRESHOLD, drawVersion: DRAW_VERSION, scoringVersion: 1 });
   const view = getPublicView(finish(puzzle));
   assert.equal(multiplierEquationText(view), `Base ${view.score.total} · Accuracy ${accuracyPercent(view.score.total)}% → `
     + `${formatMultiplier(view.effectiveMultiplier)} = ${view.finalScore}`);
@@ -825,7 +834,7 @@ test("data pool: every item carries famePercentile; country categories neutral o
 
 test("rules spec documents the levels, the multiplier and finalScore", () => {
   const rules = readFileSync(join(ROOT, "docs", "game-rules.md"), "utf8");
-  for (const phrase of ["## 7. Difficulty Levels", "finalScore", "×1.00", "×2.50", "2500", "1.25–1.50", "σ_cat",
+  for (const phrase of ["Difficulty Levels & Score Multiplier", "finalScore", "×1.00", "×2.50", "2500", "1.25–1.50", "σ_cat",
                         "famePercentile", "Φ", "sites=enwiki"]) {
     assert.ok(rules.includes(phrase), phrase);
   }
