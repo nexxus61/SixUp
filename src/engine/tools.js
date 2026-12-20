@@ -174,6 +174,7 @@ export function buildCategoryStats(categoryData) {
   const distinctBetween = (zLo, zHi) => zs.filter((z) => z >= zLo - WIDTH_EPS && z <= zHi + WIDTH_EPS).length;
   const stats = Object.freeze({
     categoryId: categoryData.id ?? null,
+    unit: categoryData.unit ?? null,
     count: n,
     distinctValues: Object.freeze(xs),
     min: xs[0],
@@ -202,28 +203,36 @@ export function exactValue(value) {
  * Approximate value (Medium, w = 0.10): the largest nice step s ({1, 2, 5} × 10^n, s ≥ 2 × natural resolution)
  * whose cell [c − s/2, c + s/2) around c = halfUp(v / s) · s spans at most 0.10 of the category's percentile
  * scale; when no step qualifies, the smallest allowed one. Shown as "~c".
- * Clarification (4B-5): a candidate's center must lie inside the category's [min, max]. Beyond the extremes P is
+ * 4B-5 decisions: (a) a candidate's center must lie inside the category's [min, max] — beyond the extremes P is
  * flat, so a huge cell would pass the 0.10 test and show a number no card can have ("~$0" for an $8 B GDP,
- * "~−50°" for −41.3°); such candidates are skipped.
+ * "~−50°" for −41.3°); such steps are skipped (the step choice keeps it inside, nothing is clamped to the exact
+ * min / max), also for the smallest-step fallback (the smallest step whose center is inside; `fits: false`).
+ * (b) In a year category a center of 0 for a value ≠ 0 moves one step finer, again while still 0 (−490: ~0 at
+ * 2000 / 1000 → ~500 BCE at 500; `yearZeroGuard: true`); other units keep "~0" (0° latitude).
  * @returns {{type: "approx", center: number, step: number, cellWidth: number}}
  */
 export function approximateValue(stats, value) {
   assertFinite("value", value);
   const minStep = APPROX_MIN_STEP_FACTOR * stats.naturalResolution;
   const steps = niceSteps(minStep, 10 * Math.max(stats.max - stats.min, minStep));
-  let chosen = null;
+  const isYear = stats.unit === "year";
+  const candidates = [];
   for (const step of steps) {
     const center = roundHalfUpToStep(value, step);
-    if (center < stats.min || center > stats.max) continue;
-    const cellWidth = stats.P(center + step / 2) - stats.P(center - step / 2);
-    if (cellWidth <= REVEAL_W.approx + WIDTH_EPS) chosen = { center, step, cellWidth };
+    if (center < stats.min || center > stats.max) continue;          // never outside the category
+    candidates.push({ center, step, cellWidth: stats.P(center + step / 2) - stats.P(center - step / 2) });
   }
-  if (!chosen) {
-    const step = steps[0];
-    const center = roundHalfUpToStep(value, step);
-    chosen = { center, step, cellWidth: stats.P(center + step / 2) - stats.P(center - step / 2) };
+  if (!candidates.length) throw new RangeError(`no approximate value for ${value}`);
+  let index = -1;
+  candidates.forEach((c, i) => { if (c.cellWidth <= REVEAL_W.approx + WIDTH_EPS) index = i; });
+  const fits = index >= 0;
+  if (!fits) index = 0;                                                // the smallest allowed step
+  let yearZeroGuard = false;
+  while (isYear && value !== 0 && candidates[index].center === 0 && index > 0) {
+    index -= 1;                                                        // one step finer: −490 → ~500 BCE
+    yearZeroGuard = true;
   }
-  return { type: "approx", ...chosen };
+  return { type: "approx", ...candidates[index], fits, yearZeroGuard };
 }
 
 /** Deterministic range shift u = hash(date, mode, cardId) ∈ [0, 1): the same for every player of the day. */
@@ -252,23 +261,64 @@ function describeRange(stats, lo, hi, step) {
   return { lo, hi, step, loHidden, hiHidden, kind, actualWidth: stats.P(hi) - stats.P(lo) };
 }
 
-/** Steps 4–6: values of the window, rounded outward to a nice step, finer while wider than 1.5·w. */
-function roundRange(stats, value, zLo, zHi, w) {
+/** Distinct category values inside [lo, hi]. */
+const distinctInside = (stats, lo, hi) => stats.distinctValues.filter((x) => x >= lo && x <= hi).length;
+
+/**
+ * Steps 4–6: values of the window, rounded outward to a nice step, finer while wider than 1.5·w.
+ * Step 7a (4B-5 decision): when that range collides (a shown end on another card's value, or both ends on the
+ * category bounds), the finer steps are tried first — each still keeps lo ≤ v ≤ hi, lo < hi, ≥ 3 distinct
+ * values, a width ≤ 1.5·w (a finer grid is not nested in a coarser one) and a step ≥ the natural resolution. At the ends of a category the window is pinned to [0, w] or
+ * [1 − w, 1] whatever u is, so a new u alone cannot clear such a collision.
+ */
+function roundRange(stats, value, zLo, zHi, w, otherValues) {
   const rawLo = Math.min(stats.Q(zLo), value);
   const rawHi = Math.max(stats.Q(zHi), value);
   const steps = niceSteps(stats.naturalResolution, Math.max(rawHi - rawLo, stats.naturalResolution));
-  let start = 0;
-  steps.forEach((s, i) => { if (s <= rawHi - rawLo) start = i; });
-  let result = null;
-  for (let i = start; i >= 0; i -= 1) {
-    const step = steps[i];
+  const build = (step) => {
     const lo = floorToStep(rawLo, step);
     let hi = ceilToStep(rawHi, step);
     if (sameValue(lo, hi)) hi = addSteps(lo, step, 1);
-    result = describeRange(stats, lo, hi, step);
-    if (result.actualWidth <= RANGE_MAX_WIDTH_FACTOR * w + WIDTH_EPS) break;
+    return describeRange(stats, lo, hi, step);
+  };
+  let i = 0;
+  steps.forEach((s, k) => { if (s <= rawHi - rawLo) i = k; });
+  let result = build(steps[i]);
+  while (i > 0 && result.actualWidth > RANGE_MAX_WIDTH_FACTOR * w + WIDTH_EPS) {
+    i -= 1;
+    result = build(steps[i]);
+  }
+  if (rangeIsClean(result, otherValues)) return result;
+  for (let j = i - 1; j >= 0; j -= 1) {
+    const finer = build(steps[j]);
+    if (rangeIsClean(finer, otherValues) && distinctInside(stats, finer.lo, finer.hi) >= RANGE_MIN_DISTINCT
+        && finer.actualWidth <= RANGE_MAX_WIDTH_FACTOR * w + WIDTH_EPS
+        && finer.lo <= value && value <= finer.hi && finer.lo < finer.hi) {
+      return { ...finer, refined: true };
+    }
   }
   return result;
+}
+
+const rangeIsClean = (range, otherValues) => !(range.loHidden && range.hiHidden)
+  && rangeCollisions(range, otherValues).length === 0;
+
+/** Step 8 on one step: the window rounded outward to `step`, colliding ends pushed out until free or on a bound. */
+function pushOutward(stats, { zLo, zHi }, value, step, otherValues) {
+  let lo = floorToStep(Math.min(stats.Q(zLo), value), step);
+  let hi = ceilToStep(Math.max(stats.Q(zHi), value), step);
+  if (sameValue(lo, hi)) hi = addSteps(lo, step, 1);
+  let range = describeRange(stats, lo, hi, step);
+  for (let guard = 0; guard < 1_000_000; guard += 1) {
+    const hits = rangeCollisions(range, otherValues);
+    if (hits.length === 0) break;
+    if (hits.includes("lo")) lo = addSteps(lo, step, -1);
+    if (hits.includes("hi")) hi = addSteps(hi, step, 1);
+    range = describeRange(stats, lo, hi, step);
+  }
+  if (range.loHidden && range.hiHidden) return null;
+  if (distinctInside(stats, range.lo, range.hi) < RANGE_MIN_DISTINCT) return null;
+  return range;
 }
 
 /** Shown ends that equal the value of another card of the hand (a hidden one-sided end never collides). */
@@ -284,16 +334,19 @@ function rangeCollisions(range, otherValues) {
  *   1. u = hash(date, mode, cardId) ∈ [0, 1)   2. z_lo = z − u·w, z_hi = z_lo + w   3. moved inside [0, 1]
  *   4. widened until it holds RANGE_MIN_DISTINCT distinct values   5. Q(z) → values rounded outward to a nice
  *   step (lo down, hi up; lo ≤ v ≤ hi, lo < hi)   6. a finer step while P(hi) − P(lo) > 1.5·w
- *   7. a shown end equal to another card of the hand (or both ends on the category bounds):
- *      u = (u + 0.61803398875) mod 1, back to step 1; at most RANGE_MAX_ATTEMPTS tries
+ *   7. a shown end equal to another card of the hand (or both ends on the category bounds): first the finer
+ *      steps of the same window (7a, `refined: true`), then u = (u + 0.61803398875) mod 1, back to step 1;
+ *      at most RANGE_MAX_ATTEMPTS tries
  *   8. after that, the first try's colliding end is pushed outward one step at a time until it is free or
- *      reaches the category bound (this overrides the 1.5·w limit; actualWidth and fallbackUsed are kept)
+ *      reaches the category bound (this overrides the 1.5·w limit; actualWidth and fallbackUsed are kept);
+ *      4B-5 decision: the push runs with the display step and each finer step, and the narrowest range wins
  *   9. an end on the category minimum shows "≤ hi" (atMost), on the maximum "≥ lo" (atLeast).
  * @param {object} stats buildCategoryStats()
  * @param {number} value the card's value
  * @param {{u: number, otherValues: readonly number[], w?: number}} options
  * @returns {{type: "range", lo: number, hi: number, step: number, loHidden: boolean, hiHidden: boolean,
- *            kind: "between"|"atMost"|"atLeast", actualWidth: number, fallbackUsed: boolean, attempts: number,
+ *            kind: "between"|"atMost"|"atLeast", actualWidth: number, refined: boolean, fallbackUsed: boolean,
+ *            attempts: number,
  *            u: number}}
  */
 export function shiftedRange(stats, value, { u, otherValues = [], w = REVEAL_W.range }) {
@@ -304,24 +357,23 @@ export function shiftedRange(stats, value, { u, otherValues = [], w = REVEAL_W.r
   let first = null;
   for (let attempt = 1; attempt <= RANGE_MAX_ATTEMPTS; attempt += 1) {
     const { zLo, zHi } = rangeWindow(stats, z, shift, w);
-    const range = roundRange(stats, value, zLo, zHi, w);
-    first ??= { range, u: shift };
-    if (!(range.loHidden && range.hiHidden) && rangeCollisions(range, otherValues).length === 0) {
-      return { type: "range", ...range, fallbackUsed: false, attempts: attempt, u: shift };
+    const range = roundRange(stats, value, zLo, zHi, w, otherValues);
+    first ??= { range, u: shift, window: { zLo, zHi } };
+    if (rangeIsClean(range, otherValues)) {
+      return { type: "range", refined: false, ...range, fallbackUsed: false, attempts: attempt, u: shift };
     }
     shift = (shift + RANGE_U_SHIFT) % 1;
   }
-  let { lo, hi } = first.range;
-  const { step } = first.range;
-  let range = first.range;
-  for (let guard = 0; guard < 1_000_000; guard += 1) {
-    const hits = rangeCollisions(range, otherValues);
-    if (hits.length === 0) break;
-    if (hits.includes("lo")) lo = addSteps(lo, step, -1);
-    if (hits.includes("hi")) hi = addSteps(hi, step, 1);
-    range = describeRange(stats, lo, hi, step);
+  // Step 8: push each colliding end outward one step at a time — with the display step and, 4B-5 decision, with
+  // every finer step of the same window too; the narrowest result wins (ties: the coarser step).
+  let range = null;
+  const steps = niceSteps(stats.naturalResolution, first.range.step).filter((s) => s <= first.range.step + WIDTH_EPS);
+  for (let i = steps.length - 1; i >= 0; i -= 1) {
+    const pushed = pushOutward(stats, first.window, value, steps[i], otherValues);
+    if (pushed && (!range || pushed.actualWidth < range.actualWidth - WIDTH_EPS)) range = pushed;
   }
-  return { type: "range", ...range, fallbackUsed: true, attempts: RANGE_MAX_ATTEMPTS, u: first.u };
+  range ??= first.range;
+  return { type: "range", refined: false, ...range, fallbackUsed: true, attempts: RANGE_MAX_ATTEMPTS, u: first.u };
 }
 
 /**

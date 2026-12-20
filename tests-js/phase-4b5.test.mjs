@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 
 import {
   applyMultiplier, applyScoringV2, BAND_B, BONUS_THRESHOLD, computeBaseScoreV1Parts, computeBaseScoreV2,
-  computeFinalScore, computeFinalScoreV2, computeShadowScoreV1, DIFFICULTY_LEVELS, halfUp, LEGACY_SCORING_VERSION,
+  calculateScore, computeFinalScore, computeFinalScoreV2, computeShadowScoreV1, DIFFICULTY_LEVELS, halfUp, LEGACY_SCORING_VERSION,
   MAX_PARTIAL_BASE, MAX_TAXED_TOOLS, multiplierRange, PARTIAL_WEIGHTS, percentileRanks, PERFECT_BASE, PERFECT_SPEED,
   recomputeRecordScore, SCORING_VERSION, SECOND_SHIELD_EFF, SECOND_SHIELD_EFF_PCT, secondShieldRuleApplies,
   SHIELD_DIRECTIONAL, shieldsBrokenFor, SHIELDS_MAX, speedFactor, TOOL_TAX_PCT, VALUE_TOOL, W_F, W_K,
@@ -61,18 +61,18 @@ function* partialHands(errors) {
 const EXAMPLES = [
   { name: "1 — Easy ×1.20, perfect in 25 s, 1 tool", mode: "easy", mPct: 120,
     hand: { won: true, errors: 0, t: 25 }, base: 976, finals: { 1: 1122, 0: 1161 }, shownPct: { 1: 115, 0: 119 } },
-  { name: "2 — Medium, 2 errors won (second-shield rule), 1 tool", mode: "medium", mPct: 165,
-    hand: { won: true, errors: 2, k: 2, t: 78 }, base: 743, finals: { 1: 684, 0: 743 }, shownPct: { 1: 92, 0: 100 } },
+  { name: "2 — Medium ×1.80, 2 errors won (second-shield rule), 1 tool", mode: "medium", mPct: 180,
+    hand: { won: true, errors: 2, k: 1, t: 40 }, base: 743, finals: { 1: 684, 0: 743 }, shownPct: { 1: 92, 0: 100 } },
   { name: "3 — Hard ×2.30, 1 error won, 2 tools", mode: "hard", mPct: 230,
     hand: { won: true, errors: 1, k: 3, t: 18 }, base: 863, finals: { 2: 1312, 1: 1519, 0: 1726 },
     shownPct: { 2: 152, 1: 176, 0: 200 } },
   { name: "4 — Hard ×2.30, partial at the 2nd error keeps the bonus, 1 tool", mode: "hard", mPct: 230,
-    hand: { won: false, errors: 2, s: 3, p: 12, l: 2, t: 83 }, base: 492, finals: { 1: 522, 0: 590 },
+    hand: { won: false, errors: 2, s: 3, p: 10, l: 2, t: 60 }, base: 492, finals: { 1: 522, 0: 590 },
     shownPct: { 1: 106, 0: 120 } },
   { name: "5 — Easy ×1.00, perfect, 2 tools (×0.94)", mode: "easy", mPct: 100,
     hand: { won: true, errors: 0, t: 8 }, base: 1000, finals: { 2: 940 }, shownPct: { 2: 94 } },
   { name: "6 — Medium ×1.95, partial at the 3rd error (eff 1.00)", mode: "medium", mPct: 195,
-    hand: { won: false, errors: 3, s: 4, p: 14, l: 4, t: 9 }, base: 688, finals: { 0: 688 }, shownPct: { 0: 100 } },
+    hand: { won: false, errors: 3, s: 4, p: 14, l: 4, t: 10 }, base: 688, finals: { 0: 688 }, shownPct: { 0: 100 } },
 ];
 
 test("4B-5 constants: one source for the v2 rules", () => {
@@ -148,13 +148,13 @@ test("4B-5 the 6 end-to-end examples (1122, 684, 1312, 522, 940, 688) reproduce 
   // Example 1 shows "×1.15 (incl. −3% tool)"; example 2 is the second-shield rule
   const ex1 = computeFinalScoreV2({ won: true, errors: 0, t: 25, taxedTools: 1 }, "easy", 120);
   assert.deepEqual([ex1.effPct, ex1.toolTaxPct, ex1.shownPct, ex1.effShown], [119, 3, 115, 1.15]);
-  const ex2 = computeFinalScoreV2({ won: true, errors: 2, k: 2, t: 78, taxedTools: 1 }, "medium", 165);
+  const ex2 = computeFinalScoreV2({ ...EXAMPLES[1].hand, taxedTools: 1 }, "medium", 180);
   assert.equal(ex2.secondShieldRuleApplied, true);
   assert.equal(ex2.effPct, 100);
   // Example 6: without the second-shield rule the old gap paid 688 × 1.46 = 1004
   const loophole = 100 + Math.floor(((195 - 100) * (688 - 400) + 300) / 600);
   assert.equal(Math.floor((688 * loophole + 50) / 100), 1004);
-  assert.equal(computeFinalScoreV2({ won: false, errors: 3, s: 4, p: 14, l: 4, t: 9 }, "medium", 195).final, 688);
+  assert.equal(computeFinalScoreV2(EXAMPLES[5].hand, "medium", 195).final, 688);
 });
 
 test("4B-5 Easy / Medium partial at the 3rd error and 2-error wins score eff = 1.00 (never above 789)", () => {
@@ -281,36 +281,44 @@ test("4B-5 ranking guarantees: losing on purpose never beats winning; fewer erro
 // ---------------------------------------------------------------------------------------------------------
 // v1 shadow score and old saves
 // ---------------------------------------------------------------------------------------------------------
-test("4B-5 shadowScoreV1: v1 rules with mV1 and no tax; snapshotAtError2 for every hand with 2+ errors", () => {
+test("4B-5 shadowScoreV1: v1 calculateScore with mV1, no tax; snapshotAtError2 + G₀ from the 2nd error on", () => {
   const v1 = (base, m) => computeFinalScore(base, m, { bonusThreshold: 400 }).finalScore;
-  // perfect: 880 + round(120 · f)
-  const perfect = computeShadowScoreV1({ won: true, errors: 0, t: 25 }, 1.2);
+  const v1Base = (input) => calculateScore({ orderAccuracyPairs: 15, ...input }).total;
+  // perfect: 880 + round(120 · S)
+  const perfect = computeShadowScoreV1({ won: true, errors: 0, k: 0, t: 25 }, 1.2);
   assert.equal(perfect.base, 976);
+  assert.equal(perfect.base, v1Base({ correctCount: 6, shieldIntact: true, preShieldCorrectCount: 0, elapsedMs: 25000 }));
   assert.equal(perfect.finalScore, v1(976, 1.2));
-  // 1 error won: 700 + 15·k + round(119 · f)
+  // 1 error won: 700 + 15·G₀ + round(119 · S)
   const one = computeShadowScoreV1({ won: true, errors: 1, k: 3, t: 18 }, 2.3);
   assert.equal(one.base, 700 + 45 + Math.round(119 * (60 / 68)));
+  assert.equal(one.base, v1Base({ correctCount: 6, shieldIntact: false, preShieldCorrectCount: 3, elapsedMs: 18000 }));
   assert.equal(one.finalScore, v1(one.base, 2.3));
-  // b = 2 won: the v1 hand ended at the 2nd error → v1 partial on the snapshot
+  // b = 2 won: the v1 hand ended at the 2nd error → v1 partial on the snapshot, 15·G₀ with G₀ = k (not ℓ)
   const snap = { s: 2, p: 11, l: 2, t: 31 };
-  const b2 = computeShadowScoreV1({ won: true, errors: 2, k: 2, t: 78, snapshotAtError2: snap }, 1.65);
-  assert.equal(b2.base, 140 * 2 + 2 * 11 + 15 * 2 + Math.round(40 * speedFactor(31)));
-  assert.equal(b2.finalScore, v1(b2.base, 1.65));
+  const b2 = computeShadowScoreV1({ won: true, errors: 2, k: 1, t: 40, snapshotAtError2: snap }, 1.8);
+  assert.equal(b2.base, 140 * 2 + 2 * 11 + 15 * 1 + Math.round(40 * speedFactor(31)));
+  assert.equal(b2.base, calculateScore({ correctCount: 2, shieldIntact: false, preShieldCorrectCount: 1,
+                                         orderAccuracyPairs: 11, elapsedMs: 31000 }).total);
+  assert.equal(b2.finalScore, v1(b2.base, 1.8));
   // 3rd-error partial (Easy / Medium) and 2nd-error partial (Hard) use the same snapshot
-  const snap3 = { s: 4, p: 14, l: 4, t: 9 };
-  const p3 = computeShadowScoreV1({ won: false, errors: 3, s: 4, p: 14, l: 4, t: 12, snapshotAtError2: snap3 }, 1.95);
+  const snap3 = { s: 4, p: 14, l: 4, t: 10 };
+  const p3 = computeShadowScoreV1({ won: false, errors: 3, k: 4, s: 4, p: 14, l: 4, t: 12, snapshotAtError2: snap3 }, 1.95);
   assert.equal(p3.base, 688);
   assert.equal(p3.finalScore, v1(688, 1.95));
-  assert.equal(p3.finalScore, 1004);                    // v1 paid the 2.0 band above v2's 688
-  const hard = computeShadowScoreV1({ won: false, errors: 2, snapshotAtError2: { s: 3, p: 12, l: 2, t: 83 } }, 2.3);
+  assert.equal(p3.finalScore, 1004);                    // v1 paid the old gap above v2's 688
+  const hard = computeShadowScoreV1({ won: false, errors: 2, k: 2, snapshotAtError2: { s: 3, p: 10, l: 2, t: 60 } }, 2.3);
   assert.equal(hard.base, 492);
   assert.equal(hard.finalScore, v1(492, 2.3));
+  // ℓ of the snapshot does not enter the v1 score: G₀ does
+  const g0 = computeShadowScoreV1({ won: false, errors: 2, k: 0, snapshotAtError2: { s: 3, p: 10, l: 2, t: 60 } }, 2.3);
+  assert.equal(g0.base, 492 - 30);
   // the snapshot is required from the 2nd error on; a hand under 2 errors is always won
   assert.throws(() => computeShadowScoreV1({ won: true, errors: 2, k: 1, t: 30 }, 1.5), /snapshotAtError2/);
-  assert.throws(() => computeShadowScoreV1({ won: false, errors: 1, t: 30 }, 1.5), RangeError);
-  // v1 base parts agree with the v2 partial formula (both round only the speed term)
+  assert.throws(() => computeShadowScoreV1({ won: false, errors: 1, k: 0, t: 30 }, 1.5), RangeError);
+  // v1 base (G₀ = ℓ) agrees with the v2 partial formula: both round only the speed term
   for (const h of partialHands(3)) {
-    assert.equal(computeBaseScoreV1Parts(h), computeBaseScoreV2(h));
+    if (h.t === Math.round(h.t)) assert.equal(computeBaseScoreV1Parts({ ...h, k: h.l }), computeBaseScoreV2(h));
   }
 });
 
@@ -420,7 +428,9 @@ test("4B-5 tools over 365 days × 18 cards (all 31 categories): range, approxima
   const seen = new Set();
   let cards = 0;
   let fallbacks = 0;
+  let refined = 0;
   let maxFallbackWidth = 0;
+  let maxWidth = 0;
   const attempts = new Map();
   const kinds = { between: 0, atMost: 0, atLeast: 0 };
   let equalPairs = 0;
@@ -449,6 +459,8 @@ test("4B-5 tools over 365 days × 18 cards (all 31 categories): range, approxima
         assert.equal(r.loHidden, r.lo <= stats.min);
         assert.equal(r.hiHidden, r.hi >= stats.max);
         assert.ok(Math.abs(r.actualWidth - (stats.P(r.hi) - stats.P(r.lo))) < 1e-12);
+        if (r.refined) refined += 1;
+        maxWidth = Math.max(maxWidth, r.actualWidth);
         if (r.fallbackUsed) {
           fallbacks += 1;
           maxFallbackWidth = Math.max(maxFallbackWidth, r.actualWidth);
@@ -456,6 +468,7 @@ test("4B-5 tools over 365 days × 18 cards (all 31 categories): range, approxima
         } else {
           assert.ok(r.actualWidth <= RANGE_MAX_WIDTH_FACTOR * REVEAL_W.range + 1e-9 || r.step === stats.naturalResolution,
             `width ≤ 1.5·w — ${where}`);
+          assert.ok(stats.distinctValues.filter((x) => x >= r.lo && x <= r.hi).length >= RANGE_MIN_DISTINCT, where);
         }
         assert.ok(r.step >= stats.naturalResolution);
         assert.equal(roundHalfUpToStep(r.lo, r.step), r.lo, "lo on the step grid");
@@ -467,7 +480,7 @@ test("4B-5 tools over 365 days × 18 cards (all 31 categories): range, approxima
         assert.ok(a.step >= APPROX_MIN_STEP_FACTOR * stats.naturalResolution - 1e-12, `approx step ≥ 2·res — ${where}`);
         assert.equal(a.center, roundHalfUpToStep(value, a.step));
         assert.ok(Math.abs(a.center - value) <= a.step / 2 + 1e-9);
-        assert.ok(a.cellWidth <= REVEAL_W.approx + 1e-12 || a.step === APPROX_MIN_STEP_FACTOR * stats.naturalResolution);
+        assert.ok(a.cellWidth <= REVEAL_W.approx + 1e-12 || !a.fits || a.yearZeroGuard, `cell ≤ 0.10 — ${where}`);
         assert.match(approxDisplay(a), /^~-?\d/);
         // exact value
         assert.equal(exactValue(value).value, value);
@@ -488,12 +501,13 @@ test("4B-5 tools over 365 days × 18 cards (all 31 categories): range, approxima
   assert.equal(cards, 365 * 18);
   assert.equal(equalPairs, 0);
   const report = `range fallback after ${RANGE_MAX_ATTEMPTS} attempts: ${fallbacks} / ${cards} cards `
-    + `(${((100 * fallbacks) / cards).toFixed(2)} %, widest ${maxFallbackWidth.toFixed(3)}); attempts `
+    + `(${((100 * fallbacks) / cards).toFixed(2)} %, widest fallback ${maxFallbackWidth.toFixed(3)}); `
+    + `finer step on collision (7a): ${refined}; widest range ${maxWidth.toFixed(3)}; attempts `
     + `${[...attempts].sort((x, y) => x[0] - y[0]).map(([k, n]) => `${k}:${n}`).join(" ")}; `
     + `between ${kinds.between} · ≤ ${kinds.atMost} · ≥ ${kinds.atLeast}`;
   t.diagnostic(report);
   console.log(`[4B-5] ${report}`);
-  assert.ok(fallbacks < cards * 0.05, report);
+  assert.ok(fallbacks < cards * 0.01, report);
 });
 
 test("4B-5 the daily pool deals no equal pair over 730 days × 3 levels (compare is never refunded)", () => {
@@ -566,12 +580,21 @@ test("4B-5 shifted range: step order, one-sided ends and the collision fallback"
   const clash = shiftedRange(stats, 1950, { u: 0.4, otherValues: [a.lo, a.hi] });
   assert.ok(clash.attempts > 1 || clash.fallbackUsed);
   assert.ok(!clash.fallbackUsed ? Math.abs(clash.u - ((0.4 + RANGE_U_SHIFT * (clash.attempts - 1)) % 1)) < 1e-9 : true);
-  // every grid value of the category taken: 20 attempts, then the fallback pushes the ends to the bounds
-  const all = category.items.map((item) => item.value).filter((v) => v !== 1950);
-  const pushed = shiftedRange(stats, 1950, { u: 0.4, otherValues: all.concat([1960, 1940, 1980, 1920, 2000]) });
+  // a finer step clears a collision before a new u (7a): multiples of 5 taken, step 1 is free
+  const grid = category.items.map((item) => item.value).filter((v) => v !== 1950);
+  const finer = shiftedRange(stats, 1950, { u: 0.4, otherValues: grid });
+  assert.equal(finer.fallbackUsed, false);
+  assert.ok(finer.lo <= 1950 && 1950 <= finer.hi && finer.lo < finer.hi);
+  assert.ok(!grid.includes(finer.lo) && !grid.includes(finer.hi));
+  // pinned at the category minimum (every u gives the window [0, w]) and hi = 1910 on every step: 20 attempts,
+  // then the fallback pushes hi out with each step and keeps the narrowest range
+  const dense = buildCategoryStats({ id: "dense", items: Array.from({ length: 41 }, (_, i) => ({ id: `d${i}`, value: 1900 + i })) });
+  const pushed = shiftedRange(dense, 1900, { u: 0.4, otherValues: [1910, 1911, 1925, 1930, 1935] });
   assert.equal(pushed.fallbackUsed, true);
   assert.equal(pushed.attempts, RANGE_MAX_ATTEMPTS);
-  assert.ok(pushed.lo <= 1950 && 1950 <= pushed.hi);
+  assert.equal(pushed.kind, "atMost");
+  assert.equal(pushed.hi, 1912);                          // not 1920 (step 10) or 1915 (step 5)
+  assert.ok(pushed.actualWidth < dense.P(1915) - dense.P(1900));
   assert.throws(() => shiftedRange(stats, 1950, { u: 1 }), RangeError);
   // u differs by day, level and card
   assert.notEqual(rangeShift("2027-01-01", "hard", "c1"), rangeShift("2027-01-02", "hard", "c1"));
@@ -623,4 +646,27 @@ test("4B-5 tool rights: 1 value tool + 1 compare, never on a locked card, never 
   const exact = useTool({ mode: "easy", dateUtc: "2027-01-01", type: "exact", targets: ["c"], cardsById,
                           direction: "asc", usedAtSec: 3 });
   assert.deepEqual(exact.result, { type: "exact", value: 1920 });
+});
+
+test("4B-5 approximate value of every item: center inside [min, max] (never clamped), no \"~0\" year", () => {
+  let items = 0;
+  for (const [id, category] of categories) {
+    const stats = buildCategoryStats(category);
+    for (const { value } of category.items) {
+      const a = approximateValue(stats, value);
+      assert.ok(a.center >= stats.min && a.center <= stats.max, `${id} ${value} → ~${a.center}`);
+      assert.equal(a.center, roundHalfUpToStep(value, a.step), "the center is the plain rounding, not a clamp");
+      if (category.unit === "year" && value !== 0) assert.notEqual(a.center, 0, `${id} ${value}`);
+      items += 1;
+    }
+  }
+  assert.equal(items, 3517);
+  const events = buildCategoryStats(categories.get("historical-events"));
+  const bce = approximateValue(events, -490);
+  // ~0 at 2000 and 1000 → one step finer; −500 (step 500) is below the category minimum −499 → ~400 BCE (step 200)
+  assert.deepEqual([bce.center, bce.step, bce.yearZeroGuard], [-400, 200, true]);
+  assert.equal(events.min, -499);
+  // a latitude keeps "~0" (0° is a real latitude)
+  const lat = buildCategoryStats(categories.get("capitals-latitude"));
+  assert.equal(approximateValue(lat, 0.32).center, 0);
 });

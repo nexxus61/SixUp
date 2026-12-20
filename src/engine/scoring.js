@@ -277,19 +277,25 @@ export function computeFinalScoreV2(h, mode, mPct) {
 }
 
 /**
- * v1 base score from the same parts (System 2 + 2·P with the v1 speed bonuses): won b = 0 → 880 + round(120·f),
- * won b = 1 → 700 + 15·k + round(119·f), else the v1 partial 140·s + 2·p + 15·ℓ + round(40·f).
+ * v1 base score of the same hand, straight from the v1 calculateScore (System 2 + 2·P): won b = 0 → 880 +
+ * round(120·S), won b = 1 → 700 + 15·G₀ + round(119·S), else the v1 partial 140·C + 2·P + 15·G₀ + round(40·S).
+ * G₀ = kBeforeFirstError (the v1 shield broke at the first error); the v2 partial uses ℓ (correct locks) instead.
+ * t is in seconds; the v1 engine reads milliseconds (t · 1000, rounded to the millisecond).
  */
-export function computeBaseScoreV1Parts({ won, errors, k, s, p, l, t }) {
+export function computeBaseScoreV1Parts({ won, errors, k = 0, s, p, t }) {
   assertTime(t);
-  const F = speedFactor(t);
-  if (won && errors === 0) return PERFECT_BASE + Math.round(120 * F);
-  if (won && errors === 1) {
-    assertInt("k", k, 0, 4);
-    return 700 + 15 * k + Math.round(119 * F);
+  const elapsedMs = Math.round(t * 1000);
+  if (won && errors === 0) {
+    return calculateScore({ correctCount: 6, shieldIntact: true, preShieldCorrectCount: 0, orderAccuracyPairs: 15,
+                            elapsedMs }).total;
   }
-  assertPartialParts({ s, p, l });
-  return 140 * s + 2 * p + 15 * l + Math.round(40 * F);
+  if (won && errors === 1) {
+    return calculateScore({ correctCount: 6, shieldIntact: false, preShieldCorrectCount: k, orderAccuracyPairs: 15,
+                            elapsedMs }).total;
+  }
+  assertPartialParts({ s, p, l: 0 });
+  return calculateScore({ correctCount: s, shieldIntact: false, preShieldCorrectCount: k, orderAccuracyPairs: p,
+                          elapsedMs }).total;
 }
 
 /**
@@ -297,9 +303,10 @@ export function computeBaseScoreV1Parts({ won, errors, k, s, p, l, t }) {
  * multiplier mV1 and its accuracy brake, without any tool tax (C = 0).
  *   errors 0 (won): v1 perfect; errors 1 (won): v1 shield broken (700 + 15·k + 119·f);
  *   errors ≥ 2 (won with b = 2, or a partial finish at the 2nd / 3rd error): v1 ended the hand at the 2nd
- *   error, so the v1 partial formula runs on snapshotAtError2 { s, p, l, t }.
+ *   error, so the v1 partial formula runs on snapshotAtError2 { s, p, t } with G₀ = k (kBeforeFirstError) for its
+ *   15-point term, exactly as the v1 calculateScore (the snapshot's ℓ is kept for the record only).
  * finalScore = round(base × round2(1 + (mV1 − 1) · accuracy)) on whole hundredths (computeFinalScore).
- * @param {{won: boolean, errors: number, k?: number, t: number,
+ * @param {{won: boolean, errors: number, k: number, t: number,
  *          snapshotAtError2?: {s: number, p: number, l: number, t: number}|null}} h
  * @param {number} mV1 the day's v1 multiplier of the level (today: maxMultiplier), e.g. 1.95
  * @returns {{base: number, finalScore: number}}
@@ -310,7 +317,7 @@ export function computeShadowScoreV1(h, mV1) {
   if (h.errors >= 2) {
     const snap = h.snapshotAtError2;
     if (!snap) throw new RangeError("errors >= 2 needs snapshotAtError2 { s, p, l, t }");
-    base = computeBaseScoreV1Parts({ won: false, errors: 2, s: snap.s, p: snap.p, l: snap.l, t: snap.t });
+    base = computeBaseScoreV1Parts({ won: false, errors: 2, k: h.k, s: snap.s, p: snap.p, t: snap.t });
   } else {
     if (!h.won) throw new RangeError("a hand with fewer than 2 errors is always won");
     base = computeBaseScoreV1Parts({ won: true, errors: h.errors, k: h.k, t: h.t });
