@@ -328,6 +328,9 @@ export default Object.freeze({
   "admin.cancel": "İptal",
   "admin.unlock": "Kilidi Aç",
   "admin.invalid": "Geçersiz yönetici kodu",
+  "admin.badge": "Yönetici",
+  "admin.openSandbox": "Sandbox'ı Aç",
+  "admin.openTools": "Sandbox Araçları",
 
   // ---- feedback
   "feedback.title": "Hata Bildir / Fikir Öner",

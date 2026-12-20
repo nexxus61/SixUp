@@ -83,6 +83,37 @@ where u.is_anonymous and u.created_at < now() - interval '30 days'
 3. Deploy (merge to `main`). Check on the live site: a 🏆 **Leaderboard** button appears in the top bar, Settings shows
    **Account & Leaderboard**, and after a finished daily level the row appears in **Table Editor → daily_runs**.
 
+## Admin accounts (optional)
+
+Designated accounts unlock the Sandbox / developer tools in the game without the 5-tap + admin-code gate. The game
+never holds an admin e-mail or id: it asks the server `is_admin()` and the server answers only for the caller.
+
+1. **SQL Editor → New query**: paste [`supabase/migrations/003_admin_role.sql`](../supabase/migrations/003_admin_role.sql)
+   and press **Run** (after 001 and 002; running it again is safe and keeps the admins). It creates the private table
+   `sixup_private.admins` (not exposed by the API; no client role can read or write it) and the function
+   `public.is_admin()` (`SECURITY DEFINER`, callable by signed-in users only; a guest is never an admin).
+2. The admin signs in once in the game with **Sign in with Google**, so the account exists in `auth.users`.
+3. **SQL Editor**, with the admin's e-mail:
+
+   ```sql
+   insert into sixup_private.admins (user_id, note)
+   select id, 'owner'
+   from auth.users
+   where lower(email) = lower('you@example.com') and not is_anonymous
+   on conflict (user_id) do nothing;
+   ```
+
+   Check with `select a.user_id, u.email, a.created_at, a.note from sixup_private.admins a join auth.users u on u.id = a.user_id;`.
+   Remove an admin with `delete from sixup_private.admins where user_id = '<uuid>';` (deleting the user removes the row too).
+
+In the game, a signed-in admin sees an **Admin** badge in **Settings → Account & Leaderboard** and an
+**Open Sandbox** / **Sandbox Tools** row; 5 taps on the version line open the Sandbox at once, with no code. The answer
+is cached on the device for that account only (`sixup:v1:cloud:admin`, so it also works offline) and is cleared at
+**Sign Out**, when another account signs in, or when the server says no (checked again at most every 15 minutes while
+the game syncs; reload to pick up a new admin at once). A Sandbox opened this way closes when the admin access ends.
+Everyone else keeps the 5-tap + admin-code fallback (local / offline testing). The flag only opens local tools: the
+Sandbox never writes saves or uploads anything, so nothing on the server depends on it.
+
 ---
 
 ## How the game uses it
@@ -118,3 +149,4 @@ where u.is_anonymous and u.created_at < now() - interval '30 days'
 | Google sign-in works but the guest is not linked | **Allow manual linking** is off |
 | Scores stay "waiting to sync" | **Allow anonymous sign-ins** is off, or the SQL of step 1 has not run |
 | `cloud-job-dropped` with code `23514` in the log | The server refused an impossible run (see the table in step 1) |
+| No **Admin** badge for an admin | `003_admin_role.sql` has not run (`cloud-admin-check-failed` in the log), the account is a guest, or its row is missing from `sixup_private.admins` |

@@ -10,10 +10,13 @@
 //   store.recordDailyResult(): validated and rescored like any local entry; the first result of a level is kept.
 // * A guest account is created only when there is something to upload (zero friction, no empty accounts).
 // Only v2 hands (scoringVersion 2) of real Daily games go up: Practice, Sandbox and v1 games never do.
+// * Admin accounts (003_admin_role.sql): each round asks rpc is_admin for a signed-in, non-anonymous account
+//   (admin.js); isAdmin() is cached per user id and dropped on sign-out or an account switch.
 
 import {
   applyScoringV2, DIFFICULTY_LEVELS, getUtcDateString, multiplierPct, SCORING_VERSION, SHIELDS_MAX, taxedToolsFromPct,
 } from "../engine/index.js";
+import { createAdminState } from "./admin.js";
 import { isIdentityTaken, OAUTH_PROVIDER } from "./config.js";
 import { leaderboardRequest, normalizeLeaderboard } from "./leaderboard.js";
 import { CloudError } from "./supabaseClient.js";
@@ -112,6 +115,7 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
   const emit = () => {
     try { onChange(); } catch { /* the UI never breaks the sync */ }
   };
+  const admin = createAdminState({ client, storage, now, log, onChange: emit });
   const setStatus = (next) => {
     if (status !== next) {
       status = next;
@@ -299,6 +303,7 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
       if (!currentUid()) await client.reloadUser();          // a session restored without its user
       const id = currentUid();
       if (!id) throw new CloudError("no user", { kind: "auth" });
+      await admin.refresh();                                 // never throws; offline keeps the cached answer
       importLocal(id);
       await flush(id);
       await pull(id);
@@ -324,12 +329,19 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
       return {
         signedIn: Boolean(user), anonymous: user ? user.anonymous : true, email: user?.email ?? null,
         google: Boolean(user?.providers?.includes(OAUTH_PROVIDER)),
+        isAdmin: admin.isAdmin(),
         displayName: profile && profile.userId === uid ? profile.displayName : null,
         status,
         // results (not jobs: a hand's run and telemetry rows count once) still waiting for an upload
         pending: new Set(readQueue().filter((job) => job.uid === null || job.uid === uid).map((job) => job.key)).size,
       };
     },
+
+    /** true while a signed-in, non-anonymous account the server lists as admin is active (cached per user id). */
+    isAdmin: () => admin.isAdmin(),
+
+    /** Ask the server again when the last answer is older than ADMIN_RECHECK_MS (Settings opened). Never throws. */
+    refreshAdmin: () => admin.refresh(),
 
     /** Run a sync round (at most one at a time; a call during a round runs one more round after it). */
     sync() {
@@ -431,6 +443,7 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
 
     /** Sign out on this device: local results stay; a later guest never re-uploads them. */
     async signOut() {
+      admin.clear({ hold: true });                           // admin access ends before anything else
       await api.sync().catch(() => {});
       await client.signOut();
       profile = null;

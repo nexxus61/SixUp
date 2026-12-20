@@ -328,6 +328,9 @@ export default Object.freeze({
   "admin.cancel": "Cancel",
   "admin.unlock": "Unlock",
   "admin.invalid": "Invalid admin code",
+  "admin.badge": "Admin",
+  "admin.openSandbox": "Open Sandbox",
+  "admin.openTools": "Sandbox Tools",
 
   // ---- feedback
   "feedback.title": "Report a Bug / Suggest an Idea",

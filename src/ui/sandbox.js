@@ -5,7 +5,10 @@
 //   ADMIN_PASSPHRASE_SHA256. Only the digest is in the code; the code itself is never stored, shown or
 //   logged. While the Sandbox is on, 5 taps (or Exit) close it without a code. There is no URL parameter,
 //   query string or hash for it: an address can never switch it on.
-//   This is a light, temporary lock until Phase 4C checks a real server-side is_admin flag.
+//   Admin accounts (the cloud rpc is_admin, 003_admin_role.sql): while a signed-in account
+//   the server lists as admin is active, the 5 taps (or Settings → Open Sandbox) open it at once, without the code;
+//   the code prompt is then never shown. A Sandbox opened that way closes when the admin access ends (sign-out,
+//   another account, the server says no). The code stays as the fallback for everyone else (local / offline tests).
 // * The on/off flag lives in sessionStorage only, so closing the tab always returns to normal mode.
 // * While active, guardStore() turns every game/history write into a no-op and every game load into
 //   "nothing saved": sandbox games live in memory only and never touch the real Daily or Practice saves,
@@ -22,6 +25,9 @@ import { h } from "./dom.js";
 import { levelName, localTitle } from "./labels.js";
 
 export const SANDBOX_SESSION_KEY = "sixup:v1:sandbox";
+/** How the Sandbox was opened in this tab: "code" (admin code) or "admin" (admin account). */
+export const SANDBOX_SOURCE_KEY = "sixup:v1:sandbox:via";
+export const SANDBOX_SOURCES = Object.freeze(["code", "admin"]);
 export const SANDBOX_TAPS = 5;
 export const SANDBOX_WINDOW_MS = 3000;
 export const MAX_SANDBOX_DAY = 99_999;
@@ -56,10 +62,15 @@ export function isSandboxActive(session = globalSessionStorage()) {
  * @param {{session?: Storage, onChange?: (active: boolean) => void}} [options]
  */
 export function createSandboxController({ session = globalSessionStorage(), onChange } = {}) {
-  const set = (active) => {
+  const set = (active, source = "code") => {
     try {
-      if (active) session.setItem(SANDBOX_SESSION_KEY, "1");
-      else session.removeItem(SANDBOX_SESSION_KEY);
+      if (active) {
+        session.setItem(SANDBOX_SESSION_KEY, "1");
+        session.setItem(SANDBOX_SOURCE_KEY, SANDBOX_SOURCES.includes(source) ? source : "code");
+      } else {
+        session.removeItem(SANDBOX_SESSION_KEY);
+        session.removeItem(SANDBOX_SOURCE_KEY);
+      }
     } catch { /* blocked: stays as it was */ }
     const now = isSandboxActive(session);
     onChange?.(now);
@@ -67,7 +78,16 @@ export function createSandboxController({ session = globalSessionStorage(), onCh
   };
   return {
     isActive: () => isSandboxActive(session),
-    activate: () => set(true),
+    /** "code" | "admin" while on (a flag without a source counts as "code"), null while off. */
+    source() {
+      if (!isSandboxActive(session)) return null;
+      try {
+        return session.getItem(SANDBOX_SOURCE_KEY) === "admin" ? "admin" : "code";
+      } catch {
+        return "code";
+      }
+    },
+    activate: (source = "code") => set(true, source),
     deactivate: () => set(false),
     toggle: () => set(!isSandboxActive(session)),
   };
@@ -130,21 +150,39 @@ export async function verifyAdminPassphrase(input, expectedHash = ADMIN_PASSPHRA
 /**
  * The only way into the Sandbox.
  *  tap(): "none" (not yet 5 quick taps) | "prompt" (Sandbox off: ask for the admin code; nothing opens) |
+ *         "admin" (Sandbox off and a cloud admin is signed in: it is now on, no code) |
  *         "exited" (Sandbox was on: it is now off, no code needed).
  *  unlock(code): checks the code; on a match the Sandbox is switched on. Only the outcome is logged,
  *         never the code. Returns { ok: true } or { ok: false, error: "Invalid admin code" }.
+ *  openAsAdmin(): Settings → Open Sandbox of a cloud admin. { ok: true } (on, or already on) |
+ *         { ok: false, error: "not-admin" }.
+ *  revokeAdmin(): the admin access ended: a Sandbox opened through it is switched off (true); one opened with the
+ *         code stays (false).
  * @param {{sandbox: ReturnType<typeof createSandboxController>, expectedHash?: string,
  *          verify?: typeof verifyAdminPassphrase, trigger?: ReturnType<typeof createTapTrigger>,
- *          log?: (level: "info"|"warn", event: string) => void}} deps
+ *          isCloudAdmin?: () => boolean, log?: (level: "info"|"warn", event: string) => void}} deps
+ *   isCloudAdmin: true only while a signed-in, non-anonymous account the server lists as admin is active.
  */
 export function createAdminGate({ sandbox, expectedHash = ADMIN_PASSPHRASE_SHA256, verify = verifyAdminPassphrase,
-                                  trigger = createTapTrigger(), log = () => {} }) {
+                                  trigger = createTapTrigger(), isCloudAdmin = () => false, log = () => {} }) {
+  const cloudAdmin = () => {
+    try {
+      return isCloudAdmin() === true;
+    } catch {
+      return false;
+    }
+  };
   return {
     tap() {
       if (!trigger.tap()) return "none";
       if (sandbox.isActive()) {
         sandbox.deactivate();
         return "exited";
+      }
+      if (cloudAdmin()) {
+        log("info", "admin-account-unlock");
+        sandbox.activate("admin");
+        return "admin";
       }
       log("info", "admin-prompt");
       return "prompt";
@@ -156,8 +194,21 @@ export function createAdminGate({ sandbox, expectedHash = ADMIN_PASSPHRASE_SHA25
         return { ok: false, error: INVALID_ADMIN_CODE };
       }
       log("info", "admin-unlock");
-      sandbox.activate();
+      sandbox.activate("code");
       return { ok: true };
+    },
+    openAsAdmin() {
+      if (!cloudAdmin()) return { ok: false, error: "not-admin" };
+      if (sandbox.isActive()) return { ok: true, already: true };
+      log("info", "admin-account-unlock");
+      sandbox.activate("admin");
+      return { ok: true };
+    },
+    revokeAdmin() {
+      if (sandbox.source() !== "admin" || cloudAdmin()) return false;
+      log("info", "admin-account-revoked");
+      sandbox.deactivate();
+      return true;
     },
   };
 }

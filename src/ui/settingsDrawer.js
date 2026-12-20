@@ -2,7 +2,8 @@
 // version line. 5 quick taps on it show a small Admin Access box (the Sandbox opens only with the right admin
 // code) or, while the Sandbox is on, switch it off; see sandbox.js.
 // Phase 4B-4: every text through t(); a compact "Language / Dil: English | Türkçe" switch sits under the theme.
-// Phase 4C-1: when the cloud is configured, an "Account & Leaderboard" block (accountSection.js) follows.
+// Phase 4C-1: when the cloud is configured, an "Account & Leaderboard" block (accountSection.js) follows; a cloud
+// admin (003_admin_role.sql) sees an Admin badge and an Open Sandbox / Sandbox Tools row there.
 
 import { normalizeSyncKey } from "../engine/index.js";
 import { LANGUAGES, LANGUAGE_NAMES, i18n, t } from "../i18n/index.js";
@@ -42,8 +43,10 @@ function adminErrorText(error) {
  *          onVersionTap: () => "none"|"prompt"|"exited",
  *          onAdminUnlock: (code: string) => Promise<{ok: boolean, error?: string}>,
  *          onLanguage?: (code: "en"|"tr") => Promise<boolean>,
- *          account?: {cloud: object|null, onGoogle: () => Promise<void>, onSignOut: () => Promise<void>}|null}} deps
- *   account: only when the cloud is configured (cloud is null while it is still loading).
+ *          account?: {cloud: object|null, onGoogle: () => Promise<void>, onSignOut: () => Promise<void>,
+ *                     admin?: {isSandboxActive: () => boolean, onOpen: () => void}|null}|null}} deps
+ *   account: only when the cloud is configured (cloud is null while it is still loading); account.admin: the
+ *   Sandbox shortcut shown while a cloud admin is signed in (the 5 taps then open the Sandbox without the code).
  * @returns {{refreshAccount: (cloud?: object|null) => void}}
  */
 export function openSettings({ drawer, theme, store, copyText, toast, log, onHowTo, onFeedback, onVersionTap,
