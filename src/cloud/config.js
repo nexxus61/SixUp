@@ -7,8 +7,8 @@
 //   2. set window.SIXUP_SUPABASE = { url, anonKey } in an inline <script> before ./src/main.js (local testing).
 // Without a valid configuration nothing is loaded and no request is ever made: the game runs on localStorage only.
 
-export const SUPABASE_URL = "";
-export const SUPABASE_ANON_KEY = "";
+export const SUPABASE_URL = "https://nfosukbprxcvcfkkbgsg.supabase.co";
+export const SUPABASE_ANON_KEY = "sb_publishable_sqmRxfBcXZMhovgBWy6TbQ_rVla5oHX";
 
 /** The OAuth provider of "Sign in with Google" (Supabase Auth → Providers → Google). */
 export const OAUTH_PROVIDER = "google";
