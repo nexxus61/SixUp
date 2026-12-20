@@ -247,6 +247,7 @@ export default Object.freeze({
   "crash.reload": "Reload App",
   "crash.copy": "Copy Error Report",
   "crash.note": "The report never includes your sync key or any puzzle answer.",
+  "crash.simulated": "Sandbox test crash (simulated)",
 
   // ---- sandbox tools
   "tools.title": "Sandbox Tools",

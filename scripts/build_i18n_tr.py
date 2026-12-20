@@ -24,17 +24,27 @@ attempts, fail-fast):
 
 Three groups of categories (CATEGORY_GROUPS):
   1. full      — countries (4), capitals, elements, historical events, inventions, landmarks (2), mountains,
-                 islands, bridges, solar system, Olympic host cities, famous people: every Turkish label is used.
+                 islands, bridges, solar system, famous people: every Turkish label is used.
   2. selective — books, paintings, films (3), TV series (2), universities, stadiums, football clubs: the
                  Turkish label is used only when it is a real local title, i.e. when it still differs from the
                  English label after ignoring case, accents, punctuation and spacing ("Fight Club" →
                  "Dövüş Kulübü" is used; "Amélie" / "Amelie" is not).
-  3. original  — bands, albums, video games, websites / apps, companies: always the original name; only an
-                 entry of data/i18n/tr_overrides.json gives one a Turkish name.
+  3. original  — bands, albums, video games, websites / apps, companies, Olympic host cities: always the original
+                 name; only an entry of data/i18n/tr_overrides.json gives one a Turkish name. (Phase 4B-4b: the
+                 Olympic cards carry the QID of the Games, whose Turkish label is "1904 Yaz Olimpiyatları" — the
+                 answer; the city names come from scoped "olympic-host-cities:Q…" overrides instead.)
 Every label is cleaned first: NFC, single spaces, a trailing disambiguation in parentheses ("(film)",
 "(dizi)", "(roman)", …) removed unless the English label has one too; in groups 1-2 a lower-case first letter
 is upper-cased the Turkish way ("hidrojen" → "Hidrojen", "ışık" → "Işık", "iPhone"-style names stay in
 group 3). A label that is empty or identical to the English one is not written.
+
+Year-spoiler filter (Phase 4B-4b): on a card of a year category (unit "year") or whose numeric answer lies in
+1000–2099, a Wikidata label is rejected — the card keeps its English name — when it holds a 4-digit year
+(1000–2099) that the English label does not, or the card's own answer (str(abs(int(value))), e.g. "1893" or the
+"499" of 499 BCE) that the English label does not ("FC Basel" → "FC Basel 1893", "Russo-Georgian War" → "2008
+Güney Osetya Savaşı"). A year the English label already shows is kept ("2001: A Space Odyssey" → "2001: Bir Uzay
+Destanı"). Rejections are listed in the report's "Rejected as spoiler" section. Overrides are explicit decisions
+and are not filtered.
 
 Last, data/i18n/tr_overrides.json ({"Q42": "Douglas Adams", "country-area:USA": "ABD", "Q2": null}; keys
 starting with "_" are comments) replaces the result of a matching item: a string sets the Turkish name, null
@@ -70,7 +80,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import enrich_fame as ef  # noqa: E402  (shared HTTP layer, QID / title helpers and the country aliases)
 
-SCRIPT_VERSION = "1.0.0"
+SCRIPT_VERSION = "1.1.0"
 GENERATOR = f"scripts/build_i18n_tr.py v{SCRIPT_VERSION}"
 FORMAT_VERSION = 1
 LANG = "tr"
@@ -96,8 +106,7 @@ CATEGORY_GROUPS = {
     "country-population": GROUP_FULL, "capitals-latitude": GROUP_FULL, "chemical-elements": GROUP_FULL,
     "historical-events": GROUP_FULL, "inventions": GROUP_FULL, "landmarks-built": GROUP_FULL,
     "landmarks-height": GROUP_FULL, "mountain-peaks": GROUP_FULL, "islands-area": GROUP_FULL,
-    "bridges-length": GROUP_FULL, "solar-system-bodies": GROUP_FULL, "olympic-host-cities": GROUP_FULL,
-    "famous-people-born": GROUP_FULL,
+    "bridges-length": GROUP_FULL, "solar-system-bodies": GROUP_FULL, "famous-people-born": GROUP_FULL,
     # 2. selective / culture
     "books-year": GROUP_SELECTIVE, "paintings-year": GROUP_SELECTIVE, "movies-box-office": GROUP_SELECTIVE,
     "movies-runtime": GROUP_SELECTIVE, "movies-year": GROUP_SELECTIVE, "tv-series-debut": GROUP_SELECTIVE,
@@ -106,11 +115,17 @@ CATEGORY_GROUPS = {
     # 3. original names kept
     "bands-formed": GROUP_ORIGINAL, "albums-year": GROUP_ORIGINAL, "video-games-year": GROUP_ORIGINAL,
     "websites-apps-launch": GROUP_ORIGINAL, "companies-founded": GROUP_ORIGINAL,
+    # the Olympic cards' QIDs are the Games ("1904 Yaz Olimpiyatları" would give the answer away): city names
+    # come only from data/i18n/tr_overrides.json ("olympic-host-cities:Q…")
+    "olympic-host-cities": GROUP_ORIGINAL,
 }
 TITLE_CATEGORIES = ef.TITLE_CATEGORIES
 QID_RE = ef.QID_RE
 ITEM_KEY_RE = re.compile(r"^([a-z0-9][a-z0-9-]*):(\S(?:.*\S)?)$")
 TRAILING_PAREN_RE = re.compile(r"\s*\(([^()]*)\)$")
+YEAR_RE = re.compile(r"(?<!\d)(1\d{3}|20\d{2})(?!\d)")   # a 4-digit year 1000–2099, not part of a longer number
+YEAR_UNITS = {"year"}
+YEAR_VALUE_RANGE = (1000, 2099)
 
 FetchError = ef.FetchError
 DataError = ef.DataError
@@ -161,6 +176,37 @@ def clean_label(raw, english: str, group: str) -> str | None:
     if group == GROUP_SELECTIVE and compare_key(label) == compare_key(english):
         return None
     return label
+
+
+def is_year_context(category: dict, item: dict) -> bool:
+    """True for a card whose answer is a year: a year category, or a numeric answer in 1000–2099."""
+    if str(category.get("unit", "")).strip().lower() in YEAR_UNITS:
+        return True
+    value = item.get("value")
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    return YEAR_VALUE_RANGE[0] <= value <= YEAR_VALUE_RANGE[1]
+
+
+def _number_in(token: str, text: str) -> bool:
+    return re.search(rf"(?<!\d){re.escape(token)}(?!\d)", text) is not None
+
+
+def spoiler_reason(label: str, english: str, value) -> str | None:
+    """Why a Turkish label gives a year card's answer away (None when it does not).
+
+    Rejected: a 4-digit year (1000–2099) that the English label does not hold, or the card's own answer
+    (str(abs(int(value)))) that the English label does not hold. Call it only in a year context.
+    """
+    english = clean_spaces(english)
+    for year in YEAR_RE.findall(label):
+        if not _number_in(year, english):
+            return f"year {year}"
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        answer = str(abs(int(value)))
+        if _number_in(answer, label) and not _number_in(answer, english):
+            return f"answer {answer}"
+    return None
 
 
 def item_title(item: dict) -> str:
@@ -309,8 +355,9 @@ def resolve_category(category: dict, raw_labels: dict[str, str | None], override
     """Per-item decisions of one category.
 
     raw_labels: {QID or title: Wikidata Turkish label or None}. Returns {"rows": [...], "used_overrides": set}
-    where each row is {"item", "qid", "english", "raw", "label", "via"} and via is "wikidata", "override",
-    "override-english", "no-label", "same", "group" or "unmatched".
+    where each row is {"item", "qid", "english", "raw", "label", "via", "spoiler"} and via is "wikidata",
+    "override", "override-english", "no-label", "same", "spoiler", "group" or "unmatched". A "spoiler" row
+    (year-spoiler filter) keeps its reason and the rejected label in `spoiler` even when an override wins.
     """
     cid = category["id"]
     group = CATEGORY_GROUPS.get(cid)
@@ -332,6 +379,12 @@ def resolve_category(category: dict, raw_labels: dict[str, str | None], override
         else:
             label = clean_label(raw, english, group)
             via = "wikidata" if label else "same"
+        spoiler = None
+        if label and is_year_context(category, item):
+            reason = spoiler_reason(label, english, item.get("value"))
+            if reason:
+                spoiler = {"label": label, "reason": reason}
+                label, via = None, "spoiler"
         hit = override_for(overrides, cid, item)
         if hit:
             key, value = hit
@@ -341,7 +394,8 @@ def resolve_category(category: dict, raw_labels: dict[str, str | None], override
             else:
                 label = value if value != clean_spaces(english) else None
                 via = "override" if label else "override-english"
-        rows.append({"item": item, "qid": qid, "english": english, "raw": raw, "label": label, "via": via})
+        rows.append({"item": item, "qid": qid, "english": english, "raw": raw, "label": label, "via": via,
+                     "spoiler": spoiler})
     return {"category": cid, "group": group, "rows": rows, "used_overrides": used}
 
 
@@ -383,6 +437,8 @@ def category_stats(result: dict) -> dict:
         "coverage": round(100.0 * translated / len(rows), 1) if rows else 0.0,
         "wikidata": vias.get("wikidata", 0), "overrides": vias.get("override", 0) + vias.get("override-english", 0),
         "no_label": vias.get("no-label", 0), "same": vias.get("same", 0), "unmatched": vias.get("unmatched", 0),
+        "spoilers": [(r["english"], r["spoiler"]["label"], r["spoiler"]["reason"], r["label"])
+                     for r in rows if r.get("spoiler")],
         "examples": [(r["english"], r["label"]) for r in rows if r["label"]][:EXAMPLES],
         "long": [(r["english"], r["label"]) for r in rows if r["label"] and len(r["label"]) >= LONG_LABEL],
     }
@@ -407,6 +463,8 @@ def render_report(results: list[dict], items: dict[str, str], *, generated_at: s
         f"({(100.0 * translated / total if total else 0):.1f} %); `tr.json` entries: **{len(items)}** "
         "(a QID shared by several categories is written once).",
         "- Every other card shows its English name (fallback in `getItemLabel()`).",
+        f"- Year-spoiler filter: **{sum(len(s['spoilers']) for s in stats)}** Wikidata labels rejected (a year or "
+        "the card's answer that the English name does not show).",
         "- Groups: **Full Turkish** — every Wikidata Turkish label; **Selective / culture** — only a real local "
         "title (not just case / accents / punctuation); **Original kept** — never, except "
         "`data/i18n/tr_overrides.json`.",
@@ -414,13 +472,23 @@ def render_report(results: list[dict], items: dict[str, str], *, generated_at: s
         "## Coverage per category",
         "",
         "| Category | Group | Cards | Turkish | Original | Coverage | Wikidata | Overrides | No tr label | "
-        "Same as English | Unmatched |",
-        "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "Same as English | Unmatched | Spoilers |",
+        "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for s in stats:
         lines.append(f"| `{s['category']}` | {GROUP_NAMES[s['group']]} | {s['items']} | {s['translated']} | "
                      f"{s['original']} | {s['coverage']:.1f} % | {s['wikidata']} | {s['overrides']} | "
-                     f"{s['no_label']} | {s['same']} | {s['unmatched']} |")
+                     f"{s['no_label']} | {s['same']} | {s['unmatched']} | {len(s['spoilers'])} |")
+    lines += ["", "## Rejected as spoiler", "",
+              "Wikidata labels of year cards that show a year or the card's answer the English name does not; "
+              "the card keeps its English name unless an override names it.", ""]
+    spoiler_rows = [(s["category"], *row) for s in stats for row in s["spoilers"]]
+    if spoiler_rows:
+        lines += ["| Category | English | Rejected Wikidata label | Reason | Shown |", "| :--- | :--- | :--- | :--- | :--- |"]
+        lines += [f"| `{c}` | {_md(en)} | {_md(rejected)} | {reason} | {_md(shown or en)} |"
+                  for c, en, rejected, reason, shown in spoiler_rows]
+    else:
+        lines.append("None.")
     lines += ["", f"## Long Turkish names ({LONG_LABEL}+ characters)", ""]
     long_rows = [(s["category"], en, tr) for s in stats for en, tr in s["long"]]
     if long_rows:

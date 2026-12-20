@@ -247,6 +247,7 @@ export default Object.freeze({
   "crash.reload": "Uygulamayı Yeniden Yükle",
   "crash.copy": "Hata Raporunu Kopyala",
   "crash.note": "Rapor asla eşitleme anahtarını ya da bir bulmacanın cevabını içermez.",
+  "crash.simulated": "Sandbox test çökmesi (simülasyon)",
 
   // ---- sandbox tools
   "tools.title": "Sandbox Araçları",

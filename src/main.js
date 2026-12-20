@@ -19,7 +19,7 @@ import { openArchive } from "./ui/archiveDrawer.js";
 import { createBoard } from "./ui/board.js";
 import { copyText } from "./ui/clipboard.js";
 import { mountCountdown } from "./ui/countdown.js";
-import { renderCrashScreen } from "./ui/crashScreen.js";
+import { createSimulatedCrash, renderCrashScreen } from "./ui/crashScreen.js";
 import { ICONS } from "./ui/dom.js";
 import { closeAllDialogs, createDrawer, wireDialog } from "./ui/drawer.js";
 import { openFeedback } from "./ui/feedback.js";
@@ -755,7 +755,7 @@ async function showSandboxTools() {
     }),
     onTestCrash: () => {
       logger.warn("sandbox-test-crash");
-      crash(new Error("Sandbox test crash (simulated)"));
+      crash(createSimulatedCrash());
     },
   });
 }
