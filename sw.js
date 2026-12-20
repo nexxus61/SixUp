@@ -27,6 +27,7 @@ const SHELL = [
   "./",
   "./index.html",
   "./privacy.html",
+  "./terms.html",
   "./manifest.webmanifest",
   "./assets/logo-badge.png",
   "./icons/favicon-32.png",

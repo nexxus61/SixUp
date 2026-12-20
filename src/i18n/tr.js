@@ -8,6 +8,7 @@
 export default Object.freeze({
   // ---- app shell (index.html, top bar, strips)
   "footer.privacy": "Gizlilik Politikası",
+  "footer.terms": "Kullanım Koşulları",
   "app.name": "SixUp",
   "app.tagline": "Günlük sıralama bulmacası",
   "app.documentTitle": "SixUp — Günlük Sıralama Bulmacası",
@@ -269,6 +270,7 @@ export default Object.freeze({
   "settings.feedback": "Geri Bildirim",
   "settings.feedbackButton": "Hata Bildir / Fikir Öner",
   "settings.privacy": "Gizlilik Politikası",
+  "settings.terms": "Kullanım Koşulları",
   "settings.version": "SixUp sürüm {version}",
   // ---- account & leaderboard (Phase 4C-1)
   "nav.leaderboard": "Liderlik Tablosu",

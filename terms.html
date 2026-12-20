@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Terms of Service — SixUp</title>
+  <meta name="description" content="The terms for playing SixUp, the free daily sorting puzzle: accounts, nicknames, fair play, leaderboards and open data.">
+  <meta name="theme-color" content="#0D1117">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://nexxus61.github.io/SixUp/terms.html">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <script>
+    // Same theme rule as index.html: the theme saved in SixUp's Settings, else the device's.
+    (function () {
+      var pref = "system";
+      try { pref = window.localStorage.getItem("sixup:v1:theme") || "system"; } catch (e) { /* storage blocked */ }
+      var dark = pref === "dark";
+      if (pref !== "dark" && pref !== "light") {
+        try { dark = window.matchMedia("(prefers-color-scheme: dark)").matches; } catch (e) { dark = false; }
+      }
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", dark ? "#0D1117" : "#F8FAFC");
+    })();
+  </script>
+  <link rel="stylesheet" href="./src/styles/tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text); font-family: var(--font);
+      font-size: 16px; line-height: 1.6;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+    .page { width: min(100%, 760px); margin: 0 auto; padding: 16px 18px 48px; }
+    .top { display: flex; align-items: center; gap: 10px; min-height: 52px; }
+    .top img { width: 32px; height: 32px; border-radius: 9px; }
+    .top__name { font-weight: 800; font-size: 17px; letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
+    .top__back {
+      margin-left: auto; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 14px; font-weight: 700; text-decoration: none;
+    }
+    .top__back:hover { background: var(--elevated); }
+    h1 { margin: 18px 0 4px; font-size: clamp(26px, 6vw, 34px); line-height: 1.2; letter-spacing: -0.02em; }
+    .meta { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .card {
+      margin: 14px 0; padding: 16px 18px; border-radius: var(--radius-card);
+      background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-card);
+    }
+    .card--summary { background: var(--accent-soft); border-color: transparent; }
+    h2 { margin: 0 0 8px; font-size: 19px; line-height: 1.3; }
+    h3 { margin: 14px 0 4px; font-size: 16px; }
+    p { margin: 8px 0; }
+    ul { margin: 8px 0; padding-left: 22px; }
+    li { margin: 5px 0; }
+    a { color: var(--accent); font-weight: 600; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    code { font-size: 0.9em; padding: 1px 5px; border-radius: 6px; background: var(--elevated); overflow-wrap: anywhere; }
+    .lang-jump { font-size: 14px; }
+    .foot { margin-top: 26px; color: var(--muted); font-size: 13px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <img src="./icons/icon-192.png" alt="" width="32" height="32">
+      <a class="top__name" href="./">SixUp</a>
+      <a class="top__back" href="./">← Back to the game</a>
+    </header>
+
+    <main>
+      <h1>Terms of Service</h1>
+      <p class="meta">Effective date: 20 December 2026 · Applies to SixUp at
+        <a href="https://nexxus61.github.io/SixUp/">https://nexxus61.github.io/SixUp/</a>
+        · <a class="lang-jump" href="#tr" hreflang="tr">Türkçe özet ↓</a></p>
+
+      <section class="card card--summary" aria-labelledby="summary">
+        <h2 id="summary">Summary</h2>
+        <ul>
+          <li>SixUp is a free daily puzzle. By playing it, you agree to these terms.</li>
+          <li>It is offered “as is”: we do our best, but we cannot promise it is always online or that your data is never lost.</li>
+          <li>Play fair: no bots, scripts, tampering or score manipulation. Every Daily run is checked on the server.</li>
+          <li>Keep your leaderboard nickname friendly; offensive or impersonating nicknames may be reset or hidden.</li>
+          <li>How we handle your data is explained in the <a href="./privacy.html">Privacy Policy</a>.</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="acceptance">
+        <h2 id="acceptance">1. Acceptance and eligibility</h2>
+        <p>By opening or playing SixUp, you agree to these Terms of Service and to the <a href="./privacy.html">Privacy Policy</a>. If you do not agree, please do not use SixUp.</p>
+        <p>SixUp is a general-audience game and is not intended for children under 13. If you are under the age required to agree to these terms where you live, use SixUp only with the permission of a parent or guardian.</p>
+      </section>
+
+      <section class="card" aria-labelledby="service">
+        <h2 id="service">2. The service</h2>
+        <p>SixUp is a free daily trivia and ranking web game developed by an independent developer and hosted on GitHub Pages. It is provided <strong>“as is” and “as available”</strong>, without warranties of any kind.</p>
+        <ul>
+          <li>There is <strong>no guarantee of uptime</strong>: the game, the online leaderboard or sign-in may be unavailable, interrupted or discontinued at any time.</li>
+          <li>There is <strong>no guarantee of data persistence</strong>: game history saved in your browser can be lost if site data is cleared, and cloud scores may be reset, for example after a rules change or a technical problem.</li>
+          <li>Trivia items are checked carefully but may contain mistakes. You can report one with <em>Settings → Report a Bug / Suggest an Idea</em>.</li>
+        </ul>
+        <p>To the extent permitted by law, the developer is not liable for any loss or damage arising from the use of, or the inability to use, SixUp. Nothing in these terms limits rights you have under the consumer laws of your country that cannot be waived.</p>
+      </section>
+
+      <section class="card" aria-labelledby="accounts">
+        <h2 id="accounts">3. Accounts and nicknames</h2>
+        <ul>
+          <li><strong>Guest sessions:</strong> when the online leaderboard is available, SixUp signs you in as an anonymous guest on that device. No personal details are needed.</li>
+          <li><strong>Google Sign-In (optional):</strong> you may link your scores to your Google account to keep them across devices.</li>
+          <li><strong>Your responsibility:</strong> you are responsible for the activity on your account and on devices you are signed in on. Sign out on shared devices.</li>
+          <li><strong>Nicknames:</strong> leaderboard nicknames are public. Nicknames that are offensive, abusive, hateful, sexually explicit, or that impersonate another person, brand or the developer may be <strong>reset or hidden</strong> without notice.</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="fairplay">
+        <h2 id="fairplay">4. Fair play and leaderboards</h2>
+        <p>Leaderboards are only fun when everyone plays the same puzzle by the same rules. You agree <strong>not</strong> to:</p>
+        <ul>
+          <li>use bots, automated scripts or any tool that plays, solves or submits puzzles for you;</li>
+          <li>tamper with the game, its code, its stored data or its network requests;</li>
+          <li>manipulate scores in any way, for example by submitting forged results or playing on several accounts to rank more than once;</li>
+          <li>attack, overload or try to get around the security of the service or its providers.</li>
+        </ul>
+        <p>Every Daily run is <strong>validated server-side</strong>, and impossible results are rejected. Runs or accounts that break these fair-play rules may be <strong>removed from the Daily, Weekly and Monthly leaderboards</strong>, and the accounts suspended, without notice.</p>
+      </section>
+
+      <section class="card" aria-labelledby="ip">
+        <h2 id="ip">5. Intellectual property and open data</h2>
+        <p>SixUp's code, design, logo, name and branding belong to the developer. You may play and share your results (for example the spoiler-free share text and share card), but you may not copy or republish the game or its branding as your own.</p>
+        <p>The factual trivia items rely on public open knowledge sources such as <strong>Wikidata</strong> and <strong>Wikipedia</strong>. Facts themselves belong to no one; Wikidata data is available under
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>, and each card links to its Wikidata source.</p>
+      </section>
+
+      <section class="card" aria-labelledby="changes">
+        <h2 id="changes">6. Changes</h2>
+        <p>SixUp is still evolving. Game rules, scoring, levels, features and these terms may be updated over time. When these terms change, the new version is published on this page with a new effective date; continuing to play means you accept it.</p>
+      </section>
+
+      <section class="card" aria-labelledby="contact">
+        <h2 id="contact">7. Contact</h2>
+        <p>For questions about these terms, fair-play reports or any other issue, contact
+          <a href="mailto:sametkadioglu1504@gmail.com">sametkadioglu1504@gmail.com</a>.</p>
+      </section>
+
+      <section class="card" id="tr" lang="tr" aria-labelledby="tr-title">
+        <h2 id="tr-title">Türkçe özet</h2>
+        <ul>
+          <li>SixUp'ı oynayarak bu koşulları ve <a href="./privacy.html">Gizlilik Politikası</a>'nı kabul etmiş olursunuz. SixUp 13 yaşından küçük çocuklara yönelik değildir.</li>
+          <li>SixUp ücretsiz bir günlük bilgi ve sıralama oyunudur; <strong>“olduğu gibi”</strong> sunulur. Kesintisiz çalışacağı veya verilerin hiç kaybolmayacağı garanti edilmez.</li>
+          <li>Misafir oturumu veya isteğe bağlı Google ile giriş kullanabilirsiniz; hesabınızdaki etkinlikten siz sorumlusunuz. Saldırgan, hakaret içeren veya başkasını taklit eden takma adlar sıfırlanabilir ya da gizlenebilir.</li>
+          <li><strong>Adil oyun:</strong> bot, otomatik betik, oyuna müdahale veya skor manipülasyonu yasaktır. Her günlük oyun sunucuda doğrulanır; kuralları çiğneyen oyunlar veya hesaplar Günlük / Haftalık / Aylık liderlik tablolarından haber verilmeden kaldırılabilir.</li>
+          <li>SixUp'ın kodu, tasarımı ve markası geliştiriciye aittir; kart bilgileri Wikidata ve Wikipedia gibi açık bilgi kaynaklarına dayanır.</li>
+          <li>Oyun kuralları, puanlama, özellikler ve bu koşullar zamanla güncellenebilir. Sorularınız için:
+            <a href="mailto:sametkadioglu1504@gmail.com">sametkadioglu1504@gmail.com</a>.</li>
+        </ul>
+        <p class="meta">Bağlayıcı metin yukarıdaki İngilizce metindir.</p>
+      </section>
+    </main>
+
+    <p class="foot"><a href="./">SixUp</a> · <a href="./privacy.html">Privacy Policy</a> · <a href="mailto:sametkadioglu1504@gmail.com">sametkadioglu1504@gmail.com</a></p>
+  </div>
+</body>
+</html>
