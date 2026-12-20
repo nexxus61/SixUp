@@ -4,7 +4,8 @@ Status: **locked v2 specification** (Phase 4B-5). This document is the single re
 (`src/engine/`), the UI and a future server (Phase 4C). Earlier phases are folded in: Phase 1 rules, the
 difficulty levels and multiplier (4B-3, scale 4B-3c, accuracy brake and 18 cards 4B-3e, targets 4B-3f), the
 popularity pipeline (4B-3b/d/f) and the Turkish language (4B-4). Phase 4B-5 added the shields per level, the
-tactical tools, scoring v2 and this full text. Change it only by an explicit decision.
+tactical tools, scoring v2 and this full text; Phase 4B-5b reversed the tool tax (Easy −10 %, Medium −7 %,
+Hard −4 % per tool, §4, §6–§8). Change it only by an explicit decision.
 
 Terms: *card* = one item of a category; *slot* = one of the 6 positions (slot 1 at the top); *solution* = the
 6 cards sorted in the day's direction; *hand* = one game of one level; *level* (mode) = Easy, Medium or Hard.
@@ -107,12 +108,12 @@ the level's shields); `secondShieldRuleApplied = shieldsBroken >= 2`.
 
 | Level | Value tool | `w` | `σ = w/√12` | Compare | Tax per tool (`TOOL_TAX_PCT`) |
 |---|---|---|---|---|---|
-| Easy | exact value | 0 | 0 | ✓ | −3 % |
-| Medium | approximate value | 0.10 | 0.029 | ✓ | −8 % |
-| Hard | shifted range | 0.25 | 0.072 | ✓ | −12 % |
+| Easy | exact value | 0 | 0 | ✓ | −10 % |
+| Medium | approximate value | 0.10 | 0.029 | ✓ | −7 % |
+| Hard | shifted range | 0.25 | 0.072 | ✓ | −4 % |
 
 (`σ = w/√12` is the spread of the true percentile inside a window of width `w`: the information order is exact
-> approximate > range, while the tax rises with the level's multiplier.)
+> approximate > range, and since 4B-5b the tax follows it — the strongest hint pays the most, §7.)
 
 **Rules of use.**
 - Each hand has **1 value tool + 1 compare** (a level's other value tools are refused). A used tool is disabled.
@@ -122,7 +123,7 @@ the level's shields); `secondShieldRuleApplied = shieldsBroken >= 2`.
 - Results come from the engine (`src/engine/tools.js`), are the same for every player of the day, and are never
   stored as trusted data: a save keeps `{ type, targets, usedAtSec }` and the result is recomputed on load.
 
-### 4.1 Compare (Easy −3 %, Medium −8 %, Hard −12 %)
+### 4.1 Compare (Easy −10 %, Medium −7 %, Hard −4 %)
 Shows which of the two cards comes first in the day's direction (`▲` on the card that comes first, `▼` on the
 other, and a toast "First: A · then: B"). Equal values show `=`, **without a refund**: the lock engine accepts only
 one order of two equal cards (ties sorted by id), so the "both orders right" condition of a refund is never met.
@@ -213,14 +214,14 @@ Four steps, all in **integer percent** (no floating-point multiplier ever reache
    `shownPct = floor((effPct · (100 − C) + 50) / 100)`.
 4. `final = floor((base · shownPct + 50) / 100)`.
 
-Only **one multiplier** is shown, `shownPct / 100` (no intermediate product): `×1.15 (incl. −3% tool)` /
-`×1.15 (araç −%3 dahil)`. It may be below ×1.00 (×0.97 / ×0.94 on an Easy ×1.00 day).
+Only **one multiplier** is shown, `shownPct / 100` (no intermediate product): `×1.07 (incl. −10% tool)` /
+`×1.07 (araç −%10 dahil)`. It may be below ×1.00 (×0.90 / ×0.80 on an Easy ×1.00 day).
 
 | Level | no tool | 1 tool | 2 tools |
 |---|---|---|---|
-| Easy | ×1.00–1.40 | ×0.97–1.36 | ×0.94–1.32 |
-| Medium | ×1.00–1.95 | ×0.92–1.79 | ×0.84–1.64 |
-| Hard | ×1.00–2.50 | ×0.88–2.20 | ×0.76–1.90 |
+| Easy | ×1.00–1.40 | ×0.90–1.26 | ×0.80–1.12 |
+| Medium | ×1.00–1.95 | ×0.93–1.81 | ×0.86–1.68 |
+| Hard | ×1.00–2.50 | ×0.96–2.40 | ×0.92–2.30 |
 
 Reference implementation (`src/engine/scoring.js`, `computeBaseScoreV2` / `applyScoringV2`, followed exactly):
 
@@ -264,16 +265,24 @@ same `effPct = 100` as an Easy / Medium partial; a Hard partial keeps its bonus 
   `dFinal/dBase = M + base · (M − 1) / 600` final points (the accuracy brake's slope): Easy **2.07**, Medium
   **3.53**, Hard **5.00**. A tax on `base` would be amplified up to 5× on Hard and cost a different share on each
   level; a tax on the multiplier costs the same share of the final score everywhere.
+- **Why the strongest hint pays the most (4B-5b decision).** The tax follows the information a tool gives, not
+  the level's multiplier: Easy's exact value removes a card's whole uncertainty (`σ = 0`) and costs **−10 %**,
+  Medium's approximate value (`σ = 0.029`) **−7 %**, Hard's shifted range (`σ = 0.072`) only **−4 %**. Hard keeps its
+  appeal: a player who reaches for help there still keeps most of the ×1.70–2.50 bonus (×0.92–2.30 with both tools),
+  while Easy, the learning level, is not won by revealing values. The 4B-5 rates (3 / 8 / 12 %) rose with the
+  multiplier and made Hard's help the dearest in points. The exact rates are a product decision: they will be
+  monitored with **Phase 4C telemetry** (§11) and change only by a new decision.
 - **Break-even tax `C*`** (Poisson error model: the tax at which one tool's expected gain equals its cost):
 
   | Level | `C*` average player | `C*` expert | Tax for 1 / 2 tools |
   |---|---|---|---|
-  | Easy | 4.2 % | 2.0 % | 3 % / 6 % |
-  | Medium | 14.8 % | 6.7 % | 8 % / 16 % |
-  | Hard | 21.4 % | 13.9 % | 12 % / 24 % |
+  | Easy | 4.2 % | 2.0 % | 10 % / 20 % |
+  | Medium | 14.8 % | 6.7 % | 7 % / 14 % |
+  | Hard | 21.4 % | 13.9 % | 4 % / 8 % |
 
-  One tool pays on average for an average player at every level (tax < `C*`); for an expert it is about even on
-  Hard and a small loss on Easy and Medium, and a second tool (6 / 16 / 24 %) sits at or above the average `C*`.
+  On Easy a tool costs more than it gains for every player (10 % > `C*`); on Medium one tool pays for an average
+  player and is about even for an expert (7 % vs 6.7 %), and two (14 %) sit just under the average `C*`; on Hard
+  one or two tools (4 / 8 %) pay for every player (below the expert's 13.9 %).
 - **Difficulty calibration is preserved.** The `E → M` ranges, the stars and the 18-card draw are unchanged (§9);
   v2 only changes how a hand's result turns into a score.
 
@@ -281,15 +290,18 @@ same `effPct = 100` as an Easy / Medium partial; a Hard partial keeps its bonus 
 
 | # | Level, `M` | Hand | Tools | `base` | `effPct` | `C` | `shownPct` | `finalScore` |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Easy ×1.20 | won, `b = 0`, `t = 25` | 1 / 0 | 976 | 119 | 3 / 0 | 115 / 119 | **1122** / 1161 |
-| 2 | Medium ×1.80 | won, `b = 2`, `k = 1`, `t = 40` | 1 / 0 | 743 | 100 (2nd shield) | 8 / 0 | 92 / 100 | **684** / 743 |
-| 3 | Hard ×2.30 | won, `b = 1`, `k = 3`, `t = 18` | 2 / 1 / 0 | 863 | 200 | 24 / 12 / 0 | 152 / 176 / 200 | **1312** / 1519 / 1726 |
-| 4 | Hard ×2.30 | partial (2nd error), `s = 3`, `p = 10`, `ℓ = 2`, `t = 60` | 1 / 0 | 492 | 120 | 12 / 0 | 106 / 120 | **522** / 590 |
-| 5 | Easy ×1.00 | won, `b = 0`, `base = 1000` | 2 | 1000 | 100 | 6 | 94 | **940** |
+| 1 | Easy ×1.20 | won, `b = 0`, `t = 25` | 1 / 0 | 976 | 119 | 10 / 0 | 107 / 119 | **1044** / 1161 |
+| 2 | Medium ×1.80 | won, `b = 2`, `k = 1`, `t = 40` | 1 / 0 | 743 | 100 (2nd shield) | 7 / 0 | 93 / 100 | **691** / 743 |
+| 3 | Hard ×2.30 | won, `b = 1`, `k = 3`, `t = 18` | 2 / 1 / 0 | 863 | 200 | 8 / 4 / 0 | 184 / 192 / 200 | **1588** / 1657 / 1726 |
+| 4 | Hard ×2.30 | partial (2nd error), `s = 3`, `p = 10`, `ℓ = 2`, `t = 60` | 1 / 0 | 492 | 120 | 4 / 0 | 115 / 120 | **566** / 590 |
+| 5 | Easy ×1.00 | won, `b = 0`, `base = 1000` | 2 | 1000 | 100 | 20 | 80 | **800** |
 | 6 | Medium ×1.95 | partial (3rd error), `s = 4`, `p = 14`, `ℓ = 4`, `t = 10` | 0 | 688 | 100 (2nd shield) | 0 | 100 | **688** |
 
 Example 6 closes the old loophole: under the 4B-3e brake the same board scored `688 × 1.46 = 1004`, more than a
 `b = 2` win could; in v2 it is capped at 688.
+
+*4B-5b:* the same hands under the 4B-5 rates (3 / 8 / 12 %) scored 1122, 684, 1312 / 1519, 522 and 940; Example 6
+uses no tool and is unchanged.
 
 ## 9. Difficulty model and calibration (unchanged)
 
@@ -426,13 +438,14 @@ Difficulty Levels & Score Multiplier (Phase 4B-3, scale 4B-3c, accuracy brake 4B
 
 **UI (EN + TR).**
 - Briefing: the three level boxes side by side; under the selected one a one-line strip — `2 shields · exact
-  value −3% · compare −3%` / `2 shields · approx value −8% · compare −8%` / `1 shield · range −12% · compare −12%`
-  (`2 kalkan · tam değer −%3 · kıyaslama −%3`, `2 kalkan · yaklaşık değer −%8 · kıyaslama −%8`,
-  `1 kalkan · aralık −%12 · kıyaslama −%12`), no overflow at 320 px.
+  value −10% · compare −10%` / `2 shields · approx value −7% · compare −7%` / `1 shield · range −4% · compare −4%`
+  (`2 kalkan · tam değer −%10 · kıyaslama −%10`, `2 kalkan · yaklaşık değer −%7 · kıyaslama −%7`,
+  `1 kalkan · aralık −%4 · kıyaslama −%4`), no overflow at 320 px. Every tax shown (strip, tool bar, result line) is
+  read from `TOOL_TAX_PCT`; the How to Play text quotes the same rates (checked by a test).
 - Board: shield icons in the HUD; the hint badge on a bounced card; a two-button tool bar under the board with the
   tax above each name; picking a target shows what to tap and a **Cancel** button (one tap; tapping the tool again
   also cancels); result chips stay on the cards (`= 1963`, `~1990`, `1950–1975`, `⇅ ▲` / `⇅ ▼`).
-- Result: one score line `Base 863 → ×1.76 (incl. −12% tool) = 1519`, the shield result (`🛡️ Perfect Shield`,
+- Result: one score line `Base 863 → ×1.92 (incl. −4% tool) = 1657`, the shield result (`🛡️ Perfect Shield`,
   `💥 1/2 shields`, `💥 Out of shields`) and, when `secondShieldRuleApplied`, the note
   `2nd shield saved the run; multiplier bonus disabled.` / `2. kalkan eli kurtardı, çarpan bonusu uygulanmadı.`
 - Share text and the 1080×1350 card: the v2 shield result, plus **🔍** when at least one tool was used (no effect on
@@ -451,7 +464,8 @@ Difficulty Levels & Score Multiplier (Phase 4B-3, scale 4B-3c, accuracy brake 4B
 | `PARTIAL_WEIGHTS` | 140 / 2 / 15 / 40 |
 | `BONUS_THRESHOLD` | 400 |
 | `SECOND_SHIELD_EFF` | 1.00 (`effPct = 100`) |
-| `TOOL_TAX_PCT` | `{ easy: 3, medium: 8, hard: 12 }` |
+| `TOOL_TAX_PCT` | `{ easy: 10, medium: 7, hard: 4 }` (4B-5b) |
+| `LEGACY_TOOL_TAX_PCT` | `{ easy: 3, medium: 8, hard: 12 }` (the 4B-5 rates, read from older v2 saves only) |
 | `REVEAL_W` | `{ exact: 0, approx: 0.10, range: 0.25 }` |
 | `APPROX_MIN_STEP_FACTOR` | 2 |
 | `RANGE_MIN_DISTINCT` | 3 |
@@ -474,7 +488,9 @@ A stored final score is never trusted: stats recompute it from the stored fields
 
 **Backward compatibility.** Saves without `scoringVersion` are v1 (one Warning Shield, then neutral locks; System 2 +
 `2·P`) with their 4B-3e brake; games from before 4B-3e keep the brake-free rule; a v1 game in progress resumes as
-v1. New hands are v2.
+v1. New hands are v2. *4B-5b:* a v2 save with a `toolTaxPct` of the 4B-5 rates (Easy 3 / 6, Medium 8 / 16, Hard
+12 / 24) keeps its tool count and is rescored at the current `TOOL_TAX_PCT` (`taxedToolsFromPct`), as the game replay
+already does; within 2 tools the two sets never give the same `toolTaxPct`. `SCORING_VERSION` stays 2.
 
 **Offline telemetry (no network until Phase 4C).**
 - `shadowScoreV1` = the same hand under the **v1 rules**, with `mV1` and **no tax**: `errors = 0` → v1 perfect
@@ -490,15 +506,17 @@ v1. New hands are v2.
   bootstrap 95 % CI excludes 0 and `|ΔM| ≥ 0.02`; rounded to 0.01; a fixed offset `[1.30 + ΔM, 1.95 + ΔM]`, at most
   −0.10 in total; the 365-day `Easy < Medium` test must still pass. Model expectation: `ΔM ≈ −0.06`. The `b = 2` rate
   is a monitoring indicator only.
-- **Tax calibration** per player from `C*` (§7): the net effect of a tool on the expected final score should sit in a
-  −5 % … 0 % band; outside it a level's tax moves by ±1 point (a new decision and scoring version).
+- **Tax monitoring** (Phase 4C telemetry) per level and player from `C*` (§7): the tool use rate and the net effect
+  of a tool on the expected final score. The 4B-5b rates deliberately sit apart (Easy a net cost, Hard a net gain)
+  instead of the old −5 % … 0 % band; any change of a rate is a new explicit decision (older saves are rescored as
+  above).
 
 ## 12. Test invariants and known limitations
 
 **Invariants** (`tests-js/phase-4b5.test.mjs`, `tests-js/phase-4b5-ui.test.mjs`, `tests/test_tool_rounding_parity.py`):
 - Bands `partial ≤ 688 < 700 ≤ b2 ≤ 789 < 790 ≤ b1 ≤ 879 < 880 ≤ perfect ≤ 1000` over a grid of `t`, `k`, `s`, `p`, `ℓ`.
 - Easy / Medium partial at the 3rd error: `eff = 1.00` (Example 6: 688, never above 789); a Hard partial with
-  `base > 400` keeps its bonus (Example 4: 522 / 590).
+  `base > 400` keeps its bonus (Example 4: 566 / 590).
 - `shieldsBroken ≤ SHIELDS_MAX[mode]`; `C ≤ 2 · TOOL_TAX_PCT[mode]` (an error otherwise).
 - `finalScore === Math.floor((base · shownPct + 50) / 100)` exactly; the 6 examples of §8.
 - `shadowScoreV1` for perfect, 1 error, `b = 2` win and 3rd-error partial (with `snapshotAtError2`); v1 and pre-4B-3e

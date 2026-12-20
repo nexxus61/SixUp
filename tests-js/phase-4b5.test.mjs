@@ -15,7 +15,7 @@ import {
   calculateScore, computeFinalScore, computeFinalScoreV2, computeShadowScoreV1, DIFFICULTY_LEVELS, halfUp, LEGACY_SCORING_VERSION,
   MAX_PARTIAL_BASE, MAX_TAXED_TOOLS, multiplierRange, PARTIAL_WEIGHTS, percentileRanks, PERFECT_BASE, PERFECT_SPEED,
   recomputeRecordScore, SCORING_VERSION, SECOND_SHIELD_EFF, SECOND_SHIELD_EFF_PCT, secondShieldRuleApplies,
-  SHIELD_DIRECTIONAL, shieldsBrokenFor, SHIELDS_MAX, speedFactor, TOOL_TAX_PCT, VALUE_TOOL, W_F, W_K,
+  SHIELD_DIRECTIONAL, shieldsBrokenFor, SHIELDS_MAX, speedFactor, taxedToolsFromPct, TOOL_TAX_PCT, LEGACY_TOOL_TAX_PCT, VALUE_TOOL, W_F, W_K,
 } from "../src/engine/index.js";
 import {
   addSteps, approxDisplay, approximateValue, buildCategoryStats, ceilToStep, checkToolUse, compareCards, decimalsOf,
@@ -29,7 +29,7 @@ import { createDayPuzzles } from "../src/data/loader.js";
 import {
   boardSnapshot, createGameState, getPublicView, lockSlot, multiplierPct, swapSlots, useGameTool,
 } from "../src/engine/index.js";
-import { createLocalStore, createMemoryStorage, KEYS } from "../src/storage/localStore.js";
+import { cleanHistoryEntry, createLocalStore, createMemoryStorage, KEYS } from "../src/storage/localStore.js";
 import { recordFinal } from "../src/ui/stats.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -65,17 +65,17 @@ function* partialHands(errors) {
 /** The 6 end-to-end examples of docs/game-rules.md (v2). */
 const EXAMPLES = [
   { name: "1 — Easy ×1.20, perfect in 25 s, 1 tool", mode: "easy", mPct: 120,
-    hand: { won: true, errors: 0, t: 25 }, base: 976, finals: { 1: 1122, 0: 1161 }, shownPct: { 1: 115, 0: 119 } },
+    hand: { won: true, errors: 0, t: 25 }, base: 976, finals: { 1: 1044, 0: 1161 }, shownPct: { 1: 107, 0: 119 } },
   { name: "2 — Medium ×1.80, 2 errors won (second-shield rule), 1 tool", mode: "medium", mPct: 180,
-    hand: { won: true, errors: 2, k: 1, t: 40 }, base: 743, finals: { 1: 684, 0: 743 }, shownPct: { 1: 92, 0: 100 } },
+    hand: { won: true, errors: 2, k: 1, t: 40 }, base: 743, finals: { 1: 691, 0: 743 }, shownPct: { 1: 93, 0: 100 } },
   { name: "3 — Hard ×2.30, 1 error won, 2 tools", mode: "hard", mPct: 230,
-    hand: { won: true, errors: 1, k: 3, t: 18 }, base: 863, finals: { 2: 1312, 1: 1519, 0: 1726 },
-    shownPct: { 2: 152, 1: 176, 0: 200 } },
+    hand: { won: true, errors: 1, k: 3, t: 18 }, base: 863, finals: { 2: 1588, 1: 1657, 0: 1726 },
+    shownPct: { 2: 184, 1: 192, 0: 200 } },
   { name: "4 — Hard ×2.30, partial at the 2nd error keeps the bonus, 1 tool", mode: "hard", mPct: 230,
-    hand: { won: false, errors: 2, s: 3, p: 10, l: 2, t: 60 }, base: 492, finals: { 1: 522, 0: 590 },
-    shownPct: { 1: 106, 0: 120 } },
-  { name: "5 — Easy ×1.00, perfect, 2 tools (×0.94)", mode: "easy", mPct: 100,
-    hand: { won: true, errors: 0, t: 8 }, base: 1000, finals: { 2: 940 }, shownPct: { 2: 94 } },
+    hand: { won: false, errors: 2, s: 3, p: 10, l: 2, t: 60 }, base: 492, finals: { 1: 566, 0: 590 },
+    shownPct: { 1: 115, 0: 120 } },
+  { name: "5 — Easy ×1.00, perfect, 2 tools (×0.80)", mode: "easy", mPct: 100,
+    hand: { won: true, errors: 0, t: 8 }, base: 1000, finals: { 2: 800 }, shownPct: { 2: 80 } },
   { name: "6 — Medium ×1.95, partial at the 3rd error (eff 1.00)", mode: "medium", mPct: 195,
     hand: { won: false, errors: 3, s: 4, p: 14, l: 4, t: 10 }, base: 688, finals: { 0: 688 }, shownPct: { 0: 100 } },
 ];
@@ -91,7 +91,8 @@ test("4B-5 constants: one source for the v2 rules", () => {
   assert.equal(BONUS_THRESHOLD, 400);
   assert.equal(SECOND_SHIELD_EFF, 1);
   assert.equal(SECOND_SHIELD_EFF_PCT, 100);
-  assert.deepEqual({ ...TOOL_TAX_PCT }, { easy: 3, medium: 8, hard: 12 });
+  assert.deepEqual({ ...TOOL_TAX_PCT }, { easy: 10, medium: 7, hard: 4 });
+  assert.deepEqual({ ...LEGACY_TOOL_TAX_PCT }, { easy: 3, medium: 8, hard: 12 });
   assert.deepEqual({ ...VALUE_TOOL }, { easy: "exact", medium: "approx", hard: "range" });
   assert.equal(MAX_TAXED_TOOLS, 2);
   assert.equal(MAX_PARTIAL_BASE, 140 * 4 + 2 * 14 + 15 * 4 + 40);
@@ -140,7 +141,7 @@ test("4B-5 bands never overlap: partial ≤ 688 < 700 ≤ b2 ≤ 789 < 790 ≤ b
   assert.throws(() => computeBaseScoreV2({ won: true, errors: 0, t: -1 }), RangeError);
 });
 
-test("4B-5 the 6 end-to-end examples (1122, 684, 1312, 522, 940, 688) reproduce exactly", () => {
+test("4B-5 the 6 end-to-end examples (1044, 691, 1588, 566, 800, 688) reproduce exactly", () => {
   for (const ex of EXAMPLES) {
     for (const [tools, final] of Object.entries(ex.finals)) {
       const r = computeFinalScoreV2({ ...ex.hand, taxedTools: Number(tools) }, ex.mode, ex.mPct);
@@ -150,9 +151,14 @@ test("4B-5 the 6 end-to-end examples (1122, 684, 1312, 522, 940, 688) reproduce 
       assert.equal(r.final, Math.floor((r.base * r.shownPct + 50) / 100));
     }
   }
-  // Example 1 shows "×1.15 (incl. −3% tool)"; example 2 is the second-shield rule
+  // Example 1 shows "×1.07 (incl. −10% tool)"; example 2 is the second-shield rule
   const ex1 = computeFinalScoreV2({ won: true, errors: 0, t: 25, taxedTools: 1 }, "easy", 120);
-  assert.deepEqual([ex1.effPct, ex1.toolTaxPct, ex1.shownPct, ex1.effShown], [119, 3, 115, 1.15]);
+  assert.deepEqual([ex1.effPct, ex1.toolTaxPct, ex1.shownPct, ex1.effShown], [119, 10, 107, 1.07]);
+  // Example 3 with 2 tools: C = 8, ×1.84; Example 5: C = 20, ×0.80
+  const ex3 = computeFinalScoreV2({ ...EXAMPLES[2].hand, taxedTools: 2 }, "hard", 230);
+  assert.deepEqual([ex3.effPct, ex3.toolTaxPct, ex3.shownPct, ex3.final], [200, 8, 184, 1588]);
+  const ex5 = computeFinalScoreV2({ ...EXAMPLES[4].hand, taxedTools: 2 }, "easy", 100);
+  assert.deepEqual([ex5.effPct, ex5.toolTaxPct, ex5.shownPct, ex5.final], [100, 20, 80, 800]);
   const ex2 = computeFinalScoreV2({ ...EXAMPLES[1].hand, taxedTools: 1 }, "medium", 180);
   assert.equal(ex2.secondShieldRuleApplied, true);
   assert.equal(ex2.effPct, 100);
@@ -196,7 +202,7 @@ test("4B-5 Hard: the 2nd error ends the hand and a base above 400 keeps the mult
   }
   const ex4 = EXAMPLES[3];
   assert.equal(computeFinalScoreV2(ex4.hand, "hard", 230).final, 590);
-  assert.equal(computeFinalScoreV2({ ...ex4.hand, taxedTools: 1 }, "hard", 230).final, 522);
+  assert.equal(computeFinalScoreV2({ ...ex4.hand, taxedTools: 1 }, "hard", 230).final, 566);
   // a Hard partial hand ends at error 2, an Easy / Medium one at error 3
   assert.throws(() => computeFinalScoreV2({ won: false, errors: 3, s: 1, p: 5, l: 1, t: 30 }, "hard", 200), RangeError);
   assert.throws(() => computeFinalScoreV2({ won: false, errors: 2, s: 1, p: 5, l: 1, t: 30 }, "easy", 120), RangeError);
@@ -242,11 +248,11 @@ test("4B-5 finalScore === floor((base · shownPct + 50) / 100) on every base, mu
   assert.ok(checked > 300_000);
 });
 
-test("4B-5 shown multiplier ranges per level and tool count (×0.94 … ×2.50)", () => {
+test("4B-5 shown multiplier ranges per level and tool count (×0.80 … ×2.50)", () => {
   const expected = {
-    easy: [[100, 140], [97, 136], [94, 132]],
-    medium: [[100, 195], [92, 179], [84, 164]],
-    hard: [[100, 250], [88, 220], [76, 190]],
+    easy: [[100, 140], [90, 126], [80, 112]],
+    medium: [[100, 195], [93, 181], [86, 168]],
+    hard: [[100, 250], [96, 240], [92, 230]],
   };
   for (const mode of MODES) {
     for (let tools = 0; tools <= 2; tools += 1) {
@@ -341,15 +347,37 @@ test("4B-5 old saves keep their rules: no scoringVersion → v1 brake, no thresh
   assert.equal(recomputeRecordScore({ difficulty: null, baseScore: 512 }).finalScore, 512);
   // v2 save: base, errors and the stored tool tax
   const v2 = recomputeRecordScore({ scoringVersion: 2, difficulty: "hard", baseScore: 863, maxMultiplier: 2.3,
-                                    errors: 1, toolTaxPct: 24 });
-  assert.deepEqual(v2, { scoringVersion: 2, finalScore: 1312, effectiveMultiplier: 1.52 });
+                                    errors: 1, toolTaxPct: 8 });
+  assert.deepEqual(v2, { scoringVersion: 2, finalScore: 1588, effectiveMultiplier: 1.84, toolTaxPct: 8 });
   const v2b = recomputeRecordScore({ scoringVersion: 2, difficulty: "medium", baseScore: 743, maxMultiplier: 1.65,
-                                     errors: 2, toolTaxPct: 8 });
-  assert.equal(v2b.finalScore, 684);
+                                     errors: 2, toolTaxPct: 7 });
+  assert.equal(v2b.finalScore, 691);
+  // a 4B-5 save (3 / 8 / 12 per tool) keeps its tool count and is rescored at the current tax
+  const legacy = recomputeRecordScore({ scoringVersion: 2, difficulty: "hard", baseScore: 863, maxMultiplier: 2.3,
+                                        errors: 1, toolTaxPct: 24 });
+  assert.deepEqual(legacy, v2);
+  assert.equal(recomputeRecordScore({ scoringVersion: 2, difficulty: "medium", baseScore: 743, maxMultiplier: 1.65,
+                                      errors: 2, toolTaxPct: 8 }).toolTaxPct, 7);
+  assert.equal(recomputeRecordScore({ scoringVersion: 2, difficulty: "easy", baseScore: 976, maxMultiplier: 1.2,
+                                      errors: 0, toolTaxPct: 3 }).finalScore, 1044);
   assert.throws(() => recomputeRecordScore({ scoringVersion: 2, difficulty: "hard", baseScore: 863, maxMultiplier: 2.3,
-                                             errors: 1, toolTaxPct: 36 }), /Invalid tool tax/);
+                                             errors: 1, toolTaxPct: 16 }), /Invalid tool tax/);
   assert.throws(() => recomputeRecordScore({ scoringVersion: 2, difficulty: "hard", baseScore: 863, maxMultiplier: 2.3,
                                              errors: 1, toolTaxPct: 5 }), RangeError);
+  assert.throws(() => recomputeRecordScore({ scoringVersion: 2, difficulty: "medium", baseScore: 743, maxMultiplier: 1.65,
+                                             errors: 2, toolTaxPct: 24 }), RangeError, "3 legacy tools are refused");
+  // the current and the 4B-5 per-tool rates share only 0, so a stored C always names one tool count
+  for (const mode of MODES) {
+    for (let n = 0; n <= MAX_TAXED_TOOLS; n += 1) {
+      assert.equal(taxedToolsFromPct(n * TOOL_TAX_PCT[mode], mode), n);
+      assert.equal(taxedToolsFromPct(n * LEGACY_TOOL_TAX_PCT[mode], mode), n);
+      for (let m = 1; m <= MAX_TAXED_TOOLS; m += 1) {
+        if (n > 0) assert.notEqual(n * TOOL_TAX_PCT[mode], m * LEGACY_TOOL_TAX_PCT[mode], `${mode} ${n} vs ${m}`);
+      }
+    }
+    assert.throws(() => taxedToolsFromPct(1, mode), RangeError);
+    assert.throws(() => taxedToolsFromPct(-TOOL_TAX_PCT[mode], mode), RangeError);
+  }
   assert.throws(() => recomputeRecordScore({ scoringVersion: 2, difficulty: "easy", baseScore: 863, maxMultiplier: 2.3,
                                              errors: 1, toolTaxPct: 0 }), RangeError);
 });
@@ -383,9 +411,9 @@ test("4B-5 tool constants and level tool sets", () => {
   assert.deepEqual([APPROX_MIN_STEP_FACTOR, RANGE_MIN_DISTINCT, RANGE_MAX_WIDTH_FACTOR, RANGE_MAX_ATTEMPTS], [2, 3, 1.5, 20]);
   assert.equal(RANGE_U_SHIFT, 0.61803398875);
   assert.deepEqual([...TOOL_TYPES], ["exact", "approx", "range", "compare"]);
-  assert.deepEqual({ ...toolSet("easy") }, { value: "exact", compare: "compare", taxPct: 3, maxTaxed: 2 });
-  assert.deepEqual({ ...toolSet("medium") }, { value: "approx", compare: "compare", taxPct: 8, maxTaxed: 2 });
-  assert.deepEqual({ ...toolSet("hard") }, { value: "range", compare: "compare", taxPct: 12, maxTaxed: 2 });
+  assert.deepEqual({ ...toolSet("easy") }, { value: "exact", compare: "compare", taxPct: 10, maxTaxed: 2 });
+  assert.deepEqual({ ...toolSet("medium") }, { value: "approx", compare: "compare", taxPct: 7, maxTaxed: 2 });
+  assert.deepEqual({ ...toolSet("hard") }, { value: "range", compare: "compare", taxPct: 4, maxTaxed: 2 });
   // σ = w / √12: 0 / 0.029 / 0.072
   assert.deepEqual(["exact", "approx", "range"].map((k) => Math.round((REVEAL_W[k] / Math.sqrt(12)) * 1000) / 1000),
     [0, 0.029, 0.072]);
@@ -531,8 +559,8 @@ test("4B-5 the daily pool deals no equal pair over 730 days × 3 levels (compare
   const used = useTool({ mode: "easy", dateUtc: "2027-01-01", type: "compare", targets: ["a", "b"], direction: "asc",
                          cardsById: { a: { id: "a", value: 1990 }, b: { id: "b", value: 1990 } }, usedAtSec: 4 });
   assert.equal(used.refunded, false);
-  assert.equal(used.taxPct, 3);
-  assert.equal(applyScoringV2({ baseScore: 1000, errors: 0, taxedTools: 1 }, "easy", 100).final, 970);
+  assert.equal(used.taxPct, 10);
+  assert.equal(applyScoringV2({ baseScore: 1000, errors: 0, taxedTools: 1 }, "easy", 100).final, 900);
 });
 
 test("4B-5 negative values round consistently (southern latitudes, BCE years)", () => {
@@ -637,7 +665,7 @@ test("4B-5 tool rights: 1 value tool + 1 compare, never on a locked card, never 
   const entry = useTool({ mode: "hard", dateUtc: "2027-01-01", type: "range", targets: ["b"], cardsById, direction: "desc",
                           stats, usedAtSec: 12.5 });
   assert.deepEqual(Object.keys(entry), ["type", "targets", "result", "taxPct", "refunded", "usedAtSec"]);
-  assert.equal(entry.taxPct, 12);
+  assert.equal(entry.taxPct, 4);
   assert.equal(entry.refunded, false);
   assert.equal(entry.result.type, "range");
   assert.ok(entry.result.lo <= 1910 && 1910 <= entry.result.hi);
@@ -724,7 +752,7 @@ test("4B-5 v2 puzzles: new level games are scoring v2 with their level's value-t
   assert.equal(JSON.stringify(view).includes("valueReveals"), false);
   assert.equal(view.slots.some((slot) => "value" in slot), false);
   assert.deepEqual([view.errors, view.shieldsMax, view.shieldsLeft, view.directional], [0, 1, 1, false]);
-  assert.deepEqual({ ...view.tools, used: undefined }, { value: "range", taxPct: 12, valueUsed: false, compareUsed: false,
+  assert.deepEqual({ ...view.tools, used: undefined }, { value: "range", taxPct: 4, valueUsed: false, compareUsed: false,
                                                          used: undefined });
 });
 
@@ -873,7 +901,7 @@ test("4B-5 saves: a v2 game round-trips (errors, snapshot, tools); edits are rej
   assert.deepEqual(again.result, done.result);
   const summary = store.getDaySummary({ dayNumber: 5, mode: "daily" }).games.medium;
   assert.deepEqual([summary.finalScore, summary.scoringVersion, summary.errors, summary.toolTaxPct],
-    [done.result.finalScore, 2, 2, 8]);
+    [done.result.finalScore, 2, 2, 7]);
   // the full record schema sits in the save's summary
   const saved = JSON.parse(backing.getItem(key)).summary;
   for (const field of ["baseScore", "accuracy", "maxMultiplier", "effectiveMultiplier", "finalScore", "bonusThreshold",
@@ -910,4 +938,19 @@ test("4B-5 saves: a v2 game round-trips (errors, snapshot, tools); edits are rej
   assert.equal(entry.finalScore, done.result.finalScore);
   assert.equal(entry.scoringVersion, 2);
   assert.equal(recordFinal(entry).finalScore, done.result.finalScore);
+});
+
+test("4B-5b a history entry saved at the 4B-5 tax (3 / 8 / 12 per tool) keeps its tools and is rescored", () => {
+  const entry = (difficulty, multiplier, score, errors, toolTaxPct) => ({
+    dayNumber: 6, mode: "daily", score, shieldIntact: errors === 0, difficulty, multiplier, bonusThreshold: 400,
+    scoringVersion: 2, errors, toolTaxPct, finalScore: 1, categoryId: "inventions", title: "Inventions",
+  });
+  const hard = cleanHistoryEntry(entry("hard", 2.3, 863, 1, 24));          // 2 tools at −12 %
+  assert.deepEqual([hard.toolTaxPct, hard.finalScore, hard.effectiveMultiplier], [8, 1588, 1.84]);
+  const easy = cleanHistoryEntry(entry("easy", 1.2, 976, 0, 3));            // 1 tool at −3 %
+  assert.deepEqual([easy.toolTaxPct, easy.finalScore, easy.effectiveMultiplier], [10, 1044, 1.07]);
+  const medium = cleanHistoryEntry(entry("medium", 1.8, 743, 2, 16));       // 2 tools at −8 %
+  assert.deepEqual([medium.toolTaxPct, medium.finalScore], [14, 639]);
+  assert.equal(cleanHistoryEntry(entry("hard", 2.3, 863, 1, 8)).finalScore, 1588, "current rate");
+  for (const bad of [5, 36, undefined, "8"]) assert.equal(cleanHistoryEntry(entry("hard", 2.3, 863, 1, bad)), null, `${bad}`);
 });

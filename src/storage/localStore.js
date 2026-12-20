@@ -443,7 +443,7 @@ function summarizeV2(state) {
 function cleanV2Fields(summary, level, multiplier) {
   const { errors, toolTaxPct } = summary;
   if (!DIFFICULTY_LEVELS.includes(level) || !isInt(errors, 0, SHIELDS_MAX[level] + 1)) return null;
-  if (!isInt(toolTaxPct, 0, 2 * TOOL_TAX_PCT[level]) || toolTaxPct % TOOL_TAX_PCT[level] !== 0) return null;
+  if (!Number.isInteger(toolTaxPct)) return null;           // a 4B-5 tax (3 / 8 / 12 per tool) is rescored below
   let scored;
   try {
     scored = recomputeRecordScore({ scoringVersion: SCORING_VERSION, difficulty: level, baseScore: summary.score,
@@ -457,7 +457,7 @@ function cleanV2Fields(summary, level, multiplier) {
     && Number.isFinite(snap.t) ? { s: snap.s, p: snap.p, l: snap.l, t: snap.t } : null;
   const shown = (value) => (isObject(value) ? structuredClone(value) : null);
   return {
-    scoringVersion: SCORING_VERSION, errors, shieldsBroken, toolTaxPct,
+    scoringVersion: SCORING_VERSION, errors, shieldsBroken, toolTaxPct: scored.toolTaxPct,
     kBeforeFirstError: isInt(summary.kBeforeFirstError, 0, 5) ? summary.kBeforeFirstError : null,
     errorLog: Array.isArray(summary.errorLog) ? summary.errorLog.filter(isObject).map((e) => ({ ...e })) : [],
     toolsUsed: Array.isArray(summary.toolsUsed) ? summary.toolsUsed.filter(isObject).map((e) => structuredClone(e)) : [],

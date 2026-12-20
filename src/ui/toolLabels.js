@@ -70,7 +70,7 @@ export function valueResultText(result, unit, exactDisplay = null) {
   return `${toolValueText(unit, result.lo)}–${toolValueText(unit, result.hi)}`;
 }
 
-/** "−3%" ("−%3"): a tool's tax on the multiplier. */
+/** "−10%" ("−%10"): a tool's tax on the multiplier. */
 export const taxText = (pct) => t("tools.tax", { pct });
 
 /** "exact value" | "approx value" | "range" | "compare" in the active language. */
@@ -81,7 +81,7 @@ export const shieldsText = (count) => tn("tools.shields", count);
 
 /**
  * The one-line briefing strip of a level (Phase 4B-5):
- *   "2 shields · exact value −3% · compare −3%" / "1 shield · range −12% · compare −12%"
+ *   "2 shields · exact value −10% · compare −10%" / "1 shield · range −4% · compare −4%"
  */
 export function levelToolsStrip(level) {
   if (!VALUE_TOOL[level]) return null;

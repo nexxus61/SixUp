@@ -58,14 +58,14 @@ function lockWrong(state, atMs) {
 }
 
 test("4B-5 UI: the briefing strip of each level, EN and TR (spec wording)", async () => {
-  assert.equal(levelToolsStrip("easy"), "2 shields · exact value −3% · compare −3%");
-  assert.equal(levelToolsStrip("medium"), "2 shields · approx value −8% · compare −8%");
-  assert.equal(levelToolsStrip("hard"), "1 shield · range −12% · compare −12%");
+  assert.equal(levelToolsStrip("easy"), "2 shields · exact value −10% · compare −10%");
+  assert.equal(levelToolsStrip("medium"), "2 shields · approx value −7% · compare −7%");
+  assert.equal(levelToolsStrip("hard"), "1 shield · range −4% · compare −4%");
   assert.equal(levelToolsStrip(null), null);
   await inTurkish(() => {
-    assert.equal(levelToolsStrip("easy"), "2 kalkan · tam değer −%3 · kıyaslama −%3");
-    assert.equal(levelToolsStrip("medium"), "2 kalkan · yaklaşık değer −%8 · kıyaslama −%8");
-    assert.equal(levelToolsStrip("hard"), "1 kalkan · aralık −%12 · kıyaslama −%12");
+    assert.equal(levelToolsStrip("easy"), "2 kalkan · tam değer −%10 · kıyaslama −%10");
+    assert.equal(levelToolsStrip("medium"), "2 kalkan · yaklaşık değer −%7 · kıyaslama −%7");
+    assert.equal(levelToolsStrip("hard"), "1 kalkan · aralık −%4 · kıyaslama −%4");
   });
 });
 
@@ -144,7 +144,7 @@ test("4B-5 UI: finish line with one multiplier, tool note, 2nd-shield note text,
   for (let i = 0; i < 5; i += 1) s = lockRight(s, i, T0 + 25_000);
   let view = getPublicView(s);
   const mult = `×${view.effectiveMultiplier.toFixed(2)}`;
-  assert.equal(multiplierEquationText(view), `Base ${view.score.total} → ${mult} (incl. −3% tool) = ${view.finalScore}`);
+  assert.equal(multiplierEquationText(view), `Base ${view.score.total} → ${mult} (incl. −10% tool) = ${view.finalScore}`);
   assert.equal(shieldResultText(view), "🛡️ Perfect Shield");
   assert.match(formatShareText(view), /🛡️ Perfect Shield 🔍/);
   let model = buildShareCardModel(view);
@@ -152,7 +152,7 @@ test("4B-5 UI: finish line with one multiplier, tool note, 2nd-shield note text,
   assert.equal(model.shieldText, "Perfect Shield");
   assert.match(scoreBreakdownText(view), /^Placement 880 · Clean locks — · Speed \+\d+$/);
   await inTurkish(() => {
-    assert.equal(multiplierEquationText(view), `Temel ${view.score.total} → ${mult} (araç −%3 dahil) = ${view.finalScore}`);
+    assert.equal(multiplierEquationText(view), `Temel ${view.score.total} → ${mult} (araç −%10 dahil) = ${view.finalScore}`);
     assert.match(formatShareText(view), /🛡️ Kusursuz Kalkan 🔍/);
   });
   // the image draws the 🔍 pill (a magnifier: an arc) only when a tool was used
@@ -176,12 +176,12 @@ test("4B-5 UI: finish line with one multiplier, tool note, 2nd-shield note text,
   for (let i = 0; i < 5; i += 1) if (s.status === "playing") s = lockRight(s, i, T0 + 40_000);
   view = getPublicView(s);
   assert.equal(view.secondShieldRuleApplied, true);
-  assert.equal(multiplierEquationText(view), `Base ${view.score.total} → ×0.94 (incl. −6% tools) = ${view.finalScore}`);
+  assert.equal(multiplierEquationText(view), `Base ${view.score.total} → ×0.80 (incl. −20% tools) = ${view.finalScore}`);
   assert.equal(shieldResultText(view), "💥 2/2 shields");
   assert.match(formatShareText(view), /💥 2\/2 shields 🔍/);
   assert.equal(buildShareCardModel(view).shieldText, "2/2 shields");
   await inTurkish(() => {
-    assert.equal(multiplierEquationText(view), `Temel ${view.score.total} → ×0.94 (araçlar −%6 dahil) = ${view.finalScore}`);
+    assert.equal(multiplierEquationText(view), `Temel ${view.score.total} → ×0.80 (araçlar −%20 dahil) = ${view.finalScore}`);
     assert.equal(shieldResultText(view), "💥 2/2 kalkan");
   });
 
@@ -198,14 +198,29 @@ test("4B-5 UI: finish line with one multiplier, tool note, 2nd-shield note text,
   assert.equal(buildShareCardModel(view).toolsUsed, false);
   assert.match(scoreBreakdownText(view), /^In place \d\/6 \+\d+ · Order \d+\/15 \+\d+ · Locks 1 \+15 · Speed \+\d+$/);
   await inTurkish(() => assert.equal(shieldResultText(view, "card"), "Kalkan kalmadı"));
-  assert.equal(TOOL_TAX_PCT.hard, 12);
+  assert.equal(TOOL_TAX_PCT.hard, 4);
+});
+
+test("4B-5b How to Play quotes the tool tax of TOOL_TAX_PCT (EN, TR and the pre-paint index.html)", async () => {
+  const { easy, medium, hard } = TOOL_TAX_PCT;
+  assert.deepEqual([easy, medium, hard], [10, 7, 4], "the strongest hint pays the most");
+  const enText = `−${easy}% on Easy, −${medium}% on Medium, −${hard}% on Hard.`;
+  assert.ok(i18n.t("howto.tools.html").includes(enText));
+  assert.ok(readFileSync(join(ROOT, "index.html"), "utf8").includes(enText));
+  await inTurkish(() => {
+    assert.ok(i18n.t("howto.tools.html").includes(`Kolay'da −%${easy}, Orta'da −%${medium}, Zor'da −%${hard}.`));
+  });
 });
 
 test("4B-5 docs: the v2 rules document and CLAUDE.md carry the spec", () => {
   const rules = readFileSync(join(ROOT, "docs", "game-rules.md"), "utf8");
   for (const phrase of ["locked v2 specification", "## 12. Test invariants", "SHIELDS_MAX", "0.888", "1.338", "+51 %",
                         "**2.07**", "**3.53**", "**5.00**", "4.2 %", "14.8 %", "21.4 %",
-                        "**1122** / 1161", "**684** / 743", "**1312** / 1519 / 1726", "**522** / 590", "**940**", "**688**",
+                        "**1044** / 1161", "**691** / 743", "**1588** / 1657 / 1726", "**566** / 590", "**800**", "**688**",
+                        "| Easy | exact value | 0 | 0 | ✓ | −10 % |", "| Medium | approximate value | 0.10 | 0.029 | ✓ | −7 % |",
+                        "| Hard | shifted range | 0.25 | 0.072 | ✓ | −4 % |", "| Easy | ×1.00–1.40 | ×0.90–1.26 | ×0.80–1.12 |",
+                        "| Medium | ×1.00–1.95 | ×0.93–1.81 | ×0.86–1.68 |", "| Hard | ×1.00–2.50 | ×0.96–2.40 | ×0.92–2.30 |",
+                        "Phase 4C telemetry",
                         "1004", "20 / 6,570 (0.30 %, widest 0.528)", "kBeforeFirstError", "ΔM", "**untaxed** v2 final score", "a_i = max(0, (B_i − 400) / 600)", "snapshotAtError2",
                         "2nd shield saved the run; multiplier bonus disabled.", "`[min, max]` rule", "Year guard"]) {
     assert.ok(rules.includes(phrase), `game-rules.md: ${phrase}`);
