@@ -323,6 +323,19 @@ class YearSpoilers(unittest.TestCase):
             self.assertNotIn(str(row["item"]["value"]), shown)
         # scoped keys only: the QIDs are the Games, not the cities
         self.assertTrue(all(k.startswith("olympic-host-cities:") for k in result["used_overrides"]))
+        self.assertEqual(labels["Pyeongchang County"], None)                         # English name kept
+
+    def test_committed_historical_overrides_carry_no_year(self):
+        overrides = bi.load_overrides(REPO / "data" / "i18n" / "tr_overrides.json")
+        events = json.loads((REPO / "data" / "categories" / "historical-events.json").read_text(encoding="utf-8"))
+        rows = {r["english"]: r for r in bi.resolve_category(events, {}, overrides)["rows"]}
+        for english, turkish in {"Tenth Russo-Turkish War": "Onuncu Osmanlı-Rus Savaşı",
+                                 "Yom Kippur War": "Yom Kippur Savaşı", "Russo-Georgian War": "Rusya-Gürcistan Savaşı",
+                                 "Russo-Ukrainian war": "Rusya-Ukrayna Savaşı"}.items():
+            row = rows[english]
+            self.assertEqual(row["label"], turkish, english)
+            self.assertIsNone(bi.spoiler_reason(turkish, english, row["item"]["value"]), turkish)
+            self.assertNotIn(str(row["item"]["value"])[-2:], turkish)                  # no "93"-style short year
 
 
 class Overrides(unittest.TestCase):

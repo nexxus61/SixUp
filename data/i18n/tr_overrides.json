@@ -11,11 +11,15 @@
   "olympic-host-cities:Q9657": "Saraybosna",
   "olympic-host-cities:Q9672": "Torino",
   "olympic-host-cities:Q9678": "Soçi",
-  "olympic-host-cities:Q9680": "Pyeongchang İlçesi",
   "_4b4b": "Phase 4B-4b corrections (QID keys: every category that holds the card).",
   "Q610961": "Meksiko Metropolitan Katedrali",
   "Q213360": "Masa Dağı",
   "Q471726": "Zamanın Kısa Tarihi",
   "Q181795": "Yıldız Savaşları: Bölüm V - İmparator",
-  "Q144334": "Matbaa"
+  "Q144334": "Matbaa",
+  "_4b4b_spoilers": "Year-free Turkish names for historical events whose Wikidata label gives the year away ('93 Harbi' = Rumi 1293 = 1877; the other three are rejected by the year-spoiler filter).",
+  "Q174205": "Onuncu Osmanlı-Rus Savaşı",
+  "Q49100": "Yom Kippur Savaşı",
+  "Q620735": "Rusya-Gürcistan Savaşı",
+  "Q15860072": "Rusya-Ukrayna Savaşı"
 }
