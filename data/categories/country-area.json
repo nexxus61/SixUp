@@ -35,9 +35,30 @@
     {
       "name": "Wikidata API wbgetentities (enwiki titles): sitelinks for famePercentile (country-area, 130 items, 3 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-19T21:25:37Z",
-      "sha256": "e0344a524765fce57fe03975b2a9a4289ba13bb7eab840b305b8d70d3eec081a",
-      "bytes": 3526106
+      "retrievedAt": "2026-12-20T09:16:36Z",
+      "sha256": "f990a1053dab2c7172dbb52ff4874898b8f24cea984678aa98b777f58eb07122",
+      "bytes": 3526112
+    },
+    {
+      "name": "English Wikipedia API: redirect targets of the enwiki titles for famePercentile (country-area, 130 titles, 0 redirected, 3 requests)",
+      "url": "https://en.wikipedia.org/w/api.php",
+      "retrievedAt": "2026-12-20T09:16:37Z",
+      "sha256": "b79ed0d47688bedeff8aead1a738b77d763755153d516ede04e2ca05b8e3218a",
+      "bytes": 5762
+    },
+    {
+      "name": "Wikimedia Pageviews API: 12-month median user views for famePercentile (country-area, 130 titles, 2025-12..2026-11, 130 with data)",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user",
+      "retrievedAt": "2026-12-20T09:16:43Z",
+      "sha256": "9f42746039063ce87f9e0b48fd19cc56591c6d7ff58d26e71471af7bc32385d1",
+      "bytes": 233725
+    },
+    {
+      "name": "English Wikipedia API: Vital Articles levels (Talk page categories) for famePercentile (country-area, 130 titles, 8 requests)",
+      "url": "https://en.wikipedia.org/w/api.php",
+      "retrievedAt": "2026-12-20T09:16:46Z",
+      "sha256": "61e322ef495f8d51aa61b8545d2487e0fc1c82e515c0922ca33061f834a0ae94",
+      "bytes": 223081
     }
   ],
   "generatedAt": "2026-12-15T16:50:04Z",
@@ -51,7 +72,7 @@
       "value": 316,
       "display": "316 km²",
       "sourceRef": "REST Countries v3.1 cca3=MLT",
-      "famePercentile": 0.3295
+      "famePercentile": 0.7589
     },
     {
       "id": "AND",
@@ -60,7 +81,7 @@
       "value": 468,
       "display": "468 km²",
       "sourceRef": "REST Countries v3.1 cca3=AND",
-      "famePercentile": 0.407
+      "famePercentile": 0.3248
     },
     {
       "id": "SGP",
@@ -69,7 +90,7 @@
       "value": 710,
       "display": "710 km²",
       "sourceRef": "REST Countries v3.1 cca3=SGP",
-      "famePercentile": 0.407
+      "famePercentile": 1.0
     },
     {
       "id": "LUX",
@@ -78,7 +99,7 @@
       "value": 2586,
       "display": "2,586 km²",
       "sourceRef": "REST Countries v3.1 cca3=LUX",
-      "famePercentile": 0.4302
+      "famePercentile": 0.4566
     },
     {
       "id": "CYP",
@@ -87,7 +108,7 @@
       "value": 9251,
       "display": "9,251 km²",
       "sourceRef": "REST Countries v3.1 cca3=CYP",
-      "famePercentile": 0.3527
+      "famePercentile": 0.8209
     },
     {
       "id": "LBN",
@@ -96,7 +117,7 @@
       "value": 10452,
       "display": "10,452 km²",
       "sourceRef": "REST Countries v3.1 cca3=LBN",
-      "famePercentile": 0.376
+      "famePercentile": 0.5884
     },
     {
       "id": "MNE",
@@ -105,7 +126,7 @@
       "value": 13812,
       "display": "13,812 km²",
       "sourceRef": "REST Countries v3.1 cca3=MNE",
-      "famePercentile": 0.2829
+      "famePercentile": 0.6194
     },
     {
       "id": "KWT",
@@ -114,7 +135,7 @@
       "value": 17818,
       "display": "17,818 km²",
       "sourceRef": "REST Countries v3.1 cca3=KWT",
-      "famePercentile": 0.0426
+      "famePercentile": 0.3171
     },
     {
       "id": "SVN",
@@ -123,7 +144,7 @@
       "value": 20273,
       "display": "20,273 km²",
       "sourceRef": "REST Countries v3.1 cca3=SVN",
-      "famePercentile": 0.3876
+      "famePercentile": 0.4488
     },
     {
       "id": "ISR",
@@ -132,7 +153,7 @@
       "value": 21937,
       "display": "21,937 km²",
       "sourceRef": "REST Countries v3.1 cca3=ISR",
-      "famePercentile": 0.814
+      "famePercentile": 1.0
     },
     {
       "id": "MKD",
@@ -141,7 +162,7 @@
       "value": 25713,
       "display": "25,713 km²",
       "sourceRef": "REST Countries v3.1 cca3=MKD",
-      "famePercentile": 0.3527
+      "famePercentile": 0.4333
     },
     {
       "id": "RWA",
@@ -150,7 +171,7 @@
       "value": 26338,
       "display": "26,338 km²",
       "sourceRef": "REST Countries v3.1 cca3=RWA",
-      "famePercentile": 0.0194
+      "famePercentile": 0.2628
     },
     {
       "id": "BDI",
@@ -159,7 +180,7 @@
       "value": 27834,
       "display": "27,834 km²",
       "sourceRef": "REST Countries v3.1 cca3=BDI",
-      "famePercentile": 0.0194
+      "famePercentile": 0.1078
     },
     {
       "id": "ALB",
@@ -168,7 +189,7 @@
       "value": 28748,
       "display": "28,748 km²",
       "sourceRef": "REST Countries v3.1 cca3=ALB",
-      "famePercentile": 0.8527
+      "famePercentile": 0.7279
     },
     {
       "id": "ARM",
@@ -177,7 +198,7 @@
       "value": 29743,
       "display": "29,743 km²",
       "sourceRef": "REST Countries v3.1 cca3=ARM",
-      "famePercentile": 0.6589
+      "famePercentile": 0.7357
     },
     {
       "id": "BEL",
@@ -186,7 +207,7 @@
       "value": 30528,
       "display": "30,528 km²",
       "sourceRef": "REST Countries v3.1 cca3=BEL",
-      "famePercentile": 0.8295
+      "famePercentile": 0.6426
     },
     {
       "id": "MDA",
@@ -195,7 +216,7 @@
       "value": 33847,
       "display": "33,847 km²",
       "sourceRef": "REST Countries v3.1 cca3=MDA",
-      "famePercentile": 0.376
+      "famePercentile": 0.3093
     },
     {
       "id": "BTN",
@@ -204,7 +225,7 @@
       "value": 38394,
       "display": "38,394 km²",
       "sourceRef": "REST Countries v3.1 cca3=BTN",
-      "famePercentile": 0.0426
+      "famePercentile": 0.3403
     },
     {
       "id": "CHE",
@@ -213,7 +234,7 @@
       "value": 41284,
       "display": "41,284 km²",
       "sourceRef": "REST Countries v3.1 cca3=CHE",
-      "famePercentile": 0.8372
+      "famePercentile": 0.8674
     },
     {
       "id": "DNK",
@@ -222,7 +243,7 @@
       "value": 43094,
       "display": "43,094 km²",
       "sourceRef": "REST Countries v3.1 cca3=DNK",
-      "famePercentile": 0.7481
+      "famePercentile": 0.6581
     },
     {
       "id": "EST",
@@ -231,7 +252,7 @@
       "value": 45227,
       "display": "45,227 km²",
       "sourceRef": "REST Countries v3.1 cca3=EST",
-      "famePercentile": 0.6124
+      "famePercentile": 0.3558
     },
     {
       "id": "SVK",
@@ -240,7 +261,7 @@
       "value": 49037,
       "display": "49,037 km²",
       "sourceRef": "REST Countries v3.1 cca3=SVK",
-      "famePercentile": 0.4961
+      "famePercentile": 0.4101
     },
     {
       "id": "CRI",
@@ -249,7 +270,7 @@
       "value": 51100,
       "display": "51,100 km²",
       "sourceRef": "REST Countries v3.1 cca3=CRI",
-      "famePercentile": 0.0
+      "famePercentile": 0.1853
     },
     {
       "id": "BIH",
@@ -258,7 +279,7 @@
       "value": 51209,
       "display": "51,209 km²",
       "sourceRef": "REST Countries v3.1 cca3=BIH",
-      "famePercentile": 0.5039
+      "famePercentile": 0.6271
     },
     {
       "id": "HRV",
@@ -267,7 +288,7 @@
       "value": 56594,
       "display": "56,594 km²",
       "sourceRef": "REST Countries v3.1 cca3=HRV",
-      "famePercentile": 0.6744
+      "famePercentile": 0.6969
     },
     {
       "id": "LVA",
@@ -276,7 +297,7 @@
       "value": 64559,
       "display": "64,559 km²",
       "sourceRef": "REST Countries v3.1 cca3=LVA",
-      "famePercentile": 0.4574
+      "famePercentile": 0.3713
     },
     {
       "id": "LTU",
@@ -285,7 +306,7 @@
       "value": 65300,
       "display": "65,300 km²",
       "sourceRef": "REST Countries v3.1 cca3=LTU",
-      "famePercentile": 0.6047
+      "famePercentile": 0.5341
     },
     {
       "id": "LKA",
@@ -294,7 +315,7 @@
       "value": 65610,
       "display": "65,610 km²",
       "sourceRef": "REST Countries v3.1 cca3=LKA",
-      "famePercentile": 0.1163
+      "famePercentile": 0.7977
     },
     {
       "id": "GEO",
@@ -303,7 +324,7 @@
       "value": 69700,
       "display": "69,700 km²",
       "sourceRef": "REST Countries v3.1 cca3=GEO",
-      "famePercentile": 0.5698
+      "famePercentile": 0.8287
     },
     {
       "id": "IRL",
@@ -312,7 +333,7 @@
       "value": 70273,
       "display": "70,273 km²",
       "sourceRef": "REST Countries v3.1 cca3=IRL",
-      "famePercentile": 0.5194
+      "famePercentile": 0.5031
     },
     {
       "id": "PAN",
@@ -321,7 +342,7 @@
       "value": 75417,
       "display": "75,417 km²",
       "sourceRef": "REST Countries v3.1 cca3=PAN",
-      "famePercentile": 0.0194
+      "famePercentile": 0.131
     },
     {
       "id": "SRB",
@@ -330,7 +351,7 @@
       "value": 77589,
       "display": "77,589 km²",
       "sourceRef": "REST Countries v3.1 cca3=SRB",
-      "famePercentile": 0.593
+      "famePercentile": 0.7124
     },
     {
       "id": "CZE",
@@ -339,7 +360,7 @@
       "value": 78865,
       "display": "78,865 km²",
       "sourceRef": "REST Countries v3.1 cca3=CZE",
-      "famePercentile": 0.6279
+      "famePercentile": 0.8984
     },
     {
       "id": "ARE",
@@ -348,7 +369,7 @@
       "value": 83600,
       "display": "83,600 km²",
       "sourceRef": "REST Countries v3.1 cca3=ARE",
-      "famePercentile": 0.2403
+      "famePercentile": 0.976
     },
     {
       "id": "AUT",
@@ -357,7 +378,7 @@
       "value": 83871,
       "display": "83,871 km²",
       "sourceRef": "REST Countries v3.1 cca3=AUT",
-      "famePercentile": 0.7752
+      "famePercentile": 0.5806
     },
     {
       "id": "AZE",
@@ -366,7 +387,7 @@
       "value": 86600,
       "display": "86,600 km²",
       "sourceRef": "REST Countries v3.1 cca3=AZE",
-      "famePercentile": 0.7093
+      "famePercentile": 0.6039
     },
     {
       "id": "JOR",
@@ -375,7 +396,7 @@
       "value": 89342,
       "display": "89,342 km²",
       "sourceRef": "REST Countries v3.1 cca3=JOR",
-      "famePercentile": 0.1938
+      "famePercentile": 0.4411
     },
     {
       "id": "PRT",
@@ -384,7 +405,7 @@
       "value": 92090,
       "display": "92,090 km²",
       "sourceRef": "REST Countries v3.1 cca3=PRT",
-      "famePercentile": 0.7752
+      "famePercentile": 0.6891
     },
     {
       "id": "HUN",
@@ -393,7 +414,7 @@
       "value": 93028,
       "display": "93,028 km²",
       "sourceRef": "REST Countries v3.1 cca3=HUN",
-      "famePercentile": 0.6744
+      "famePercentile": 0.4876
     },
     {
       "id": "KOR",
@@ -402,7 +423,7 @@
       "value": 100210,
       "display": "100,210 km²",
       "sourceRef": "REST Countries v3.1 cca3=KOR",
-      "famePercentile": 0.6434
+      "famePercentile": 0.8899
     },
     {
       "id": "ISL",
@@ -411,7 +432,7 @@
       "value": 103000,
       "display": "103,000 km²",
       "sourceRef": "REST Countries v3.1 cca3=ISL",
-      "famePercentile": 0.6434
+      "famePercentile": 0.6504
     },
     {
       "id": "CUB",
@@ -420,7 +441,7 @@
       "value": 109884,
       "display": "109,884 km²",
       "sourceRef": "REST Countries v3.1 cca3=CUB",
-      "famePercentile": 0.1357
+      "famePercentile": 0.5109
     },
     {
       "id": "BGR",
@@ -429,7 +450,7 @@
       "value": 110879,
       "display": "110,879 km²",
       "sourceRef": "REST Countries v3.1 cca3=BGR",
-      "famePercentile": 0.6977
+      "famePercentile": 0.4798
     },
     {
       "id": "BEN",
@@ -438,7 +459,7 @@
       "value": 112622,
       "display": "112,622 km²",
       "sourceRef": "REST Countries v3.1 cca3=BEN",
-      "famePercentile": 0.0659
+      "famePercentile": 0.1698
     },
     {
       "id": "ERI",
@@ -447,7 +468,7 @@
       "value": 117600,
       "display": "117,600 km²",
       "sourceRef": "REST Countries v3.1 cca3=ERI",
-      "famePercentile": 0.0891
+      "famePercentile": 0.4023
     },
     {
       "id": "PRK",
@@ -456,7 +477,7 @@
       "value": 120538,
       "display": "120,538 km²",
       "sourceRef": "REST Countries v3.1 cca3=PRK",
-      "famePercentile": 0.1667
+      "famePercentile": 0.9062
     },
     {
       "id": "GRC",
@@ -465,7 +486,7 @@
       "value": 131990,
       "display": "131,990 km²",
       "sourceRef": "REST Countries v3.1 cca3=GRC",
-      "famePercentile": 0.7984
+      "famePercentile": 0.6659
     },
     {
       "id": "TJK",
@@ -474,7 +495,7 @@
       "value": 143100,
       "display": "143,100 km²",
       "sourceRef": "REST Countries v3.1 cca3=TJK",
-      "famePercentile": 0.0659
+      "famePercentile": 0.2008
     },
     {
       "id": "NPL",
@@ -483,7 +504,7 @@
       "value": 147181,
       "display": "147,181 km²",
       "sourceRef": "REST Countries v3.1 cca3=NPL",
-      "famePercentile": 0.3062
+      "famePercentile": 0.6116
     },
     {
       "id": "BGD",
@@ -492,7 +513,7 @@
       "value": 147570,
       "display": "147,570 km²",
       "sourceRef": "REST Countries v3.1 cca3=BGD",
-      "famePercentile": 0.5465
+      "famePercentile": 0.9907
     },
     {
       "id": "TUN",
@@ -501,7 +522,7 @@
       "value": 163610,
       "display": "163,610 km²",
       "sourceRef": "REST Countries v3.1 cca3=TUN",
-      "famePercentile": 0.3643
+      "famePercentile": 0.2705
     },
     {
       "id": "URY",
@@ -510,7 +531,7 @@
       "value": 181034,
       "display": "181,034 km²",
       "sourceRef": "REST Countries v3.1 cca3=URY",
-      "famePercentile": 0.3062
+      "famePercentile": 0.2395
     },
     {
       "id": "KHM",
@@ -519,7 +540,7 @@
       "value": 181035,
       "display": "181,035 km²",
       "sourceRef": "REST Countries v3.1 cca3=KHM",
-      "famePercentile": 0.407
+      "famePercentile": 0.3481
     },
     {
       "id": "SYR",
@@ -528,7 +549,7 @@
       "value": 185180,
       "display": "185,180 km²",
       "sourceRef": "REST Countries v3.1 cca3=SYR",
-      "famePercentile": 0.4845
+      "famePercentile": 0.6736
     },
     {
       "id": "SEN",
@@ -537,7 +558,7 @@
       "value": 196722,
       "display": "196,722 km²",
       "sourceRef": "REST Countries v3.1 cca3=SEN",
-      "famePercentile": 0.0891
+      "famePercentile": 0.2085
     },
     {
       "id": "KGZ",
@@ -546,7 +567,7 @@
       "value": 199951,
       "display": "199,951 km²",
       "sourceRef": "REST Countries v3.1 cca3=KGZ",
-      "famePercentile": 0.2829
+      "famePercentile": 0.5186
     },
     {
       "id": "BLR",
@@ -555,7 +576,7 @@
       "value": 207600,
       "display": "207,600 km²",
       "sourceRef": "REST Countries v3.1 cca3=BLR",
-      "famePercentile": 0.6899
+      "famePercentile": 0.5961
     },
     {
       "id": "LAO",
@@ -564,7 +585,7 @@
       "value": 236800,
       "display": "236,800 km²",
       "sourceRef": "REST Countries v3.1 cca3=LAO",
-      "famePercentile": 0.2171
+      "famePercentile": 0.2318
     },
     {
       "id": "ROU",
@@ -573,7 +594,7 @@
       "value": 238391,
       "display": "238,391 km²",
       "sourceRef": "REST Countries v3.1 cca3=ROU",
-      "famePercentile": 0.5349
+      "famePercentile": 0.5729
     },
     {
       "id": "GHA",
@@ -582,7 +603,7 @@
       "value": 238533,
       "display": "238,533 km²",
       "sourceRef": "REST Countries v3.1 cca3=GHA",
-      "famePercentile": 0.3295
+      "famePercentile": 0.3946
     },
     {
       "id": "UGA",
@@ -591,7 +612,7 @@
       "value": 241550,
       "display": "241,550 km²",
       "sourceRef": "REST Countries v3.1 cca3=UGA",
-      "famePercentile": 0.1357
+      "famePercentile": 0.2783
     },
     {
       "id": "GBR",
@@ -600,7 +621,7 @@
       "value": 244376,
       "display": "244,376 km²",
       "sourceRef": "REST Countries v3.1 cca3=GBR",
-      "famePercentile": 0.8992
+      "famePercentile": 1.0
     },
     {
       "id": "NZL",
@@ -609,7 +630,7 @@
       "value": 268838,
       "display": "268,838 km²",
       "sourceRef": "REST Countries v3.1 cca3=NZL",
-      "famePercentile": 0.6202
+      "famePercentile": 0.9217
     },
     {
       "id": "BFA",
@@ -618,7 +639,7 @@
       "value": 272967,
       "display": "272,967 km²",
       "sourceRef": "REST Countries v3.1 cca3=BFA",
-      "famePercentile": 0.0891
+      "famePercentile": 0.4643
     },
     {
       "id": "ECU",
@@ -627,7 +648,7 @@
       "value": 276841,
       "display": "276,841 km²",
       "sourceRef": "REST Countries v3.1 cca3=ECU",
-      "famePercentile": 0.2016
+      "famePercentile": 0.1543
     },
     {
       "id": "ITA",
@@ -636,7 +657,7 @@
       "value": 301336,
       "display": "301,336 km²",
       "sourceRef": "REST Countries v3.1 cca3=ITA",
-      "famePercentile": 0.9612
+      "famePercentile": 1.0
     },
     {
       "id": "POL",
@@ -645,7 +666,7 @@
       "value": 312679,
       "display": "312,679 km²",
       "sourceRef": "REST Countries v3.1 cca3=POL",
-      "famePercentile": 0.8682
+      "famePercentile": 0.9752
     },
     {
       "id": "CIV",
@@ -654,7 +675,7 @@
       "value": 322463,
       "display": "322,463 km²",
       "sourceRef": "REST Countries v3.1 cca3=CIV",
-      "famePercentile": 0.1667
+      "famePercentile": 0.224
     },
     {
       "id": "MYS",
@@ -663,7 +684,7 @@
       "value": 330803,
       "display": "330,803 km²",
       "sourceRef": "REST Countries v3.1 cca3=MYS",
-      "famePercentile": 0.5116
+      "famePercentile": 0.9364
     },
     {
       "id": "VNM",
@@ -672,7 +693,7 @@
       "value": 331212,
       "display": "331,212 km²",
       "sourceRef": "REST Countries v3.1 cca3=VNM",
-      "famePercentile": 0.7597
+      "famePercentile": 0.9442
     },
     {
       "id": "FIN",
@@ -681,7 +702,7 @@
       "value": 338455,
       "display": "338,455 km²",
       "sourceRef": "REST Countries v3.1 cca3=FIN",
-      "famePercentile": 0.9302
+      "famePercentile": 0.5574
     },
     {
       "id": "PHL",
@@ -690,7 +711,7 @@
       "value": 342353,
       "display": "342,353 km²",
       "sourceRef": "REST Countries v3.1 cca3=PHL",
-      "famePercentile": 0.4574
+      "famePercentile": 1.0
     },
     {
       "id": "DEU",
@@ -699,7 +720,7 @@
       "value": 357114,
       "display": "357,114 km²",
       "sourceRef": "REST Countries v3.1 cca3=DEU",
-      "famePercentile": 0.9496
+      "famePercentile": 1.0
     },
     {
       "id": "JPN",
@@ -708,7 +729,7 @@
       "value": 377930,
       "display": "377,930 km²",
       "sourceRef": "REST Countries v3.1 cca3=JPN",
-      "famePercentile": 0.969
+      "famePercentile": 1.0
     },
     {
       "id": "NOR",
@@ -717,7 +738,7 @@
       "value": 386224,
       "display": "386,224 km²",
       "sourceRef": "REST Countries v3.1 cca3=NOR",
-      "famePercentile": 0.8837
+      "famePercentile": 0.7667
     },
     {
       "id": "ZWE",
@@ -726,7 +747,7 @@
       "value": 390757,
       "display": "390,757 km²",
       "sourceRef": "REST Countries v3.1 cca3=ZWE",
-      "famePercentile": 0.2558
+      "famePercentile": 0.3868
     },
     {
       "id": "PRY",
@@ -735,7 +756,7 @@
       "value": 406752,
       "display": "406,752 km²",
       "sourceRef": "REST Countries v3.1 cca3=PRY",
-      "famePercentile": 0.1357
+      "famePercentile": 0.1233
     },
     {
       "id": "IRQ",
@@ -744,7 +765,7 @@
       "value": 438317,
       "display": "438,317 km²",
       "sourceRef": "REST Countries v3.1 cca3=IRQ",
-      "famePercentile": 0.5698
+      "famePercentile": 0.4721
     },
     {
       "id": "MAR",
@@ -753,7 +774,7 @@
       "value": 446550,
       "display": "446,550 km²",
       "sourceRef": "REST Countries v3.1 cca3=MAR",
-      "famePercentile": 0.4574
+      "famePercentile": 0.8512
     },
     {
       "id": "UZB",
@@ -762,7 +783,7 @@
       "value": 447400,
       "display": "447,400 km²",
       "sourceRef": "REST Countries v3.1 cca3=UZB",
-      "famePercentile": 0.1085
+      "famePercentile": 0.6814
     },
     {
       "id": "SWE",
@@ -771,7 +792,7 @@
       "value": 450295,
       "display": "450,295 km²",
       "sourceRef": "REST Countries v3.1 cca3=SWE",
-      "famePercentile": 0.7481
+      "famePercentile": 0.7744
     },
     {
       "id": "CMR",
@@ -780,7 +801,7 @@
       "value": 475442,
       "display": "475,442 km²",
       "sourceRef": "REST Countries v3.1 cca3=CMR",
-      "famePercentile": 0.1667
+      "famePercentile": 0.162
     },
     {
       "id": "ESP",
@@ -789,7 +810,7 @@
       "value": 505992,
       "display": "505,992 km²",
       "sourceRef": "REST Countries v3.1 cca3=ESP",
-      "famePercentile": 0.8915
+      "famePercentile": 1.0
     },
     {
       "id": "THA",
@@ -798,7 +819,7 @@
       "value": 513120,
       "display": "513,120 km²",
       "sourceRef": "REST Countries v3.1 cca3=THA",
-      "famePercentile": 0.6434
+      "famePercentile": 0.8434
     },
     {
       "id": "YEM",
@@ -807,7 +828,7 @@
       "value": 527968,
       "display": "527,968 km²",
       "sourceRef": "REST Countries v3.1 cca3=YEM",
-      "famePercentile": 0.2403
+      "famePercentile": 0.5264
     },
     {
       "id": "FRA",
@@ -816,7 +837,7 @@
       "value": 543908,
       "display": "543,908 km²",
       "sourceRef": "REST Countries v3.1 cca3=FRA",
-      "famePercentile": 0.9922
+      "famePercentile": 1.0
     },
     {
       "id": "KEN",
@@ -825,7 +846,7 @@
       "value": 580367,
       "display": "580,367 km²",
       "sourceRef": "REST Countries v3.1 cca3=KEN",
-      "famePercentile": 0.4845
+      "famePercentile": 0.3473
     },
     {
       "id": "BWA",
@@ -834,7 +855,7 @@
       "value": 582000,
       "display": "582,000 km²",
       "sourceRef": "REST Countries v3.1 cca3=BWA",
-      "famePercentile": 0.186
+      "famePercentile": 0.1388
     },
     {
       "id": "MDG",
@@ -843,7 +864,7 @@
       "value": 587041,
       "display": "587,041 km²",
       "sourceRef": "REST Countries v3.1 cca3=MDG",
-      "famePercentile": 0.2674
+      "famePercentile": 0.4256
     },
     {
       "id": "UKR",
@@ -852,7 +873,7 @@
       "value": 603550,
       "display": "603,550 km²",
       "sourceRef": "REST Countries v3.1 cca3=UKR",
-      "famePercentile": 0.8605
+      "famePercentile": 0.8519
     },
     {
       "id": "SOM",
@@ -861,7 +882,7 @@
       "value": 637657,
       "display": "637,657 km²",
       "sourceRef": "REST Countries v3.1 cca3=SOM",
-      "famePercentile": 0.3295
+      "famePercentile": 0.4178
     },
     {
       "id": "AFG",
@@ -870,7 +891,7 @@
       "value": 652230,
       "display": "652,230 km²",
       "sourceRef": "REST Countries v3.1 cca3=AFG",
-      "famePercentile": 0.7093
+      "famePercentile": 0.8597
     },
     {
       "id": "MMR",
@@ -879,7 +900,7 @@
       "value": 676578,
       "display": "676,578 km²",
       "sourceRef": "REST Countries v3.1 cca3=MMR",
-      "famePercentile": 0.2171
+      "famePercentile": 0.9054
     },
     {
       "id": "ZMB",
@@ -888,7 +909,7 @@
       "value": 752612,
       "display": "752,612 km²",
       "sourceRef": "REST Countries v3.1 cca3=ZMB",
-      "famePercentile": 0.0891
+      "famePercentile": 0.1
     },
     {
       "id": "CHL",
@@ -897,7 +918,7 @@
       "value": 756102,
       "display": "756,102 km²",
       "sourceRef": "REST Countries v3.1 cca3=CHL",
-      "famePercentile": 0.8217
+      "famePercentile": 0.3636
     },
     {
       "id": "TUR",
@@ -915,7 +936,7 @@
       "value": 796095,
       "display": "796,095 km²",
       "sourceRef": "REST Countries v3.1 cca3=PAK",
-      "famePercentile": 0.6744
+      "famePercentile": 1.0
     },
     {
       "id": "MOZ",
@@ -924,7 +945,7 @@
       "value": 801590,
       "display": "801,590 km²",
       "sourceRef": "REST Countries v3.1 cca3=MOZ",
-      "famePercentile": 0.0194
+      "famePercentile": 0.1465
     },
     {
       "id": "NAM",
@@ -933,7 +954,7 @@
       "value": 825615,
       "display": "825,615 km²",
       "sourceRef": "REST Countries v3.1 cca3=NAM",
-      "famePercentile": 0.2171
+      "famePercentile": 0.286
     },
     {
       "id": "VEN",
@@ -942,7 +963,7 @@
       "value": 916445,
       "display": "916,445 km²",
       "sourceRef": "REST Countries v3.1 cca3=VEN",
-      "famePercentile": 0.5271
+      "famePercentile": 0.5419
     },
     {
       "id": "NGA",
@@ -951,7 +972,7 @@
       "value": 923768,
       "display": "923,768 km²",
       "sourceRef": "REST Countries v3.1 cca3=NGA",
-      "famePercentile": 0.5698
+      "famePercentile": 0.8047
     },
     {
       "id": "TZA",
@@ -960,7 +981,7 @@
       "value": 947303,
       "display": "947,303 km²",
       "sourceRef": "REST Countries v3.1 cca3=TZA",
-      "famePercentile": 0.2674
+      "famePercentile": 0.4791
     },
     {
       "id": "EGY",
@@ -969,7 +990,7 @@
       "value": 1002450,
       "display": "1,002,450 km²",
       "sourceRef": "REST Countries v3.1 cca3=EGY",
-      "famePercentile": 0.876
+      "famePercentile": 0.8822
     },
     {
       "id": "MRT",
@@ -978,7 +999,7 @@
       "value": 1030700,
       "display": "1,030,700 km²",
       "sourceRef": "REST Countries v3.1 cca3=MRT",
-      "famePercentile": 0.0543
+      "famePercentile": 0.2938
     },
     {
       "id": "BOL",
@@ -987,7 +1008,7 @@
       "value": 1098581,
       "display": "1,098,581 km²",
       "sourceRef": "REST Countries v3.1 cca3=BOL",
-      "famePercentile": 0.1667
+      "famePercentile": 0.2163
     },
     {
       "id": "ETH",
@@ -996,7 +1017,7 @@
       "value": 1104300,
       "display": "1,104,300 km²",
       "sourceRef": "REST Countries v3.1 cca3=ETH",
-      "famePercentile": 0.5465
+      "famePercentile": 0.7349
     },
     {
       "id": "COL",
@@ -1005,7 +1026,7 @@
       "value": 1141748,
       "display": "1,141,748 km²",
       "sourceRef": "REST Countries v3.1 cca3=COL",
-      "famePercentile": 0.7287
+      "famePercentile": 0.6496
     },
     {
       "id": "ZAF",
@@ -1014,7 +1035,7 @@
       "value": 1221037,
       "display": "1,221,037 km²",
       "sourceRef": "REST Countries v3.1 cca3=ZAF",
-      "famePercentile": 0.7364
+      "famePercentile": 1.0
     },
     {
       "id": "MLI",
@@ -1023,7 +1044,7 @@
       "value": 1240192,
       "display": "1,240,192 km²",
       "sourceRef": "REST Countries v3.1 cca3=MLI",
-      "famePercentile": 0.1357
+      "famePercentile": 0.1775
     },
     {
       "id": "AGO",
@@ -1032,7 +1053,7 @@
       "value": 1246700,
       "display": "1,246,700 km²",
       "sourceRef": "REST Countries v3.1 cca3=AGO",
-      "famePercentile": 0.3295
+      "famePercentile": 0.193
     },
     {
       "id": "TCD",
@@ -1041,7 +1062,7 @@
       "value": 1284000,
       "display": "1,284,000 km²",
       "sourceRef": "REST Countries v3.1 cca3=TCD",
-      "famePercentile": 0.2403
+      "famePercentile": 0.1155
     },
     {
       "id": "PER",
@@ -1050,7 +1071,7 @@
       "value": 1285216,
       "display": "1,285,216 km²",
       "sourceRef": "REST Countries v3.1 cca3=PER",
-      "famePercentile": 0.407
+      "famePercentile": 0.255
     },
     {
       "id": "MNG",
@@ -1059,7 +1080,7 @@
       "value": 1564110,
       "display": "1,564,110 km²",
       "sourceRef": "REST Countries v3.1 cca3=MNG",
-      "famePercentile": 0.2946
+      "famePercentile": 0.4953
     },
     {
       "id": "IRN",
@@ -1068,7 +1089,7 @@
       "value": 1648195,
       "display": "1,648,195 km²",
       "sourceRef": "REST Countries v3.1 cca3=IRN",
-      "famePercentile": 0.8062
+      "famePercentile": 1.0
     },
     {
       "id": "LBY",
@@ -1077,7 +1098,7 @@
       "value": 1759540,
       "display": "1,759,540 km²",
       "sourceRef": "REST Countries v3.1 cca3=LBY",
-      "famePercentile": 0.4302
+      "famePercentile": 0.3326
     },
     {
       "id": "SDN",
@@ -1086,7 +1107,7 @@
       "value": 1886068,
       "display": "1,886,068 km²",
       "sourceRef": "REST Countries v3.1 cca3=SDN",
-      "famePercentile": 0.4574
+      "famePercentile": 0.3016
     },
     {
       "id": "IDN",
@@ -1095,7 +1116,7 @@
       "value": 1904569,
       "display": "1,904,569 km²",
       "sourceRef": "REST Countries v3.1 cca3=IDN",
-      "famePercentile": 0.7209
+      "famePercentile": 1.0
     },
     {
       "id": "MEX",
@@ -1104,7 +1125,7 @@
       "value": 1964375,
       "display": "1,964,375 km²",
       "sourceRef": "REST Countries v3.1 cca3=MEX",
-      "famePercentile": 0.9302
+      "famePercentile": 1.0
     },
     {
       "id": "SAU",
@@ -1113,7 +1134,7 @@
       "value": 2149690,
       "display": "2,149,690 km²",
       "sourceRef": "REST Countries v3.1 cca3=SAU",
-      "famePercentile": 0.593
+      "famePercentile": 1.0
     },
     {
       "id": "COD",
@@ -1122,7 +1143,7 @@
       "value": 2344858,
       "display": "2,344,858 km²",
       "sourceRef": "REST Countries v3.1 cca3=COD",
-      "famePercentile": 0.4574
+      "famePercentile": 0.8202
     },
     {
       "id": "DZA",
@@ -1131,7 +1152,7 @@
       "value": 2381741,
       "display": "2,381,741 km²",
       "sourceRef": "REST Countries v3.1 cca3=DZA",
-      "famePercentile": 0.7907
+      "famePercentile": 0.6651
     },
     {
       "id": "KAZ",
@@ -1140,7 +1161,7 @@
       "value": 2724900,
       "display": "2,724,900 km²",
       "sourceRef": "REST Countries v3.1 cca3=KAZ",
-      "famePercentile": 0.5698
+      "famePercentile": 0.8829
     },
     {
       "id": "ARG",
@@ -1149,7 +1170,7 @@
       "value": 2780400,
       "display": "2,780,400 km²",
       "sourceRef": "REST Countries v3.1 cca3=ARG",
-      "famePercentile": 0.7752
+      "famePercentile": 0.9132
     },
     {
       "id": "IND",
@@ -1158,7 +1179,7 @@
       "value": 3287263,
       "display": "3,287,263 km²",
       "sourceRef": "REST Countries v3.1 cca3=IND",
-      "famePercentile": 0.9496
+      "famePercentile": 1.0
     },
     {
       "id": "AUS",
@@ -1167,7 +1188,7 @@
       "value": 7692024,
       "display": "7,692,024 km²",
       "sourceRef": "REST Countries v3.1 cca3=AUS",
-      "famePercentile": 0.9147
+      "famePercentile": 1.0
     },
     {
       "id": "BRA",
@@ -1176,7 +1197,7 @@
       "value": 8515767,
       "display": "8,515,767 km²",
       "sourceRef": "REST Countries v3.1 cca3=BRA",
-      "famePercentile": 0.845
+      "famePercentile": 1.0
     },
     {
       "id": "USA",
@@ -1185,7 +1206,7 @@
       "value": 9525067,
       "display": "9,525,067 km²",
       "sourceRef": "REST Countries v3.1 cca3=USA",
-      "famePercentile": 0.9845
+      "famePercentile": 1.0
     },
     {
       "id": "CHN",
@@ -1194,7 +1215,7 @@
       "value": 9706961,
       "display": "9,706,961 km²",
       "sourceRef": "REST Countries v3.1 cca3=CHN",
-      "famePercentile": 0.9302
+      "famePercentile": 1.0
     },
     {
       "id": "CAN",
@@ -1203,7 +1224,7 @@
       "value": 9984670,
       "display": "9,984,670 km²",
       "sourceRef": "REST Countries v3.1 cca3=CAN",
-      "famePercentile": 0.907
+      "famePercentile": 1.0
     },
     {
       "id": "RUS",
@@ -1212,7 +1233,7 @@
       "value": 17098246,
       "display": "17,098,246 km²",
       "sourceRef": "REST Countries v3.1 cca3=RUS",
-      "famePercentile": 0.9767
+      "famePercentile": 1.0
     }
   ]
 }

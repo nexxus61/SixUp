@@ -81,9 +81,30 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (islands-area, 120 items, 3 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-19T21:26:12Z",
+      "retrievedAt": "2026-12-20T09:19:34Z",
       "sha256": "1bcf7f749ecfb53479ac1ce90916d98fa4d2e8b52650ef2cc959356fa19edea0",
       "bytes": 878581
+    },
+    {
+      "name": "English Wikipedia API: redirect targets of the enwiki titles for famePercentile (islands-area, 120 titles, 2 redirected, 3 requests)",
+      "url": "https://en.wikipedia.org/w/api.php",
+      "retrievedAt": "2026-12-20T09:19:35Z",
+      "sha256": "89e4d66cbeabc63dff0faba2510c41d07e1f5b05b16467de93619a9224465171",
+      "bytes": 5646
+    },
+    {
+      "name": "Wikimedia Pageviews API: 12-month median user views for famePercentile (islands-area, 120 titles, 2025-12..2026-11, 120 with data)",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user",
+      "retrievedAt": "2026-12-20T09:20:05Z",
+      "sha256": "87178a2c4e0561475d9776622602c4c8f88c4ed5e6f5b6681a82d42961f9b883",
+      "bytes": 216221
+    },
+    {
+      "name": "English Wikipedia API: Vital Articles levels (Talk page categories) for famePercentile (islands-area, 120 titles, 5 requests)",
+      "url": "https://en.wikipedia.org/w/api.php",
+      "retrievedAt": "2026-12-20T09:20:07Z",
+      "sha256": "9df8bd069fd91f5f8f70ade09a5d1bae492c329ec9af38f2d071e12ae4ce4f4b",
+      "bytes": 127071
     }
   ],
   "generatedAt": "2026-12-16T07:23:00Z",
@@ -97,7 +118,7 @@
       "value": 10,
       "display": "10 km²",
       "sourceRef": "Wikidata Q173292 P2046",
-      "famePercentile": 0.5882
+      "famePercentile": 0.5714
     },
     {
       "id": "Q25528",
@@ -106,7 +127,7 @@
       "value": 13,
       "display": "13 km²",
       "sourceRef": "Wikidata Q25528 P2046",
-      "famePercentile": 0.7353
+      "famePercentile": 0.6718
     },
     {
       "id": "Q131148",
@@ -115,7 +136,7 @@
       "value": 13,
       "display": "13 km²",
       "sourceRef": "Wikidata Q131148 P2046",
-      "famePercentile": 0.5336
+      "famePercentile": 0.3945
     },
     {
       "id": "Q104784",
@@ -124,7 +145,7 @@
       "value": 15,
       "display": "15 km²",
       "sourceRef": "Wikidata Q104784 P2046",
-      "famePercentile": 0.2689
+      "famePercentile": 0.4197
     },
     {
       "id": "Q107338",
@@ -133,7 +154,7 @@
       "value": 20,
       "display": "20 km²",
       "sourceRef": "Wikidata Q107338 P2046",
-      "famePercentile": 0.3109
+      "famePercentile": 0.2185
     },
     {
       "id": "Q26180",
@@ -142,7 +163,7 @@
       "value": 21,
       "display": "21 km²",
       "sourceRef": "Wikidata Q26180 P2046",
-      "famePercentile": 0.7605
+      "famePercentile": 0.5038
     },
     {
       "id": "Q184851",
@@ -151,7 +172,7 @@
       "value": 30,
       "display": "30 km²",
       "sourceRef": "Wikidata Q184851 P2046",
-      "famePercentile": 0.1471
+      "famePercentile": 0.8987
     },
     {
       "id": "Q25082",
@@ -160,7 +181,7 @@
       "value": 31,
       "display": "31 km²",
       "sourceRef": "Wikidata Q25082 P2046",
-      "famePercentile": 0.0252
+      "famePercentile": 0.0
     },
     {
       "id": "Q2486",
@@ -169,7 +190,7 @@
       "value": 31,
       "display": "31 km²",
       "sourceRef": "Wikidata Q2486 P2046",
-      "famePercentile": 0.1471
+      "famePercentile": 0.5878
     },
     {
       "id": "Q190053",
@@ -178,7 +199,7 @@
       "value": 34,
       "display": "34 km²",
       "sourceRef": "Wikidata Q190053 P2046",
-      "famePercentile": 0.2311
+      "famePercentile": 0.4706
     },
     {
       "id": "Q123076",
@@ -187,7 +208,7 @@
       "value": 44,
       "display": "44 km²",
       "sourceRef": "Wikidata Q123076 P2046",
-      "famePercentile": 0.4412
+      "famePercentile": 0.479
     },
     {
       "id": "Q189387",
@@ -196,7 +217,7 @@
       "value": 46,
       "display": "46 km²",
       "sourceRef": "Wikidata Q189387 P2046",
-      "famePercentile": 0.0924
+      "famePercentile": 0.2941
     },
     {
       "id": "Q23408",
@@ -205,7 +226,7 @@
       "value": 49,
       "display": "49 km²",
       "sourceRef": "Wikidata Q23408 P2046",
-      "famePercentile": 0.7101
+      "famePercentile": 0.7391
     },
     {
       "id": "Q3107",
@@ -214,7 +235,7 @@
       "value": 57,
       "display": "57 km²",
       "sourceRef": "Wikidata Q3107 P2046",
-      "famePercentile": 0.0546
+      "famePercentile": 0.0756
     },
     {
       "id": "Q1260331",
@@ -223,7 +244,7 @@
       "value": 60,
       "display": "60 km²",
       "sourceRef": "Wikidata Q1260331 P2046",
-      "famePercentile": 0.0252
+      "famePercentile": 1.0
     },
     {
       "id": "Q170488",
@@ -232,7 +253,7 @@
       "value": 67,
       "display": "67 km²",
       "sourceRef": "Wikidata Q170488 P2046",
-      "famePercentile": 0.3782
+      "famePercentile": 0.445
     },
     {
       "id": "Q129296",
@@ -241,7 +262,7 @@
       "value": 79,
       "display": "79 km²",
       "sourceRef": "Wikidata Q129296 P2046",
-      "famePercentile": 0.5588
+      "famePercentile": 0.8399
     },
     {
       "id": "Q19483",
@@ -250,7 +271,7 @@
       "value": 80,
       "display": "80 km²",
       "sourceRef": "Wikidata Q19483 P2046",
-      "famePercentile": 0.0042
+      "famePercentile": 0.3609
     },
     {
       "id": "Q191082",
@@ -259,7 +280,7 @@
       "value": 87,
       "display": "87 km²",
       "sourceRef": "Wikidata Q191082 P2046",
-      "famePercentile": 0.0924
+      "famePercentile": 0.1761
     },
     {
       "id": "Q25596",
@@ -268,7 +289,7 @@
       "value": 87,
       "display": "87 km²",
       "sourceRef": "Wikidata Q25596 P2046",
-      "famePercentile": 0.6513
+      "famePercentile": 0.8231
     },
     {
       "id": "Q46197",
@@ -277,7 +298,7 @@
       "value": 88,
       "display": "88 km²",
       "sourceRef": "Wikidata Q46197 P2046",
-      "famePercentile": 0.7101
+      "famePercentile": 0.8063
     },
     {
       "id": "Q13353",
@@ -286,7 +307,7 @@
       "value": 102,
       "display": "102 km²",
       "sourceRef": "Wikidata Q13353 P2046",
-      "famePercentile": 0.9286
+      "famePercentile": 0.9744
     },
     {
       "id": "Q190210",
@@ -295,7 +316,7 @@
       "value": 106,
       "display": "106 km²",
       "sourceRef": "Wikidata Q190210 P2046",
-      "famePercentile": 0.2017
+      "famePercentile": 0.487
     },
     {
       "id": "Q51679",
@@ -304,7 +325,7 @@
       "value": 115,
       "display": "115 km²",
       "sourceRef": "Wikidata Q51679 P2046",
-      "famePercentile": 0.5168
+      "famePercentile": 0.7811
     },
     {
       "id": "Q187471",
@@ -313,7 +334,7 @@
       "value": 117,
       "display": "117 km²",
       "sourceRef": "Wikidata Q187471 P2046",
-      "famePercentile": 0.3109
+      "famePercentile": 0.605
     },
     {
       "id": "Q34497",
@@ -322,7 +343,7 @@
       "value": 121,
       "display": "121 km²",
       "sourceRef": "Wikidata Q34497 P2046",
-      "famePercentile": 0.9076
+      "famePercentile": 0.9996
     },
     {
       "id": "Q46650",
@@ -331,7 +352,7 @@
       "value": 128,
       "display": "128 km²",
       "sourceRef": "Wikidata Q46650 P2046",
-      "famePercentile": 0.0252
+      "famePercentile": 0.4534
     },
     {
       "id": "Q31063",
@@ -340,7 +361,7 @@
       "value": 135,
       "display": "135 km²",
       "sourceRef": "Wikidata Q31063 P2046",
-      "famePercentile": 0.916
+      "famePercentile": 0.8483
     },
     {
       "id": "Q238752",
@@ -349,7 +370,7 @@
       "value": 161,
       "display": "161 km²",
       "sourceRef": "Wikidata Q238752 P2046",
-      "famePercentile": 0.3361
+      "famePercentile": 0.1508
     },
     {
       "id": "Q14452",
@@ -358,7 +379,7 @@
       "value": 164,
       "display": "164 km²",
       "sourceRef": "Wikidata Q14452 P2046",
-      "famePercentile": 0.9496
+      "famePercentile": 1.0
     },
     {
       "id": "Q201272",
@@ -367,7 +388,7 @@
       "value": 194,
       "display": "194 km²",
       "sourceRef": "Wikidata Q201272 P2046",
-      "famePercentile": 0.0546
+      "famePercentile": 0.0924
     },
     {
       "id": "Q45328",
@@ -376,7 +397,7 @@
       "value": 223,
       "display": "223 km²",
       "sourceRef": "Wikidata Q45328 P2046",
-      "famePercentile": 0.6723
+      "famePercentile": 0.5798
     },
     {
       "id": "Q270375",
@@ -385,7 +406,7 @@
       "value": 229,
       "display": "229 km²",
       "sourceRef": "Wikidata Q270375 P2046",
-      "famePercentile": 0.2017
+      "famePercentile": 0.4113
     },
     {
       "id": "Q1036287",
@@ -394,7 +415,7 @@
       "value": 269,
       "display": "269 km²",
       "sourceRef": "Wikidata Q1036287 P2046",
-      "famePercentile": 0.0546
+      "famePercentile": 0.0672
     },
     {
       "id": "Q316390",
@@ -403,7 +424,7 @@
       "value": 281,
       "display": "281 km²",
       "sourceRef": "Wikidata Q316390 P2046",
-      "famePercentile": 0.1471
+      "famePercentile": 0.7643
     },
     {
       "id": "Q187027",
@@ -412,7 +433,7 @@
       "value": 290,
       "display": "290 km²",
       "sourceRef": "Wikidata Q187027 P2046",
-      "famePercentile": 0.3613
+      "famePercentile": 0.2937
     },
     {
       "id": "Q185111",
@@ -421,7 +442,7 @@
       "value": 300,
       "display": "300 km²",
       "sourceRef": "Wikidata Q185111 P2046",
-      "famePercentile": 0.0924
+      "famePercentile": 0.3273
     },
     {
       "id": "Q105967",
@@ -430,7 +451,7 @@
       "value": 370,
       "display": "370 km²",
       "sourceRef": "Wikidata Q105967 P2046",
-      "famePercentile": 0.3109
+      "famePercentile": 0.1092
     },
     {
       "id": "Q14056",
@@ -439,7 +460,7 @@
       "value": 377,
       "display": "377 km²",
       "sourceRef": "Wikidata Q14056 P2046",
-      "famePercentile": 0.7899
+      "famePercentile": 0.5962
     },
     {
       "id": "Q9679",
@@ -448,7 +469,7 @@
       "value": 380,
       "display": "380 km²",
       "sourceRef": "Wikidata Q9679 P2046",
-      "famePercentile": 0.6849
+      "famePercentile": 0.9408
     },
     {
       "id": "Q193331",
@@ -457,7 +478,7 @@
       "value": 388,
       "display": "388 km²",
       "sourceRef": "Wikidata Q193331 P2046",
-      "famePercentile": 0.0924
+      "famePercentile": 0.4282
     },
     {
       "id": "Q144880",
@@ -466,7 +487,7 @@
       "value": 406,
       "display": "406 km²",
       "sourceRef": "Wikidata Q144880 P2046",
-      "famePercentile": 0.2689
+      "famePercentile": 0.3105
     },
     {
       "id": "Q188527",
@@ -475,7 +496,7 @@
       "value": 428,
       "display": "428 km²",
       "sourceRef": "Wikidata Q188527 P2046",
-      "famePercentile": 0.3992
+      "famePercentile": 0.2349
     },
     {
       "id": "Q3255",
@@ -484,7 +505,7 @@
       "value": 445,
       "display": "445 km²",
       "sourceRef": "Wikidata Q3255 P2046",
-      "famePercentile": 0.1471
+      "famePercentile": 0.0336
     },
     {
       "id": "Q192483",
@@ -493,7 +514,7 @@
       "value": 476,
       "display": "476 km²",
       "sourceRef": "Wikidata Q192483 P2046",
-      "famePercentile": 0.0546
+      "famePercentile": 0.2181
     },
     {
       "id": "Q156882",
@@ -502,7 +523,7 @@
       "value": 476,
       "display": "476 km²",
       "sourceRef": "Wikidata Q156882 P2046",
-      "famePercentile": 0.479
+      "famePercentile": 0.2517
     },
     {
       "id": "Q188938",
@@ -511,7 +532,7 @@
       "value": 514,
       "display": "514 km²",
       "sourceRef": "Wikidata Q188938 P2046",
-      "famePercentile": 0.1471
+      "famePercentile": 0.1845
     },
     {
       "id": "Q16635",
@@ -529,7 +550,7 @@
       "value": 577,
       "display": "577 km²",
       "sourceRef": "Wikidata Q52631 P2046",
-      "famePercentile": 0.7605
+      "famePercentile": 0.8735
     },
     {
       "id": "Q769680",
@@ -538,7 +559,7 @@
       "value": 588,
       "display": "588 km²",
       "sourceRef": "Wikidata Q769680 P2046",
-      "famePercentile": 0.6303
+      "famePercentile": 0.2601
     },
     {
       "id": "Q146695",
@@ -547,7 +568,7 @@
       "value": 589,
       "display": "589 km²",
       "sourceRef": "Wikidata Q146695 P2046",
-      "famePercentile": 0.2689
+      "famePercentile": 0.2097
     },
     {
       "id": "Q121378",
@@ -556,7 +577,7 @@
       "value": 626,
       "display": "626 km²",
       "sourceRef": "Wikidata Q121378 P2046",
-      "famePercentile": 0.6849
+      "famePercentile": 0.8315
     },
     {
       "id": "Q52636",
@@ -565,7 +586,7 @@
       "value": 692,
       "display": "692 km²",
       "sourceRef": "Wikidata Q52636 P2046",
-      "famePercentile": 0.5882
+      "famePercentile": 0.5458
     },
     {
       "id": "Q201689",
@@ -574,7 +595,7 @@
       "value": 708,
       "display": "708 km²",
       "sourceRef": "Wikidata Q201689 P2046",
-      "famePercentile": 0.2689
+      "famePercentile": 0.3777
     },
     {
       "id": "Q178488",
@@ -583,7 +604,7 @@
       "value": 734,
       "display": "734 km²",
       "sourceRef": "Wikidata Q178488 P2046",
-      "famePercentile": 0.3361
+      "famePercentile": 0.2769
     },
     {
       "id": "Q168159",
@@ -592,7 +613,7 @@
       "value": 749,
       "display": "749 km²",
       "sourceRef": "Wikidata Q168159 P2046",
-      "famePercentile": 0.479
+      "famePercentile": 0.5542
     },
     {
       "id": "Q182432",
@@ -601,7 +622,7 @@
       "value": 791,
       "display": "791 km²",
       "sourceRef": "Wikidata Q182432 P2046",
-      "famePercentile": 0.4412
+      "famePercentile": 0.6634
     },
     {
       "id": "Q160483",
@@ -610,7 +631,7 @@
       "value": 842,
       "display": "842 km²",
       "sourceRef": "Wikidata Q160483 P2046",
-      "famePercentile": 0.4412
+      "famePercentile": 0.3525
     },
     {
       "id": "Q146530",
@@ -619,7 +640,7 @@
       "value": 989,
       "display": "989 km²",
       "sourceRef": "Wikidata Q146530 P2046",
-      "famePercentile": 0.3361
+      "famePercentile": 0.0168
     },
     {
       "id": "Q42000",
@@ -628,7 +649,7 @@
       "value": 1042,
       "display": "1,042 km²",
       "sourceRef": "Wikidata Q42000 P2046",
-      "famePercentile": 0.8235
+      "famePercentile": 0.9071
     },
     {
       "id": "Q600614",
@@ -637,7 +658,7 @@
       "value": 1208,
       "display": "1,208 km²",
       "sourceRef": "Wikidata Q600614 P2046",
-      "famePercentile": 0.5714
+      "famePercentile": 0.8567
     },
     {
       "id": "Q239276",
@@ -646,7 +667,7 @@
       "value": 1347,
       "display": "1,347 km²",
       "sourceRef": "Wikidata Q239276 P2046",
-      "famePercentile": 0.3613
+      "famePercentile": 0.0504
     },
     {
       "id": "Q43048",
@@ -655,7 +676,7 @@
       "value": 1400,
       "display": "1,400 km²",
       "sourceRef": "Wikidata Q43048 P2046",
-      "famePercentile": 0.7983
+      "famePercentile": 0.8147
     },
     {
       "id": "Q201026",
@@ -664,7 +685,7 @@
       "value": 1435,
       "display": "1,435 km²",
       "sourceRef": "Wikidata Q201026 P2046",
-      "famePercentile": 0.2017
+      "famePercentile": 0.6382
     },
     {
       "id": "Q131347",
@@ -673,7 +694,7 @@
       "value": 1545,
       "display": "1,545 km²",
       "sourceRef": "Wikidata Q131347 P2046",
-      "famePercentile": 0.479
+      "famePercentile": 0.6466
     },
     {
       "id": "Q178925",
@@ -682,7 +703,7 @@
       "value": 1560,
       "display": "1,560 km²",
       "sourceRef": "Wikidata Q178925 P2046",
-      "famePercentile": 0.5882
+      "famePercentile": 0.613
     },
     {
       "id": "Q192534",
@@ -691,7 +712,7 @@
       "value": 1633,
       "display": "1,633 km²",
       "sourceRef": "Wikidata Q192534 P2046",
-      "famePercentile": 0.3992
+      "famePercentile": 0.4786
     },
     {
       "id": "Q128087",
@@ -700,7 +721,7 @@
       "value": 1641,
       "display": "1,641 km²",
       "sourceRef": "Wikidata Q128087 P2046",
-      "famePercentile": 0.6134
+      "famePercentile": 0.7223
     },
     {
       "id": "Q107393",
@@ -709,7 +730,7 @@
       "value": 1656,
       "display": "1,656 km²",
       "sourceRef": "Wikidata Q107393 P2046",
-      "famePercentile": 0.2437
+      "famePercentile": 0.6971
     },
     {
       "id": "Q29151",
@@ -718,7 +739,7 @@
       "value": 1848,
       "display": "1,848 km²",
       "sourceRef": "Wikidata Q29151 P2046",
-      "famePercentile": 0.5
+      "famePercentile": 0.8479
     },
     {
       "id": "Q188705",
@@ -727,7 +748,7 @@
       "value": 1883,
       "display": "1,883 km²",
       "sourceRef": "Wikidata Q188705 P2046",
-      "famePercentile": 0.2311
+      "famePercentile": 0.6887
     },
     {
       "id": "Q205022",
@@ -736,7 +757,7 @@
       "value": 1935,
       "display": "1,935 km²",
       "sourceRef": "Wikidata Q205022 P2046",
-      "famePercentile": 0.1471
+      "famePercentile": 0.3861
     },
     {
       "id": "Q40846",
@@ -745,7 +766,7 @@
       "value": 2034,
       "display": "2,034 km²",
       "sourceRef": "Wikidata Q40846 P2046",
-      "famePercentile": 0.8613
+      "famePercentile": 0.9576
     },
     {
       "id": "Q17070",
@@ -754,7 +775,7 @@
       "value": 2512,
       "display": "2,512 km²",
       "sourceRef": "Wikidata Q17070 P2046",
-      "famePercentile": 0.9916
+      "famePercentile": 1.0
     },
     {
       "id": "Q951302",
@@ -763,7 +784,7 @@
       "value": 2672,
       "display": "2,672 km²",
       "sourceRef": "Wikidata Q951302 P2046",
-      "famePercentile": 0.5168
+      "famePercentile": 0.084
     },
     {
       "id": "Q1027830",
@@ -772,7 +793,7 @@
       "value": 2968,
       "display": "2,968 km²",
       "sourceRef": "Wikidata Q1027830 P2046",
-      "famePercentile": 0.7605
+      "famePercentile": 0.4618
     },
     {
       "id": "Q26503",
@@ -781,7 +802,7 @@
       "value": 2985,
       "display": "2,985 km²",
       "sourceRef": "Wikidata Q26503 P2046",
-      "famePercentile": 0.3992
+      "famePercentile": 0.0588
     },
     {
       "id": "Q18438",
@@ -790,7 +811,7 @@
       "value": 3566,
       "display": "3,566 km²",
       "sourceRef": "Wikidata Q18438 P2046",
-      "famePercentile": 0.5588
+      "famePercentile": 0.9492
     },
     {
       "id": "Q8828",
@@ -799,7 +820,7 @@
       "value": 3620,
       "display": "3,620 km²",
       "sourceRef": "Wikidata Q8828 P2046",
-      "famePercentile": 0.8403
+      "famePercentile": 0.9324
     },
     {
       "id": "Q173096",
@@ -808,7 +829,7 @@
       "value": 3670,
       "display": "3,670 km²",
       "sourceRef": "Wikidata Q173096 P2046",
-      "famePercentile": 0.3613
+      "famePercentile": 0.2853
     },
     {
       "id": "Q82859",
@@ -817,7 +838,7 @@
       "value": 3796,
       "display": "3,796 km²",
       "sourceRef": "Wikidata Q82859 P2046",
-      "famePercentile": 0.605
+      "famePercentile": 0.9655
     },
     {
       "id": "Q128323",
@@ -826,7 +847,7 @@
       "value": 4768,
       "display": "4,768 km²",
       "sourceRef": "Wikidata Q128323 P2046",
-      "famePercentile": 0.5
+      "famePercentile": 0.5626
     },
     {
       "id": "Q4648",
@@ -835,7 +856,7 @@
       "value": 5633,
       "display": "5,633 km²",
       "sourceRef": "Wikidata Q4648 P2046",
-      "famePercentile": 0.7605
+      "famePercentile": 1.0
     },
     {
       "id": "Q25535",
@@ -844,7 +865,7 @@
       "value": 7031,
       "display": "7,031 km²",
       "sourceRef": "Wikidata Q25535 P2046",
-      "famePercentile": 0.6303
+      "famePercentile": 0.5454
     },
     {
       "id": "Q106594",
@@ -853,7 +874,7 @@
       "value": 7600,
       "display": "7,600 km²",
       "sourceRef": "Wikidata Q106594 P2046",
-      "famePercentile": 0.2689
+      "famePercentile": 0.571
     },
     {
       "id": "Q34374",
@@ -862,7 +883,7 @@
       "value": 8336,
       "display": "8,336 km²",
       "sourceRef": "Wikidata Q34374 P2046",
-      "famePercentile": 0.9286
+      "famePercentile": 1.0
     },
     {
       "id": "Q201766",
@@ -871,7 +892,7 @@
       "value": 9318,
       "display": "9,318 km²",
       "sourceRef": "Wikidata Q201766 P2046",
-      "famePercentile": 0.0042
+      "famePercentile": 0.7139
     },
     {
       "id": "Q188489",
@@ -880,7 +901,7 @@
       "value": 10311,
       "display": "10,311 km²",
       "sourceRef": "Wikidata Q188489 P2046",
-      "famePercentile": 0.2017
+      "famePercentile": 0.4029
     },
     {
       "id": "Q68740",
@@ -889,7 +910,7 @@
       "value": 10434,
       "display": "10,434 km²",
       "sourceRef": "Wikidata Q68740 P2046",
-      "famePercentile": 0.4412
+      "famePercentile": 0.4702
     },
     {
       "id": "Q148440",
@@ -898,7 +919,7 @@
       "value": 13540,
       "display": "13,540 km²",
       "sourceRef": "Wikidata Q148440 P2046",
-      "famePercentile": 0.3992
+      "famePercentile": 0.2265
     },
     {
       "id": "Q186367",
@@ -907,7 +928,7 @@
       "value": 14386,
       "display": "14,386 km²",
       "sourceRef": "Wikidata Q186367 P2046",
-      "famePercentile": 0.1471
+      "famePercentile": 0.092
     },
     {
       "id": "Q13991",
@@ -916,7 +937,7 @@
       "value": 18297,
       "display": "18,297 km²",
       "sourceRef": "Wikidata Q13991 P2046",
-      "famePercentile": 0.8613
+      "famePercentile": 0.6294
     },
     {
       "id": "Q83067",
@@ -925,7 +946,7 @@
       "value": 30777,
       "display": "30,777 km²",
       "sourceRef": "Wikidata Q83067 P2046",
-      "famePercentile": 0.7353
+      "famePercentile": 0.3857
     },
     {
       "id": "Q170479",
@@ -934,7 +955,7 @@
       "value": 32134,
       "display": "32,134 km²",
       "sourceRef": "Wikidata Q170479 P2046",
-      "famePercentile": 0.5336
+      "famePercentile": 0.7055
     },
     {
       "id": "Q22502",
@@ -943,7 +964,7 @@
       "value": 35883,
       "display": "35,883 km²",
       "sourceRef": "Wikidata Q22502 P2046",
-      "famePercentile": 0.6513
+      "famePercentile": 0.2689
     },
     {
       "id": "Q59771",
@@ -952,7 +973,7 @@
       "value": 36520,
       "display": "36,520 km²",
       "sourceRef": "Wikidata Q59771 P2046",
-      "famePercentile": 0.4412
+      "famePercentile": 0.2429
     },
     {
       "id": "Q13987",
@@ -961,7 +982,7 @@
       "value": 36782,
       "display": "36,782 km²",
       "sourceRef": "Wikidata Q13987 P2046",
-      "famePercentile": 0.8739
+      "famePercentile": 0.7975
     },
     {
       "id": "Q21162",
@@ -970,7 +991,7 @@
       "value": 39044,
       "display": "39,044 km²",
       "sourceRef": "Wikidata Q21162 P2046",
-      "famePercentile": 0.2941
+      "famePercentile": 0.2433
     },
     {
       "id": "Q193264",
@@ -979,7 +1000,7 @@
       "value": 40100,
       "display": "40,100 km²",
       "sourceRef": "Wikidata Q193264 P2046",
-      "famePercentile": 0.1471
+      "famePercentile": 0.1252
     },
     {
       "id": "Q186841",
@@ -988,7 +1009,7 @@
       "value": 55247,
       "display": "55,247 km²",
       "sourceRef": "Wikidata Q186841 P2046",
-      "famePercentile": 0.0924
+      "famePercentile": 0.2013
     },
     {
       "id": "Q200226",
@@ -997,7 +1018,7 @@
       "value": 70028,
       "display": "70,028 km²",
       "sourceRef": "Wikidata Q200226 P2046",
-      "famePercentile": 0.2017
+      "famePercentile": 0.0584
     },
     {
       "id": "Q7792",
@@ -1006,7 +1027,7 @@
       "value": 74718,
       "display": "74,718 km²",
       "sourceRef": "Wikidata Q7792 P2046",
-      "famePercentile": 0.8067
+      "famePercentile": 0.8395
     },
     {
       "id": "Q25277",
@@ -1015,7 +1036,7 @@
       "value": 76420,
       "display": "76,420 km²",
       "sourceRef": "Wikidata Q25277 P2046",
-      "famePercentile": 0.8319
+      "famePercentile": 0.9151
     },
     {
       "id": "Q35581",
@@ -1024,7 +1045,7 @@
       "value": 77984,
       "display": "77,984 km²",
       "sourceRef": "Wikidata Q35581 P2046",
-      "famePercentile": 0.958
+      "famePercentile": 0.9739
     },
     {
       "id": "Q22890",
@@ -1033,7 +1054,7 @@
       "value": 84421,
       "display": "84,421 km²",
       "sourceRef": "Wikidata Q22890 P2046",
-      "famePercentile": 0.9706
+      "famePercentile": 1.0
     },
     {
       "id": "Q124873",
@@ -1042,7 +1063,7 @@
       "value": 97530,
       "display": "97,530 km²",
       "sourceRef": "Wikidata Q124873 P2046",
-      "famePercentile": 0.7815
+      "famePercentile": 0.7303
     },
     {
       "id": "Q48335",
@@ -1051,7 +1072,7 @@
       "value": 108860,
       "display": "108,860 km²",
       "sourceRef": "Wikidata Q48335 P2046",
-      "famePercentile": 0.7101
+      "famePercentile": 0.8059
     },
     {
       "id": "Q125384",
@@ -1060,7 +1081,7 @@
       "value": 109965,
       "display": "109,965 km²",
       "sourceRef": "Wikidata Q125384 P2046",
-      "famePercentile": 0.8151
+      "famePercentile": 0.5622
     },
     {
       "id": "Q118863",
@@ -1069,7 +1090,7 @@
       "value": 113729,
       "display": "113,729 km²",
       "sourceRef": "Wikidata Q118863 P2046",
-      "famePercentile": 0.7101
+      "famePercentile": 0.3521
     },
     {
       "id": "Q3757",
@@ -1078,7 +1099,7 @@
       "value": 128297,
       "display": "128,297 km²",
       "sourceRef": "Wikidata Q3757 P2046",
-      "famePercentile": 0.9706
+      "famePercentile": 1.0
     },
     {
       "id": "Q120755",
@@ -1087,7 +1108,7 @@
       "value": 150437,
       "display": "150,437 km²",
       "sourceRef": "Wikidata Q120755 P2046",
-      "famePercentile": 0.6639
+      "famePercentile": 0.4866
     },
     {
       "id": "Q3812",
@@ -1096,7 +1117,7 @@
       "value": 174600,
       "display": "174,600 km²",
       "sourceRef": "Wikidata Q3812 P2046",
-      "famePercentile": 0.8487
+      "famePercentile": 0.6546
     },
     {
       "id": "Q146841",
@@ -1105,7 +1126,7 @@
       "value": 196235,
       "display": "196,235 km²",
       "sourceRef": "Wikidata Q146841 P2046",
-      "famePercentile": 0.5462
+      "famePercentile": 0.4193
     },
     {
       "id": "Q158129",
@@ -1114,7 +1135,7 @@
       "value": 217291,
       "display": "217,291 km²",
       "sourceRef": "Wikidata Q158129 P2046",
-      "famePercentile": 0.4412
+      "famePercentile": 0.1676
     },
     {
       "id": "Q13989",
@@ -1123,7 +1144,7 @@
       "value": 227940,
       "display": "227,940 km²",
       "sourceRef": "Wikidata Q13989 P2046",
-      "famePercentile": 0.8992
+      "famePercentile": 0.7807
     },
     {
       "id": "Q23666",
@@ -1132,7 +1153,7 @@
       "value": 228938,
       "display": "228,938 km²",
       "sourceRef": "Wikidata Q23666 P2046",
-      "famePercentile": 0.9832
+      "famePercentile": 1.0
     },
     {
       "id": "Q3492",
@@ -1141,7 +1162,7 @@
       "value": 473481,
       "display": "473,481 km²",
       "sourceRef": "Wikidata Q3492 P2046",
-      "famePercentile": 0.9412
+      "famePercentile": 0.8227
     },
     {
       "id": "Q81178",
@@ -1150,7 +1171,7 @@
       "value": 507451,
       "display": "507,451 km²",
       "sourceRef": "Wikidata Q81178 P2046",
-      "famePercentile": 0.6303
+      "famePercentile": 0.5874
     },
     {
       "id": "Q36117",
@@ -1159,7 +1180,7 @@
       "value": 748168,
       "display": "748,168 km²",
       "sourceRef": "Wikidata Q36117 P2046",
-      "famePercentile": 0.8908
+      "famePercentile": 1.0
     },
     {
       "id": "Q40285",
@@ -1168,7 +1189,7 @@
       "value": 785753,
       "display": "785,753 km²",
       "sourceRef": "Wikidata Q40285 P2046",
-      "famePercentile": 0.8824
+      "famePercentile": 0.9403
     }
   ]
 }

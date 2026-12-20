@@ -36,9 +36,30 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (solar-system-bodies, 45 items, 1 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-19T21:26:42Z",
+      "retrievedAt": "2026-12-20T09:23:33Z",
       "sha256": "ba987fc666c129ce425ccb403214ba1b59c1637b67ac40c51b191b633b98db9b",
       "bytes": 508424
+    },
+    {
+      "name": "English Wikipedia API: redirect targets of the enwiki titles for famePercentile (solar-system-bodies, 45 titles, 0 redirected, 1 requests)",
+      "url": "https://en.wikipedia.org/w/api.php",
+      "retrievedAt": "2026-12-20T09:23:33Z",
+      "sha256": "5770945a639b98b421881f905ef2725d8a9f61a57c388861e596997696bdfad3",
+      "bytes": 2127
+    },
+    {
+      "name": "Wikimedia Pageviews API: 12-month median user views for famePercentile (solar-system-bodies, 45 titles, 2025-12..2026-11, 45 with data)",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user",
+      "retrievedAt": "2026-12-20T09:24:01Z",
+      "sha256": "b1b6f6259c6749c8e1ae63eac0a7938586692fd8f0ce9843976013d1bc168daa",
+      "bytes": 81821
+    },
+    {
+      "name": "English Wikipedia API: Vital Articles levels (Talk page categories) for famePercentile (solar-system-bodies, 45 titles, 2 requests)",
+      "url": "https://en.wikipedia.org/w/api.php",
+      "retrievedAt": "2026-12-20T09:24:02Z",
+      "sha256": "8c8dff4b7c3b30175da6a547d157d9390789f07944c2ae6d9b36ef6143378347",
+      "bytes": 64698
     }
   ],
   "generatedAt": "2026-12-15T19:05:14Z",
@@ -52,7 +73,7 @@
       "value": 11,
       "display": "11 km",
       "sourceRef": "Wikidata Q23054 P2386/P2120",
-      "famePercentile": 0.5455
+      "famePercentile": 0.85
     },
     {
       "id": "Q7548",
@@ -61,7 +82,7 @@
       "value": 12,
       "display": "12 km",
       "sourceRef": "Wikidata Q7548 P2386/P2120",
-      "famePercentile": 0.5682
+      "famePercentile": 0.4591
     },
     {
       "id": "Q16757",
@@ -70,7 +91,7 @@
       "value": 16,
       "display": "16 km",
       "sourceRef": "Wikidata Q16757 P2386/P2120",
-      "famePercentile": 0.0909
+      "famePercentile": 0.0227
     },
     {
       "id": "Q16711",
@@ -79,7 +100,7 @@
       "value": 17,
       "display": "17 km",
       "sourceRef": "Wikidata Q16711 P2386/P2120",
-      "famePercentile": 0.0114
+      "famePercentile": 0.3682
     },
     {
       "id": "Q7547",
@@ -88,7 +109,7 @@
       "value": 22,
       "display": "22 km",
       "sourceRef": "Wikidata Q7547 P2386/P2120",
-      "famePercentile": 0.6818
+      "famePercentile": 0.6182
     },
     {
       "id": "Q16755",
@@ -97,7 +118,7 @@
       "value": 43,
       "display": "43 km",
       "sourceRef": "Wikidata Q16755 P2386/P2120",
-      "famePercentile": 0.2045
+      "famePercentile": 0.1136
     },
     {
       "id": "Q16765",
@@ -106,7 +127,7 @@
       "value": 99,
       "display": "99 km",
       "sourceRef": "Wikidata Q16765 P2386/P2120",
-      "famePercentile": 0.0455
+      "famePercentile": 0.0
     },
     {
       "id": "Q3257",
@@ -115,7 +136,7 @@
       "value": 167,
       "display": "167 km",
       "sourceRef": "Wikidata Q3257 P2386/P2120",
-      "famePercentile": 0.0909
+      "famePercentile": 0.2273
     },
     {
       "id": "Q15034",
@@ -124,7 +145,7 @@
       "value": 406,
       "display": "406 km",
       "sourceRef": "Wikidata Q15034 P2386/P2120",
-      "famePercentile": 0.3068
+      "famePercentile": 0.3
     },
     {
       "id": "Q2640",
@@ -133,7 +154,7 @@
       "value": 407,
       "display": "407 km",
       "sourceRef": "Wikidata Q2640 P2386/P2120",
-      "famePercentile": 0.3068
+      "famePercentile": 0.1409
     },
     {
       "id": "Q16081",
@@ -142,7 +163,7 @@
       "value": 419,
       "display": "419 km",
       "sourceRef": "Wikidata Q16081 P2386/P2120",
-      "famePercentile": 0.0114
+      "famePercentile": 0.0455
     },
     {
       "id": "Q3352",
@@ -151,7 +172,7 @@
       "value": 470,
       "display": "470 km",
       "sourceRef": "Wikidata Q3352 P2386/P2120",
-      "famePercentile": 0.2045
+      "famePercentile": 0.3909
     },
     {
       "id": "Q3303",
@@ -160,7 +181,7 @@
       "value": 504,
       "display": "504 km",
       "sourceRef": "Wikidata Q3303 P2386/P2120",
-      "famePercentile": 0.4091
+      "famePercentile": 0.6227
     },
     {
       "id": "Q3002",
@@ -169,7 +190,7 @@
       "value": 512,
       "display": "512 km",
       "sourceRef": "Wikidata Q3002 P2386/P2120",
-      "famePercentile": 0.4318
+      "famePercentile": 0.3227
     },
     {
       "id": "Q3030",
@@ -178,7 +199,7 @@
       "value": 524,
       "display": "524 km",
       "sourceRef": "Wikidata Q3030 P2386/P2120",
-      "famePercentile": 0.4773
+      "famePercentile": 0.4818
     },
     {
       "id": "Q596",
@@ -187,7 +208,7 @@
       "value": 939,
       "display": "939 km",
       "sourceRef": "Wikidata Q596 P2386/P2120",
-      "famePercentile": 0.75
+      "famePercentile": 0.8045
     },
     {
       "id": "Q15610",
@@ -196,7 +217,7 @@
       "value": 1010,
       "display": "1,010 km",
       "sourceRef": "Wikidata Q15610 P2386/P2120",
-      "famePercentile": 0.3864
+      "famePercentile": 0.5955
     },
     {
       "id": "Q15047",
@@ -205,7 +226,7 @@
       "value": 1062,
       "display": "1,062 km",
       "sourceRef": "Wikidata Q15047 P2386/P2120",
-      "famePercentile": 0.0909
+      "famePercentile": 0.2545
     },
     {
       "id": "Q15040",
@@ -214,7 +235,7 @@
       "value": 1123,
       "display": "1,123 km",
       "sourceRef": "Wikidata Q15040 P2386/P2120",
-      "famePercentile": 0.25
+      "famePercentile": 0.2318
     },
     {
       "id": "Q3343",
@@ -223,7 +244,7 @@
       "value": 1157,
       "display": "1,157 km",
       "sourceRef": "Wikidata Q3343 P2386/P2120",
-      "famePercentile": 0.1477
+      "famePercentile": 0.1864
     },
     {
       "id": "Q3338",
@@ -232,7 +253,7 @@
       "value": 1169,
       "display": "1,169 km",
       "sourceRef": "Wikidata Q3338 P2386/P2120",
-      "famePercentile": 0.2045
+      "famePercentile": 0.1182
     },
     {
       "id": "Q6604",
@@ -241,7 +262,7 @@
       "value": 1210,
       "display": "1,210 km",
       "sourceRef": "Wikidata Q6604 P2386/P2120",
-      "famePercentile": 0.4545
+      "famePercentile": 0.55
     },
     {
       "id": "Q604",
@@ -250,7 +271,7 @@
       "value": 1456,
       "display": "1,456 km",
       "sourceRef": "Wikidata Q604 P2386/P2120",
-      "famePercentile": 0.6136
+      "famePercentile": 0.5045
     },
     {
       "id": "Q17958",
@@ -259,7 +280,7 @@
       "value": 1469,
       "display": "1,469 km",
       "sourceRef": "Wikidata Q17958 P2386/P2120",
-      "famePercentile": 0.1477
+      "famePercentile": 0.4364
     },
     {
       "id": "Q3332",
@@ -268,7 +289,7 @@
       "value": 1523,
       "display": "1,523 km",
       "sourceRef": "Wikidata Q3332 P2386/P2120",
-      "famePercentile": 0.3523
+      "famePercentile": 0.2091
     },
     {
       "id": "Q15050",
@@ -277,7 +298,7 @@
       "value": 1528,
       "display": "1,528 km",
       "sourceRef": "Wikidata Q15050 P2386/P2120",
-      "famePercentile": 0.2727
+      "famePercentile": 0.4136
     },
     {
       "id": "Q3322",
@@ -286,7 +307,7 @@
       "value": 1577,
       "display": "1,577 km",
       "sourceRef": "Wikidata Q3322 P2386/P2120",
-      "famePercentile": 0.3523
+      "famePercentile": 0.3455
     },
     {
       "id": "Q611",
@@ -295,7 +316,7 @@
       "value": 2326,
       "display": "2,326 km",
       "sourceRef": "Wikidata Q611 P2386/P2120",
-      "famePercentile": 0.7045
+      "famePercentile": 0.7364
     },
     {
       "id": "Q339",
@@ -304,7 +325,7 @@
       "value": 2372,
       "display": "2,372 km",
       "sourceRef": "Wikidata Q339 P2386/P2120",
-      "famePercentile": 0.7727
+      "famePercentile": 0.9636
     },
     {
       "id": "Q3359",
@@ -313,7 +334,7 @@
       "value": 2703,
       "display": "2,703 km",
       "sourceRef": "Wikidata Q3359 P2386/P2120",
-      "famePercentile": 0.5
+      "famePercentile": 0.6909
     },
     {
       "id": "Q3143",
@@ -322,7 +343,7 @@
       "value": 3122,
       "display": "3,122 km",
       "sourceRef": "Wikidata Q3143 P2386/P2120",
-      "famePercentile": 0.6591
+      "famePercentile": 0.7818
     },
     {
       "id": "Q405",
@@ -331,7 +352,7 @@
       "value": 3475,
       "display": "3,475 km",
       "sourceRef": "Wikidata Q405 P2386/P2120",
-      "famePercentile": 0.9545
+      "famePercentile": 1.0
     },
     {
       "id": "Q3123",
@@ -340,7 +361,7 @@
       "value": 3652,
       "display": "3,652 km",
       "sourceRef": "Wikidata Q3123 P2386/P2120",
-      "famePercentile": 0.6136
+      "famePercentile": 0.7136
     },
     {
       "id": "Q3134",
@@ -349,7 +370,7 @@
       "value": 4821,
       "display": "4,821 km",
       "sourceRef": "Wikidata Q3134 P2386/P2120",
-      "famePercentile": 0.5227
+      "famePercentile": 0.5773
     },
     {
       "id": "Q308",
@@ -358,7 +379,7 @@
       "value": 4878,
       "display": "4,878 km",
       "sourceRef": "Wikidata Q308 P2386/P2120",
-      "famePercentile": 0.8864
+      "famePercentile": 1.0
     },
     {
       "id": "Q2565",
@@ -367,7 +388,7 @@
       "value": 5148,
       "display": "5,148 km",
       "sourceRef": "Wikidata Q2565 P2386/P2120",
-      "famePercentile": 0.7273
+      "famePercentile": 0.8273
     },
     {
       "id": "Q3169",
@@ -376,7 +397,7 @@
       "value": 5262,
       "display": "5,262 km",
       "sourceRef": "Wikidata Q3169 P2386/P2120",
-      "famePercentile": 0.6136
+      "famePercentile": 0.7591
     },
     {
       "id": "Q111",
@@ -385,7 +406,7 @@
       "value": 6781,
       "display": "6,781 km",
       "sourceRef": "Wikidata Q111 P2386/P2120",
-      "famePercentile": 0.9318
+      "famePercentile": 1.0
     },
     {
       "id": "Q313",
@@ -394,7 +415,7 @@
       "value": 12104,
       "display": "12,104 km",
       "sourceRef": "Wikidata Q313 P2386/P2120",
-      "famePercentile": 0.9091
+      "famePercentile": 1.0
     },
     {
       "id": "Q2",
@@ -412,7 +433,7 @@
       "value": 49528,
       "display": "49,528 km",
       "sourceRef": "Wikidata Q332 P2386/P2120",
-      "famePercentile": 0.7955
+      "famePercentile": 0.9955
     },
     {
       "id": "Q324",
@@ -421,7 +442,7 @@
       "value": 50727,
       "display": "50,727 km",
       "sourceRef": "Wikidata Q324 P2386/P2120",
-      "famePercentile": 0.8295
+      "famePercentile": 0.9727
     },
     {
       "id": "Q193",
@@ -430,7 +451,7 @@
       "value": 116600,
       "display": "116,600 km",
       "sourceRef": "Wikidata Q193 P2386/P2120",
-      "famePercentile": 0.8295
+      "famePercentile": 1.0
     },
     {
       "id": "Q319",
@@ -439,7 +460,7 @@
       "value": 142984,
       "display": "142,984 km",
       "sourceRef": "Wikidata Q319 P2386/P2120",
-      "famePercentile": 0.8636
+      "famePercentile": 1.0
     },
     {
       "id": "Q525",
@@ -448,7 +469,7 @@
       "value": 1391400,
       "display": "1,391,400 km",
       "sourceRef": "Wikidata Q525 P2386/P2120",
-      "famePercentile": 0.9773
+      "famePercentile": 1.0
     }
   ]
 }

@@ -35,9 +35,30 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (chemical-elements, 80 items, 2 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-19T21:24:49Z",
-      "sha256": "7ea7a8d5febc2886b6b0f02827de5c72aaf45cc92f537515be8f44a146ee6b53",
-      "bytes": 977003
+      "retrievedAt": "2026-12-20T09:14:07Z",
+      "sha256": "b827128e374ea4d83691dddac5289086e25bfd2894f16ddb82cd63af37c51020",
+      "bytes": 977069
+    },
+    {
+      "name": "English Wikipedia API: redirect targets of the enwiki titles for famePercentile (chemical-elements, 80 titles, 0 redirected, 2 requests)",
+      "url": "https://en.wikipedia.org/w/api.php",
+      "retrievedAt": "2026-12-20T09:14:07Z",
+      "sha256": "35d871a77d117859b534a6f7366674cb09e87bced41110e2b9ab659a5f6a4a49",
+      "bytes": 3468
+    },
+    {
+      "name": "Wikimedia Pageviews API: 12-month median user views for famePercentile (chemical-elements, 80 titles, 2025-12..2026-11, 80 with data)",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user",
+      "retrievedAt": "2026-12-20T09:14:11Z",
+      "sha256": "98a1469c698583ae25fb6c7e662fa0492291d132b891603b6254975e1e8e5583",
+      "bytes": 142191
+    },
+    {
+      "name": "English Wikipedia API: Vital Articles levels (Talk page categories) for famePercentile (chemical-elements, 80 titles, 4 requests)",
+      "url": "https://en.wikipedia.org/w/api.php",
+      "retrievedAt": "2026-12-20T09:14:13Z",
+      "sha256": "dc46df7b5259a16f635b7c4c831592bb48b891edfc2aae54ffcdbb32d9246e6c",
+      "bytes": 105426
     }
   ],
   "generatedAt": "2026-12-15T19:05:14Z",
@@ -51,7 +72,7 @@
       "value": 1,
       "display": "Atomic #1",
       "sourceRef": "PubChem periodic table Z=1; Wikidata Q556",
-      "famePercentile": 0.962
+      "famePercentile": 1.0
     },
     {
       "id": "Q560",
@@ -60,7 +81,7 @@
       "value": 2,
       "display": "Atomic #2",
       "sourceRef": "PubChem periodic table Z=2; Wikidata Q560",
-      "famePercentile": 0.8987
+      "famePercentile": 0.9228
     },
     {
       "id": "Q568",
@@ -69,7 +90,7 @@
       "value": 3,
       "display": "Atomic #3",
       "sourceRef": "PubChem periodic table Z=3; Wikidata Q568",
-      "famePercentile": 0.8608
+      "famePercentile": 0.8975
     },
     {
       "id": "Q569",
@@ -78,7 +99,7 @@
       "value": 4,
       "display": "Atomic #4",
       "sourceRef": "PubChem periodic table Z=4; Wikidata Q569",
-      "famePercentile": 0.7848
+      "famePercentile": 0.5304
     },
     {
       "id": "Q618",
@@ -87,7 +108,7 @@
       "value": 5,
       "display": "Atomic #5",
       "sourceRef": "PubChem periodic table Z=5; Wikidata Q618",
-      "famePercentile": 0.6582
+      "famePercentile": 0.6823
     },
     {
       "id": "Q623",
@@ -96,7 +117,7 @@
       "value": 6,
       "display": "Atomic #6",
       "sourceRef": "PubChem periodic table Z=6; Wikidata Q623",
-      "famePercentile": 0.9241
+      "famePercentile": 1.0
     },
     {
       "id": "Q627",
@@ -105,7 +126,7 @@
       "value": 7,
       "display": "Atomic #7",
       "sourceRef": "PubChem periodic table Z=7; Wikidata Q627",
-      "famePercentile": 0.8861
+      "famePercentile": 0.9848
     },
     {
       "id": "Q629",
@@ -114,7 +135,7 @@
       "value": 8,
       "display": "Atomic #8",
       "sourceRef": "PubChem periodic table Z=8; Wikidata Q629",
-      "famePercentile": 0.9494
+      "famePercentile": 1.0
     },
     {
       "id": "Q650",
@@ -123,7 +144,7 @@
       "value": 9,
       "display": "Atomic #9",
       "sourceRef": "PubChem periodic table Z=9; Wikidata Q650",
-      "famePercentile": 0.6962
+      "famePercentile": 0.4418
     },
     {
       "id": "Q654",
@@ -132,7 +153,7 @@
       "value": 10,
       "display": "Atomic #10",
       "sourceRef": "PubChem periodic table Z=10; Wikidata Q654",
-      "famePercentile": 0.7658
+      "famePercentile": 0.5177
     },
     {
       "id": "Q658",
@@ -141,7 +162,7 @@
       "value": 11,
       "display": "Atomic #11",
       "sourceRef": "PubChem periodic table Z=11; Wikidata Q658",
-      "famePercentile": 0.8228
+      "famePercentile": 0.8595
     },
     {
       "id": "Q660",
@@ -150,7 +171,7 @@
       "value": 12,
       "display": "Atomic #12",
       "sourceRef": "PubChem periodic table Z=12; Wikidata Q660",
-      "famePercentile": 0.7405
+      "famePercentile": 0.7076
     },
     {
       "id": "Q663",
@@ -159,7 +180,7 @@
       "value": 13,
       "display": "Atomic #13",
       "sourceRef": "PubChem periodic table Z=13; Wikidata Q663",
-      "famePercentile": 0.9114
+      "famePercentile": 1.0
     },
     {
       "id": "Q670",
@@ -168,7 +189,7 @@
       "value": 14,
       "display": "Atomic #14",
       "sourceRef": "PubChem periodic table Z=14; Wikidata Q670",
-      "famePercentile": 0.7405
+      "famePercentile": 0.9722
     },
     {
       "id": "Q674",
@@ -177,7 +198,7 @@
       "value": 15,
       "display": "Atomic #15",
       "sourceRef": "PubChem periodic table Z=15; Wikidata Q674",
-      "famePercentile": 0.6962
+      "famePercentile": 0.7203
     },
     {
       "id": "Q682",
@@ -186,7 +207,7 @@
       "value": 16,
       "display": "Atomic #16",
       "sourceRef": "PubChem periodic table Z=16; Wikidata Q682",
-      "famePercentile": 0.8734
+      "famePercentile": 0.9861
     },
     {
       "id": "Q688",
@@ -195,7 +216,7 @@
       "value": 17,
       "display": "Atomic #17",
       "sourceRef": "PubChem periodic table Z=17; Wikidata Q688",
-      "famePercentile": 0.6709
+      "famePercentile": 0.7709
     },
     {
       "id": "Q696",
@@ -204,7 +225,7 @@
       "value": 18,
       "display": "Atomic #18",
       "sourceRef": "PubChem periodic table Z=18; Wikidata Q696",
-      "famePercentile": 0.6456
+      "famePercentile": 0.4924
     },
     {
       "id": "Q703",
@@ -213,7 +234,7 @@
       "value": 19,
       "display": "Atomic #19",
       "sourceRef": "PubChem periodic table Z=19; Wikidata Q703",
-      "famePercentile": 0.7215
+      "famePercentile": 0.8342
     },
     {
       "id": "Q706",
@@ -222,7 +243,7 @@
       "value": 20,
       "display": "Atomic #20",
       "sourceRef": "PubChem periodic table Z=20; Wikidata Q706",
-      "famePercentile": 0.7975
+      "famePercentile": 0.5051
     },
     {
       "id": "Q713",
@@ -231,7 +252,7 @@
       "value": 21,
       "display": "Atomic #21",
       "sourceRef": "PubChem periodic table Z=21; Wikidata Q713",
-      "famePercentile": 0.4051
+      "famePercentile": 0.2013
     },
     {
       "id": "Q716",
@@ -240,7 +261,7 @@
       "value": 22,
       "display": "Atomic #22",
       "sourceRef": "PubChem periodic table Z=22; Wikidata Q716",
-      "famePercentile": 0.6329
+      "famePercentile": 0.8089
     },
     {
       "id": "Q722",
@@ -249,7 +270,7 @@
       "value": 23,
       "display": "Atomic #23",
       "sourceRef": "PubChem periodic table Z=23; Wikidata Q722",
-      "famePercentile": 0.5127
+      "famePercentile": 0.3911
     },
     {
       "id": "Q725",
@@ -258,7 +279,7 @@
       "value": 24,
       "display": "Atomic #24",
       "sourceRef": "PubChem periodic table Z=24; Wikidata Q725",
-      "famePercentile": 0.6139
+      "famePercentile": 0.6696
     },
     {
       "id": "Q731",
@@ -267,7 +288,7 @@
       "value": 25,
       "display": "Atomic #25",
       "sourceRef": "PubChem periodic table Z=25; Wikidata Q731",
-      "famePercentile": 0.557
+      "famePercentile": 0.5684
     },
     {
       "id": "Q677",
@@ -276,7 +297,7 @@
       "value": 26,
       "display": "Atomic #26",
       "sourceRef": "PubChem periodic table Z=26; Wikidata Q677",
-      "famePercentile": 0.9873
+      "famePercentile": 1.0
     },
     {
       "id": "Q740",
@@ -285,7 +306,7 @@
       "value": 27,
       "display": "Atomic #27",
       "sourceRef": "PubChem periodic table Z=27; Wikidata Q740",
-      "famePercentile": 0.5886
+      "famePercentile": 0.8215
     },
     {
       "id": "Q744",
@@ -294,7 +315,7 @@
       "value": 28,
       "display": "Atomic #28",
       "sourceRef": "PubChem periodic table Z=28; Wikidata Q744",
-      "famePercentile": 0.557
+      "famePercentile": 0.6316
     },
     {
       "id": "Q753",
@@ -303,7 +324,7 @@
       "value": 29,
       "display": "Atomic #29",
       "sourceRef": "PubChem periodic table Z=29; Wikidata Q753",
-      "famePercentile": 0.9367
+      "famePercentile": 1.0
     },
     {
       "id": "Q758",
@@ -312,7 +333,7 @@
       "value": 30,
       "display": "Atomic #30",
       "sourceRef": "PubChem periodic table Z=30; Wikidata Q758",
-      "famePercentile": 0.7658
+      "famePercentile": 0.7329
     },
     {
       "id": "Q861",
@@ -321,7 +342,7 @@
       "value": 31,
       "display": "Atomic #31",
       "sourceRef": "PubChem periodic table Z=31; Wikidata Q861",
-      "famePercentile": 0.5127
+      "famePercentile": 0.4671
     },
     {
       "id": "Q867",
@@ -330,7 +351,7 @@
       "value": 32,
       "display": "Atomic #32",
       "sourceRef": "PubChem periodic table Z=32; Wikidata Q867",
-      "famePercentile": 0.3544
+      "famePercentile": 0.3278
     },
     {
       "id": "Q871",
@@ -339,7 +360,7 @@
       "value": 33,
       "display": "Atomic #33",
       "sourceRef": "PubChem periodic table Z=33; Wikidata Q871",
-      "famePercentile": 0.5886
+      "famePercentile": 0.7835
     },
     {
       "id": "Q876",
@@ -348,7 +369,7 @@
       "value": 34,
       "display": "Atomic #34",
       "sourceRef": "PubChem periodic table Z=34; Wikidata Q876",
-      "famePercentile": 0.4367
+      "famePercentile": 0.619
     },
     {
       "id": "Q879",
@@ -357,7 +378,7 @@
       "value": 35,
       "display": "Atomic #35",
       "sourceRef": "PubChem periodic table Z=35; Wikidata Q879",
-      "famePercentile": 0.462
+      "famePercentile": 0.543
     },
     {
       "id": "Q888",
@@ -366,7 +387,7 @@
       "value": 36,
       "display": "Atomic #36",
       "sourceRef": "PubChem periodic table Z=36; Wikidata Q888",
-      "famePercentile": 0.5316
+      "famePercentile": 0.3405
     },
     {
       "id": "Q895",
@@ -375,7 +396,7 @@
       "value": 37,
       "display": "Atomic #37",
       "sourceRef": "PubChem periodic table Z=37; Wikidata Q895",
-      "famePercentile": 0.3544
+      "famePercentile": 0.1759
     },
     {
       "id": "Q938",
@@ -384,7 +405,7 @@
       "value": 38,
       "display": "Atomic #38",
       "sourceRef": "PubChem periodic table Z=38; Wikidata Q938",
-      "famePercentile": 0.4051
+      "famePercentile": 0.2392
     },
     {
       "id": "Q941",
@@ -393,7 +414,7 @@
       "value": 39,
       "display": "Atomic #39",
       "sourceRef": "PubChem periodic table Z=39; Wikidata Q941",
-      "famePercentile": 0.1835
+      "famePercentile": 0.2646
     },
     {
       "id": "Q1038",
@@ -402,7 +423,7 @@
       "value": 40,
       "display": "Atomic #40",
       "sourceRef": "PubChem periodic table Z=40; Wikidata Q1038",
-      "famePercentile": 0.1013
+      "famePercentile": 0.3025
     },
     {
       "id": "Q1046",
@@ -411,7 +432,7 @@
       "value": 41,
       "display": "Atomic #41",
       "sourceRef": "PubChem periodic table Z=41; Wikidata Q1046",
-      "famePercentile": 0.2722
+      "famePercentile": 0.2772
     },
     {
       "id": "Q1053",
@@ -420,7 +441,7 @@
       "value": 42,
       "display": "Atomic #42",
       "sourceRef": "PubChem periodic table Z=42; Wikidata Q1053",
-      "famePercentile": 0.2215
+      "famePercentile": 0.5557
     },
     {
       "id": "Q1054",
@@ -429,7 +450,7 @@
       "value": 43,
       "display": "Atomic #43",
       "sourceRef": "PubChem periodic table Z=43; Wikidata Q1054",
-      "famePercentile": 0.1456
+      "famePercentile": 0.3152
     },
     {
       "id": "Q1086",
@@ -438,7 +459,7 @@
       "value": 44,
       "display": "Atomic #44",
       "sourceRef": "PubChem periodic table Z=44; Wikidata Q1086",
-      "famePercentile": 0.1013
+      "famePercentile": 0.1633
     },
     {
       "id": "Q1087",
@@ -447,7 +468,7 @@
       "value": 45,
       "display": "Atomic #45",
       "sourceRef": "PubChem periodic table Z=45; Wikidata Q1087",
-      "famePercentile": 0.1013
+      "famePercentile": 0.3532
     },
     {
       "id": "Q1089",
@@ -456,7 +477,7 @@
       "value": 46,
       "display": "Atomic #46",
       "sourceRef": "PubChem periodic table Z=46; Wikidata Q1089",
-      "famePercentile": 0.2405
+      "famePercentile": 0.657
     },
     {
       "id": "Q1090",
@@ -465,7 +486,7 @@
       "value": 47,
       "display": "Atomic #47",
       "sourceRef": "PubChem periodic table Z=47; Wikidata Q1090",
-      "famePercentile": 0.9747
+      "famePercentile": 1.0
     },
     {
       "id": "Q1091",
@@ -474,7 +495,7 @@
       "value": 48,
       "display": "Atomic #48",
       "sourceRef": "PubChem periodic table Z=48; Wikidata Q1091",
-      "famePercentile": 0.4051
+      "famePercentile": 0.3785
     },
     {
       "id": "Q1094",
@@ -483,7 +504,7 @@
       "value": 49,
       "display": "Atomic #49",
       "sourceRef": "PubChem periodic table Z=49; Wikidata Q1094",
-      "famePercentile": 0.1013
+      "famePercentile": 0.2139
     },
     {
       "id": "Q1096",
@@ -492,7 +513,7 @@
       "value": 50,
       "display": "Atomic #50",
       "sourceRef": "PubChem periodic table Z=50; Wikidata Q1096",
-      "famePercentile": 0.8354
+      "famePercentile": 0.8468
     },
     {
       "id": "Q1099",
@@ -501,7 +522,7 @@
       "value": 51,
       "display": "Atomic #51",
       "sourceRef": "PubChem periodic table Z=51; Wikidata Q1099",
-      "famePercentile": 0.3544
+      "famePercentile": 0.9101
     },
     {
       "id": "Q1100",
@@ -510,7 +531,7 @@
       "value": 52,
       "display": "Atomic #52",
       "sourceRef": "PubChem periodic table Z=52; Wikidata Q1100",
-      "famePercentile": 0.1835
+      "famePercentile": 0.2519
     },
     {
       "id": "Q1103",
@@ -519,7 +540,7 @@
       "value": 53,
       "display": "Atomic #53",
       "sourceRef": "PubChem periodic table Z=53; Wikidata Q1103",
-      "famePercentile": 0.6139
+      "famePercentile": 0.6949
     },
     {
       "id": "Q1106",
@@ -528,7 +549,7 @@
       "value": 54,
       "display": "Atomic #54",
       "sourceRef": "PubChem periodic table Z=54; Wikidata Q1106",
-      "famePercentile": 0.3544
+      "famePercentile": 0.7582
     },
     {
       "id": "Q1108",
@@ -537,7 +558,7 @@
       "value": 55,
       "display": "Atomic #55",
       "sourceRef": "PubChem periodic table Z=55; Wikidata Q1108",
-      "famePercentile": 0.3544
+      "famePercentile": 0.4544
     },
     {
       "id": "Q1112",
@@ -546,7 +567,7 @@
       "value": 56,
       "display": "Atomic #56",
       "sourceRef": "PubChem periodic table Z=56; Wikidata Q1112",
-      "famePercentile": 0.4873
+      "famePercentile": 0.2266
     },
     {
       "id": "Q1801",
@@ -555,7 +576,7 @@
       "value": 57,
       "display": "Atomic #57",
       "sourceRef": "PubChem periodic table Z=57; Wikidata Q1801",
-      "famePercentile": 0.0253
+      "famePercentile": 0.1253
     },
     {
       "id": "Q1396",
@@ -564,7 +585,7 @@
       "value": 63,
       "display": "Atomic #63",
       "sourceRef": "PubChem periodic table Z=63; Wikidata Q1396",
-      "famePercentile": 0.0
+      "famePercentile": 0.1
     },
     {
       "id": "Q1119",
@@ -573,7 +594,7 @@
       "value": 72,
       "display": "Atomic #72",
       "sourceRef": "PubChem periodic table Z=72; Wikidata Q1119",
-      "famePercentile": 0.1835
+      "famePercentile": 0.138
     },
     {
       "id": "Q1123",
@@ -582,7 +603,7 @@
       "value": 73,
       "display": "Atomic #73",
       "sourceRef": "PubChem periodic table Z=73; Wikidata Q1123",
-      "famePercentile": 0.1835
+      "famePercentile": 0.4165
     },
     {
       "id": "Q743",
@@ -591,7 +612,7 @@
       "value": 74,
       "display": "Atomic #74",
       "sourceRef": "PubChem periodic table Z=74; Wikidata Q743",
-      "famePercentile": 0.3038
+      "famePercentile": 1.0
     },
     {
       "id": "Q737",
@@ -600,7 +621,7 @@
       "value": 75,
       "display": "Atomic #75",
       "sourceRef": "PubChem periodic table Z=75; Wikidata Q737",
-      "famePercentile": 0.0253
+      "famePercentile": 0.1886
     },
     {
       "id": "Q751",
@@ -609,7 +630,7 @@
       "value": 76,
       "display": "Atomic #76",
       "sourceRef": "PubChem periodic table Z=76; Wikidata Q751",
-      "famePercentile": 0.2215
+      "famePercentile": 0.5937
     },
     {
       "id": "Q877",
@@ -618,7 +639,7 @@
       "value": 77,
       "display": "Atomic #77",
       "sourceRef": "PubChem periodic table Z=77; Wikidata Q877",
-      "famePercentile": 0.2722
+      "famePercentile": 0.6443
     },
     {
       "id": "Q880",
@@ -627,7 +648,7 @@
       "value": 78,
       "display": "Atomic #78",
       "sourceRef": "PubChem periodic table Z=78; Wikidata Q880",
-      "famePercentile": 0.557
+      "famePercentile": 0.9354
     },
     {
       "id": "Q897",
@@ -645,7 +666,7 @@
       "value": 80,
       "display": "Atomic #80",
       "sourceRef": "PubChem periodic table Z=80; Wikidata Q925",
-      "famePercentile": 0.8101
+      "famePercentile": 1.0
     },
     {
       "id": "Q932",
@@ -654,7 +675,7 @@
       "value": 81,
       "display": "Atomic #81",
       "sourceRef": "PubChem periodic table Z=81; Wikidata Q932",
-      "famePercentile": 0.0253
+      "famePercentile": 0.3658
     },
     {
       "id": "Q708",
@@ -663,7 +684,7 @@
       "value": 82,
       "display": "Atomic #82",
       "sourceRef": "PubChem periodic table Z=82; Wikidata Q708",
-      "famePercentile": 0.8481
+      "famePercentile": 0.9734
     },
     {
       "id": "Q942",
@@ -672,7 +693,7 @@
       "value": 83,
       "display": "Atomic #83",
       "sourceRef": "PubChem periodic table Z=83; Wikidata Q942",
-      "famePercentile": 0.3165
+      "famePercentile": 0.7962
     },
     {
       "id": "Q979",
@@ -681,7 +702,7 @@
       "value": 84,
       "display": "Atomic #84",
       "sourceRef": "PubChem periodic table Z=84; Wikidata Q979",
-      "famePercentile": 0.2722
+      "famePercentile": 0.4797
     },
     {
       "id": "Q999",
@@ -690,7 +711,7 @@
       "value": 85,
       "display": "Atomic #85",
       "sourceRef": "PubChem periodic table Z=85; Wikidata Q999",
-      "famePercentile": 0.1456
+      "famePercentile": 0.4291
     },
     {
       "id": "Q1133",
@@ -699,7 +720,7 @@
       "value": 86,
       "display": "Atomic #86",
       "sourceRef": "PubChem periodic table Z=86; Wikidata Q1133",
-      "famePercentile": 0.4367
+      "famePercentile": 0.6063
     },
     {
       "id": "Q671",
@@ -708,7 +729,7 @@
       "value": 87,
       "display": "Atomic #87",
       "sourceRef": "PubChem periodic table Z=87; Wikidata Q671",
-      "famePercentile": 0.462
+      "famePercentile": 0.2899
     },
     {
       "id": "Q1128",
@@ -717,7 +738,7 @@
       "value": 88,
       "display": "Atomic #88",
       "sourceRef": "PubChem periodic table Z=88; Wikidata Q1128",
-      "famePercentile": 0.4873
+      "famePercentile": 0.581
     },
     {
       "id": "Q1121",
@@ -726,7 +747,7 @@
       "value": 89,
       "display": "Atomic #89",
       "sourceRef": "PubChem periodic table Z=89; Wikidata Q1121",
-      "famePercentile": 0.057
+      "famePercentile": 0.1127
     },
     {
       "id": "Q1115",
@@ -735,7 +756,7 @@
       "value": 90,
       "display": "Atomic #90",
       "sourceRef": "PubChem periodic table Z=90; Wikidata Q1115",
-      "famePercentile": 0.1013
+      "famePercentile": 0.4038
     },
     {
       "id": "Q1098",
@@ -744,7 +765,7 @@
       "value": 92,
       "display": "Atomic #92",
       "sourceRef": "PubChem periodic table Z=92; Wikidata Q1098",
-      "famePercentile": 0.6962
+      "famePercentile": 0.9608
     },
     {
       "id": "Q1105",
@@ -753,7 +774,7 @@
       "value": 93,
       "display": "Atomic #93",
       "sourceRef": "PubChem periodic table Z=93; Wikidata Q1105",
-      "famePercentile": 0.057
+      "famePercentile": 0.1506
     },
     {
       "id": "Q1102",
@@ -762,7 +783,7 @@
       "value": 94,
       "display": "Atomic #94",
       "sourceRef": "PubChem periodic table Z=94; Wikidata Q1102",
-      "famePercentile": 0.2722
+      "famePercentile": 0.7456
     }
   ]
 }

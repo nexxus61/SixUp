@@ -44,9 +44,30 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (capitals-latitude, 120 items, 3 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-19T21:24:46Z",
-      "sha256": "1a976d76282d765190dcf9935274731ce874294e6ef4dbc133b4ee2287b80f35",
-      "bytes": 1973033
+      "retrievedAt": "2026-12-20T09:13:12Z",
+      "sha256": "b6f54dbf15a93bae3e928cb1c40e67dca95679f5c2ccbb38b8ade3b46e31013e",
+      "bytes": 1973099
+    },
+    {
+      "name": "English Wikipedia API: redirect targets of the enwiki titles for famePercentile (capitals-latitude, 120 titles, 0 redirected, 3 requests)",
+      "url": "https://en.wikipedia.org/w/api.php",
+      "retrievedAt": "2026-12-20T09:13:13Z",
+      "sha256": "240e9d06d34c214a5080cc32b881355f58d06c92f18f3757b03a215e668b5892",
+      "bytes": 5239
+    },
+    {
+      "name": "Wikimedia Pageviews API: 12-month median user views for famePercentile (capitals-latitude, 120 titles, 2025-12..2026-11, 120 with data)",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user",
+      "retrievedAt": "2026-12-20T09:14:02Z",
+      "sha256": "d0db81b0ad991129ccc8c1df162551f9f954b5e93812d6ab17bda9ae95547e94",
+      "bytes": 213793
+    },
+    {
+      "name": "English Wikipedia API: Vital Articles levels (Talk page categories) for famePercentile (capitals-latitude, 120 titles, 5 requests)",
+      "url": "https://en.wikipedia.org/w/api.php",
+      "retrievedAt": "2026-12-20T09:14:04Z",
+      "sha256": "9032b2a2535a54bdb61f76dc05f8f4178af13e67f269cbd8555352c50c7b106e",
+      "bytes": 154665
     }
   ],
   "generatedAt": "2026-12-15T16:50:04Z",
@@ -60,7 +81,7 @@
       "value": 64.15,
       "display": "64.2° N",
       "sourceRef": "REST Countries cca3=ISL; Wikidata Q1764 P625",
-      "famePercentile": 0.521
+      "famePercentile": 0.7391
     },
     {
       "id": "FIN",
@@ -69,7 +90,7 @@
       "value": 60.17,
       "display": "60.2° N",
       "sourceRef": "REST Countries cca3=FIN; Wikidata Q1757 P625",
-      "famePercentile": 0.8992
+      "famePercentile": 0.7134
     },
     {
       "id": "NOR",
@@ -78,7 +99,7 @@
       "value": 59.92,
       "display": "59.9° N",
       "sourceRef": "REST Countries cca3=NOR; Wikidata Q585 P625",
-      "famePercentile": 0.7185
+      "famePercentile": 0.7975
     },
     {
       "id": "EST",
@@ -87,7 +108,7 @@
       "value": 59.43,
       "display": "59.4° N",
       "sourceRef": "REST Countries cca3=EST; Wikidata Q1770 P625",
-      "famePercentile": 0.6387
+      "famePercentile": 0.621
     },
     {
       "id": "SWE",
@@ -96,7 +117,7 @@
       "value": 59.33,
       "display": "59.3° N",
       "sourceRef": "REST Countries cca3=SWE; Wikidata Q1754 P625",
-      "famePercentile": 0.8487
+      "famePercentile": 0.8731
     },
     {
       "id": "LVA",
@@ -105,7 +126,7 @@
       "value": 56.95,
       "display": "57.0° N",
       "sourceRef": "REST Countries cca3=LVA; Wikidata Q1773 P625",
-      "famePercentile": 0.5798
+      "famePercentile": 0.495
     },
     {
       "id": "RUS",
@@ -114,7 +135,7 @@
       "value": 55.75,
       "display": "55.8° N",
       "sourceRef": "REST Countries cca3=RUS; Wikidata Q649 P625",
-      "famePercentile": 0.9748
+      "famePercentile": 1.0
     },
     {
       "id": "DNK",
@@ -123,7 +144,7 @@
       "value": 55.67,
       "display": "55.7° N",
       "sourceRef": "REST Countries cca3=DNK; Wikidata Q1748 P625",
-      "famePercentile": 0.7311
+      "famePercentile": 0.9235
     },
     {
       "id": "LTU",
@@ -132,7 +153,7 @@
       "value": 54.68,
       "display": "54.7° N",
       "sourceRef": "REST Countries cca3=LTU; Wikidata Q216 P625",
-      "famePercentile": 0.6261
+      "famePercentile": 0.5202
     },
     {
       "id": "BLR",
@@ -141,7 +162,7 @@
       "value": 53.9,
       "display": "53.9° N",
       "sourceRef": "REST Countries cca3=BLR; Wikidata Q2280 P625",
-      "famePercentile": 0.6471
+      "famePercentile": 0.4697
     },
     {
       "id": "IRL",
@@ -150,7 +171,7 @@
       "value": 53.32,
       "display": "53.3° N",
       "sourceRef": "REST Countries cca3=IRL; Wikidata Q1761 P625",
-      "famePercentile": 0.6765
+      "famePercentile": 0.9655
     },
     {
       "id": "DEU",
@@ -159,7 +180,7 @@
       "value": 52.52,
       "display": "52.5° N",
       "sourceRef": "REST Countries cca3=DEU; Wikidata Q64 P625",
-      "famePercentile": 0.9664
+      "famePercentile": 1.0
     },
     {
       "id": "NLD",
@@ -168,7 +189,7 @@
       "value": 52.35,
       "display": "52.4° N",
       "sourceRef": "REST Countries cca3=NLD; Wikidata Q727 P625",
-      "famePercentile": 0.8739
+      "famePercentile": 0.9908
     },
     {
       "id": "POL",
@@ -177,7 +198,7 @@
       "value": 52.25,
       "display": "52.2° N",
       "sourceRef": "REST Countries cca3=POL; Wikidata Q270 P625",
-      "famePercentile": 0.8866
+      "famePercentile": 0.9067
     },
     {
       "id": "GBR",
@@ -186,7 +207,7 @@
       "value": 51.5,
       "display": "51.5° N",
       "sourceRef": "REST Countries cca3=GBR; Wikidata Q84 P625",
-      "famePercentile": 0.9916
+      "famePercentile": 1.0
     },
     {
       "id": "KAZ",
@@ -195,7 +216,7 @@
       "value": 51.16,
       "display": "51.2° N",
       "sourceRef": "REST Countries cca3=KAZ; Wikidata Q1520 P625",
-      "famePercentile": 0.542
+      "famePercentile": 0.5874
     },
     {
       "id": "BEL",
@@ -204,7 +225,7 @@
       "value": 50.83,
       "display": "50.8° N",
       "sourceRef": "REST Countries cca3=BEL; Wikidata Q239 P625",
-      "famePercentile": 0.6891
+      "famePercentile": 0.2433
     },
     {
       "id": "UKR",
@@ -213,7 +234,7 @@
       "value": 50.43,
       "display": "50.4° N",
       "sourceRef": "REST Countries cca3=UKR; Wikidata Q1899 P625",
-      "famePercentile": 0.8403
+      "famePercentile": 0.7303
     },
     {
       "id": "CZE",
@@ -222,7 +243,7 @@
       "value": 50.08,
       "display": "50.1° N",
       "sourceRef": "REST Countries cca3=CZE; Wikidata Q1085 P625",
-      "famePercentile": 0.8151
+      "famePercentile": 1.0
     },
     {
       "id": "LUX",
@@ -231,7 +252,7 @@
       "value": 49.6,
       "display": "49.6° N",
       "sourceRef": "REST Countries cca3=LUX; Wikidata Q1842 P625",
-      "famePercentile": 0.1092
+      "famePercentile": 0.1845
     },
     {
       "id": "FRA",
@@ -249,7 +270,7 @@
       "value": 48.2,
       "display": "48.2° N",
       "sourceRef": "REST Countries cca3=AUT; Wikidata Q1741 P625",
-      "famePercentile": 0.9076
+      "famePercentile": 0.9824
     },
     {
       "id": "SVK",
@@ -258,7 +279,7 @@
       "value": 48.15,
       "display": "48.1° N",
       "sourceRef": "REST Countries cca3=SVK; Wikidata Q1780 P625",
-      "famePercentile": 0.5798
+      "famePercentile": 0.6798
     },
     {
       "id": "MNG",
@@ -267,7 +288,7 @@
       "value": 47.92,
       "display": "47.9° N",
       "sourceRef": "REST Countries cca3=MNG; Wikidata Q23430 P625",
-      "famePercentile": 0.2731
+      "famePercentile": 0.7387
     },
     {
       "id": "HUN",
@@ -276,7 +297,7 @@
       "value": 47.5,
       "display": "47.5° N",
       "sourceRef": "REST Countries cca3=HUN; Wikidata Q1781 P625",
-      "famePercentile": 0.7731
+      "famePercentile": 0.9739
     },
     {
       "id": "LIE",
@@ -285,7 +306,7 @@
       "value": 47.13,
       "display": "47.1° N",
       "sourceRef": "REST Countries cca3=LIE; Wikidata Q1844 P625",
-      "famePercentile": 0.2227
+      "famePercentile": 0.0752
     },
     {
       "id": "MDA",
@@ -294,7 +315,7 @@
       "value": 47.01,
       "display": "47.0° N",
       "sourceRef": "REST Countries cca3=MDA; Wikidata Q21197 P625",
-      "famePercentile": 0.3109
+      "famePercentile": 0.2517
     },
     {
       "id": "CHE",
@@ -303,7 +324,7 @@
       "value": 46.92,
       "display": "46.9° N",
       "sourceRef": "REST Countries cca3=CHE; Wikidata Q70 P625",
-      "famePercentile": 0.437
+      "famePercentile": 0.3777
     },
     {
       "id": "SVN",
@@ -312,7 +333,7 @@
       "value": 46.05,
       "display": "46.0° N",
       "sourceRef": "REST Countries cca3=SVN; Wikidata Q437 P625",
-      "famePercentile": 0.4244
+      "famePercentile": 0.5626
     },
     {
       "id": "HRV",
@@ -321,7 +342,7 @@
       "value": 45.8,
       "display": "45.8° N",
       "sourceRef": "REST Countries cca3=HRV; Wikidata Q1435 P625",
-      "famePercentile": 0.521
+      "famePercentile": 0.5034
     },
     {
       "id": "CAN",
@@ -330,7 +351,7 @@
       "value": 45.42,
       "display": "45.4° N",
       "sourceRef": "REST Countries cca3=CAN; Wikidata Q1930 P625",
-      "famePercentile": 0.6555
+      "famePercentile": 0.8899
     },
     {
       "id": "SRB",
@@ -339,7 +360,7 @@
       "value": 44.83,
       "display": "44.8° N",
       "sourceRef": "REST Countries cca3=SRB; Wikidata Q3711 P625",
-      "famePercentile": 0.6261
+      "famePercentile": 0.8227
     },
     {
       "id": "ROU",
@@ -348,7 +369,7 @@
       "value": 44.43,
       "display": "44.4° N",
       "sourceRef": "REST Countries cca3=ROU; Wikidata Q19660 P625",
-      "famePercentile": 0.6639
+      "famePercentile": 0.6966
     },
     {
       "id": "BIH",
@@ -357,7 +378,7 @@
       "value": 43.87,
       "display": "43.9° N",
       "sourceRef": "REST Countries cca3=BIH; Wikidata Q11194 P625",
-      "famePercentile": 0.521
+      "famePercentile": 0.8059
     },
     {
       "id": "MCO",
@@ -366,7 +387,7 @@
       "value": 43.73,
       "display": "43.7° N",
       "sourceRef": "REST Countries cca3=MCO; Wikidata Q235 P625",
-      "famePercentile": 0.9496
+      "famePercentile": 1.0
     },
     {
       "id": "KGZ",
@@ -375,7 +396,7 @@
       "value": 42.87,
       "display": "42.9° N",
       "sourceRef": "REST Countries cca3=KGZ; Wikidata Q9361 P625",
-      "famePercentile": 0.2227
+      "famePercentile": 0.2181
     },
     {
       "id": "BGR",
@@ -384,7 +405,7 @@
       "value": 42.68,
       "display": "42.7° N",
       "sourceRef": "REST Countries cca3=BGR; Wikidata Q472 P625",
-      "famePercentile": 0.605
+      "famePercentile": 0.5958
     },
     {
       "id": "AND",
@@ -393,7 +414,7 @@
       "value": 42.5,
       "display": "42.5° N",
       "sourceRef": "REST Countries cca3=AND; Wikidata Q1863 P625",
-      "famePercentile": 0.2941
+      "famePercentile": 0.05
     },
     {
       "id": "MNE",
@@ -402,7 +423,7 @@
       "value": 42.43,
       "display": "42.4° N",
       "sourceRef": "REST Countries cca3=MNE; Wikidata Q23564 P625",
-      "famePercentile": 0.2857
+      "famePercentile": 0.1676
     },
     {
       "id": "MKD",
@@ -411,7 +432,7 @@
       "value": 42.0,
       "display": "42.0° N",
       "sourceRef": "REST Countries cca3=MKD; Wikidata Q384 P625",
-      "famePercentile": 0.3361
+      "famePercentile": 0.3861
     },
     {
       "id": "ITA",
@@ -420,7 +441,7 @@
       "value": 41.9,
       "display": "41.9° N",
       "sourceRef": "REST Countries cca3=ITA; Wikidata Q220 P625",
-      "famePercentile": 0.9832
+      "famePercentile": 1.0
     },
     {
       "id": "GEO",
@@ -429,7 +450,7 @@
       "value": 41.68,
       "display": "41.7° N",
       "sourceRef": "REST Countries cca3=GEO; Wikidata Q994 P625",
-      "famePercentile": 0.6134
+      "famePercentile": 0.705
     },
     {
       "id": "ALB",
@@ -438,7 +459,7 @@
       "value": 41.32,
       "display": "41.3° N",
       "sourceRef": "REST Countries cca3=ALB; Wikidata Q19689 P625",
-      "famePercentile": 0.8571
+      "famePercentile": 0.3357
     },
     {
       "id": "UZB",
@@ -447,7 +468,7 @@
       "value": 41.32,
       "display": "41.3° N",
       "sourceRef": "REST Countries cca3=UZB; Wikidata Q269 P625",
-      "famePercentile": 0.3109
+      "famePercentile": 0.6462
     },
     {
       "id": "ESP",
@@ -456,7 +477,7 @@
       "value": 40.4,
       "display": "40.4° N",
       "sourceRef": "REST Countries cca3=ESP; Wikidata Q2807 P625",
-      "famePercentile": 0.937
+      "famePercentile": 0.9571
     },
     {
       "id": "AZE",
@@ -465,7 +486,7 @@
       "value": 40.38,
       "display": "40.4° N",
       "sourceRef": "REST Countries cca3=AZE; Wikidata Q9248 P625",
-      "famePercentile": 0.7395
+      "famePercentile": 0.6714
     },
     {
       "id": "ARM",
@@ -474,7 +495,7 @@
       "value": 40.17,
       "display": "40.2° N",
       "sourceRef": "REST Countries cca3=ARM; Wikidata Q1953 P625",
-      "famePercentile": 0.479
+      "famePercentile": 0.5118
     },
     {
       "id": "TUR",
@@ -483,7 +504,7 @@
       "value": 39.93,
       "display": "39.9° N",
       "sourceRef": "REST Countries cca3=TUR; Wikidata Q3640 P625",
-      "famePercentile": 0.7185
+      "famePercentile": 0.6042
     },
     {
       "id": "CHN",
@@ -492,7 +513,7 @@
       "value": 39.92,
       "display": "39.9° N",
       "sourceRef": "REST Countries cca3=CHN; Wikidata Q956 P625",
-      "famePercentile": 0.937
+      "famePercentile": 1.0
     },
     {
       "id": "PRK",
@@ -501,7 +522,7 @@
       "value": 39.02,
       "display": "39.0° N",
       "sourceRef": "REST Countries cca3=PRK; Wikidata Q18808 P625",
-      "famePercentile": 0.3908
+      "famePercentile": 0.6546
     },
     {
       "id": "USA",
@@ -510,7 +531,7 @@
       "value": 38.89,
       "display": "38.9° N",
       "sourceRef": "REST Countries cca3=USA; Wikidata Q61 P625",
-      "famePercentile": 0.916
+      "famePercentile": 1.0
     },
     {
       "id": "PRT",
@@ -519,7 +540,7 @@
       "value": 38.72,
       "display": "38.7° N",
       "sourceRef": "REST Countries cca3=PRT; Wikidata Q597 P625",
-      "famePercentile": 0.8067
+      "famePercentile": 0.8815
     },
     {
       "id": "TJK",
@@ -528,7 +549,7 @@
       "value": 38.55,
       "display": "38.5° N",
       "sourceRef": "REST Countries cca3=TJK; Wikidata Q9365 P625",
-      "famePercentile": 0.1429
+      "famePercentile": 0.1424
     },
     {
       "id": "GRC",
@@ -537,7 +558,7 @@
       "value": 37.98,
       "display": "38.0° N",
       "sourceRef": "REST Countries cca3=GRC; Wikidata Q1524 P625",
-      "famePercentile": 0.8866
+      "famePercentile": 0.9403
     },
     {
       "id": "TKM",
@@ -546,7 +567,7 @@
       "value": 37.95,
       "display": "38.0° N",
       "sourceRef": "REST Countries cca3=TKM; Wikidata Q23438 P625",
-      "famePercentile": 0.2479
+      "famePercentile": 0.2265
     },
     {
       "id": "KOR",
@@ -555,7 +576,7 @@
       "value": 37.55,
       "display": "37.5° N",
       "sourceRef": "REST Countries cca3=KOR; Wikidata Q8684 P625",
-      "famePercentile": 0.7731
+      "famePercentile": 0.9319
     },
     {
       "id": "TUN",
@@ -564,7 +585,7 @@
       "value": 36.8,
       "display": "36.8° N",
       "sourceRef": "REST Countries cca3=TUN; Wikidata Q3572 P625",
-      "famePercentile": 0.1807
+      "famePercentile": 0.2597
     },
     {
       "id": "DZA",
@@ -573,7 +594,7 @@
       "value": 36.75,
       "display": "36.8° N",
       "sourceRef": "REST Countries cca3=DZA; Wikidata Q3561 P625",
-      "famePercentile": 0.5042
+      "famePercentile": 0.4613
     },
     {
       "id": "MLT",
@@ -582,7 +603,7 @@
       "value": 35.88,
       "display": "35.9° N",
       "sourceRef": "REST Countries cca3=MLT; Wikidata Q23800 P625",
-      "famePercentile": 0.1555
+      "famePercentile": 0.2937
     },
     {
       "id": "IRN",
@@ -591,7 +612,7 @@
       "value": 35.7,
       "display": "35.7° N",
       "sourceRef": "REST Countries cca3=IRN; Wikidata Q3616 P625",
-      "famePercentile": 0.6975
+      "famePercentile": 0.7471
     },
     {
       "id": "JPN",
@@ -600,7 +621,7 @@
       "value": 35.68,
       "display": "35.7° N",
       "sourceRef": "REST Countries cca3=JPN; Wikidata Q1490 P625",
-      "famePercentile": 0.9244
+      "famePercentile": 1.0
     },
     {
       "id": "CYP",
@@ -609,7 +630,7 @@
       "value": 35.17,
       "display": "35.2° N",
       "sourceRef": "REST Countries cca3=CYP; Wikidata Q3856 P625",
-      "famePercentile": 0.4118
+      "famePercentile": 0.3441
     },
     {
       "id": "AFG",
@@ -618,7 +639,7 @@
       "value": 34.52,
       "display": "34.5° N",
       "sourceRef": "REST Countries cca3=AFG; Wikidata Q5838 P625",
-      "famePercentile": 0.5966
+      "famePercentile": 0.4866
     },
     {
       "id": "MAR",
@@ -627,7 +648,7 @@
       "value": 34.02,
       "display": "34.0° N",
       "sourceRef": "REST Countries cca3=MAR; Wikidata Q3551 P625",
-      "famePercentile": 0.2731
+      "famePercentile": 0.3101
     },
     {
       "id": "LBN",
@@ -636,7 +657,7 @@
       "value": 33.87,
       "display": "33.9° N",
       "sourceRef": "REST Countries cca3=LBN; Wikidata Q3820 P625",
-      "famePercentile": 0.479
+      "famePercentile": 0.663
     },
     {
       "id": "PAK",
@@ -645,7 +666,7 @@
       "value": 33.68,
       "display": "33.7° N",
       "sourceRef": "REST Countries cca3=PAK; Wikidata Q1362 P625",
-      "famePercentile": 0.3361
+      "famePercentile": 0.5706
     },
     {
       "id": "SYR",
@@ -654,7 +675,7 @@
       "value": 33.5,
       "display": "33.5° N",
       "sourceRef": "REST Countries cca3=SYR; Wikidata Q3766 P625",
-      "famePercentile": 0.7059
+      "famePercentile": 0.7807
     },
     {
       "id": "IRQ",
@@ -663,7 +684,7 @@
       "value": 33.33,
       "display": "33.3° N",
       "sourceRef": "REST Countries cca3=IRQ; Wikidata Q1530 P625",
-      "famePercentile": 0.7521
+      "famePercentile": 0.7218
     },
     {
       "id": "LBY",
@@ -672,7 +693,7 @@
       "value": 32.88,
       "display": "32.9° N",
       "sourceRef": "REST Countries cca3=LBY; Wikidata Q3579 P625",
-      "famePercentile": 0.2479
+      "famePercentile": 0.3185
     },
     {
       "id": "JOR",
@@ -681,7 +702,7 @@
       "value": 31.95,
       "display": "31.9° N",
       "sourceRef": "REST Countries cca3=JOR; Wikidata Q3805 P625",
-      "famePercentile": 0.3109
+      "famePercentile": 0.3605
     },
     {
       "id": "EGY",
@@ -690,7 +711,7 @@
       "value": 30.05,
       "display": "30.1° N",
       "sourceRef": "REST Countries cca3=EGY; Wikidata Q85 P625",
-      "famePercentile": 0.7899
+      "famePercentile": 0.9395
     },
     {
       "id": "KWT",
@@ -699,7 +720,7 @@
       "value": 29.37,
       "display": "29.4° N",
       "sourceRef": "REST Countries cca3=KWT; Wikidata Q35178 P625",
-      "famePercentile": 0.0336
+      "famePercentile": 0.1756
     },
     {
       "id": "IND",
@@ -708,7 +729,7 @@
       "value": 28.6,
       "display": "28.6° N",
       "sourceRef": "REST Countries cca3=IND; Wikidata Q987 P625",
-      "famePercentile": 0.5546
+      "famePercentile": 0.8147
     },
     {
       "id": "NPL",
@@ -717,7 +738,7 @@
       "value": 27.72,
       "display": "27.7° N",
       "sourceRef": "REST Countries cca3=NPL; Wikidata Q3037 P625",
-      "famePercentile": 0.3571
+      "famePercentile": 0.5538
     },
     {
       "id": "BTN",
@@ -726,7 +747,7 @@
       "value": 27.47,
       "display": "27.5° N",
       "sourceRef": "REST Countries cca3=BTN; Wikidata Q9270 P625",
-      "famePercentile": 0.0462
+      "famePercentile": 0.0836
     },
     {
       "id": "BHR",
@@ -735,7 +756,7 @@
       "value": 26.23,
       "display": "26.2° N",
       "sourceRef": "REST Countries cca3=BHR; Wikidata Q3882 P625",
-      "famePercentile": 0.0462
+      "famePercentile": 0.1004
     },
     {
       "id": "QAT",
@@ -744,7 +765,7 @@
       "value": 25.28,
       "display": "25.3° N",
       "sourceRef": "REST Countries cca3=QAT; Wikidata Q3861 P625",
-      "famePercentile": 0.2479
+      "famePercentile": 0.5454
     },
     {
       "id": "SAU",
@@ -753,7 +774,7 @@
       "value": 24.65,
       "display": "24.6° N",
       "sourceRef": "REST Countries cca3=SAU; Wikidata Q3692 P625",
-      "famePercentile": 0.3361
+      "famePercentile": 0.8563
     },
     {
       "id": "ARE",
@@ -762,7 +783,7 @@
       "value": 24.47,
       "display": "24.5° N",
       "sourceRef": "REST Countries cca3=ARE; Wikidata Q1519 P625",
-      "famePercentile": 0.2479
+      "famePercentile": 0.8479
     },
     {
       "id": "BGD",
@@ -771,7 +792,7 @@
       "value": 23.72,
       "display": "23.7° N",
       "sourceRef": "REST Countries cca3=BGD; Wikidata Q1354 P625",
-      "famePercentile": 0.563
+      "famePercentile": 0.7639
     },
     {
       "id": "CUB",
@@ -780,7 +801,7 @@
       "value": 23.12,
       "display": "23.1° N",
       "sourceRef": "REST Countries cca3=CUB; Wikidata Q1563 P625",
-      "famePercentile": 0.3571
+      "famePercentile": 0.4193
     },
     {
       "id": "VNM",
@@ -789,7 +810,7 @@
       "value": 21.03,
       "display": "21.0° N",
       "sourceRef": "REST Countries cca3=VNM; Wikidata Q1858 P625",
-      "famePercentile": 0.4034
+      "famePercentile": 0.6294
     },
     {
       "id": "MEX",
@@ -798,7 +819,7 @@
       "value": 19.43,
       "display": "19.4° N",
       "sourceRef": "REST Countries cca3=MEX; Wikidata Q1489 P625",
-      "famePercentile": 0.7731
+      "famePercentile": 1.0
     },
     {
       "id": "LAO",
@@ -807,7 +828,7 @@
       "value": 17.97,
       "display": "18.0° N",
       "sourceRef": "REST Countries cca3=LAO; Wikidata Q9326 P625",
-      "famePercentile": 0.0966
+      "famePercentile": 0.2008
     },
     {
       "id": "SDN",
@@ -816,7 +837,7 @@
       "value": 15.6,
       "display": "15.6° N",
       "sourceRef": "REST Countries cca3=SDN; Wikidata Q1963 P625",
-      "famePercentile": 0.1933
+      "famePercentile": 0.3269
     },
     {
       "id": "ERI",
@@ -825,7 +846,7 @@
       "value": 15.33,
       "display": "15.3° N",
       "sourceRef": "REST Countries cca3=ERI; Wikidata Q3642 P625",
-      "famePercentile": 0.0252
+      "famePercentile": 0.1672
     },
     {
       "id": "SEN",
@@ -834,7 +855,7 @@
       "value": 14.73,
       "display": "14.7° N",
       "sourceRef": "REST Countries cca3=SEN; Wikidata Q3718 P625",
-      "famePercentile": 0.1261
+      "famePercentile": 0.3353
     },
     {
       "id": "PHL",
@@ -843,7 +864,7 @@
       "value": 14.6,
       "display": "14.6° N",
       "sourceRef": "REST Countries cca3=PHL; Wikidata Q1461 P625",
-      "famePercentile": 0.4538
+      "famePercentile": 0.8143
     },
     {
       "id": "THA",
@@ -852,7 +873,7 @@
       "value": 13.75,
       "display": "13.8° N",
       "sourceRef": "REST Countries cca3=THA; Wikidata Q1861 P625",
-      "famePercentile": 0.7983
+      "famePercentile": 1.0
     },
     {
       "id": "MLI",
@@ -861,7 +882,7 @@
       "value": 12.65,
       "display": "12.7° N",
       "sourceRef": "REST Countries cca3=MLI; Wikidata Q3703 P625",
-      "famePercentile": 0.1261
+      "famePercentile": 0.1588
     },
     {
       "id": "BFA",
@@ -870,7 +891,7 @@
       "value": 12.37,
       "display": "12.4° N",
       "sourceRef": "REST Countries cca3=BFA; Wikidata Q3777 P625",
-      "famePercentile": 0.0588
+      "famePercentile": 0.2261
     },
     {
       "id": "TCD",
@@ -879,7 +900,7 @@
       "value": 12.1,
       "display": "12.1° N",
       "sourceRef": "REST Countries cca3=TCD; Wikidata Q3659 P625",
-      "famePercentile": 0.0084
+      "famePercentile": 0.1168
     },
     {
       "id": "KHM",
@@ -888,7 +909,7 @@
       "value": 11.55,
       "display": "11.6° N",
       "sourceRef": "REST Countries cca3=KHM; Wikidata Q1850 P625",
-      "famePercentile": 0.1681
+      "famePercentile": 0.4109
     },
     {
       "id": "VEN",
@@ -897,7 +918,7 @@
       "value": 10.48,
       "display": "10.5° N",
       "sourceRef": "REST Countries cca3=VEN; Wikidata Q1533 P625",
-      "famePercentile": 0.4958
+      "famePercentile": 0.2849
     },
     {
       "id": "NGA",
@@ -906,7 +927,7 @@
       "value": 9.08,
       "display": "9.1° N",
       "sourceRef": "REST Countries cca3=NGA; Wikidata Q3787 P625",
-      "famePercentile": 0.3782
+      "famePercentile": 0.3689
     },
     {
       "id": "ETH",
@@ -915,7 +936,7 @@
       "value": 9.03,
       "display": "9.0° N",
       "sourceRef": "REST Countries cca3=ETH; Wikidata Q3624 P625",
-      "famePercentile": 0.3697
+      "famePercentile": 0.7555
     },
     {
       "id": "GHA",
@@ -924,7 +945,7 @@
       "value": 5.55,
       "display": "5.5° N",
       "sourceRef": "REST Countries cca3=GHA; Wikidata Q3761 P625",
-      "famePercentile": 0.3908
+      "famePercentile": 0.3773
     },
     {
       "id": "COL",
@@ -933,7 +954,7 @@
       "value": 4.71,
       "display": "4.7° N",
       "sourceRef": "REST Countries cca3=COL; Wikidata Q2841 P625",
-      "famePercentile": 0.8655
+      "famePercentile": 0.6882
     },
     {
       "id": "MYS",
@@ -942,7 +963,7 @@
       "value": 3.17,
       "display": "3.2° N",
       "sourceRef": "REST Countries cca3=MYS; Wikidata Q1865 P625",
-      "famePercentile": 0.479
+      "famePercentile": 0.8983
     },
     {
       "id": "SOM",
@@ -951,7 +972,7 @@
       "value": 2.07,
       "display": "2.1° N",
       "sourceRef": "REST Countries cca3=SOM; Wikidata Q2449 P625",
-      "famePercentile": 0.0672
+      "famePercentile": 0.4782
     },
     {
       "id": "SGP",
@@ -960,7 +981,7 @@
       "value": 1.28,
       "display": "1.3° N",
       "sourceRef": "REST Countries cca3=SGP; Wikidata Q334 P625",
-      "famePercentile": 0.958
+      "famePercentile": 1.0
     },
     {
       "id": "UGA",
@@ -969,7 +990,7 @@
       "value": 0.32,
       "display": "0.3° N",
       "sourceRef": "REST Countries cca3=UGA; Wikidata Q3894 P625",
-      "famePercentile": 0.1807
+      "famePercentile": 0.4529
     },
     {
       "id": "ECU",
@@ -978,7 +999,7 @@
       "value": -0.22,
       "display": "0.2° S",
       "sourceRef": "REST Countries cca3=ECU; Wikidata Q2900 P625",
-      "famePercentile": 0.1555
+      "famePercentile": 0.3521
     },
     {
       "id": "KEN",
@@ -987,7 +1008,7 @@
       "value": -1.28,
       "display": "1.3° S",
       "sourceRef": "REST Countries cca3=KEN; Wikidata Q3870 P625",
-      "famePercentile": 0.6765
+      "famePercentile": 0.5622
     },
     {
       "id": "COG",
@@ -996,7 +1017,7 @@
       "value": -4.25,
       "display": "4.2° S",
       "sourceRef": "REST Countries cca3=COG; Wikidata Q3844 P625",
-      "famePercentile": 0.0756
+      "famePercentile": 0.184
     },
     {
       "id": "COD",
@@ -1005,7 +1026,7 @@
       "value": -4.32,
       "display": "4.3° S",
       "sourceRef": "REST Countries cca3=COD; Wikidata Q3838 P625",
-      "famePercentile": 0.4454
+      "famePercentile": 0.7723
     },
     {
       "id": "IDN",
@@ -1014,7 +1035,7 @@
       "value": -6.17,
       "display": "6.2° S",
       "sourceRef": "REST Countries cca3=IDN; Wikidata Q3630 P625",
-      "famePercentile": 0.7521
+      "famePercentile": 1.0
     },
     {
       "id": "AGO",
@@ -1023,7 +1044,7 @@
       "value": -8.83,
       "display": "8.8° S",
       "sourceRef": "REST Countries cca3=AGO; Wikidata Q3897 P625",
-      "famePercentile": 0.2059
+      "famePercentile": 0.2429
     },
     {
       "id": "PER",
@@ -1032,7 +1053,7 @@
       "value": -12.05,
       "display": "12.1° S",
       "sourceRef": "REST Countries cca3=PER; Wikidata Q2868 P625",
-      "famePercentile": 0.542
+      "famePercentile": 0.5286
     },
     {
       "id": "ZMB",
@@ -1041,7 +1062,7 @@
       "value": -15.42,
       "display": "15.4° S",
       "sourceRef": "REST Countries cca3=ZMB; Wikidata Q3881 P625",
-      "famePercentile": 0.0084
+      "famePercentile": 0.1084
     },
     {
       "id": "BRA",
@@ -1050,7 +1071,7 @@
       "value": -15.79,
       "display": "15.8° S",
       "sourceRef": "REST Countries cca3=BRA; Wikidata Q2844 P625",
-      "famePercentile": 0.5798
+      "famePercentile": 0.579
     },
     {
       "id": "ZWE",
@@ -1059,7 +1080,7 @@
       "value": -17.82,
       "display": "17.8° S",
       "sourceRef": "REST Countries cca3=ZWE; Wikidata Q3921 P625",
-      "famePercentile": 0.0966
+      "famePercentile": 0.4025
     },
     {
       "id": "NAM",
@@ -1068,7 +1089,7 @@
       "value": -22.57,
       "display": "22.6° S",
       "sourceRef": "REST Countries cca3=NAM; Wikidata Q3935 P625",
-      "famePercentile": 0.084
+      "famePercentile": 0.2513
     },
     {
       "id": "PRY",
@@ -1077,7 +1098,7 @@
       "value": -25.28,
       "display": "25.3° S",
       "sourceRef": "REST Countries cca3=PRY; Wikidata Q2933 P625",
-      "famePercentile": 0.1261
+      "famePercentile": 0.2092
     },
     {
       "id": "MOZ",
@@ -1086,7 +1107,7 @@
       "value": -25.95,
       "display": "25.9° S",
       "sourceRef": "REST Countries cca3=MOZ; Wikidata Q3889 P625",
-      "famePercentile": 0.0084
+      "famePercentile": 0.142
     },
     {
       "id": "CHL",
@@ -1095,7 +1116,7 @@
       "value": -33.45,
       "display": "33.5° S",
       "sourceRef": "REST Countries cca3=CHL; Wikidata Q2887 P625",
-      "famePercentile": 0.8277
+      "famePercentile": 0.537
     },
     {
       "id": "ARG",
@@ -1104,7 +1125,7 @@
       "value": -34.58,
       "display": "34.6° S",
       "sourceRef": "REST Countries cca3=ARG; Wikidata Q1486 P625",
-      "famePercentile": 0.8277
+      "famePercentile": 0.9151
     },
     {
       "id": "URY",
@@ -1113,7 +1134,7 @@
       "value": -34.85,
       "display": "34.9° S",
       "sourceRef": "REST Countries cca3=URY; Wikidata Q1335 P625",
-      "famePercentile": 0.4244
+      "famePercentile": 0.4445
     },
     {
       "id": "AUS",
@@ -1122,7 +1143,7 @@
       "value": -35.27,
       "display": "35.3° S",
       "sourceRef": "REST Countries cca3=AUS; Wikidata Q3114 P625",
-      "famePercentile": 0.4622
+      "famePercentile": 0.7811
     },
     {
       "id": "NZL",
@@ -1131,7 +1152,7 @@
       "value": -41.3,
       "display": "41.3° S",
       "sourceRef": "REST Countries cca3=NZL; Wikidata Q23661 P625",
-      "famePercentile": 0.2059
+      "famePercentile": 0.5878
     }
   ]
 }

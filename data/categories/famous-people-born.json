@@ -179,9 +179,30 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (famous-people-born, 125 items, 3 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-19T21:25:58Z",
-      "sha256": "d1974814ef38acb5dcd8562fe1057d71ae71becb6445185eef3e6d725fb02a8f",
-      "bytes": 2496621
+      "retrievedAt": "2026-12-20T09:17:15Z",
+      "sha256": "12a88cfa4f8c2de26d75f72dbac0f6ce3f19c773710e430088dc0e91c3ab73ae",
+      "bytes": 2496690
+    },
+    {
+      "name": "English Wikipedia API: redirect targets of the enwiki titles for famePercentile (famous-people-born, 125 titles, 0 redirected, 3 requests)",
+      "url": "https://en.wikipedia.org/w/api.php",
+      "retrievedAt": "2026-12-20T09:17:16Z",
+      "sha256": "23c8f432b695f283a9be027a62b5487efde0431127c1c4a3742cdbdd996f6325",
+      "bytes": 6319
+    },
+    {
+      "name": "Wikimedia Pageviews API: 12-month median user views for famePercentile (famous-people-born, 125 titles, 2025-12..2026-11, 125 with data)",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user",
+      "retrievedAt": "2026-12-20T09:17:35Z",
+      "sha256": "ca61dd88cc6bed1bcbdbae00204bcbd74071a10f02ce31c3b163f4b39163bba3",
+      "bytes": 233395
+    },
+    {
+      "name": "English Wikipedia API: Vital Articles levels (Talk page categories) for famePercentile (famous-people-born, 125 titles, 13 requests)",
+      "url": "https://en.wikipedia.org/w/api.php",
+      "retrievedAt": "2026-12-20T09:17:39Z",
+      "sha256": "ae105ce2cac3a09d54b106e03f34eb7c7cb5276806db0891ef68b38e56b670f0",
+      "bytes": 419538
     }
   ],
   "generatedAt": "2026-12-16T07:01:34Z",
@@ -195,7 +216,7 @@
       "value": 1400,
       "display": "1400",
       "sourceRef": "Wikidata Q8958 P569",
-      "famePercentile": 0.0806
+      "famePercentile": 0.3048
     },
     {
       "id": "Q7322",
@@ -204,7 +225,7 @@
       "value": 1451,
       "display": "1451",
       "sourceRef": "Wikidata Q7322 P569",
-      "famePercentile": 0.7298
+      "famePercentile": 1.0
     },
     {
       "id": "Q762",
@@ -213,7 +234,7 @@
       "value": 1452,
       "display": "1452",
       "sourceRef": "Wikidata Q762 P569",
-      "famePercentile": 0.9758
+      "famePercentile": 0.9903
     },
     {
       "id": "Q1399",
@@ -222,7 +243,7 @@
       "value": 1469,
       "display": "1469",
       "sourceRef": "Wikidata Q1399 P569",
-      "famePercentile": 0.6694
+      "famePercentile": 0.7645
     },
     {
       "id": "Q5580",
@@ -231,7 +252,7 @@
       "value": 1471,
       "display": "1471",
       "sourceRef": "Wikidata Q5580 P569",
-      "famePercentile": 0.1935
+      "famePercentile": 0.1887
     },
     {
       "id": "Q619",
@@ -240,7 +261,7 @@
       "value": 1473,
       "display": "1473",
       "sourceRef": "Wikidata Q619 P569",
-      "famePercentile": 0.5484
+      "famePercentile": 0.5468
     },
     {
       "id": "Q5592",
@@ -249,7 +270,7 @@
       "value": 1475,
       "display": "1475",
       "sourceRef": "Wikidata Q5592 P569",
-      "famePercentile": 0.879
+      "famePercentile": 0.7887
     },
     {
       "id": "Q1496",
@@ -258,7 +279,7 @@
       "value": 1480,
       "display": "1480",
       "sourceRef": "Wikidata Q1496 P569",
-      "famePercentile": 0.3347
+      "famePercentile": 0.5274
     },
     {
       "id": "Q5597",
@@ -267,7 +288,7 @@
       "value": 1483,
       "display": "1483",
       "sourceRef": "Wikidata Q5597 P569",
-      "famePercentile": 0.3347
+      "famePercentile": 0.3419
     },
     {
       "id": "Q5682",
@@ -276,7 +297,7 @@
       "value": 1547,
       "display": "1547",
       "sourceRef": "Wikidata Q5682 P569",
-      "famePercentile": 0.7823
+      "famePercentile": 0.3129
     },
     {
       "id": "Q37388",
@@ -285,7 +306,7 @@
       "value": 1561,
       "display": "1561",
       "sourceRef": "Wikidata Q37388 P569",
-      "famePercentile": 0.1694
+      "famePercentile": 0.3823
     },
     {
       "id": "Q307",
@@ -294,7 +315,7 @@
       "value": 1564,
       "display": "1564",
       "sourceRef": "Wikidata Q307 P569",
-      "famePercentile": 0.9194
+      "famePercentile": 0.7323
     },
     {
       "id": "Q692",
@@ -312,7 +333,7 @@
       "value": 1572,
       "display": "1572",
       "sourceRef": "Wikidata Q8963 P569",
-      "famePercentile": 0.1694
+      "famePercentile": 0.1726
     },
     {
       "id": "Q9191",
@@ -321,7 +342,7 @@
       "value": 1596,
       "display": "1596",
       "sourceRef": "Wikidata Q9191 P569",
-      "famePercentile": 0.8347
+      "famePercentile": 0.5952
     },
     {
       "id": "Q5598",
@@ -330,7 +351,7 @@
       "value": 1606,
       "display": "1606",
       "sourceRef": "Wikidata Q5598 P569",
-      "famePercentile": 0.4839
+      "famePercentile": 0.4984
     },
     {
       "id": "Q687",
@@ -339,7 +360,7 @@
       "value": 1622,
       "display": "1622",
       "sourceRef": "Wikidata Q687 P569",
-      "famePercentile": 0.6492
+      "famePercentile": 0.1242
     },
     {
       "id": "Q1290",
@@ -348,7 +369,7 @@
       "value": 1623,
       "display": "1623",
       "sourceRef": "Wikidata Q1290 P569",
-      "famePercentile": 0.3347
+      "famePercentile": 0.221
     },
     {
       "id": "Q9353",
@@ -357,7 +378,7 @@
       "value": 1632,
       "display": "1632",
       "sourceRef": "Wikidata Q9353 P569",
-      "famePercentile": 0.5323
+      "famePercentile": 0.6032
     },
     {
       "id": "Q935",
@@ -366,7 +387,7 @@
       "value": 1643,
       "display": "1643",
       "sourceRef": "Wikidata Q935 P569",
-      "famePercentile": 0.9677
+      "famePercentile": 0.9823
     },
     {
       "id": "Q5676",
@@ -375,7 +396,7 @@
       "value": 1644,
       "display": "1644",
       "sourceRef": "Wikidata Q5676 P569",
-      "famePercentile": 0.3992
+      "famePercentile": 0.1
     },
     {
       "id": "Q9047",
@@ -384,7 +405,7 @@
       "value": 1646,
       "display": "1646",
       "sourceRef": "Wikidata Q9047 P569",
-      "famePercentile": 0.5
+      "famePercentile": 0.229
     },
     {
       "id": "Q1339",
@@ -393,7 +414,7 @@
       "value": 1685,
       "display": "1685",
       "sourceRef": "Wikidata Q1339 P569",
-      "famePercentile": 0.8669
+      "famePercentile": 0.7
     },
     {
       "id": "Q9068",
@@ -402,7 +423,7 @@
       "value": 1694,
       "display": "1694",
       "sourceRef": "Wikidata Q9068 P569",
-      "famePercentile": 0.8669
+      "famePercentile": 0.5516
     },
     {
       "id": "Q1043",
@@ -411,7 +432,7 @@
       "value": 1707,
       "display": "1707",
       "sourceRef": "Wikidata Q1043 P569",
-      "famePercentile": 0.5726
+      "famePercentile": 0.2935
     },
     {
       "id": "Q7604",
@@ -420,7 +441,7 @@
       "value": 1707,
       "display": "1707",
       "sourceRef": "Wikidata Q7604 P569",
-      "famePercentile": 0.2581
+      "famePercentile": 0.5145
     },
     {
       "id": "Q6527",
@@ -429,7 +450,7 @@
       "value": 1712,
       "display": "1712",
       "sourceRef": "Wikidata Q6527 P569",
-      "famePercentile": 0.6855
+      "famePercentile": 0.4306
     },
     {
       "id": "Q9381",
@@ -438,7 +459,7 @@
       "value": 1723,
       "display": "1723",
       "sourceRef": "Wikidata Q9381 P569",
-      "famePercentile": 0.6492
+      "famePercentile": 0.5065
     },
     {
       "id": "Q9312",
@@ -447,7 +468,7 @@
       "value": 1724,
       "display": "1724",
       "sourceRef": "Wikidata Q9312 P569",
-      "famePercentile": 0.8347
+      "famePercentile": 0.7081
     },
     {
       "id": "Q5432",
@@ -456,7 +477,7 @@
       "value": 1746,
       "display": "1746",
       "sourceRef": "Wikidata Q5432 P569",
-      "famePercentile": 0.1935
+      "famePercentile": 0.3581
     },
     {
       "id": "Q5879",
@@ -465,7 +486,7 @@
       "value": 1749,
       "display": "1749",
       "sourceRef": "Wikidata Q5879 P569",
-      "famePercentile": 0.9476
+      "famePercentile": 0.4548
     },
     {
       "id": "Q254",
@@ -474,7 +495,7 @@
       "value": 1756,
       "display": "1756",
       "sourceRef": "Wikidata Q254 P569",
-      "famePercentile": 0.9315
+      "famePercentile": 1.0
     },
     {
       "id": "Q22670",
@@ -483,7 +504,7 @@
       "value": 1759,
       "display": "1759",
       "sourceRef": "Wikidata Q22670 P569",
-      "famePercentile": 0.0806
+      "famePercentile": 0.1161
     },
     {
       "id": "Q9235",
@@ -492,7 +513,7 @@
       "value": 1770,
       "display": "1770",
       "sourceRef": "Wikidata Q9235 P569",
-      "famePercentile": 0.3347
+      "famePercentile": 0.3903
     },
     {
       "id": "Q255",
@@ -501,7 +522,7 @@
       "value": 1770,
       "display": "1770",
       "sourceRef": "Wikidata Q255 P569",
-      "famePercentile": 0.9315
+      "famePercentile": 0.829
     },
     {
       "id": "Q36322",
@@ -510,7 +531,7 @@
       "value": 1775,
       "display": "1775",
       "sourceRef": "Wikidata Q36322 P569",
-      "famePercentile": 0.4839
+      "famePercentile": 0.8339
     },
     {
       "id": "Q6722",
@@ -519,7 +540,7 @@
       "value": 1777,
       "display": "1777",
       "sourceRef": "Wikidata Q6722 P569",
-      "famePercentile": 0.3992
+      "famePercentile": 0.3532
     },
     {
       "id": "Q5679",
@@ -528,7 +549,7 @@
       "value": 1788,
       "display": "1788",
       "sourceRef": "Wikidata Q5679 P569",
-      "famePercentile": 0.5968
+      "famePercentile": 0.6565
     },
     {
       "id": "Q8750",
@@ -537,7 +558,7 @@
       "value": 1791,
       "display": "1791",
       "sourceRef": "Wikidata Q8750 P569",
-      "famePercentile": 0.0444
+      "famePercentile": 0.3694
     },
     {
       "id": "Q7200",
@@ -546,7 +567,7 @@
       "value": 1799,
       "display": "1799",
       "sourceRef": "Wikidata Q7200 P569",
-      "famePercentile": 0.7419
+      "famePercentile": 0.3097
     },
     {
       "id": "Q535",
@@ -555,7 +576,7 @@
       "value": 1802,
       "display": "1802",
       "sourceRef": "Wikidata Q535 P569",
-      "famePercentile": 0.9113
+      "famePercentile": 0.5113
     },
     {
       "id": "Q5673",
@@ -564,7 +585,7 @@
       "value": 1805,
       "display": "1805",
       "sourceRef": "Wikidata Q5673 P569",
-      "famePercentile": 0.75
+      "famePercentile": 0.4387
     },
     {
       "id": "Q1035",
@@ -573,7 +594,7 @@
       "value": 1809,
       "display": "1809",
       "sourceRef": "Wikidata Q1035 P569",
-      "famePercentile": 0.9476
+      "famePercentile": 0.7806
     },
     {
       "id": "Q16867",
@@ -582,7 +603,7 @@
       "value": 1809,
       "display": "1809",
       "sourceRef": "Wikidata Q16867 P569",
-      "famePercentile": 0.6331
+      "famePercentile": 0.7613
     },
     {
       "id": "Q1268",
@@ -591,7 +612,7 @@
       "value": 1810,
       "display": "1810",
       "sourceRef": "Wikidata Q1268 P569",
-      "famePercentile": 0.3831
+      "famePercentile": 0.5758
     },
     {
       "id": "Q5686",
@@ -600,7 +621,7 @@
       "value": 1812,
       "display": "1812",
       "sourceRef": "Wikidata Q5686 P569",
-      "famePercentile": 0.7944
+      "famePercentile": 0.7048
     },
     {
       "id": "Q7317",
@@ -609,7 +630,7 @@
       "value": 1813,
       "display": "1813",
       "sourceRef": "Wikidata Q7317 P569",
-      "famePercentile": 0.0161
+      "famePercentile": 0.1403
     },
     {
       "id": "Q1511",
@@ -618,7 +639,7 @@
       "value": 1813,
       "display": "1813",
       "sourceRef": "Wikidata Q1511 P569",
-      "famePercentile": 0.4839
+      "famePercentile": 0.4871
     },
     {
       "id": "Q991",
@@ -627,7 +648,7 @@
       "value": 1821,
       "display": "1821",
       "sourceRef": "Wikidata Q991 P569",
-      "famePercentile": 0.8548
+      "famePercentile": 0.8258
     },
     {
       "id": "Q529",
@@ -636,7 +657,7 @@
       "value": 1822,
       "display": "1822",
       "sourceRef": "Wikidata Q529 P569",
-      "famePercentile": 0.5726
+      "famePercentile": 0.3774
     },
     {
       "id": "Q33977",
@@ -645,7 +666,7 @@
       "value": 1828,
       "display": "1828",
       "sourceRef": "Wikidata Q33977 P569",
-      "famePercentile": 0.2218
+      "famePercentile": 0.3661
     },
     {
       "id": "Q7243",
@@ -654,7 +675,7 @@
       "value": 1828,
       "display": "1828",
       "sourceRef": "Wikidata Q7243 P569",
-      "famePercentile": 0.9597
+      "famePercentile": 0.7403
     },
     {
       "id": "Q23810",
@@ -663,7 +684,7 @@
       "value": 1833,
       "display": "1833",
       "sourceRef": "Wikidata Q23810 P569",
-      "famePercentile": 0.2742
+      "famePercentile": 0.2452
     },
     {
       "id": "Q9106",
@@ -672,7 +693,7 @@
       "value": 1834,
       "display": "1834",
       "sourceRef": "Wikidata Q9106 P569",
-      "famePercentile": 0.0161
+      "famePercentile": 0.2484
     },
     {
       "id": "Q7245",
@@ -681,7 +702,7 @@
       "value": 1835,
       "display": "1835",
       "sourceRef": "Wikidata Q7245 P569",
-      "famePercentile": 0.8065
+      "famePercentile": 0.7129
     },
     {
       "id": "Q7315",
@@ -690,7 +711,7 @@
       "value": 1840,
       "display": "1840",
       "sourceRef": "Wikidata Q7315 P569",
-      "famePercentile": 0.2742
+      "famePercentile": 0.471
     },
     {
       "id": "Q9358",
@@ -699,7 +720,7 @@
       "value": 1844,
       "display": "1844",
       "sourceRef": "Wikidata Q9358 P569",
-      "famePercentile": 0.8347
+      "famePercentile": 0.8097
     },
     {
       "id": "Q4605",
@@ -708,7 +729,7 @@
       "value": 1844,
       "display": "1844",
       "sourceRef": "Wikidata Q4605 P569",
-      "famePercentile": 0.3065
+      "famePercentile": 0.1645
     },
     {
       "id": "Q8743",
@@ -717,7 +738,7 @@
       "value": 1847,
       "display": "1847",
       "sourceRef": "Wikidata Q8743 P569",
-      "famePercentile": 0.8347
+      "famePercentile": 0.7968
     },
     {
       "id": "Q5582",
@@ -726,7 +747,7 @@
       "value": 1853,
       "display": "1853",
       "sourceRef": "Wikidata Q5582 P569",
-      "famePercentile": 0.9032
+      "famePercentile": 0.9581
     },
     {
       "id": "Q30875",
@@ -735,7 +756,7 @@
       "value": 1854,
       "display": "1854",
       "sourceRef": "Wikidata Q30875 P569",
-      "famePercentile": 0.6331
+      "famePercentile": 0.8016
     },
     {
       "id": "Q19185",
@@ -744,7 +765,7 @@
       "value": 1856,
       "display": "1856",
       "sourceRef": "Wikidata Q19185 P569",
-      "famePercentile": 0.1492
+      "famePercentile": 0.3742
     },
     {
       "id": "Q9036",
@@ -753,7 +774,7 @@
       "value": 1856,
       "display": "1856",
       "sourceRef": "Wikidata Q9036 P569",
-      "famePercentile": 0.6129
+      "famePercentile": 0.9387
     },
     {
       "id": "Q9215",
@@ -762,7 +783,7 @@
       "value": 1856,
       "display": "1856",
       "sourceRef": "Wikidata Q9215 P569",
-      "famePercentile": 0.8145
+      "famePercentile": 0.8694
     },
     {
       "id": "Q9021",
@@ -771,7 +792,7 @@
       "value": 1858,
       "display": "1858",
       "sourceRef": "Wikidata Q9021 P569",
-      "famePercentile": 0.1089
+      "famePercentile": 0.1968
     },
     {
       "id": "Q35610",
@@ -780,7 +801,7 @@
       "value": 1859,
       "display": "1859",
       "sourceRef": "Wikidata Q35610 P569",
-      "famePercentile": 0.1089
+      "famePercentile": 0.5355
     },
     {
       "id": "Q5685",
@@ -789,7 +810,7 @@
       "value": 1860,
       "display": "1860",
       "sourceRef": "Wikidata Q5685 P569",
-      "famePercentile": 0.6935
+      "famePercentile": 0.3339
     },
     {
       "id": "Q7241",
@@ -798,7 +819,7 @@
       "value": 1861,
       "display": "1861",
       "sourceRef": "Wikidata Q7241 P569",
-      "famePercentile": 0.7742
+      "famePercentile": 0.6435
     },
     {
       "id": "Q8768",
@@ -807,7 +828,7 @@
       "value": 1863,
       "display": "1863",
       "sourceRef": "Wikidata Q8768 P569",
-      "famePercentile": 0.4556
+      "famePercentile": 0.7161
     },
     {
       "id": "Q34743",
@@ -816,7 +837,7 @@
       "value": 1865,
       "display": "1865",
       "sourceRef": "Wikidata Q34743 P569",
-      "famePercentile": 0.2218
+      "famePercentile": 0.5839
     },
     {
       "id": "Q7186",
@@ -825,7 +846,7 @@
       "value": 1867,
       "display": "1867",
       "sourceRef": "Wikidata Q7186 P569",
-      "famePercentile": 0.7944
+      "famePercentile": 0.9742
     },
     {
       "id": "Q12706",
@@ -834,7 +855,7 @@
       "value": 1868,
       "display": "1868",
       "sourceRef": "Wikidata Q12706 P569",
-      "famePercentile": 0.0444
+      "famePercentile": 0.1323
     },
     {
       "id": "Q5589",
@@ -843,7 +864,7 @@
       "value": 1869,
       "display": "1869",
       "sourceRef": "Wikidata Q5589 P569",
-      "famePercentile": 0.0605
+      "famePercentile": 0.2371
     },
     {
       "id": "Q7199",
@@ -852,7 +873,7 @@
       "value": 1871,
       "display": "1871",
       "sourceRef": "Wikidata Q7199 P569",
-      "famePercentile": 0.2903
+      "famePercentile": 0.3016
     },
     {
       "id": "Q33760",
@@ -861,7 +882,7 @@
       "value": 1872,
       "display": "1872",
       "sourceRef": "Wikidata Q33760 P569",
-      "famePercentile": 0.1492
+      "famePercentile": 0.4629
     },
     {
       "id": "Q926",
@@ -870,7 +891,7 @@
       "value": 1872,
       "display": "1872",
       "sourceRef": "Wikidata Q926 P569",
-      "famePercentile": 0.246
+      "famePercentile": 0.1565
     },
     {
       "id": "Q937",
@@ -879,7 +900,7 @@
       "value": 1879,
       "display": "1879",
       "sourceRef": "Wikidata Q937 P569",
-      "famePercentile": 0.9839
+      "famePercentile": 1.0
     },
     {
       "id": "Q5593",
@@ -888,7 +909,7 @@
       "value": 1881,
       "display": "1881",
       "sourceRef": "Wikidata Q5593 P569",
-      "famePercentile": 0.8952
+      "famePercentile": 0.8935
     },
     {
       "id": "Q6882",
@@ -897,7 +918,7 @@
       "value": 1882,
       "display": "1882",
       "sourceRef": "Wikidata Q6882 P569",
-      "famePercentile": 0.5161
+      "famePercentile": 0.5677
     },
     {
       "id": "Q905",
@@ -906,7 +927,7 @@
       "value": 1883,
       "display": "1883",
       "sourceRef": "Wikidata Q905 P569",
-      "famePercentile": 0.7097
+      "famePercentile": 0.7532
     },
     {
       "id": "Q9317",
@@ -915,7 +936,7 @@
       "value": 1883,
       "display": "1883",
       "sourceRef": "Wikidata Q9317 P569",
-      "famePercentile": 0.1935
+      "famePercentile": 0.35
     },
     {
       "id": "Q7085",
@@ -924,7 +945,7 @@
       "value": 1885,
       "display": "1885",
       "sourceRef": "Wikidata Q7085 P569",
-      "famePercentile": 0.1694
+      "famePercentile": 0.3258
     },
     {
       "id": "Q4724",
@@ -933,7 +954,7 @@
       "value": 1887,
       "display": "1887",
       "sourceRef": "Wikidata Q4724 P569",
-      "famePercentile": 0.3669
+      "famePercentile": 0.1806
     },
     {
       "id": "Q882",
@@ -942,7 +963,7 @@
       "value": 1889,
       "display": "1889",
       "sourceRef": "Wikidata Q882 P569",
-      "famePercentile": 0.8871
+      "famePercentile": 1.0
     },
     {
       "id": "Q35064",
@@ -951,7 +972,7 @@
       "value": 1890,
       "display": "1890",
       "sourceRef": "Wikidata Q35064 P569",
-      "famePercentile": 0.3669
+      "famePercentile": 0.8177
     },
     {
       "id": "Q892",
@@ -960,7 +981,7 @@
       "value": 1892,
       "display": "1892",
       "sourceRef": "Wikidata Q892 P569",
-      "famePercentile": 0.4556
+      "famePercentile": 0.9548
     },
     {
       "id": "Q7374",
@@ -969,7 +990,7 @@
       "value": 1899,
       "display": "1899",
       "sourceRef": "Wikidata Q7374 P569",
-      "famePercentile": 0.2218
+      "famePercentile": 0.721
     },
     {
       "id": "Q23434",
@@ -978,7 +999,7 @@
       "value": 1899,
       "display": "1899",
       "sourceRef": "Wikidata Q23434 P569",
-      "famePercentile": 0.5161
+      "famePercentile": 0.9145
     },
     {
       "id": "Q909",
@@ -987,7 +1008,7 @@
       "value": 1899,
       "display": "1899",
       "sourceRef": "Wikidata Q909 P569",
-      "famePercentile": 0.3065
+      "famePercentile": 0.2855
     },
     {
       "id": "Q1779",
@@ -996,7 +1017,7 @@
       "value": 1901,
       "display": "1901",
       "sourceRef": "Wikidata Q1779 P569",
-      "famePercentile": 0.0161
+      "famePercentile": 0.6919
     },
     {
       "id": "Q4612",
@@ -1005,7 +1026,7 @@
       "value": 1901,
       "display": "1901",
       "sourceRef": "Wikidata Q4612 P569",
-      "famePercentile": 0.4234
+      "famePercentile": 0.5194
     },
     {
       "id": "Q8704",
@@ -1014,7 +1035,7 @@
       "value": 1901,
       "display": "1901",
       "sourceRef": "Wikidata Q8704 P569",
-      "famePercentile": 0.5887
+      "famePercentile": 0.95
     },
     {
       "id": "Q3335",
@@ -1023,7 +1044,7 @@
       "value": 1903,
       "display": "1903",
       "sourceRef": "Wikidata Q3335 P569",
-      "famePercentile": 0.5484
+      "famePercentile": 0.7855
     },
     {
       "id": "Q5577",
@@ -1032,7 +1053,7 @@
       "value": 1904,
       "display": "1904",
       "sourceRef": "Wikidata Q5577 P569",
-      "famePercentile": 0.7661
+      "famePercentile": 0.6726
     },
     {
       "id": "Q9364",
@@ -1041,7 +1062,7 @@
       "value": 1905,
       "display": "1905",
       "sourceRef": "Wikidata Q9364 P569",
-      "famePercentile": 0.4234
+      "famePercentile": 0.479
     },
     {
       "id": "Q5588",
@@ -1050,7 +1071,7 @@
       "value": 1907,
       "display": "1907",
       "sourceRef": "Wikidata Q5588 P569",
-      "famePercentile": 0.3831
+      "famePercentile": 0.8419
     },
     {
       "id": "Q7197",
@@ -1059,7 +1080,7 @@
       "value": 1908,
       "display": "1908",
       "sourceRef": "Wikidata Q7197 P569",
-      "famePercentile": 0.2218
+      "famePercentile": 0.4226
     },
     {
       "id": "Q7251",
@@ -1068,7 +1089,7 @@
       "value": 1912,
       "display": "1912",
       "sourceRef": "Wikidata Q7251 P569",
-      "famePercentile": 0.2742
+      "famePercentile": 0.9984
     },
     {
       "id": "Q34670",
@@ -1077,7 +1098,7 @@
       "value": 1913,
       "display": "1913",
       "sourceRef": "Wikidata Q34670 P569",
-      "famePercentile": 0.4556
+      "famePercentile": 0.6484
     },
     {
       "id": "Q4616",
@@ -1086,7 +1107,7 @@
       "value": 1926,
       "display": "1926",
       "sourceRef": "Wikidata Q4616 P569",
-      "famePercentile": 0.7298
+      "famePercentile": 1.0
     },
     {
       "id": "Q5878",
@@ -1095,7 +1116,7 @@
       "value": 1927,
       "display": "1927",
       "sourceRef": "Wikidata Q5878 P569",
-      "famePercentile": 0.5161
+      "famePercentile": 0.3177
     },
     {
       "id": "Q5603",
@@ -1104,7 +1125,7 @@
       "value": 1928,
       "display": "1928",
       "sourceRef": "Wikidata Q5603 P569",
-      "famePercentile": 0.0161
+      "famePercentile": 0.7774
     },
     {
       "id": "Q9049",
@@ -1113,7 +1134,7 @@
       "value": 1928,
       "display": "1928",
       "sourceRef": "Wikidata Q9049 P569",
-      "famePercentile": 0.246
+      "famePercentile": 0.6242
     },
     {
       "id": "Q1615",
@@ -1122,7 +1143,7 @@
       "value": 1930,
       "display": "1930",
       "sourceRef": "Wikidata Q1615 P569",
-      "famePercentile": 0.6129
+      "famePercentile": 0.7371
     },
     {
       "id": "Q7327",
@@ -1131,7 +1152,7 @@
       "value": 1934,
       "display": "1934",
       "sourceRef": "Wikidata Q7327 P569",
-      "famePercentile": 0.4556
+      "famePercentile": 0.5597
     },
     {
       "id": "Q303",
@@ -1140,7 +1161,7 @@
       "value": 1935,
       "display": "1935",
       "sourceRef": "Wikidata Q303 P569",
-      "famePercentile": 0.5726
+      "famePercentile": 1.0
     },
     {
       "id": "Q1203",
@@ -1149,7 +1170,7 @@
       "value": 1940,
       "display": "1940",
       "sourceRef": "Wikidata Q1203 P569",
-      "famePercentile": 0.1331
+      "famePercentile": 0.9952
     },
     {
       "id": "Q12897",
@@ -1158,7 +1179,7 @@
       "value": 1940,
       "display": "1940",
       "sourceRef": "Wikidata Q12897 P569",
-      "famePercentile": 0.1089
+      "famePercentile": 0.7452
     },
     {
       "id": "Q392",
@@ -1167,7 +1188,7 @@
       "value": 1941,
       "display": "1941",
       "sourceRef": "Wikidata Q392 P569",
-      "famePercentile": 0.1331
+      "famePercentile": 1.0
     },
     {
       "id": "Q36107",
@@ -1176,7 +1197,7 @@
       "value": 1942,
       "display": "1942",
       "sourceRef": "Wikidata Q36107 P569",
-      "famePercentile": 0.1089
+      "famePercentile": 0.9871
     },
     {
       "id": "Q17714",
@@ -1185,7 +1206,7 @@
       "value": 1942,
       "display": "1942",
       "sourceRef": "Wikidata Q17714 P569",
-      "famePercentile": 0.4234
+      "famePercentile": 0.9629
     },
     {
       "id": "Q5284",
@@ -1194,7 +1215,7 @@
       "value": 1955,
       "display": "1955",
       "sourceRef": "Wikidata Q5284 P569",
-      "famePercentile": 0.7581
+      "famePercentile": 0.8661
     },
     {
       "id": "Q19837",
@@ -1203,7 +1224,7 @@
       "value": 1955,
       "display": "1955",
       "sourceRef": "Wikidata Q19837 P569",
-      "famePercentile": 0.6774
+      "famePercentile": 1.0
     },
     {
       "id": "Q1744",
@@ -1212,7 +1233,7 @@
       "value": 1958,
       "display": "1958",
       "sourceRef": "Wikidata Q1744 P569",
-      "famePercentile": 0.3065
+      "famePercentile": 1.0
     },
     {
       "id": "Q2831",
@@ -1221,7 +1242,7 @@
       "value": 1958,
       "display": "1958",
       "sourceRef": "Wikidata Q2831 P569",
-      "famePercentile": 0.9919
+      "famePercentile": 1.0
     },
     {
       "id": "Q34660",
@@ -1230,7 +1251,7 @@
       "value": 1965,
       "display": "1965",
       "sourceRef": "Wikidata Q34660 P569",
-      "famePercentile": 0.0806
+      "famePercentile": 0.8726
     },
     {
       "id": "Q181",
@@ -1239,7 +1260,7 @@
       "value": 1966,
       "display": "1966",
       "sourceRef": "Wikidata Q181 P569",
-      "famePercentile": 0.7097
+      "famePercentile": 0.2113
     },
     {
       "id": "Q317521",
@@ -1248,7 +1269,7 @@
       "value": 1971,
       "display": "1971",
       "sourceRef": "Wikidata Q317521 P569",
-      "famePercentile": 0.4234
+      "famePercentile": 1.0
     },
     {
       "id": "Q34424",
@@ -1257,7 +1278,7 @@
       "value": 1977,
       "display": "1977",
       "sourceRef": "Wikidata Q34424 P569",
-      "famePercentile": 0.7097
+      "famePercentile": 1.0
     },
     {
       "id": "Q383541",
@@ -1266,7 +1287,7 @@
       "value": 1984,
       "display": "1984",
       "sourceRef": "Wikidata Q383541 P569",
-      "famePercentile": 0.6129
+      "famePercentile": 0.0081
     },
     {
       "id": "Q11571",
@@ -1275,7 +1296,7 @@
       "value": 1985,
       "display": "1985",
       "sourceRef": "Wikidata Q11571 P569",
-      "famePercentile": 0.5484
+      "famePercentile": 1.0
     },
     {
       "id": "Q19848",
@@ -1284,7 +1305,7 @@
       "value": 1986,
       "display": "1986",
       "sourceRef": "Wikidata Q19848 P569",
-      "famePercentile": 0.3548
+      "famePercentile": 0.929
     },
     {
       "id": "Q615",
@@ -1293,7 +1314,7 @@
       "value": 1987,
       "display": "1987",
       "sourceRef": "Wikidata Q615 P569",
-      "famePercentile": 0.6613
+      "famePercentile": 1.0
     },
     {
       "id": "Q26876",
@@ -1302,7 +1323,7 @@
       "value": 1989,
       "display": "1989",
       "sourceRef": "Wikidata Q26876 P569",
-      "famePercentile": 0.0605
+      "famePercentile": 1.0
     },
     {
       "id": "Q34086",
@@ -1311,7 +1332,7 @@
       "value": 1994,
       "display": "1994",
       "sourceRef": "Wikidata Q34086 P569",
-      "famePercentile": 0.0161
+      "famePercentile": 0.8968
     }
   ]
 }

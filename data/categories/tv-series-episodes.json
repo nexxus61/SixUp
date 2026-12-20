@@ -116,9 +116,30 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (tv-series-episodes, 100 items, 2 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-19T21:26:51Z",
+      "retrievedAt": "2026-12-20T09:25:09Z",
       "sha256": "e6520118f92c53401eb9216cdeee916037d092c83fcbdcb34fe2dcbff0e18097",
       "bytes": 628542
+    },
+    {
+      "name": "English Wikipedia API: redirect targets of the enwiki titles for famePercentile (tv-series-episodes, 100 titles, 0 redirected, 2 requests)",
+      "url": "https://en.wikipedia.org/w/api.php",
+      "retrievedAt": "2026-12-20T09:25:10Z",
+      "sha256": "222a722e253c0c443f284206a82e182d69f30aa872ae59e9558408d8476de47e",
+      "bytes": 5574
+    },
+    {
+      "name": "Wikimedia Pageviews API: 12-month median user views for famePercentile (tv-series-episodes, 100 titles, 2025-12..2026-11, 100 with data)",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user",
+      "retrievedAt": "2026-12-20T09:25:15Z",
+      "sha256": "b3eff1e57d7ee573d6d9465f9b32a779ad631bdd6949869597276891b35280fb",
+      "bytes": 190957
+    },
+    {
+      "name": "English Wikipedia API: Vital Articles levels (Talk page categories) for famePercentile (tv-series-episodes, 100 titles, 6 requests)",
+      "url": "https://en.wikipedia.org/w/api.php",
+      "retrievedAt": "2026-12-20T09:25:17Z",
+      "sha256": "01beaab928c9c3eaf901cd5a736d075a5ce5317aa9b8a47b2738d4151531bf15",
+      "bytes": 166527
     }
   ],
   "generatedAt": "2026-12-15T20:14:46Z",
@@ -132,7 +153,7 @@
       "value": 5,
       "display": "5 episodes",
       "sourceRef": "Wikidata Q48741246 P1113 + P582",
-      "famePercentile": 0.5152
+      "famePercentile": 0.8182
     },
     {
       "id": "Q65980217",
@@ -141,7 +162,7 @@
       "value": 9,
       "display": "9 episodes",
       "sourceRef": "Wikidata Q65980217 P1113 + P582",
-      "famePercentile": 0.1919
+      "famePercentile": 0.2828
     },
     {
       "id": "Q208048",
@@ -150,7 +171,7 @@
       "value": 10,
       "display": "10 episodes",
       "sourceRef": "Wikidata Q208048 P1113 + P582",
-      "famePercentile": 0.3182
+      "famePercentile": 0.899
     },
     {
       "id": "Q64349029",
@@ -159,7 +180,7 @@
       "value": 12,
       "display": "12 episodes",
       "sourceRef": "Wikidata Q64349029 P1113 + P582",
-      "famePercentile": 0.1919
+      "famePercentile": 0.3333
     },
     {
       "id": "Q192837",
@@ -168,7 +189,7 @@
       "value": 13,
       "display": "13 episodes",
       "sourceRef": "Wikidata Q192837 P1113 + P582",
-      "famePercentile": 0.8232
+      "famePercentile": 0.6162
     },
     {
       "id": "Q484020",
@@ -177,7 +198,7 @@
       "value": 14,
       "display": "14 episodes",
       "sourceRef": "Wikidata Q484020 P1113 + P582",
-      "famePercentile": 0.8687
+      "famePercentile": 0.6864
     },
     {
       "id": "Q2668662",
@@ -186,7 +207,7 @@
       "value": 15,
       "display": "15 episodes",
       "sourceRef": "Wikidata Q2668662 P1113 + P582",
-      "famePercentile": 0.4192
+      "famePercentile": 0.0101
     },
     {
       "id": "Q65258113",
@@ -195,7 +216,7 @@
       "value": 16,
       "display": "16 episodes",
       "sourceRef": "Wikidata Q65258113 P1113 + P582",
-      "famePercentile": 0.4798
+      "famePercentile": 0.3232
     },
     {
       "id": "Q18652415",
@@ -204,7 +225,7 @@
       "value": 16,
       "display": "16 episodes",
       "sourceRef": "Wikidata Q18652415 P1113 + P582",
-      "famePercentile": 0.1919
+      "famePercentile": 0.151
     },
     {
       "id": "Q24859151",
@@ -213,7 +234,7 @@
       "value": 16,
       "display": "16 episodes",
       "sourceRef": "Wikidata Q24859151 P1113 + P582",
-      "famePercentile": 0.3182
+      "famePercentile": 0.1616
     },
     {
       "id": "Q79997183",
@@ -222,7 +243,7 @@
       "value": 16,
       "display": "16 episodes",
       "sourceRef": "Wikidata Q79997183 P1113 + P582",
-      "famePercentile": 0.1919
+      "famePercentile": 0.0909
     },
     {
       "id": "Q65272745",
@@ -231,7 +252,7 @@
       "value": 16,
       "display": "16 episodes",
       "sourceRef": "Wikidata Q65272745 P1113 + P582",
-      "famePercentile": 0.4192
+      "famePercentile": 0.1414
     },
     {
       "id": "Q106582931",
@@ -240,7 +261,7 @@
       "value": 22,
       "display": "22 episodes",
       "sourceRef": "Wikidata Q106582931 P1113 + P582",
-      "famePercentile": 0.9545
+      "famePercentile": 0.747
     },
     {
       "id": "Q101244908",
@@ -249,7 +270,7 @@
       "value": 26,
       "display": "26 episodes",
       "sourceRef": "Wikidata Q101244908 P1113 + P582",
-      "famePercentile": 0.3182
+      "famePercentile": 0.4338
     },
     {
       "id": "Q662",
@@ -258,7 +279,7 @@
       "value": 26,
       "display": "26 episodes",
       "sourceRef": "Wikidata Q662 P1113 + P582",
-      "famePercentile": 0.7879
+      "famePercentile": 0.7874
     },
     {
       "id": "Q49019",
@@ -267,7 +288,7 @@
       "value": 27,
       "display": "27 episodes",
       "sourceRef": "Wikidata Q49019 P1113 + P582",
-      "famePercentile": 0.0202
+      "famePercentile": 0.3126
     },
     {
       "id": "Q20642206",
@@ -276,7 +297,7 @@
       "value": 30,
       "display": "30 episodes",
       "sourceRef": "Wikidata Q20642206 P1113 + P582",
-      "famePercentile": 0.096
+      "famePercentile": 0.3535
     },
     {
       "id": "Q55632932",
@@ -285,7 +306,7 @@
       "value": 32,
       "display": "32 episodes",
       "sourceRef": "Wikidata Q55632932 P1113 + P582",
-      "famePercentile": 0.4192
+      "famePercentile": 0.6667
     },
     {
       "id": "Q14944179",
@@ -294,7 +315,7 @@
       "value": 36,
       "display": "36 episodes",
       "sourceRef": "Wikidata Q14944179 P1113 + P582",
-      "famePercentile": 0.6414
+      "famePercentile": 0.5253
     },
     {
       "id": "Q17572811",
@@ -303,7 +324,7 @@
       "value": 36,
       "display": "36 episodes",
       "sourceRef": "Wikidata Q17572811 P1113 + P582",
-      "famePercentile": 0.3586
+      "famePercentile": 0.6869
     },
     {
       "id": "Q104750296",
@@ -312,7 +333,7 @@
       "value": 40,
       "display": "40 episodes",
       "sourceRef": "Wikidata Q104750296 P1113 + P582",
-      "famePercentile": 1.0
+      "famePercentile": 0.0
     },
     {
       "id": "Q550555",
@@ -321,7 +342,7 @@
       "value": 40,
       "display": "40 episodes",
       "sourceRef": "Wikidata Q550555 P1113 + P582",
-      "famePercentile": 0.702
+      "famePercentile": 0.4141
     },
     {
       "id": "Q19798734",
@@ -330,7 +351,7 @@
       "value": 42,
       "display": "42 episodes",
       "sourceRef": "Wikidata Q19798734 P1113 + P582",
-      "famePercentile": 0.8384
+      "famePercentile": 0.9798
     },
     {
       "id": "Q18844729",
@@ -339,7 +360,7 @@
       "value": 45,
       "display": "45 episodes",
       "sourceRef": "Wikidata Q18844729 P1113 + P582",
-      "famePercentile": 0.096
+      "famePercentile": 0.4545
     },
     {
       "id": "Q85987403",
@@ -348,7 +369,7 @@
       "value": 48,
       "display": "48 episodes",
       "sourceRef": "Wikidata Q85987403 P1113 + P582",
-      "famePercentile": 0.4192
+      "famePercentile": 0.0606
     },
     {
       "id": "Q18464203",
@@ -357,7 +378,7 @@
       "value": 49,
       "display": "49 episodes",
       "sourceRef": "Wikidata Q18464203 P1113 + P582",
-      "famePercentile": 0.0202
+      "famePercentile": 0.6263
     },
     {
       "id": "Q21546165",
@@ -366,7 +387,7 @@
       "value": 51,
       "display": "51 episodes",
       "sourceRef": "Wikidata Q21546165 P1113 + P582",
-      "famePercentile": 0.2677
+      "famePercentile": 0.0702
     },
     {
       "id": "Q83071",
@@ -375,7 +396,7 @@
       "value": 52,
       "display": "52 episodes",
       "sourceRef": "Wikidata Q83071 P1113 + P582",
-      "famePercentile": 0.2677
+      "famePercentile": 0.8581
     },
     {
       "id": "Q20707362",
@@ -384,7 +405,7 @@
       "value": 60,
       "display": "60 episodes",
       "sourceRef": "Wikidata Q20707362 P1113 + P582",
-      "famePercentile": 0.4192
+      "famePercentile": 0.8283
     },
     {
       "id": "Q4533",
@@ -393,7 +414,7 @@
       "value": 60,
       "display": "60 episodes",
       "sourceRef": "Wikidata Q4533 P1113 + P582",
-      "famePercentile": 0.6768
+      "famePercentile": 0.3939
     },
     {
       "id": "Q1079",
@@ -402,7 +423,7 @@
       "value": 62,
       "display": "62 episodes",
       "sourceRef": "Wikidata Q1079 P1113 + P582",
-      "famePercentile": 0.9293
+      "famePercentile": 1.0
     },
     {
       "id": "Q14925221",
@@ -411,7 +432,7 @@
       "value": 63,
       "display": "63 episodes",
       "sourceRef": "Wikidata Q14925221 P1113 + P582",
-      "famePercentile": 0.4798
+      "famePercentile": 0.9394
     },
     {
       "id": "Q838588",
@@ -420,7 +441,7 @@
       "value": 64,
       "display": "64 episodes",
       "sourceRef": "Wikidata Q838588 P1113 + P582",
-      "famePercentile": 0.596
+      "famePercentile": 0.0404
     },
     {
       "id": "Q1176076",
@@ -429,7 +450,7 @@
       "value": 65,
       "display": "65 episodes",
       "sourceRef": "Wikidata Q1176076 P1113 + P582",
-      "famePercentile": 0.1919
+      "famePercentile": 0.1818
     },
     {
       "id": "Q23572",
@@ -438,7 +459,7 @@
       "value": 73,
       "display": "73 episodes",
       "sourceRef": "Wikidata Q23572 P1113 + P582",
-      "famePercentile": 0.9899
+      "famePercentile": 1.0
     },
     {
       "id": "Q83401",
@@ -447,7 +468,7 @@
       "value": 77,
       "display": "77 episodes",
       "sourceRef": "Wikidata Q83401 P1113 + P582",
-      "famePercentile": 0.7323
+      "famePercentile": 0.4848
     },
     {
       "id": "Q904733",
@@ -456,7 +477,7 @@
       "value": 78,
       "display": "78 episodes",
       "sourceRef": "Wikidata Q904733 P1113 + P582",
-      "famePercentile": 0.0202
+      "famePercentile": 0.1515
     },
     {
       "id": "Q1077",
@@ -465,7 +486,7 @@
       "value": 79,
       "display": "79 episodes",
       "sourceRef": "Wikidata Q1077 P1113 + P582",
-      "famePercentile": 0.3586
+      "famePercentile": 0.7066
     },
     {
       "id": "Q8172269",
@@ -474,7 +495,7 @@
       "value": 80,
       "display": "80 episodes",
       "sourceRef": "Wikidata Q8172269 P1113 + P582",
-      "famePercentile": 0.9798
+      "famePercentile": 0.0808
     },
     {
       "id": "Q323335",
@@ -483,7 +504,7 @@
       "value": 80,
       "display": "80 episodes",
       "sourceRef": "Wikidata Q323335 P1113 + P582",
-      "famePercentile": 0.7576
+      "famePercentile": 0.0303
     },
     {
       "id": "Q23628",
@@ -492,7 +513,7 @@
       "value": 86,
       "display": "86 episodes",
       "sourceRef": "Wikidata Q23628 P1113 + P582",
-      "famePercentile": 0.803
+      "famePercentile": 1.0
     },
     {
       "id": "Q203707",
@@ -501,7 +522,7 @@
       "value": 87,
       "display": "87 episodes",
       "sourceRef": "Wikidata Q203707 P1113 + P582",
-      "famePercentile": 0.0202
+      "famePercentile": 0.1212
     },
     {
       "id": "Q2579463",
@@ -510,7 +531,7 @@
       "value": 89,
       "display": "89 episodes",
       "sourceRef": "Wikidata Q2579463 P1113 + P582",
-      "famePercentile": 0.2677
+      "famePercentile": 0.596
     },
     {
       "id": "Q80044",
@@ -519,7 +540,7 @@
       "value": 90,
       "display": "90 episodes",
       "sourceRef": "Wikidata Q80044 P1113 + P582",
-      "famePercentile": 0.8838
+      "famePercentile": 0.5758
     },
     {
       "id": "Q223977",
@@ -528,7 +549,7 @@
       "value": 92,
       "display": "92 episodes",
       "sourceRef": "Wikidata Q223977 P1113 + P582",
-      "famePercentile": 0.096
+      "famePercentile": 0.9692
     },
     {
       "id": "Q35791",
@@ -537,7 +558,7 @@
       "value": 94,
       "display": "94 episodes",
       "sourceRef": "Wikidata Q35791 P1113 + P582",
-      "famePercentile": 0.6869
+      "famePercentile": 0.8379
     },
     {
       "id": "Q23577",
@@ -546,7 +567,7 @@
       "value": 96,
       "display": "96 episodes",
       "sourceRef": "Wikidata Q23577 P1113 + P582",
-      "famePercentile": 0.702
+      "famePercentile": 0.8884
     },
     {
       "id": "Q126631",
@@ -555,7 +576,7 @@
       "value": 98,
       "display": "98 episodes",
       "sourceRef": "Wikidata Q126631 P1113 + P582",
-      "famePercentile": 0.7323
+      "famePercentile": 0.3131
     },
     {
       "id": "Q3815",
@@ -564,7 +585,7 @@
       "value": 100,
       "display": "100 episodes",
       "sourceRef": "Wikidata Q3815 P1113 + P582",
-      "famePercentile": 0.096
+      "famePercentile": 0.5455
     },
     {
       "id": "Q13098946",
@@ -573,7 +594,7 @@
       "value": 100,
       "display": "100 episodes",
       "sourceRef": "Wikidata Q13098946 P1113 + P582",
-      "famePercentile": 0.0202
+      "famePercentile": 0.4242
     },
     {
       "id": "Q264221",
@@ -582,7 +603,7 @@
       "value": 102,
       "display": "102 episodes",
       "sourceRef": "Wikidata Q264221 P1113 + P582",
-      "famePercentile": 0.096
+      "famePercentile": 0.252
     },
     {
       "id": "Q184342",
@@ -591,7 +612,7 @@
       "value": 106,
       "display": "106 episodes",
       "sourceRef": "Wikidata Q184342 P1113 + P582",
-      "famePercentile": 0.2677
+      "famePercentile": 0.1111
     },
     {
       "id": "Q7615342",
@@ -600,7 +621,7 @@
       "value": 108,
       "display": "108 episodes",
       "sourceRef": "Wikidata Q7615342 P1113 + P582",
-      "famePercentile": 0.596
+      "famePercentile": 0.2424
     },
     {
       "id": "Q152178",
@@ -609,7 +630,7 @@
       "value": 121,
       "display": "121 episodes",
       "sourceRef": "Wikidata Q152178 P1113 + P582",
-      "famePercentile": 0.7323
+      "famePercentile": 0.5354
     },
     {
       "id": "Q23567",
@@ -618,7 +639,7 @@
       "value": 121,
       "display": "121 episodes",
       "sourceRef": "Wikidata Q23567 P1113 + P582",
-      "famePercentile": 0.904
+      "famePercentile": 0.7773
     },
     {
       "id": "Q189068",
@@ -627,7 +648,7 @@
       "value": 125,
       "display": "125 episodes",
       "sourceRef": "Wikidata Q189068 P1113 + P582",
-      "famePercentile": 0.4192
+      "famePercentile": 0.2222
     },
     {
       "id": "Q38497",
@@ -636,7 +657,7 @@
       "value": 134,
       "display": "134 episodes",
       "sourceRef": "Wikidata Q38497 P1113 + P582",
-      "famePercentile": 0.8586
+      "famePercentile": 0.4136
     },
     {
       "id": "Q23001951",
@@ -645,7 +666,7 @@
       "value": 137,
       "display": "137 episodes",
       "sourceRef": "Wikidata Q23001951 P1113 + P582",
-      "famePercentile": 0.096
+      "famePercentile": 0.4444
     },
     {
       "id": "Q183513",
@@ -654,7 +675,7 @@
       "value": 144,
       "display": "144 episodes",
       "sourceRef": "Wikidata Q183513 P1113 + P582",
-      "famePercentile": 0.5404
+      "famePercentile": 0.8177
     },
     {
       "id": "Q73622",
@@ -663,7 +684,7 @@
       "value": 151,
       "display": "151 episodes",
       "sourceRef": "Wikidata Q73622 P1113 + P582",
-      "famePercentile": 0.8485
+      "famePercentile": 0.6359
     },
     {
       "id": "Q204228",
@@ -672,7 +693,7 @@
       "value": 151,
       "display": "151 episodes",
       "sourceRef": "Wikidata Q204228 P1113 + P582",
-      "famePercentile": 0.5152
+      "famePercentile": 0.9495
     },
     {
       "id": "Q13417244",
@@ -681,7 +702,7 @@
       "value": 153,
       "display": "153 episodes",
       "sourceRef": "Wikidata Q13417244 P1113 + P582",
-      "famePercentile": 0.4798
+      "famePercentile": 0.6465
     },
     {
       "id": "Q193462",
@@ -690,7 +711,7 @@
       "value": 153,
       "display": "153 episodes",
       "sourceRef": "Wikidata Q193462 P1113 + P582",
-      "famePercentile": 0.3182
+      "famePercentile": 0.9091
     },
     {
       "id": "Q32450",
@@ -699,7 +720,7 @@
       "value": 160,
       "display": "160 episodes",
       "sourceRef": "Wikidata Q32450 P1113 + P582",
-      "famePercentile": 0.1919
+      "famePercentile": 0.4343
     },
     {
       "id": "Q201358",
@@ -708,7 +729,7 @@
       "value": 166,
       "display": "166 episodes",
       "sourceRef": "Wikidata Q201358 P1113 + P582",
-      "famePercentile": 0.6616
+      "famePercentile": 0.353
     },
     {
       "id": "Q28537",
@@ -717,7 +738,7 @@
       "value": 171,
       "display": "171 episodes",
       "sourceRef": "Wikidata Q28537 P1113 + P582",
-      "famePercentile": 0.7778
+      "famePercentile": 0.798
     },
     {
       "id": "Q331031",
@@ -726,7 +747,7 @@
       "value": 172,
       "display": "172 episodes",
       "sourceRef": "Wikidata Q331031 P1113 + P582",
-      "famePercentile": 0.5657
+      "famePercentile": 0.1207
     },
     {
       "id": "Q156329",
@@ -735,7 +756,7 @@
       "value": 172,
       "display": "172 episodes",
       "sourceRef": "Wikidata Q156329 P1113 + P582",
-      "famePercentile": 0.096
+      "famePercentile": 0.3737
     },
     {
       "id": "Q39037",
@@ -744,7 +765,7 @@
       "value": 172,
       "display": "172 episodes",
       "sourceRef": "Wikidata Q39037 P1113 + P582",
-      "famePercentile": 0.596
+      "famePercentile": 0.2121
     },
     {
       "id": "Q386880",
@@ -753,7 +774,7 @@
       "value": 173,
       "display": "173 episodes",
       "sourceRef": "Wikidata Q386880 P1113 + P582",
-      "famePercentile": 0.2677
+      "famePercentile": 0.6061
     },
     {
       "id": "Q486844",
@@ -762,7 +783,7 @@
       "value": 173,
       "display": "173 episodes",
       "sourceRef": "Wikidata Q486844 P1113 + P582",
-      "famePercentile": 0.096
+      "famePercentile": 0.3227
     },
     {
       "id": "Q23558",
@@ -771,7 +792,7 @@
       "value": 177,
       "display": "177 episodes",
       "sourceRef": "Wikidata Q23558 P1113 + P582",
-      "famePercentile": 0.9192
+      "famePercentile": 0.9187
     },
     {
       "id": "Q162371",
@@ -780,7 +801,7 @@
       "value": 178,
       "display": "178 episodes",
       "sourceRef": "Wikidata Q162371 P1113 + P582",
-      "famePercentile": 0.5657
+      "famePercentile": 0.5152
     },
     {
       "id": "Q16290",
@@ -789,7 +810,7 @@
       "value": 178,
       "display": "178 episodes",
       "sourceRef": "Wikidata Q16290 P1113 + P582",
-      "famePercentile": 0.3586
+      "famePercentile": 0.7268
     },
     {
       "id": "Q23733",
@@ -798,7 +819,7 @@
       "value": 180,
       "display": "180 episodes",
       "sourceRef": "Wikidata Q23733 P1113 + P582",
-      "famePercentile": 0.4192
+      "famePercentile": 0.8076
     },
     {
       "id": "Q15711398",
@@ -807,7 +828,7 @@
       "value": 184,
       "display": "184 episodes",
       "sourceRef": "Wikidata Q15711398 P1113 + P582",
-      "famePercentile": 0.2677
+      "famePercentile": 0.4646
     },
     {
       "id": "Q477959",
@@ -816,7 +837,7 @@
       "value": 188,
       "display": "188 episodes",
       "sourceRef": "Wikidata Q477959 P1113 + P582",
-      "famePercentile": 0.1919
+      "famePercentile": 0.1717
     },
     {
       "id": "Q56194",
@@ -825,7 +846,7 @@
       "value": 192,
       "display": "192 episodes",
       "sourceRef": "Wikidata Q56194 P1113 + P582",
-      "famePercentile": 0.7323
+      "famePercentile": 0.6157
     },
     {
       "id": "Q208072",
@@ -834,7 +855,7 @@
       "value": 200,
       "display": "200 episodes",
       "sourceRef": "Wikidata Q208072 P1113 + P582",
-      "famePercentile": 0.1919
+      "famePercentile": 0.4949
     },
     {
       "id": "Q147235",
@@ -843,7 +864,7 @@
       "value": 208,
       "display": "208 episodes",
       "sourceRef": "Wikidata Q147235 P1113 + P582",
-      "famePercentile": 0.8838
+      "famePercentile": 0.7172
     },
     {
       "id": "Q77522",
@@ -852,7 +873,7 @@
       "value": 208,
       "display": "208 episodes",
       "sourceRef": "Wikidata Q77522 P1113 + P582",
-      "famePercentile": 0.4798
+      "famePercentile": 0.1919
     },
     {
       "id": "Q187462",
@@ -861,7 +882,7 @@
       "value": 213,
       "display": "213 episodes",
       "sourceRef": "Wikidata Q187462 P1113 + P582",
-      "famePercentile": 0.5657
+      "famePercentile": 0.5556
     },
     {
       "id": "Q180228",
@@ -870,7 +891,7 @@
       "value": 217,
       "display": "217 episodes",
       "sourceRef": "Wikidata Q180228 P1113 + P582",
-      "famePercentile": 0.6212
+      "famePercentile": 0.7778
     },
     {
       "id": "Q2744",
@@ -879,7 +900,7 @@
       "value": 218,
       "display": "218 episodes",
       "sourceRef": "Wikidata Q2744 P1113 + P582",
-      "famePercentile": 0.904
+      "famePercentile": 0.9389
     },
     {
       "id": "Q5415",
@@ -888,7 +909,7 @@
       "value": 222,
       "display": "222 episodes",
       "sourceRef": "Wikidata Q5415 P1113 + P582",
-      "famePercentile": 0.6212
+      "famePercentile": 0.3429
     },
     {
       "id": "Q79784",
@@ -897,7 +918,7 @@
       "value": 236,
       "display": "236 episodes",
       "sourceRef": "Wikidata Q79784 P1113 + P582",
-      "famePercentile": 0.9545
+      "famePercentile": 0.9793
     },
     {
       "id": "Q207803",
@@ -906,7 +927,7 @@
       "value": 246,
       "display": "246 episodes",
       "sourceRef": "Wikidata Q207803 P1113 + P582",
-      "famePercentile": 0.1919
+      "famePercentile": 0.7071
     },
     {
       "id": "Q16756",
@@ -915,7 +936,7 @@
       "value": 250,
       "display": "250 episodes",
       "sourceRef": "Wikidata Q16756 P1113 + P582",
-      "famePercentile": 0.6414
+      "famePercentile": 0.8586
     },
     {
       "id": "Q82617",
@@ -924,7 +945,7 @@
       "value": 261,
       "display": "261 episodes",
       "sourceRef": "Wikidata Q82617 P1113 + P582",
-      "famePercentile": 0.5152
+      "famePercentile": 0.2525
     },
     {
       "id": "Q189267",
@@ -933,7 +954,7 @@
       "value": 262,
       "display": "262 episodes",
       "sourceRef": "Wikidata Q189267 P1113 + P582",
-      "famePercentile": 0.6616
+      "famePercentile": 0.7475
     },
     {
       "id": "Q213588",
@@ -942,7 +963,7 @@
       "value": 268,
       "display": "268 episodes",
       "sourceRef": "Wikidata Q213588 P1113 + P582",
-      "famePercentile": 0.096
+      "famePercentile": 0.2823
     },
     {
       "id": "Q53093",
@@ -951,7 +972,7 @@
       "value": 278,
       "display": "278 episodes",
       "sourceRef": "Wikidata Q53093 P1113 + P582",
-      "famePercentile": 0.803
+      "famePercentile": 0.5247
     },
     {
       "id": "Q8539",
@@ -960,7 +981,7 @@
       "value": 279,
       "display": "279 episodes",
       "sourceRef": "Wikidata Q8539 P1113 + P582",
-      "famePercentile": 0.9697
+      "famePercentile": 1.0
     },
     {
       "id": "Q1323981",
@@ -969,7 +990,7 @@
       "value": 290,
       "display": "290 episodes",
       "sourceRef": "Wikidata Q1323981 P1113 + P582",
-      "famePercentile": 0.096
+      "famePercentile": 0.1005
     },
     {
       "id": "Q477916",
@@ -978,7 +999,7 @@
       "value": 291,
       "display": "291 episodes",
       "sourceRef": "Wikidata Q477916 P1113 + P582",
-      "famePercentile": 0.7677
+      "famePercentile": 0.454
     },
     {
       "id": "Q888360",
@@ -987,7 +1008,7 @@
       "value": 298,
       "display": "298 episodes",
       "sourceRef": "Wikidata Q888360 P1113 + P582",
-      "famePercentile": 0.3586
+      "famePercentile": 0.1813
     },
     {
       "id": "Q130585",
@@ -996,7 +1017,7 @@
       "value": 327,
       "display": "327 episodes",
       "sourceRef": "Wikidata Q130585 P1113 + P582",
-      "famePercentile": 0.8232
+      "famePercentile": 0.9288
     },
     {
       "id": "Q207375",
@@ -1005,7 +1026,7 @@
       "value": 331,
       "display": "331 episodes",
       "sourceRef": "Wikidata Q207375 P1113 + P582",
-      "famePercentile": 0.4192
+      "famePercentile": 0.8985
     },
     {
       "id": "Q117396",
@@ -1014,7 +1035,7 @@
       "value": 337,
       "display": "337 episodes",
       "sourceRef": "Wikidata Q117396 P1113 + P582",
-      "famePercentile": 0.5404
+      "famePercentile": 0.3934
     },
     {
       "id": "Q41403",
@@ -1023,7 +1044,7 @@
       "value": 425,
       "display": "425 episodes",
       "sourceRef": "Wikidata Q41403 P1113 + P582",
-      "famePercentile": 0.9394
+      "famePercentile": 0.5551
     }
   ]
 }

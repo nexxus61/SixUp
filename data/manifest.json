@@ -13,7 +13,7 @@
         "allowEqual": false,
         "minGapAbs": 1
       },
-      "sha256": "90dbb81ce043e77c0615cf498f13b7f4422a09080279348fbb0a387069513e73"
+      "sha256": "b0869e9db47e24b48ec86cffdcf4473d054beab38ae7ee00131751b0fd79aa41"
     },
     {
       "id": "bands-formed",
@@ -25,7 +25,7 @@
         "allowEqual": false,
         "minGapAbs": 1
       },
-      "sha256": "1d30e4be25ba6701c3add6e863b1ef7ebc49cfc0a8162edcefb7524bd4fe0d46"
+      "sha256": "8b53aacd55db4b2abf49bfd9aa1ee5d2e58bc7aab968a265f01602b05afbe8f7"
     },
     {
       "id": "books-year",
@@ -37,7 +37,7 @@
         "allowEqual": false,
         "minGapAbs": 1
       },
-      "sha256": "0c3f0a549d480018e688b790978027b184734a485d7b6ced91e203ad6c1b82c8"
+      "sha256": "38a89e32fc4adeb3f1f817b27c515441058dfda931a481ba116772b5ba834098"
     },
     {
       "id": "bridges-length",
@@ -49,7 +49,7 @@
         "allowEqual": false,
         "minGapPct": 5
       },
-      "sha256": "56256dbb2f858813bfc37286b58dce716b7b043715a235ef1db809e33e9f5cdc"
+      "sha256": "051c74c1439f99a06ca815ed67d35e8c54c8864b800cd17a29893f454d4d75cf"
     },
     {
       "id": "capitals-latitude",
@@ -61,7 +61,7 @@
         "allowEqual": false,
         "minGapAbs": 0.8
       },
-      "sha256": "bf42278dd3029987dd575d70efc2a3a521b9a8d556888b521036f42e2b34a325"
+      "sha256": "20375a313cf733b25385b17e0e16ac5db3b855d64b74ea61087121a5c81dcdd1"
     },
     {
       "id": "chemical-elements",
@@ -73,7 +73,7 @@
         "allowEqual": false,
         "minGapAbs": 1
       },
-      "sha256": "a527c8a6eec98681b1be156a6663a4f8092db434ce2110c0260cf5106e466772"
+      "sha256": "6925a5e5296e399d611879658017399c85bf51664f8d44c8bc41d915f02a4ba0"
     },
     {
       "id": "companies-founded",
@@ -85,7 +85,7 @@
         "allowEqual": false,
         "minGapAbs": 1
       },
-      "sha256": "05425681b4256e2db50089c75f056db44649b5518e6129dc69fdfe022278bb83"
+      "sha256": "f1b300b4d317b68b5392a5d6c728f5b205911d6a8ca241075605830aed07e710"
     },
     {
       "id": "countries-gdp-per-capita",
@@ -97,7 +97,7 @@
         "allowEqual": false,
         "minGapPct": 10
       },
-      "sha256": "bfdc19002ca63cfbcda0fdc4fc0e23c66c6dff2842e172404d642f89132fd048"
+      "sha256": "934d30e8d42847c50aa2c4b3ceb5ac27909ac450b4a32573e01d8c106a30131e"
     },
     {
       "id": "countries-gdp",
@@ -109,7 +109,7 @@
         "allowEqual": false,
         "minGapPct": 10
       },
-      "sha256": "bdd8391f92c08c85598652445a11dcb1237c516a3c8993e2c945a1e2bbab65c1"
+      "sha256": "7a1f5ab204239c8e43bbc481e876ea1082c575ab2ad0c87a260f43fb2fa19deb"
     },
     {
       "id": "country-area",
@@ -121,7 +121,7 @@
         "allowEqual": false,
         "minGapPct": 5
       },
-      "sha256": "d59a72b7538d655f7f404b8fa79096bdeb98bf6ee3154c20cb8bc460cd330c2a"
+      "sha256": "5e33db1e1690250f88e604835a3effa422b3f9e78408faa0eaa8b170b96be9f7"
     },
     {
       "id": "country-population",
@@ -133,7 +133,7 @@
         "allowEqual": false,
         "minGapPct": 12
       },
-      "sha256": "1caa28a59ac11359f77193e0d3faab23fc1672cd2e0269f32ce6428c5a268593"
+      "sha256": "9d35d21cd8ce5e99d7dae984893a5dcd102ecbbf78b3583accdfceec8d6ef689"
     },
     {
       "id": "famous-people-born",
@@ -145,7 +145,7 @@
         "allowEqual": false,
         "minGapAbs": 1
       },
-      "sha256": "8a603ed4277808b171f6ebf4414575448b30b2e60307cf0b4353deef6015aec4"
+      "sha256": "3aeb7b0871f20cd765e9c4b33b66a2d59a48c9a93859567df719ae27feb76557"
     },
     {
       "id": "football-clubs-founded",
@@ -157,7 +157,7 @@
         "allowEqual": false,
         "minGapAbs": 1
       },
-      "sha256": "07dc9d8d4850266dae251d3ccac0923a98eee82bd9d62c62a3f2af0fe552f101"
+      "sha256": "cb28f66ba17ea8206ede376e766e70b40e9bdae7cee2bd6d10038b4a3bd0981e"
     },
     {
       "id": "historical-events",
@@ -169,7 +169,7 @@
         "allowEqual": false,
         "minGapAbs": 1
       },
-      "sha256": "f89208f07e5efedce7c7719a050eab9284f8f11007c2fc499820d00dfeb36589"
+      "sha256": "aa75b700cdaad00b5cef14116d0ec7d72b4c7f7985b4b77c70312fe285d42f0b"
     },
     {
       "id": "inventions",
@@ -181,7 +181,7 @@
         "allowEqual": false,
         "minGapAbs": 1
       },
-      "sha256": "da6f7f99fd5ec458c95cb61e063ad08cec910f74c2fe0f7f0716ac68c2751bda"
+      "sha256": "d2de753f1ad031354b4aa2c11e49862e2bd48d53559c186df9ce1b487fe7c77e"
     },
     {
       "id": "islands-area",
@@ -193,7 +193,7 @@
         "allowEqual": false,
         "minGapPct": 10
       },
-      "sha256": "3e56fc2f2f000c2530d3c6065259a4a24a19e8a17eaf603c600093c50e846cff"
+      "sha256": "20955a82de17b89909eb76abab962dcc9752f87e4aa0995221164ca3c8b23b1d"
     },
     {
       "id": "landmarks-built",
@@ -205,7 +205,7 @@
         "allowEqual": false,
         "minGapAbs": 1
       },
-      "sha256": "aee73c3d46ee622c9821dd24610a1a71d3d62b8831f2a3bfd9fdfe62390ac1fa"
+      "sha256": "a77a3437be00b89b922d600140692363cac134b8fc0f04624bb30105fdbc30e6"
     },
     {
       "id": "landmarks-height",
@@ -217,7 +217,7 @@
         "allowEqual": false,
         "minGapPct": 3
       },
-      "sha256": "a72bbc9e54087756aa6009d0ac0aeb2c4eed4a0052b83e2931ac78f2d42af1f1"
+      "sha256": "7828bf051ae435d57cbbe0ebe1038ff80549f7aa7ff9f0179329db9d77f2f804"
     },
     {
       "id": "mountain-peaks",
@@ -229,7 +229,7 @@
         "allowEqual": false,
         "minGapAbs": 25
       },
-      "sha256": "b66aef96d7cbd9c534578241be419300767569a52aa0045a8fee79e21d4297e2"
+      "sha256": "9e13a33c600c17d99b1ba0fddc410fb65972aae2deed9908e56e754f0e7aacfd"
     },
     {
       "id": "movies-box-office",
@@ -241,7 +241,7 @@
         "allowEqual": false,
         "minGapPct": 8
       },
-      "sha256": "261daf8d6e42938a8ba9b6b02566d50203fba5006c0781f24f58515adaa8ec69"
+      "sha256": "80891643d022f8d7de42d3e4a7c65409affb96ff0ce6a53365562d5ce820a7ee"
     },
     {
       "id": "movies-runtime",
@@ -253,7 +253,7 @@
         "allowEqual": false,
         "minGapAbs": 5
       },
-      "sha256": "f3ead6159b52dd3e1397b78e559bb8f726cd76842905cd25dd74c205985cb0db"
+      "sha256": "af14cfc97f53333349e8c7dc63a3b489479b5092e68c66ec4d8cc8f3c02b6d30"
     },
     {
       "id": "movies-year",
@@ -265,7 +265,7 @@
         "allowEqual": false,
         "minGapAbs": 1
       },
-      "sha256": "9dbd0c6b697d3bb7abf2e19295b3f5b342f256c84b8c4273bc3ab22aeba4a39a"
+      "sha256": "ac5198d2ac26c5dfd0811b642a0d67a505b582922dbac7414aa2feacd8591554"
     },
     {
       "id": "olympic-host-cities",
@@ -277,7 +277,7 @@
         "allowEqual": false,
         "minGapAbs": 2
       },
-      "sha256": "279cb2d2a8991f11e8e73a28e4d88070cf0c5cbb75c612272d5b8a21572df06d"
+      "sha256": "2dc11495794be6c5cbfecddc7fcd21b8c5d9f6a0293176d8b77382da009530f6"
     },
     {
       "id": "paintings-year",
@@ -289,7 +289,7 @@
         "allowEqual": false,
         "minGapAbs": 1
       },
-      "sha256": "e979c43cfc5e2d8e66f13327161e804ffe3a6425aa44bc89c26b4f09eb3cc387"
+      "sha256": "b61ed7ce6b6dde8f5aa40151dc38f8d2259556e83e5c5b632d2323a88398db8d"
     },
     {
       "id": "solar-system-bodies",
@@ -301,7 +301,7 @@
         "allowEqual": false,
         "minGapPct": 5
       },
-      "sha256": "49d3b4f903da26aa95cd9b7710d606a42c7a0f29a9f37fff8abc6d04a4ff2fb4"
+      "sha256": "8c5db5776100b39d56d25e885deebd22334394e307e5ac11e7f26da14c40e3e9"
     },
     {
       "id": "stadiums-capacity",
@@ -313,7 +313,7 @@
         "allowEqual": false,
         "minGapPct": 5
       },
-      "sha256": "2e917fb9e1843bba34f041c93326a14b66971399a52b2513ef7c19205d109014"
+      "sha256": "03be5562bccd1bf7f4962e0f9a34d119aa1c0320163dd53ed5f5ac26c955420b"
     },
     {
       "id": "tv-series-debut",
@@ -325,7 +325,7 @@
         "allowEqual": false,
         "minGapAbs": 1
       },
-      "sha256": "dafa2d7bd8b93306d7bb722a84dce9e12e25aaeb77fc1e893b0f586df51ae586"
+      "sha256": "6ce3e7b6d558959ea3dee0100c53e1ee8818089f2ee59525df26c93eff374cc5"
     },
     {
       "id": "tv-series-episodes",
@@ -337,7 +337,7 @@
         "allowEqual": false,
         "minGapPct": 10
       },
-      "sha256": "d5c2760c9751e92448cb92cdd269cd2d33909090ee2c33228e7ea982e62f2f25"
+      "sha256": "cfee2b7c1ef1adc040c2e90e0916a1fe35273c7941ba5627dc8a777812591372"
     },
     {
       "id": "universities-founded",
@@ -349,7 +349,7 @@
         "allowEqual": false,
         "minGapAbs": 1
       },
-      "sha256": "b1fd33d870ad4d404da2c405469493bb349e2ae8e1c9a86165dd94d75c79ba12"
+      "sha256": "13cc04c5e7e57eea1d8282d2c8e21a709246831793fd7c8e71f1ecad1b0f24f8"
     },
     {
       "id": "video-games-year",
@@ -361,7 +361,7 @@
         "allowEqual": false,
         "minGapAbs": 1
       },
-      "sha256": "5b14a1aef8fdfb15f5a3b9bae9480c80f53c01f1552613e3d85b41342c109c4d"
+      "sha256": "b7c60f05b65f430c8ec08dd716912cb35db59cff7e4a947699b946d0cb652012"
     },
     {
       "id": "websites-apps-launch",
@@ -373,7 +373,7 @@
         "allowEqual": false,
         "minGapAbs": 1
       },
-      "sha256": "b702901f5cf36b258f80be9ddea67b436465751ba02d0119c0925c5b844e688f"
+      "sha256": "599966fe6af7ec664ee091a2d95ae3d51117a10045a7968539ccd9e6ebd1a73d"
     }
   ]
 }
