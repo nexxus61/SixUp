@@ -1,1 +1,25 @@
-{}
+{
+  "_note": "Hand-edited Turkish card names (Phase 4B-4 / 4B-4b): \"Q…\" or \"category_id:item_id\" → Turkish name, or null to keep the English one. Applied last by scripts/build_i18n_tr.py (run the Build Turkish card names workflow after an edit). Never put a year or a card's answer in a name.",
+  "_olympic": "olympic-host-cities is in the Original kept group: its QIDs are the Games (Wikidata tr label '1904 Yaz Olimpiyatları' = the answer), so only the cities whose Turkish spelling differs get a scoped override; every other city keeps its English name.",
+  "olympic-host-cities:Q8118": "Stokholm",
+  "olympic-host-cities:Q8128": "Anvers",
+  "olympic-host-cities:Q8415": "Roma",
+  "olympic-host-cities:Q8429": "Meksiko",
+  "olympic-host-cities:Q8438": "Münih",
+  "olympic-host-cities:Q8450": "Moskova",
+  "olympic-host-cities:Q8470": "Seul",
+  "olympic-host-cities:Q9657": "Saraybosna",
+  "olympic-host-cities:Q9672": "Torino",
+  "olympic-host-cities:Q9678": "Soçi",
+  "_4b4b": "Phase 4B-4b corrections (QID keys: every category that holds the card).",
+  "Q610961": "Meksiko Metropolitan Katedrali",
+  "Q213360": "Masa Dağı",
+  "Q471726": "Zamanın Kısa Tarihi",
+  "Q181795": "Yıldız Savaşları: Bölüm V - İmparator",
+  "Q144334": "Matbaa",
+  "_4b4b_spoilers": "Year-free Turkish names for historical events whose Wikidata label gives the year away ('93 Harbi' = Rumi 1293 = 1877; the other three are rejected by the year-spoiler filter).",
+  "Q174205": "Onuncu Osmanlı-Rus Savaşı",
+  "Q49100": "Yom Kippur Savaşı",
+  "Q620735": "Rusya-Gürcistan Savaşı",
+  "Q15860072": "Rusya-Ukrayna Savaşı"
+}

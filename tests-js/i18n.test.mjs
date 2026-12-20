@@ -461,3 +461,23 @@ test("share card: Turkish text and image, Turkish letters kept, long titles fit 
     assert.ok(drawn.some((c) => String(c[1]).includes(model.challenge.slice(0, 8))));
   });
 });
+
+// ---- Phase 4B-4b: the Sandbox test crash message goes through the dictionaries
+test("4B-4b: the simulated crash card text is translated, diagnostics stay English", async () => {
+  const { createSimulatedCrash, crashSummaryText, SIMULATED_CRASH_KEY } = await import("../src/ui/crashScreen.js");
+  const { errorSummary, formatCrashReport } = await import("../src/utils/logger.js");
+  const error = createSimulatedCrash();
+  assert.equal(error.message, "Sandbox test crash (simulated)");
+  assert.equal(EN[SIMULATED_CRASH_KEY], "Sandbox test crash (simulated)");
+  assert.equal(crashSummaryText(error, (key) => EN[key]), "Error: Sandbox test crash (simulated)");  // English unchanged
+  assert.equal(crashSummaryText(error, (key) => EN[key]), errorSummary(error));
+  assert.equal(crashSummaryText(error, (key) => TR[key]), `Error: ${TR[SIMULATED_CRASH_KEY]}`);
+  assert.notEqual(TR[SIMULATED_CRASH_KEY], EN[SIMULATED_CRASH_KEY]);
+  // the copied report keeps the English technical text
+  assert.match(formatCrashReport({ error, snapshot: { log: [] } }), /Summary: Error: Sandbox test crash \(simulated\)/);
+  // a real runtime error is shown as its technical text, never translated
+  const real = new TypeError("x is undefined");
+  assert.equal(crashSummaryText(real, (key) => TR[key]), "TypeError: x is undefined");
+  const lookalike = new Error("Sandbox test crash (simulated)");
+  assert.equal(crashSummaryText(lookalike, (key) => TR[key]), "Error: Sandbox test crash (simulated)");
+});

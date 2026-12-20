@@ -1,1 +1,4 @@
-{}
+{
+  "_note": "Manual fame corrections (0–100), reviewed against docs/fame-audit-report.md; applied last by scripts/enrich_fame.py (run the Enrich fame workflow after an edit).",
+  "Q164103": 60
+}

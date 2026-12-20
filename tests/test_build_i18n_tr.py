@@ -8,6 +8,10 @@ one, trimming the trailing "(film)" / "(dizi)" disambiguation, Turkish first-let
 data/i18n/tr_overrides.json (scoped key before QID key, null keeps English, invalid file fails), bare-QID vs
 "category_id:item_id" keys, the report, the caches with --offline-raw / --resume, fail-fast (nothing written)
 and the committed skeleton files. Every category of the real pool must have a group.
+Phase 4B-4b: the year-spoiler filter ("FC Basel" → "FC Basel 1893" rejected, a year already in the English
+name kept, the card's own answer, the "Rejected as spoiler" report section) and olympic-host-cities in the
+Original kept group (never asked, city names only from scoped overrides; the committed overrides name cities
+without a year).
 
 Run:  python -m unittest discover -s tests -v
 """
@@ -135,8 +139,9 @@ class Helpers(unittest.TestCase):
         groups = bi.CATEGORY_GROUPS
         self.assertEqual(len(groups), 31)
         counts = {g: sum(1 for v in groups.values() if v == g) for g in (bi.GROUP_FULL, bi.GROUP_SELECTIVE, bi.GROUP_ORIGINAL)}
-        self.assertEqual(counts, {bi.GROUP_FULL: 16, bi.GROUP_SELECTIVE: 10, bi.GROUP_ORIGINAL: 5})
-        for cid in ("bands-formed", "albums-year", "video-games-year", "websites-apps-launch", "companies-founded"):
+        self.assertEqual(counts, {bi.GROUP_FULL: 15, bi.GROUP_SELECTIVE: 10, bi.GROUP_ORIGINAL: 6})
+        for cid in ("bands-formed", "albums-year", "video-games-year", "websites-apps-launch", "companies-founded",
+                    "olympic-host-cities"):
             self.assertEqual(groups[cid], bi.GROUP_ORIGINAL, cid)
         for cid in ("books-year", "paintings-year", "movies-year", "movies-runtime", "movies-box-office",
                     "tv-series-debut", "tv-series-episodes", "universities-founded", "stadiums-capacity",
@@ -239,6 +244,100 @@ class Helpers(unittest.TestCase):
         self.assertEqual([r["query"].get("normalize") for r in fake.requests], [None, "yes", "yes"])
 
 
+def yitem(qid: str, label: str, value: int) -> dict:
+    return {**qitem(qid, label), "value": value, "display": str(value)}
+
+
+class YearSpoilers(unittest.TestCase):
+    def year_category(self, cid, items, unit="year"):
+        return {**category(cid, items), "unit": unit}
+
+    def test_year_context(self):
+        clubs = self.year_category("football-clubs-founded", [])
+        self.assertTrue(bi.is_year_context(clubs, yitem("Q1", "FC Basel", 1893)))
+        self.assertTrue(bi.is_year_context(clubs, yitem("Q1", "Battle", -499)))          # BCE years too
+        bridges = self.year_category("bridges-length", [], unit="m")
+        self.assertTrue(bi.is_year_context(bridges, yitem("Q1", "Bridge", 1560)))       # answer in 1000–2099
+        self.assertFalse(bi.is_year_context(bridges, yitem("Q1", "Bridge", 2277)))
+        self.assertFalse(bi.is_year_context(bridges, yitem("Q1", "Bridge", 999)))
+        self.assertFalse(bi.is_year_context(bridges, {**qitem("Q1", "Bridge"), "value": "1900"}))
+
+    def test_spoiler_reason(self):
+        self.assertEqual(bi.spoiler_reason("FC Basel 1893", "FC Basel", 1893), "year 1893")
+        self.assertEqual(bi.spoiler_reason("2008 Güney Osetya Savaşı", "Russo-Georgian War", 2008), "year 2008")
+        self.assertEqual(bi.spoiler_reason("1904 Yaz Olimpiyatları", "St. Louis", 1904), "year 1904")
+        self.assertEqual(bi.spoiler_reason("Kulüp 1900", "Club", 1893), "year 1900")      # any new year
+        self.assertEqual(bi.spoiler_reason("MÖ 499 İyon İsyanı", "Ionian Revolt", -499), "answer 499")
+        # a year the English name already shows is kept
+        self.assertIsNone(bi.spoiler_reason("2001: Bir Uzay Destanı", "2001: A Space Odyssey", 1968))
+        self.assertIsNone(bi.spoiler_reason("Bin Dokuz Yüz Seksen Dört", "Nineteen Eighty-Four", 1949))
+        self.assertIsNone(bi.spoiler_reason("1860 Münih", "TSV 1860 Munich", 1860))
+        # digits of a longer number, and small numbers that are no year, do not count
+        self.assertIsNone(bi.spoiler_reason("101 Dalmaçyalı", "One Hundred and One Dalmatians", 1961))
+        self.assertIsNone(bi.spoiler_reason("Uçuş 18930", "Flight", 1893))
+        self.assertIsNone(bi.spoiler_reason("Basel Futbol Kulübü", "FC Basel", 1893))
+
+    def test_resolve_rejects_spoilers_and_keeps_english(self):
+        clubs = self.year_category("football-clubs-founded", [
+            yitem("Q201", "FC Basel", 1893), yitem("Q202", "TSV 1860 Munich", 1860), yitem("Q203", "Galatasaray", 1905)])
+        raw = {"Q201": "FC Basel 1893", "Q202": "TSV 1860 Münih", "Q203": "Galatasaray SK 1905"}
+        result = bi.resolve_category(clubs, raw, {})
+        self.assertEqual([r["label"] for r in result["rows"]], [None, "TSV 1860 Münih", None])
+        self.assertEqual([r["via"] for r in result["rows"]], ["spoiler", "wikidata", "spoiler"])
+        self.assertEqual(result["rows"][0]["spoiler"], {"label": "FC Basel 1893", "reason": "year 1893"})
+        # an override is an explicit decision: it wins and is not filtered; the rejection stays in the report
+        result = bi.resolve_category(clubs, raw, {"Q203": "Galatasaray SK"})
+        self.assertEqual(result["rows"][2]["label"], "Galatasaray SK")
+        self.assertEqual(bi.category_stats(result)["spoilers"],
+                         [("FC Basel", "FC Basel 1893", "year 1893", None),
+                          ("Galatasaray", "Galatasaray SK 1905", "year 1905", "Galatasaray SK")])
+
+    def test_non_year_cards_keep_numbers(self):
+        bridges = self.year_category("bridges-length", [yitem("Q301", "Bosphorus Bridge", 1560),
+                                                         yitem("Q302", "Golden Horn Bridge", 2277)], unit="m")
+        raw = {"Q301": "15 Temmuz Şehitler Köprüsü", "Q302": "1974 Haliç Köprüsü"}
+        rows = bi.resolve_category(bridges, raw, {})["rows"]
+        self.assertEqual([r["label"] for r in rows], ["15 Temmuz Şehitler Köprüsü", "1974 Haliç Köprüsü"])
+
+    def test_olympic_host_cities_use_only_overrides(self):
+        olympics = self.year_category("olympic-host-cities", [yitem("Q8128", "Antwerp", 1920),
+                                                              yitem("Q8150", "Berlin", 1936)])
+        self.assertEqual(bi.lookups_of(olympics), [])                                    # never asked
+        raw = {"Q8128": "1920 Yaz Olimpiyatları", "Q8150": "1936 Yaz Olimpiyatları"}
+        result = bi.resolve_category(olympics, raw, {"olympic-host-cities:Q8128": "Anvers"})
+        self.assertEqual([r["label"] for r in result["rows"]], ["Anvers", None])
+        self.assertEqual([r["via"] for r in result["rows"]], ["override", "group"])
+
+    def test_committed_olympic_overrides_name_cities_without_years(self):
+        overrides = bi.load_overrides(REPO / "data" / "i18n" / "tr_overrides.json")
+        olympics = json.loads((REPO / "data" / "categories" / "olympic-host-cities.json").read_text(encoding="utf-8"))
+        result = bi.resolve_category(olympics, {}, overrides)
+        labels = {r["english"]: r["label"] for r in result["rows"]}
+        for english, turkish in {"Antwerp": "Anvers", "Rome": "Roma", "Munich": "Münih", "Moscow": "Moskova",
+                                 "Mexico City": "Meksiko", "Stockholm": "Stokholm", "Seoul": "Seul",
+                                 "Turin": "Torino", "Sochi": "Soçi", "Sarajevo": "Saraybosna"}.items():
+            self.assertEqual(labels[english], turkish, english)
+        for row in result["rows"]:
+            shown = row["label"] or row["english"]
+            self.assertIsNone(bi.YEAR_RE.search(shown), shown)
+            self.assertNotIn(str(row["item"]["value"]), shown)
+        # scoped keys only: the QIDs are the Games, not the cities
+        self.assertTrue(all(k.startswith("olympic-host-cities:") for k in result["used_overrides"]))
+        self.assertEqual(labels["Pyeongchang County"], None)                         # English name kept
+
+    def test_committed_historical_overrides_carry_no_year(self):
+        overrides = bi.load_overrides(REPO / "data" / "i18n" / "tr_overrides.json")
+        events = json.loads((REPO / "data" / "categories" / "historical-events.json").read_text(encoding="utf-8"))
+        rows = {r["english"]: r for r in bi.resolve_category(events, {}, overrides)["rows"]}
+        for english, turkish in {"Tenth Russo-Turkish War": "Onuncu Osmanlı-Rus Savaşı",
+                                 "Yom Kippur War": "Yom Kippur Savaşı", "Russo-Georgian War": "Rusya-Gürcistan Savaşı",
+                                 "Russo-Ukrainian war": "Rusya-Ukrayna Savaşı"}.items():
+            row = rows[english]
+            self.assertEqual(row["label"], turkish, english)
+            self.assertIsNone(bi.spoiler_reason(turkish, english, row["item"]["value"]), turkish)
+            self.assertNotIn(str(row["item"]["value"])[-2:], turkish)                  # no "93"-style short year
+
+
 class Overrides(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
@@ -288,6 +387,8 @@ class Pipeline(unittest.TestCase):
             "movies-runtime": category("movies-runtime", [qitem("Q44578", "Titanic")]),
             "inventions": category("inventions", [qitem("Q44578", "Titanic")]),
             "bands-formed": category("bands-formed", [qitem("Q1299", "The Beatles")]),
+            "football-clubs-founded": {**category("football-clubs-founded", [
+                yitem("Q201", "FC Basel", 1893), yitem("Q202", "TSV 1860 Munich", 1860)]), "unit": "year"},
             "capitals-latitude": category("capitals-latitude", [
                 {"id": "TUR", "label": "Ankara", "sub": "", "value": 1, "display": "1",
                  "sourceRef": "Wikidata Q3640 P625"},
@@ -306,7 +407,7 @@ class Pipeline(unittest.TestCase):
         self.fake = FakeWikidata(
             labels={"Q556": "hidrojen", "Q560": "helyum", "Q1385": "iyot", "Q190050": "Dövüş Kulübü (film)",
                     "Q25188": "Amelie", "Q44578": "Titanik (film)", "Q1299": "Beatles", "Q3640": "Ankara",
-                    "Q64": "Berlin"},
+                    "Q64": "Berlin", "Q201": "FC Basel 1893", "Q202": "TSV 1860 Münih"},
             titles={"Turkey": ("Q43", "Türkiye"), "Czech Republic": ("Q213", "Çekya"), "Germany": ("Q183", "Almanya")})
 
     def run_main(self, *args, fake=None):
@@ -328,6 +429,7 @@ class Pipeline(unittest.TestCase):
             "Q556": "Hidrojen", "Q560": "Helyum", "Q1385": "İyot",           # full group, capitalised
             "Q190050": "Dövüş Kulübü",                                      # selective: real local title
             "Q44578": "Titanik",                                             # 3 categories agree → bare QID
+            "Q202": "TSV 1860 Münih",                                        # year already in English → kept
             "country-area:CZE": "Çekya", "country-area:DEU": "Almanya Federal Cumhuriyeti",
             "country-area:TUR": "Türkiye",
         })
@@ -350,6 +452,13 @@ class Pipeline(unittest.TestCase):
         self.assertIn("Fight Club → Dövüş Kulübü", report)
         self.assertIn("Long Turkish names (45+ characters)", report)
         self.assertIn("None.", report)
+        # year-spoiler filter: FC Basel 1893 rejected, listed in its own section
+        self.assertNotIn("Q201", doc["items"])
+        self.assertIn("| `football-clubs-founded` | Selective / culture | 2 | 1 | 1 | 50.0 % | 1 | 0 | 0 | 0 | 0 | 1 |",
+                      report)
+        self.assertIn("## Rejected as spoiler", report)
+        self.assertIn("| `football-clubs-founded` | FC Basel | FC Basel 1893 | year 1893 | FC Basel |", report)
+        self.assertIn("Year-spoiler filter: **1** Wikidata labels rejected", report)
 
     def test_shared_qid_with_different_results_gets_scoped_keys(self):
         self.fake.labels["Q44578"] = "Titanic (film)"     # after trimming the same as English in all 3 categories
