@@ -185,11 +185,18 @@ test("4B-5 UI: finish line with one multiplier, tool note, 2nd-shield note text,
     assert.equal(shieldResultText(view), "💥 2/2 kalkan");
   });
 
-  // Hard, out of shields (partial), no tool
+  // Hard, out of shields: blind mode after the only shield (4B-5c), then a wrong blind lock → partial, no tool
   s = createGameState(hard, { startedAtMs: T0 });
   s = lockRight(s, 0, T0 + 5000);
   s = lockWrong(s, T0 + 6000).state;
-  s = lockWrong(s, T0 + 7000).state;
+  assert.equal(s.blindMode, true);
+  const open = s.slots.map((slot, i) => (slot.lockState === "unlocked" ? i : -1)).filter((i) => i >= 0);
+  for (const i of open) {                                   // the solution order, with the first two open cards swapped
+    const at = s.slots.findIndex((slot) => slot.cardId === hard.solutionIds[i]);
+    if (at !== i) s = swapSlots(s, i, at);
+  }
+  s = swapSlots(s, open[0], open[1]);
+  for (const i of open) if (s.status === "playing" && s.slots[i].lockState === "unlocked") s = lockSlot(s, i, T0 + 7000).state;
   assert.equal(s.status, "finished");
   view = getPublicView(s);
   assert.equal(view.won, false);

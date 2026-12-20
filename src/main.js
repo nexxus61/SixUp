@@ -36,7 +36,7 @@ import { openSettings } from "./ui/settingsDrawer.js";
 import { createShareCardBlob, formatShareText, shareCardFile, shareFileName } from "./ui/shareCard.js";
 import { openStats } from "./ui/statsDrawer.js";
 import { initTheme } from "./ui/theme.js";
-import { showToast } from "./ui/toast.js";
+import { hideToast, showToast } from "./ui/toast.js";
 import { compareResultText, toolBadges } from "./ui/toolLabels.js";
 import { createToolbar } from "./ui/toolbar.js";
 import { clearWarningOnMove, updateWarningOnLock, warningFromLockEvent, warningText } from "./ui/warningState.js";
@@ -693,9 +693,12 @@ function handleLock(slotIndex) {
   renderBoard();
   if (event.type === "shield-broken") {
     board.shake(slotIndex);
-    const left = isV2Puzzle(state.puzzle) ? ` · ${tn("toast.shieldsLeft", event.shieldsLeft)}` : "";
+    // 4B-5c: the last shield turns blind mode on (the board shows the blind-mode strip from now on)
+    const left = !isV2Puzzle(state.puzzle) ? ""
+      : event.blindMode ? ` · ${t("toast.blindMode")}` : ` · ${tn("toast.shieldsLeft", event.shieldsLeft)}`;
     showToast(t("toast.shieldBroken", { warning: warningText(app.badge) }) + left,
-      { type: app.badge?.severity === "yellow" ? "warning-yellow" : "warning-red" });
+      { type: app.badge?.severity === "yellow" ? "warning-yellow" : "warning-red", ms: event.blindMode ? 3200 : 2200 });
+    if (event.blindMode) logger.info("blind-mode", { day: app.dayNumber, mode: variant(), errors: event.errors });
   } else if (event.type === "out-of-shields") {               // v2: no shield left, the hand ends (partial)
     board.shake(slotIndex);
     showToast(t("toast.outOfShields", { warning: warningText(warningFromLockEvent({ ...event, type: "shield-broken" })) }),
@@ -709,6 +712,7 @@ function handleLock(slotIndex) {
       elapsedMs: state.result.elapsedMs, correctCount: state.result.correctCount, shieldIntact: state.shieldIntact,
       ...(isV2Puzzle(state.puzzle) ? {
         scoringVersion: 2, errors: state.result.errors, won: state.result.won, toolTaxPct: state.result.toolTaxPct,
+        blindMode: Boolean(state.blindMode), blindWrong: event.blindWrong ?? null,
         secondShieldRuleApplied: state.result.secondShieldRuleApplied, shadowScoreV1: state.result.shadowScoreV1,
       } : {}),
     });
@@ -716,8 +720,14 @@ function handleLock(slotIndex) {
     recordResult();
     stopTimer();
     clearTimeout(app.finishTimer);
-    app.finishTimer = window.setTimeout(guard(route), FINISH_DELAY_MS);
+    app.finishTimer = window.setTimeout(guard(showFinishedHand), FINISH_DELAY_MS);
   }
+}
+
+/** The hand just ended: the result screen opens with no shield / tool toast left over it (4B-5c). */
+function showFinishedHand() {
+  hideToast();
+  route();
 }
 
 // ---------------------------------------------------------------- tactical tools (Phase 4B-5, v2 hands)

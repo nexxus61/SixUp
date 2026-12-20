@@ -18,14 +18,18 @@
 // fields (scoringVersion, errors, shieldsBroken, kBeforeFirstError, toolTaxPct, effBeforeTax,
 // secondShieldRuleApplied, toolsUsed, approxShown, rangeShown, snapshotAtError2, mV1, shadowScoreV1); the final
 // score is always recomputed with recomputeRecordScore().
+// Phase 4B-5c (Blind Lock): a v2 save also stores blindMode; a hand in blind mode is rebuilt from its lock
+// history ("blind-locked" / "auto-blind-locked" entries, checked against the final slots) and a finished blind
+// hand is judged again by the engine. A v2 hand saved before 4B-5c that kept locking after its last shield
+// (locked-correct / out-of-shields entries after it) is restored under its old rule.
 // Phase 4C-1: cloudStorage() is the bridge for the optional cloud sync (src/cloud/sync.js): its session, upload
 // queue and upload owners live next to the saves under "sixup:v1:cloud:*"; results pulled from the cloud come back
 // through recordDailyResult(), so they are validated and rescored like any local entry.
 
 import {
-  buildFinishResult, checkToolUse, compareCards, computeFinalScore, DIFFICULTY_LEVELS, DRAW_VERSION, generateSyncKey,
+  BLIND_LOCKED, blindErrors, buildFinishResult, checkToolUse, compareCards, computeOrderAccuracy, computeFinalScore, DIFFICULTY_LEVELS, DRAW_VERSION, generateSyncKey,
   hashSeed, isValidBonusThreshold, isValidMultiplier, isV2Puzzle, LEGACY_DRAW_VERSION, LEGACY_SCORING_VERSION,
-  normalizeSyncKey, recomputeRecordScore, SCORING_VERSION, SHIELD_DIRECTIONAL, SHIELDS_MAX, TOOL_TAX_PCT,
+  MAX_ERRORS, normalizeSyncKey, recomputeRecordScore, SCORING_VERSION, SHIELD_DIRECTIONAL, SHIELDS_MAX, TOOL_TAX_PCT,
 } from "../engine/index.js";
 import { pickDayBest } from "../utils/dayBest.js";
 
@@ -50,6 +54,7 @@ export const DEFAULT_DIFFICULTY = "medium";
 const MODES = new Set(["daily", "archive"]);
 const LOCK_STATES = new Set(["unlocked", "locked-correct", "locked-neutral"]);
 const TOOL_TYPES = new Set(["exact", "approx", "range", "compare"]);
+const V2_LOCK_STATES = new Set(["unlocked", "locked-correct", BLIND_LOCKED]);
 const SLOT_COUNT = 6;
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const isInt = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
@@ -172,6 +177,7 @@ export function serializeGameState(state) {
       errors: state.errors, errorLog: state.errorLog.map((e) => ({ ...e })), correctLocks: state.correctLocks,
       snapshotAtError2: state.snapshotAtError2 ? { ...state.snapshotAtError2 } : null,
       toolsUsed: state.toolsUsed.map((tool) => ({ type: tool.type, targets: [...tool.targets], usedAtSec: tool.usedAtSec })),
+      blindMode: Boolean(state.blindMode),
     } : {}),
   };
 }
@@ -272,6 +278,10 @@ export function restoreGameState(saved, puzzle) {
  * errors, errorLog, correctLocks and G₀ must match the replay. snapshotAtError2 is present exactly from the 2nd
  * error on, with s / p / t in range and ℓ as replayed. Tools are re-checked in order (level tool, once each,
  * targets) and their results recomputed from the puzzle; the saved results are never read.
+ * Phase 4B-5c: the shield error that reaches SHIELDS_MAX turns blind mode on; the blind locks that follow must sit
+ * in their final slots as "blind-locked", and a fully locked blind hand is judged like the engine does (its
+ * wrong blind locks are errors; on Hard a partial one has the board at the end as snapshotAtError2). A history
+ * that keeps checking locks after the last shield (pre-4B-5c) is replayed under its old rule instead.
  */
 function restoreGameStateV2(saved, puzzle) {
   const { mode, slots, status, startedAtMs, finishedAtMs, lockHistory, errors, errorLog, correctLocks,
@@ -284,9 +294,10 @@ function restoreGameStateV2(saved, puzzle) {
   if (status !== "playing" && status !== "finished") return null;
   if (!Array.isArray(slots) || slots.length !== SLOT_COUNT || !Array.isArray(lockHistory)) return null;
   if (!Array.isArray(errorLog) || !Array.isArray(toolsUsed)) return null;
+  if (saved.blindMode !== undefined && typeof saved.blindMode !== "boolean") return null;
   const ids = slots.map((s) => (isObject(s) ? s.cardId : undefined));
   if ([...ids].sort().join("\u0000") !== [...solution].sort().join("\u0000")) return null;
-  if (!slots.every((s) => s.lockState === "unlocked" || s.lockState === "locked-correct")) return null;
+  if (!slots.every((s) => V2_LOCK_STATES.has(s.lockState))) return null;
   for (let i = 0; i < SLOT_COUNT; i += 1) {
     if (slots[i].lockState === "locked-correct" && slots[i].cardId !== solution[i]) return null;
   }
@@ -295,47 +306,88 @@ function restoreGameStateV2(saved, puzzle) {
   let k = 0;
   let l = 0;
   let lastWrong = null;
+  let blind = false;                                            // 4B-5c blind mode
+  let blindLocks = 0;
   const replayLog = [];
   const locked = new Set();
+  const lockedSlots = new Set();
+  /** A pre-4B-5c hand went on checking locks after its last shield: no blind mode for it. */
+  const leaveBlind = () => {
+    if (!blind) return true;
+    if (blindLocks > 0) return false;
+    blind = false;
+    return true;
+  };
   for (const [index, entry] of lockHistory.entries()) {
     if (!isObject(entry) || !isInt(entry.slotIndex, 0, SLOT_COUNT - 1) || !solution.includes(entry.cardId)
         || !Number.isFinite(entry.atMs)) return null;
     const trueIndex = solution.indexOf(entry.cardId);
     if (entry.type === "locked-correct" || entry.type === "auto-locked-correct") {
+      if (!leaveBlind()) return null;
       if (entry.slotIndex !== trueIndex || locked.has(entry.cardId)) return null;
       locked.add(entry.cardId);
+      lockedSlots.add(entry.slotIndex);
       if (entry.type === "locked-correct") {
         l += 1;
         if (replayErrors === 0) k += 1;
       } else if (locked.size !== SLOT_COUNT) return null;
     } else if (entry.type === "shield-broken" || entry.type === "out-of-shields") {
+      if (!leaveBlind()) return null;
       if (entry.slotIndex === trueIndex || locked.has(entry.cardId)) return null;
+      const legacy = replayErrors >= max;                       // only a pre-4B-5c hand errs with no shield left
       replayErrors += 1;
       const out = replayErrors > max;
       if (out !== (entry.type === "out-of-shields") || (out && index !== lockHistory.length - 1)) return null;
+      if (!legacy && replayErrors === max) blind = true;
       const distance = Math.abs(entry.slotIndex - trueIndex);
       replayLog.push({ lockIndex: index, cardId: entry.cardId, distance,
                        direction: trueIndex < entry.slotIndex ? "up" : "down" });
       lastWrong = { entry, distance };
+    } else if (entry.type === BLIND_LOCKED || entry.type === `auto-${BLIND_LOCKED}`) {
+      // a blind lock never moves: its card is still in that slot, blind-locked
+      if (!blind || locked.has(entry.cardId) || lockedSlots.has(entry.slotIndex)) return null;
+      const slot = slots[entry.slotIndex];
+      if (slot.cardId !== entry.cardId || slot.lockState !== BLIND_LOCKED) return null;
+      locked.add(entry.cardId);
+      lockedSlots.add(entry.slotIndex);
+      blindLocks += 1;
+      const auto = entry.type !== BLIND_LOCKED;
+      if (auto !== (locked.size === SLOT_COUNT) || (auto && index !== lockHistory.length - 1)) return null;
     } else {
       return null;
     }
   }
-  const won = locked.size === SLOT_COUNT;
+  if (saved.blindMode !== undefined && saved.blindMode !== blind) return null;
+  const allLocked = locked.size === SLOT_COUNT;
+  if (slots.filter((s) => s.lockState !== "unlocked").length !== locked.size) return null;
+  if (slots.filter((s) => s.lockState === BLIND_LOCKED).length !== blindLocks) return null;
+  // a finished blind hand is judged now: its wrong blind locks are errors too
+  const wrongBlind = blind && allLocked ? blindErrors(slots, lockHistory, solution) : [];
+  const finalErrors = replayErrors + wrongBlind.length;
+  const finalLog = [...replayLog, ...wrongBlind];
+  const won = allLocked && wrongBlind.length === 0;
   const outOfShields = replayErrors > max;
-  if ((status === "finished") !== (won || outOfShields)) return null;
-  if (slots.filter((s) => s.lockState === "locked-correct").length !== locked.size) return null;
-  if (errors !== replayErrors || correctLocks !== l || saved.preShieldCorrectCount !== k) return null;
-  if (JSON.stringify(errorLog) !== JSON.stringify(replayLog)) return null;
-  // snapshot at the 2nd error
+  if ((status === "finished") !== (allLocked || outOfShields)) return null;
+  if (errors !== finalErrors || correctLocks !== l || saved.preShieldCorrectCount !== k) return null;
+  if (finalErrors > MAX_ERRORS[level]) return null;
+  if (JSON.stringify(errorLog) !== JSON.stringify(finalLog)) return null;
+  // snapshot at the 2nd error (on Hard a blind partial's board at the end)
   let snapshot = null;
-  if (replayErrors >= 2) {
+  if (finalErrors >= 2) {
     if (!isObject(snapshotAtError2)) return null;
     const { s, p, l: snapL, t } = snapshotAtError2;
-    const second = lockHistory[replayLog[1].lockIndex];
-    const locksBefore = lockHistory.slice(0, replayLog[1].lockIndex).filter((e) => e.type === "locked-correct").length;
-    if (!isInt(s, snapL, 4) || !isInt(p, 0, 14) || snapL !== locksBefore || !Number.isFinite(t)
-        || Math.abs(t - (second.atMs - startedAtMs) / 1000) > 1e-6) return null;
+    if (replayErrors >= 2) {
+      const second = lockHistory[replayLog[1].lockIndex];
+      const locksBefore = lockHistory.slice(0, replayLog[1].lockIndex).filter((e) => e.type === "locked-correct").length;
+      if (!isInt(s, snapL, 4) || !isInt(p, 0, 14) || snapL !== locksBefore || !Number.isFinite(t)
+          || Math.abs(t - (second.atMs - startedAtMs) / 1000) > 1e-6) return null;
+    } else {
+      const end = lockHistory[lockHistory.length - 1];
+      const s2 = ids.filter((id, i) => id === solution[i]).length;
+      const p2 = computeOrderAccuracy(ids, solution).correctPairs;
+      if (s !== s2 || p !== p2 || snapL !== l || !Number.isFinite(t)
+          || Math.abs(t - (end.atMs - startedAtMs) / 1000) > 1e-6) return null;
+    }
     snapshot = { s, p, l: snapL, t };
   } else if (snapshotAtError2 !== null && snapshotAtError2 !== undefined) {
     return null;
@@ -371,15 +423,16 @@ function restoreGameStateV2(saved, puzzle) {
     shieldIntact: replayErrors === 0, preShieldCorrectCount: k, shieldEvent,
     shieldBreakCardId: lastWrong ? lastWrong.entry.cardId : null, status, startedAtMs,
     finishedAtMs: null, lockHistory: lockHistory.map((e) => ({ ...e })), result: null,
-    errors: replayErrors, errorLog: replayLog, correctLocks: l, snapshotAtError2: snapshot, toolsUsed: tools,
+    errors: finalErrors, errorLog: finalLog, correctLocks: l, snapshotAtError2: snapshot, toolsUsed: tools,
+    blindMode: blind,
   };
   if (status === "finished") {
     if (!Number.isFinite(finishedAtMs) || finishedAtMs < startedAtMs) return null;
     try {
       base.result = buildFinishResult({
         puzzle, finalOrderIds: [...ids], shieldIntact: replayErrors === 0, preShieldCorrectCount: k,
-        elapsedMs: finishedAtMs - startedAtMs, errors: replayErrors, correctLocks: l, snapshotAtError2: snapshot,
-        toolsUsed: tools, errorLog: replayLog, won,
+        elapsedMs: finishedAtMs - startedAtMs, errors: finalErrors, correctLocks: l, snapshotAtError2: snapshot,
+        toolsUsed: tools, errorLog: finalLog, won,
       });
     } catch {
       return null;
@@ -445,7 +498,7 @@ function summarizeV2(state) {
  */
 function cleanV2Fields(summary, level, multiplier) {
   const { errors, toolTaxPct } = summary;
-  if (!DIFFICULTY_LEVELS.includes(level) || !isInt(errors, 0, SHIELDS_MAX[level] + 1)) return null;
+  if (!DIFFICULTY_LEVELS.includes(level) || !isInt(errors, 0, MAX_ERRORS[level])) return null;
   if (!Number.isInteger(toolTaxPct)) return null;           // a 4B-5 tax (3 / 8 / 12 per tool) is rescored below
   let scored;
   try {

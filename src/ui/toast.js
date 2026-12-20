@@ -13,3 +13,15 @@ export function showToast(text, { type = "info", ms = 2200, el = document.getEle
   clearTimeout(hideTimer);
   hideTimer = setTimeout(() => el.classList.remove("is-visible"), ms);
 }
+
+/**
+ * Hide the toast at once (Phase 4B-5c: when a hand ends and the result screen opens, a shield / tool toast must not
+ * hang over the result cards).
+ */
+export function hideToast({ el = document.getElementById("toast") } = {}) {
+  clearTimeout(hideTimer);
+  hideTimer = null;
+  if (!el) return;
+  el.classList.remove("is-visible");
+  el.textContent = "";
+}

@@ -5,7 +5,9 @@ Status: **locked v2 specification** (Phase 4B-5). This document is the single re
 difficulty levels and multiplier (4B-3, scale 4B-3c, accuracy brake and 18 cards 4B-3e, targets 4B-3f), the
 popularity pipeline (4B-3b/d/f) and the Turkish language (4B-4). Phase 4B-5 added the shields per level, the
 tactical tools, scoring v2 and this full text; Phase 4B-5b reversed the tool tax (Easy −10 %, Medium −7 %,
-Hard −4 % per tool, §4, §6–§8). Change it only by an explicit decision.
+Hard −4 % per tool, §4, §6–§8); Phase 4B-5c added **blind mode** (Blind Lock: the hand goes on, unchecked, once the
+last shield breaks, §2, §3, §5, §11, §12) without changing a formula, a band or a tax. Change it only by an explicit
+decision.
 
 Terms: *card* = one item of a category; *slot* = one of the 6 positions (slot 1 at the top); *solution* = the
 6 cards sorted in the day's direction; *hand* = one game of one level; *level* (mode) = Easy, Medium or Hard.
@@ -64,37 +66,60 @@ and known limitations.
    slots**. Tap-to-swap swaps two unlocked cards.
 3. **Lock** cards one at a time with the lock button.
    - **Right lock** (the card is in its solution slot): it stays locked (`locked-correct`).
-   - **Wrong lock:** `errors` (`b`) grows by 1. While a shield is left, a shield breaks, the card **bounces
-     back** (stays unlocked) and a hint is shown (§3). With no shield left, the hand **ends** (partial finish).
-4. **Auto-finish.** When the 5th card is locked right, the 6th locks itself in the last free slot: the hand is
-   **won**.
-5. **Tools** (§4) can be used at any moment between Play and the end; the clock never stops.
+   - **Wrong lock:** `errors` (`b`) grows by 1, a shield breaks, the card **bounces back** (stays unlocked) and a
+     hint is shown (§3). The wrong lock that breaks the level's **last** shield (`errors = SHIELDS_MAX[mode]`:
+     Easy / Medium the 2nd, Hard the 1st) also turns **blind mode** on.
+4. **Blind mode (Phase 4B-5c, Blind Lock).** The hand does **not** end when the shields are gone (`blindMode = true`):
+   - unlocked cards still move (drag, tap-to-swap) and the unused tools still work on them;
+   - every lock is a **blind lock** (`blind-locked`, the `blindLocked` state): it is **not checked** — no green / red,
+     no bounce, no distance or direction hint, no error yet. A blind-locked card counts as locked: it never moves
+     and a value tool cannot target it (a compare needs at least one unlocked card, as for any locked card);
+   - the board shows `No shields left · Blind mode: locks reveal at finish` /
+     `Kalkan bitti · Kör mod: kilitler el sonunda açılır`, and a blind-locked card looks neutral (dim dashed frame,
+     closed lock, no result colour).
+5. **Auto-finish.** When 5 cards are locked (`locked-correct` + `blind-locked`), the 6th locks itself in the last
+   free slot (in blind mode as `blind-locked`) and the hand ends:
+   - no blind lock (every lock was checked) → **won**;
+   - blind mode, **every blind lock in its solution slot** → **won** with `errors = SHIELDS_MAX[mode]` (Easy / Medium
+     `b = 2`, Hard `b = 1`);
+   - blind mode, **at least one blind lock wrong** → **partial finish**: `errors` grows by the number of wrong blind
+     locks (at least 2: two cards swap places), each one added to `errorLog` with `blind: true`; `shieldsBroken`
+     stays `SHIELDS_MAX[mode]`. `s` and `p` are read from the final board; `ℓ` counts only the right locks made before
+     blind mode (`correctLocks`).
+6. **Tools** (§4) can be used at any moment between Play and the end; the clock never stops.
 
-Counters: `errors` (`b`) = wrong locks so far; `shieldsBroken = Math.min(errors, SHIELDS_MAX[mode])` (never above
-the level's shields); `secondShieldRuleApplied = shieldsBroken >= 2`.
+Counters: `errors` (`b`) = wrong locks so far, wrong blind locks included once the hand is judged (at most
+`MAX_ERRORS = SHIELDS_MAX + 6`: Easy / Medium 8, Hard 7); `shieldsBroken = Math.min(errors, SHIELDS_MAX[mode])` (never
+above the level's shields); `secondShieldRuleApplied = shieldsBroken >= 2`.
 
 | Hand result | Easy / Medium (2 shields) | Hard (1 shield) | `base` band |
 |---|---|---|---|
 | Won, `b = 0` (Perfect Shield) | ✓ | ✓ | 880–1000 |
-| Won, `b = 1` | ✓ | ✓ | 790–879 |
-| Won, `b = 2` (2nd shield rule: no multiplier bonus) | ✓ | — | 700–789 |
-| Partial: no shield left | at the 3rd error (2nd shield rule) | at the 2nd error | ≤ 688 |
+| Won, `b = 1` | ✓ | ✓ (all blind locks right) | 790–879 |
+| Won, `b = 2` (2nd shield rule: no multiplier bonus) | ✓ (all blind locks right) | — | 700–789 |
+| Partial: a wrong blind lock | `b = 4 … 8` (2nd shield rule) | `b = 3 … 7` | ≤ 688 |
+
+*Before 4B-5c* a wrong lock with no shield left ended the hand at once (Easy / Medium at the 3rd error, Hard at the
+2nd: `out-of-shields`). Saves of such hands — and of a v2 hand that went on making checked locks after its last
+shield — keep that rule when they are loaded (§11).
 
 ## 3. Shields
 
-| Level | `SHIELDS_MAX` | Wrong-lock hint | The hand ends at |
+| Level | `SHIELDS_MAX` | Wrong-lock hint | Blind mode from |
 |---|---|---|---|
-| Easy | 2 | direction (`▲` / `▼`, where the true slot is) **and** distance (`1 spot` / `2+ spots`) | 3rd error |
-| Medium | 2 | distance only (`1 spot` / `2+ spots`) | 3rd error |
-| Hard | 1 | distance only (`1 spot` / `2+ spots`) | 2nd error |
+| Easy | 2 | direction (`▲` / `▼`, where the true slot is) **and** distance (`1 spot` / `2+ spots`) | the 2nd error |
+| Medium | 2 | distance only (`1 spot` / `2+ spots`) | the 2nd error |
+| Hard | 1 | distance only (`1 spot` / `2+ spots`) | the 1st error |
 
 - Distance: `yellow` = the solution slot is 1 slot away, `red` = 2 or more. Direction (Easy): `▲` = the true slot
   is higher (towards slot 1), `▼` = lower. The hint stays on the card until it moves or is locked.
 - The HUD shows one shield icon per shield of the level (intact / broken).
+- **The last shield** still gives its hint and bounces the card back; then blind mode starts (§2): a blind lock
+  never gives a hint, and the wrong blind locks only show on the result screen, with every card's right / wrong
+  reveal as usual (`Blind locks: 3 of 4 right` / `Kör kilit: 4 kilitten 3 doğru`).
 - **Second-shield rule.** `shieldsBroken >= 2 → eff = 1.00` (`SECOND_SHIELD_EFF`, `effPct = 100`): the multiplier
-  bonus is gone for good, for a `b = 2` win and for a partial finish at the 3rd error. It can only happen on Easy
-  and Medium; on Hard `shieldsBroken ≤ 1`, so a Hard partial finish (2nd error) with `base > 400` **keeps** its
-  multiplier bonus (Example 4).
+  bonus is gone for good, for a `b = 2` win and for a partial blind finish. It can only happen on Easy and Medium; on
+  Hard `shieldsBroken ≤ 1`, so a Hard partial finish with `base > 400` **keeps** its multiplier bonus (Example 4).
 - **Easy's directional hint — information per wrong lock** (the true slot uniform over the 5 other slots):
 
   | Wrong lock in slot | distance only (bits) | distance + direction (bits) |
@@ -191,14 +216,17 @@ decimals; `tests/fixtures/tool_rounding_vectors.json`) give identical results in
 - **Half-up rounding:** `halfUp(x) = Math.floor(x + 0.5)` for every integer rounding.
 - **Variables:** `k` = correct locks before the first error (0–4; the automatic 6th lock is not counted; equal to
   v1's `G₀` / `preShieldCorrectCount`); `s` = cards in their solution slot at the end (0–4 in a partial finish);
-  `p` = correctly ordered pairs of the 15 (0–14); `ℓ` = correct locks at the end (`ℓ ≤ s`); `t` = seconds.
+  `p` = correctly ordered pairs of the 15 (0–14); `ℓ` = correct locks at the end (`ℓ ≤ s`) — *4B-5c:* only the
+  checked locks made before blind mode, a blind lock never counts; `t` = seconds. A partial hand has
+  `SHIELDS_MAX + 2 … MAX_ERRORS` errors in blind mode (`SHIELDS_MAX + 1` for a pre-4B-5c save); the formula does not
+  read `errors`, only §6 does (through `shieldsBroken`).
 
 | Result | Formula | Band |
 |---|---|---|
 | Won, `b = 0` | `halfUp(880 + 120 · f(t))` (`PERFECT_BASE`, `PERFECT_SPEED`) | 880–1000 |
 | Won, `b = 1` | `halfUp(790 + 10 · k + 49 · f(t))` (`BAND_B[0]`, `W_K`, `W_F`) | 790–879 |
 | Won, `b = 2` | `halfUp(700 + 10 · k + 49 · f(t))` (`BAND_B[1]`) | 700–789 |
-| Partial | `halfUp(140 · s + 2 · p + 15 · ℓ + 40 · f(t))` (`PARTIAL_WEIGHTS`) | ≤ 688 |
+| Partial (a wrong blind lock) | `halfUp(140 · s + 2 · p + 15 · ℓ + 40 · f(t))` (`PARTIAL_WEIGHTS`) | ≤ 688 |
 
 The bands never overlap: `partial ≤ 688 < 700 ≤ b2 ≤ 789 < 790 ≤ b1 ≤ 879 < 880 ≤ perfect ≤ 1000`
 (highest partial: `140·4 + 2·14 + 15·4 + 40 = 688`).
@@ -293,9 +321,9 @@ same `effPct = 100` as an Easy / Medium partial; a Hard partial keeps its bonus 
 | 1 | Easy ×1.20 | won, `b = 0`, `t = 25` | 1 / 0 | 976 | 119 | 10 / 0 | 107 / 119 | **1044** / 1161 |
 | 2 | Medium ×1.80 | won, `b = 2`, `k = 1`, `t = 40` | 1 / 0 | 743 | 100 (2nd shield) | 7 / 0 | 93 / 100 | **691** / 743 |
 | 3 | Hard ×2.30 | won, `b = 1`, `k = 3`, `t = 18` | 2 / 1 / 0 | 863 | 200 | 8 / 4 / 0 | 184 / 192 / 200 | **1588** / 1657 / 1726 |
-| 4 | Hard ×2.30 | partial (2nd error), `s = 3`, `p = 10`, `ℓ = 2`, `t = 60` | 1 / 0 | 492 | 120 | 4 / 0 | 115 / 120 | **566** / 590 |
+| 4 | Hard ×2.30 | partial (blind, `b = 4`; pre-4B-5c: the 2nd error), `s = 3`, `p = 10`, `ℓ = 2`, `t = 60` | 1 / 0 | 492 | 120 | 4 / 0 | 115 / 120 | **566** / 590 |
 | 5 | Easy ×1.00 | won, `b = 0`, `base = 1000` | 2 | 1000 | 100 | 20 | 80 | **800** |
-| 6 | Medium ×1.95 | partial (3rd error), `s = 4`, `p = 14`, `ℓ = 4`, `t = 10` | 0 | 688 | 100 (2nd shield) | 0 | 100 | **688** |
+| 6 | Medium ×1.95 | partial (blind, `b = 4`; pre-4B-5c: the 3rd error), `s = 4`, `p = 14`, `ℓ = 4`, `t = 10` | 0 | 688 | 100 (2nd shield) | 0 | 100 | **688** |
 
 Example 6 closes the old loophole: under the 4B-3e brake the same board scored `688 × 1.46 = 1004`, more than a
 `b = 2` win could; in v2 it is capped at 688.
@@ -445,9 +473,20 @@ Difficulty Levels & Score Multiplier (Phase 4B-3, scale 4B-3c, accuracy brake 4B
 - Board: shield icons in the HUD; the hint badge on a bounced card; a two-button tool bar under the board with the
   tax above each name; picking a target shows what to tap and a **Cancel** button (one tap; tapping the tool again
   also cancels); result chips stay on the cards (`= 1963`, `~1990`, `1950–1975`, `⇅ ▲` / `⇅ ▼`).
+- Board in blind mode (4B-5c): the strip `No shields left · Blind mode: locks reveal at finish` /
+  `Kalkan bitti · Kör mod: kilitler el sonunda açılır` above the cards; blind-locked cards neutral (dim dashed frame,
+  closed lock); the toast of the last shield ends with `Blind mode` / `Kör mod`.
 - Result: one score line `Base 863 → ×1.92 (incl. −4% tool) = 1657`, the shield result (`🛡️ Perfect Shield`,
-  `💥 1/2 shields`, `💥 Out of shields`) and, when `secondShieldRuleApplied`, the note
-  `2nd shield saved the run; multiplier bonus disabled.` / `2. kalkan eli kurtardı, çarpan bonusu uygulanmadı.`
+  `💥 1/2 shields`, `💥 Out of shields`), for a hand that went blind `Blind locks: 3 of 4 right`, and the
+  second-shield note (4B-5c):
+  - won with `secondShieldRuleApplied`: `2nd shield saved the run; multiplier bonus disabled.` /
+    `2. kalkan eli kurtardı, çarpan bonusu uygulanmadı.`;
+  - partial with `secondShieldRuleApplied` and `base > 400`: `Multiplier bonus disabled after 2 broken shields.` /
+    `2 kalkan kırıldığı için çarpan bonusu uygulanmadı.`;
+  - partial with `base ≤ 400`: **no note** (below 400 there is no multiplier bonus to lose).
+- The shield / tool toast on screen is cleared the moment the hand ends and the result screen opens.
+- On a Practice (or Sandbox) day the result screen's level buttons are headed `OTHER PRACTICE LEVELS` /
+  `DİĞER PRATİK SEVİYELERİ` instead of `MORE LEVELS TODAY` / `BUGÜN DİĞER SEVİYELER`.
 - Share text and the 1080×1350 card: the v2 shield result, plus **🔍** when at least one tool was used (no effect on
   the score). Spoiler-free: no names, values, ranks or tool results.
 
@@ -458,6 +497,7 @@ Difficulty Levels & Score Multiplier (Phase 4B-3, scale 4B-3c, accuracy brake 4B
 | `SCORING_VERSION` | 2 (saves without it are v1) |
 | `SHIELDS_MAX` | `{ easy: 2, medium: 2, hard: 1 }` |
 | `SHIELD_DIRECTIONAL` | `{ easy: true, medium: false, hard: false }` |
+| `MAX_ERRORS` | `{ easy: 8, medium: 8, hard: 7 }` (`SHIELDS_MAX + 6`, 4B-5c) |
 | `PERFECT_BASE`, `PERFECT_SPEED` | 880, 120 |
 | `BAND_B` | `[790, 700]` (`b = 1`, `b = 2`) |
 | `W_K`, `W_F` | 10, 49 |
@@ -481,21 +521,29 @@ Difficulty Levels & Score Multiplier (Phase 4B-3, scale 4B-3c, accuracy brake 4B
 - `toolTaxPct`, `effBeforeTax`, `secondShieldRuleApplied`;
 - `approxShown` (`{ cardId, center, step, display }`), `rangeShown` (`{ cardId, lo, hi, kind, display, actualWidth,
   fallbackUsed }`);
-- `snapshotAtError2`: `{ s, p, l, t }` taken unconditionally when `errors === 2`, on every level;
+- `snapshotAtError2`: `{ s, p, l, t }` taken unconditionally when `errors === 2`, on every level; *4B-5c:* on Hard,
+  whose 2nd error can only be a wrong blind lock, it is the board at the end of a partial blind hand;
+- *4B-5c:* the game save keeps `blindMode`, the `blind-locked` slots and their `blind-locked` / `auto-blind-locked`
+  lock-history entries; `errorLog` entries of wrong blind locks carry `blind: true` (their `lockIndex` is the card's
+  blind lock). On load the history is replayed: a blind lock must still sit in its slot, blind-locked, and a finished
+  blind hand is judged again by the engine (a stored result is never trusted);
 - `mV1` (the day's v1 multiplier, today equal to `maxMultiplier`) and `shadowScoreV1`.
 
 A stored final score is never trusted: stats recompute it from the stored fields (`recomputeRecordScore`).
 
 **Backward compatibility.** Saves without `scoringVersion` are v1 (one Warning Shield, then neutral locks; System 2 +
 `2·P`) with their 4B-3e brake; games from before 4B-3e keep the brake-free rule; a v1 game in progress resumes as
-v1. New hands are v2. *4B-5b:* a v2 save with a `toolTaxPct` of the 4B-5 rates (Easy 3 / 6, Medium 8 / 16, Hard
+v1. New hands are v2. *4B-5c:* a v2 save without `blindMode` is from before blind mode; its lock history decides
+(checked locks or `out-of-shields` after the last shield → the old rule, kept for that hand; otherwise blind mode).
+Cloud: `supabase/migrations/002_phase_4b5c_blind_lock.sql` lets the server accept `errors` up to `MAX_ERRORS`
+(the bands and the v2 scoring of `001_phase_4c.sql` are unchanged). *4B-5b:* a v2 save with a `toolTaxPct` of the 4B-5 rates (Easy 3 / 6, Medium 8 / 16, Hard
 12 / 24) keeps its tool count and is rescored at the current `TOOL_TAX_PCT` (`taxedToolsFromPct`), as the game replay
 already does; within 2 tools the two sets never give the same `toolTaxPct`. `SCORING_VERSION` stays 2.
 
 **Offline telemetry (no network until Phase 4C).**
 - `shadowScoreV1` = the same hand under the **v1 rules**, with `mV1` and **no tax**: `errors = 0` → v1 perfect
   (`880 + round(120 · S)`); `errors = 1` → v1 shield broken (`700 + 15 · G₀ + round(119 · S)`); `errors ≥ 2` (a
-  `b = 2` win, or a partial at the 2nd / 3rd error) → v1 ended the hand at its 2nd error, so the v1 partial formula
+  `b = 2` win, or a partial finish) → v1 ended the hand at its 2nd error, so the v1 partial formula
   runs on `snapshotAtError2` (`140 · s + 2 · p + 15 · G₀ + round(40 · S)` with `s, p, t` of the snapshot) with the v1
   brake and `mV1`. *Note:* the v1 15-point term uses `kBeforeFirstError` (`G₀`, exactly v1's `calculateScore`),
   while v2's partial formula uses `ℓ` (correct locks at the end).
@@ -515,12 +563,18 @@ already does; within 2 tools the two sets never give the same `toolTaxPct`. `SCO
 
 **Invariants** (`tests-js/phase-4b5.test.mjs`, `tests-js/phase-4b5-ui.test.mjs`, `tests/test_tool_rounding_parity.py`):
 - Bands `partial ≤ 688 < 700 ≤ b2 ≤ 789 < 790 ≤ b1 ≤ 879 < 880 ≤ perfect ≤ 1000` over a grid of `t`, `k`, `s`, `p`, `ℓ`.
-- Easy / Medium partial at the 3rd error: `eff = 1.00` (Example 6: 688, never above 789); a Hard partial with
-  `base > 400` keeps its bonus (Example 4: 566 / 590).
+- Easy / Medium partial: `eff = 1.00` (Example 6: 688, never above 789); a Hard partial with `base > 400` keeps its
+  bonus (Example 4: 566 / 590).
+- Blind mode (4B-5c): the last shield (Easy / Medium 2nd, Hard 1st) turns it on and the hand goes on; a blind lock
+  gives no feedback, cannot move and cannot be a value tool's target; Easy / Medium with every blind lock right →
+  `b = 2` win (700–789, `eff = 1.00`), a wrong one → partial (≤ 688, `eff = 1.00`, no 2nd-shield note when
+  `base ≤ 400`); Hard with every blind lock right → `b = 1` win (790–879, bonus on), a wrong one → partial (bonus on
+  above 400); `errors ≤ MAX_ERRORS`; a blind hand round-trips through a save; edited blind saves are rejected; a
+  pre-4B-5c v2 save keeps its old rule.
 - `shieldsBroken ≤ SHIELDS_MAX[mode]`; `C ≤ 2 · TOOL_TAX_PCT[mode]` (an error otherwise).
 - `finalScore === Math.floor((base · shownPct + 50) / 100)` exactly; the 6 examples of §8.
-- `shadowScoreV1` for perfect, 1 error, `b = 2` win and 3rd-error partial (with `snapshotAtError2`); v1 and pre-4B-3e
-  saves unchanged.
+- `shadowScoreV1` for perfect, 1 error, `b = 2` win and partial (with `snapshotAtError2`; on Hard the board at the
+  end of a blind partial); v1 and pre-4B-3e saves unchanged.
 - Tools: the 365 × 18 range scan (§4.4), the 730-day equal-pair check, the approximate step `≥ 2 ×` natural
   resolution and its centre inside `[min, max]`, consistent rounding of negatives (southern latitudes, BCE years),
   JS / Python rounding parity.
@@ -532,3 +586,6 @@ already does; within 2 tools the two sets never give the same `toolTaxPct`. `SCO
   shield broke, so `shadowScoreV1` is a reference, not a counterfactual.
 - Easy's directional hint is not priced separately (§7).
 - The range fallback (step 8) can exceed `1.5 · w` on 0.30 % of the cards (widest 0.528); the save records it.
+- Blind mode (4B-5c): the partial `errors` grows by the wrong blind locks, which the v2 formula reads only through
+  `shieldsBroken`. `scripts/export_telemetry.py` (v1.1.0) accepts `errors ≤ MAX_ERRORS` (Easy / Medium 8, Hard 7), so
+  blind partial hands stay in the ΔM / C* export; only rows above `MAX_ERRORS` are skipped (`bad-base-or-errors`).

@@ -1,10 +1,15 @@
 // SixUp engine — strategic lock state machine (pure, immutable: every action returns a new state).
 // Pure ES2022: no DOM, no storage, no network. Spec: docs/game-rules.md §2–§4.
 // Phase 4B-5 (scoring v2): a level puzzle with scoringVersion 2 has SHIELDS_MAX[level] shields (Easy 2 with a
-// ▲ / ▼ direction hint, Medium 2, Hard 1); every lock is checked, a wrong lock costs a shield and bounces back,
-// and a wrong lock with no shield left ends the hand (partial). Tactical tools (1 value tool + 1 compare) are
-// used through useGameTool(). Puzzles without scoringVersion (classic games and saves from before 4B-5) keep
-// the v1 flow: one Warning Shield, then neutral locks.
+// ▲ / ▼ direction hint, Medium 2, Hard 1); every lock is checked, a wrong lock costs a shield and bounces back.
+// Tactical tools (1 value tool + 1 compare) are used through useGameTool(). Puzzles without scoringVersion
+// (classic games and saves from before 4B-5) keep the v1 flow: one Warning Shield, then neutral locks.
+// Phase 4B-5c (Blind Lock): the wrong lock that breaks the level's last shield no longer leads to a hand-ending
+// lock: the hand goes on in blind mode (blindMode = true). Every later lock is "blind-locked" (no check, no
+// bounce, no hint); once 5 cards are locked the 6th is blind-locked too and the hand is judged at once: all
+// blind locks right → won (errors = SHIELDS_MAX), else a partial finish with errors += the wrong blind locks.
+// A v2 hand saved before 4B-5c that kept playing after its last shield keeps the old rule (a wrong lock with no
+// shield left ends the hand, "out-of-shields").
 
 import {
   BONUS_THRESHOLD, computeFinalScore, DRAW_VERSION, isValidBonusThreshold, isValidMultiplier, LEGACY_DRAW_VERSION,
@@ -16,7 +21,9 @@ import {
 import { checkToolUse, compareCards } from "./tools.js";
 
 export const SLOT_COUNT = 6;
-const LOCKED = new Set(["locked-correct", "locked-neutral"]);
+/** Lock states: "locked-correct" / "locked-neutral" (v1) and, in blind mode (4B-5c), "blind-locked" (unchecked). */
+export const BLIND_LOCKED = "blind-locked";
+const LOCKED = new Set(["locked-correct", "locked-neutral", BLIND_LOCKED]);
 
 function deepFreeze(value) {
   if (value && typeof value === "object" && !Object.isFrozen(value)) {
@@ -146,7 +153,8 @@ function shownValueTool(toolsUsed, type) {
 /**
  * v2 result (Phase 4B-5): base score of the hand (won b = 0 / 1 / 2 or partial), the effective multiplier with
  * the second-shield rule and the tool tax, the v1 shadow score and the record fields.
- * won = all 6 cards locked; a partial hand ends on a wrong lock with no shield left (its arrangement as it stands).
+ * won = all 6 cards locked in their solution slot; a partial hand is a blind-mode hand with a wrong blind lock
+ * (4B-5c), or a pre-4B-5c hand ended by a wrong lock with no shield left (its arrangement as it stands).
  */
 function buildFinishResultV2({ puzzle, finalOrderIds, preShieldCorrectCount, elapsedMs, errors, correctLocks,
                                snapshotAtError2 = null, toolsUsed = [], won, errorLog = [] }) {
@@ -219,7 +227,8 @@ export function createGameState(puzzle, { startedAtMs, mode = "daily" } = {}) {
     finishedAtMs: null,
     lockHistory: [],
     result: null,
-    ...(isV2Puzzle(puzzle) ? { errors: 0, errorLog: [], correctLocks: 0, snapshotAtError2: null, toolsUsed: [] } : {}),
+    ...(isV2Puzzle(puzzle) ? { errors: 0, errorLog: [], correctLocks: 0, snapshotAtError2: null, toolsUsed: [],
+                               blindMode: false } : {}),
   });
 }
 
@@ -263,7 +272,8 @@ function finishResult(state, slots, finishedAtMs) {
     preShieldCorrectCount: state.preShieldCorrectCount, elapsedMs: finishedAtMs - state.startedAtMs,
     ...(isV2Puzzle(state.puzzle) ? {
       errors: state.errors, correctLocks: state.correctLocks, snapshotAtError2: state.snapshotAtError2,
-      toolsUsed: state.toolsUsed, errorLog: state.errorLog, won: slots.every(isLocked),
+      toolsUsed: state.toolsUsed, errorLog: state.errorLog,
+      won: slots.every((slot, i) => isLocked(slot) && slot.cardId === state.puzzle.solutionIds[i]),
     } : {}),
   });
 }
@@ -279,17 +289,73 @@ export function boardSnapshot(state, atMs) {
   };
 }
 
+/** Open (unlocked) slot indexes. */
+const openSlots = (slots) => slots.map((slot, i) => (isLocked(slot) ? -1 : i)).filter((i) => i >= 0);
+
 /**
- * v2 lock (Phase 4B-5). A wrong lock adds an error: errors ≤ SHIELDS_MAX → a shield breaks, the card bounces
- * back and the hint shows the distance (Easy also the direction of the true slot: "up" = towards slot 1);
- * errors > SHIELDS_MAX → the hand ends (partial). At the 2nd error the board is snapshotted (snapshotAtError2,
- * every level). A right lock always locks "locked-correct"; the 5th lock locks the 6th (won).
+ * The wrong blind locks of a fully locked blind-mode board, in lock order: the errorLog entries they add
+ * ({ lockIndex, cardId, distance, direction, blind: true }; lockIndex = the card's blind lock in lockHistory).
+ */
+export function blindErrors(slots, lockHistory, solutionIds) {
+  const out = [];
+  lockHistory.forEach((entry, lockIndex) => {
+    if (entry.type !== BLIND_LOCKED && entry.type !== `auto-${BLIND_LOCKED}`) return;
+    const trueIndex = solutionIds.indexOf(entry.cardId);
+    if (entry.slotIndex === trueIndex || slots[entry.slotIndex]?.cardId !== entry.cardId) return;
+    out.push({ lockIndex, cardId: entry.cardId, distance: Math.abs(entry.slotIndex - trueIndex),
+               direction: trueIndex < entry.slotIndex ? "up" : "down", blind: true });
+  });
+  return out;
+}
+
+/**
+ * Blind-mode lock (Phase 4B-5c): the card locks "blind-locked" with no check and no feedback. When 5 cards are
+ * locked, the 6th is blind-locked too and the hand is judged: every wrong blind lock is an error (errorLog
+ * entries with blind: true; shieldsBroken stays SHIELDS_MAX). All right → won with errors = SHIELDS_MAX; else a
+ * partial finish (s, p from the final board, ℓ = the correct locks made before blind mode). On Hard a partial
+ * blind finish takes snapshotAtError2 here (the board at the end); Easy / Medium took it at the 2nd error.
+ */
+function lockSlotBlind(state, slotIndex, atMs) {
+  const { cardId } = state.slots[slotIndex];
+  const slots = state.slots.map((slot) => ({ ...slot }));
+  slots[slotIndex].lockState = BLIND_LOCKED;
+  const lockHistory = [...state.lockHistory, { type: BLIND_LOCKED, slotIndex, cardId, atMs }];
+  const event = { type: BLIND_LOCKED, slotIndex, cardId };
+  const open = openSlots(slots);
+  if (open.length === 1) {                                     // 5 locked -> the 6th is blind-locked as well
+    const auto = open[0];
+    slots[auto].lockState = BLIND_LOCKED;
+    lockHistory.push({ type: `auto-${BLIND_LOCKED}`, slotIndex: auto, cardId: slots[auto].cardId, atMs });
+    event.autoLockedSlot = { slotIndex: auto, cardId: slots[auto].cardId, lockState: BLIND_LOCKED };
+  }
+  let next = { ...state, slots, lockHistory };
+  if (slots.every(isLocked)) {
+    const wrong = blindErrors(slots, lockHistory, state.puzzle.solutionIds);
+    const errors = state.errors + wrong.length;
+    const errorLog = [...state.errorLog, ...wrong];
+    const snapshotAtError2 = state.snapshotAtError2 ?? (errors >= 2 ? boardSnapshot(next, atMs) : null);
+    next = { ...next, errors, errorLog, snapshotAtError2, status: "finished", finishedAtMs: atMs };
+    next.result = finishResult(next, slots, atMs);
+    event.finished = true;
+    event.blindWrong = wrong.length;
+  }
+  return { state: deepFreeze(next), event };
+}
+
+/**
+ * v2 lock (Phase 4B-5, blind mode 4B-5c). A wrong lock adds an error: a shield breaks, the card bounces back and
+ * the hint shows the distance (Easy also the direction of the true slot: "up" = towards slot 1). The error that
+ * breaks the last shield (errors = SHIELDS_MAX) turns on blind mode (event.blindMode): from then on every lock
+ * is a blind lock (lockSlotBlind). At the 2nd error the board is snapshotted (snapshotAtError2, every level). A
+ * right lock always locks "locked-correct"; the 5th lock locks the 6th (won). Only a hand saved before 4B-5c that
+ * kept playing after its last shield can still make a wrong lock with no shield left: it ends the hand (partial).
  */
 function lockSlotV2(state, slotIndex, nowMs) {
   const { cardId } = state.slots[slotIndex];
   const p = state.puzzle;
-  const trueIndex = p.solutionIds.indexOf(cardId);
   const atMs = Math.max(state.startedAtMs, nowMs);
+  if (state.blindMode) return lockSlotBlind(state, slotIndex, atMs);
+  const trueIndex = p.solutionIds.indexOf(cardId);
   const max = SHIELDS_MAX[p.difficulty];
   if (slotIndex !== trueIndex) {
     const errors = state.errors + 1;
@@ -299,14 +365,15 @@ function lockSlotV2(state, slotIndex, nowMs) {
     const shown = SHIELD_DIRECTIONAL[p.difficulty] ? { direction } : {};
     const errorLog = [...state.errorLog, { lockIndex: state.lockHistory.length, cardId, distance, direction }];
     const snapshotAtError2 = errors === 2 ? boardSnapshot(state, atMs) : state.snapshotAtError2;
-    const out = errors > max;
+    const out = errors > max;                                  // only a pre-4B-5c hand gets here
+    const blindMode = errors === max;
     const shieldsLeft = Math.max(0, max - errors);
     const shieldEvent = { cardId, attemptedSlot: slotIndex, distance, severity, atMs, errors, shieldsLeft, ...shown };
     const lockHistory = [...state.lockHistory, { type: out ? "out-of-shields" : "shield-broken", slotIndex, cardId, atMs }];
     let next = { ...state, errors, errorLog, snapshotAtError2, shieldIntact: false, shieldBreakCardId: cardId,
-                 shieldEvent, lockHistory };
+                 shieldEvent, lockHistory, blindMode };
     const event = { type: out ? "out-of-shields" : "shield-broken", slotIndex, cardId, distance, severity, errors,
-                    shieldsLeft, ...shown };
+                    shieldsLeft, ...shown, ...(blindMode ? { blindMode: true } : {}) };
     if (out) {
       next = { ...next, status: "finished", finishedAtMs: atMs, result: finishResult(next, next.slots, atMs) };
       event.finished = true;
@@ -319,7 +386,7 @@ function lockSlotV2(state, slotIndex, nowMs) {
   const preShieldCorrectCount = state.preShieldCorrectCount + (state.errors === 0 ? 1 : 0);
   const correctLocks = state.correctLocks + 1;
   const event = { type: "locked-correct", slotIndex, cardId };
-  const open = slots.map((slot, i) => (isLocked(slot) ? -1 : i)).filter((i) => i >= 0);
+  const open = openSlots(slots);
   if (open.length === 1) {                                     // 5th lock -> the 6th (necessarily right) locks itself
     const auto = open[0];
     slots[auto].lockState = "locked-correct";
@@ -377,8 +444,10 @@ export function toolStatus(state) {
 
 /**
  * Lock one slot. Returns { state, event } for the UI layer.
- * event.type: "noop" | "locked-correct" | "shield-broken" | "locked-neutral" (v1) | "out-of-shields" (v2: the
- * hand ends, event.finished). v2 shield events carry errors, shieldsLeft and, on Easy, direction ("up"/"down").
+ * event.type: "noop" | "locked-correct" | "shield-broken" | "locked-neutral" (v1) | "blind-locked" (v2 blind
+ * mode, 4B-5c: no feedback; at the end event.blindWrong) | "out-of-shields" (a pre-4B-5c v2 hand only: the hand
+ * ends). v2 shield events carry errors, shieldsLeft, on Easy direction ("up"/"down") and, for the last shield,
+ * blindMode: true.
  * When exactly 5 slots are locked afterwards, the 6th is locked automatically (event.autoLockedSlot)
  * and the game finishes (event.finished = true).
  */
@@ -467,7 +536,8 @@ export function getPublicView(state) {
     scoringVersion: isV2Puzzle(p) ? SCORING_VERSION : LEGACY_SCORING_VERSION,
     ...(isV2Puzzle(p) ? {
       errors: state.errors, shieldsMax: p.shieldsMax, shieldsLeft: Math.max(0, p.shieldsMax - state.errors),
-      directional: SHIELD_DIRECTIONAL[p.difficulty], tools: toolStatus(state),
+      directional: SHIELD_DIRECTIONAL[p.difficulty], tools: toolStatus(state), blindMode: Boolean(state.blindMode),
+      blindLockedCount: state.slots.filter((slot) => slot.lockState === BLIND_LOCKED).length,
     } : {}),
   };
   if (state.status !== "finished") {

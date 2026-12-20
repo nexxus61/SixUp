@@ -6,6 +6,8 @@
 //    what you see while dragging is exactly what you get on release.
 //  * Tap an unlocked card to select it, tap another unlocked card to swap, tap it again to cancel.
 //  * The lock button is a separate touch target, so a drag or a tap on the card never locks it.
+//  * Phase 4B-5c: in blind mode a strip above the board says so, and a blind-locked card looks neutral (dim
+//    frame, closed lock, no right / wrong colour) until the hand ends.
 
 import { reorderUnlocked } from "../engine/index.js";
 import { t } from "../i18n/index.js";
@@ -23,7 +25,8 @@ export function createBoard(handlers) {
   const anchorTop = h("div", { class: "anchor anchor--top" });
   const anchorBottom = h("div", { class: "anchor anchor--bottom" });
   const list = h("ol", { class: "board" });
-  const el = h("section", { class: "board-wrap" }, anchorTop, list, anchorBottom);
+  const blindStrip = h("p", { class: "blind-strip", id: "blind-strip", role: "status", hidden: "hidden" });
+  const el = h("section", { class: "board-wrap" }, blindStrip, anchorTop, list, anchorBottom);
 
   let model = null;          // { state, view, selected, badge, toolBadges?, pick? }
   let drag = null;           // active pointer gesture
@@ -43,6 +46,10 @@ export function createBoard(handlers) {
     anchorTop.replaceChildren(h("span", { class: "anchor__arrow", "aria-hidden": "true", text: "▲" }), top);
     anchorBottom.replaceChildren(h("span", { class: "anchor__arrow", "aria-hidden": "true", text: "▼" }), bottom);
     const playing = state.status === "playing";
+    const blind = Boolean(view.blindMode) && playing;
+    blindStrip.hidden = !blind;
+    blindStrip.textContent = blind ? t("board.blindStrip") : "";
+    el.classList.toggle("is-blind", blind);
 
     list.replaceChildren(...view.slots.map((slot, i) => {
       const unlocked = slot.lockState === "unlocked";
@@ -52,7 +59,7 @@ export function createBoard(handlers) {
       if (warned) classes.push(`warn--${warned.severity}`);
       if (pick) classes.push(pick.first === slot.cardId ? "is-picked" : "is-pickable");
       const chips = toolBadges?.get(slot.cardId) ?? [];
-      const stateText = t(unlocked ? "board.unlocked" : "board.locked");
+      const stateText = t(unlocked ? "board.unlocked" : slot.lockState === "blind-locked" ? "board.blindLocked" : "board.locked");
       const label = cardLabel(categoryId, slot);
       const sub = cardSub(categoryId, slot.sub);
       const toolsAria = chips.map((chip) => t("tools.badgeAria", { tool: t(`tools.name.${chip.kind}`), result: chip.text }));

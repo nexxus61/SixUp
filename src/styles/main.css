@@ -314,6 +314,22 @@ a.btn { text-decoration: none; }
 }
 .card--locked-neutral .lock-btn { color: var(--slate); border-left-color: transparent; }
 
+/* Phase 4B-5c: a blind lock is neutral until the hand ends: dim dashed frame, closed lock, no right / wrong colour */
+.card--blind-locked {
+  background: var(--neutral-surface);
+  border-style: dashed; border-color: var(--slate);
+}
+.card--blind-locked .card__text { opacity: 0.78; }
+.card--blind-locked .card__handle { visibility: hidden; }
+.card--blind-locked .lock-btn { color: var(--slate); border-left-color: transparent; }
+
+.blind-strip {
+  margin: 0; padding: 5px 10px; border-radius: 10px;
+  border: 1px dashed var(--slate); background: var(--neutral-surface);
+  font-size: 12.5px; font-weight: 700; line-height: 1.3; text-align: center; color: var(--text);
+}
+.blind-strip[hidden] { display: none; }
+
 .card.is-selected {
   border-color: var(--accent);
   box-shadow: 0 0 0 2px var(--accent);
@@ -803,6 +819,8 @@ html.is-scroll-locked, html.is-scroll-locked body { overflow: hidden; }
   .hud__shield-icon, .hud__shield-icon svg { width: 15px; height: 15px; }
   .hud__shields { gap: 0; }
 }
+
+.pill--blind { border-style: dashed; border-color: var(--slate); }
 
 .finish__rule-note {
   margin: 2px 0 0; font-size: 13px; font-weight: 650; color: var(--amber-text); text-align: center;
