@@ -15,7 +15,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import {
-  applyScoringV2, createGameState, getUtcDateString, lockSlot, multiplierPct, recomputeRecordScore,
+  applyScoringV2, createGameState, EPOCH_UTC, getUtcDateString, lockSlot, multiplierPct, recomputeRecordScore,
   selectDailyPuzzleSpec, swapSlots, TOOL_TAX_PCT, useGameTool,
 } from "../src/engine/index.js";
 import { createDayPuzzles } from "../src/data/loader.js";
@@ -171,7 +171,7 @@ function fakeSupabase() {
       server.db[table] = rows.filter((row) => !own(row));
       return respond(204);
     }
-    return respond(200, rows.filter(own).map((row) => (table === "daily_runs" ? { record_json: row.record_json }
+    return respond(200, rows.filter(own).map((row) => (table === "daily_runs" ? { puzzle_date: row.puzzle_date, record_json: row.record_json }
       : { display_name: row.display_name ?? null, locale: row.locale, theme: row.theme })));
   };
   return server;
@@ -414,7 +414,7 @@ test("4C-1 sync: the first sign-in imports every local v2 result once; v1 / clas
                             bonusThreshold: 400 });                                          // v1 level game
   await sync.sync();
   assert.deepEqual(server.db.daily_runs.map((r) => `${r.puzzle_date}:${r.mode}`).sort(),
-    ["2026-12-16:easy", "2026-12-17:hard", "2026-12-17:medium"]);
+    ["2026-12-22:easy", "2026-12-23:hard", "2026-12-23:medium"]);
   assert.equal(server.db.telemetry_v2.length, 3);
   const posts = server.calls.filter((c) => c.method === "POST" && c.path.startsWith("/rest/v1/daily_runs")).length;
   await sync.sync();
@@ -443,15 +443,23 @@ test("4C-1 sync: results pulled from the cloud come into the local history (resc
   assert.deepEqual(laptop.bridge.get(OWNERS_KEY), { "5:medium": "guest-1" });
   // a forged record from the cloud is rescored by the store, never trusted
   server.db.daily_runs.push(
-    { user_id: "guest-1", puzzle_date: "2026-12-16", mode: "medium",
+    { user_id: "guest-1", puzzle_date: "2026-12-22", mode: "medium",
       record_json: { ...pulled, dayNumber: 2, finalScore: 99999, effectiveMultiplier: 9 } },
-    { user_id: "guest-1", puzzle_date: "2026-12-17", mode: "medium",
+    { user_id: "guest-1", puzzle_date: "2026-12-23", mode: "medium",
       record_json: { ...pulled, dayNumber: 3, multiplier: 9, maxMultiplier: 9 } });
   await laptopSync.sync();
   const forged = laptop.store.getHistoryEntry(2, "medium");
   assert.equal(forged.finalScore, entry.finalScore, "rescored from its own fields");
   assert.equal(forged.effectiveMultiplier, entry.effectiveMultiplier);
   assert.equal(laptop.store.getHistoryEntry(3, "medium"), null, "an impossible multiplier is refused");
+  // a pre-launch test row (old #1 = 2026-12-15) and a row whose record names another day never come back
+  server.db.daily_runs.push(
+    { user_id: "guest-1", puzzle_date: "2026-12-15", mode: "medium", record_json: { ...pulled, dayNumber: 1 } },
+    { user_id: "guest-1", puzzle_date: "2026-12-30", mode: "medium", record_json: { ...pulled, dayNumber: 4 } });
+  await laptopSync.sync();
+  assert.equal(laptop.store.getHistoryEntry(1, "medium"), null, "pre-launch row skipped");
+  assert.equal(laptop.store.getHistoryEntry(4, "medium"), null, "date / day mismatch skipped");
+  assert.equal(laptop.bridge.get(OWNERS_KEY)["1:medium"], undefined);
 });
 
 test("4C-1 sync: a job the server rejects is dropped (logged); a 5xx is retried later, then dropped after the limit", async () => {
@@ -495,7 +503,7 @@ test("4C-1 sync: after a sign-out a new guest never re-uploads the old account's
   sync.submit(entry);
   await sync.sync();
   assert.deepEqual(server.db.daily_runs.map((r) => [r.user_id, r.puzzle_date]),
-    [["guest-1", "2026-12-17"], ["guest-2", "2026-12-18"]]);
+    [["guest-1", "2026-12-23"], ["guest-2", "2026-12-24"]]);
   assert.ok(server.calls.some((c) => c.path === "/auth/v1/logout"));
 });
 
@@ -531,7 +539,7 @@ test("4C-1 sync: Google linking keeps the guest id; identity_already_exists move
   assert.deepEqual(await other.sync.handleCallback({ kind: "code", code: "good-code" }), { outcome: "signed-in" });
   await other.sync.sync();
   assert.deepEqual(server.db.daily_runs.filter((r) => r.user_id === "guest-1").map((r) => r.puzzle_date).sort(),
-    ["2026-12-16", "2026-12-17"], "the Google account now has both devices' results");
+    ["2026-12-22", "2026-12-23"], "the Google account now has both devices' results");
   assert.ok(bridge.get(OWNERS_KEY)["2:medium"] === "guest-1");
   assert.equal(client.getUser().anonymous, false);
 });
@@ -548,7 +556,7 @@ test("4C-1 sync: nickname saved through the profile; leaderboard rows come back 
     { rank: 1, name: "Deniz K", score: 1950, isMe: true }, { rank: 2, name: "B", score: 900, isMe: false }]);
   const rpc = server.calls.at(-1);
   assert.equal(rpc.path, "/rest/v1/rpc/get_leaderboard_weekly");
-  assert.deepEqual(rpc.body, { p_end_date: "2026-12-20", p_limit: 50 });
+  assert.deepEqual(rpc.body, { p_end_date: "2026-12-26", p_limit: 50 });
 });
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -556,8 +564,8 @@ test("4C-1 sync: nickname saved through the profile; leaderboard rows come back 
 // ---------------------------------------------------------------------------------------------------------------
 test("4C-1 leaderboard helpers: RPCs, windows (best 5 of 7, best 20 of 30), clean rows and the own row below the top", () => {
   assert.deepEqual(LEADERBOARD_KINDS, ["daily", "weekly", "monthly"]);
-  assert.deepEqual(leaderboardRequest("daily", 6), { name: "get_leaderboard_daily", args: { p_date: "2026-12-20", p_limit: 50 } });
-  assert.deepEqual(leaderboardRequest("monthly", 40, 10).args, { p_end_date: "2027-01-23", p_limit: 10 });
+  assert.deepEqual(leaderboardRequest("daily", 6), { name: "get_leaderboard_daily", args: { p_date: "2026-12-26", p_limit: 50 } });
+  assert.deepEqual(leaderboardRequest("monthly", 40, 10).args, { p_end_date: "2027-01-29", p_limit: 10 });
   assert.deepEqual(leaderboardWindow("weekly", 20), { fromDay: 14, toDay: 20, days: 7, bestDays: 5 });
   assert.deepEqual(leaderboardWindow("monthly", 6), { fromDay: 1, toDay: 6, days: 30, bestDays: 20 });
   assert.throws(() => leaderboardRequest("yearly", 6), RangeError);
@@ -654,13 +662,13 @@ test("4C-1 leaderboard drawer: three tabs, highlighted own row after a gap, empt
     assert.equal(me.getAttribute("aria-current"), "true");
     assert.match(me.textContent, /^61MeYou1,500$/);
     assert.equal(root.byId("lb-me").textContent, "Your rank: #61 · 1,500 pts · Set your nickname in Settings.");
-    assert.equal(root.byId("lb-window").textContent, "Day #6 · Dec 20 · your best level counts");
+    assert.equal(root.byId("lb-window").textContent, "Day #6 · Dec 26 · your best level counts");
 
     await tabs[2].dispatch("click");
     await flush();
     assert.equal(view.current(), "monthly");
     assert.equal(root.byId("lb-panel").textContent, "No scores in this period yet.");
-    assert.equal(leaderboardWindowText("monthly", 40), "Dec 25 – Jan 23 · your best 20 days added up");
+    assert.equal(leaderboardWindowText("monthly", 40), "Dec 31 – Jan 29 · your best 20 days added up");
     fail = true;
     await tabs[1].dispatch("click");
     await flush();
@@ -680,7 +688,7 @@ test("4C-1 leaderboard drawer: three tabs, highlighted own row after a gap, empt
       await flush();
       const trTabs = trDrawer.body.all((el) => el.attributes.role === "tab");
       assert.deepEqual(trTabs.map((t) => t.textContent), ["GünlükBugün", "HaftalıkEn iyi 5 gün", "AylıkEn iyi 20 gün"]);
-      assert.equal(trDrawer.body.byId("lb-window").textContent, "Gün #6 · 20 Ara · en iyi seviyen sayılır");
+      assert.equal(trDrawer.body.byId("lb-window").textContent, "Gün #6 · 26 Ara · en iyi seviyen sayılır");
       assert.match(trDrawer.body.byId("lb-me").textContent, /^Sıran: #61 · 1\.500 puan/);
       const named = fakeDrawer();
       openLeaderboard({ drawer: named, cloud, today: 6, nameHint: false });
@@ -795,7 +803,7 @@ test("4C-1 SQL: server-side v2 scoring uses the locked constants (400, 600, 2 / 
   assert.ok(SQL.includes("((v_mpct - 100) * (p_base - 400) + 300)::numeric / 600"));
   assert.ok(SQL.includes("(v_eff * (100 - p_tool_tax_pct) + 50)::numeric / 100"));
   assert.ok(SQL.includes("(p_base * shown_pct + 50)::numeric / 100"));
-  assert.ok(SQL.includes("date '2026-12-15'"), "the calendar epoch");
+  assert.ok(SQL.includes(`date '${EPOCH_UTC}'`), "the calendar epoch (launch: 2026-12-21)");
   assert.match(SQL, /new\.final_score := v_score\.final_score;/, "a stored final score is never trusted");
   assert.deepEqual({ ...TOOL_TAX_PCT }, { easy: 10, medium: 7, hard: 4 });
 });

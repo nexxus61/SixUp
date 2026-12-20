@@ -3,7 +3,7 @@
 
 import { deterministicShuffle, hashSeed, mulberry32 } from "./prng.js";
 
-export const EPOCH_UTC = "2026-12-15";                      // Day #1
+export const EPOCH_UTC = "2026-12-21";                      // Day #1: the public launch (Mon 21 Dec 2026)
 export const DAY_MS = 86_400_000;
 export const NO_REPEAT_DAYS = 3;                            // no category twice within 3 days
 const EPOCH_MS = Date.parse(`${EPOCH_UTC}T00:00:00Z`);

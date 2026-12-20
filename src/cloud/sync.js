@@ -10,6 +10,9 @@
 //   store.recordDailyResult(): validated and rescored like any local entry; the first result of a level is kept.
 // * A guest account is created only when there is something to upload (zero friction, no empty accounts).
 // Only v2 hands (scoringVersion 2) of real Daily games go up: Practice, Sandbox and v1 games never do.
+// * Launch epoch (004_launch_epoch.sql): a pulled row counts only when its puzzle_date is its record's day under
+//   the current calendar (getUtcDateString(record.dayNumber)); pre-launch test rows (2026-12-15 … 2026-12-20, the
+//   old #1–#6) never come back as launch days.
 // * Admin accounts (003_admin_role.sql): each round asks rpc is_admin for a signed-in, non-anonymous account
 //   (admin.js); isAdmin() is cached per user id and dropped on sign-out or an account switch.
 
@@ -41,6 +44,13 @@ export function isCloudEntry(entry) {
   return Boolean(entry) && entry.scoringVersion === SCORING_VERSION && DIFFICULTY_LEVELS.includes(entry.difficulty)
     && Number.isInteger(entry.dayNumber) && entry.dayNumber >= 1 && Number.isInteger(entry.baseScore)
     && Number.isInteger(entry.errors) && Number.isInteger(entry.toolTaxPct) && Number.isFinite(entry.maxMultiplier);
+}
+
+/** true when a pulled daily_runs row's date is its record's day under the current calendar epoch. */
+export function isOnCalendar(row) {
+  const day = row?.record_json?.dayNumber;
+  return Number.isSafeInteger(day) && day >= 1 && typeof row.puzzle_date === "string"
+    && row.puzzle_date === getUtcDateString(day);
 }
 
 /** The daily_runs row of a clean v2 entry (user_id is added when sent; the server recomputes the final score). */
@@ -236,14 +246,14 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
   /** Bring the account's results down into the local history (Stats on a new device). */
   async function pull(uid) {
     const rows = await client.select("daily_runs",
-      `select=record_json&order=puzzle_date.desc&limit=${PULL_LIMIT}`);
+      `select=puzzle_date,record_json&order=puzzle_date.desc&limit=${PULL_LIMIT}`);
     if (!Array.isArray(rows)) return 0;
     const before = store.getHistory().length;
     const owners = readOwners();
     let ownersChanged = false;
     for (const row of rows) {
       const record = row?.record_json;
-      if (!record || typeof record !== "object" || !store.recordDailyResult(record)) continue;
+      if (!record || typeof record !== "object" || !isOnCalendar(row) || !store.recordDailyResult(record)) continue;
       const key = resultKey(record.dayNumber, record.difficulty);
       if (!owners[key]) {
         owners[key] = uid;

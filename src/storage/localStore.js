@@ -25,9 +25,14 @@
 // Phase 4C-1: cloudStorage() is the bridge for the optional cloud sync (src/cloud/sync.js): its session, upload
 // queue and upload owners live next to the saves under "sixup:v1:cloud:*"; results pulled from the cloud come back
 // through recordDailyResult(), so they are validated and rescored like any local entry.
+// Launch epoch (2026-12-21 = Day #1): saves and Stats are keyed by day number, and a day number names a date only
+// under one calendar epoch. adoptEpoch() keeps an epoch marker ("sixup:v1:epoch"); when it differs from the
+// engine's EPOCH_UTC (data from the pre-launch test calendar, whose #1–#6 were 2026-12-15 … 2026-12-20), every game
+// save, the Stats history and the cloud upload queue / owners are removed once, so no stale #N result can stand in
+// for a launch day. Theme, language, difficulty, sync key, the cloud session and the Sandbox state are kept.
 
 import {
-  BLIND_LOCKED, blindErrors, buildFinishResult, checkToolUse, compareCards, computeOrderAccuracy, computeFinalScore, DIFFICULTY_LEVELS, DRAW_VERSION, generateSyncKey,
+  BLIND_LOCKED, blindErrors, EPOCH_UTC, buildFinishResult, checkToolUse, compareCards, computeOrderAccuracy, computeFinalScore, DIFFICULTY_LEVELS, DRAW_VERSION, generateSyncKey,
   hashSeed, isValidBonusThreshold, isValidMultiplier, isV2Puzzle, LEGACY_DRAW_VERSION, LEGACY_SCORING_VERSION,
   MAX_ERRORS, normalizeSyncKey, recomputeRecordScore, SCORING_VERSION, SHIELD_DIRECTIONAL, SHIELDS_MAX, TOOL_TAX_PCT,
 } from "../engine/index.js";
@@ -41,6 +46,8 @@ export const KEYS = Object.freeze({
   gamePrefix: `${STORAGE_PREFIX}game:`,
   history: `${STORAGE_PREFIX}history`,
   difficulty: `${STORAGE_PREFIX}difficulty`,
+  /** The calendar epoch (Day #1) the saved day numbers belong to. */
+  epoch: `${STORAGE_PREFIX}epoch`,
   /** One level's save (4B-3e); without a level: the old one-game-per-day key (classic and pre-4B-3e saves). */
   game: (mode, dayNumber, level = null) => `${STORAGE_PREFIX}game:${mode}:${dayNumber}${level ? `:${level}` : ""}`,
 });
@@ -154,6 +161,9 @@ export function cleanDifficulty(saved) {
            difficultyStars: isInt(saved.difficultyStars, 1, 5) ? saved.difficultyStars : null,
            bonusThreshold: threshold, drawVersion, scoringVersion };
 }
+
+/** Keys numbered by day under the calendar epoch: game saves, the Stats history, the cloud upload queue and owners. */
+const EPOCH_BOUND_KEYS = Object.freeze([KEYS.history, `${STORAGE_PREFIX}cloud:queue`, `${STORAGE_PREFIX}cloud:owners`]);
 
 /** Two cleaned snapshots lock the same game: level, maximum multiplier, brake and draw. */
 const sameLock = (a, b) => Boolean(a) && Boolean(b) && a.difficulty === b.difficulty && a.multiplier === b.multiplier
@@ -806,6 +816,21 @@ export function createLocalStore(storage = globalLocalStorage(), { now = () => D
       }
       const found = findSlot(dayNumber, mode, level ?? CLASSIC_SLOT, { raw: true });
       if (found) remove(found.key);
+    },
+
+    /**
+     * Tie the saved day numbers to a calendar epoch (call once at start-up, before anything is read). When the
+     * saved marker is missing or names another epoch, every game save, the Stats history and the cloud upload
+     * queue / owners are removed (they were numbered under another Day #1) and the marker is written.
+     * Returns { reset, removed }: reset is true when data of another epoch was removed.
+     */
+    adoptEpoch(epoch = EPOCH_UTC) {
+      if (typeof epoch !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(epoch)) throw new TypeError(`bad epoch ${epoch}`);
+      if (read(KEYS.epoch) === epoch) return { reset: false, removed: 0 };
+      const stale = [...gameKeys(), ...EPOCH_BOUND_KEYS.filter((key) => read(key) !== null)];
+      stale.forEach(remove);
+      write(KEYS.epoch, epoch);
+      return { reset: stale.length > 0, removed: stale.length };
     },
 
     /** Delete saved games older than oldestDayToKeep. Returns how many were removed. */

@@ -21,9 +21,10 @@
 create schema if not exists sixup_private;
 revoke all on schema sixup_private from public;
 
--- Day #1 of the puzzle calendar (src/engine/calendar.js EPOCH_UTC).
+-- Day #1 of the puzzle calendar (src/engine/calendar.js EPOCH_UTC): the public launch, 2026-12-21
+-- (004_launch_epoch.sql moved it from 2026-12-15; run 004 again after this file).
 create or replace function sixup_private.epoch_date()
-returns date language sql immutable set search_path = '' as $$ select date '2026-12-15' $$;
+returns date language sql immutable set search_path = '' as $$ select date '2026-12-21' $$;
 
 -- Today's puzzle date: the puzzle rotates at UTC midnight for everyone.
 create or replace function sixup_private.utc_today()

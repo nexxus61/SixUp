@@ -143,29 +143,43 @@ test("getArchiveDayNumbers: Day 1, Day 4, Day 20", () => {
 
 test("getMonthDayRange: 2026-12 (epoch month) and 2027-01", () => {
   assert.deepEqual(getMonthDayRange(2026, 12),
-    { seasonKey: "2026-12", startDay: 1, endDay: 17, totalDaysInMonth: 31, playableDays: 17 });
+    { seasonKey: "2026-12", startDay: 1, endDay: 11, totalDaysInMonth: 31, playableDays: 11 });
   assert.deepEqual(getMonthDayRange(2027, 1),
-    { seasonKey: "2027-01", startDay: 18, endDay: 48, totalDaysInMonth: 31, playableDays: 31 });
+    { seasonKey: "2027-01", startDay: 12, endDay: 42, totalDaysInMonth: 31, playableDays: 31 });
   assert.deepEqual(getMonthDayRange(2027, 2),
-    { seasonKey: "2027-02", startDay: 49, endDay: 76, totalDaysInMonth: 28, playableDays: 28 });
+    { seasonKey: "2027-02", startDay: 43, endDay: 70, totalDaysInMonth: 28, playableDays: 28 });
   assert.deepEqual(getMonthDayRange(2026, 11),
     { seasonKey: "2026-11", startDay: null, endDay: null, totalDaysInMonth: 30, playableDays: 0 });
   assert.equal(getMonthDayRange(2028, 2).totalDaysInMonth, 29);
   assert.throws(() => getMonthDayRange(2027, 13), RangeError);
 });
 
+test("launch epoch: Monday 2026-12-21 is SixUp #1", () => {
+  assert.equal(EPOCH_UTC, "2026-12-21");
+  assert.equal(new Date(`${EPOCH_UTC}T00:00:00Z`).getUTCDay(), 1, "a Monday");
+  assert.equal(getDayNumber(new Date("2026-12-21T00:00:00Z")), 1);
+  assert.equal(getUtcDateString(1), "2026-12-21");
+  assert.equal(selectDailyPuzzleSpec(manifest, 1).dateUtc, "2026-12-21");
+  assert.equal(selectDailyPuzzleSpec(manifest, getDayNumber(new Date("2026-12-21T12:00:00Z"))).dayNumber, 1);
+  // the pre-launch test days (old #1–#6, 2026-12-15 … 2026-12-20) are before the epoch: no day of their own
+  for (const date of ["2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20"]) {
+    assert.equal(getDayNumber(new Date(`${date}T12:00:00Z`)), 1, date);
+    assert.notEqual(getUtcDateString(1), date);
+  }
+});
+
 test("getDayNumber / getUtcDateString rotate at UTC midnight", () => {
-  assert.equal(EPOCH_UTC, "2026-12-15");
-  assert.equal(getDayNumber(new Date("2026-12-15T00:00:00Z")), 1);
-  assert.equal(getDayNumber(new Date("2026-12-15T23:59:59.999Z")), 1);
-  assert.equal(getDayNumber(new Date("2026-12-16T00:00:00Z")), 2);
-  assert.equal(getDayNumber(new Date("2026-12-16T02:30:00+03:00")), 1);      // still Dec 15 in UTC
-  assert.equal(getDayNumber(new Date("2027-01-01T12:00:00Z")), 18);
+  assert.equal(getDayNumber(new Date("2026-12-21T00:00:00Z")), 1);
+  assert.equal(getDayNumber(new Date("2026-12-21T23:59:59.999Z")), 1);
+  assert.equal(getDayNumber(new Date("2026-12-22T00:00:00Z")), 2);
+  assert.equal(getDayNumber(new Date("2026-12-22T02:30:00+03:00")), 1);      // still Dec 21 in UTC
+  assert.equal(getDayNumber(new Date("2026-12-27T12:00:00Z")), 7);
+  assert.equal(getDayNumber(new Date("2027-01-01T12:00:00Z")), 12);
   assert.equal(getDayNumber(new Date("2026-01-01T00:00:00Z")), 1);           // before the epoch: Day 1
-  assert.equal(getUtcDateString(1), "2026-12-15");
-  assert.equal(getUtcDateString(18), "2027-01-01");
-  assert.equal(getUtcDateString(366), "2027-12-15");
-  for (const day of [1, 17, 18, 77, 400]) {
+  assert.equal(getUtcDateString(7), "2026-12-27");
+  assert.equal(getUtcDateString(12), "2027-01-01");
+  assert.equal(getUtcDateString(366), "2027-12-21");
+  for (const day of [1, 11, 12, 77, 400]) {
     assert.equal(getDayNumber(new Date(`${getUtcDateString(day)}T08:00:00Z`)), day);
   }
   assert.throws(() => getUtcDateString(0), RangeError);

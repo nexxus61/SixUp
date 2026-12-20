@@ -22,7 +22,7 @@ and known limitations.
 ## 1. Daily cycle and card pool (unchanged)
 
 - **Pool.** 31 categories, 3,517 items (`data/manifest.json`, `data/categories/*.json`, read only).
-- **Epoch.** `EPOCH_UTC = "2026-12-15"` is **Day #1**. `dayNumber = floor((utcMidnight(now) − epoch) / 86 400 000) + 1`,
+- **Epoch.** `EPOCH_UTC = "2026-12-21"` (Monday, the public launch) is **SixUp #1** (Day #1). `dayNumber = floor((utcMidnight(now) − epoch) / 86 400 000) + 1`,
   never below 1. The puzzle rotates at **UTC midnight** for every player worldwide.
 - **Category cycle (31 days).** The 31 categories, sorted by `id`, are played once per cycle:
   `cycleIndex = floor((dayNumber − 1) / 31)`, `posInCycle = (dayNumber − 1) % 31`.
@@ -54,7 +54,7 @@ and known limitations.
 - **Sandbox (admin).** Same levels and **exactly the same shields and tools as the daily game** (each level's
   own shields + 1 value tool + 1 compare; not unlimited). It writes nothing and never counts.
 - **Monthly season & Hall of Fame.** Seasons follow the UTC calendar month (`seasonKey = "YYYY-MM"`; December
-  2026 runs from Day 1 to Day 17). Monthly score = the sum of the player's **Best 20 Days** (each day with its
+  2026 runs from Day 1 to Day 11). Monthly score = the sum of the player's **Best 20 Days** (each day with its
   best `finalScore`, daily eligible games only). The **Top 3 players of every month** are permanently shown in
   the Hall of Fame. Players are anonymous; the Sync Key `SIXUP-XXXX-XXXX` restores a player on another device.
 
