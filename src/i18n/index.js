@@ -68,6 +68,14 @@ export function readSavedLanguage(storage) {
 }
 
 /**
+ * A link from the game to privacy.html or terms.html in the game's language. Those pages show English unless
+ * "?lang=tr" asks otherwise or Türkçe was saved in Settings, so a Turkish game (saved or detected) passes it on.
+ */
+export function legalPageHref(href, lang) {
+  return lang === "tr" ? `${href}?lang=tr` : href;
+}
+
+/**
  * The language to start with: { lang, source: "saved" | "browser" | "default" }. A saved choice always wins;
  * otherwise the browser's first language decides. Never writes anything.
  */

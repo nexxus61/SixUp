@@ -15,7 +15,7 @@ import {
 import {
   ARCHIVE_WINDOW_DAYS, loadManifest, loadPuzzle, loadTurkishItems, resolveAllowedDay,
 } from "./data/loader.js";
-import { i18n, t, tn } from "./i18n/index.js";
+import { i18n, legalPageHref, t, tn } from "./i18n/index.js";
 import { pageCloudConfig, takeAuthCallback } from "./cloud/config.js";
 import { CLASSIC_SLOT, cleanHistoryEntry, createLocalStore, summarizeFinishedState } from "./storage/localStore.js";
 import { openArchive } from "./ui/archiveDrawer.js";
@@ -1021,6 +1021,8 @@ function applyStaticTexts() {
   for (const el of document.querySelectorAll("[data-i18n-html]")) el.innerHTML = t(el.dataset.i18nHtml);  // trusted dictionary markup
   for (const el of document.querySelectorAll("[data-i18n-aria]")) el.setAttribute("aria-label", t(el.dataset.i18nAria));
   for (const el of document.querySelectorAll("[data-i18n-title]")) el.setAttribute("title", t(el.dataset.i18nTitle));
+  // the footer's Privacy Policy / Terms of Service open in the game's language
+  for (const el of document.querySelectorAll("[data-i18n-href]")) el.setAttribute("href", legalPageHref(el.dataset.i18nHref, i18n.getLanguage()));
 }
 
 /**

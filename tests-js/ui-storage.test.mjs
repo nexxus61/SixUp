@@ -448,7 +448,10 @@ test("shell: index.html, manifest and icons use relative paths and the right set
   assert.match(html, /<link rel="apple-touch-icon" href="\.\/icons\/apple-touch-icon\.png">/);
   assert.match(html, /<script type="module" src="\.\/src\/main\.js"><\/script>/);
   assert.ok(html.includes(`"${KEYS.theme}"`), "the pre-paint theme script reads the same storage key");
-  for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+  // the one absolute href: the canonical URL of the published game (share previews); every asset stays relative
+  const canonical = '<link rel="canonical" href="https://nexxus61.github.io/SixUp/">';
+  assert.ok(html.includes(canonical));
+  for (const [, url] of html.replace(canonical, "").matchAll(/(?:href|src)="([^"]+)"/g)) {
     assert.ok(url.startsWith("./"), `relative path expected: ${url}`);
     assert.ok(existsSync(join(ROOT, url.split("?")[0])), `missing file: ${url}`);
   }

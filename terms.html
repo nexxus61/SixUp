@@ -8,6 +8,19 @@
   <meta name="theme-color" content="#0D1117">
   <meta name="color-scheme" content="dark light">
   <link rel="canonical" href="https://nexxus61.github.io/SixUp/terms.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SixUp">
+  <meta property="og:url" content="https://nexxus61.github.io/SixUp/terms.html">
+  <meta property="og:title" content="Terms of Service — SixUp">
+  <meta property="og:description" content="The terms for playing SixUp, the free daily 6-card ranking trivia game: accounts, nicknames, fair play, leaderboards and open data.">
+  <meta property="og:image" content="https://nexxus61.github.io/SixUp/icons/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SixUp logo with the title SixUp, the tagline Daily 6-Card Ranking Trivia, a Play Free button and six ranked cards">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Terms of Service — SixUp">
+  <meta name="twitter:description" content="The terms for playing SixUp, the free daily 6-card ranking trivia game: accounts, nicknames, fair play, leaderboards and open data.">
+  <meta name="twitter:image" content="https://nexxus61.github.io/SixUp/icons/og-card.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
@@ -25,6 +38,22 @@
       if (meta) meta.setAttribute("content", dark ? "#0D1117" : "#F8FAFC");
     })();
   </script>
+  <script>
+    // Language of this page, before the first paint: ?lang=en|tr, else the language saved in SixUp's Settings
+    // ("sixup_lang"), else English. No browser-language guess here: crawlers and first-time visitors always get
+    // the English text, which is the static HTML (both texts show, English first, when JavaScript is off).
+    (function () {
+      var lang = null;
+      try { lang = new URLSearchParams(window.location.search).get("lang"); } catch (e) { lang = null; }
+      if (lang !== "en" && lang !== "tr") {
+        lang = null;
+        try { lang = window.localStorage.getItem("sixup_lang"); } catch (e) { /* storage blocked */ }
+      }
+      if (lang !== "tr") lang = "en";
+      document.documentElement.setAttribute("lang", lang);
+      document.documentElement.setAttribute("data-doc-lang", lang);
+    })();
+  </script>
   <link rel="stylesheet" href="./src/styles/tokens.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -38,8 +67,18 @@
     .top { display: flex; align-items: center; gap: 10px; min-height: 52px; }
     .top img { width: 32px; height: 32px; border-radius: 9px; }
     .top__name { font-weight: 800; font-size: 17px; letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
+    .lang-switch {
+      margin-left: auto; display: inline-flex; flex: none; padding: 3px; gap: 2px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+    }
+    .lang-switch__opt {
+      min-width: 40px; padding: 4px 10px; border-radius: 999px; text-align: center; text-decoration: none;
+      color: var(--muted); font-size: 13px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.5;
+    }
+    .lang-switch__opt:hover { color: var(--text); background: var(--elevated); }
+    .lang-switch__opt[aria-current="true"] { color: var(--on-accent); background: var(--accent); }
     .top__back {
-      margin-left: auto; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      flex: none; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
       background: var(--surface); color: var(--text); font-size: 14px; font-weight: 700; text-decoration: none;
     }
     .top__back:hover { background: var(--elevated); }
@@ -56,10 +95,21 @@
     ul { margin: 8px 0; padding-left: 22px; }
     li { margin: 5px 0; }
     a { color: var(--accent); font-weight: 600; }
+    main a, .foot a { overflow-wrap: anywhere; }   /* long addresses wrap on 320 px phones */
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
     code { font-size: 0.9em; padding: 1px 5px; border-radius: 6px; background: var(--elevated); overflow-wrap: anywhere; }
-    .lang-jump { font-size: 14px; }
     .foot { margin-top: 26px; color: var(--muted); font-size: 13px; text-align: center; }
+    /* EN | TR: the script in <head> sets data-doc-lang before the first paint and only the chosen text shows;
+       without JavaScript there is no data-doc-lang, so English shows first and the Turkish text follows it. */
+    html[data-doc-lang="en"] [data-lang-block="tr"],
+    html[data-doc-lang="tr"] [data-lang-block="en"] { display: none; }
+    html:not([data-doc-lang]) .doc + .doc { margin-top: 36px; padding-top: 4px; border-top: 1px dashed var(--border); }
+    @media (max-width: 400px) {
+      .page { padding-left: 14px; padding-right: 14px; }
+      .top { gap: 8px; }
+      .top__name { display: none; }
+      .top__back { padding: 7px 12px; font-size: 13px; }
+    }
   </style>
 </head>
 <body>
@@ -67,14 +117,18 @@
     <header class="top">
       <img src="./icons/icon-192.png" alt="" width="32" height="32">
       <a class="top__name" href="./">SixUp</a>
-      <a class="top__back" href="./">← Back to the game</a>
+      <nav class="lang-switch" aria-label="Language / Dil">
+        <a class="lang-switch__opt" href="#en" hreflang="en" lang="en" title="English" data-lang-opt="en" aria-current="true">EN</a>
+        <a class="lang-switch__opt" href="#tr" hreflang="tr" lang="tr" title="Türkçe" data-lang-opt="tr">TR</a>
+      </nav>
+      <a class="top__back" href="./"><span aria-hidden="true">←</span> <span data-tr="Oyuna dön">Back to the game</span></a>
     </header>
 
     <main>
+      <div class="doc" id="en" lang="en" data-lang-block="en" data-title="Terms of Service — SixUp">
       <h1>Terms of Service</h1>
       <p class="meta">Effective date: 20 December 2026 · Applies to SixUp at
-        <a href="https://nexxus61.github.io/SixUp/">https://nexxus61.github.io/SixUp/</a>
-        · <a class="lang-jump" href="#tr" hreflang="tr">Türkçe özet ↓</a></p>
+        <a href="https://nexxus61.github.io/SixUp/">https://nexxus61.github.io/SixUp/</a></p>
 
       <section class="card card--summary" aria-labelledby="summary">
         <h2 id="summary">Summary</h2>
@@ -83,13 +137,13 @@
           <li>It is offered “as is”: we do our best, but we cannot promise it is always online or that your data is never lost.</li>
           <li>Play fair: no bots, scripts, tampering or score manipulation. Every Daily run is checked on the server.</li>
           <li>Keep your leaderboard nickname friendly; offensive or impersonating nicknames may be reset or hidden.</li>
-          <li>How we handle your data is explained in the <a href="./privacy.html">Privacy Policy</a>.</li>
+          <li>How we handle your data is explained in the <a href="./privacy.html" data-lang-link="./privacy.html">Privacy Policy</a>.</li>
         </ul>
       </section>
 
       <section class="card" aria-labelledby="acceptance">
         <h2 id="acceptance">1. Acceptance and eligibility</h2>
-        <p>By opening or playing SixUp, you agree to these Terms of Service and to the <a href="./privacy.html">Privacy Policy</a>. If you do not agree, please do not use SixUp.</p>
+        <p>By opening or playing SixUp, you agree to these Terms of Service and to the <a href="./privacy.html" data-lang-link="./privacy.html">Privacy Policy</a>. If you do not agree, please do not use SixUp.</p>
         <p>SixUp is a general-audience game and is not intended for children under 13. If you are under the age required to agree to these terms where you live, use SixUp only with the permission of a parent or guardian.</p>
       </section>
 
@@ -143,23 +197,133 @@
         <p>For questions about these terms, fair-play reports or any other issue, contact
           <a href="mailto:sametkadioglu1504@gmail.com">sametkadioglu1504@gmail.com</a>.</p>
       </section>
+      </div>
 
-      <section class="card" id="tr" lang="tr" aria-labelledby="tr-title">
-        <h2 id="tr-title">Türkçe özet</h2>
+      <div class="doc" id="tr" lang="tr" data-lang-block="tr" data-title="Kullanım Koşulları — SixUp">
+      <h1>Kullanım Koşulları</h1>
+      <p class="meta">Yürürlük tarihi: 20 Aralık 2026 ·
+        <a href="https://nexxus61.github.io/SixUp/">https://nexxus61.github.io/SixUp/</a> adresindeki SixUp için geçerlidir</p>
+
+      <section class="card card--summary" aria-labelledby="tr-summary">
+        <h2 id="tr-summary">Özet</h2>
         <ul>
-          <li>SixUp'ı oynayarak bu koşulları ve <a href="./privacy.html">Gizlilik Politikası</a>'nı kabul etmiş olursunuz. SixUp 13 yaşından küçük çocuklara yönelik değildir.</li>
-          <li>SixUp ücretsiz bir günlük bilgi ve sıralama oyunudur; <strong>“olduğu gibi”</strong> sunulur. Kesintisiz çalışacağı veya verilerin hiç kaybolmayacağı garanti edilmez.</li>
-          <li>Misafir oturumu veya isteğe bağlı Google ile giriş kullanabilirsiniz; hesabınızdaki etkinlikten siz sorumlusunuz. Saldırgan, hakaret içeren veya başkasını taklit eden takma adlar sıfırlanabilir ya da gizlenebilir.</li>
-          <li><strong>Adil oyun:</strong> bot, otomatik betik, oyuna müdahale veya skor manipülasyonu yasaktır. Her günlük oyun sunucuda doğrulanır; kuralları çiğneyen oyunlar veya hesaplar Günlük / Haftalık / Aylık liderlik tablolarından haber verilmeden kaldırılabilir.</li>
-          <li>SixUp'ın kodu, tasarımı ve markası geliştiriciye aittir; kart bilgileri Wikidata ve Wikipedia gibi açık bilgi kaynaklarına dayanır.</li>
-          <li>Oyun kuralları, puanlama, özellikler ve bu koşullar zamanla güncellenebilir. Sorularınız için:
-            <a href="mailto:sametkadioglu1504@gmail.com">sametkadioglu1504@gmail.com</a>.</li>
+          <li>SixUp ücretsiz bir günlük bulmacadır. Oynayarak bu koşulları kabul etmiş olursunuz.</li>
+          <li>“Olduğu gibi” sunulur: elimizden geleni yaparız, ancak her zaman çevrimiçi olacağını veya verilerinizin hiç kaybolmayacağını garanti edemeyiz.</li>
+          <li>Adil oynayın: bot, betik, oyuna müdahale veya skor manipülasyonu yasaktır. Her Günlük oyun sunucuda kontrol edilir.</li>
+          <li>Liderlik tablosundaki takma adınız saygılı olsun; saldırgan veya başkasını taklit eden takma adlar sıfırlanabilir ya da gizlenebilir.</li>
+          <li>Verilerinizi nasıl işlediğimiz <a href="./privacy.html" data-lang-link="./privacy.html">Gizlilik Politikası</a>'nda açıklanmıştır.</li>
         </ul>
-        <p class="meta">Bağlayıcı metin yukarıdaki İngilizce metindir.</p>
       </section>
+
+      <section class="card" aria-labelledby="tr-acceptance">
+        <h2 id="tr-acceptance">1. Kabul ve uygunluk</h2>
+        <p>SixUp'ı açarak veya oynayarak bu Kullanım Koşulları'nı ve <a href="./privacy.html" data-lang-link="./privacy.html">Gizlilik Politikası</a>'nı kabul etmiş olursunuz. Kabul etmiyorsanız lütfen SixUp'ı kullanmayın.</p>
+        <p>SixUp genel kitleye yönelik bir oyundur ve 13 yaşından küçük çocuklar için tasarlanmamıştır. Yaşadığınız yerde bu koşulları kabul etmek için gereken yaşın altındaysanız SixUp'ı yalnızca ebeveyninizin veya vasinizin izniyle kullanın.</p>
+      </section>
+
+      <section class="card" aria-labelledby="tr-service">
+        <h2 id="tr-service">2. Hizmet</h2>
+        <p>SixUp, bağımsız bir geliştirici tarafından geliştirilen ve GitHub Pages üzerinde barındırılan ücretsiz bir günlük bilgi ve sıralama web oyunudur. Hiçbir garanti verilmeksizin <strong>“olduğu gibi” ve “mevcut olduğu şekliyle”</strong> sunulur.</p>
+        <ul>
+          <li><strong>Kesintisiz çalışma garantisi yoktur</strong>: oyun, çevrimiçi liderlik tablosu veya giriş herhangi bir zamanda kullanılamayabilir, kesintiye uğrayabilir ya da sonlandırılabilir.</li>
+          <li><strong>Verilerin kalıcılığı garanti edilmez</strong>: tarayıcınızda kayıtlı oyun geçmişi, site verileri temizlenirse kaybolabilir; bulut skorları da, örneğin bir kural değişikliğinden veya teknik bir sorundan sonra sıfırlanabilir.</li>
+          <li>Bilgi kartları özenle kontrol edilir, ancak hata içerebilir. Bir hatayı <em>Ayarlar → Hata Bildir / Fikir Öner</em> ile bildirebilirsiniz.</li>
+        </ul>
+        <p>Yasaların izin verdiği ölçüde geliştirici, SixUp'ın kullanılmasından veya kullanılamamasından doğan hiçbir kayıp veya zarardan sorumlu değildir. Bu koşullardaki hiçbir hüküm, ülkenizin tüketici mevzuatı kapsamında sahip olduğunuz ve feragat edilemeyen hakları sınırlamaz.</p>
+      </section>
+
+      <section class="card" aria-labelledby="tr-accounts">
+        <h2 id="tr-accounts">3. Hesaplar ve takma adlar</h2>
+        <ul>
+          <li><strong>Misafir oturumları:</strong> çevrimiçi liderlik tablosu kullanılabildiğinde SixUp, o cihazda sizi anonim bir misafir olarak oturum açtırır. Hiçbir kişisel bilgi gerekmez.</li>
+          <li><strong>Google ile giriş (isteğe bağlı):</strong> skorlarınızı cihazlar arasında korumak için Google hesabınıza bağlayabilirsiniz.</li>
+          <li><strong>Sorumluluğunuz:</strong> hesabınızdaki ve oturum açtığınız cihazlardaki etkinlikten siz sorumlusunuz. Ortak kullanılan cihazlarda çıkış yapın.</li>
+          <li><strong>Takma adlar:</strong> liderlik tablosundaki takma adlar herkese açıktır. Saldırgan, taciz edici, nefret içeren, cinsel açıdan müstehcen ya da başka bir kişiyi, markayı veya geliştiriciyi taklit eden takma adlar haber verilmeksizin <strong>sıfırlanabilir veya gizlenebilir</strong>.</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="tr-fairplay">
+        <h2 id="tr-fairplay">4. Adil oyun ve liderlik tabloları</h2>
+        <p>Liderlik tabloları ancak herkes aynı bulmacayı aynı kurallarla oynadığında eğlencelidir. Aşağıdakileri <strong>yapmamayı</strong> kabul edersiniz:</p>
+        <ul>
+          <li>sizin yerinize bulmaca oynayan, çözen veya gönderen botlar, otomatik betikler ya da herhangi bir araç kullanmak;</li>
+          <li>oyuna, koduna, kayıtlı verilerine veya ağ isteklerine müdahale etmek;</li>
+          <li>skorları herhangi bir şekilde manipüle etmek; örneğin sahte sonuçlar göndermek veya sıralamaya birden fazla kez girmek için birkaç hesapla oynamak;</li>
+          <li>hizmete veya sağlayıcılarına saldırmak, aşırı yük bindirmek ya da güvenlik önlemlerini aşmaya çalışmak.</li>
+        </ul>
+        <p>Her Günlük oyun <strong>sunucu tarafında doğrulanır</strong> ve imkânsız sonuçlar reddedilir. Bu adil oyun kurallarını çiğneyen oyunlar veya hesaplar, haber verilmeksizin <strong>Günlük, Haftalık ve Aylık liderlik tablolarından kaldırılabilir</strong> ve hesaplar askıya alınabilir.</p>
+      </section>
+
+      <section class="card" aria-labelledby="tr-ip">
+        <h2 id="tr-ip">5. Fikrî mülkiyet ve açık veri</h2>
+        <p>SixUp'ın kodu, tasarımı, logosu, adı ve markası geliştiriciye aittir. Oyunu oynayabilir ve sonuçlarınızı paylaşabilirsiniz (örneğin cevabı ele vermeyen paylaşım metni ve paylaşım kartı), ancak oyunu veya markasını kendinizinmiş gibi kopyalayamaz ya da yeniden yayımlayamazsınız.</p>
+        <p>Bilgi kartları, <strong>Wikidata</strong> ve <strong>Wikipedia</strong> gibi herkese açık bilgi kaynaklarına dayanır. Bilgilerin kendisi kimseye ait değildir; Wikidata verileri
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a> lisansıyla sunulur ve her kart kendi Wikidata kaynağına bağlantı verir.</p>
+      </section>
+
+      <section class="card" aria-labelledby="tr-changes">
+        <h2 id="tr-changes">6. Değişiklikler</h2>
+        <p>SixUp gelişmeye devam ediyor. Oyun kuralları, puanlama, seviyeler, özellikler ve bu koşullar zamanla güncellenebilir. Bu koşullar değiştiğinde yeni sürüm, yeni bir yürürlük tarihiyle bu sayfada yayımlanır; oynamaya devam etmeniz yeni sürümü kabul ettiğiniz anlamına gelir.</p>
+      </section>
+
+      <section class="card" aria-labelledby="tr-contact">
+        <h2 id="tr-contact">7. İletişim</h2>
+        <p>Bu koşullarla ilgili sorularınız, adil oyun bildirimleriniz veya başka herhangi bir konu için
+          <a href="mailto:sametkadioglu1504@gmail.com">sametkadioglu1504@gmail.com</a> adresinden bize ulaşabilirsiniz.</p>
+        <p class="meta">Bu metin, İngilizce metnin Türkçe çevirisidir; iki metin arasında bir fark olursa İngilizce metin esas alınır.</p>
+      </section>
+      </div>
     </main>
 
-    <p class="foot"><a href="./">SixUp</a> · <a href="./privacy.html">Privacy Policy</a> · <a href="mailto:sametkadioglu1504@gmail.com">sametkadioglu1504@gmail.com</a></p>
+    <p class="foot"><a href="./">SixUp</a> · <a href="./privacy.html" data-lang-link="./privacy.html" data-tr="Gizlilik Politikası">Privacy Policy</a> · <a href="mailto:sametkadioglu1504@gmail.com">sametkadioglu1504@gmail.com</a></p>
   </div>
+  <script>
+    // EN | TR switch (the same script in privacy.html and terms.html). English stays the static text; the
+    // <head> script already picked the language. A click saves it as SixUp's own "sixup_lang", so the game and
+    // the other legal page open in it too.
+    (function () {
+      var KEY = "sixup_lang";
+      var root = document.documentElement;
+      var texts = document.querySelectorAll("[data-tr]");
+      var options = document.querySelectorAll("[data-lang-opt]");
+      var links = document.querySelectorAll("[data-lang-link]");
+      var i;
+      for (i = 0; i < texts.length; i += 1) texts[i].setAttribute("data-en", texts[i].textContent);
+
+      function apply(lang) {
+        root.setAttribute("lang", lang);
+        root.setAttribute("data-doc-lang", lang);
+        var block = document.querySelector('[data-lang-block="' + lang + '"]');
+        if (block && block.getAttribute("data-title")) document.title = block.getAttribute("data-title");
+        for (i = 0; i < texts.length; i += 1) texts[i].textContent = texts[i].getAttribute("data-" + lang);
+        for (i = 0; i < options.length; i += 1) {
+          if (options[i].getAttribute("data-lang-opt") === lang) options[i].setAttribute("aria-current", "true");
+          else options[i].removeAttribute("aria-current");
+        }
+        // the other legal page opens in the same language, even when it cannot be saved
+        for (i = 0; i < links.length; i += 1) links[i].setAttribute("href", links[i].getAttribute("data-lang-link") + "?lang=" + lang);
+      }
+
+      function choose(lang) {
+        var saved = false;
+        try { window.localStorage.setItem(KEY, lang); saved = true; } catch (e) { /* storage blocked */ }
+        try {
+          var url = new URL(window.location.href);
+          if (saved) url.searchParams.delete("lang");
+          else url.searchParams.set("lang", lang);
+          if (url.href !== window.location.href) window.history.replaceState(null, "", url.href);
+        } catch (e) { /* no URL API: the page still switches */ }
+        apply(lang);
+      }
+
+      for (i = 0; i < options.length; i += 1) {
+        options[i].addEventListener("click", function (event) {
+          event.preventDefault();
+          choose(this.getAttribute("data-lang-opt") === "tr" ? "tr" : "en");
+        });
+      }
+      apply(root.getAttribute("data-doc-lang") === "tr" ? "tr" : "en");
+    })();
+  </script>
 </body>
 </html>

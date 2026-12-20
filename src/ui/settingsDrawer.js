@@ -6,7 +6,7 @@
 // admin (003_admin_role.sql) sees an Admin badge and an Open Sandbox / Sandbox Tools row there.
 
 import { normalizeSyncKey } from "../engine/index.js";
-import { LANGUAGES, LANGUAGE_NAMES, i18n, t } from "../i18n/index.js";
+import { LANGUAGES, LANGUAGE_NAMES, i18n, legalPageHref, t } from "../i18n/index.js";
 import { APP_VERSION } from "../version.js";
 import { h, ICONS } from "./dom.js";
 import { renderAccountSection } from "./accountSection.js";
@@ -235,11 +235,11 @@ export function openSettings({ drawer, theme, store, copyText, toast, log, onHow
         h("span", { class: "row-btn__icon", "aria-hidden": "true", html: ICONS.alert }),
         h("span", { class: "row-btn__text", text: t("settings.feedbackButton") }),
         h("span", { class: "row-btn__chev", "aria-hidden": "true", html: ICONS.chevron })),
-      h("a", { class: "row-btn", id: "settings-privacy", href: "./privacy.html" },
+      h("a", { class: "row-btn", id: "settings-privacy", href: legalPageHref("./privacy.html", i18n.getLanguage()) },
         h("span", { class: "row-btn__icon", "aria-hidden": "true", html: ICONS.shield }),
         h("span", { class: "row-btn__text", text: t("settings.privacy") }),
         h("span", { class: "row-btn__chev", "aria-hidden": "true", html: ICONS.chevron })),
-      h("a", { class: "row-btn", id: "settings-terms", href: "./terms.html" },
+      h("a", { class: "row-btn", id: "settings-terms", href: legalPageHref("./terms.html", i18n.getLanguage()) },
         h("span", { class: "row-btn__icon", "aria-hidden": "true", html: ICONS.document }),
         h("span", { class: "row-btn__text", text: t("settings.terms") }),
         h("span", { class: "row-btn__chev", "aria-hidden": "true", html: ICONS.chevron }))),
