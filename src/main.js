@@ -2,7 +2,9 @@
 // Settings), Practice days, an internal diagnostic log with crash recovery, the isolated Admin Sandbox and
 // Easy / Medium / Hard levels with a daily maximum score multiplier (picked on the briefing, locked at Play).
 // Phase 4B-3e: each level can be played once a day (18 different cards); the day's best game counts.
-// No network calls besides the same-origin data files; the online leaderboard arrives in Phase 4C.
+// No network calls besides the same-origin data files, unless the optional cloud is configured (Phase 4C-1:
+// src/cloud/ — guest / Google account, cloud saves with an offline queue, Daily / Weekly / Monthly leaderboards
+// and v2 telemetry; lazily loaded, the game never waits for it and works the same without it).
 // Phase 4B-4: English / Türkçe (src/i18n/). The language only changes texts: switching it mid-game keeps the
 // game state, timer, shield and card order, and never changes the day's cards, levels or scores.
 
@@ -14,7 +16,8 @@ import {
   ARCHIVE_WINDOW_DAYS, loadManifest, loadPuzzle, loadTurkishItems, resolveAllowedDay,
 } from "./data/loader.js";
 import { i18n, t, tn } from "./i18n/index.js";
-import { CLASSIC_SLOT, createLocalStore, summarizeFinishedState } from "./storage/localStore.js";
+import { pageCloudConfig, takeAuthCallback } from "./cloud/config.js";
+import { CLASSIC_SLOT, cleanHistoryEntry, createLocalStore, summarizeFinishedState } from "./storage/localStore.js";
 import { openArchive } from "./ui/archiveDrawer.js";
 import { createBoard } from "./ui/board.js";
 import { copyText } from "./ui/clipboard.js";
@@ -23,6 +26,7 @@ import { createSimulatedCrash, renderCrashScreen } from "./ui/crashScreen.js";
 import { ICONS } from "./ui/dom.js";
 import { closeAllDialogs, createDrawer, wireDialog } from "./ui/drawer.js";
 import { openFeedback } from "./ui/feedback.js";
+import { openLeaderboard } from "./ui/leaderboardDrawer.js";
 import { cardLabel, levelName, localTitle, rejectedDayMessage } from "./ui/labels.js";
 import {
   createAdminGate, createSandboxController, guardStore, openSandboxTools,
@@ -48,6 +52,7 @@ const els = {
   app: $("app"), main: $("main"), brandTitle: $("brand-title"), brandSub: $("brand-sub"),
   hud: $("hud"), timer: $("timer"), shield: $("shield"), howto: $("howto"),
   archiveBtn: $("archive-btn"), statsBtn: $("stats-btn"), settingsBtn: $("settings-btn"),
+  leaderboardBtn: $("leaderboard-btn"),
   practiceStrip: $("practice-strip"), practiceLabel: $("practice-label"), backToday: $("back-today-btn"),
   sandboxBar: $("sandbox-bar"), sandboxTools: $("sandbox-tools-btn"), sandboxExit: $("sandbox-exit-btn"),
 };
@@ -63,6 +68,14 @@ logger.info("language", { lang: language.lang, source: language.source });
 
 const store = createLocalStore(undefined, { onError: (info) => logger.warn("storage-error", info) });
 store.getOrCreateSyncKey();                                 // anonymous recovery code (Settings, Phase 4C)
+
+// Phase 4C-1: the optional cloud (Supabase). Off without a configuration (src/cloud/config.js): then nothing is
+// loaded and no request is made. A return from Google (?code=… / #access_token=… / ?error=…) is taken off the URL
+// before anything reads it (?day= is kept).
+const cloudConfig = pageCloudConfig(window);
+const authReturn = takeAuthCallback(window.location.href);
+if (authReturn) window.history.replaceState(window.history.state, "", authReturn.cleanUrl);
+logger.info("cloud", { enabled: cloudConfig.enabled, reason: cloudConfig.reason ?? null, authReturn: authReturn?.callback.kind ?? null });
 const sandbox = createSandboxController();
 // Game saves go through the sandbox guard: while Sandbox is on, nothing is loaded from or written to storage.
 const gameStore = guardStore(store, () => sandbox.isActive());
@@ -140,17 +153,73 @@ window.addEventListener("unhandledrejection", (event) => {
 });
 
 // ---------------------------------------------------------------- theme, drawers, board
-const theme = initTheme({ store, onChange: (change) => logger.info("theme-change", change) });
+const theme = initTheme({ store, onChange: (change) => {
+  logger.info("theme-change", change);
+  cloud?.pushPreferences();
+} });
 const howto = wireDialog(els.howto);
 const DRAWER_TITLES = { archive: "archive.title", stats: "stats.title", settings: "settings.title",
-                        feedback: "feedback.title", tools: "tools.title" };
+                        feedback: "feedback.title", tools: "tools.title", leaderboard: "lb.title" };
 const drawers = {
   archive: createDrawer({ id: "archive-drawer", title: t(DRAWER_TITLES.archive), className: "drawer--archive" }),
   stats: createDrawer({ id: "stats-drawer", title: t(DRAWER_TITLES.stats), className: "drawer--stats" }),
   settings: createDrawer({ id: "settings-drawer", title: t(DRAWER_TITLES.settings), className: "drawer--settings" }),
   feedback: createDrawer({ id: "feedback-drawer", title: t(DRAWER_TITLES.feedback), className: "drawer--feedback" }),
   tools: createDrawer({ id: "sandbox-tools", title: t(DRAWER_TITLES.tools), className: "drawer--tools" }),
+  leaderboard: createDrawer({ id: "leaderboard-drawer", title: t(DRAWER_TITLES.leaderboard),
+                              className: "drawer--leaderboard" }),
 };
+
+// ---------------------------------------------------------------- cloud (Phase 4C-1)
+let cloud = null;                                          // the sync controller once loaded
+let settingsView = null;                                   // the open Settings drawer (account block refresh)
+let leaderboardKind = "daily";
+const cloudLog = (level, event, detail) => logger.log(level, event, detail);
+const cloudReady = cloudConfig.enabled
+  ? import("./cloud/index.js")
+    .then(({ startCloud }) => startCloud({
+      config: cloudConfig, store, callback: authReturn?.callback ?? null, log: cloudLog,
+      redirectUrl: () => baseUrl.href,
+      preferences: () => ({ locale: i18n.getLanguage(), theme: theme.getPreference() }),
+      onChange: () => { if (drawers.settings.isOpen()) settingsView?.refreshAccount(cloud); },
+      onHistoryChange: () => { if (drawers.stats.isOpen()) showStats(); },
+    }))
+    .then(({ cloud: started, callbackResult }) => {
+      cloud = started;
+      if (drawers.settings.isOpen()) settingsView?.refreshAccount(cloud);
+      guard(afterAuthReturn)(callbackResult);
+      return cloud;
+    })
+    .catch((error) => {
+      logger.warn("cloud-start-failed", { message: error?.message });
+      return null;
+    })
+  : Promise.resolve(null);
+
+/** The outcome of a return from Google: a toast, or the move to the Google account that already has scores. */
+async function afterAuthReturn({ outcome }) {
+  if (outcome === "signed-in") showToast(t("account.signedInToast"), { type: "success" });
+  else if (outcome === "linked") showToast(t("account.linkedToast"), { type: "success" });
+  else if (outcome === "error") showToast(t("account.authFailed"), { type: "warning-red", ms: 4000 });
+  else if (outcome === "identity-taken") {
+    showToast(t("account.switching"), { type: "warning-yellow", ms: 4000 });
+    try {
+      window.location.assign(await cloud.useExistingAccount());
+    } catch (error) {
+      logger.warn("cloud-switch-failed", { kind: error?.kind ?? "server" });
+      showToast(t("account.redirectFailed"), { type: "warning-red" });
+    }
+  }
+}
+
+/** A finished real Daily v2 hand goes into the upload queue (works offline; v1 and classic games are skipped). */
+function submitToCloud(dayNumber, level) {
+  if (!cloudConfig.enabled) return;
+  const entry = store.getHistoryEntry(dayNumber, level);
+  if (!entry) return;
+  if (cloud) cloud.submit(entry);
+  else cloudReady.then((ready) => ready?.submit(entry));
+}
 
 const board = createBoard({
   onTap: guard(handleTap),
@@ -422,7 +491,9 @@ function v2RecordFields(summary) {
 /** A finished real Daily game goes into the Stats history (never Practice, never Sandbox). */
 function recordResult() {
   if (app.sandbox || app.mode !== "daily" || app.state?.status !== "finished") return;
-  gameStore.recordDailyResult(resultEntry(app.dayNumber, app.puzzle, app.state));
+  const entry = resultEntry(app.dayNumber, app.puzzle, app.state);
+  gameStore.recordDailyResult(entry);
+  if (cleanHistoryEntry(entry)) submitToCloud(app.dayNumber, app.puzzle.difficulty ?? null);
 }
 
 // ---------------------------------------------------------------- screens
@@ -778,13 +849,46 @@ function showStats() {
 }
 
 const log = (event, detail) => logger.info(event, detail);
+
+async function showLeaderboard() {
+  if (!cloudConfig.enabled) return;
+  logger.info("drawer-open", { name: "leaderboard" });
+  const ready = cloud ?? await cloudReady;
+  if (!ready) {
+    showToast(t("lb.error"), { type: "warning-red" });
+    return;
+  }
+  openLeaderboard({
+    drawer: drawers.leaderboard, cloud: ready, today: getDayNumber(new Date()), kind: leaderboardKind, log,
+    nameHint: !ready.account().displayName,
+    onKind: (kind) => { leaderboardKind = kind; },
+  });
+}
+
+/** Settings → Sign in with Google: a guest links Google to the same account; signed out, a plain sign-in. */
+async function startGoogle() {
+  try {
+    const url = await cloud?.googleUrl();
+    logger.info("cloud-google-start", { ok: Boolean(url) });
+    if (url) window.location.assign(url);
+  } catch (error) {
+    logger.warn("cloud-google-failed", { kind: error?.kind ?? "server", status: error?.status ?? 0 });
+    showToast(t("account.redirectFailed"), { type: "warning-red" });
+  }
+}
+
+async function signOutCloud() {
+  await cloud?.signOut();
+  showToast(t("account.signedOutToast"), { type: "success" });
+}
 // The only way into the Sandbox: 5 quick taps on the version line, then the admin code (never logged).
 const adminGate = createAdminGate({ sandbox, log: (level, event) => logger.log(level, event) });
 
 function showSettings() {
   logger.info("drawer-open", { name: "settings" });
-  openSettings({
+  settingsView = openSettings({
     drawer: drawers.settings, theme, store, copyText, toast: showToast, log,
+    account: cloudConfig.enabled ? { cloud, onGoogle: startGoogle, onSignOut: signOutCloud } : null,
     onHowTo: () => howto.open(),
     onFeedback: guard(() => {
       logger.info("drawer-open", { name: "feedback" });
@@ -804,6 +908,7 @@ function showSettings() {
       const from = i18n.getLanguage();
       await i18n.setLanguage(next);                            // saves "sixup_lang"; refreshLanguage re-renders
       logger.info("language-change", { from, to: next });
+      cloud?.pushPreferences();
     },
   });
 }
@@ -898,6 +1003,7 @@ function refreshLanguage() {
   if (drawers.archive.isOpen()) showArchive();
   if (drawers.stats.isOpen()) showStats();
   if (drawers.tools.isOpen()) showSandboxTools();
+  if (drawers.leaderboard.isOpen()) showLeaderboard();
 }
 i18n.onChange(guard(refreshLanguage));
 
@@ -905,6 +1011,9 @@ i18n.onChange(guard(refreshLanguage));
 els.archiveBtn.innerHTML = ICONS.calendar;
 els.statsBtn.innerHTML = ICONS.chart;
 els.settingsBtn.innerHTML = ICONS.gear;
+els.leaderboardBtn.innerHTML = ICONS.trophy;
+els.leaderboardBtn.hidden = !cloudConfig.enabled;
+els.leaderboardBtn.addEventListener("click", guard(showLeaderboard));
 els.archiveBtn.addEventListener("click", guard(showArchive));
 els.statsBtn.addEventListener("click", guard(showStats));
 els.settingsBtn.addEventListener("click", guard(showSettings));

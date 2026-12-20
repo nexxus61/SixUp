@@ -860,6 +860,66 @@ html.is-scroll-locked, html.is-scroll-locked body { overflow: hidden; }
   .difficulty__mult { font-size: 13px; }
 }
 
+/* ---------------------------------------------------------------- Account & Leaderboard (Phase 4C-1) */
+.account__head { display: flex; align-items: center; gap: 8px; }
+.account__icon { display: inline-flex; flex: 0 0 auto; width: 30px; height: 30px; align-items: center; justify-content: center;
+  border-radius: 50%; background: var(--accent-soft); color: var(--accent); }
+.account__icon svg { width: 17px; height: 17px; }
+.account__status { margin: 0; min-width: 0; font-size: 14px; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
+.account__sync { margin-top: -2px; }
+.account__actions { display: flex; justify-content: flex-end; }
+.account__actions:not(:has(:not([hidden]))) { display: none; }
+.account__name { display: flex; flex-direction: column; gap: 6px; }
+.account__name .field__input { text-transform: none; }
+.btn--google { min-height: 44px; font-size: 15px; background: #FFFFFF; color: #1F1F1F; border-color: #DADCE0; }
+.btn--google .btn__icon { display: inline-flex; }
+.btn--google .btn__icon svg { width: 18px; height: 18px; }
+
+.lb { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.lb-tabs {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px;
+  border-radius: 14px; background: var(--elevated); border: 1px solid var(--border);
+}
+.lb-tab {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0;
+  min-height: 46px; padding: 4px 2px; border: 0; border-radius: 10px; background: transparent; color: var(--muted);
+  cursor: pointer; font: inherit;
+}
+.lb-tab.is-active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18); }
+.lb-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.lb-tab__name { font-size: 14px; font-weight: 750; line-height: 1.2; }
+.lb-tab__sub { font-size: 11px; line-height: 1.2; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lb-tab.is-active .lb-tab__sub { color: var(--accent); }
+.lb-window { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.35; text-align: center; }
+.lb-panel { min-height: 120px; }
+.sheet .lb-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.lb-row {
+  display: grid; grid-template-columns: 2.6ch minmax(0, 1fr) auto; align-items: center; column-gap: 10px;
+  min-height: 40px; padding: 6px 10px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.lb-row.is-me { border-color: var(--accent); background: var(--accent-soft); }
+.lb-row__rank { font-weight: 800; color: var(--muted); text-align: right; }
+.lb-row:nth-child(-n+3) .lb-row__rank { color: var(--accent); }
+.lb-row__name { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.lb-row__text { min-width: 0; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lb-row__you {
+  flex: 0 0 auto; padding: 1px 6px; border-radius: 999px; background: var(--accent); color: var(--on-accent);
+  font-size: 11px; font-weight: 800;
+}
+.lb-row__score { font-weight: 800; }
+.lb-gap { text-align: center; color: var(--muted); line-height: 1; padding: 2px 0; }
+.lb-state { margin: 0; padding: 24px 8px; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.lb-state--error { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.lb-state--error p { margin: 0; }
+.lb-me { margin: 0; font-size: 13px; font-weight: 650; text-align: center; }
+.lb-me:empty { display: none; }
+.lb-note { display: flex; align-items: flex-start; gap: 6px; }
+.lb-note__icon { display: inline-flex; flex: 0 0 auto; }
+.lb-note__icon svg { width: 15px; height: 15px; }
+/* Phones: the trophy steps aside while a hand is played, so the timer and shields keep their room at 320 px */
+@media (max-width: 639.98px) { .app[data-view="board"] .icon-btn--lb { display: none; } }
+
 /* Tall phones: a little more room per card */
 @media (max-width: 639.98px) and (min-height: 780px) { :root { --card-min: 66px; } }
 @media (max-width: 639.98px) and (min-height: 880px) { :root { --card-min: 72px; } }

@@ -18,6 +18,9 @@
 // fields (scoringVersion, errors, shieldsBroken, kBeforeFirstError, toolTaxPct, effBeforeTax,
 // secondShieldRuleApplied, toolsUsed, approxShown, rangeShown, snapshotAtError2, mV1, shadowScoreV1); the final
 // score is always recomputed with recomputeRecordScore().
+// Phase 4C-1: cloudStorage() is the bridge for the optional cloud sync (src/cloud/sync.js): its session, upload
+// queue and upload owners live next to the saves under "sixup:v1:cloud:*"; results pulled from the cloud come back
+// through recordDailyResult(), so they are validated and rescored like any local entry.
 
 import {
   buildFinishResult, checkToolUse, compareCards, computeFinalScore, DIFFICULTY_LEVELS, DRAW_VERSION, generateSyncKey,
@@ -765,6 +768,29 @@ export function createLocalStore(storage = globalLocalStorage(), { now = () => D
       }
       stale.forEach(remove);
       return stale.length;
+    },
+
+    /**
+     * Phase 4C-1 bridge for the cloud sync (src/cloud/): JSON values under "sixup:v1:<name>" (the session, the
+     * upload queue, which player uploaded which result), with the same blocked-storage fallback and error
+     * reporting as every other key. Values are never passed to onError.
+     */
+    cloudStorage() {
+      const keyOf = (name) => {
+        if (typeof name !== "string" || !/^cloud:[a-z0-9:_-]+$/i.test(name)) throw new RangeError(`bad cloud key ${name}`);
+        return `${STORAGE_PREFIX}${name}`;
+      };
+      return {
+        get: (name) => readJson(keyOf(name)),
+        set: (name, value) => write(keyOf(name), JSON.stringify(value)),
+        remove: (name) => remove(keyOf(name)),
+      };
+    },
+
+    /** The clean history entry of one day and level, or null. */
+    getHistoryEntry(dayNumber, level) {
+      return api.getHistory().find((entry) => entry.dayNumber === dayNumber
+        && (entry.difficulty ?? CLASSIC_SLOT) === (level ?? CLASSIC_SLOT)) ?? null;
     },
   };
 

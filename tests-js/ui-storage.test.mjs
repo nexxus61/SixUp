@@ -477,11 +477,13 @@ function sourceFiles(dir) {
   });
 }
 
-test("shell: no Supabase, no network beyond the data files, no sounds, vibration or keyboard shortcuts", () => {
+test("shell: Supabase only in src/cloud/, no network beyond the data files and the cloud client, no sounds, vibration or keyboard shortcuts", () => {
   const files = [...sourceFiles(join(ROOT, "src")), join(ROOT, "index.html")];
+  const cloudFile = (file) => file.includes(`${join("src", "cloud")}`);
   for (const file of files) {
     const text = readFileSync(file, "utf8");
-    assert.doesNotMatch(text, /supabase/i, file);
+    // Phase 4C-1: the Supabase client lives in src/cloud/ (main.js only names it in comments and loads it lazily)
+    if (!cloudFile(file) && !file.endsWith("main.js")) assert.doesNotMatch(text, /supabase/i, file);
     assert.doesNotMatch(text, /navigator\.vibrate|new Audio\(|AudioContext/, file);
     assert.doesNotMatch(text, /addEventListener\(\s*["']key(down|up|press)/, file);
     assert.doesNotMatch(text, /fetch\(\s*["'`]\/|["'`]\/(data|src|assets)\//, `${file}: root-absolute path`);
@@ -493,7 +495,8 @@ test("shell: no Supabase, no network beyond the data files, no sounds, vibration
       `${file}: external URL`);
   }
   const fetchers = files.filter((f) => /\bfetch(Fn)?\(/.test(readFileSync(f, "utf8")));
-  assert.deepEqual(fetchers.map((f) => f.slice(ROOT.length + 1)), ["src/data/loader.js"]);
+  assert.deepEqual(fetchers.map((f) => f.slice(ROOT.length + 1)).sort(),
+    ["src/cloud/supabaseClient.js", "src/data/loader.js"]);
 });
 
 test("shell: theme tokens match the Midnight Slate palette", () => {

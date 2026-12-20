@@ -1,0 +1,492 @@
+// SixUp — Phase 4C-1 cloud sync: the bridge between localStore.js (the source of truth on the device) and Supabase.
+//
+// * A finished real Daily v2 hand becomes two upload jobs — its daily_runs row (the leaderboards) and its
+//   telemetry_v2 row (ΔM / C* calibration). Jobs wait in a localStorage queue (sixup:v1:cloud:queue) while the
+//   device is offline or signed out and are sent as soon as a connection is back; a job the server rejects is
+//   dropped (logged), never retried forever.
+// * The first time a player id is seen on this device, every local v2 result that no player has uploaded yet is
+//   queued for it ("owners" remember who uploaded what, so after a sign-out a new guest never re-uploads them).
+// * Results of the account kept in the cloud come back into the local history (Stats on a new device) through
+//   store.recordDailyResult(): validated and rescored like any local entry; the first result of a level is kept.
+// * A guest account is created only when there is something to upload (zero friction, no empty accounts).
+// Only v2 hands (scoringVersion 2) of real Daily games go up: Practice, Sandbox and v1 games never do.
+
+import {
+  applyScoringV2, DIFFICULTY_LEVELS, getUtcDateString, multiplierPct, SCORING_VERSION, SHIELDS_MAX, taxedToolsFromPct,
+} from "../engine/index.js";
+import { isIdentityTaken, OAUTH_PROVIDER } from "./config.js";
+import { leaderboardRequest, normalizeLeaderboard } from "./leaderboard.js";
+import { CloudError } from "./supabaseClient.js";
+
+export const QUEUE_KEY = "cloud:queue";
+export const OWNERS_KEY = "cloud:owners";
+export const PROFILE_KEY = "cloud:profile";
+export const MAX_QUEUE = 300;
+export const MAX_SERVER_TRIES = 8;
+export const RETRY_BASE_MS = 30_000;
+export const RETRY_MAX_MS = 10 * 60_000;
+export const PULL_LIMIT = 500;
+export const NAME_MIN = 2;
+export const NAME_MAX = 20;
+const NAME_CHARS = /^[\p{L}\p{N} _.'-]+$/u;
+
+/** "6:hard": one result of one day and level. */
+export const resultKey = (dayNumber, mode) => `${dayNumber}:${mode}`;
+
+/** true for a clean history entry that may go to the cloud (a finished v2 Daily hand of a level). */
+export function isCloudEntry(entry) {
+  return Boolean(entry) && entry.scoringVersion === SCORING_VERSION && DIFFICULTY_LEVELS.includes(entry.difficulty)
+    && Number.isInteger(entry.dayNumber) && entry.dayNumber >= 1 && Number.isInteger(entry.baseScore)
+    && Number.isInteger(entry.errors) && Number.isInteger(entry.toolTaxPct) && Number.isFinite(entry.maxMultiplier);
+}
+
+/** The daily_runs row of a clean v2 entry (user_id is added when sent; the server recomputes the final score). */
+export function toDailyRunRow(entry) {
+  if (!isCloudEntry(entry)) throw new RangeError("not a v2 daily result");
+  return {
+    puzzle_date: getUtcDateString(entry.dayNumber), mode: entry.difficulty, scoring_version: SCORING_VERSION,
+    base_score: entry.baseScore, errors: entry.errors, max_multiplier: entry.maxMultiplier,
+    effective_multiplier: entry.effectiveMultiplier, final_score: entry.finalScore, tool_tax_pct: entry.toolTaxPct,
+    tools_count: Math.min(2, Array.isArray(entry.toolsUsed) ? entry.toolsUsed.length : 0),
+    record_json: entry,
+  };
+}
+
+/**
+ * The telemetry_v2 row of a clean v2 entry (docs/game-rules.md §11, offline telemetry): the shadow v1 score, the
+ * snapshot at the 2nd error, the tools and what they showed, and the untaxed v2 final score (C = 0) used by the
+ * Medium ΔM calibration and the C* tax monitoring (scripts/export_telemetry.py).
+ */
+export function toTelemetryRow(entry) {
+  if (!isCloudEntry(entry)) throw new RangeError("not a v2 daily result");
+  const mode = entry.difficulty;
+  const taxFree = applyScoringV2({ baseScore: entry.baseScore, errors: entry.errors, taxedTools: 0 }, mode,
+    multiplierPct(entry.maxMultiplier));
+  return {
+    puzzle_date: getUtcDateString(entry.dayNumber), mode, won: entry.errors <= SHIELDS_MAX[mode],
+    errors: entry.errors, shields_broken: Math.min(entry.errors, SHIELDS_MAX[mode]),
+    k_before_first_error: entry.kBeforeFirstError ?? null, snapshot_at_error2: entry.snapshotAtError2 ?? null,
+    m_v1: entry.mV1 ?? null, shadow_score_v1: entry.shadowScoreV1 ?? null, tax_free_final_v2: taxFree.final,
+    tools_used: Array.isArray(entry.toolsUsed) ? entry.toolsUsed : [], approx_shown: entry.approxShown ?? null,
+    range_shown: entry.rangeShown ?? null, base_score: entry.baseScore, max_multiplier: entry.maxMultiplier,
+    tool_tax_pct: entry.toolTaxPct,
+  };
+}
+
+/** The number of taxed tools behind a row (for the logs / checks; the server checks it too). */
+export const taxedToolsOf = (row) => taxedToolsFromPct(row.tool_tax_pct, row.mode);
+
+/**
+ * A nickname typed in Settings: trimmed, inner spaces collapsed, 2–20 letters / digits / space _ . ' -.
+ * @returns {{ok: true, name: string} | {ok: false, error: "length"|"chars"}}
+ */
+export function validateDisplayName(input) {
+  const name = String(input ?? "").replace(/\s+/g, " ").trim();
+  const length = [...name].length;
+  if (length < NAME_MIN || length > NAME_MAX) return { ok: false, error: "length" };
+  if (!NAME_CHARS.test(name)) return { ok: false, error: "chars" };
+  return { ok: true, name };
+}
+
+/** Backoff of a job after `tries` failures: 30 s, 60 s, 120 s … at most 10 minutes. */
+export const retryDelayMs = (tries) => Math.min(RETRY_MAX_MS, RETRY_BASE_MS * 2 ** Math.max(0, tries - 1));
+
+/**
+ * @param {{client: object, store: object, storage?: {get: Function, set: Function, remove: Function},
+ *          now?: () => number, log?: (level: string, event: string, detail?: object) => void,
+ *          isOnline?: () => boolean, onChange?: () => void, onHistoryChange?: () => void,
+ *          redirectUrl?: () => string, preferences?: () => ({locale: string, theme: string}),
+ *          setTimer?: Function, clearTimer?: Function}} deps
+ */
+export function createCloudSync({ client, store, storage = store.cloudStorage(), now = () => Date.now(),
+                                  log = () => {}, isOnline = () => true, onChange = () => {},
+                                  onHistoryChange = () => {}, redirectUrl = () => "", preferences = null,
+                                  setTimer = (fn, ms) => setTimeout(fn, ms), clearTimer = (id) => clearTimeout(id) }) {
+  let status = "idle";                       // idle | syncing | offline | error
+  let running = null;
+  let again = false;
+  let retryTimer = null;
+  let prefsPushedFor = null;
+  let profile = readProfile();
+
+  const emit = () => {
+    try { onChange(); } catch { /* the UI never breaks the sync */ }
+  };
+  const setStatus = (next) => {
+    if (status !== next) {
+      status = next;
+      emit();
+    }
+  };
+
+  // ---------------------------------------------------------------- queue and owners
+  const readQueue = () => {
+    const queue = storage.get(QUEUE_KEY);
+    return Array.isArray(queue) ? queue.filter((job) => job && typeof job.id === "string" && job.row) : [];
+  };
+  const writeQueue = (queue) => storage.set(QUEUE_KEY, queue.slice(-MAX_QUEUE));
+  const readOwners = () => {
+    const owners = storage.get(OWNERS_KEY);
+    return owners && typeof owners === "object" && !Array.isArray(owners) ? owners : {};
+  };
+  const writeOwners = (owners) => storage.set(OWNERS_KEY, owners);
+  function readProfile() {
+    const saved = storage.get(PROFILE_KEY);
+    return saved && typeof saved.userId === "string" ? saved : null;
+  }
+  const currentUid = () => client.getUser()?.id ?? null;
+
+  /** Queue the two jobs of one entry for a player (null: whoever signs in next). Replaces older copies. */
+  function enqueueEntry(entry, uid) {
+    const key = resultKey(entry.dayNumber, entry.difficulty);
+    const jobs = [
+      { id: `run:${key}`, table: "daily_runs", key, uid, row: toDailyRunRow(entry), tries: 0, nextAtMs: 0 },
+      { id: `tel:${key}`, table: "telemetry_v2", key, uid, row: toTelemetryRow(entry), tries: 0, nextAtMs: 0 },
+    ];
+    const ids = new Set(jobs.map((job) => job.id));
+    writeQueue([...readQueue().filter((job) => !ids.has(job.id)), ...jobs]);
+  }
+
+  /** Queue every local v2 result nobody has uploaded yet for this player (the first sign-in on a device). */
+  function importLocal(uid) {
+    const owners = readOwners();
+    let count = 0;
+    for (const entry of store.getHistory()) {
+      if (!isCloudEntry(entry)) continue;
+      const key = resultKey(entry.dayNumber, entry.difficulty);
+      if (owners[key]) continue;
+      owners[key] = uid;
+      enqueueEntry(entry, uid);
+      count += 1;
+    }
+    if (count) {
+      writeOwners(owners);
+      log("info", "cloud-import", { results: count });
+    }
+    return count;
+  }
+
+  const hasUnowned = () => {
+    const owners = readOwners();
+    return store.getHistory().some((entry) => isCloudEntry(entry) && !owners[resultKey(entry.dayNumber, entry.difficulty)]);
+  };
+
+  /** Send the jobs of this player (adopting jobs queued before any sign-in). Stops at the first network error. */
+  async function flush(uid) {
+    let queue = readQueue();
+    const owners = readOwners();
+    let ownersChanged = false;
+    for (const job of queue) {
+      if (job.uid !== null) continue;
+      if (owners[job.key] && owners[job.key] !== uid) {
+        job.drop = true;                                     // already uploaded by another player of this device
+        continue;
+      }
+      job.uid = uid;
+      if (!owners[job.key]) {
+        owners[job.key] = uid;
+        ownersChanged = true;
+      }
+    }
+    if (ownersChanged) writeOwners(owners);
+    queue = queue.filter((job) => !job.drop);
+    writeQueue(queue);
+
+    let sent = 0;
+    let waitMs = null;
+    for (const job of [...queue]) {
+      if (job.uid !== uid) continue;
+      if (job.nextAtMs > now()) {
+        waitMs = Math.min(waitMs ?? Infinity, job.nextAtMs - now());
+        continue;
+      }
+      try {
+        await client.insert(job.table, [{ ...job.row, user_id: uid }],
+          { onConflict: "user_id,puzzle_date,mode", ignoreDuplicates: true });
+        queue = readQueue().filter((each) => each.id !== job.id);
+        writeQueue(queue);
+        sent += 1;
+      } catch (error) {
+        const kind = error instanceof CloudError ? error.kind : "server";
+        if (kind === "network" || kind === "auth") throw error;
+        queue = readQueue();
+        const stored = queue.find((each) => each.id === job.id);
+        if (!stored) continue;
+        if (kind === "rejected" || stored.tries + 1 >= MAX_SERVER_TRIES) {
+          log("warn", "cloud-job-dropped", { table: job.table, status: error?.status ?? 0, code: error?.code ?? "" });
+          writeQueue(queue.filter((each) => each.id !== job.id));
+          continue;
+        }
+        stored.tries += 1;
+        stored.nextAtMs = now() + retryDelayMs(stored.tries);
+        waitMs = Math.min(waitMs ?? Infinity, retryDelayMs(stored.tries));
+        writeQueue(queue);
+        log("warn", "cloud-job-retry", { table: job.table, status: error?.status ?? 0, tries: stored.tries });
+      }
+    }
+    if (sent) log("info", "cloud-upload", { jobs: sent });
+    if (waitMs !== null) scheduleRetry(waitMs);
+    return sent;
+  }
+
+  /** Bring the account's results down into the local history (Stats on a new device). */
+  async function pull(uid) {
+    const rows = await client.select("daily_runs",
+      `select=record_json&order=puzzle_date.desc&limit=${PULL_LIMIT}`);
+    if (!Array.isArray(rows)) return 0;
+    const before = store.getHistory().length;
+    const owners = readOwners();
+    let ownersChanged = false;
+    for (const row of rows) {
+      const record = row?.record_json;
+      if (!record || typeof record !== "object" || !store.recordDailyResult(record)) continue;
+      const key = resultKey(record.dayNumber, record.difficulty);
+      if (!owners[key]) {
+        owners[key] = uid;
+        ownersChanged = true;
+      }
+    }
+    if (ownersChanged) writeOwners(owners);
+    const added = store.getHistory().length - before;
+    if (added > 0) {
+      log("info", "cloud-pull", { results: added });
+      try { onHistoryChange(); } catch { /* ignore */ }
+    }
+    return added;
+  }
+
+  async function loadProfile(uid) {
+    const rows = await client.select("profiles", `select=display_name,locale,theme&id=eq.${encodeURIComponent(uid)}`);
+    const row = Array.isArray(rows) ? rows[0] : null;
+    profile = { userId: uid, displayName: typeof row?.display_name === "string" ? row.display_name : null };
+    storage.set(PROFILE_KEY, profile);
+    emit();
+    return profile;
+  }
+
+  async function pushPreferencesFor(uid) {
+    const prefs = preferences?.();
+    if (!prefs) return;
+    await client.insert("profiles", [{ id: uid, locale: prefs.locale, theme: prefs.theme }],
+      { onConflict: "id", merge: true });
+  }
+
+  function scheduleRetry(ms) {
+    if (retryTimer !== null) clearTimer(retryTimer);
+    retryTimer = setTimer(() => {
+      retryTimer = null;
+      api.sync().catch(() => {});
+    }, Math.max(1000, ms));
+  }
+
+  /** One full round: sign in as a guest when needed, import, upload, pull, profile. Never throws. */
+  async function round() {
+    if (!isOnline()) {
+      setStatus("offline");
+      return;
+    }
+    setStatus("syncing");
+    try {
+      let session = client.getSession();
+      if (!session && (readQueue().length || hasUnowned())) {
+        session = await client.ensureSession();
+        log("info", "cloud-guest-created");
+      }
+      if (!session) {
+        setStatus("idle");
+        return;
+      }
+      if (!currentUid()) await client.reloadUser();          // a session restored without its user
+      const id = currentUid();
+      if (!id) throw new CloudError("no user", { kind: "auth" });
+      importLocal(id);
+      await flush(id);
+      await pull(id);
+      if (profile?.userId !== id) await loadProfile(id);
+      if (prefsPushedFor !== id) {
+        await pushPreferencesFor(id);
+        prefsPushedFor = id;
+      }
+      setStatus("idle");
+    } catch (error) {
+      const kind = error instanceof CloudError ? error.kind : "server";
+      log("warn", "cloud-sync-failed", { kind, status: error?.status ?? 0 });
+      setStatus(kind === "network" ? "offline" : "error");
+      if (kind === "network" || kind === "server") scheduleRetry(RETRY_BASE_MS);
+    }
+  }
+
+  const api = {
+    /** A snapshot for Settings. */
+    account() {
+      const user = client.getUser();
+      const uid = user?.id ?? null;
+      return {
+        signedIn: Boolean(user), anonymous: user ? user.anonymous : true, email: user?.email ?? null,
+        google: Boolean(user?.providers?.includes(OAUTH_PROVIDER)),
+        displayName: profile && profile.userId === uid ? profile.displayName : null,
+        status,
+        // results (not jobs: a hand's run and telemetry rows count once) still waiting for an upload
+        pending: new Set(readQueue().filter((job) => job.uid === null || job.uid === uid).map((job) => job.key)).size,
+      };
+    },
+
+    /** Run a sync round (at most one at a time; a call during a round runs one more round after it). */
+    sync() {
+      if (running) {
+        again = true;
+        return running;
+      }
+      running = (async () => {
+        do {
+          again = false;
+          await round();
+        } while (again);
+      })().finally(() => { running = null; });
+      return running;
+    },
+
+    /** A finished real Daily hand: queue it now (even offline), then sync. Returns false for a non-v2 entry. */
+    submit(entry) {
+      if (!isCloudEntry(entry)) return false;
+      const uid = currentUid();
+      const key = resultKey(entry.dayNumber, entry.difficulty);
+      const owners = readOwners();
+      if (owners[key] && owners[key] !== uid) return false;
+      if (uid && !owners[key]) {
+        owners[key] = uid;
+        writeOwners(owners);
+      }
+      enqueueEntry(entry, uid);
+      emit();
+      api.sync().catch(() => {});
+      return true;
+    },
+
+    /**
+     * Finish a redirect back from Google. { outcome: "signed-in" | "linked" | "identity-taken" | "error" | "none" }.
+     * "identity-taken": the Google account already has a SixUp player — useExistingAccount() moves there.
+     */
+    async handleCallback(callback) {
+      if (!callback) return { outcome: "none" };
+      const pending = client.pendingPkce();
+      try {
+        if (callback.kind === "error") {
+          client.clearPkce();
+          const taken = isIdentityTaken(callback);
+          log("warn", "cloud-auth-error", { code: callback.code || callback.error || "unknown" });
+          return { outcome: taken ? "identity-taken" : "error" };
+        }
+        if (callback.kind === "code") await client.exchangeCode(callback.code);
+        else await client.setSessionFromTokens(callback);
+        const linked = pending?.mode === "link";
+        log("info", linked ? "cloud-linked" : "cloud-signed-in", { provider: OAUTH_PROVIDER });
+        emit();
+        api.sync().catch(() => {});
+        return { outcome: linked ? "linked" : "signed-in" };
+      } catch (error) {
+        log("warn", "cloud-auth-failed", { kind: error?.kind ?? "server", status: error?.status ?? 0 });
+        emit();
+        return { outcome: "error" };
+      }
+    },
+
+    /**
+     * The URL of "Sign in with Google": a guest links Google to the same account (its results stay); signed out,
+     * a plain Google sign-in. null when already signed in with Google.
+     */
+    async googleUrl() {
+      const user = client.getUser();
+      const redirectTo = redirectUrl();
+      if (user && !user.anonymous) return null;
+      if (user) return client.linkIdentityUrl({ provider: OAUTH_PROVIDER, redirectTo });
+      return client.signInWithOAuthUrl({ provider: OAUTH_PROVIDER, redirectTo });
+    },
+
+    /**
+     * The Google account already belongs to another player: remove this guest's cloud rows, hand its local results
+     * back to the queue (they are uploaded to the Google account after the sign-in) and return the sign-in URL.
+     */
+    async useExistingAccount() {
+      const user = client.getUser();
+      if (user?.anonymous) {
+        const uid = user.id;
+        const filter = `user_id=eq.${encodeURIComponent(uid)}`;
+        try {
+          await client.remove("daily_runs", filter);
+          await client.remove("telemetry_v2", filter);
+        } catch (error) {
+          log("warn", "cloud-guest-cleanup-failed", { kind: error?.kind ?? "server" });
+          if (error?.kind === "network") throw error;
+        }
+        const owners = readOwners();
+        for (const key of Object.keys(owners)) if (owners[key] === uid) delete owners[key];
+        writeOwners(owners);
+        writeQueue(readQueue().filter((job) => job.uid !== uid));
+        await client.signOut();
+        log("info", "cloud-guest-released");
+      }
+      return client.signInWithOAuthUrl({ provider: OAUTH_PROVIDER, redirectTo: redirectUrl() });
+    },
+
+    /** Sign out on this device: local results stay; a later guest never re-uploads them. */
+    async signOut() {
+      await api.sync().catch(() => {});
+      await client.signOut();
+      profile = null;
+      storage.remove(PROFILE_KEY);
+      prefsPushedFor = null;
+      log("info", "cloud-signed-out");
+      emit();
+    },
+
+    /** Save a nickname (creates the guest account if needed). { ok: true, name } | { ok: false, error }. */
+    async saveDisplayName(input) {
+      const check = validateDisplayName(input);
+      if (!check.ok) return check;
+      if (!isOnline()) return { ok: false, error: "offline" };
+      try {
+        await client.ensureSession();
+        const uid = currentUid();
+        const prefs = preferences?.() ?? {};
+        await client.insert("profiles", [{ id: uid, display_name: check.name,
+                                           ...(prefs.locale ? { locale: prefs.locale } : {}),
+                                           ...(prefs.theme ? { theme: prefs.theme } : {}) }],
+          { onConflict: "id", merge: true });
+        profile = { userId: uid, displayName: check.name };
+        storage.set(PROFILE_KEY, profile);
+        log("info", "cloud-nickname-saved");
+        emit();
+        return { ok: true, name: check.name };
+      } catch (error) {
+        log("warn", "cloud-nickname-failed", { kind: error?.kind ?? "server", status: error?.status ?? 0 });
+        return { ok: false, error: error?.kind === "network" ? "offline" : error?.kind === "rejected" ? "rejected" : "failed" };
+      }
+    },
+
+    /** Language or theme changed in Settings: update the profile (only when signed in). */
+    async pushPreferences() {
+      const uid = currentUid();
+      if (!uid || !isOnline()) return;
+      try {
+        await pushPreferencesFor(uid);
+        prefsPushedFor = uid;
+      } catch (error) {
+        log("warn", "cloud-preferences-failed", { kind: error?.kind ?? "server" });
+      }
+    },
+
+    /** One leaderboard ending on a puzzle day: clean rows (see leaderboard.js). Throws a CloudError. */
+    async leaderboard(kind, dayNumber) {
+      const { name, args } = leaderboardRequest(kind, dayNumber);
+      return normalizeLeaderboard(await client.rpc(name, args));
+    },
+
+    /** Stop the retry timer (tests). */
+    dispose() {
+      if (retryTimer !== null) clearTimer(retryTimer);
+      retryTimer = null;
+    },
+  };
+  return api;
+}
