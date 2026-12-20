@@ -137,28 +137,28 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (olympic-host-cities, 31 items, 1 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:23:07Z",
+      "retrievedAt": "2026-12-20T12:41:37Z",
       "sha256": "82b70ea0b0fead1fcd77fe5eb980a988ed6f48545f9685e43c36dc49594345d3",
       "bytes": 315447
     },
     {
       "name": "English Wikipedia API: redirect targets of the enwiki titles for famePercentile (olympic-host-cities, 31 titles, 0 redirected, 1 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:23:07Z",
+      "retrievedAt": "2026-12-20T12:41:37Z",
       "sha256": "1933393c6599497da56b5f0cd83c4190596af46a71146d28cb23f570b1a226b1",
       "bytes": 1763
     },
     {
       "name": "Wikimedia Pageviews API: 12-month median user views for famePercentile (olympic-host-cities, 31 titles, 2025-12..2026-11, 31 with data)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user",
-      "retrievedAt": "2026-12-20T09:23:09Z",
+      "retrievedAt": "2026-12-20T12:41:39Z",
       "sha256": "43f03de1a3e289cb1f9e89942dfcc8d9d75aa255d73a87342902b3812ff9f212",
       "bytes": 59687
     },
     {
       "name": "English Wikipedia API: Vital Articles levels (Talk page categories) for famePercentile (olympic-host-cities, 31 titles, 1 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:23:09Z",
+      "retrievedAt": "2026-12-20T12:41:39Z",
       "sha256": "e4ef78c39c860730d0257acc824697e373418f944bbea20a3009e48302d33cc9",
       "bytes": 26816
     }

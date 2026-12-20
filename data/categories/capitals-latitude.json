@@ -44,28 +44,28 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (capitals-latitude, 120 items, 3 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:13:12Z",
+      "retrievedAt": "2026-12-20T12:32:11Z",
       "sha256": "b6f54dbf15a93bae3e928cb1c40e67dca95679f5c2ccbb38b8ade3b46e31013e",
       "bytes": 1973099
     },
     {
       "name": "English Wikipedia API: redirect targets of the enwiki titles for famePercentile (capitals-latitude, 120 titles, 0 redirected, 3 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:13:13Z",
+      "retrievedAt": "2026-12-20T12:32:11Z",
       "sha256": "240e9d06d34c214a5080cc32b881355f58d06c92f18f3757b03a215e668b5892",
       "bytes": 5239
     },
     {
       "name": "Wikimedia Pageviews API: 12-month median user views for famePercentile (capitals-latitude, 120 titles, 2025-12..2026-11, 120 with data)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user",
-      "retrievedAt": "2026-12-20T09:14:02Z",
+      "retrievedAt": "2026-12-20T12:32:30Z",
       "sha256": "d0db81b0ad991129ccc8c1df162551f9f954b5e93812d6ab17bda9ae95547e94",
       "bytes": 213793
     },
     {
       "name": "English Wikipedia API: Vital Articles levels (Talk page categories) for famePercentile (capitals-latitude, 120 titles, 5 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:14:04Z",
+      "retrievedAt": "2026-12-20T12:32:31Z",
       "sha256": "9032b2a2535a54bdb61f76dc05f8f4178af13e67f269cbd8555352c50c7b106e",
       "bytes": 154665
     }

@@ -1,7 +1,7 @@
 # SixUp — Data Pool Audit Report
 
 - Status: **PASSED with warnings**
-- Generated (UTC): 2026-12-20T09:27:06Z
+- Generated (UTC): 2026-12-20T12:45:07Z
 - Generator: scripts/validate_data_pool.py v1.1.0
 - Read-only audit: no category file is changed; no network call.
 - Categories: 31 files (expected 31); cards: 3517.

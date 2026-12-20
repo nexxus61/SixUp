@@ -102,28 +102,28 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (companies-founded, 120 items, 3 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:14:17Z",
+      "retrievedAt": "2026-12-20T12:33:13Z",
       "sha256": "e4ab6b3e4a43e5132e5b90a27f24a79b3f8747efac6c7794893237e11ff16c76",
       "bytes": 751688
     },
     {
       "name": "English Wikipedia API: redirect targets of the enwiki titles for famePercentile (companies-founded, 120 titles, 1 redirected, 3 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:14:18Z",
+      "retrievedAt": "2026-12-20T12:33:14Z",
       "sha256": "27808396343b3a06a72b4da233a5377f0a357bc554b42abe24973d4e21909025",
       "bytes": 5636
     },
     {
       "name": "Wikimedia Pageviews API: 12-month median user views for famePercentile (companies-founded, 120 titles, 2025-12..2026-11, 120 with data)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user",
-      "retrievedAt": "2026-12-20T09:15:03Z",
+      "retrievedAt": "2026-12-20T12:34:02Z",
       "sha256": "0fba23dfa0db1471b5398fa1e432c8e01202b4d0a311783dc7c5fae9d0b1554c",
       "bytes": 216566
     },
     {
       "name": "English Wikipedia API: Vital Articles levels (Talk page categories) for famePercentile (companies-founded, 120 titles, 8 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:15:06Z",
+      "retrievedAt": "2026-12-20T12:34:04Z",
       "sha256": "067485be484f44d04546867cba00251b25130f07827cabd25e22d1bde5ebaf63",
       "bytes": 210682
     }

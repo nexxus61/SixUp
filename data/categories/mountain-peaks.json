@@ -27,28 +27,28 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (mountain-peaks, 130 items, 3 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:21:19Z",
+      "retrievedAt": "2026-12-20T12:39:23Z",
       "sha256": "824693acf157e6ac32fcd9fef647000be1ce9d2ef139e5ee3b62a0e7978305f3",
       "bytes": 686622
     },
     {
       "name": "English Wikipedia API: redirect targets of the enwiki titles for famePercentile (mountain-peaks, 130 titles, 0 redirected, 3 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:21:20Z",
+      "retrievedAt": "2026-12-20T12:39:23Z",
       "sha256": "a5341123ce7c41eaebd1432fc3b276fd583841ff1f9ff72608974032ab061905",
       "bytes": 6303
     },
     {
       "name": "Wikimedia Pageviews API: 12-month median user views for famePercentile (mountain-peaks, 130 titles, 2025-12..2026-11, 130 with data)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user",
-      "retrievedAt": "2026-12-20T09:22:04Z",
+      "retrievedAt": "2026-12-20T12:40:18Z",
       "sha256": "cea49bc512f6909503b15e1b33c88d4d5ce2aa00c630141ec2a3b77968ae09c8",
       "bytes": 234927
     },
     {
       "name": "English Wikipedia API: Vital Articles levels (Talk page categories) for famePercentile (mountain-peaks, 130 titles, 5 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:22:06Z",
+      "retrievedAt": "2026-12-20T12:40:20Z",
       "sha256": "e827c9a140d72cc0f56f225d7c4c805bff0b31e63e0956603464c5e8538b4dd3",
       "bytes": 135862
     }

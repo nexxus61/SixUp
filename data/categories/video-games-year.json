@@ -32,28 +32,28 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (video-games-year, 120 items, 3 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:26:07Z",
+      "retrievedAt": "2026-12-20T12:44:09Z",
       "sha256": "271cecbd6600f0f1ca805338007cfaec30353413d8b4e2c589e1ff69500efb22",
       "bytes": 530943
     },
     {
       "name": "English Wikipedia API: redirect targets of the enwiki titles for famePercentile (video-games-year, 120 titles, 0 redirected, 3 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:26:08Z",
+      "retrievedAt": "2026-12-20T12:44:10Z",
       "sha256": "7deb250fa2394df7c2ca792ec9a46c58f38bcddd767d9ec700286ea2ac90974f",
       "bytes": 6723
     },
     {
       "name": "Wikimedia Pageviews API: 12-month median user views for famePercentile (video-games-year, 120 titles, 2025-12..2026-11, 120 with data)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user",
-      "retrievedAt": "2026-12-20T09:26:27Z",
+      "retrievedAt": "2026-12-20T12:44:28Z",
       "sha256": "97d19e6b0b5c250690f3e682f09e53d404cee01db60bcb5d8a010d631d397148",
       "bytes": 228653
     },
     {
       "name": "English Wikipedia API: Vital Articles levels (Talk page categories) for famePercentile (video-games-year, 120 titles, 5 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:26:28Z",
+      "retrievedAt": "2026-12-20T12:44:30Z",
       "sha256": "8ee55ccb9b5f9a60ce59482b85be87f8381be6ba0e1304c102bb052d0c6c1393",
       "bytes": 100327
     }

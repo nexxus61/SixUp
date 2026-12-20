@@ -179,28 +179,28 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (famous-people-born, 125 items, 3 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:17:15Z",
+      "retrievedAt": "2026-12-20T12:35:53Z",
       "sha256": "12a88cfa4f8c2de26d75f72dbac0f6ce3f19c773710e430088dc0e91c3ab73ae",
       "bytes": 2496690
     },
     {
       "name": "English Wikipedia API: redirect targets of the enwiki titles for famePercentile (famous-people-born, 125 titles, 0 redirected, 3 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:17:16Z",
+      "retrievedAt": "2026-12-20T12:35:54Z",
       "sha256": "23c8f432b695f283a9be027a62b5487efde0431127c1c4a3742cdbdd996f6325",
       "bytes": 6319
     },
     {
       "name": "Wikimedia Pageviews API: 12-month median user views for famePercentile (famous-people-born, 125 titles, 2025-12..2026-11, 125 with data)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user",
-      "retrievedAt": "2026-12-20T09:17:35Z",
+      "retrievedAt": "2026-12-20T12:36:12Z",
       "sha256": "ca61dd88cc6bed1bcbdbae00204bcbd74071a10f02ce31c3b163f4b39163bba3",
       "bytes": 233395
     },
     {
       "name": "English Wikipedia API: Vital Articles levels (Talk page categories) for famePercentile (famous-people-born, 125 titles, 13 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:17:39Z",
+      "retrievedAt": "2026-12-20T12:36:17Z",
       "sha256": "ae105ce2cac3a09d54b106e03f34eb7c7cb5276806db0891ef68b38e56b670f0",
       "bytes": 419538
     }

@@ -116,28 +116,28 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (tv-series-episodes, 100 items, 2 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:25:09Z",
+      "retrievedAt": "2026-12-20T12:43:13Z",
       "sha256": "e6520118f92c53401eb9216cdeee916037d092c83fcbdcb34fe2dcbff0e18097",
       "bytes": 628542
     },
     {
       "name": "English Wikipedia API: redirect targets of the enwiki titles for famePercentile (tv-series-episodes, 100 titles, 0 redirected, 2 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:25:10Z",
+      "retrievedAt": "2026-12-20T12:43:13Z",
       "sha256": "222a722e253c0c443f284206a82e182d69f30aa872ae59e9558408d8476de47e",
       "bytes": 5574
     },
     {
       "name": "Wikimedia Pageviews API: 12-month median user views for famePercentile (tv-series-episodes, 100 titles, 2025-12..2026-11, 100 with data)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user",
-      "retrievedAt": "2026-12-20T09:25:15Z",
+      "retrievedAt": "2026-12-20T12:43:18Z",
       "sha256": "b3eff1e57d7ee573d6d9465f9b32a779ad631bdd6949869597276891b35280fb",
       "bytes": 190957
     },
     {
       "name": "English Wikipedia API: Vital Articles levels (Talk page categories) for famePercentile (tv-series-episodes, 100 titles, 6 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:25:17Z",
+      "retrievedAt": "2026-12-20T12:43:20Z",
       "sha256": "01beaab928c9c3eaf901cd5a736d075a5ce5317aa9b8a47b2738d4151531bf15",
       "bytes": 166527
     }

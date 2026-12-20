@@ -1,10 +1,10 @@
 # SixUp — Fame audit report (Phase 4B-3d)
 
-- Generator: `scripts/audit_fame.py v1.0.0`; generated 2026-12-20T09:27:06Z; input from `scripts/enrich_fame.py v1.4.0` (2026-12-20T09:27:06Z).
+- Generator: `scripts/audit_fame.py v1.0.0`; generated 2026-12-20T12:45:07Z; input from `scripts/enrich_fame.py v1.4.0` (2026-12-20T12:45:07Z).
 - Mode: `pageviews+vital`; pageviews window: 2025-12..2026-11.
 - `famePercentile = round(min(100, pageviews_percentile + vital_bonus) / 100, 4)`; overrides from `data/fame_overrides.json` last. The old value is the in-category **sitelinks** percentile.
 - Flagged: |famePercentile − sitelinks percentile| ≥ 0.35 (35 points). A flagged item is a candidate for review, not an error: correct a wrong score with `data/fame_overrides.json` (`"Q…": 0-100` or `"category_id:item_id": 0-100`).
-- Totals: 31 categories, 3517 items, **692 flagged**.
+- Totals: 31 categories, 3517 items, **689 flagged**.
 
 ## Summary
 
@@ -29,9 +29,9 @@
 | landmarks-built | 120 | 120 | 120 | 98 | 0 | 16 |
 | landmarks-height | 120 | 120 | 120 | 67 | 0 | 10 |
 | mountain-peaks | 130 | 130 | 130 | 76 | 0 | 15 |
-| movies-box-office | 110 | 110 | 110 | 31 | 0 | 32 |
-| movies-runtime | 120 | 120 | 120 | 43 | 0 | 37 |
-| movies-year | 120 | 120 | 120 | 43 | 0 | 36 |
+| movies-box-office | 110 | 110 | 110 | 31 | 1 | 31 |
+| movies-runtime | 120 | 120 | 120 | 43 | 1 | 36 |
+| movies-year | 120 | 120 | 120 | 43 | 1 | 35 |
 | olympic-host-cities | 31 | 31 | 31 | 2 | 0 | 3 |
 | paintings-year | 105 | 105 | 105 | 53 | 0 | 18 |
 | solar-system-bodies | 45 | 45 | 45 | 40 | 0 | 1 |
@@ -524,7 +524,7 @@
 | Weighing scale (`Q134566`) | 105 | 0.52 | 7,016 | 0.8 | L4 (+10) | — | 0.11 | -0.41 |
 | Steam locomotive (`Q171043`) | 84 | 0.16 | 21,786 | 45.4 | L4 (+10) | — | 0.55 | +0.40 |
 | Video game console (`Q8076`) | 82 | 0.08 | 19,432 | 37.0 | L4 (+10) | — | 0.47 | +0.39 |
-| Newspaper (`Q11032`) | 204 | 0.92 | 21,140 | 43.7 | L4 (+10) | — | 0.54 | -0.38 |
+| Newspaper (`Q11032`) | 205 | 0.92 | 21,140 | 43.7 | L4 (+10) | — | 0.54 | -0.38 |
 | Radio (`Q872`) | 192 | 0.90 | 18,724 | 32.8 | L3 (+20) | — | 0.53 | -0.37 |
 | Computer mouse (`Q7987`) | 143 | 0.76 | 16,690 | 28.6 | L4 (+10) | — | 0.39 | -0.37 |
 | Inductor (`Q5325`) | 107 | 0.53 | 10,030 | 6.7 | L4 (+10) | — | 0.17 | -0.37 |
@@ -548,7 +548,7 @@
 | Isle of Skye (`Q107393`) | 73 | 0.24 | 20,908 | 64.7 | L5 (+5) | — | 0.70 | +0.45 |
 | Tarawa (`Q2486`) | 70 | 0.15 | 16,746 | 53.8 | L5 (+5) | — | 0.59 | +0.44 |
 | Kauaʻi (`Q201026`) | 71 | 0.20 | 18,426 | 58.8 | L5 (+5) | — | 0.64 | +0.44 |
-| Saaremaa (`Q951302`) | 84 | 0.52 | 5,328 | 8.4 | — | — | 0.08 | -0.43 |
+| Saaremaa (`Q951302`) | 84 | 0.51 | 5,328 | 8.4 | — | — | 0.08 | -0.43 |
 | Macquarie Island (`Q46650`) | 67 | 0.03 | 13,326 | 40.3 | L5 (+5) | — | 0.45 | +0.43 |
 | Long Island (`Q18438`) | 89 | 0.56 | 49,040 | 89.9 | L5 (+5) | — | 0.95 | +0.39 |
 | Taiwan Island (`Q22502`) — enwiki “Taiwan (island)” | 97 | 0.65 | 9,706 | 26.9 | — | — | 0.27 | -0.38 |
@@ -631,9 +631,9 @@
 ## movies-box-office — Movies: Worldwide Box Office
 
 - Most known: Interstellar (`Q13417189`) — enwiki “Interstellar (film)” 1.00; The Godfather (`Q47703`) 1.00; Avatar (`Q24871`) — enwiki “Avatar (2009 film)” 1.00
-- Least known: A Beautiful Mind (`Q164103`) 0.00; The Rescuers (`Q39722`) 0.01; Oliver & Company (`Q216929`) 0.02
+- Least known: The Rescuers (`Q39722`) 0.01; Oliver & Company (`Q216929`) 0.02; Brother Bear (`Q215365`) 0.03
 
-32 item(s) moved by 0.35 or more:
+31 item(s) moved by 0.35 or more:
 
 | Item | Sitelinks | Sitelinks pct | Pageviews median | Pageviews pct | Vital | Override | Fame | Δ |
 |---|---:|---:|---:|---:|---|---:|---:|---:|
@@ -657,7 +657,6 @@
 | Raiders of the Lost Ark (`Q174284`) | 80 | 0.17 | 91,398 | 64.2 | L5 (+5) | — | 0.69 | +0.52 |
 | Harry Potter and the Chamber of Secrets (`Q102244`) — enwiki “Harry Potter and the Chamber of Secrets (film)” | 94 | 0.68 | 46,545 | 16.5 | — | — | 0.17 | -0.52 |
 | Parasite (`Q61448040`) — enwiki “Parasite (2019 film)” | 83 | 0.30 | 105,365 | 76.2 | L5 (+5) | — | 0.81 | +0.51 |
-| A Beautiful Mind (`Q164103`) | 87 | 0.48 | 3,506 | 0.0 | — | — | 0.00 | -0.48 |
 | Alien (`Q103569`) — enwiki “Alien (film)” | 84 | 0.35 | 108,196 | 78.0 | L5 (+5) | — | 0.83 | +0.48 |
 | Cars (`Q182153`) — enwiki “Cars (film)” | 82 | 0.25 | 98,548 | 71.6 | — | — | 0.72 | +0.47 |
 | American Beauty (`Q25139`) — enwiki “American Beauty (1999 film)” | 80 | 0.17 | 87,623 | 63.3 | — | — | 0.63 | +0.46 |
@@ -673,9 +672,9 @@
 ## movies-runtime — Movies: Runtime
 
 - Most known: Interstellar (`Q13417189`) — enwiki “Interstellar (film)” 1.00; The Godfather (`Q47703`) 1.00; Avatar (`Q24871`) — enwiki “Avatar (2009 film)” 1.00
-- Least known: Bad Cat (`Q11252497`) 0.01; A Beautiful Mind (`Q164103`) 0.02; Rock Dog (`Q20751338`) 0.03
+- Least known: Bad Cat (`Q11252497`) 0.01; Rock Dog (`Q20751338`) 0.03; The Rescuers (`Q39722`) 0.03
 
-37 item(s) moved by 0.35 or more:
+36 item(s) moved by 0.35 or more:
 
 | Item | Sitelinks | Sitelinks pct | Pageviews median | Pageviews pct | Vital | Override | Fame | Δ |
 |---|---:|---:|---:|---:|---|---:|---:|---:|
@@ -705,7 +704,6 @@
 | Raiders of the Lost Ark (`Q174284`) | 80 | 0.16 | 91,398 | 63.0 | L5 (+5) | — | 0.68 | +0.52 |
 | Parasite (`Q61448040`) — enwiki “Parasite (2019 film)” | 83 | 0.31 | 105,365 | 75.6 | L5 (+5) | — | 0.81 | +0.50 |
 | Blade Runner (`Q184843`) | 85 | 0.41 | 128,548 | 84.0 | L5 (+5) | — | 0.89 | +0.48 |
-| A Beautiful Mind (`Q164103`) | 87 | 0.49 | 3,506 | 1.7 | — | — | 0.02 | -0.47 |
 | Harry Potter and the Chamber of Secrets (`Q102244`) — enwiki “Harry Potter and the Chamber of Secrets (film)” | 94 | 0.67 | 46,545 | 20.2 | — | — | 0.20 | -0.47 |
 | Cars (`Q182153`) — enwiki “Cars (film)” | 82 | 0.25 | 98,548 | 71.4 | — | — | 0.71 | +0.46 |
 | American Beauty (`Q25139`) — enwiki “American Beauty (1999 film)” | 80 | 0.16 | 87,623 | 62.2 | — | — | 0.62 | +0.46 |
@@ -720,9 +718,9 @@
 ## movies-year — Movies: Release Year
 
 - Most known: Interstellar (`Q13417189`) — enwiki “Interstellar (film)” 1.00; The Godfather (`Q47703`) 1.00; Avatar (`Q24871`) — enwiki “Avatar (2009 film)” 1.00
-- Least known: Bad Cat (`Q11252497`) 0.01; A Beautiful Mind (`Q164103`) 0.02; Rock Dog (`Q20751338`) 0.03
+- Least known: Bad Cat (`Q11252497`) 0.01; Rock Dog (`Q20751338`) 0.03; The Rescuers (`Q39722`) 0.03
 
-36 item(s) moved by 0.35 or more:
+35 item(s) moved by 0.35 or more:
 
 | Item | Sitelinks | Sitelinks pct | Pageviews median | Pageviews pct | Vital | Override | Fame | Δ |
 |---|---:|---:|---:|---:|---|---:|---:|---:|
@@ -755,7 +753,6 @@
 | American Beauty (`Q25139`) — enwiki “American Beauty (1999 film)” | 80 | 0.11 | 87,623 | 61.3 | — | — | 0.61 | +0.50 |
 | 12 Years a Slave (`Q3023357`) — enwiki “12 Years a Slave (film)” | 78 | 0.02 | 68,944 | 49.6 | — | — | 0.50 | +0.48 |
 | Avengers: Endgame (`Q23781155`) | 90 | 0.53 | 206,868 | 98.3 | — | — | 0.98 | +0.45 |
-| A Beautiful Mind (`Q164103`) | 87 | 0.45 | 3,506 | 1.7 | — | — | 0.02 | -0.44 |
 | Harry Potter and the Chamber of Secrets (`Q102244`) — enwiki “Harry Potter and the Chamber of Secrets (film)” | 94 | 0.64 | 46,545 | 21.0 | — | — | 0.21 | -0.43 |
 | Saving Private Ryan (`Q165817`) | 87 | 0.45 | 109,869 | 79.8 | L5 (+5) | — | 0.85 | +0.39 |
 | The Godfather Part II (`Q184768`) | 86 | 0.42 | 102,849 | 75.6 | L5 (+5) | — | 0.81 | +0.39 |

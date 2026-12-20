@@ -35,28 +35,28 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (chemical-elements, 80 items, 2 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:14:07Z",
+      "retrievedAt": "2026-12-20T12:33:02Z",
       "sha256": "b827128e374ea4d83691dddac5289086e25bfd2894f16ddb82cd63af37c51020",
       "bytes": 977069
     },
     {
       "name": "English Wikipedia API: redirect targets of the enwiki titles for famePercentile (chemical-elements, 80 titles, 0 redirected, 2 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:14:07Z",
+      "retrievedAt": "2026-12-20T12:33:02Z",
       "sha256": "35d871a77d117859b534a6f7366674cb09e87bced41110e2b9ab659a5f6a4a49",
       "bytes": 3468
     },
     {
       "name": "Wikimedia Pageviews API: 12-month median user views for famePercentile (chemical-elements, 80 titles, 2025-12..2026-11, 80 with data)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user",
-      "retrievedAt": "2026-12-20T09:14:11Z",
+      "retrievedAt": "2026-12-20T12:33:06Z",
       "sha256": "98a1469c698583ae25fb6c7e662fa0492291d132b891603b6254975e1e8e5583",
       "bytes": 142191
     },
     {
       "name": "English Wikipedia API: Vital Articles levels (Talk page categories) for famePercentile (chemical-elements, 80 titles, 4 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:14:13Z",
+      "retrievedAt": "2026-12-20T12:33:08Z",
       "sha256": "dc46df7b5259a16f635b7c4c831592bb48b891edfc2aae54ffcdbb32d9246e6c",
       "bytes": 105426
     }

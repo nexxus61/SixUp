@@ -1,6 +1,6 @@
 # SixUp — Fame enrichment report (Phase 4B-3b / 4B-3c / 4B-3d / 4B-3f)
 
-- Generator: `scripts/enrich_fame.py v1.4.0`; generated 2026-12-20T09:27:06Z.
+- Generator: `scripts/enrich_fame.py v1.4.0`; generated 2026-12-20T12:45:07Z.
 - Field: `famePercentile` = in-category percentile rank of Wikidata sitelinks (`len(sitelinks)` from the Wikidata API `wbgetentities`, or `wikibase:sitelinks` via QLever); ties share their average rank; 1 = most known.
 - Redirected QIDs count the sitelinks of their target entity.
 - Country categories without QIDs (countries-gdp, countries-gdp-per-capita, country-area, country-population) are looked up by English Wikipedia title (`sites=enwiki&titles=…`, label or alias); an unmatched title keeps the category median 0.5.
@@ -11,7 +11,7 @@
 | Category | Items | Source | Requests | Redirects | Sitelinks min / median / max | sha256 |
 |---|---:|---|---:|---:|---|---|
 | albums-year | 111 | Wikidata API sitelinks | 3 | 0 | 35 / 41 / 81 | `23cba927c3e15b2aec94a859922ab59dab67eeb366bc1be79e00afd058c3adca` |
-| bands-formed | 120 | Wikidata API sitelinks | 3 | 0 | 59 / 72 / 246 | `5d8becbc7dad43ba8b9451eba8ab208627107d5744fc8144805d16a0af653252` |
+| bands-formed | 120 | Wikidata API sitelinks | 3 | 0 | 59 / 72 / 247 | `7f9e069651dfd0eceb1b307d8a0eeae91fc39bb5311e62d58001e4e69aa527d5` |
 | books-year | 120 | Wikidata API sitelinks | 3 | 0 | 58 / 77 / 152 | `c48c61e4ca86945bdcf9d39fa6a4667b127dde893c3447fd2b4fe0d0e1173eee` |
 | bridges-length | 100 | Wikidata API sitelinks | 2 | 0 | 25 / 32 / 111 | `976a06805b59fb501b942dc96a97c0e4b129585507a67c3db77fa39760073fd3` |
 | capitals-latitude | 120 | Wikidata API sitelinks | 3 | 0 | 166 / 217 / 367 | `b6f54dbf15a93bae3e928cb1c40e67dca95679f5c2ccbb38b8ade3b46e31013e` |
@@ -24,8 +24,8 @@
 | famous-people-born | 125 | Wikidata API sitelinks | 3 | 0 | 181 / 208 / 336 | `12a88cfa4f8c2de26d75f72dbac0f6ce3f19c773710e430088dc0e91c3ab73ae` |
 | football-clubs-founded | 120 | Wikidata API sitelinks | 3 | 0 | 68 / 81 / 155 | `9268187c1695f50510ad43bbb66a0c8f5416a224b50d0b8425f7e49693bd5454` |
 | historical-events | 120 | Wikidata API sitelinks | 3 | 0 | 74 / 89 / 292 | `0a28ac21a5dcc9aeda1be57a4bfc6f35772c53e02f065da61f3c9ec9026d6596` |
-| inventions | 120 | Wikidata API sitelinks | 3 | 0 | 80 / 103 / 300 | `6a3f41e0eb8d5d01bae603915345b8566cee1d69c732014cb253e0b5e40e666c` |
-| islands-area | 120 | Wikidata API sitelinks | 3 | 0 | 66 / 83 / 196 | `1bcf7f749ecfb53479ac1ce90916d98fa4d2e8b52650ef2cc959356fa19edea0` |
+| inventions | 120 | Wikidata API sitelinks | 3 | 0 | 80 / 103 / 300 | `7a682322bed39b6981d4990729c56152ccad8d56842d713c2f0cc963fb4baace` |
+| islands-area | 120 | Wikidata API sitelinks | 3 | 0 | 66 / 83 / 196 | `2ed1ff39189b26f352a9795297bfc7189545b8c2e1b337b6db4e1d1e0693c328` |
 | landmarks-built | 120 | Wikidata API sitelinks | 3 | 0 | 61 / 78 / 193 | `6a370cd92386c4c08ff79c21f54362774f309d6be639b5e1a66c2795c6789c66` |
 | landmarks-height | 120 | Wikidata API sitelinks | 3 | 0 | 47 / 63 / 193 | `666d8a87054e5b6b7d7c1932804ee2140e63259b1c1398ec65496738f9a708b6` |
 | mountain-peaks | 130 | Wikidata API sitelinks | 3 | 0 | 46 / 59 / 238 | `824693acf157e6ac32fcd9fef647000be1ce9d2ef139e5ee3b62a0e7978305f3` |
@@ -35,7 +35,7 @@
 | olympic-host-cities | 31 | Wikidata API sitelinks | 1 | 0 | 71 / 83 / 130 | `82b70ea0b0fead1fcd77fe5eb980a988ed6f48545f9685e43c36dc49594345d3` |
 | paintings-year | 105 | Wikidata API sitelinks | 3 | 0 | 26 / 32 / 77 | `50fd634922ff6b6a07fa54b0b1752ef141e2cbd040dbaa8e546546ad50239b34` |
 | solar-system-bodies | 45 | Wikidata API sitelinks | 1 | 0 | 72 / 100 / 370 | `ba987fc666c129ce425ccb403214ba1b59c1637b67ac40c51b191b633b98db9b` |
-| stadiums-capacity | 110 | Wikidata API sitelinks | 3 | 0 | 44 / 52 / 148 | `963aedffa1292ac621668719a58ff389660605465939e82124cce5100966fce6` |
+| stadiums-capacity | 110 | Wikidata API sitelinks | 3 | 0 | 44 / 52 / 148 | `f983ece6ba2576c6029eaf875f39d9731979bc1b6f41bf2f5680e5cb29225458` |
 | tv-series-debut | 120 | Wikidata API sitelinks | 3 | 0 | 52 / 62 / 186 | `0ac341e89502ccffb7f79363d1230a72b9a20f9b348a4697dd393fa76234b18f` |
 | tv-series-episodes | 100 | Wikidata API sitelinks | 2 | 0 | 51 / 59 / 162 | `e6520118f92c53401eb9216cdeee916037d092c83fcbdcb34fe2dcbff0e18097` |
 | universities-founded | 120 | Wikidata API sitelinks | 3 | 0 | 56 / 69 / 152 | `eb407629a372bcb005d64b9af0288854c768b191ab4108b1f98e89368148e4c3` |
@@ -52,7 +52,7 @@
 ## Most and least known (by sitelinks)
 
 - **albums-year** — most: Sgt. Pepper's Lonely Hearts Club Band (81), Abbey Road (67), A Night at the Opera (66); least: Back to Black (35), Calling Time (35), Christina Aguilera (35)
-- **bands-formed** — most: The Beatles (246), The Carpenters (195), Queen (190); least: Gorillaz (59), Sonic Youth (59), The Rasmus (59)
+- **bands-formed** — most: The Beatles (247), The Carpenters (195), Queen (190); least: Gorillaz (59), Sonic Youth (59), The Rasmus (59)
 - **books-year** — most: The Little Prince (152), Don Quixote (147), The Communist Manifesto (144); least: Steppenwolf (58), The Two Towers (58), Town Musicians of Bremen (58)
 - **bridges-length** — most: Golden Gate Bridge (111), Tower Bridge (86), Brooklyn Bridge (84); least: Golden Bridge (25), Hammersmith Bridge (25), Kazungula Bridge (25)
 - **capitals-latitude** — most: Paris (367), London (357), Rome (344); least: Lusaka (166), Maputo (166), N'Djamena (166)
@@ -112,9 +112,9 @@
 | landmarks-built | 120 | 120 | 120 | 0 | 0 / 28 / 70 | 0 |
 | landmarks-height | 120 | 120 | 120 | 0 | 0 / 16 / 51 | 0 |
 | mountain-peaks | 130 | 130 | 130 | 0 | 0 / 17 / 59 | 0 |
-| movies-box-office | 110 | 110 | 110 | 0 | 0 / 5 / 26 | 0 |
-| movies-runtime | 120 | 120 | 120 | 0 | 0 / 10 / 33 | 0 |
-| movies-year | 120 | 120 | 120 | 0 | 0 / 9 / 34 | 0 |
+| movies-box-office | 110 | 110 | 110 | 0 | 0 / 5 / 26 | 1 |
+| movies-runtime | 120 | 120 | 120 | 0 | 0 / 10 / 33 | 1 |
+| movies-year | 120 | 120 | 120 | 0 | 0 / 9 / 34 | 1 |
 | olympic-host-cities | 31 | 31 | 31 | 0 | 0 / 0 / 2 | 0 |
 | paintings-year | 105 | 105 | 105 | 0 | 0 / 10 / 43 | 0 |
 | solar-system-bodies | 45 | 45 | 45 | 0 | 10 / 11 / 19 | 0 |
@@ -155,9 +155,9 @@
 - **landmarks-built** — most: Basilica and Expiatory Church of the Holy Family (1.00), Burj Khalifa (1.00), Colosseum (1.00); least: Château de Montsoreau (0.02), Etihad Stadium (0.01), Mirante do Vale (0.00)
 - **landmarks-height** — most: Basilica and Expiatory Church of the Holy Family (1.00), Burj Khalifa (1.00), Colosseum (1.00); least: Tournai Cathedral (0.02), Mirante do Vale (0.01), Edifício Itália (0.00)
 - **mountain-peaks** — most: Denali (1.00), K2 (1.00), Mont Blanc (1.00); least: Tungurahua (0.02), Mount Sanqing (0.01), Monte San Giorgio (0.00)
-- **movies-box-office** — most: 2001: A Space Odyssey (1.00), Avatar (1.00), Interstellar (1.00); least: Oliver & Company (0.02), The Rescuers (0.01), A Beautiful Mind (0.00)
-- **movies-runtime** — most: 2001: A Space Odyssey (1.00), Avatar (1.00), Interstellar (1.00); least: Rock Dog (0.03), A Beautiful Mind (0.02), Bad Cat (0.01)
-- **movies-year** — most: Avatar (1.00), Interstellar (1.00), The Godfather (1.00); least: Rock Dog (0.03), A Beautiful Mind (0.02), Bad Cat (0.01)
+- **movies-box-office** — most: 2001: A Space Odyssey (1.00), Avatar (1.00), Interstellar (1.00); least: Brother Bear (0.03), Oliver & Company (0.02), The Rescuers (0.01)
+- **movies-runtime** — most: 2001: A Space Odyssey (1.00), Avatar (1.00), Interstellar (1.00); least: The Rescuers (0.03), Rock Dog (0.03), Bad Cat (0.01)
+- **movies-year** — most: Avatar (1.00), Interstellar (1.00), The Godfather (1.00); least: The Rescuers (0.03), Rock Dog (0.03), Bad Cat (0.01)
 - **olympic-host-cities** — most: Berlin (1.00), Rio de Janeiro (1.00), Atlanta (0.93); least: Sapporo (0.07), Grenoble (0.03), Oslo (0.00)
 - **paintings-year** — most: A Sunday Afternoon on the Island of La Grande Jatte (1.00), American Gothic (1.00), Girl with a Pearl Earring (1.00); least: Sunset at Montmajour (0.03), The Magpie on the Gallows (0.02), The Blind Leading the Blind (0.01)
 - **solar-system-bodies** — most: Earth (1.00), Jupiter (1.00), Mars (1.00); least: Proteus (0.05), Adrastea (0.02), Thebe (0.00)

@@ -39,28 +39,28 @@
     {
       "name": "Wikidata API wbgetentities (enwiki titles): sitelinks for famePercentile (countries-gdp-per-capita, 150 items, 3 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:15:19Z",
+      "retrievedAt": "2026-12-20T12:34:18Z",
       "sha256": "a6d4437af1471c2ec3022a6233e5ad86280fea099e572327c67b8c2fd82ea6fa",
       "bytes": 3984533
     },
     {
       "name": "English Wikipedia API: redirect targets of the enwiki titles for famePercentile (countries-gdp-per-capita, 150 titles, 0 redirected, 3 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:15:20Z",
+      "retrievedAt": "2026-12-20T12:34:19Z",
       "sha256": "1902d3db8e1bacb168be4e68d23420004a4c6b2b23a21957149bb6118329ea6b",
       "bytes": 6675
     },
     {
       "name": "Wikimedia Pageviews API: 12-month median user views for famePercentile (countries-gdp-per-capita, 150 titles, 2025-12..2026-11, 150 with data)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user",
-      "retrievedAt": "2026-12-20T09:16:02Z",
+      "retrievedAt": "2026-12-20T12:34:38Z",
       "sha256": "f26bf2249df5bf5c330e395843e15f82000cb896a1e20c792a66f54f86425b85",
       "bytes": 270204
     },
     {
       "name": "English Wikipedia API: Vital Articles levels (Talk page categories) for famePercentile (countries-gdp-per-capita, 150 titles, 9 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:16:05Z",
+      "retrievedAt": "2026-12-20T12:34:41Z",
       "sha256": "4a4724787db42f5d4f952a66859ba1e1c26db3171b5004133090524680493d28",
       "bytes": 263239
     }

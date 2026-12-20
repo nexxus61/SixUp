@@ -88,28 +88,28 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (bands-formed, 120 items, 3 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:11:32Z",
-      "sha256": "5d8becbc7dad43ba8b9451eba8ab208627107d5744fc8144805d16a0af653252",
-      "bytes": 703243
+      "retrievedAt": "2026-12-20T12:30:35Z",
+      "sha256": "7f9e069651dfd0eceb1b307d8a0eeae91fc39bb5311e62d58001e4e69aa527d5",
+      "bytes": 703383
     },
     {
       "name": "English Wikipedia API: redirect targets of the enwiki titles for famePercentile (bands-formed, 120 titles, 0 redirected, 3 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:11:32Z",
+      "retrievedAt": "2026-12-20T12:30:35Z",
       "sha256": "e3d8aa60f27bf2be3b4abbf5869474a813e051d7b28a59ff81df378ff07492a4",
       "bytes": 5886
     },
     {
       "name": "Wikimedia Pageviews API: 12-month median user views for famePercentile (bands-formed, 120 titles, 2025-12..2026-11, 120 with data)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user",
-      "retrievedAt": "2026-12-20T09:12:04Z",
+      "retrievedAt": "2026-12-20T12:31:03Z",
       "sha256": "c65a4fac6cd51e87a48871c8ac287d61d82cae155d1e7c3696ec57d50181a3d5",
       "bytes": 220555
     },
     {
       "name": "English Wikipedia API: Vital Articles levels (Talk page categories) for famePercentile (bands-formed, 120 titles, 8 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:12:06Z",
+      "retrievedAt": "2026-12-20T12:31:05Z",
       "sha256": "0a8c9ae0a8c6b94fa9dcf931f908b5aee5a0a08ab473a6d28457fe8bfd43e049",
       "bytes": 212203
     }

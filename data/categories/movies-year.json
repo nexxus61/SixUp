@@ -81,30 +81,30 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (movies-year, 120 items, 3 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:22:54Z",
+      "retrievedAt": "2026-12-20T12:41:26Z",
       "sha256": "915c69950199e4608298174bb960322112509549ee9eb180c4e5aabacde2c758",
       "bytes": 1188064
     },
     {
       "name": "English Wikipedia API: redirect targets of the enwiki titles for famePercentile (movies-year, 120 titles, 0 redirected, 3 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:22:55Z",
+      "retrievedAt": "2026-12-20T12:41:27Z",
       "sha256": "bbd641a22ba0c711b4cfea424bab1c2acc1648631085b142c2531319e36dbc01",
       "bytes": 7003
     },
     {
       "name": "Wikimedia Pageviews API: 12-month median user views for famePercentile (movies-year, 120 titles, 2025-12..2026-11, 120 with data)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user",
-      "retrievedAt": "2026-12-20T09:23:03Z",
+      "retrievedAt": "2026-12-20T12:41:33Z",
       "sha256": "1ec213bc7f3c93c7d228c3156d6b43e0cc4d5b1c07f3456371a83da93d8083a8",
       "bytes": 233512
     },
     {
       "name": "English Wikipedia API: Vital Articles levels (Talk page categories) for famePercentile (movies-year, 120 titles, 9 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:23:06Z",
-      "sha256": "c70353f979a69baf6b43fded94859c0b1a847e5a310e9903439b4afb4da06e0f",
-      "bytes": 266522
+      "retrievedAt": "2026-12-20T12:41:36Z",
+      "sha256": "ba5a7935de9d419cffe00a7bc297c2c8918daf28563a624186ef411db15a4373",
+      "bytes": 266351
     }
   ],
   "generatedAt": "2026-12-15T20:14:46Z",
@@ -604,7 +604,7 @@
       "value": 2001,
       "display": "2001",
       "sourceRef": "Wikidata Q164103 P577",
-      "famePercentile": 0.0168
+      "famePercentile": 0.6
     },
     {
       "id": "Q484048",

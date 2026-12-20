@@ -74,30 +74,30 @@
     {
       "name": "Wikidata API wbgetentities: sitelinks for famePercentile (movies-box-office, 110 items, 3 requests)",
       "url": "https://www.wikidata.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:22:11Z",
+      "retrievedAt": "2026-12-20T12:40:26Z",
       "sha256": "4fbb91574a799197e9cf1931baf14deb4a83cbc9c0d9d9f744a2f0841d3055a9",
       "bytes": 1079477
     },
     {
       "name": "English Wikipedia API: redirect targets of the enwiki titles for famePercentile (movies-box-office, 110 titles, 0 redirected, 3 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:22:12Z",
+      "retrievedAt": "2026-12-20T12:40:26Z",
       "sha256": "5231b6c121aedfc21175bf0987a2d589fcab7f39a9fbd607321ceadccbff784c",
       "bytes": 6482
     },
     {
       "name": "Wikimedia Pageviews API: 12-month median user views for famePercentile (movies-box-office, 110 titles, 2025-12..2026-11, 110 with data)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user",
-      "retrievedAt": "2026-12-20T09:22:30Z",
+      "retrievedAt": "2026-12-20T12:41:02Z",
       "sha256": "d9b10ee87459d52c8f7742c57b574dd2a085e12422f65b02d67215d6a2f690db",
       "bytes": 214452
     },
     {
       "name": "English Wikipedia API: Vital Articles levels (Talk page categories) for famePercentile (movies-box-office, 110 titles, 8 requests)",
       "url": "https://en.wikipedia.org/w/api.php",
-      "retrievedAt": "2026-12-20T09:22:32Z",
-      "sha256": "0cdb7c2876e272c68bfa62ca30dbcd7d594986722cfd0d52924af0e153d0e950",
-      "bytes": 241528
+      "retrievedAt": "2026-12-20T12:41:05Z",
+      "sha256": "b9aa25d6dda125bcdcbf66bdab62fdfc4ecc31e469f860a603a28febf99071c1",
+      "bytes": 241357
     }
   ],
   "generatedAt": "2026-12-16T07:40:54Z",
@@ -399,7 +399,7 @@
       "value": 313500000,
       "display": "$314M",
       "sourceRef": "Wikidata Q164103 P2142",
-      "famePercentile": 0.0
+      "famePercentile": 0.6
     },
     {
       "id": "Q153723",
