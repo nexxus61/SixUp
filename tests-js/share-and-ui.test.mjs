@@ -353,10 +353,9 @@ test("finish helpers: perfect finish detection", () => {
 
 test("assets: renamed logo source, new icons wired, no old placeholders", () => {
   const files = readdirSync(join(ROOT, "assets")).sort();
-  assert.deepEqual(files, ["apple-touch-icon.png", "favicon-32.png", "icon-192.png", "icon-512.png", "logo-badge.png",
-                           "logo-source.jpeg"]);
+  assert.deepEqual(files, ["logo-badge.png", "logo-source.jpeg"]);        // the app icons live in icons/
   const html = readFileSync(join(ROOT, "index.html"), "utf8");
-  assert.match(html, /<link rel="icon" type="image\/png" sizes="32x32" href="\.\/assets\/favicon-32\.png\?v=2">/);
+  assert.match(html, /<link rel="icon" type="image\/png" sizes="32x32" href="\.\/icons\/favicon-32\.png">/);
   assert.match(html, /class="logo-badge logo-badge--static brand-logo" style="--lb-size:28px"/);
   assert.match(html, /<img class="logo-badge__img" src="\.\/assets\/logo-badge\.png" alt="" width="28" height="28"/);
   assert.ok(!html.includes(".svg"));

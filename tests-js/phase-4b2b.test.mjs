@@ -519,23 +519,16 @@ test("archive: today plus up to 7 earlier UTC days with status badges", () => {
 });
 
 // ---------------------------------------------------------------------------- favicon, manifest, theme, shell
-test("favicon: real multi-size favicon.ico and ?v=2 icon paths", () => {
-  const ico = readFileSync(join(ROOT, "favicon.ico"));
-  assert.equal(ico.readUInt16LE(0), 0, "reserved");
-  assert.equal(ico.readUInt16LE(2), 1, "type: icon");
-  const count = ico.readUInt16LE(4);
-  const sizes = Array.from({ length: count }, (_, i) => `${ico[6 + 16 * i] || 256}x${ico[7 + 16 * i] || 256}`);
-  assert.ok(sizes.includes("16x16") && sizes.includes("32x32"), sizes.join(","));
+test("favicon: icons/favicon-32.png is the page favicon, icon links point to icons/", () => {
   const html = readFileSync(join(ROOT, "index.html"), "utf8");
-  assert.ok(html.includes('<link rel="icon" href="./favicon.ico?v=2" sizes="any">'));
-  assert.ok(html.includes('<link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png?v=2">'));
-  assert.ok(html.includes('<link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=2">'));
-  assert.ok(!html.includes('href="./assets/icon-192.png"'), "no stale icon links");
-  for (const [, url] of html.matchAll(/<link rel="(?:icon|apple-touch-icon)"[^>]*href="([^"]+)"/g)) assert.match(url, /\?v=2$/);
+  assert.ok(html.includes('<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">'));
+  assert.ok(html.includes('<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">'));
+  assert.ok(!/href="\.\/assets\/(?:icon-|favicon|apple-touch)/.test(html), "no stale assets/ icon links");
+  assert.equal(existsSync(join(ROOT, "favicon.ico")), false, "favicon.ico replaced by icons/favicon-32.png");
   const webmanifest = JSON.parse(readFileSync(join(ROOT, "manifest.webmanifest"), "utf8"));
   assert.deepEqual(webmanifest.icons.map((i) => i.src),
-    ["./assets/icon-192.png?v=2", "./assets/icon-512.png?v=2", "./assets/icon-512.png?v=2"]);
-  assert.ok(webmanifest.icons.every((i) => existsSync(join(ROOT, i.src.split("?")[0]))));
+    ["./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-512-maskable.png"]);
+  assert.ok(webmanifest.icons.every((i) => existsSync(join(ROOT, i.src))));
 });
 
 test("shell: 3-icon top bar (+ the Leaderboard trophy, hidden until the cloud is configured), strips, theme options and version", () => {

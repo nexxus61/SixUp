@@ -95,6 +95,20 @@ button { font: inherit; color: inherit; }
   outline: 2px solid var(--accent); outline-offset: 2px;
 }
 
+/* ---------------------------------------------------------------- site footer (Privacy Policy link) */
+.site-footer {
+  display: flex; justify-content: center;
+  width: min(100%, var(--column)); margin: 0 auto; padding: 0 var(--page-pad) 10px;
+}
+.site-footer__link {
+  padding: 6px 10px; border-radius: 8px;
+  color: var(--muted); opacity: 0.8; font-size: 12px; font-weight: 600; text-decoration: none;
+}
+.site-footer__link:hover { opacity: 1; text-decoration: underline; }
+.site-footer__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; opacity: 1; }
+/* the board is scroll-free on phones: the footer steps aside during a hand */
+.app[data-view="board"] .site-footer { display: none; }
+
 /* ---------------------------------------------------------------- Practice strip & Sandbox bar */
 .mode-strip {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -586,6 +600,7 @@ html.is-scroll-locked, html.is-scroll-locked body { overflow: hidden; }
   border: 1px solid var(--border); background: var(--surface); color: var(--text);
   font-size: 15px; font-weight: 700; text-align: left; cursor: pointer;
 }
+a.row-btn { text-decoration: none; }
 .row-btn__icon {
   flex: none; display: inline-flex; align-items: center; justify-content: center;
   width: 26px; height: 26px; border-radius: 8px; background: var(--accent-soft); color: var(--accent);

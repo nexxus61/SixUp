@@ -231,6 +231,10 @@ export function openSettings({ drawer, theme, store, copyText, toast, log, onHow
       h("button", { class: "row-btn", type: "button", id: "settings-feedback", "aria-haspopup": "dialog", onclick: onFeedback },
         h("span", { class: "row-btn__icon", "aria-hidden": "true", html: ICONS.alert }),
         h("span", { class: "row-btn__text", text: t("settings.feedbackButton") }),
+        h("span", { class: "row-btn__chev", "aria-hidden": "true", html: ICONS.chevron })),
+      h("a", { class: "row-btn", id: "settings-privacy", href: "./privacy.html" },
+        h("span", { class: "row-btn__icon", "aria-hidden": "true", html: ICONS.shield }),
+        h("span", { class: "row-btn__text", text: t("settings.privacy") }),
         h("span", { class: "row-btn__chev", "aria-hidden": "true", html: ICONS.chevron }))),
     version,
     adminBox);
