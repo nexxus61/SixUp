@@ -13,10 +13,19 @@ import { fileURLToPath } from "node:url";
 import {
   applyMultiplier, applyScoringV2, BAND_B, BONUS_THRESHOLD, computeBaseScoreV1Parts, computeBaseScoreV2,
   computeFinalScore, computeFinalScoreV2, computeShadowScoreV1, DIFFICULTY_LEVELS, halfUp, LEGACY_SCORING_VERSION,
-  MAX_PARTIAL_BASE, MAX_TAXED_TOOLS, multiplierRange, PARTIAL_WEIGHTS, PERFECT_BASE, PERFECT_SPEED,
+  MAX_PARTIAL_BASE, MAX_TAXED_TOOLS, multiplierRange, PARTIAL_WEIGHTS, percentileRanks, PERFECT_BASE, PERFECT_SPEED,
   recomputeRecordScore, SCORING_VERSION, SECOND_SHIELD_EFF, SECOND_SHIELD_EFF_PCT, secondShieldRuleApplies,
   SHIELD_DIRECTIONAL, shieldsBrokenFor, SHIELDS_MAX, speedFactor, TOOL_TAX_PCT, VALUE_TOOL, W_F, W_K,
 } from "../src/engine/index.js";
+import {
+  addSteps, approxDisplay, approximateValue, buildCategoryStats, ceilToStep, checkToolUse, compareCards, decimalsOf,
+  exactValue, floorToStep, niceSteps, RANGE_U_SHIFT, rangeDisplay, rangeShift, roundHalfUpToStep, sameValue,
+  shiftedRange, toolSet, TOOL_TYPES, useTool,
+} from "../src/engine/tools.js";
+import {
+  APPROX_MIN_STEP_FACTOR, RANGE_MAX_ATTEMPTS, RANGE_MAX_WIDTH_FACTOR, RANGE_MIN_DISTINCT, REVEAL_W, selectDailyPuzzleSpec,
+} from "../src/engine/index.js";
+import { createDayPuzzles } from "../src/data/loader.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -340,4 +349,278 @@ test("4B-5 the v1 engine (calculateScore and the lock flow) stays available for 
   assert.equal(score.total, 976);
   assert.ok(DIFFICULTY_LEVELS.every((level) => MODES.includes(level)));
   assert.ok(readFileSync(join(ROOT, "src", "engine", "scoring.js"), "utf8").includes("SCORING_VERSION = 2"));
+});
+
+// ---------------------------------------------------------------------------------------------------------
+// Tactical tools
+// ---------------------------------------------------------------------------------------------------------
+const manifest = JSON.parse(readFileSync(join(ROOT, "data", "manifest.json"), "utf8"));
+const categories = new Map(manifest.categories.map((c) => [c.id, JSON.parse(readFileSync(join(ROOT, c.file), "utf8"))]));
+
+/** The day's spec, category and its three level puzzles (18 cards). */
+function dayHands(day) {
+  const spec = selectDailyPuzzleSpec(manifest, day);
+  const category = categories.get(spec.categoryId);
+  const puzzles = createDayPuzzles({ spec, category });
+  return { spec, category, levels: DIFFICULTY_LEVELS.map((level) => ({ level, puzzle: puzzles.puzzleFor(level) })) };
+}
+
+test("4B-5 tool constants and level tool sets", () => {
+  assert.deepEqual({ ...REVEAL_W }, { exact: 0, approx: 0.1, range: 0.25 });
+  assert.deepEqual([APPROX_MIN_STEP_FACTOR, RANGE_MIN_DISTINCT, RANGE_MAX_WIDTH_FACTOR, RANGE_MAX_ATTEMPTS], [2, 3, 1.5, 20]);
+  assert.equal(RANGE_U_SHIFT, 0.61803398875);
+  assert.deepEqual([...TOOL_TYPES], ["exact", "approx", "range", "compare"]);
+  assert.deepEqual({ ...toolSet("easy") }, { value: "exact", compare: "compare", taxPct: 3, maxTaxed: 2 });
+  assert.deepEqual({ ...toolSet("medium") }, { value: "approx", compare: "compare", taxPct: 8, maxTaxed: 2 });
+  assert.deepEqual({ ...toolSet("hard") }, { value: "range", compare: "compare", taxPct: 12, maxTaxed: 2 });
+  // σ = w / √12: 0 / 0.029 / 0.072
+  assert.deepEqual(["exact", "approx", "range"].map((k) => Math.round((REVEAL_W[k] / Math.sqrt(12)) * 1000) / 1000),
+    [0, 0.029, 0.072]);
+});
+
+test("4B-5 decimal step arithmetic: rounding, outward rounding and the Python parity vectors", () => {
+  const fixture = JSON.parse(readFileSync(join(ROOT, "tests", "fixtures", "tool_rounding_vectors.json"), "utf8"));
+  assert.ok(fixture.vectors.length >= 40);
+  for (const { v, s, expected } of fixture.vectors) {
+    assert.equal(roundHalfUpToStep(v, s), expected, `${v} / ${s}`);
+    if (Number.isInteger(v) && Number.isInteger(s)) assert.equal(Math.floor((v + s / 2) / s) * s + 0, expected + 0);
+  }
+  assert.deepEqual([decimalsOf(64.15), decimalsOf(1990), decimalsOf(0.02), decimalsOf(-41.3)], [2, 0, 2, 1]);
+  assert.deepEqual([floorToStep(-41.3, 5), ceilToStep(-41.3, 5), floorToStep(64.15, 0.1), ceilToStep(64.15, 0.1)],
+    [-45, -40, 64.1, 64.2]);
+  assert.deepEqual([floorToStep(-499, 100), ceilToStep(-499, 100), floorToStep(1990, 10), ceilToStep(1990, 10)],
+    [-500, -400, 1990, 1990]);
+  assert.equal(addSteps(0.1, 0.2, 1), 0.3);
+  assert.equal(addSteps(-41.3, 0.02, -2), -41.34);
+  assert.ok(sameValue(0.1 + 0.2, 0.3));
+  assert.ok(!sameValue(1990, 1991));
+  assert.deepEqual(niceSteps(0.02, 1), [0.02, 0.05, 0.1, 0.2, 0.5, 1, 2]);
+  assert.deepEqual(niceSteps(1, 30), [1, 2, 5, 10, 20, 50]);
+});
+
+test("4B-5 category distribution: P / Q, natural resolution (latitude 0.01, every other category 1)", () => {
+  for (const [id, category] of categories) {
+    const stats = buildCategoryStats(category);
+    assert.equal(buildCategoryStats(category), stats, "cached");
+    assert.equal(stats.naturalResolution, id === "capitals-latitude" ? 0.01 : 1, id);
+    const z = percentileRanks(category.items.map((item) => item.value));   // tie-averaged, as difficulty.js
+    assert.equal(stats.P(stats.min), Math.min(...z));
+    assert.equal(stats.P(stats.max), Math.max(...z));
+    let previous = -1;
+    for (const x of stats.distinctValues) {
+      const z = stats.P(x);
+      assert.ok(z > previous, `${id}: P is increasing`);
+      assert.ok(Math.abs(stats.Q(z) - x) <= 1e-9 * Math.max(1, Math.abs(x)), `${id}: Q(P(x)) = x`);
+      previous = z;
+    }
+  }
+});
+
+test("4B-5 tools over 365 days × 18 cards (all 31 categories): range, approximate and exact value, compare", (t) => {
+  const seen = new Set();
+  let cards = 0;
+  let fallbacks = 0;
+  let maxFallbackWidth = 0;
+  const attempts = new Map();
+  const kinds = { between: 0, atMost: 0, atLeast: 0 };
+  let equalPairs = 0;
+  for (let day = 1; day <= 365; day += 1) {
+    const { spec, category, levels } = dayHands(day);
+    seen.add(spec.categoryId);
+    const stats = buildCategoryStats(category);
+    const dayIds = new Set();
+    for (const { level, puzzle } of levels) {
+      const ids = puzzle.solutionIds;
+      for (const id of ids) {
+        dayIds.add(id);
+        const { value } = puzzle.cardsById[id];
+        const others = ids.filter((other) => other !== id).map((other) => puzzle.cardsById[other].value);
+        // shifted range (every card, with its own level's hand as the collision set)
+        const u = rangeShift(spec.dateUtc, level, id);
+        assert.equal(u, rangeShift(spec.dateUtc, level, id), "u is deterministic");
+        assert.ok(u >= 0 && u < 1);
+        const r = shiftedRange(stats, value, { u, otherValues: others });
+        const where = `day ${day} ${level} ${spec.categoryId} ${id} = ${value}: ${rangeDisplay(r)}`;
+        assert.ok(r.lo <= value && value <= r.hi, `lo <= v <= hi — ${where}`);
+        assert.ok(r.lo < r.hi, `lo < hi — ${where}`);
+        assert.ok(!(r.loHidden && r.hiHidden), `never on both category bounds — ${where}`);
+        assert.ok(r.loHidden || !others.some((x) => sameValue(x, r.lo)), `lo is no other card's value — ${where}`);
+        assert.ok(r.hiHidden || !others.some((x) => sameValue(x, r.hi)), `hi is no other card's value — ${where}`);
+        assert.equal(r.loHidden, r.lo <= stats.min);
+        assert.equal(r.hiHidden, r.hi >= stats.max);
+        assert.ok(Math.abs(r.actualWidth - (stats.P(r.hi) - stats.P(r.lo))) < 1e-12);
+        if (r.fallbackUsed) {
+          fallbacks += 1;
+          maxFallbackWidth = Math.max(maxFallbackWidth, r.actualWidth);
+          assert.equal(r.attempts, RANGE_MAX_ATTEMPTS);
+        } else {
+          assert.ok(r.actualWidth <= RANGE_MAX_WIDTH_FACTOR * REVEAL_W.range + 1e-9 || r.step === stats.naturalResolution,
+            `width ≤ 1.5·w — ${where}`);
+        }
+        assert.ok(r.step >= stats.naturalResolution);
+        assert.equal(roundHalfUpToStep(r.lo, r.step), r.lo, "lo on the step grid");
+        assert.equal(roundHalfUpToStep(r.hi, r.step), r.hi, "hi on the step grid");
+        attempts.set(r.attempts, (attempts.get(r.attempts) ?? 0) + 1);
+        kinds[r.kind] += 1;
+        // approximate value
+        const a = approximateValue(stats, value);
+        assert.ok(a.step >= APPROX_MIN_STEP_FACTOR * stats.naturalResolution - 1e-12, `approx step ≥ 2·res — ${where}`);
+        assert.equal(a.center, roundHalfUpToStep(value, a.step));
+        assert.ok(Math.abs(a.center - value) <= a.step / 2 + 1e-9);
+        assert.ok(a.cellWidth <= REVEAL_W.approx + 1e-12 || a.step === APPROX_MIN_STEP_FACTOR * stats.naturalResolution);
+        assert.match(approxDisplay(a), /^~-?\d/);
+        // exact value
+        assert.equal(exactValue(value).value, value);
+        cards += 1;
+      }
+      // compare: every pair agrees with the solution order; the daily pool deals no equal pair
+      for (let i = 0; i < ids.length; i += 1) {
+        for (let j = i + 1; j < ids.length; j += 1) {
+          const c = compareCards(puzzle.cardsById[ids[j]], puzzle.cardsById[ids[i]], puzzle.direction);
+          if (c.equal) equalPairs += 1;
+          else assert.deepEqual([c.ahead, c.behind], [ids[i], ids[j]]);
+        }
+      }
+    }
+    assert.equal(dayIds.size, 18, `day ${day}: 18 different cards`);
+  }
+  assert.equal(seen.size, 31, "all 31 categories");
+  assert.equal(cards, 365 * 18);
+  assert.equal(equalPairs, 0);
+  const report = `range fallback after ${RANGE_MAX_ATTEMPTS} attempts: ${fallbacks} / ${cards} cards `
+    + `(${((100 * fallbacks) / cards).toFixed(2)} %, widest ${maxFallbackWidth.toFixed(3)}); attempts `
+    + `${[...attempts].sort((x, y) => x[0] - y[0]).map(([k, n]) => `${k}:${n}`).join(" ")}; `
+    + `between ${kinds.between} · ≤ ${kinds.atMost} · ≥ ${kinds.atLeast}`;
+  t.diagnostic(report);
+  console.log(`[4B-5] ${report}`);
+  assert.ok(fallbacks < cards * 0.05, report);
+});
+
+test("4B-5 the daily pool deals no equal pair over 730 days × 3 levels (compare is never refunded)", () => {
+  let hands = 0;
+  for (let day = 1; day <= 730; day += 1) {
+    for (const { puzzle } of dayHands(day).levels) {
+      const values = puzzle.solutionIds.map((id) => puzzle.cardsById[id].value);
+      assert.equal(new Set(values).size, 6, `day ${day}`);
+      hands += 1;
+    }
+  }
+  assert.equal(hands, 2190);
+  // an equal pair (test data only) shows "=" and the tax stays
+  const tie = compareCards({ id: "a", value: 1990 }, { id: "b", value: 1990 }, "asc");
+  assert.deepEqual(tie, { type: "compare", ahead: null, behind: null, equal: true, symbol: "=" });
+  const used = useTool({ mode: "easy", dateUtc: "2027-01-01", type: "compare", targets: ["a", "b"], direction: "asc",
+                         cardsById: { a: { id: "a", value: 1990 }, b: { id: "b", value: 1990 } }, usedAtSec: 4 });
+  assert.equal(used.refunded, false);
+  assert.equal(used.taxPct, 3);
+  assert.equal(applyScoringV2({ baseScore: 1000, errors: 0, taxedTools: 1 }, "easy", 100).final, 970);
+});
+
+test("4B-5 negative values round consistently (southern latitudes, BCE years)", () => {
+  const lat = buildCategoryStats(categories.get("capitals-latitude"));
+  const southern = categories.get("capitals-latitude").items.filter((item) => item.value < 0);
+  assert.ok(southern.length > 10);
+  for (const { value } of southern) {
+    const a = approximateValue(lat, value);
+    const V = Math.round(value * 100);                     // 10^k scaling, k = 2 decimals
+    const S = Math.round(a.step * 100);
+    assert.equal(a.center, (Math.floor((2 * V + S) / (2 * S)) * S) / 100, `${value} / ${a.step}`);
+    assert.ok(a.center <= 0 || a.center - value <= a.step / 2);
+    assert.ok(a.center >= lat.min && a.center <= lat.max);
+    const r = shiftedRange(lat, value, { u: 0.5, otherValues: [] });
+    assert.ok(r.lo <= value && value <= r.hi && r.lo < r.hi);
+  }
+  for (const id of ["historical-events", "landmarks-built"]) {
+    const category = categories.get(id);
+    const stats = buildCategoryStats(category);
+    const bce = category.items.filter((item) => item.value < 0);
+    assert.ok(bce.length > 0, id);
+    for (const { value } of bce) {
+      const a = approximateValue(stats, value);
+      assert.equal(a.center, Math.floor((value + a.step / 2) / a.step) * a.step + 0);
+      const r = shiftedRange(stats, value, { u: 0.25, otherValues: [] });
+      assert.ok(r.lo <= value && value <= r.hi && r.lo < r.hi);
+    }
+  }
+  // half values always go up (toward +∞), mirrored values are not mirrored at the half
+  assert.deepEqual([roundHalfUpToStep(-41.25, 0.5), roundHalfUpToStep(41.25, 0.5)], [-41, 41.5]);
+  assert.deepEqual([roundHalfUpToStep(-2550, 100), roundHalfUpToStep(2550, 100)], [-2500, 2600]);
+});
+
+test("4B-5 shifted range: step order, one-sided ends and the collision fallback", () => {
+  const category = { id: "demo", items: Array.from({ length: 41 }, (_, i) => ({ id: `c${i}`, value: 1900 + 5 * i })) };
+  const stats = buildCategoryStats(category);
+  // same input → same range; another u → maybe another window
+  const a = shiftedRange(stats, 1950, { u: 0.4 });
+  assert.deepEqual(shiftedRange(stats, 1950, { u: 0.4 }), a);
+  assert.equal(a.fallbackUsed, false);
+  assert.equal(a.attempts, 1);
+  // ends on the category bounds are shown one-sided
+  const low = shiftedRange(stats, 1900, { u: 0.5 });
+  assert.equal(low.kind, "atMost");
+  assert.equal(rangeDisplay(low), `≤ ${low.hi}`);
+  const high = shiftedRange(stats, 2100, { u: 0.5 });
+  assert.equal(high.kind, "atLeast");
+  assert.equal(rangeDisplay(high, (x) => `${x} AD`), `≥ ${high.lo} AD`);
+  // a colliding end moves u by φ⁻¹ and starts again
+  const clash = shiftedRange(stats, 1950, { u: 0.4, otherValues: [a.lo, a.hi] });
+  assert.ok(clash.attempts > 1 || clash.fallbackUsed);
+  assert.ok(!clash.fallbackUsed ? Math.abs(clash.u - ((0.4 + RANGE_U_SHIFT * (clash.attempts - 1)) % 1)) < 1e-9 : true);
+  // every grid value of the category taken: 20 attempts, then the fallback pushes the ends to the bounds
+  const all = category.items.map((item) => item.value).filter((v) => v !== 1950);
+  const pushed = shiftedRange(stats, 1950, { u: 0.4, otherValues: all.concat([1960, 1940, 1980, 1920, 2000]) });
+  assert.equal(pushed.fallbackUsed, true);
+  assert.equal(pushed.attempts, RANGE_MAX_ATTEMPTS);
+  assert.ok(pushed.lo <= 1950 && 1950 <= pushed.hi);
+  assert.throws(() => shiftedRange(stats, 1950, { u: 1 }), RangeError);
+  // u differs by day, level and card
+  assert.notEqual(rangeShift("2027-01-01", "hard", "c1"), rangeShift("2027-01-02", "hard", "c1"));
+  assert.notEqual(rangeShift("2027-01-01", "hard", "c1"), rangeShift("2027-01-01", "medium", "c1"));
+  assert.notEqual(rangeShift("2027-01-01", "hard", "c1"), rangeShift("2027-01-01", "hard", "c2"));
+});
+
+test("4B-5 tool rights: 1 value tool + 1 compare, never on a locked card, never two locked cards", () => {
+  const cardsById = Object.fromEntries(["a", "b", "c"].map((id, i) => [id, { id, value: 1900 + 10 * i }]));
+  const base = { cardIds: Object.keys(cardsById) };
+  assert.deepEqual(checkToolUse({ ...base, mode: "easy", type: "exact", targets: ["a"] }), { ok: true });
+  assert.deepEqual(checkToolUse({ ...base, mode: "easy", type: "approx", targets: ["a"] }),
+    { ok: false, reason: "wrong-level-tool" });
+  assert.deepEqual(checkToolUse({ ...base, mode: "hard", type: "exact", targets: ["a"] }),
+    { ok: false, reason: "wrong-level-tool" });
+  assert.deepEqual(checkToolUse({ ...base, mode: "easy", type: "hint", targets: ["a"] }),
+    { ok: false, reason: "unknown-tool" });
+  assert.deepEqual(checkToolUse({ ...base, mode: "easy", type: "exact", targets: ["a"], lockedIds: ["a"] }),
+    { ok: false, reason: "locked-target" });
+  assert.deepEqual(checkToolUse({ ...base, mode: "easy", type: "exact", targets: ["a"], toolsUsed: [{ type: "exact" }] }),
+    { ok: false, reason: "already-used" });
+  assert.deepEqual(checkToolUse({ ...base, mode: "easy", type: "exact", targets: ["a"], toolsUsed: [{ type: "compare" }] }),
+    { ok: true });
+  assert.deepEqual(checkToolUse({ ...base, mode: "medium", type: "compare", targets: ["a", "b"], lockedIds: ["a"] }),
+    { ok: true });
+  assert.deepEqual(checkToolUse({ ...base, mode: "medium", type: "compare", targets: ["a", "b"], lockedIds: ["a", "b"] }),
+    { ok: false, reason: "both-locked" });
+  assert.deepEqual(checkToolUse({ ...base, mode: "medium", type: "compare", targets: ["a", "a"] }),
+    { ok: false, reason: "same-card" });
+  assert.deepEqual(checkToolUse({ ...base, mode: "medium", type: "compare", targets: ["a", "z"] }),
+    { ok: false, reason: "bad-targets" });
+  assert.deepEqual(checkToolUse({ ...base, mode: "medium", type: "compare", targets: ["a", "b"],
+                                  toolsUsed: [{ type: "compare" }] }), { ok: false, reason: "already-used" });
+  const stats = buildCategoryStats(categories.get("inventions"));
+  const entry = useTool({ mode: "hard", dateUtc: "2027-01-01", type: "range", targets: ["b"], cardsById, direction: "desc",
+                          stats, usedAtSec: 12.5 });
+  assert.deepEqual(Object.keys(entry), ["type", "targets", "result", "taxPct", "refunded", "usedAtSec"]);
+  assert.equal(entry.taxPct, 12);
+  assert.equal(entry.refunded, false);
+  assert.equal(entry.result.type, "range");
+  assert.ok(entry.result.lo <= 1910 && 1910 <= entry.result.hi);
+  const cmp = useTool({ mode: "hard", dateUtc: "2027-01-01", type: "compare", targets: ["a", "c"], cardsById,
+                        direction: "desc", usedAtSec: 20, toolsUsed: [entry] });
+  assert.deepEqual([cmp.result.ahead, cmp.result.behind], ["c", "a"]);
+  assert.throws(() => useTool({ mode: "hard", dateUtc: "2027-01-01", type: "range", targets: ["a"], cardsById,
+                                direction: "desc", stats, usedAtSec: 30, toolsUsed: [entry] }), /already-used/);
+  assert.throws(() => useTool({ mode: "easy", dateUtc: "2027-01-01", type: "exact", targets: ["a"], cardsById,
+                                direction: "asc", usedAtSec: 3, lockedIds: ["a"] }), /locked-target/);
+  const exact = useTool({ mode: "easy", dateUtc: "2027-01-01", type: "exact", targets: ["c"], cardsById,
+                          direction: "asc", usedAtSec: 3 });
+  assert.deepEqual(exact.result, { type: "exact", value: 1920 });
 });
