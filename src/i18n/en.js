@@ -95,8 +95,7 @@ export default Object.freeze({
   // ---- finish screen
   // ---- Phase 4B-5: shields and tactical tools
   "hud.shields": "Shields: {left} of {max} left",
-  "briefing.rule.shields": "Shields: a wrong lock breaks one and the card bounces back with a hint (1 spot or 2+ spots away; Easy also shows ▲ / ▼). With no shield left, the hand ends.",
-  "briefing.rule.tools": "Tools: one value tool and one compare per hand; each lowers your multiplier by its tax.",
+  "briefing.rule.shields": "Shields: a wrong lock bounces back with a hint (1 spot or 2+ spots away); with none left, the hand ends.",
   "tools.region": "Tactical tools",
   "tools.strip": "{shields} · {value} {tax} · {compare} {tax}",
   "tools.shields.one": "{n} shield",

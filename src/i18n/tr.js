@@ -95,8 +95,7 @@ export default Object.freeze({
   // ---- finish screen
   // ---- Phase 4B-5: shields and tactical tools
   "hud.shields": "Kalkan: {max} kalkandan {left} kaldı",
-  "briefing.rule.shields": "Kalkanlar: yanlış kilit bir kalkanı kırar, kart bir ipucuyla geri döner (1 sıra ya da 2+ sıra uzakta; Kolay'da ▲ / ▼ yönü de). Kalkan kalmazsa el biter.",
-  "briefing.rule.tools": "Araçlar: her elde bir değer aracı ve bir kıyaslama; her biri çarpanını kendi vergisi kadar düşürür.",
+  "briefing.rule.shields": "Kalkanlar: yanlış kilit bir ipucuyla geri döner (1 sıra ya da 2+ sıra uzakta); kalkan kalmazsa el biter.",
   "tools.region": "Taktik araçlar",
   "tools.strip": "{shields} · {value} {tax} · {compare} {tax}",
   "tools.shields.one": "{n} kalkan",

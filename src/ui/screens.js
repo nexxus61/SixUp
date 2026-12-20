@@ -111,7 +111,6 @@ export function renderBriefing({ puzzle, mode, dayNumber, onPlay, variant = scre
         h("li", { text: t("briefing.rule.move") }),
         h("li", { text: t("briefing.rule.lock") }),
         v2 ? h("li", { text: t("briefing.rule.shields") }) : h("li", { text: t("briefing.rule.shield") }),
-        v2 ? h("li", { text: t("briefing.rule.tools") }) : null,
         h("li", { text: t("briefing.rule.finish") }),
         h("li", { text: t("briefing.rule.speed") }),
         h("li", { class: "hof-note", text: t("briefing.rule.hof") }))),

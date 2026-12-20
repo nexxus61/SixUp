@@ -834,7 +834,7 @@ test("data pool: every item carries famePercentile; country categories neutral o
 
 test("rules spec documents the levels, the multiplier and finalScore", () => {
   const rules = readFileSync(join(ROOT, "docs", "game-rules.md"), "utf8");
-  for (const phrase of ["## 7. Difficulty Levels", "finalScore", "×1.00", "×2.50", "2500", "1.25–1.50", "σ_cat",
+  for (const phrase of ["Difficulty Levels & Score Multiplier", "finalScore", "×1.00", "×2.50", "2500", "1.25–1.50", "σ_cat",
                         "famePercentile", "Φ", "sites=enwiki"]) {
     assert.ok(rules.includes(phrase), phrase);
   }

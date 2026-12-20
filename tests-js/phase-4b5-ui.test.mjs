@@ -200,3 +200,17 @@ test("4B-5 UI: finish line with one multiplier, tool note, 2nd-shield note text,
   await inTurkish(() => assert.equal(shieldResultText(view, "card"), "Kalkan kalmadı"));
   assert.equal(TOOL_TAX_PCT.hard, 12);
 });
+
+test("4B-5 docs: the v2 rules document and CLAUDE.md carry the spec", () => {
+  const rules = readFileSync(join(ROOT, "docs", "game-rules.md"), "utf8");
+  for (const phrase of ["locked v2 specification", "## 12. Test invariants", "SHIELDS_MAX", "0.888", "1.338", "+51 %",
+                        "**2.07**", "**3.53**", "**5.00**", "4.2 %", "14.8 %", "21.4 %",
+                        "**1122** / 1161", "**684** / 743", "**1312** / 1519 / 1726", "**522** / 590", "**940**", "**688**",
+                        "1004", "20 / 6,570 (0.30 %, widest 0.528)", "kBeforeFirstError", "ΔM", "snapshotAtError2",
+                        "2nd shield saved the run; multiplier bonus disabled.", "`[min, max]` rule", "Year guard"]) {
+    assert.ok(rules.includes(phrase), `game-rules.md: ${phrase}`);
+  }
+  const claude = readFileSync(join(ROOT, "CLAUDE.md"), "utf8");
+  assert.match(claude, /\| 4B-5 \| Done \|/);
+  assert.match(claude, /locked v2 rule specification/);
+});
