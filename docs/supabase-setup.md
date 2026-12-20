@@ -1,0 +1,117 @@
+# Supabase setup (Phase 4C-1)
+
+SixUp runs without any server: until a Supabase project is configured, the game keeps everything in `localStorage`,
+loads no cloud code and makes no request outside its own data files. These three steps in the
+[Supabase Dashboard](https://supabase.com/dashboard) turn on guest / Google accounts, cloud saves, the
+Daily / Weekly / Monthly leaderboards and the v2 telemetry. The free plan is enough.
+
+Before you start: create a project (Dashboard → **New project**), pick a region close to your players and keep the
+database password somewhere safe (the game never needs it).
+
+---
+
+## Step 1 — Run the SQL
+
+1. Dashboard → your project → **SQL Editor** → **New query**.
+2. Paste the whole file [`supabase/migrations/001_phase_4c.sql`](../supabase/migrations/001_phase_4c.sql) and press
+   **Run**. It ends with "Success. No rows returned". Running it again later is safe (it keeps the data).
+3. Check:
+   - **Table Editor** shows `profiles`, `daily_runs` and `telemetry_v2`, each marked **RLS enabled**;
+   - **Database → Functions** shows `get_leaderboard_daily`, `get_leaderboard_weekly` and `get_leaderboard_monthly`
+     (the helpers live in the private schema `sixup_private`, which the API does not expose).
+
+What the SQL guarantees:
+
+| Rule | How |
+|---|---|
+| A player reads and writes only their own rows | RLS on all three tables, policies `… = (select auth.uid())`; no access for `anon` |
+| A score is never trusted | A trigger recomputes `final_score` and `effective_multiplier` of every run from `base_score`, `errors`, `max_multiplier` and `tool_tax_pct` with the exact v2 integer rules (400 threshold, shields 2 / 2 / 1, tax 10 / 7 / 4 %), and rejects impossible runs: a future date, a base score outside its band, a multiplier off its level's grid, a tax without tools, a record of another day or level |
+| One result per player, day and level | `unique (user_id, puzzle_date, mode)`; the client sends with "ignore duplicates", so the first result is kept |
+| Leaderboards show nothing private | `SECURITY DEFINER` functions return only `rank`, `display_name`, `score`, `is_me`; a player without a nickname shows as `Player XXXX` (4 hex digits of a hash) |
+
+The leaderboards: **Daily** = a player's best final score of the day (`MAX` over their levels); **Weekly** = the sum
+of their best **5** day scores in the last 7 days; **Monthly** = the sum of their best **20** day scores in the last
+30 days. Ties share a rank. The top 50 rows are returned, plus the caller's own row when it is lower.
+
+## Step 2 — Turn on Anonymous and Google sign-in
+
+1. **Authentication → Sign In / Providers** (called *Providers* in older dashboards):
+   - turn on **Allow anonymous sign-ins** (players start as guests with zero friction);
+   - turn on **Allow manual linking** (a guest who taps *Sign in with Google* keeps the same account and scores).
+2. **Google** provider → **Enable**. It needs an OAuth client from the
+   [Google Cloud Console](https://console.cloud.google.com/apis/credentials):
+   - *Create credentials → OAuth client ID → Web application*;
+   - **Authorized redirect URI**: the *Callback URL* the Supabase Google panel shows
+     (`https://<project-ref>.supabase.co/auth/v1/callback`);
+   - paste the **Client ID** and **Client secret** into the Supabase Google panel and save. (The OAuth consent screen
+     needs an app name and a support e-mail; the scopes `email`, `profile` and `openid` are enough.)
+3. **Authentication → URL Configuration**:
+   - **Site URL**: `https://nexxus61.github.io/SixUp/`
+   - **Redirect URLs**: add `https://nexxus61.github.io/SixUp/` (and, for local testing, e.g.
+     `http://localhost:8000/`). The game sends players back to the folder it is served from.
+4. Recommended: **Authentication → Rate Limits** keeps the default 30 anonymous sign-ins per hour per IP; enable
+   **Attack Protection → CAPTCHA** if guest accounts are abused. Guests are created only when a player finishes a
+   daily game (or saves a nickname), never for a visit.
+
+Optional clean-up of old guests that never uploaded a result (deleting an `auth.users` row deletes its runs, so keep
+the `not exists`):
+
+```sql
+delete from auth.users u
+where u.is_anonymous and u.created_at < now() - interval '30 days'
+  and not exists (select 1 from public.daily_runs r where r.user_id = u.id);
+```
+
+## Step 3 — Add the project URL and anon key
+
+1. **Project Settings → API** (or **Data API / API Keys**): copy the **Project URL** and the **anon** key (a
+   `sb_publishable_…` key works too).
+   **Never** use the `service_role` / `sb_secret_…` key in the game: the app refuses it, and it would bypass RLS.
+2. Put both in [`src/cloud/config.js`](../src/cloud/config.js):
+
+   ```js
+   export const SUPABASE_URL = "https://<project-ref>.supabase.co";
+   export const SUPABASE_ANON_KEY = "<anon or publishable key>";
+   ```
+
+   Both values are public by design (RLS protects the data), so they can be committed. For a local test without
+   editing the file, add `<script>window.SIXUP_SUPABASE = { url: "…", anonKey: "…" };</script>` before the
+   `./src/main.js` script tag of a local copy of `index.html` (do not commit that line).
+3. Deploy (merge to `main`). Check on the live site: a 🏆 **Leaderboard** button appears in the top bar, Settings shows
+   **Account & Leaderboard**, and after a finished daily level the row appears in **Table Editor → daily_runs**.
+
+---
+
+## How the game uses it
+
+- **Offline first.** A finished real Daily v2 hand is queued in `localStorage` (`sixup:v1:cloud:queue`) and sent when
+  a connection is there; Settings shows `Offline · 1 score waiting to sync`. Practice, Sandbox, classic and v1 games
+  never go up. A row the server rejects is dropped (and logged in the diagnostic log), never retried forever.
+- **First sign-in on a device.** Every local v2 result nobody has uploaded yet goes to the account. Results of the
+  account come back into the local history, so Stats on a new device show them (validated and rescored like any
+  local result).
+- **Guest → Google.** *Sign in with Google* links Google to the guest account (same id, same scores). If that Google
+  account already has SixUp scores, the guest's cloud rows are removed and its local results are uploaded to the
+  Google account after the sign-in. *Sign Out* keeps the local history; a new guest never re-uploads it.
+- **Telemetry.** Each v2 hand also writes a `telemetry_v2` row (errors, shields, `k`, the snapshot at the 2nd error,
+  `mV1`, `shadowScoreV1`, the untaxed v2 final, tools and what they showed). Export it for the ΔM / C* calibration
+  (docs/game-rules.md §7, §11) with:
+
+  ```bash
+  SUPABASE_URL=https://<project-ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=… EXPORT_SALT=… \
+    python scripts/export_telemetry.py --source supabase --out-dir telemetry-export/
+  ```
+
+  Reading every player's rows needs the service role key: keep it in your shell or a secret store, never in the
+  repository. The export replaces user ids with salted pseudonyms and only *reports* ΔM and C*; changing a range or
+  a tax stays an explicit decision.
+
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| No 🏆 button | `src/cloud/config.js` is empty or invalid (the diagnostic log has `cloud {"enabled":false,"reason":…}`) |
+| "Google sign-in didn't finish" | The site URL is missing from **Redirect URLs**, or the Google client's redirect URI is not the Supabase callback |
+| Google sign-in works but the guest is not linked | **Allow manual linking** is off |
+| Scores stay "waiting to sync" | **Allow anonymous sign-ins** is off, or the SQL of step 1 has not run |
+| `cloud-job-dropped` with code `23514` in the log | The server refused an impossible run (see the table in step 1) |

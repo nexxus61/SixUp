@@ -2,11 +2,13 @@
 // version line. 5 quick taps on it show a small Admin Access box (the Sandbox opens only with the right admin
 // code) or, while the Sandbox is on, switch it off; see sandbox.js.
 // Phase 4B-4: every text through t(); a compact "Language / Dil: English | Türkçe" switch sits under the theme.
+// Phase 4C-1: when the cloud is configured, an "Account & Leaderboard" block (accountSection.js) follows.
 
 import { normalizeSyncKey } from "../engine/index.js";
 import { LANGUAGES, LANGUAGE_NAMES, i18n, t } from "../i18n/index.js";
 import { APP_VERSION } from "../version.js";
 import { h, ICONS } from "./dom.js";
+import { renderAccountSection } from "./accountSection.js";
 import { THEME_OPTIONS } from "./theme.js";
 import { INVALID_ADMIN_CODE } from "./sandbox.js";
 
@@ -39,10 +41,15 @@ function adminErrorText(error) {
  *          onHowTo: () => void, onFeedback: () => void,
  *          onVersionTap: () => "none"|"prompt"|"exited",
  *          onAdminUnlock: (code: string) => Promise<{ok: boolean, error?: string}>,
- *          onLanguage?: (code: "en"|"tr") => Promise<boolean>}} deps
+ *          onLanguage?: (code: "en"|"tr") => Promise<boolean>,
+ *          account?: {cloud: object|null, onGoogle: () => Promise<void>, onSignOut: () => Promise<void>}|null}} deps
+ *   account: only when the cloud is configured (cloud is null while it is still loading).
+ * @returns {{refreshAccount: (cloud?: object|null) => void}}
  */
 export function openSettings({ drawer, theme, store, copyText, toast, log, onHowTo, onFeedback, onVersionTap,
-                               onAdminUnlock, onLanguage }) {
+                               onAdminUnlock, onLanguage, account = null }) {
+  const accountView = account ? renderAccountSection({ ...account, toast, log }) : null;
+
   // ---- Appearance & Help
   const themeButtons = THEME_OPTIONS.map((option) => h("button", {
     class: "segmented__btn", type: "button", role: "radio", dataset: { theme: option.value },
@@ -211,6 +218,7 @@ export function openSettings({ drawer, theme, store, copyText, toast, log, onHow
         h("span", { class: "row-btn__icon", "aria-hidden": "true", text: "?" }),
         h("span", { class: "row-btn__text", text: t("settings.howto") }),
         h("span", { class: "row-btn__chev", "aria-hidden": "true", html: ICONS.chevron }))),
+    accountView?.el ?? null,
     h("section", { class: "settings-block", "aria-labelledby": "set-sync" },
       h("h3", { class: "settings-block__title", id: "set-sync", text: t("settings.sync") }),
       h("p", { class: "form__note", text: t("settings.syncNote") }),
@@ -227,4 +235,5 @@ export function openSettings({ drawer, theme, store, copyText, toast, log, onHow
     version,
     adminBox);
   drawer.open();
+  return { refreshAccount: (cloud) => accountView?.refresh(cloud) };
 }

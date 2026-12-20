@@ -538,10 +538,12 @@ test("favicon: real multi-size favicon.ico and ?v=2 icon paths", () => {
   assert.ok(webmanifest.icons.every((i) => existsSync(join(ROOT, i.src.split("?")[0]))));
 });
 
-test("shell: 3-icon top bar, strips, theme options and version", () => {
+test("shell: 3-icon top bar (+ the Leaderboard trophy, hidden until the cloud is configured), strips, theme options and version", () => {
   const html = readFileSync(join(ROOT, "index.html"), "utf8");
   const actions = /<nav class="topbar__actions"[^>]*>([\s\S]*?)<\/nav>/.exec(html)[1];
-  assert.deepEqual([...actions.matchAll(/aria-label="([^"]+)"/g)].map((m) => m[1]), ["Archive", "Stats", "Settings"]);
+  assert.deepEqual([...actions.matchAll(/aria-label="([^"]+)"/g)].map((m) => m[1]),
+    ["Archive", "Stats", "Leaderboard", "Settings"]);
+  assert.match(actions, /id="leaderboard-btn"[^>]*hidden/, "Phase 4C-1: shown only with a cloud configuration");
   assert.ok(!html.includes('id="theme-btn"') && !html.includes('id="help-btn"'), "theme and help moved to Settings");
   assert.match(html, /id="sandbox-bar"[^>]*hidden/);
   assert.ok(html.includes("<strong>SANDBOX</strong> · Scores not saved"));

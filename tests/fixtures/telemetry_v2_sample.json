@@ -1,0 +1,316 @@
+{
+ "_comment": "Phase 4C-1 test fixture: telemetry_v2 rows as PostgREST returns them (synthetic players). Medium: F = 1728, 743, 1398, 500, 1800; S = 1700, 640, 1380, 480, 1750. The hard 1000-point row reports a wrong tax_free_final_v2 (9999, flagged; its multiplier arrives as a string). The last two rows are skipped: an unknown level and a multiplier off the 0.05 grid.",
+ "rows": [
+  {
+   "id": "00000000-0000-0000-0000-000000000000",
+   "user_id": "11111111-1111-1111-1111-111111111111",
+   "puzzle_date": "2026-12-16",
+   "mode": "medium",
+   "won": true,
+   "errors": 0,
+   "shields_broken": 0,
+   "k_before_first_error": null,
+   "snapshot_at_error2": null,
+   "m_v1": 1.8,
+   "shadow_score_v1": 1700,
+   "tax_free_final_v2": 1728,
+   "tools_used": [],
+   "approx_shown": null,
+   "range_shown": null,
+   "base_score": 976,
+   "max_multiplier": 1.8,
+   "tool_tax_pct": 0,
+   "created_at": "2026-12-16T12:00:00+00:00"
+  },
+  {
+   "id": "00000000-0000-0000-0000-000000000001",
+   "user_id": "11111111-1111-1111-1111-111111111111",
+   "puzzle_date": "2026-12-17",
+   "mode": "medium",
+   "won": true,
+   "errors": 2,
+   "shields_broken": 2,
+   "k_before_first_error": 1,
+   "snapshot_at_error2": null,
+   "m_v1": 1.8,
+   "shadow_score_v1": 640,
+   "tax_free_final_v2": 743,
+   "tools_used": [],
+   "approx_shown": null,
+   "range_shown": null,
+   "base_score": 743,
+   "max_multiplier": 1.8,
+   "tool_tax_pct": 0,
+   "created_at": "2026-12-17T12:00:00+00:00"
+  },
+  {
+   "id": "00000000-0000-0000-0000-000000000002",
+   "user_id": "22222222-2222-2222-2222-222222222222",
+   "puzzle_date": "2026-12-16",
+   "mode": "medium",
+   "won": true,
+   "errors": 1,
+   "shields_broken": 1,
+   "k_before_first_error": 3,
+   "snapshot_at_error2": null,
+   "m_v1": 1.8,
+   "shadow_score_v1": 1380,
+   "tax_free_final_v2": 1398,
+   "tools_used": [
+    {
+     "type": "compare",
+     "targets": [
+      "a",
+      "b"
+     ],
+     "usedAtSec": 3
+    }
+   ],
+   "approx_shown": null,
+   "range_shown": null,
+   "base_score": 863,
+   "max_multiplier": 1.8,
+   "tool_tax_pct": 7,
+   "created_at": "2026-12-16T12:00:00+00:00"
+  },
+  {
+   "id": "00000000-0000-0000-0000-000000000003",
+   "user_id": "33333333-3333-3333-3333-333333333333",
+   "puzzle_date": "2026-12-16",
+   "mode": "medium",
+   "won": false,
+   "errors": 3,
+   "shields_broken": 2,
+   "k_before_first_error": 2,
+   "snapshot_at_error2": null,
+   "m_v1": 1.8,
+   "shadow_score_v1": 480,
+   "tax_free_final_v2": 500,
+   "tools_used": [],
+   "approx_shown": null,
+   "range_shown": null,
+   "base_score": 500,
+   "max_multiplier": 1.8,
+   "tool_tax_pct": 0,
+   "created_at": "2026-12-16T12:00:00+00:00"
+  },
+  {
+   "id": "00000000-0000-0000-0000-000000000004",
+   "user_id": "33333333-3333-3333-3333-333333333333",
+   "puzzle_date": "2026-12-17",
+   "mode": "medium",
+   "won": true,
+   "errors": 0,
+   "shields_broken": 0,
+   "k_before_first_error": null,
+   "snapshot_at_error2": null,
+   "m_v1": 1.8,
+   "shadow_score_v1": 1750,
+   "tax_free_final_v2": 1800,
+   "tools_used": [
+    {
+     "type": "compare",
+     "targets": [
+      "a",
+      "b"
+     ],
+     "usedAtSec": 3
+    },
+    {
+     "type": "approx",
+     "targets": [
+      "c"
+     ],
+     "usedAtSec": 9
+    }
+   ],
+   "approx_shown": null,
+   "range_shown": null,
+   "base_score": 1000,
+   "max_multiplier": 1.8,
+   "tool_tax_pct": 14,
+   "created_at": "2026-12-17T12:00:00+00:00"
+  },
+  {
+   "id": "00000000-0000-0000-0000-000000000005",
+   "user_id": "11111111-1111-1111-1111-111111111111",
+   "puzzle_date": "2026-12-18",
+   "mode": "easy",
+   "won": true,
+   "errors": 0,
+   "shields_broken": 0,
+   "k_before_first_error": null,
+   "snapshot_at_error2": null,
+   "m_v1": 1.2,
+   "shadow_score_v1": 1161,
+   "tax_free_final_v2": 1161,
+   "tools_used": [],
+   "approx_shown": null,
+   "range_shown": null,
+   "base_score": 976,
+   "max_multiplier": 1.2,
+   "tool_tax_pct": 0,
+   "created_at": "2026-12-18T12:00:00+00:00"
+  },
+  {
+   "id": "00000000-0000-0000-0000-000000000006",
+   "user_id": "22222222-2222-2222-2222-222222222222",
+   "puzzle_date": "2026-12-18",
+   "mode": "easy",
+   "won": true,
+   "errors": 0,
+   "shields_broken": 0,
+   "k_before_first_error": null,
+   "snapshot_at_error2": null,
+   "m_v1": 1.2,
+   "shadow_score_v1": 1161,
+   "tax_free_final_v2": 1161,
+   "tools_used": [
+    {
+     "type": "compare",
+     "targets": [
+      "a",
+      "b"
+     ],
+     "usedAtSec": 3
+    }
+   ],
+   "approx_shown": null,
+   "range_shown": null,
+   "base_score": 976,
+   "max_multiplier": 1.2,
+   "tool_tax_pct": 10,
+   "created_at": "2026-12-18T12:00:00+00:00"
+  },
+  {
+   "id": "00000000-0000-0000-0000-000000000007",
+   "user_id": "22222222-2222-2222-2222-222222222222",
+   "puzzle_date": "2026-12-19",
+   "mode": "hard",
+   "won": true,
+   "errors": 1,
+   "shields_broken": 1,
+   "k_before_first_error": 3,
+   "snapshot_at_error2": null,
+   "m_v1": 2.3,
+   "shadow_score_v1": 1700,
+   "tax_free_final_v2": 1726,
+   "tools_used": [
+    {
+     "type": "compare",
+     "targets": [
+      "a",
+      "b"
+     ],
+     "usedAtSec": 3
+    },
+    {
+     "type": "approx",
+     "targets": [
+      "c"
+     ],
+     "usedAtSec": 9
+    }
+   ],
+   "approx_shown": null,
+   "range_shown": null,
+   "base_score": 863,
+   "max_multiplier": 2.3,
+   "tool_tax_pct": 8,
+   "created_at": "2026-12-19T12:00:00+00:00"
+  },
+  {
+   "id": "00000000-0000-0000-0000-000000000008",
+   "user_id": "33333333-3333-3333-3333-333333333333",
+   "puzzle_date": "2026-12-19",
+   "mode": "hard",
+   "won": false,
+   "errors": 2,
+   "shields_broken": 1,
+   "k_before_first_error": 2,
+   "snapshot_at_error2": null,
+   "m_v1": 2.3,
+   "shadow_score_v1": 560,
+   "tax_free_final_v2": 590,
+   "tools_used": [
+    {
+     "type": "compare",
+     "targets": [
+      "a",
+      "b"
+     ],
+     "usedAtSec": 3
+    }
+   ],
+   "approx_shown": null,
+   "range_shown": null,
+   "base_score": 492,
+   "max_multiplier": 2.3,
+   "tool_tax_pct": 4,
+   "created_at": "2026-12-19T12:00:00+00:00"
+  },
+  {
+   "id": "00000000-0000-0000-0000-000000000009",
+   "user_id": "11111111-1111-1111-1111-111111111111",
+   "puzzle_date": "2026-12-19",
+   "mode": "hard",
+   "won": true,
+   "errors": 0,
+   "shields_broken": 0,
+   "k_before_first_error": null,
+   "snapshot_at_error2": null,
+   "m_v1": "2.30",
+   "shadow_score_v1": 2300,
+   "tax_free_final_v2": 9999,
+   "tools_used": [],
+   "approx_shown": null,
+   "range_shown": null,
+   "base_score": 1000,
+   "max_multiplier": "2.30",
+   "tool_tax_pct": 0,
+   "created_at": "2026-12-19T12:00:00+00:00"
+  },
+  {
+   "id": "00000000-0000-0000-0000-000000000010",
+   "user_id": "11111111-1111-1111-1111-111111111111",
+   "puzzle_date": "2026-12-20",
+   "mode": "expert",
+   "won": true,
+   "errors": 0,
+   "shields_broken": 0,
+   "k_before_first_error": null,
+   "snapshot_at_error2": null,
+   "m_v1": 1.2,
+   "shadow_score_v1": 1000,
+   "tax_free_final_v2": null,
+   "tools_used": [],
+   "approx_shown": null,
+   "range_shown": null,
+   "base_score": 900,
+   "max_multiplier": 1.2,
+   "tool_tax_pct": 0,
+   "created_at": "2026-12-20T12:00:00+00:00"
+  },
+  {
+   "id": "00000000-0000-0000-0000-000000000011",
+   "user_id": "22222222-2222-2222-2222-222222222222",
+   "puzzle_date": "2026-12-20",
+   "mode": "easy",
+   "won": true,
+   "errors": 0,
+   "shields_broken": 0,
+   "k_before_first_error": null,
+   "snapshot_at_error2": null,
+   "m_v1": 1.23,
+   "shadow_score_v1": 1000,
+   "tax_free_final_v2": null,
+   "tools_used": [],
+   "approx_shown": null,
+   "range_shown": null,
+   "base_score": 900,
+   "max_multiplier": 1.23,
+   "tool_tax_pct": 0,
+   "created_at": "2026-12-20T12:00:00+00:00"
+  }
+ ]
+}
