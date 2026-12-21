@@ -209,10 +209,11 @@ export function renderOtherModes({ current, preview, games, onPlay, onView = nul
 
 /**
  * Finish summary: score, the accuracy line, shield, breakdown, the other levels of the day, the 6 cards in
- * their true order with source links, Share Card + Copy Text, the category source note and the countdown to
- * the next puzzle. modes: renderOtherModes() options (omitted → no level buttons).
+ * their true order with source links, Share Result (primary: the text + game link through the share sheet,
+ * else copied) + Share Card (secondary: the PNG card), the category source note and the countdown to the next
+ * puzzle. modes: renderOtherModes() options (omitted → no level buttons).
  */
-export function renderFinish({ view, onShare, onCopy, variant = screenVariant(view.mode), modes = null }) {
+export function renderFinish({ view, onShareResult, onShareCard, variant = screenVariant(view.mode), modes = null }) {
   const eyebrow = t(`finish.eyebrow.${variant === "sandbox" || variant === "practice" ? variant : "daily"}`);
   const note = variant === "sandbox" || variant === "practice" ? t(`finish.note.${variant}`) : null;
   const v2 = view.scoringVersion === 2;
@@ -259,13 +260,46 @@ export function renderFinish({ view, onShare, onCopy, variant = screenVariant(vi
           sourceLink(card, label));
       })),
     h("div", { class: "finish__actions" },
-      h("button", { class: "btn btn--primary", type: "button", id: "share-btn", onclick: onShare }, t("finish.share")),
-      h("button", { class: "btn", type: "button", id: "copy-btn", onclick: onCopy },
-        h("span", { class: "btn__icon", "aria-hidden": "true", html: ICONS.copy }), t("finish.copy"))),
+      h("button", { class: "btn btn--primary", type: "button", id: "share-result-btn",
+                    "aria-label": t("finish.shareResultAria"), onclick: onShareResult },
+        h("span", { class: "btn__icon", "aria-hidden": "true", html: ICONS.share }),
+        h("span", { class: "btn__label", id: "share-result-label", text: t("finish.shareResult") })),
+      h("button", { class: "btn", type: "button", id: "share-card-btn", "aria-label": t("finish.shareCardAria"),
+                    onclick: onShareCard },
+        h("span", { class: "btn__icon", "aria-hidden": "true", html: ICONS.image }),
+        h("span", { class: "btn__label", text: t("finish.shareCard") })),
+      h("p", { class: "visually-hidden", id: "share-status", role: "status", "aria-live": "polite" })),
     view.sourceNote ? h("p", { class: "finish__note", text: t("finish.source", { note: view.sourceNote }) }) : null,
     note ? h("p", { class: "finish__note", text: note }) : null,
     h("p", { class: "countdown", id: "countdown" },
       t("finish.nextPuzzle"), h("span", { class: "countdown__time", id: "countdown-time", text: "--:--:--" })));
+}
+
+/** Inline feedback on Share Result, per outcome of shareResultText(); "cancelled" and "failed" show none. */
+export const SHARE_FEEDBACK_KEYS = Object.freeze({ shared: "finish.shared", copied: "finish.copied" });
+export const SHARE_FEEDBACK_MS = 2000;
+
+/**
+ * Show "Copied!" / "Shared!" on the Share Result button for a moment, and announce it through the polite
+ * status line (the button keeps its aria-label). Returns false when the outcome has no feedback.
+ * @param {{label: HTMLElement|null, button?: HTMLElement|null, status?: HTMLElement|null}} parts
+ */
+export function showShareFeedback({ label, button = null, status = null }, outcome,
+                                  { ms = SHARE_FEEDBACK_MS, setTimer = setTimeout, clearTimer = clearTimeout } = {}) {
+  const key = SHARE_FEEDBACK_KEYS[outcome];
+  if (!key || !label) return false;
+  const text = t(key);
+  clearTimer(label.shareFeedbackTimer);
+  label.textContent = text;
+  button?.classList.toggle("btn--done", true);
+  if (status) status.textContent = text;
+  label.shareFeedbackTimer = setTimer(() => {
+    label.textContent = t("finish.shareResult");
+    button?.classList.toggle("btn--done", false);
+    if (status) status.textContent = "";
+  }, ms);
+  label.shareFeedbackTimer?.unref?.();                          // never keeps a test process alive
+  return true;
 }
 
 export function renderLoading() {

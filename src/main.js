@@ -32,9 +32,11 @@ import { cardLabel, levelName, localTitle, rejectedDayMessage } from "./ui/label
 import {
   createAdminGate, createSandboxController, guardStore, openSandboxTools,
 } from "./ui/sandbox.js";
-import { renderBriefing, renderError, renderFinish, renderLoading, screenVariant } from "./ui/screens.js";
+import {
+  renderBriefing, renderError, renderFinish, renderLoading, screenVariant, showShareFeedback,
+} from "./ui/screens.js";
 import { openSettings } from "./ui/settingsDrawer.js";
-import { createShareCardBlob, formatShareText, shareCardFile, shareFileName } from "./ui/shareCard.js";
+import { createShareCardBlob, formatShareText, shareCardFile, shareFileName, shareResultText } from "./ui/shareCard.js";
 import { openStats } from "./ui/statsDrawer.js";
 import { initTheme } from "./ui/theme.js";
 import { hideToast, showToast } from "./ui/toast.js";
@@ -563,7 +565,7 @@ function route() {
     const games = app.day ? dayGames() : null;
     const modes = games ? { preview: app.day.preview, games: games.games, onPlay: guard(playLevel),
                             onView: guard(viewLevel), best: games.best, finishedCount: games.finishedCount } : null;
-    show("finished", renderFinish({ view, variant: screen, onShare: guard(shareResultCard), onCopy: guard(copyResult), modes }));
+    show("finished", renderFinish({ view, variant: screen, onShareResult: guard(shareResult), onShareCard: guard(shareResultCard), modes }));
     // Prepare the share image now, so the share sheet opens straight from the tap (iOS needs that).
     app.shareBlob = createShareCardBlob(view, { dayBest: dayBestFor(games) }).catch((error) => {
       logger.warn("share-card-failed", { message: error?.message });
@@ -833,11 +835,22 @@ function handleToolTarget(slotIndex) {
   }
 }
 
-async function copyResult() {
-  const ok = await copyText(formatShareText(getPublicView(app.state), undefined, { dayBest: dayBestFor() }));
-  logger.info("result-copy", { ok });
-  showToast(ok ? t("toast.resultCopied") : t("toast.copyFailed"),
-    { type: ok ? "success" : "warning-red" });
+/**
+ * Share Result: the share text (score line, grid, language-matched link) through the system share sheet, or
+ * copied with an inline "Copied!" where Web Share is missing or fails. navigator.share runs before any await,
+ * inside the tap's user activation.
+ */
+async function shareResult() {
+  const text = formatShareText(getPublicView(app.state), undefined, { dayBest: dayBestFor() });
+  const outcome = await shareResultText({ text });
+  logger.info("result-share", { outcome });
+  if (outcome === "failed") {
+    showToast(t("toast.copyFailed"), { type: "warning-red" });
+    return;
+  }
+  showShareFeedback({ label: document.getElementById("share-result-label"),
+                      button: document.getElementById("share-result-btn"),
+                      status: document.getElementById("share-status") }, outcome);
 }
 
 async function shareResultCard() {
