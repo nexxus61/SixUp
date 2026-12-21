@@ -519,15 +519,17 @@ test("archive: today plus up to 7 earlier UTC days with status badges", () => {
 });
 
 // ---------------------------------------------------------------------------- favicon, manifest, theme, shell
-test("favicon: icons/favicon-32.png is the page favicon, icon links point to icons/", () => {
+test("favicon: icons/favicon.svg + PNG fallbacks are the page favicons, icon links point to icons/", () => {
   const html = readFileSync(join(ROOT, "index.html"), "utf8");
-  assert.ok(html.includes('<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">'));
-  assert.ok(html.includes('<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">'));
+  assert.ok(html.includes('<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32x32.png">'));
+  assert.ok(html.includes('<link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">'));
+  assert.ok(html.includes('<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">'));
   assert.ok(!/href="\.\/assets\/(?:icon-|favicon|apple-touch)/.test(html), "no stale assets/ icon links");
-  assert.equal(existsSync(join(ROOT, "favicon.ico")), false, "favicon.ico replaced by icons/favicon-32.png");
+  assert.equal(existsSync(join(ROOT, "favicon.ico")), false, "favicon.ico replaced by icons/favicon.svg + PNGs");
   const webmanifest = JSON.parse(readFileSync(join(ROOT, "manifest.webmanifest"), "utf8"));
   assert.deepEqual(webmanifest.icons.map((i) => i.src),
-    ["./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-512-maskable.png"]);
+    ["./icons/icon-any-192.png", "./icons/icon-any-512.png", "./icons/icon-maskable-192.png",
+     "./icons/icon-maskable-384.png", "./icons/icon-maskable-512.png"]);
   assert.ok(webmanifest.icons.every((i) => existsSync(join(ROOT, i.src))));
 });
 

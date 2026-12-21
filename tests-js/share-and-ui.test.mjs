@@ -357,12 +357,14 @@ test("assets: renamed logo source, new icons wired, no old placeholders", () => 
   const files = readdirSync(join(ROOT, "assets")).sort();
   assert.deepEqual(files, ["logo-badge.png", "logo-source.jpeg"]);        // the app icons live in icons/
   const html = readFileSync(join(ROOT, "index.html"), "utf8");
-  assert.match(html, /<link rel="icon" type="image\/png" sizes="32x32" href="\.\/icons\/favicon-32\.png">/);
+  assert.match(html, /<link rel="icon" type="image\/png" sizes="32x32" href="\.\/icons\/favicon-32x32\.png">/);
   assert.match(html, /class="logo-badge logo-badge--static brand-logo" style="--lb-size:28px"/);
   assert.match(html, /<img class="logo-badge__img" src="\.\/assets\/logo-badge\.png" alt="" width="28" height="28"/);
-  assert.ok(!html.includes(".svg"));
+  // the one SVG the page links is the tab favicon (no old assets/icon.svg placeholder)
+  assert.deepEqual([...html.matchAll(/(?:href|src)="([^"]+\.svg)"/g)].map((m) => m[1]), ["./icons/favicon.svg"]);
   const manifest = JSON.parse(readFileSync(join(ROOT, "manifest.webmanifest"), "utf8"));
   assert.ok(manifest.icons.every((i) => i.type === "image/png" && existsSync(join(ROOT, i.src.split("?")[0]))));
-  assert.deepEqual(manifest.icons.map((i) => `${i.sizes}/${i.purpose}`), ["192x192/any", "512x512/any", "512x512/maskable"]);
+  assert.deepEqual(manifest.icons.map((i) => `${i.sizes}/${i.purpose}`),
+    ["192x192/any", "512x512/any", "192x192/maskable", "384x384/maskable", "512x512/maskable"]);
   assert.equal(SHARE_URL, "https://nexxus61.github.io/SixUp/");
 });

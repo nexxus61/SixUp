@@ -445,7 +445,7 @@ test("shell: index.html, manifest and icons use relative paths and the right set
   assert.match(html, /<meta name="viewport" content="[^"]*viewport-fit=cover/);
   assert.match(html, /<meta name="theme-color" content="#0D1117">/);
   assert.match(html, /<link rel="manifest" href="\.\/manifest\.webmanifest">/);
-  assert.match(html, /<link rel="apple-touch-icon" href="\.\/icons\/apple-touch-icon\.png">/);
+  assert.match(html, /<link rel="apple-touch-icon" sizes="180x180" href="\.\/icons\/apple-touch-icon\.png">/);
   assert.match(html, /<script type="module" src="\.\/src\/main\.js"><\/script>/);
   assert.ok(html.includes(`"${KEYS.theme}"`), "the pre-paint theme script reads the same storage key");
   // the only absolute hrefs: the canonical URL of the published game and its EN / TR alternates (share
@@ -478,7 +478,8 @@ test("shell: index.html, manifest and icons use relative paths and the right set
     if (icon.type === "image/png") assert.deepEqual(pngSize(file), icon.sizes.split("x").map(Number));
   }
   assert.deepEqual(pngSize(join(ROOT, "icons", "apple-touch-icon.png")), [180, 180]);
-  assert.deepEqual(pngSize(join(ROOT, "icons", "favicon-32.png")), [32, 32]);
+  assert.deepEqual(pngSize(join(ROOT, "icons", "favicon-32x32.png")), [32, 32]);
+  assert.deepEqual(pngSize(join(ROOT, "icons", "favicon-16x16.png")), [16, 16]);
   assert.deepEqual(pngSize(join(ROOT, "assets", "logo-badge.png")), [256, 256]);
   assert.equal(existsSync(join(ROOT, "assets", "icon.svg")), false);
 });

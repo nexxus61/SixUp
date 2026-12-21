@@ -90,6 +90,6 @@ test("the top-bar logo is the static badge (no ambient glow next to the status b
   assert.doesNotMatch(/\n\.topbar \{([^}]*)\}/.exec(CSS)[1], /shadow|gradient/);
 });
 
-test("sw.js: cache v4 so installed apps fetch the new standalone frame", () => {
-  assert.match(read("sw.js"), /^const CACHE_VERSION = 4;$/m);
+test("sw.js: cache v4 or later so installed apps fetch the new standalone frame", () => {
+  assert.ok(Number(/^const CACHE_VERSION = (\d+);$/m.exec(read("sw.js"))[1]) >= 4);
 });
