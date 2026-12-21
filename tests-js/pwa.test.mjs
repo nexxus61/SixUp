@@ -29,20 +29,25 @@ test("search console: the verification meta tag sits inside <head> of index.html
 });
 
 // ---------------------------------------------------------------------------- icons & manifest
-test("icons: master logo moved to icons/, every generated icon has the right size and an opaque background", () => {
+test("icons: master logo in icons/, every generated icon has the right size; opaque where the platform needs it", () => {
   assert.equal(existsSync(join(ROOT, "5D7F69BF-2224-4193-B154-97C625A65BAC.png")), false, "upload removed from root");
   assert.deepEqual(pngSize(join(ROOT, "icons", "logo-source.png")), [2048, 2048]);
+  // opaque: maskable (Android / Samsung masks) and apple-touch-icon (iOS turns transparency black);
+  // transparent: purpose "any" (splash screens, Windows, macOS, install dialogs) and the tab favicons
   const expected = {
-    "icon-192.png": [192, 192], "icon-512.png": [512, 512], "icon-512-maskable.png": [512, 512],
-    "apple-touch-icon.png": [180, 180], "favicon-32.png": [32, 32],
+    "icon-maskable-192.png": [192, 192, false], "icon-maskable-384.png": [384, 384, false],
+    "icon-maskable-512.png": [512, 512, false], "apple-touch-icon.png": [180, 180, false],
+    "icon-any-192.png": [192, 192, true], "icon-any-512.png": [512, 512, true],
+    "favicon-32x32.png": [32, 32, true], "favicon-16x16.png": [16, 16, true],
   };
-  for (const [name, size] of Object.entries(expected)) {
+  for (const [name, [w, h, alpha]] of Object.entries(expected)) {
     const file = join(ROOT, "icons", name);
-    assert.deepEqual(pngSize(file), size, name);
-    assert.equal(pngHasAlpha(file), false, `${name}: opaque (iOS / maskable)`);
+    assert.deepEqual(pngSize(file), [w, h], name);
+    assert.equal(pngHasAlpha(file), alpha, `${name}: ${alpha ? "transparent background" : "opaque"}`);
   }
-  assert.deepEqual(readdirSync(join(ROOT, "icons")).sort(), ["apple-touch-icon.png", "favicon-32.png", "icon-192.png",
-    "icon-512-maskable.png", "icon-512.png", "logo-source.png", "og-card-tr.png", "og-card.png"]);
+  assert.deepEqual(readdirSync(join(ROOT, "icons")).sort(), ["apple-touch-icon.png", "favicon-16x16.png",
+    "favicon-32x32.png", "favicon.svg", "icon-any-192.png", "icon-any-512.png", "icon-maskable-192.png",
+    "icon-maskable-384.png", "icon-maskable-512.png", "logo-source.png", "og-card-tr.png", "og-card.png"]);
 });
 
 test("manifest: relative start_url / scope, standalone, palette colours, any + maskable icons", () => {
@@ -56,9 +61,11 @@ test("manifest: relative start_url / scope, standalone, palette colours, any + m
   assert.equal(manifest.theme_color, "#0D1117");
   assert.match(read("src/styles/tokens.css"), /--bg: #0D1117;/);
   assert.deepEqual(manifest.icons.map((i) => [i.src, i.sizes, i.purpose]), [
-    ["./icons/icon-192.png", "192x192", "any"],
-    ["./icons/icon-512.png", "512x512", "any"],
-    ["./icons/icon-512-maskable.png", "512x512", "maskable"],
+    ["./icons/icon-any-192.png", "192x192", "any"],
+    ["./icons/icon-any-512.png", "512x512", "any"],
+    ["./icons/icon-maskable-192.png", "192x192", "maskable"],
+    ["./icons/icon-maskable-384.png", "384x384", "maskable"],
+    ["./icons/icon-maskable-512.png", "512x512", "maskable"],
   ]);
   for (const icon of manifest.icons) {
     assert.equal(icon.type, "image/png");
@@ -70,8 +77,10 @@ test("index.html: PWA / iOS tags, relative paths only and the Privacy Policy / T
   const html = read("index.html");
   for (const tag of [
     '<link rel="manifest" href="./manifest.webmanifest">',
-    '<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">',
-    '<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">',
+    '<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">',
+    '<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32x32.png">',
+    '<link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16x16.png">',
+    '<link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">',
     '<meta name="theme-color" content="#0D1117">',
     '<meta name="apple-mobile-web-app-capable" content="yes">',
     '<meta name="apple-mobile-web-app-status-bar-style" content="default">',
@@ -342,7 +351,7 @@ test("sw.js: network first for pages, JS and JSON (fresh copy cached), cache fal
 test("sw.js: the activate step drops old SixUp caches only, and every precached file exists", async () => {
   const sw = loadWorker();
   sw.caches.store.set("sixup-v0", new Map());
-  sw.caches.store.set("sixup-v3", new Map());                 // the cache of the previous release
+  sw.caches.store.set("sixup-v4", new Map());                 // the cache of the previous release
   sw.caches.store.set("other-app", new Map());
   await sw.lifecycle("activate");
   assert.deepEqual([...sw.caches.store.keys()].sort(), ["other-app"]);

@@ -19,7 +19,7 @@
 //     (A "#access_token=…" fragment never reaches a Service Worker, and the page reads it itself.)
 
 const CACHE_PREFIX = "sixup-";
-const CACHE_VERSION = 4;
+const CACHE_VERSION = 5;
 const CACHE = `${CACHE_PREFIX}v${CACHE_VERSION}`;
 
 /**
@@ -34,9 +34,12 @@ const SHELL = [
   "./terms.html",
   "./manifest.webmanifest",
   "./assets/logo-badge.png",
-  "./icons/favicon-32.png",
-  "./icons/icon-192.png",
+  "./icons/favicon.svg",
+  "./icons/favicon-32x32.png",
+  "./icons/favicon-16x16.png",
   "./icons/apple-touch-icon.png",
+  "./icons/icon-any-192.png",
+  "./icons/icon-maskable-192.png",
   "./data/manifest.json",
   "./data/i18n/tr.json",
   "./src/cloud/admin.js",
