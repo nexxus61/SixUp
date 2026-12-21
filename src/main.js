@@ -9,7 +9,7 @@
 // game state, timer, shield and card order, and never changes the day's cards, levels or scores.
 
 import {
-  createGameState, DIFFICULTY_LEVELS, formatDuration, getDayNumber, getPublicView, isV2Puzzle, lockSlot,
+  createGameState, DIFFICULTY_LEVELS, EPOCH_UTC, formatDuration, getDayNumber, getPublicView, isV2Puzzle, lockSlot,
   reorderUnlocked, swapSlots, useGameTool,
 } from "./engine/index.js";
 import {
@@ -73,6 +73,9 @@ const language = i18n.init({
 logger.info("language", { lang: language.lang, source: language.source });
 
 const store = createLocalStore(undefined, { onError: (info) => logger.warn("storage-error", info) });
+// Launch epoch: saves numbered under another Day #1 (the pre-launch test days) are removed once, before any read.
+const epochReset = store.adoptEpoch();
+if (epochReset.reset) logger.info("epoch-reset", { epoch: EPOCH_UTC, removed: epochReset.removed });
 store.getOrCreateSyncKey();                                 // anonymous recovery code (Settings, Phase 4C)
 
 // Phase 4C-1: the optional cloud (Supabase). Off without a configuration (src/cloud/config.js): then nothing is

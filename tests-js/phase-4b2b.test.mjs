@@ -501,8 +501,8 @@ test("archive: today plus up to 7 earlier UTC days with status badges", () => {
   assert.deepEqual(archiveDayList(10), [10, 9, 8, 7, 6, 5, 4, 3]);
   assert.deepEqual(archiveDayList(3), [3, 2, 1], "never before Day #1");
   assert.deepEqual(archiveDayList(1), [1]);
-  assert.equal(shortUtcDate(5), "Dec 19");
-  assert.equal(shortUtcDate(18), "Jan 1");
+  assert.equal(shortUtcDate(5), "Dec 25");
+  assert.equal(shortUtcDate(12), "Jan 1");
   assert.deepEqual(archiveBadge({ status: "unplayed" }), { text: "Unplayed", tone: "unplayed", shield: null });
   assert.deepEqual(archiveBadge({ status: "playing" }), { text: "In Progress", tone: "progress", shield: null });
   assert.deepEqual(archiveBadge({ status: "finished", score: 812, shieldIntact: false }),

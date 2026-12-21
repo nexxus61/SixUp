@@ -18,6 +18,13 @@ database password somewhere safe (the game never needs it).
    Then do the same with [`supabase/migrations/002_phase_4b5c_blind_lock.sql`](../supabase/migrations/002_phase_4b5c_blind_lock.sql)
    (Phase 4B-5c, blind mode: a hand can now end with up to 8 errors on Easy / Medium and 7 on Hard; without it the
    server rejects those partial hands). Whenever 001 is run again, run 002 after it.
+   Then run [`supabase/migrations/004_launch_epoch.sql`](../supabase/migrations/004_launch_epoch.sql) (it does not
+   need 003): the public launch, **2026-12-21 = SixUp #1**. It moves
+   `sixup_private.epoch_date()` to the launch day (a run's `record_json.dayNumber` must be its day under that
+   calendar; runs dated before it are rejected) and lets the leaderboards count only days from the launch on.
+   Pre-launch test rows are kept but never rank; to delete them, run the two commented statements at the end of
+   the file by hand. Run 004 **before** the game with the new epoch goes live (an old server would reject launch-day
+   uploads), and again whenever 001 is run again.
 3. Check:
    - **Table Editor** shows `profiles`, `daily_runs` and `telemetry_v2`, each marked **RLS enabled**;
    - **Database → Functions** shows `get_leaderboard_daily`, `get_leaderboard_weekly` and `get_leaderboard_monthly`
