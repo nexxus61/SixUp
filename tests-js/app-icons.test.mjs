@@ -310,9 +310,11 @@ test("brand: the vector emblem traces the original 3D artwork (icons/logo-source
 });
 
 // ---------------------------------------------------------------------------- Service Worker
-test("sw.js: precaches the new favicons and icons, never the old ones, cache v5", () => {
+test("sw.js: precaches the new favicons and icons, never the old ones, in a cache named after the app version", () => {
   const sw = read("sw.js");
-  assert.match(sw, /^const CACHE_VERSION = 5;$/m);
+  // v5 was the last numeric cache; since v2.7.0 the cache is sixup-v<APP_VERSION> (tests-js/app-updater.test.mjs)
+  assert.match(sw, /^const CACHE_NAME = `\$\{CACHE_PREFIX\}v\$\{APP_VERSION\}`;$/m);
+  assert.doesNotMatch(sw, /CACHE_VERSION/);
   const shell = [...(/const SHELL = \[([\s\S]*?)\];/.exec(sw)[1]).matchAll(/"([^"]+)"/g)].map((m) => m[1]);
   for (const file of ["./icons/favicon.svg", "./icons/favicon-32x32.png", "./icons/favicon-16x16.png",
                       "./icons/apple-touch-icon.png", "./icons/icon-any-192.png", "./icons/icon-maskable-192.png"]) {

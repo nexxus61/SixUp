@@ -674,10 +674,35 @@ a.row-btn { text-decoration: none; }
 .check input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--accent); flex: none; }
 .check__hint { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; font-weight: 500; }
 
+/* the version line opens App & Updates (and is still the 5-tap Admin trigger, so it never looks like a link) */
 .version-line {
-  align-self: center; margin: 2px 0 0; padding: 8px 16px; border: 0; background: transparent;
-  color: var(--muted); opacity: 0.7; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums;
-  cursor: default; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+  align-self: flex-start; margin: 0; padding: 2px 0; border: 0; background: transparent;
+  color: var(--text); font-size: 15px; font-weight: 750; font-variant-numeric: tabular-nums; text-align: left;
+  cursor: default; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation;
+}
+
+/* ---------------------------------------------------------------- App & Updates (v2.7.0, src/ui/appUpdate.js) */
+.app-update__btn { min-height: 42px; padding: 6px 12px; line-height: 1.25; text-align: center; }
+.app-update__btn .btn__icon { display: inline-flex; flex: none; }
+.app-update__btn .btn__icon svg { width: 16px; height: 16px; }
+.app-update__btn .btn__label { min-width: 0; overflow-wrap: anywhere; }
+.app-update__btn[data-tone="success"] { color: var(--correct-icon); border-color: color-mix(in srgb, var(--emerald) 45%, var(--border)); }
+.app-update__btn[data-tone="warning"] { color: var(--amber-text); border-color: color-mix(in srgb, var(--amber) 50%, var(--border)); }
+.app-update__btn[data-tone="accent"]:not(.btn--primary) { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.app-update__btn:disabled { cursor: default; opacity: 0.85; }
+.app-update__btn[aria-busy="true"] { cursor: progress; }
+
+.spinner {
+  display: inline-block; flex: none; width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent; animation: spin 800ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* the Settings gear carries a tiny dot while an update waits and its banner was closed (inside the button: no overflow) */
+.icon-btn.has-update { position: relative; }
+.icon-btn.has-update::after {
+  content: ""; position: absolute; top: 5px; right: 5px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 2px var(--surface); pointer-events: none;
 }
 
 .admin-box {
@@ -806,6 +831,55 @@ a.row-btn { text-decoration: none; }
 .toast--success { --toast-border: #10B981; }
 .toast--warning-yellow { --toast-border: #F59E0B; }
 .toast--warning-red { --toast-border: #EF4444; }
+
+/* ---------------------------------------------------------------- update banner (v2.7.0, src/ui/appUpdate.js)
+   In the page flow just above the footer (its own slot: nothing under it), floating (sticky) 12 px above the bottom
+   safe area while the page scrolls — but only while that strip holds no critical action: over Play, the level picker,
+   the share / level buttons or the footer links it stays docked in its slot (.is-docked, set by appUpdate.js). Never on
+   the board (a hand). Below the crash card (100), the toast (200) and every dialog (top layer); .has-update-banner
+   lifts the toast over it. */
+.update-banner {
+  position: sticky; z-index: 90; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  flex: none; width: min(calc(100% - 24px), 460px); margin: 2px auto 8px;
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 6px 8px 10px; border-radius: 16px;
+  background: var(--toast-bg); color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--border));
+  box-shadow: var(--shadow-toast);
+}
+.update-banner.is-docked { position: static; }
+.update-banner.is-entering { animation: update-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes update-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.update-banner.is-refloat { animation: update-fade 160ms ease-out; }
+@keyframes update-fade { from { opacity: 0; } to { opacity: 1; } }
+.update-banner__icon {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 10px; background: var(--accent-soft); color: var(--accent);
+}
+.update-banner__icon svg { width: 19px; height: 19px; }
+.update-banner__text { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 14px; font-weight: 750; line-height: 1.25; }
+.update-banner__apply { flex: none; min-height: 36px; padding: 0 14px; white-space: nowrap; }
+.update-banner__apply:disabled { cursor: progress; opacity: 0.9; }
+.update-banner__later {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 36px; padding: 0; border: 0; border-radius: 10px;
+  background: transparent; color: var(--muted); cursor: pointer; touch-action: manipulation;
+}
+.update-banner__later svg { width: 17px; height: 17px; }
+.update-banner__later:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+html.has-update-banner .toast { bottom: calc(18px + env(safe-area-inset-bottom, 0px) + var(--update-banner-space, 80px)); }
+/* narrow phones (< 375 px): "Yeni güncelleme hazır" and "Güncelle" keep their room beside a smaller icon */
+@media (max-width: 374.98px) {
+  .update-banner { gap: 7px; padding: 7px 4px 7px 8px; width: calc(100% - 16px); bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .update-banner__icon { width: 26px; height: 26px; border-radius: 8px; }
+  .update-banner__icon svg { width: 16px; height: 16px; }
+  .update-banner__text { font-size: 13.5px; }
+  .update-banner__apply { padding: 0 11px; font-size: 13.5px; }
+  .update-banner__later { width: 28px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .update-banner__later:hover { background: var(--elevated); color: var(--text); }
+}
 
 /* ---------------------------------------------------------------- Phase 4B-5: shields and tactical tools */
 .hud__shields { width: auto; gap: 1px; }
@@ -1119,4 +1193,6 @@ a.row-btn { text-decoration: none; }
   .card.shake { animation: none; }
   .sheet[open] { animation: none; }
   .skeleton__bar, .skeleton__card { animation: none; }
+  .update-banner.is-entering, .update-banner.is-refloat { animation: none; }
+  .spinner { animation-duration: 2400ms; }
 }

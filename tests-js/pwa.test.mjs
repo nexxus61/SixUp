@@ -192,7 +192,7 @@ test("terms.html: same shell as privacy.html, relative assets, cross-linked, and
 });
 
 // ---------------------------------------------------------------------------- Service Worker registration
-test("registerServiceWorker: registers ./sw.js with scope ./ after load, and is a no-op where unsupported", () => {
+test("registerServiceWorker: registers ./sw.js with scope ./ and updateViaCache none after load, and is a no-op where unsupported", () => {
   const calls = [];
   const listeners = {};
   const nav = { serviceWorker: { register: (url, opts) => { calls.push([url, opts]); return Promise.resolve({ scope: "x" }); } } };
@@ -200,7 +200,7 @@ test("registerServiceWorker: registers ./sw.js with scope ./ after load, and is 
   assert.equal(registerServiceWorker({ navigator: nav, location: { protocol: "https:" }, window: win }), true);
   assert.deepEqual(calls, []);
   listeners.load();
-  assert.deepEqual(calls, [["./sw.js", { scope: "./" }]]);
+  assert.deepEqual(calls, [["./sw.js", { scope: "./", updateViaCache: "none" }]]);
   assert.equal(SERVICE_WORKER_URL, "./sw.js");
 
   assert.equal(registerServiceWorker({ navigator: {}, location: { protocol: "https:" }, window: win }), false);
@@ -212,10 +212,11 @@ test("registerServiceWorker: registers ./sw.js with scope ./ after load, and is 
   return new Promise((resolve) => setTimeout(resolve, 0)).then(() => assert.deepEqual(logs, [["warn", "sw-register-failed"]]));
 });
 
-test("main.js registers the Service Worker", () => {
+test("main.js registers the Service Worker through the app updater (v2.7.0)", () => {
   const main = read("src/main.js");
-  assert.match(main, /import \{ registerServiceWorker \} from "\.\/pwa\.js";/);
-  assert.match(main, /\nregisterServiceWorker\(/);
+  assert.match(main, /import \{ createUpdater \} from "\.\/pwa\/updater\.js";/);
+  assert.match(main, /\nupdater\.start\(\);/);
+  assert.match(read("src/pwa/updater.js"), /import \{ registerServiceWorker, serviceWorkerSupported \} from "\.\.\/pwa\.js";/);
 });
 
 // ---------------------------------------------------------------------------- sw.js behaviour
@@ -327,7 +328,7 @@ test("sw.js: network first for pages, JS and JSON (fresh copy cached), cache fal
   } });
   await sw.lifecycle("install");
   await sw.lifecycle("activate");
-  const current = `sixup-v${/^const CACHE_VERSION = (\d+);$/m.exec(read("sw.js"))[1]}`;
+  const current = `sixup-v${/^const APP_VERSION = "(\d+\.\d+\.\d+)";$/m.exec(read("sw.js"))[1]}`;
   const shell = [...sw.caches.store.get(current).keys()];
   assert.ok(shell.includes(SCOPE) && shell.includes(`${SCOPE}index.html`) && shell.includes(`${SCOPE}src/main.js`));
   const categories = JSON.parse(read("data/manifest.json")).categories.map((c) => `${SCOPE}${c.file}`);
@@ -351,7 +352,9 @@ test("sw.js: network first for pages, JS and JSON (fresh copy cached), cache fal
 test("sw.js: the activate step drops old SixUp caches only, and every precached file exists", async () => {
   const sw = loadWorker();
   sw.caches.store.set("sixup-v0", new Map());
-  sw.caches.store.set("sixup-v4", new Map());                 // the cache of the previous release
+  sw.caches.store.set("sixup-v4", new Map());
+  sw.caches.store.set("sixup-v5", new Map());                 // the last numeric cache, before SemVer (v2.7.0)
+  sw.caches.store.set("sixup-v2.6.9", new Map());             // an older SemVer release
   sw.caches.store.set("other-app", new Map());
   await sw.lifecycle("activate");
   assert.deepEqual([...sw.caches.store.keys()].sort(), ["other-app"]);

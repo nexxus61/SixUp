@@ -519,9 +519,10 @@ test("top bar: narrow phones (≤ 360 px) tighten the gaps, the HUD and the 4 ic
   assert.match(css, /@media \(max-width: 339\.98px\) \{\n  \.app:not\(\[data-view="board"\]\) \.topbar:has\(\.hud:not\(\[hidden\]\)\):has\(\.icon-btn--lb:not\(\[hidden\]\)\) \.brand__title \{ display: none; \}/);
 });
 
-test("sw.js: cache v3 or later so installed apps fetch the new share text, badge and layout; every src file is precached", () => {
+test("sw.js: a cache newer than v3 (SemVer since v2.7.0) so installed apps fetch the new share text, badge and layout; every src file is precached", () => {
   const sw = read("sw.js");
-  assert.ok(Number(/^const CACHE_VERSION = (\d+);$/m.exec(sw)[1]) >= 3);
+  const [, major, minor] = /^const APP_VERSION = "(\d+)\.(\d+)\.(\d+)";$/m.exec(sw).map(Number);
+  assert.ok(major > 2 || (major === 2 && minor >= 7), "sixup-v2.7.0 or later replaces the numeric sixup-v3 … v5 caches");
   const shell = /const SHELL = \[([\s\S]*?)\];/.exec(sw)[1];
   for (const file of ["./src/ui/shareCard.js", "./src/ui/leaderboardDrawer.js", "./src/cloud/leaderboard.js",
                       "./src/ui/dom.js", "./src/styles/main.css", "./src/styles/tokens.css", "./src/i18n/tr.js"]) {

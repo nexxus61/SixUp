@@ -1,5 +1,11 @@
 // SixUp — Service Worker (Add to Home Screen + offline app shell).
-//
+// A classic script (never registered with type: "module"), so every Safari / iOS / Android browser runs it.
+
+// The app version (SemVer). Keep it equal to APP_VERSION in src/version.js (a test checks it): bump both for every
+// release. The cache is named after it, so a new release installs a fresh cache and the old one is removed when the
+// new worker takes over.
+const APP_VERSION = "2.7.0";
+
 // Registered by src/pwa.js as ./sw.js, so its scope is the folder that holds index.html: the site root locally
 // and /SixUp/ on GitHub Pages. Every path here is relative to this file (no root-absolute path anywhere).
 //
@@ -17,10 +23,18 @@
 //   - the Turkish share bridge tr/ (tr/index.html): it only redirects to ./?lang=tr, so the browser loads it
 //     itself (never the app shell in its place, which would break its ../ paths).
 //     (A "#access_token=…" fragment never reaches a Service Worker, and the page reads it itself.)
+//
+// Update lifecycle (v2.7.0, src/pwa/updater.js):
+//   - install precaches the shell into sixup-v<APP_VERSION> and never calls skipWaiting(): while an older worker
+//     controls open pages, the new one waits, so a page never runs half old, half new files. (The very first install
+//     has no older worker and activates by itself.)
+//   - the page shows "New update ready"; one tap posts { type: "SKIP_WAITING" }, the worker activates, the page gets
+//     "controllerchange" and reloads once. Nothing in localStorage, sessionStorage, cookies or the sign-in session is
+//     ever touched here: only this worker's own sixup-* caches.
+//   - activate deletes every other sixup-* cache, then claims the open pages.
 
 const CACHE_PREFIX = "sixup-";
-const CACHE_VERSION = 5;
-const CACHE = `${CACHE_PREFIX}v${CACHE_VERSION}`;
+const CACHE_NAME = `${CACHE_PREFIX}v${APP_VERSION}`;
 
 /**
  * The app shell: every module and stylesheet of src/ (tests-js/pwa.test.mjs checks the list is complete), the
@@ -64,10 +78,12 @@ const SHELL = [
   "./src/i18n/tr.js",
   "./src/main.js",
   "./src/pwa.js",
+  "./src/pwa/updater.js",
   "./src/storage/localStore.js",
   "./src/styles/main.css",
   "./src/styles/tokens.css",
   "./src/ui/accountSection.js",
+  "./src/ui/appUpdate.js",
   "./src/ui/archiveDrawer.js",
   "./src/ui/board.js",
   "./src/ui/clipboard.js",
@@ -139,7 +155,7 @@ function cacheKey(request) {
 function put(request, response) {
   if (!storable(response)) return Promise.resolve();
   const copy = response.clone();
-  return caches.open(CACHE).then((cache) => cache.put(cacheKey(request), copy));
+  return caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey(request), copy));
 }
 
 async function networkFirst(request) {
@@ -195,19 +211,27 @@ async function precacheCategories(cache) {
   }
 }
 
+// No skipWaiting() here: an update waits until the player taps "Update" (the SKIP_WAITING message below).
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
-    const cache = await caches.open(CACHE);
+    const cache = await caches.open(CACHE_NAME);
     await Promise.all(SHELL.map((path) => addQuietly(cache, path)));
     await precacheCategories(cache);
-    await self.skipWaiting();
   })());
+});
+
+// The page's one-tap "Update" / "Update now": take over from the old worker now.
+self.addEventListener("message", (event) => {
+  if (event.data?.type !== "SKIP_WAITING") return;
+  const done = self.skipWaiting();
+  if (typeof event.waitUntil === "function") event.waitUntil(Promise.resolve(done));
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     const names = await caches.keys();
-    await Promise.all(names.filter((name) => name.startsWith(CACHE_PREFIX) && name !== CACHE).map((name) => caches.delete(name)));
+    await Promise.all(names.filter((name) => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME)
+      .map((name) => caches.delete(name)));
     await self.clients.claim();
   })());
 });
