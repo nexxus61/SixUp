@@ -19,7 +19,7 @@
 //     (A "#access_token=…" fragment never reaches a Service Worker, and the page reads it itself.)
 
 const CACHE_PREFIX = "sixup-";
-const CACHE_VERSION = 3;
+const CACHE_VERSION = 4;
 const CACHE = `${CACHE_PREFIX}v${CACHE_VERSION}`;
 
 /**
