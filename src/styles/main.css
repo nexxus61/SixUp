@@ -37,6 +37,29 @@ button { font: inherit; color: inherit; }
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
+/* Home Screen app (standalone) only; a normal browser tab never matches, so it keeps the frame above unchanged.
+   1. Clearance: the top bar starts --standalone-top-gap below the status bar instead of touching it (16 px on phones,
+      18 px on tablets, 10 px on short phones so the briefing still fits one screen).
+   2. Quiet top edge: a solid --bg strip exactly as tall as the status bar (0 px when the inset is 0) sits above the
+      page, so nothing that scrolls or glows (logo glow, card shadows) ever slides under the translucent status bar.
+      Below crash (100), toast (200) and dialogs (top layer); above a dragged card (10). */
+@media (display-mode: standalone) {
+  .app {
+    --standalone-top-gap: 16px;
+    padding-top: calc(env(safe-area-inset-top, 0px) + var(--standalone-top-gap));
+  }
+  .app::before {
+    content: ""; position: fixed; z-index: 30; top: 0; left: 0; right: 0;
+    height: env(safe-area-inset-top, 0px);
+    background-color: var(--bg); pointer-events: none;
+  }
+}
+@media (display-mode: standalone) and (min-width: 640px) { .app { --standalone-top-gap: 18px; } }
+/* iPad landscape (768 / 820 px tall): the clearance above the top bar replaces most of the briefing's own top
+   padding, so Play stays on the first screen */
+@media (display-mode: standalone) and (min-width: 640px) and (max-height: 860px) { .app .briefing { padding-top: 4px; } }
+@media (display-mode: standalone) and (max-width: 639.98px) and (max-height: 700px) { .app { --standalone-top-gap: 10px; } }
+
 /* Top bar. Phone: [logo] [SixUp #N] [timer+shield] [3 icons] on row 1, the category title on its own full-width
    row 2 (long titles are never cut). Tablet/desktop: title and category stacked left, HUD centred, icons right. */
 .topbar {

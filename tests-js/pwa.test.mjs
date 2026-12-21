@@ -318,7 +318,8 @@ test("sw.js: network first for pages, JS and JSON (fresh copy cached), cache fal
   } });
   await sw.lifecycle("install");
   await sw.lifecycle("activate");
-  const shell = [...sw.caches.store.get("sixup-v3").keys()];
+  const current = `sixup-v${/^const CACHE_VERSION = (\d+);$/m.exec(read("sw.js"))[1]}`;
+  const shell = [...sw.caches.store.get(current).keys()];
   assert.ok(shell.includes(SCOPE) && shell.includes(`${SCOPE}index.html`) && shell.includes(`${SCOPE}src/main.js`));
   const categories = JSON.parse(read("data/manifest.json")).categories.map((c) => `${SCOPE}${c.file}`);
   assert.ok(categories.length > 0 && categories.every((url) => shell.includes(url)), "category files precached");
@@ -341,7 +342,7 @@ test("sw.js: network first for pages, JS and JSON (fresh copy cached), cache fal
 test("sw.js: the activate step drops old SixUp caches only, and every precached file exists", async () => {
   const sw = loadWorker();
   sw.caches.store.set("sixup-v0", new Map());
-  sw.caches.store.set("sixup-v2", new Map());                 // the cache of the previous release
+  sw.caches.store.set("sixup-v3", new Map());                 // the cache of the previous release
   sw.caches.store.set("other-app", new Map());
   await sw.lifecycle("activate");
   assert.deepEqual([...sw.caches.store.keys()].sort(), ["other-app"]);
