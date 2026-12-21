@@ -7,6 +7,7 @@
 import { formatDuration, formatMultiplier } from "../engine/index.js";
 import { i18n, t } from "../i18n/index.js";
 import { difficultyBadgeText, localSortLabel, localTitle, shieldResultText, splitSortLabel } from "./labels.js";
+import { copyText } from "./clipboard.js";
 import { LOGO_SRC } from "./logoBadge.js";
 
 export const SHARE_URL = "https://nexxus61.github.io/SixUp/";
@@ -473,4 +474,26 @@ export async function shareCardFile({ blob, fileName, title, text, nav = globalT
   }
   downloadBlob(blob, fileName, doc, urlApi);
   return "downloaded";
+}
+
+/**
+ * Share Result (the finish screen's primary button): the spoiler-free text — score line, grid and the
+ * language-matched game link — through the system share sheet, `navigator.share({ text })` only. No `files`
+ * (iOS Safari then drops the text or the link preview) and no `title` (it would repeat the first line).
+ * Call it straight from the tap, before any await, so the share sheet keeps the user activation.
+ * Closing the sheet (AbortError) is silent: no message and no clipboard write. Without Web Share (most desktop
+ * browsers), when it refuses this text, or on any other error the same text is copied to the clipboard.
+ * @returns {Promise<"shared"|"cancelled"|"copied"|"failed">}
+ */
+export async function shareResultText({ text, nav = globalThis.navigator, copy = copyText }) {
+  if (typeof nav?.share === "function" && (typeof nav.canShare !== "function" || nav.canShare({ text }))) {
+    try {
+      await nav.share({ text });
+      return "shared";
+    } catch (error) {
+      if (error?.name === "AbortError") return "cancelled";       // the player closed the share sheet
+      // NotAllowedError, TypeError, …: copy the same text below
+    }
+  }
+  return (await copy(text)) ? "copied" : "failed";
 }

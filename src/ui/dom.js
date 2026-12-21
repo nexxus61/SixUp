@@ -39,6 +39,11 @@ export const ICONS = Object.freeze({
            + 'M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
   moon: svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'),
   copy: svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>'),
+  // Share Result: an arrow leaving a tray (the system share glyph); Share Card: a picture frame
+  share: svg('<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5v7A1.5 1.5 0 0 0 6.5 21h11'
+             + 'a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H16"/>'),
+  image: svg('<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="9.5" r="1.75"/>'
+             + '<path d="m20.5 15.5-4.5-4.5-9 8.5"/>'),
   calendar: svg('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'
                 + '<path d="M8 14h2M14 14h2M8 17.5h2" stroke-width="2.2"/>'),
   chart: svg('<path d="M4 20h16"/><rect x="5.5" y="12" width="3.5" height="6" rx="1"/>'
