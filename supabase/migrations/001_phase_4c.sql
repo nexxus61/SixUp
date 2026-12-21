@@ -295,6 +295,14 @@ create policy telemetry_v2_delete_own on public.telemetry_v2 for delete to authe
 -- Ties share a rank (rank()); within a tie the earlier finisher is listed first. The top p_limit rows (1–100,
 -- default 50) are returned, plus the caller's own row when it is below them (is_me = true).
 -- ---------------------------------------------------------------------------------------------------------------
+-- 005_leaderboard_admin_badge.sql adds an is_admin column to these rows. A function's result columns cannot be
+-- changed by CREATE OR REPLACE, so they are dropped first: running this file again then works whether or not 005
+-- ran, and gives the 001 boards (run 004 and 005 again after it, as their headers say).
+drop function if exists public.get_leaderboard_daily(date, int);
+drop function if exists public.get_leaderboard_weekly(date, int);
+drop function if exists public.get_leaderboard_monthly(date, int);
+drop function if exists sixup_private.leaderboard(date, date, int, int);
+
 create or replace function sixup_private.leaderboard(p_from date, p_to date, p_best_days int, p_limit int)
 returns table (rank int, display_name text, score int, is_me boolean)
 language sql stable security definer set search_path = '' as $$

@@ -19,7 +19,7 @@ import {
 import { isPerfectFinish } from "../src/ui/screens.js";
 import {
   CARD_HEIGHT, CARD_WIDTH, SHARE_URL, buildShareCardModel, drawShareCard, formatShareText, shareCardFile,
-  shareFileName, shieldLabel, slotTones,
+  shareFileName, slotTones, tileStrip,
 } from "../src/ui/shareCard.js";
 import { sanitizeSourceUrl, sourceRefToUrl } from "../src/ui/sourceLinks.js";
 import { TOAST_TYPES } from "../src/ui/toast.js";
@@ -66,28 +66,30 @@ function secretsOf(view) {
 // ===========================================================================
 // Share text
 // ===========================================================================
-test("share text: perfect shield", () => {
+test("share text: perfect shield (classic game: one Warning Shield)", () => {
   const view = perfectView();
   assert.equal(formatShareText(view), [
-    "SixUp #12 · Synthetic Heights",
-    "🏆 985 / 1000 · ⚡ 00:18.4 · 🛡️ Perfect Shield",          // 880 + round(120 / (1 + 8.4 / 60))
+    "6️⃣ SixUp #12 — Synthetic Heights",
+    "🏆 985 / 1000 · ⏱️ 18.4s",                                // 880 + round(120 / (1 + 8.4 / 60))
     "🟩🟩🟩🟩🟩🟩",
-    "Can you beat my score? 👇",
+    "🛡️ 1/1 · 🔥 Flawless",
+    "",
     "https://nexxus61.github.io/SixUp/",
   ].join("\n"));
-  assert.equal(shieldLabel(view), "🛡️ Perfect Shield");
-  assert.equal(formatShareText(view, "https://example.test/").split("\n")[4], "https://example.test/");
+  assert.equal(tileStrip(view), "🟩🟩🟩🟩🟩🟩");
+  assert.equal(formatShareText(view, "https://example.test/").split("\n")[5], "https://example.test/");
 });
 
 test("share text: broken shield and practice label", () => {
   const view = brokenView();
   const lines = formatShareText(view).split("\n");
-  assert.equal(lines[0], "SixUp #12 · Synthetic Heights");
-  assert.equal(lines[1], `🏆 ${view.score.total} / 1000 · ⚡ 00:40.2 · 💥 Shield Broken`);
+  assert.equal(lines[0], "6️⃣ SixUp #12 — Synthetic Heights");
+  assert.equal(lines[1], `🏆 ${view.score.total} / 1000 · ⏱️ 40.2s`);
   assert.equal(lines[2], "🟩🟩🟨🟨🟨🟨");
-  assert.equal(lines[2], view.slots.map((s) => s.slotEmoji).join(""));
-  assert.equal(formatShareText(brokenView("archive")).split("\n")[0], "SixUp #12 (Practice) · Synthetic Heights");
-  assert.equal(formatShareText(perfectView("archive")).split("\n")[0], "SixUp #12 (Practice) · Synthetic Heights");
+  assert.equal(lines[2], view.slots.map((s) => s.slotEmoji).join(""), "the same squares as the engine's reveal");
+  assert.equal(lines[3], "🛡️ 0/1");
+  assert.equal(formatShareText(brokenView("archive")).split("\n")[0], "6️⃣ SixUp #12 (Practice) — Synthetic Heights");
+  assert.equal(formatShareText(perfectView("archive")).split("\n")[0], "6️⃣ SixUp #12 (Practice) — Synthetic Heights");
   assert.throws(() => formatShareText(getPublicView(createGameState(syntheticPuzzle(), { startedAtMs: T0 }))), TypeError);
 });
 
@@ -96,7 +98,7 @@ test("share text: no spoilers and no technical jargon", () => {
     const text = formatShareText(view);
     for (const secret of secretsOf(view)) assert.ok(!text.includes(secret), `leaks ${secret}`);
     for (const jargon of ["Order", "G₀", "G0", "/15", "Base", "Speed"]) assert.ok(!text.includes(jargon), `jargon ${jargon}`);
-    assert.equal(text.split("\n").length, 5);
+    assert.equal(text.split("\n").length, 6, "4 lines, a blank line, the link");
   }
 });
 

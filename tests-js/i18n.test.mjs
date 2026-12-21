@@ -435,9 +435,8 @@ test("share card: Turkish text and image, Turkish letters kept, long titles fit 
   await withTurkish(() => {
     const text = formatShareText(view);
     assert.notEqual(text, englishText);
-    assert.match(text, new RegExp(`SixUp #${view.dayNumber} · ${TR[`cat.${view.categoryId}.title`].replace(/[()]/g, "\\$&")}`));
-    assert.match(text, /🏆 \d+ puan · ZOR ×\d\.\d\d/);
-    assert.ok(text.includes(TR["share.challenge"]));
+    assert.match(text, new RegExp(`^6️⃣ SixUp #${view.dayNumber} — ${TR[`cat.${view.categoryId}.title`].replace(/[()]/g, "\\$&")}\n`));
+    assert.match(text, /\n🏆 \d+ puan · ⭐ Zor · ⏱️ \d+\.\ds\n/);
     const model = buildShareCardModel(view);
     assert.deepEqual(Object.keys(model).sort(), Object.keys(englishModel).sort(), "same model shape");
     assert.equal(model.category, TR[`cat.${view.categoryId}.title`]);

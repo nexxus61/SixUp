@@ -553,7 +553,8 @@ test("4C-1 sync: nickname saved through the profile; leaderboard rows come back 
   server.rpcRows = [{ rank: 2, display_name: "B", score: 900, is_me: false },
                     { rank: 1, display_name: "Deniz K", score: 1950, is_me: true }];
   assert.deepEqual(await sync.leaderboard("weekly", 6), [
-    { rank: 1, name: "Deniz K", score: 1950, isMe: true }, { rank: 2, name: "B", score: 900, isMe: false }]);
+    { rank: 1, name: "Deniz K", score: 1950, isMe: true, isAdmin: false },
+    { rank: 2, name: "B", score: 900, isMe: false, isAdmin: false }], "a server without is_admin: no badge");
   const rpc = server.calls.at(-1);
   assert.equal(rpc.path, "/rest/v1/rpc/get_leaderboard_weekly");
   assert.deepEqual(rpc.body, { p_end_date: "2026-12-26", p_limit: 50 });

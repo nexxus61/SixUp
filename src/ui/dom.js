@@ -60,6 +60,9 @@ export const ICONS = Object.freeze({
   document: svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'),
   trophy: svg('<path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/>'
               + '<path d="M17 5.5h3V7a3.5 3.5 0 0 1-3.2 3.5M7 5.5H4V7a3.5 3.5 0 0 0 3.2 3.5"/>'),
+  // the leaderboard's ADMIN badge: a small solid crown on a base line
+  crown: svg('<path d="M3.5 8.5 8 12.5l4-7 4 7 4.5-4L18.5 17h-13z" fill="currentColor" stroke-width="1.6"/>'
+             + '<path d="M5.5 20.5h13" stroke-width="2.2"/>'),
   user: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
   wrench: svg('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9'
               + 'a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z"/>'),

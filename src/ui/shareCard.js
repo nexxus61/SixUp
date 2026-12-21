@@ -4,7 +4,7 @@
 // score, time, shield result and, per slot, how far the player's card was from its true spot.
 // Phase 4B-4: every text in the active language (src/i18n/index.js); long Turkish lines shrink to fit the card.
 
-import { formatDuration, formatMultiplier } from "../engine/index.js";
+import { formatDuration } from "../engine/index.js";
 import { i18n, t } from "../i18n/index.js";
 import { difficultyBadgeText, localSortLabel, localTitle, shieldResultText, splitSortLabel } from "./labels.js";
 import { copyText } from "./clipboard.js";
@@ -32,15 +32,6 @@ function assertFinished(view) {
   if (view?.status !== "finished") throw new TypeError("a finished game view is required");
 }
 
-/**
- * "🛡️ Perfect Shield" or "💥 Shield Broken" (in the active language). v2 hands (Phase 4B-5): "💥 1/2 shields" /
- * "💥 Out of shields", and " 🔍" when a tactical tool was used (no effect on the score shown).
- */
-export function shieldLabel(view) {
-  if (view.scoringVersion === 2) return `${shieldResultText(view, "share")}${usedTools(view) ? " 🔍" : ""}`;
-  return t(view.shieldIntact ? "share.perfectShield" : "share.brokenShield");
-}
-
 /** True when a v2 hand used at least one tactical tool. */
 export const usedTools = (view) => view.scoringVersion === 2 && Array.isArray(view.toolsUsed) && view.toolsUsed.length > 0;
 
@@ -52,32 +43,78 @@ export function slotTones(view) {
   });
 }
 
+/** One square per slot in the share text: the card's final distance from its true spot (as on the result screen). */
+export const TILE_EMOJI = Object.freeze({ exact: "🟩", near: "🟨", far: "🟥" });
+
+/** The 6-tile strip of a finished hand, slot 1 → 6, e.g. "🟩🟩🟨🟩🟥🟩" (no names, values or ranks). */
+export const tileStrip = (view) => slotTones(view).map((tone) => TILE_EMOJI[tone]).join("");
+
+/** A compact time for the share text: "36.8s" under a minute, else "1:05.3" (tenths cut, as on the timer). */
+export function shareTimeText(elapsedMs) {
+  const tenths = Math.floor(Math.max(0, Number(elapsedMs) || 0) / 100);
+  const seconds = Math.floor(tenths / 10);
+  if (seconds < 60) return `${seconds}.${tenths % 10}s`;
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}.${tenths % 10}`;
+}
+
+/** True when all 6 cards ended in their true spot and no shield was spent. */
+export function isFlawless(view) {
+  const clean = view.scoringVersion === 2 ? view.errors === 0 : view.shieldIntact === true;
+  return clean && view.slots.every((slot) => slot.delta === 0);
+}
+
+/** Shields kept / the level's shields: v2 "2/2", "1/2", "0/1"; a v1 hand has its one Warning Shield. */
+function shieldsKept(view) {
+  if (view.scoringVersion !== 2) return { kept: view.shieldIntact ? 1 : 0, max: 1 };
+  const max = Number.isInteger(view.shieldsMax) ? view.shieldsMax : 0;
+  const broken = Number.isInteger(view.shieldsBroken) ? view.shieldsBroken : Math.min(view.errors ?? 0, max);
+  return { kept: Math.max(0, max - broken), max };
+}
+
 /**
- * Share text, e.g.
- *   SixUp #12 · Capital Latitude
- *   🏆 846 / 1000 · ⚡ 00:18.4 · 🛡️ Perfect Shield
- *   🟩🟩🟨🟩🟩🟩
- *   Can you beat my score? 👇
+ * The detail line: "🛡️ 2/2" (shields kept), "🕶️ 3/4" (blind locks right, only when the hand went blind),
+ * "🔍 1 tool" (when a tactical tool was used) and "🔥 Flawless" (6 right with no shield spent).
+ */
+export function shareDetailText(view) {
+  const { kept, max } = shieldsKept(view);
+  const blind = view.slots.filter((slot) => slot.lockState === "blind-locked");
+  return [
+    `🛡️ ${kept}/${max}`,
+    blind.length ? `🕶️ ${blind.filter((slot) => slot.correct).length}/${blind.length}` : null,
+    usedTools(view) ? `🔍 ${i18n.tn("share.tools", view.toolsUsed.length)}` : null,
+    isFlawless(view) ? `🔥 ${t("share.flawless")}` : null,
+  ].filter(Boolean).join(" · ");
+}
+
+/**
+ * Share text (Share Result), a spoiler-free emoji scorecard, e.g.
+ *   6️⃣ SixUp #1 — Famous Books
+ *   🏆 603 pts · ⭐ Easy · ⏱️ 36.8s
+ *   🟩🟩🟩🟩🟩🟩
+ *   🛡️ 2/2 · 🔥 Flawless
+ *
  *   https://nexxus61.github.io/SixUp/          (https://nexxus61.github.io/SixUp/tr/ in Türkçe)
- * With a difficulty level the score part reads "🏆 1731 pts · HARD ×2.08" (final score, level and the
- * effective multiplier the score was earned with, Phase 4B-3e).
+ * In Türkçe: "6️⃣ SixUp #1 — Ünlü Kitaplar", "🏆 603 puan · ⭐ Kolay · ⏱️ 36.8s", "🔥 Kusursuz". A classic game
+ * (no level) reads "🏆 846 / 1000 · ⏱️ 18.4s". The link stays alone on the last line, after a blank line, so the
+ * messaging apps unfurl its preview card. Never a card name, value, rank or tool result.
  * dayBest: the day's best game ({ finalScore, difficulty }) when two or more levels are finished; when it is
- * another game than this one, a "Today's best: 1950 pts · MEDIUM" line is added.
+ * another game than this one, a "👑 Today's best: 1950 pts · Medium" line follows the detail line.
  */
 export function formatShareText(view, shareUrl = shareUrlFor(i18n.getLanguage()), { dayBest = null } = {}) {
   assertFinished(view);
   const practice = view.mode === "archive" ? t("share.practice") : "";
-  const level = leveled(view);
-  const scorePart = level
-    ? `🏆 ${t("share.pts", { score: view.finalScore })} · ${i18n.levelUpper(view.difficulty)} ${formatMultiplier(effectiveOf(view))}`
-    : `🏆 ${view.score.total} / 1000`;
+  const time = `⏱️ ${shareTimeText(view.elapsedMs)}`;
+  const stats = leveled(view)
+    ? `🏆 ${t("share.pts", { score: view.finalScore })} · ⭐ ${i18n.levelName(view.difficulty)} · ${time}`
+    : `🏆 ${view.score.total} / 1000 · ${time}`;
   const best = otherBest(view, dayBest);
   return [
-    `SixUp #${view.dayNumber}${practice} · ${localTitle(view.categoryId, view.title)}`,
-    `${scorePart} · ⚡ ${formatDuration(view.elapsedMs)} · ${shieldLabel(view)}`,
-    view.slots.map((slot) => slot.slotEmoji).join(""),
-    best ? t("share.best", { score: best.finalScore }) + (best.difficulty ? ` · ${i18n.levelUpper(best.difficulty)}` : "") : null,
-    t("share.challenge"),
+    `6️⃣ SixUp #${view.dayNumber}${practice} — ${localTitle(view.categoryId, view.title)}`,
+    stats,
+    tileStrip(view),
+    shareDetailText(view),
+    best ? `👑 ${t("share.best", { score: best.finalScore })}${best.difficulty ? ` · ${i18n.levelName(best.difficulty)}` : ""}` : null,
+    "",
     shareUrl,
   ].filter((line) => line !== null).join("\n");
 }

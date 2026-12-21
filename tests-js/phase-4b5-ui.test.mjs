@@ -146,14 +146,14 @@ test("4B-5 UI: finish line with one multiplier, tool note, 2nd-shield note text,
   const mult = `×${view.effectiveMultiplier.toFixed(2)}`;
   assert.equal(multiplierEquationText(view), `Base ${view.score.total} → ${mult} (incl. −10% tool) = ${view.finalScore}`);
   assert.equal(shieldResultText(view), "🛡️ Perfect Shield");
-  assert.match(formatShareText(view), /🛡️ Perfect Shield 🔍/);
+  assert.match(formatShareText(view), /\n🛡️ 2\/2 · 🔍 1 tool · 🔥 Flawless\n/);
   let model = buildShareCardModel(view);
   assert.equal(model.toolsUsed, true);
   assert.equal(model.shieldText, "Perfect Shield");
   assert.match(scoreBreakdownText(view), /^Placement 880 · Clean locks — · Speed \+\d+$/);
   await inTurkish(() => {
     assert.equal(multiplierEquationText(view), `Temel ${view.score.total} → ${mult} (araç −%10 dahil) = ${view.finalScore}`);
-    assert.match(formatShareText(view), /🛡️ Kusursuz Kalkan 🔍/);
+    assert.match(formatShareText(view), /\n🛡️ 2\/2 · 🔍 1 araç · 🔥 Kusursuz\n/);
   });
   // the image draws the 🔍 pill (a magnifier: an arc) only when a tool was used
   const arcs = (m) => {
@@ -178,7 +178,7 @@ test("4B-5 UI: finish line with one multiplier, tool note, 2nd-shield note text,
   assert.equal(view.secondShieldRuleApplied, true);
   assert.equal(multiplierEquationText(view), `Base ${view.score.total} → ×0.80 (incl. −20% tools) = ${view.finalScore}`);
   assert.equal(shieldResultText(view), "💥 2/2 shields");
-  assert.match(formatShareText(view), /💥 2\/2 shields 🔍/);
+  assert.match(formatShareText(view), /\n🛡️ 0\/2 · 🕶️ (\d)\/\1 · 🔍 2 tools\n/, "won blind: every blind lock right");
   assert.equal(buildShareCardModel(view).shieldText, "2/2 shields");
   await inTurkish(() => {
     assert.equal(multiplierEquationText(view), `Temel ${view.score.total} → ×0.80 (araçlar −%20 dahil) = ${view.finalScore}`);

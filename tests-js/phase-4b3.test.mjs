@@ -768,7 +768,7 @@ test("UI texts: stars, level badge, equation, archive badge, share text and card
                                         finalScore: applyMultiplier(view.score.total, view.multiplier) }),
     `${view.score.total} ${formatMultiplier(view.multiplier).replace("×", "× ")} = ${applyMultiplier(view.score.total, view.multiplier)}`);
   const text = formatShareText(view);
-  assert.match(text, new RegExp(`🏆 ${view.finalScore} pts · HARD ${formatMultiplier(view.effectiveMultiplier)} · ⚡`));
+  assert.match(text, new RegExp(`\\n🏆 ${view.finalScore} pts · ⭐ Hard · ⏱️ \\d+\\.\\ds\\n`));
   const model = buildShareCardModel(view);
   assert.equal(model.levelText, `HARD · ${formatMultiplier(view.effectiveMultiplier)} · base ${view.score.total}`);
   assert.equal(model.scoreText, String(view.finalScore));

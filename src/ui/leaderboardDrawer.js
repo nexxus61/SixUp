@@ -1,7 +1,9 @@
 // SixUp — Phase 4C-1 Leaderboard drawer: Daily | Weekly (best 5 days) | Monthly (best 20 days).
 // A plain list (rank · name · score) that never overflows at 320 px: names are cut with an ellipsis and the score
 // column keeps its width. The player's own row is highlighted ("You"); when it is below the top rows it follows
-// them after a gap. Rows come from the database functions (src/cloud/leaderboard.js); this file only draws them.
+// them after a gap. A row the server marks is_admin carries an ADMIN pill after the name (the name is cut first,
+// the pill always stays whole). Rows come from the database functions (src/cloud/leaderboard.js); this file only
+// draws them, and the name is always plain text (textContent), never markup.
 
 import { getUtcDateString } from "../engine/index.js";
 import { i18n, t } from "../i18n/index.js";
@@ -24,15 +26,30 @@ export function leaderboardWindowText(kind, today) {
   return t(`lb.window.${kind}`, { from: puzzleDateText(fromDay), to: puzzleDateText(toDay) });
 }
 
+/** The visible text of the admin badge (the same in every language; its title / spoken name is t("lb.admin")). */
+export const ADMIN_BADGE_TEXT = "ADMIN";
+
+/**
+ * The ADMIN pill of a leaderboard row: a crown icon and "ADMIN" in a gradient pill, titled "Admin" / "Yönetici".
+ * Drawn only for a row the server marked is_admin (normalizeLeaderboard → isAdmin === true).
+ */
+export function adminBadge() {
+  return h("span", { class: "lb-admin", title: t("lb.admin") },
+    h("span", { class: "lb-admin__icon", "aria-hidden": "true", html: ICONS.crown }),
+    h("span", { class: "lb-admin__text", text: ADMIN_BADGE_TEXT }));
+}
+
 function row(entry) {
+  const admin = entry.isAdmin === true;
   return h("li", {
-    class: `lb-row${entry.isMe ? " is-me" : ""}`,
-    "aria-label": t("lb.rowAria", { rank: entry.rank, name: entry.name, score: scoreText(entry.score) }),
+    class: `lb-row${entry.isMe ? " is-me" : ""}${admin ? " is-admin" : ""}`,
+    "aria-label": t(admin ? "lb.rowAriaAdmin" : "lb.rowAria", { rank: entry.rank, name: entry.name, score: scoreText(entry.score) }),
     ...(entry.isMe ? { "aria-current": "true" } : {}),
   },
   h("span", { class: "lb-row__rank", "aria-hidden": "true", text: String(entry.rank) }),
   h("span", { class: "lb-row__name", "aria-hidden": "true" },
     h("span", { class: "lb-row__text", text: entry.name }),
+    admin ? adminBadge() : null,
     entry.isMe ? h("span", { class: "lb-row__you", text: t("lb.you") }) : null),
   h("span", { class: "lb-row__score", "aria-hidden": "true", text: scoreText(entry.score) }));
 }

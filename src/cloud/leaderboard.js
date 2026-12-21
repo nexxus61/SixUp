@@ -1,6 +1,8 @@
 // SixUp — Phase 4C-1 leaderboard helpers (pure: no DOM, no network).
-// The three boards are computed by the database (supabase/migrations/001_phase_4c.sql); this module only names
-// the RPC of a tab, its date window and cleans the rows it returns.
+// The three boards are computed by the database (supabase/migrations/001_phase_4c.sql, 004_launch_epoch.sql and
+// 005_leaderboard_admin_badge.sql); this module only names the RPC of a tab, its date window and cleans the rows
+// it returns. A row's is_admin flag is computed by the server alone (sixup_private.admins); the client never
+// derives it from a name or any other field.
 //   Daily   — the day's official score: the best final score of the player's levels that day;
 //   Weekly  — the sum of the player's best 5 day scores in the last 7 days (today included);
 //   Monthly — the sum of the player's best 20 day scores in the last 30 days (today included).
@@ -35,8 +37,11 @@ export function leaderboardWindow(kind, dayNumber) {
 }
 
 /**
- * Clean RPC rows: { rank, name, score, isMe } sorted by rank (the server's order inside a rank is kept); rows
- * that are not well-formed are dropped, names are cut to 20 characters and only the first is_me row is kept.
+ * Clean RPC rows: { rank, name, score, isMe, isAdmin } sorted by rank (the server's order inside a rank is kept);
+ * rows that are not well-formed are dropped, names are cut to 20 characters (no trailing space) and only the first
+ * is_me row is kept.
+ * isAdmin is true only for a server row whose is_admin is the boolean true (an older server without the column,
+ * "true" as text or any other value → false); a display name never makes a badge.
  */
 export function normalizeLeaderboard(rows) {
   if (!Array.isArray(rows)) return [];
@@ -47,10 +52,10 @@ export function normalizeLeaderboard(rows) {
     const score = Number(row?.score);
     if (!Number.isInteger(rank) || rank < 1 || !Number.isInteger(score) || score < 0) continue;
     const name = typeof row.display_name === "string" && row.display_name.trim()
-      ? [...row.display_name.trim()].slice(0, MAX_NAME_LENGTH).join("") : "Player";
+      ? [...row.display_name.trim()].slice(0, MAX_NAME_LENGTH).join("").trimEnd() : "Player";
     const isMe = row.is_me === true && !me;
     if (isMe) me = true;
-    out.push({ rank, name, score, isMe, index });
+    out.push({ rank, name, score, isMe, isAdmin: row.is_admin === true, index });
   }
   return out.sort((a, b) => a.rank - b.rank || a.index - b.index).map(({ index, ...row }) => row);
 }

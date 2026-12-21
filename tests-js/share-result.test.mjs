@@ -129,7 +129,7 @@ test("Share Result: navigator.share({ text }) with the English share text and li
   assert.equal(nav.calls.length, 1);
   assert.deepEqual(Object.keys(nav.calls[0]), ["text"], "text only: no files, no title, no url");
   assert.equal(nav.calls[0].text, text);
-  assert.match(nav.calls[0].text, /^SixUp #12 · /);
+  assert.match(nav.calls[0].text, /^6️⃣ SixUp #12 — /);
   assert.equal(copy.texts.length, 0, "nothing copied after a real share");
 
   // canShare is optional: a navigator with share() only shares too
