@@ -34,9 +34,21 @@
       if (pref !== "dark" && pref !== "light") {
         try { dark = window.matchMedia("(prefers-color-scheme: dark)").matches; } catch (e) { dark = false; }
       }
-      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", dark ? "#0D1117" : "#F8FAFC");
+      function paint(isDark) {
+        document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+        if (meta) meta.setAttribute("content", isDark ? "#0D1117" : "#F8FAFC");
+      }
+      paint(dark);
+      // with the "system" preference, follow the device when it switches between dark and light
+      if (pref !== "dark" && pref !== "light") {
+        try {
+          var media = window.matchMedia("(prefers-color-scheme: dark)");
+          var follow = function (event) { paint(event.matches); };
+          if (media.addEventListener) media.addEventListener("change", follow);
+          else if (media.addListener) media.addListener(follow);
+        } catch (e) { /* no matchMedia */ }
+      }
     })();
   </script>
   <script>
@@ -58,7 +70,7 @@
   <link rel="stylesheet" href="./src/styles/tokens.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
+    html { -webkit-text-size-adjust: 100%; background-color: var(--bg); }
     body {
       margin: 0; background: var(--bg); color: var(--text); font-family: var(--font);
       font-size: 16px; line-height: 1.6;

@@ -51,6 +51,12 @@
       if (meta) meta.setAttribute("content", dark ? "#0D1117" : "#F8FAFC");
     })();
   </script>
+  <style>
+    /* Root background before the stylesheets arrive (no white / black flash under the iOS status bar at launch).
+       Same hex values as --bg in src/styles/tokens.css; :where() keeps them below every rule of main.css. */
+    :where(html[data-theme="dark"]) { background-color: #0D1117; }
+    :where(html[data-theme="light"]) { background-color: #F8FAFC; }
+  </style>
   <script>
     // Phase 4B-4: pick the language before the first paint, so a Turkish page never flashes English.
     // Same rule as detectLanguage() in src/i18n/index.js (keep the two in sync): a choice saved in Settings
