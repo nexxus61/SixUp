@@ -726,7 +726,7 @@ test("4C-1 Settings account block: guest → Google button; Google → Sign Out;
 
     const input = el.byId("account-nickname");
     input.value = "x";
-    const form = el.all((n) => n.tagName === "FORM")[0];
+    const form = el.byId("account-nickname-form");
     await form.dispatch("submit");
     assert.equal(el.byId("account-nickname-error").textContent, "Use 2 to 20 characters.");
     assert.equal(input.getAttribute("aria-invalid"), "true");

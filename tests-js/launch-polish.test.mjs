@@ -160,7 +160,7 @@ test("privacy.html: the Turkish text carries every clause (data, Limited Use, 30
   const { tr } = blocks(read("privacy.html"));
   const text = visibleText(tr.html);
   for (const phrase of [
-    "Gizlilik Politikası", "Yürürlük tarihi: 20 Aralık 2026", "localStorage", "Anonim misafir oturum kimliği",
+    "Gizlilik Politikası", "Yürürlük tarihi: 21 Aralık 2026", "localStorage", "Anonim misafir oturum kimliği",
     "isteğe bağlı takma ad", "günlük skorları", "telemetry_v2", "openid", "email", "profile", "e-posta adresi",
     "temel profil bilgileriniz", "Gmail", "Teknik veriler", "Cihazlar arası skor senkronizasyonu", "Liderlik tabloları",
     "Oyun zorluğu kalibrasyonu", "asla satılmaz, kiralanmaz veya paylaşılmaz", "Google API Hizmetleri Kullanıcı Verileri Politikası",

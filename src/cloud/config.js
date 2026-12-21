@@ -1,4 +1,4 @@
-// SixUp — Phase 4C-1 cloud configuration and the OAuth return handling (pure, no network).
+// SixUp — Phase 4C-1 cloud configuration and the OAuth / password recovery return handling (pure, no network).
 //
 // The cloud (Supabase: anonymous / Google sign-in, cloud saves, leaderboards, v2 telemetry) is OFF until a project
 // URL and its anon (publishable) key are set. Both are public by design (row level security protects the data,
@@ -68,16 +68,29 @@ export function pageCloudConfig(scope = globalThis) {
   return resolveCloudConfig({ url: SUPABASE_URL, anonKey: SUPABASE_ANON_KEY });
 }
 
-const AUTH_QUERY = ["code", "error", "error_code", "error_description", "state", "sb"];
+const AUTH_QUERY = ["code", "error", "error_code", "error_description", "state", "sb", "token_hash", "type"];
 const AUTH_HASH = ["access_token", "refresh_token", "expires_in", "expires_at", "token_type", "type", "provider_token",
                    "provider_refresh_token", "error", "error_code", "error_description", "sb"];
 
+/** A positive number from a URL parameter, else null (a missing expires_at is not "expired at 0"). */
+function positiveNumber(raw) {
+  if (raw === null || raw.trim() === "") return null;
+  const value = Number(raw);
+  return Number.isFinite(value) && value > 0 ? value : null;
+}
+
+/** The one email link type the game follows: the password recovery link (magic links / email OTP are off). */
+export const RECOVERY_TYPE = "recovery";
+
 /**
- * The result of an OAuth / identity-link redirect back to the page, and the page URL without it (the ?day=
- * of a Practice day is kept). Returns null when the URL carries nothing from Supabase Auth.
- *   { kind: "code", code }                                      PKCE (the default flow)
- *   { kind: "tokens", accessToken, refreshToken, expiresIn, expiresAt }   implicit flow (fallback)
- *   { kind: "error", error, code, description }                 e.g. code "identity_already_exists"
+ * The result of an OAuth / identity-link redirect or of a password recovery link back to the page, and the page URL
+ * without it (the ?day= of a Practice day is kept). Returns null when the URL carries nothing from Supabase Auth.
+ *   { kind: "code", code }                                      PKCE (the default flow of Google sign-in)
+ *   { kind: "tokens", accessToken, refreshToken, expiresIn, expiresAt, recovery }   implicit flow: a Google fallback,
+ *                                                               or (recovery: true) the password recovery link
+ *   { kind: "otp", type: "recovery", tokenHash }                ?token_hash=…&type=recovery (custom email templates)
+ *   { kind: "error", error, code, description }                 e.g. code "identity_already_exists", "otp_expired"
+ * The ?lang= of a language link is taken off before (takeLanguageParam in src/i18n/index.js) and never read here.
  * @param {string} href
  * @returns {null | {callback: object, cleanUrl: string}}
  */
@@ -94,17 +107,21 @@ export function takeAuthCallback(href) {
   const error = query.get("error") ?? hash.get("error");
   const errorCode = query.get("error_code") ?? hash.get("error_code");
   const errorDescription = query.get("error_description") ?? hash.get("error_description");
+  const tokenHash = query.get("token_hash");
+  const linkType = query.get("type") ?? hash.get("type");
   if (error || errorCode || errorDescription) {
     callback = { kind: "error", error: error ?? "", code: errorCode ?? "", description: errorDescription ?? "" };
   } else if (query.get("code")) {
     callback = { kind: "code", code: query.get("code") };
   } else if (hash.get("access_token") && hash.get("refresh_token")) {
-    const expiresIn = Number(hash.get("expires_in"));
-    const expiresAt = Number(hash.get("expires_at"));
     callback = {
       kind: "tokens", accessToken: hash.get("access_token"), refreshToken: hash.get("refresh_token"),
-      expiresIn: Number.isFinite(expiresIn) ? expiresIn : null, expiresAt: Number.isFinite(expiresAt) ? expiresAt : null,
+      expiresIn: positiveNumber(hash.get("expires_in")), expiresAt: positiveNumber(hash.get("expires_at")),
+      recovery: hash.get("type") === RECOVERY_TYPE,
     };
+  } else if (tokenHash) {
+    callback = linkType === RECOVERY_TYPE ? { kind: "otp", type: RECOVERY_TYPE, tokenHash }
+      : { kind: "error", error: "unsupported_link", code: "unsupported_link", description: "" };
   }
   if (!callback) return null;
   for (const key of AUTH_QUERY) query.delete(key);
@@ -112,6 +129,13 @@ export function takeAuthCallback(href) {
   const rest = hash.toString();
   url.hash = rest ? `#${rest}` : "";
   return { callback, cleanUrl: url.toString() };
+}
+
+/** true when an email link (password recovery) came back invalid or expired: not a Google failure. */
+export function isEmailLinkError(callback) {
+  if (callback?.kind !== "error") return false;
+  return ["otp_expired", "otp_disabled", "unsupported_link"].includes(callback.code)
+    || /email link|\botp\b|token has expired/i.test(callback.description ?? "");
 }
 
 /** true when a link attempt failed because the Google account already belongs to another SixUp player. */

@@ -15,18 +15,30 @@
 //   old #1–#6) never come back as launch days.
 // * Admin accounts (003_admin_role.sql): each round asks rpc is_admin for a signed-in, non-anonymous account
 //   (admin.js); isAdmin() is cached per user id and dropped on sign-out or an account switch.
+// * Email + Password (src/cloud/auth.js): sign-up, sign-in, the recovery email and the new password. A session from
+//   an email sign-in is kept exactly like a Google one (same storage, same auth listeners, then a sync round: guest
+//   import, upload, pull, profile, is_admin). A guest of this device is handed over first, as when a guest moves to
+//   an existing Google account: its cloud rows are removed and its local results go up to the account (a new
+//   account also takes over the guest's nickname). A recovery link signs the player in and leaves a "set a new
+//   password" flag (sixup:v1:cloud:recovery, this user only, 1 hour) until the password is saved or dismissed.
 
 import {
   applyScoringV2, DIFFICULTY_LEVELS, getUtcDateString, multiplierPct, SCORING_VERSION, SHIELDS_MAX, taxedToolsFromPct,
 } from "../engine/index.js";
 import { createAdminState } from "./admin.js";
-import { isIdentityTaken, OAUTH_PROVIDER } from "./config.js";
+import { authErrorCode, validateCredentials, validateEmail, validatePassword } from "./auth.js";
+import { isEmailLinkError, isIdentityTaken, OAUTH_PROVIDER } from "./config.js";
 import { leaderboardRequest, normalizeLeaderboard } from "./leaderboard.js";
 import { CloudError } from "./supabaseClient.js";
 
 export const QUEUE_KEY = "cloud:queue";
 export const OWNERS_KEY = "cloud:owners";
 export const PROFILE_KEY = "cloud:profile";
+export const RECOVERY_KEY = "cloud:recovery";
+/** A recovery link asks for a new password for this long (then the player is simply signed in). */
+export const RECOVERY_MAX_AGE_MS = 60 * 60_000;
+/** The provider name of an email + password identity in Supabase Auth. */
+export const EMAIL_PROVIDER = "email";
 export const MAX_QUEUE = 300;
 export const MAX_SERVER_TRIES = 8;
 export const RETRY_BASE_MS = 30_000;
@@ -121,6 +133,7 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
   let retryTimer = null;
   let prefsPushedFor = null;
   let profile = readProfile();
+  let carryName = null;                      // { userId, displayName }: a released guest's nickname for a new account
 
   const emit = () => {
     try { onChange(); } catch { /* the UI never breaks the sync */ }
@@ -149,6 +162,18 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
     return saved && typeof saved.userId === "string" ? saved : null;
   }
   const currentUid = () => client.getUser()?.id ?? null;
+
+  /** true while a recovery link's account still has to choose its new password (this user only, 1 hour). */
+  function recoveryPending() {
+    const user = client.getUser();
+    const saved = storage.get(RECOVERY_KEY);
+    return Boolean(user && user.anonymous === false && saved && saved.userId === user.id && Number.isFinite(saved.atMs)
+      && now() - saved.atMs < RECOVERY_MAX_AGE_MS);
+  }
+  // the flag never outlives the session it was given to (sign-out, another account, a refused refresh token)
+  client.onAuthChange?.(({ session, changedUser }) => {
+    if (!session || changedUser) storage.remove(RECOVERY_KEY);
+  });
 
   /** Queue the two jobs of one entry for a player (null: whoever signs in next). Replaces older copies. */
   function enqueueEntry(entry, uid) {
@@ -280,9 +305,99 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
 
   async function pushPreferencesFor(uid) {
     const prefs = preferences?.();
-    if (!prefs) return;
-    await client.insert("profiles", [{ id: uid, locale: prefs.locale, theme: prefs.theme }],
+    const name = carryName?.userId === uid ? carryName.displayName : null;
+    if (!prefs && !name) return;
+    await client.insert("profiles", [{ id: uid, ...(prefs ? { locale: prefs.locale, theme: prefs.theme } : {}),
+                                       ...(name ? { display_name: name } : {}) }],
       { onConflict: "id", merge: true });
+    if (name) {
+      carryName = null;
+      profile = { userId: uid, displayName: name };
+      storage.set(PROFILE_KEY, profile);
+      log("info", "cloud-nickname-carried");
+      emit();
+    }
+  }
+
+  /**
+   * Hand a guest of this device over to the account that signs in now (as useExistingAccount does for Google): its
+   * cloud rows are removed (no duplicate on the leaderboards) and its local results are released, so the next sync
+   * uploads them to the account. A network error stops it (nothing released); any other refusal is only logged.
+   */
+  async function releaseGuest(uid) {
+    const filter = `user_id=eq.${encodeURIComponent(uid)}`;
+    try {
+      await client.remove("daily_runs", filter);
+      await client.remove("telemetry_v2", filter);
+    } catch (error) {
+      log("warn", "cloud-guest-cleanup-failed", { kind: error?.kind ?? "server" });
+      if (error?.kind === "network") throw error;
+    }
+    const owners = readOwners();
+    for (const key of Object.keys(owners)) if (owners[key] === uid) delete owners[key];
+    writeOwners(owners);
+    writeQueue(readQueue().filter((job) => job.uid !== uid));
+  }
+
+  /** A failed email auth request: one stable error code for the UI, logged without the email or the password. */
+  function authFailure(action, error) {
+    let code = authErrorCode(error);
+    if (code === "session-expired" && action !== "update") code = "failed";   // only a password change has a session
+    log("warn", "cloud-email-auth-failed", { action, code, kind: error?.kind ?? "server", status: error?.status ?? 0 });
+    return { ok: false, error: code };
+  }
+
+  /** Keep the session of an email sign-in / sign-up: release a guest of this device, then sign in like Google. */
+  async function finishEmailSignIn(next, action) {
+    if (running) await running.catch(() => {});           // a guest upload in flight lands before the hand-over
+    const current = client.getUser();
+    const guest = current?.anonymous && current.id !== next.user?.id ? current : null;
+    const guestName = guest && profile?.userId === guest.id ? profile.displayName : null;
+    if (guest) {
+      try {
+        await releaseGuest(guest.id);
+        log("info", "cloud-guest-released");
+      } catch (error) {
+        await client.discardSession(next);                 // nothing changed on this device: the guest stays
+        return authFailure(action, error);
+      }
+    }
+    await client.applySession(next);
+    prefsPushedFor = null;
+    if (action === "signup" && guestName) carryName = { userId: next.user.id, displayName: guestName };
+    log("info", action === "signup" ? "cloud-email-signed-up" : "cloud-email-signed-in", { provider: EMAIL_PROVIDER });
+    emit();
+    api.sync().catch(() => {});
+    return { ok: true, outcome: action === "signup" ? "signed-up" : "signed-in" };
+  }
+
+  /** A password recovery link came back: sign its account in and ask for the new password. */
+  async function recoveryReturn(callback) {
+    let next;
+    try {
+      next = callback.kind === "otp" ? await client.verifyOtp({ type: callback.type, tokenHash: callback.tokenHash })
+        : await client.sessionFromTokens(callback);
+    } catch (error) {
+      const kind = error?.kind ?? "server";
+      log("warn", "cloud-recovery-failed", { kind, status: error?.status ?? 0 });
+      emit();
+      return { outcome: kind === "rejected" || kind === "auth" ? "link-expired" : "link-failed" };
+    }
+    if (running) await running.catch(() => {});
+    const current = client.getUser();
+    if (current?.anonymous && current.id !== next.user.id) {
+      try {
+        await releaseGuest(current.id);
+        log("info", "cloud-guest-released");
+      } catch { /* offline: the guest's results stay its own (logged in releaseGuest) */ }
+    }
+    await client.applySession(next);
+    prefsPushedFor = null;
+    storage.set(RECOVERY_KEY, { userId: next.user.id, atMs: now() });
+    log("info", "cloud-recovery", { provider: EMAIL_PROVIDER });
+    emit();
+    api.sync().catch(() => {});
+    return { outcome: "recovery" };
   }
 
   function scheduleRetry(ms) {
@@ -336,9 +451,14 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
     account() {
       const user = client.getUser();
       const uid = user?.id ?? null;
+      const google = Boolean(user?.providers?.includes(OAUTH_PROVIDER));
+      const emailLogin = Boolean(user?.providers?.includes(EMAIL_PROVIDER));
       return {
         signedIn: Boolean(user), anonymous: user ? user.anonymous : true, email: user?.email ?? null,
-        google: Boolean(user?.providers?.includes(OAUTH_PROVIDER)),
+        google,
+        // how the account signs in (Settings status line): "google", "email" or null (guest / signed out)
+        method: !user || user.anonymous ? null : google ? "google" : emailLogin ? EMAIL_PROVIDER : null,
+        recovery: recoveryPending(),
         isAdmin: admin.isAdmin(),
         displayName: profile && profile.userId === uid ? profile.displayName : null,
         status,
@@ -386,8 +506,10 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
     },
 
     /**
-     * Finish a redirect back from Google. { outcome: "signed-in" | "linked" | "identity-taken" | "error" | "none" }.
-     * "identity-taken": the Google account already has a SixUp player — useExistingAccount() moves there.
+     * Finish a redirect back from Google or from a password recovery email.
+     * { outcome: "signed-in" | "linked" | "identity-taken" | "error" | "recovery" | "link-expired" | "link-failed" |
+     *   "none" }. "identity-taken": the Google account already has a SixUp player — useExistingAccount() moves
+     * there. "recovery": signed in from the reset email, a new password is due (account().recovery).
      */
     async handleCallback(callback) {
       if (!callback) return { outcome: "none" };
@@ -397,7 +519,12 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
           client.clearPkce();
           const taken = isIdentityTaken(callback);
           log("warn", "cloud-auth-error", { code: callback.code || callback.error || "unknown" });
+          if (!taken && isEmailLinkError(callback)) return { outcome: "link-expired" };
           return { outcome: taken ? "identity-taken" : "error" };
+        }
+        // a password recovery link (#access_token=…&type=recovery, or ?token_hash=…&type=recovery)
+        if (callback.kind === "otp" || (callback.kind === "tokens" && callback.recovery === true)) {
+          return await recoveryReturn(callback);
         }
         if (callback.kind === "code") await client.exchangeCode(callback.code);
         else await client.setSessionFromTokens(callback);
@@ -432,19 +559,7 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
     async useExistingAccount() {
       const user = client.getUser();
       if (user?.anonymous) {
-        const uid = user.id;
-        const filter = `user_id=eq.${encodeURIComponent(uid)}`;
-        try {
-          await client.remove("daily_runs", filter);
-          await client.remove("telemetry_v2", filter);
-        } catch (error) {
-          log("warn", "cloud-guest-cleanup-failed", { kind: error?.kind ?? "server" });
-          if (error?.kind === "network") throw error;
-        }
-        const owners = readOwners();
-        for (const key of Object.keys(owners)) if (owners[key] === uid) delete owners[key];
-        writeOwners(owners);
-        writeQueue(readQueue().filter((job) => job.uid !== uid));
+        await releaseGuest(user.id);
         await client.signOut();
         log("info", "cloud-guest-released");
       }
@@ -458,8 +573,96 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
       await client.signOut();
       profile = null;
       storage.remove(PROFILE_KEY);
+      storage.remove(RECOVERY_KEY);
       prefsPushedFor = null;
+      carryName = null;
       log("info", "cloud-signed-out");
+      emit();
+    },
+
+    // ---- Email + Password. Each returns { ok: true, … } or { ok: false, error } with an error code of
+    // src/cloud/auth.js (AUTH_ERROR_CODES) and never throws. Inputs are checked before any request is sent.
+
+    /**
+     * Create an email + password account. "Confirm email" is off, so it comes back signed in:
+     * { ok: true, outcome: "signed-up" }. Should the project ever require a confirmation, there is no session yet:
+     * { ok: true, outcome: "confirm-email" } (the player confirms, then signs in).
+     */
+    async signUpWithEmail(email, password) {
+      const check = validateCredentials(email, password);
+      if (!check.ok) return check;
+      if (!isOnline()) return { ok: false, error: "offline" };
+      let result;
+      try {
+        result = await client.signUpWithPassword({ email: check.email, password });
+      } catch (error) {
+        return authFailure("signup", error);
+      }
+      if (!result.session) {
+        // with "Confirm email" on, an address that already has an account comes back without identities
+        if (result.identities === 0) return authFailure("signup", { code: "user_already_exists" });
+        log("info", "cloud-email-confirm-required");
+        return { ok: true, outcome: "confirm-email" };
+      }
+      return finishEmailSignIn(result.session, "signup");
+    },
+
+    /** Sign in with email + password: { ok: true, outcome: "signed-in" } or { ok: false, error }. */
+    async signInWithEmail(email, password) {
+      const check = validateCredentials(email, password);
+      if (!check.ok) return check;
+      if (!isOnline()) return { ok: false, error: "offline" };
+      let next;
+      try {
+        next = await client.signInWithPassword({ email: check.email, password });
+      } catch (error) {
+        return authFailure("signin", error);
+      }
+      return finishEmailSignIn(next, "signin");
+    },
+
+    /**
+     * Send the password recovery email; its link comes back to the page's own folder (redirectUrl(), the same
+     * address as the Google sign-in). { ok: true, email } even for an unknown address (the server does not say).
+     */
+    async requestPasswordReset(email) {
+      const check = validateEmail(email);
+      if (!check.ok) return check;
+      if (!isOnline()) return { ok: false, error: "offline" };
+      try {
+        await client.recoverPassword({ email: check.email, redirectTo: redirectUrl() });
+      } catch (error) {
+        return authFailure("reset", error);
+      }
+      log("info", "cloud-password-reset-sent");
+      return { ok: true, email: check.email };
+    },
+
+    /** Save the new password of the signed-in account (after a recovery link); ends the recovery mode. */
+    async updatePassword(newPassword) {
+      const check = validatePassword(newPassword);
+      if (!check.ok) return check;
+      if (!isOnline()) return { ok: false, error: "offline" };
+      const user = client.getUser();
+      if (!user || user.anonymous) return { ok: false, error: "session-expired" };
+      try {
+        await client.updateUser({ password: newPassword });
+      } catch (error) {
+        return authFailure("update", error);
+      }
+      storage.remove(RECOVERY_KEY);
+      log("info", "cloud-password-updated");
+      emit();
+      return { ok: true };
+    },
+
+    /** true while a recovery link's account still has to choose a new password. */
+    recoveryPending,
+
+    /** "Not now": stop asking for a new password (the player stays signed in). */
+    dismissRecovery() {
+      storage.remove(RECOVERY_KEY);
+      log("info", "cloud-recovery-dismissed");
       emit();
     },
 

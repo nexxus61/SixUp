@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Privacy Policy — SixUp</title>
-  <meta name="description" content="How SixUp, the daily sorting puzzle, collects, uses and deletes data, including optional Google sign-in.">
+  <meta name="description" content="How SixUp, the daily sorting puzzle, collects, uses and deletes data, including optional Google or email sign-in.">
   <meta name="theme-color" content="#0D1117">
   <meta name="color-scheme" content="dark light">
   <meta name="darkreader-lock">
@@ -13,14 +13,14 @@
   <meta property="og:site_name" content="SixUp">
   <meta property="og:url" content="https://nexxus61.github.io/SixUp/privacy.html">
   <meta property="og:title" content="Privacy Policy — SixUp">
-  <meta property="og:description" content="How SixUp, the free daily 6-card ranking trivia game, collects, uses and deletes data, including optional Google sign-in.">
+  <meta property="og:description" content="How SixUp, the free daily 6-card ranking trivia game, collects, uses and deletes data, including optional Google or email sign-in.">
   <meta property="og:image" content="https://nexxus61.github.io/SixUp/icons/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="SixUp logo with the title SixUp, the tagline Daily 6-Card Ranking Trivia, a Play Free button and six ranked cards">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Privacy Policy — SixUp">
-  <meta name="twitter:description" content="How SixUp, the free daily 6-card ranking trivia game, collects, uses and deletes data, including optional Google sign-in.">
+  <meta name="twitter:description" content="How SixUp, the free daily 6-card ranking trivia game, collects, uses and deletes data, including optional Google or email sign-in.">
   <meta name="twitter:image" content="https://nexxus61.github.io/SixUp/icons/og-card.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
@@ -128,7 +128,7 @@
     <main>
       <div class="doc" id="en" lang="en" data-lang-block="en" data-title="Privacy Policy — SixUp">
       <h1>Privacy Policy</h1>
-      <p class="meta">Effective date: 20 December 2026 · Applies to SixUp at
+      <p class="meta">Effective date: 21 December 2026 · Applies to SixUp at
         <a href="https://nexxus61.github.io/SixUp/">https://nexxus61.github.io/SixUp/</a></p>
 
       <section class="card card--summary" aria-labelledby="summary">
@@ -137,6 +137,7 @@
           <li>You can play SixUp without an account. Your game history and settings stay in your browser.</li>
           <li>If the online leaderboard is available, SixUp creates an <strong>anonymous guest session</strong> to save your daily scores.</li>
           <li><strong>Google sign-in is optional.</strong> If you choose it, SixUp receives your Google account email address and basic profile only (scopes <code>openid</code>, <code>email</code>, <code>profile</code>).</li>
+          <li><strong>Email &amp; password sign-in is optional too.</strong> If you create an account with your email address, it is used only to sign you in, sync your scores across devices and send you a password reset link when you ask for one. Your password is hashed and managed by Supabase Auth: SixUp never stores it and can never read it.</li>
           <li>Data is used only to run the game: score sync across devices, Daily / Weekly / Monthly leaderboards and difficulty calibration.</li>
           <li>No advertising, no ad trackers, no analytics cookies. We never sell, rent or share your personal data with third parties for their own purposes.</li>
           <li>You can delete your data at any time: email <a href="mailto:sametkadioglu1504@gmail.com">sametkadioglu1504@gmail.com</a>.</li>
@@ -174,21 +175,30 @@
         <p>Practice games, Sandbox games and unfinished games are never uploaded.</p>
 
         <h3>c) Google account data (only if you sign in with Google)</h3>
-        <p>Signing in with Google is entirely optional and only happens when you press “Sign in with Google”. If you do, Google shares with SixUp (through Supabase Auth) the data covered by the <code>openid</code>, <code>email</code> and <code>profile</code> scopes:</p>
+        <p>Signing in with Google is entirely optional and only happens when you press “Continue with Google”. If you do, Google shares with SixUp (through Supabase Auth) the data covered by the <code>openid</code>, <code>email</code> and <code>profile</code> scopes:</p>
         <ul>
           <li>your Google account <strong>email address</strong>;</li>
           <li>your <strong>basic profile</strong>: your Google account ID, name and profile picture URL.</li>
         </ul>
         <p>SixUp does not request access to your Gmail, contacts, Drive, calendar or any other Google data. Your email address and Google name are never shown on the leaderboard — only your chosen nickname is.</p>
 
-        <h3>d) Technical data</h3>
+        <h3>d) Email &amp; password account data (only if you sign in with email)</h3>
+        <p>Signing in with an email address and a password is entirely optional and only happens when you use “Continue with Email” in Settings. If you do, Supabase Auth stores:</p>
+        <ul>
+          <li>your <strong>email address</strong>, used only to sign you in, to keep your scores in sync across devices and, when you ask for it, to send you a password reset link;</li>
+          <li>your <strong>password, securely hashed</strong>: passwords are hashed (bcrypt) and managed solely by Supabase Auth. SixUp never stores your password, never sees it in plain text and cannot read it.</li>
+        </ul>
+        <p>Your email address is never sold, never used for marketing or newsletters and never shown on the leaderboard — only your chosen nickname is. The only email you receive is a password reset link you asked for.</p>
+
+        <h3>e) Technical data</h3>
         <p>Like any website, our hosting and database providers (GitHub Pages and Supabase) may process technical data such as your IP address and browser type in their server logs to deliver the service and protect it against abuse. SixUp does not use this data to identify or profile you.</p>
       </section>
 
       <section class="card" aria-labelledby="use">
         <h2 id="use">3. How the data is used</h2>
         <ul>
-          <li><strong>Cross-device score sync:</strong> to keep your results when you change device or browser (especially after Google sign-in);</li>
+          <li><strong>Cross-device score sync:</strong> to keep your results when you change device or browser (especially after signing in with Google or with your email);</li>
+          <li><strong>Account sign-in and recovery:</strong> to sign you in with Google or with your email address and password and, only when you ask for it, to email you a link to reset your password;</li>
           <li><strong>Leaderboards:</strong> to rank Daily, Weekly (best 5 of 7 days) and Monthly (best 20 of 30 days) scores;</li>
           <li><strong>Game difficulty calibration:</strong> to check, with aggregated gameplay statistics, that the Easy, Medium and Hard levels and their multipliers are fair.</li>
         </ul>
@@ -201,9 +211,9 @@
         <h2 id="third">4. Third-party infrastructure</h2>
         <p>SixUp relies on these service providers, who process data only on our behalf to run the game:</p>
         <ul>
-          <li><strong>Supabase</strong> — database and authentication (guest sessions, Google sign-in, scores, leaderboards). See the
+          <li><strong>Supabase</strong> — database and authentication (guest sessions, Google and email &amp; password sign-in, password hashing and password reset emails, scores, leaderboards). See the
             <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase Privacy Policy</a>.</li>
-          <li><strong>Google OAuth</strong> — optional “Sign in with Google”. See the
+          <li><strong>Google OAuth</strong> — optional “Continue with Google”. See the
             <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</li>
           <li><strong>GitHub Pages</strong> — hosting of the website files. See the
             <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>.</li>
@@ -213,7 +223,7 @@
 
       <section class="card" aria-labelledby="retention">
         <h2 id="retention">5. Storage, security and retention</h2>
-        <p>Data in the cloud database is protected by row-level security: each account can read and write only its own rows, and leaderboards expose only rank, nickname and score. Connections are encrypted (HTTPS). Cloud data is kept while your account exists and is deleted when you ask us to delete it (see below). Local data stays on your device until you clear it.</p>
+        <p>Data in the cloud database is protected by row-level security: each account can read and write only its own rows, and leaderboards expose only rank, nickname and score. Connections are encrypted (HTTPS). Passwords never reach SixUp's database: Supabase Auth keeps only a one-way hash of them. Cloud data is kept while your account exists and is deleted when you ask us to delete it (see below). Local data stays on your device until you clear it.</p>
       </section>
 
       <section class="card" aria-labelledby="rights">
@@ -221,18 +231,19 @@
         <ul>
           <li><strong>Sign out:</strong> open <em>Settings → Account &amp; Leaderboard</em> and press <em>Sign Out</em>. This ends the session on that device.</li>
           <li><strong>Clear local data:</strong> clear this site's data in your browser settings (for example “Clear browsing data → Cookies and site data”, or remove the SixUp Home Screen app). This deletes your local history, settings and Sync Key from that device.</li>
+          <li><strong>Reset your password:</strong> in <em>Settings → Account &amp; Leaderboard → Continue with Email</em>, choose <em>Forgot password?</em> and we email you a link to set a new one.</li>
           <li><strong>Revoke Google access:</strong> you can remove SixUp's access at any time from your Google Account at
             <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">myaccount.google.com/connections</a>.</li>
           <li><strong>Full account and cloud data deletion:</strong> email
             <a href="mailto:sametkadioglu1504@gmail.com?subject=SixUp%20data%20deletion%20request">sametkadioglu1504@gmail.com</a>
-            with the subject “SixUp data deletion request”, from the Google address you signed in with or with your nickname. We delete your account, profile, scores and telemetry within 30 days and confirm by email.</li>
+            with the subject “SixUp data deletion request”, from the email address of your account (Google or email sign-in) or with your nickname. We delete your account, profile, scores and telemetry within 30 days and confirm by email.</li>
           <li>You may also ask for a copy of your data or its correction at the same address. Depending on where you live (for example under the GDPR or Türkiye's KVKK), you may have further rights, including the right to complain to your data protection authority.</li>
         </ul>
       </section>
 
       <section class="card" aria-labelledby="children">
         <h2 id="children">7. Children</h2>
-        <p>SixUp is a general-audience puzzle and is not directed at children under 13. We do not knowingly collect personal data from children under 13; if you believe a child has signed in with Google, contact us and we will delete the data.</p>
+        <p>SixUp is a general-audience puzzle and is not directed at children under 13. We do not knowingly collect personal data from children under 13; if you believe a child has signed in with Google or created an account with an email address, contact us and we will delete the data.</p>
       </section>
 
       <section class="card" aria-labelledby="changes">
@@ -244,7 +255,7 @@
 
       <div class="doc" id="tr" lang="tr" data-lang-block="tr" data-title="Gizlilik Politikası — SixUp">
       <h1>Gizlilik Politikası</h1>
-      <p class="meta">Yürürlük tarihi: 20 Aralık 2026 ·
+      <p class="meta">Yürürlük tarihi: 21 Aralık 2026 ·
         <a href="https://nexxus61.github.io/SixUp/">https://nexxus61.github.io/SixUp/</a> adresindeki SixUp için geçerlidir</p>
 
       <section class="card card--summary" aria-labelledby="tr-summary">
@@ -253,6 +264,7 @@
           <li>SixUp'ı hesap açmadan oynayabilirsiniz. Oyun geçmişiniz ve ayarlarınız tarayıcınızda kalır.</li>
           <li>Çevrimiçi liderlik tablosu kullanılabiliyorsa SixUp, günlük skorlarınızı kaydetmek için <strong>anonim bir misafir oturumu</strong> oluşturur.</li>
           <li><strong>Google ile giriş isteğe bağlıdır.</strong> Bunu seçerseniz SixUp yalnızca Google hesabınızın e-posta adresini ve temel profil bilgilerinizi alır (<code>openid</code>, <code>email</code>, <code>profile</code> kapsamları).</li>
+          <li><strong>E-posta ve şifreyle giriş de isteğe bağlıdır.</strong> E-posta adresinizle hesap oluşturursanız adresiniz yalnızca giriş yapmanız, skorlarınızın cihazlar arasında eşitlenmesi ve istediğinizde size şifre sıfırlama bağlantısı gönderilmesi için kullanılır. Şifreniz Supabase Auth tarafından karma (hash) değeri alınarak saklanır ve yönetilir: SixUp şifrenizi asla saklamaz ve asla okuyamaz.</li>
           <li>Veriler yalnızca oyunu çalıştırmak için kullanılır: cihazlar arası skor senkronizasyonu, Günlük / Haftalık / Aylık liderlik tabloları ve zorluk kalibrasyonu.</li>
           <li>Reklam yok, reklam izleyicisi yok, analiz çerezi yok. Kişisel verilerinizi asla satmayız, kiralamayız veya üçüncü tarafların kendi amaçları için onlarla paylaşmayız.</li>
           <li>Verilerinizi dilediğiniz zaman sildirebilirsiniz: <a href="mailto:sametkadioglu1504@gmail.com">sametkadioglu1504@gmail.com</a> adresine e-posta gönderin.</li>
@@ -290,21 +302,30 @@
         <p>Pratik oyunları, Sandbox oyunları ve bitirilmemiş oyunlar hiçbir zaman yüklenmez.</p>
 
         <h3>c) Google hesabı verileri (yalnızca Google ile giriş yaparsanız)</h3>
-        <p>Google ile giriş tamamen isteğe bağlıdır ve yalnızca “Google ile Giriş Yap” düğmesine bastığınızda gerçekleşir. Giriş yaparsanız Google, <code>openid</code>, <code>email</code> ve <code>profile</code> kapsamlarına giren verileri (Supabase Auth aracılığıyla) SixUp ile paylaşır:</p>
+        <p>Google ile giriş tamamen isteğe bağlıdır ve yalnızca “Google ile Devam Et” düğmesine bastığınızda gerçekleşir. Giriş yaparsanız Google, <code>openid</code>, <code>email</code> ve <code>profile</code> kapsamlarına giren verileri (Supabase Auth aracılığıyla) SixUp ile paylaşır:</p>
         <ul>
           <li>Google hesabınızın <strong>e-posta adresi</strong>;</li>
           <li><strong>temel profil bilgileriniz</strong>: Google hesap kimliğiniz, adınız ve profil fotoğrafınızın URL'si.</li>
         </ul>
         <p>SixUp; Gmail, kişiler, Drive, takvim veya diğer Google verilerinize erişim istemez. E-posta adresiniz ve Google adınız liderlik tablosunda asla gösterilmez — yalnızca seçtiğiniz takma ad gösterilir.</p>
 
-        <h3>d) Teknik veriler</h3>
+        <h3>d) E-posta ve şifre hesabı verileri (yalnızca e-postayla giriş yaparsanız)</h3>
+        <p>E-posta adresi ve şifreyle giriş tamamen isteğe bağlıdır ve yalnızca Ayarlar'daki “E-posta ile Devam Et” seçeneğini kullandığınızda gerçekleşir. Kullanırsanız Supabase Auth şunları saklar:</p>
+        <ul>
+          <li><strong>e-posta adresiniz</strong>: yalnızca giriş yapmanız, skorlarınızın cihazlar arasında eşitlenmesi ve istediğinizde size şifre sıfırlama bağlantısı gönderilmesi için kullanılır;</li>
+          <li><strong>güvenli biçimde karma değeri alınmış şifreniz</strong>: şifreler karma (hash) değeri alınarak (bcrypt) saklanır ve yalnızca Supabase Auth tarafından yönetilir. SixUp şifrenizi asla saklamaz, düz metin olarak görmez ve okuyamaz.</li>
+        </ul>
+        <p>E-posta adresiniz asla satılmaz, pazarlama veya bülten için kullanılmaz ve liderlik tablosunda asla gösterilmez — yalnızca seçtiğiniz takma ad gösterilir. Alacağınız tek e-posta, sizin istediğiniz şifre sıfırlama bağlantısıdır.</p>
+
+        <h3>e) Teknik veriler</h3>
         <p>Her web sitesinde olduğu gibi barındırma ve veritabanı sağlayıcılarımız (GitHub Pages ve Supabase), hizmeti sunmak ve kötüye kullanıma karşı korumak için IP adresiniz ve tarayıcı türünüz gibi teknik verileri sunucu kayıtlarında işleyebilir. SixUp bu verileri sizi tanımlamak veya profilinizi çıkarmak için kullanmaz.</p>
       </section>
 
       <section class="card" aria-labelledby="tr-use">
         <h2 id="tr-use">3. Veriler nasıl kullanılır</h2>
         <ul>
-          <li><strong>Cihazlar arası skor senkronizasyonu:</strong> cihaz veya tarayıcı değiştirdiğinizde (özellikle Google ile girişten sonra) sonuçlarınızı korumak için;</li>
+          <li><strong>Cihazlar arası skor senkronizasyonu:</strong> cihaz veya tarayıcı değiştirdiğinizde (özellikle Google ile ya da e-postanızla giriş yaptıktan sonra) sonuçlarınızı korumak için;</li>
+          <li><strong>Hesaba giriş ve kurtarma:</strong> Google ile ya da e-posta adresiniz ve şifrenizle giriş yapmanızı sağlamak ve yalnızca siz istediğinizde şifrenizi sıfırlamanız için bir bağlantı e-postalamak için;</li>
           <li><strong>Liderlik tabloları:</strong> Günlük, Haftalık (7 günün en iyi 5'i) ve Aylık (30 günün en iyi 20'si) skorları sıralamak için;</li>
           <li><strong>Oyun zorluğu kalibrasyonu:</strong> Kolay, Orta ve Zor seviyelerin ve çarpanlarının adil olduğunu toplu oyun istatistikleriyle kontrol etmek için.</li>
         </ul>
@@ -317,9 +338,9 @@
         <h2 id="tr-third">4. Üçüncü taraf altyapı</h2>
         <p>SixUp, verileri yalnızca bizim adımıza ve oyunu çalıştırmak için işleyen şu hizmet sağlayıcılarını kullanır:</p>
         <ul>
-          <li><strong>Supabase</strong> — veritabanı ve kimlik doğrulama (misafir oturumları, Google ile giriş, skorlar, liderlik tabloları). Bkz.
+          <li><strong>Supabase</strong> — veritabanı ve kimlik doğrulama (misafir oturumları, Google ile ve e-posta ve şifreyle giriş, şifrelerin karma değeriyle saklanması ve şifre sıfırlama e-postaları, skorlar, liderlik tabloları). Bkz.
             <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase Gizlilik Politikası</a>.</li>
-          <li><strong>Google OAuth</strong> — isteğe bağlı “Google ile Giriş Yap”. Bkz.
+          <li><strong>Google OAuth</strong> — isteğe bağlı “Google ile Devam Et”. Bkz.
             <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Gizlilik Politikası</a>.</li>
           <li><strong>GitHub Pages</strong> — web sitesi dosyalarının barındırılması. Bkz.
             <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Gizlilik Bildirimi</a>.</li>
@@ -329,7 +350,7 @@
 
       <section class="card" aria-labelledby="tr-retention">
         <h2 id="tr-retention">5. Depolama, güvenlik ve saklama süresi</h2>
-        <p>Bulut veritabanındaki veriler satır düzeyinde güvenlikle (row-level security) korunur: her hesap yalnızca kendi satırlarını okuyup yazabilir ve liderlik tabloları yalnızca sıra, takma ad ve puanı gösterir. Bağlantılar şifrelidir (HTTPS). Bulut verileri hesabınız var olduğu sürece saklanır ve silinmesini istediğinizde silinir (aşağıya bakın). Yerel veriler, siz temizleyene kadar cihazınızda kalır.</p>
+        <p>Bulut veritabanındaki veriler satır düzeyinde güvenlikle (row-level security) korunur: her hesap yalnızca kendi satırlarını okuyup yazabilir ve liderlik tabloları yalnızca sıra, takma ad ve puanı gösterir. Bağlantılar şifrelidir (HTTPS). Şifreler SixUp'ın veritabanına hiç ulaşmaz: Supabase Auth yalnızca şifrelerin tek yönlü karma değerini tutar. Bulut verileri hesabınız var olduğu sürece saklanır ve silinmesini istediğinizde silinir (aşağıya bakın). Yerel veriler, siz temizleyene kadar cihazınızda kalır.</p>
       </section>
 
       <section class="card" aria-labelledby="tr-rights">
@@ -337,9 +358,10 @@
         <ul>
           <li><strong>Çıkış yapma:</strong> <em>Ayarlar → Hesap ve Liderlik</em> bölümünü açıp <em>Çıkış Yap</em>'a basın. Bu, o cihazdaki oturumu sonlandırır.</li>
           <li><strong>Yerel verileri temizleme:</strong> tarayıcı ayarlarınızdan bu sitenin verilerini temizleyin (örneğin “Tarama verilerini temizle → Çerezler ve site verileri” ya da Ana Ekran'daki SixUp uygulamasını kaldırarak). Bu, o cihazdaki yerel geçmişinizi, ayarlarınızı ve Eşitleme Anahtarınızı siler.</li>
+          <li><strong>Şifrenizi sıfırlama:</strong> <em>Ayarlar → Hesap ve Liderlik → E-posta ile Devam Et</em> bölümünde <em>Şifreni mi unuttun?</em> seçeneğine dokunun; yeni bir şifre belirlemeniz için size bir bağlantı e-postalarız.</li>
           <li><strong>Google erişimini iptal etme:</strong> SixUp'ın erişimini dilediğiniz zaman Google Hesabınızdan,
             <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">myaccount.google.com/connections</a> adresinden kaldırabilirsiniz.</li>
-          <li><strong>Hesabın ve tüm bulut verilerinin silinmesi:</strong> giriş yaptığınız Google adresinden ya da takma adınızı belirterek, “SixUp veri silme talebi” konulu bir e-postayı
+          <li><strong>Hesabın ve tüm bulut verilerinin silinmesi:</strong> hesabınızın e-posta adresinden (Google ile ya da e-postayla giriş) veya takma adınızı belirterek, “SixUp veri silme talebi” konulu bir e-postayı
             <a href="mailto:sametkadioglu1504@gmail.com?subject=SixUp%20veri%20silme%20talebi">sametkadioglu1504@gmail.com</a>
             adresine gönderin. Hesabınızı, profilinizi, skorlarınızı ve telemetri verilerinizi 30 gün içinde siler ve e-postayla onaylarız.</li>
           <li>Aynı adresten verilerinizin bir kopyasını veya düzeltilmesini de isteyebilirsiniz. Yaşadığınız yere bağlı olarak (örneğin AB Genel Veri Koruma Tüzüğü (GDPR) veya Türkiye'deki Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında), veri koruma otoritenize şikâyette bulunma hakkı da dahil olmak üzere başka haklarınız da olabilir.</li>
@@ -348,7 +370,7 @@
 
       <section class="card" aria-labelledby="tr-children">
         <h2 id="tr-children">7. Çocuklar</h2>
-        <p>SixUp genel kitleye yönelik bir bulmaca oyunudur ve 13 yaşından küçük çocuklara yönelik değildir. 13 yaşından küçük çocuklardan bilerek kişisel veri toplamayız; bir çocuğun Google ile giriş yaptığını düşünüyorsanız bizimle iletişime geçin, verileri sileriz.</p>
+        <p>SixUp genel kitleye yönelik bir bulmaca oyunudur ve 13 yaşından küçük çocuklara yönelik değildir. 13 yaşından küçük çocuklardan bilerek kişisel veri toplamayız; bir çocuğun Google ile giriş yaptığını ya da e-posta adresiyle hesap oluşturduğunu düşünüyorsanız bizimle iletişime geçin, verileri sileriz.</p>
       </section>
 
       <section class="card" aria-labelledby="tr-changes">

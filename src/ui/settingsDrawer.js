@@ -3,7 +3,8 @@
 // code) or, while the Sandbox is on, switch it off; see sandbox.js.
 // Phase 4B-4: every text through t(); a compact "Language / Dil: English | Türkçe" switch sits under the theme.
 // Phase 4C-1: when the cloud is configured, an "Account & Leaderboard" block (accountSection.js) follows; a cloud
-// admin (003_admin_role.sql) sees an Admin badge and an Open Sandbox / Sandbox Tools row there.
+// admin (003_admin_role.sql) sees an Admin badge and an Open Sandbox / Sandbox Tools row there. Continue with Google
+// and the collapsed Continue with Email (Email + Password, emailAuth.js) are its sign-in options.
 
 import { normalizeSyncKey } from "../engine/index.js";
 import { LANGUAGES, LANGUAGE_NAMES, i18n, legalPageHref, t } from "../i18n/index.js";
@@ -44,14 +45,18 @@ function adminErrorText(error) {
  *          onAdminUnlock: (code: string) => Promise<{ok: boolean, error?: string}>,
  *          onLanguage?: (code: "en"|"tr") => Promise<boolean>,
  *          account?: {cloud: object|null, onGoogle: () => Promise<void>, onSignOut: () => Promise<void>,
- *                     admin?: {isSandboxActive: () => boolean, onOpen: () => void}|null}|null}} deps
+ *                     admin?: {isSandboxActive: () => boolean, onOpen: () => void}|null,
+ *                     onRecovery?: () => void}|null,
+ *          accountCarry?: object|null}} deps
  *   account: only when the cloud is configured (cloud is null while it is still loading); account.admin: the
- *   Sandbox shortcut shown while a cloud admin is signed in (the 5 taps then open the Sandbox without the code).
- * @returns {{refreshAccount: (cloud?: object|null) => void}}
+ *   Sandbox shortcut shown while a cloud admin is signed in (the 5 taps then open the Sandbox without the code);
+ *   account.onRecovery: opens the Set New Password drawer; accountCarry: accountState() of the drawer this one
+ *   replaces (a language switch keeps an open email form, its typed text and its messages).
+ * @returns {{refreshAccount: (cloud?: object|null) => void, accountState: () => object|null}}
  */
 export function openSettings({ drawer, theme, store, copyText, toast, log, onHowTo, onFeedback, onVersionTap,
-                               onAdminUnlock, onLanguage, account = null }) {
-  const accountView = account ? renderAccountSection({ ...account, toast, log }) : null;
+                               onAdminUnlock, onLanguage, account = null, accountCarry = null }) {
+  const accountView = account ? renderAccountSection({ ...account, toast, log, carry: accountCarry }) : null;
 
   // ---- Appearance & Help
   const themeButtons = THEME_OPTIONS.map((option) => h("button", {
@@ -246,5 +251,5 @@ export function openSettings({ drawer, theme, store, copyText, toast, log, onHow
     version,
     adminBox);
   drawer.open();
-  return { refreshAccount: (cloud) => accountView?.refresh(cloud) };
+  return { refreshAccount: (cloud) => accountView?.refresh(cloud), accountState: () => accountView?.state() ?? null };
 }

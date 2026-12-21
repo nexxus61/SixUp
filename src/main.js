@@ -3,8 +3,8 @@
 // Easy / Medium / Hard levels with a daily maximum score multiplier (picked on the briefing, locked at Play).
 // Phase 4B-3e: each level can be played once a day (18 different cards); the day's best game counts.
 // No network calls besides the same-origin data files, unless the optional cloud is configured (Phase 4C-1:
-// src/cloud/ — guest / Google account, cloud saves with an offline queue, Daily / Weekly / Monthly leaderboards
-// and v2 telemetry; lazily loaded, the game never waits for it and works the same without it).
+// src/cloud/ — guest / Google / Email + Password account, cloud saves with an offline queue, Daily / Weekly /
+// Monthly leaderboards and v2 telemetry; lazily loaded, the game never waits for it and works the same without it).
 // Phase 4B-4: English / Türkçe (src/i18n/). The language only changes texts: switching it mid-game keeps the
 // game state, timer, shield and card order, and never changes the day's cards, levels or scores.
 
@@ -25,6 +25,7 @@ import { mountCountdown } from "./ui/countdown.js";
 import { createSimulatedCrash, renderCrashScreen } from "./ui/crashScreen.js";
 import { ICONS } from "./ui/dom.js";
 import { closeAllDialogs, createDrawer, wireDialog } from "./ui/drawer.js";
+import { openNewPassword } from "./ui/emailAuth.js";
 import { openFeedback } from "./ui/feedback.js";
 import { openLeaderboard } from "./ui/leaderboardDrawer.js";
 import { cardLabel, levelName, localTitle, rejectedDayMessage } from "./ui/labels.js";
@@ -79,8 +80,9 @@ if (epochReset.reset) logger.info("epoch-reset", { epoch: EPOCH_UTC, removed: ep
 store.getOrCreateSyncKey();                                 // anonymous recovery code (Settings, Phase 4C)
 
 // Phase 4C-1: the optional cloud (Supabase). Off without a configuration (src/cloud/config.js): then nothing is
-// loaded and no request is made. A return from Google (?code=… / #access_token=… / ?error=…) is taken off the URL
-// before anything reads it (?day= is kept).
+// loaded and no request is made. A return from Google (?code=… / #access_token=… / ?error=…) or from a password
+// recovery email (#access_token=…&type=recovery / ?token_hash=…&type=recovery) is taken off the URL before anything
+// reads it, so no token stays in the address bar or the history (?day= is kept; ?lang= was taken off above).
 const cloudConfig = pageCloudConfig(window);
 const authReturn = takeAuthCallback(window.location.href);
 if (authReturn) window.history.replaceState(window.history.state, "", authReturn.cleanUrl);
@@ -173,7 +175,8 @@ const theme = initTheme({ store, onChange: (change) => {
 } });
 const howto = wireDialog(els.howto);
 const DRAWER_TITLES = { archive: "archive.title", stats: "stats.title", settings: "settings.title",
-                        feedback: "feedback.title", tools: "tools.title", leaderboard: "lb.title" };
+                        feedback: "feedback.title", tools: "tools.title", leaderboard: "lb.title",
+                        password: "account.recovery.title" };
 const drawers = {
   archive: createDrawer({ id: "archive-drawer", title: t(DRAWER_TITLES.archive), className: "drawer--archive" }),
   stats: createDrawer({ id: "stats-drawer", title: t(DRAWER_TITLES.stats), className: "drawer--stats" }),
@@ -182,11 +185,13 @@ const drawers = {
   tools: createDrawer({ id: "sandbox-tools", title: t(DRAWER_TITLES.tools), className: "drawer--tools" }),
   leaderboard: createDrawer({ id: "leaderboard-drawer", title: t(DRAWER_TITLES.leaderboard),
                               className: "drawer--leaderboard" }),
+  password: createDrawer({ id: "password-drawer", title: t(DRAWER_TITLES.password), className: "drawer--password" }),
 };
 
 // ---------------------------------------------------------------- cloud (Phase 4C-1)
 let cloud = null;                                          // the sync controller once loaded
 let settingsView = null;                                   // the open Settings drawer (account block refresh)
+let passwordView = null;                                   // the open Set New Password drawer (recovery link)
 let leaderboardKind = "daily";
 const cloudLog = (level, event, detail) => logger.log(level, event, detail);
 const cloudReady = cloudConfig.enabled
@@ -216,6 +221,8 @@ if (!cloudConfig.enabled) adminGate.revokeAdmin();
 /** Account or sync state changed: refresh Settings; a Sandbox opened by an admin account closes with its access. */
 function onCloudChange() {
   if (drawers.settings.isOpen()) settingsView?.refreshAccount(cloud);
+  // the new password was saved, or the recovery session ended (sign-out, another account): nothing left to set
+  if (drawers.password.isOpen() && !cloud?.recoveryPending()) drawers.password.close();
   if (cloud) guard(revokeAdminSandbox)();
 }
 
@@ -224,11 +231,17 @@ function revokeAdminSandbox() {
   if (adminGate.revokeAdmin()) afterSandboxOff();
 }
 
-/** The outcome of a return from Google: a toast, or the move to the Google account that already has scores. */
+/**
+ * The outcome of a return from Google or from a password recovery email: a toast, the move to the Google account that
+ * already has scores, or the Set New Password drawer.
+ */
 async function afterAuthReturn({ outcome }) {
   if (outcome === "signed-in") showToast(t("account.signedInToast"), { type: "success" });
   else if (outcome === "linked") showToast(t("account.linkedToast"), { type: "success" });
   else if (outcome === "error") showToast(t("account.authFailed"), { type: "warning-red", ms: 4000 });
+  else if (outcome === "recovery") await showNewPassword();
+  else if (outcome === "link-expired") showToast(t("account.recovery.expired"), { type: "warning-red", ms: 6000 });
+  else if (outcome === "link-failed") showToast(t("account.recovery.failed"), { type: "warning-red", ms: 6000 });
   else if (outcome === "identity-taken") {
     showToast(t("account.switching"), { type: "warning-yellow", ms: 4000 });
     try {
@@ -920,14 +933,20 @@ async function signOutCloud() {
   showToast(t("account.signedOutToast"), { type: "success" });
 }
 
-function showSettings() {
+/**
+ * The Settings drawer. carry: the account block's state of the drawer this one replaces (a language switch keeps an
+ * open email form, what was typed in it and its messages, now in the new language).
+ */
+function showSettings({ carry = null } = {}) {
   logger.info("drawer-open", { name: "settings" });
   settingsView = openSettings({
     drawer: drawers.settings, theme, store, copyText, toast: showToast, log,
     account: cloudConfig.enabled ? {
       cloud, onGoogle: startGoogle, onSignOut: signOutCloud,
       admin: { isSandboxActive: () => sandbox.isActive(), onOpen: guard(openAdminTools) },
+      onRecovery: guard(showNewPassword),
     } : null,
+    accountCarry: carry,
     onHowTo: () => howto.open(),
     onFeedback: guard(() => {
       logger.info("drawer-open", { name: "feedback" });
@@ -952,6 +971,24 @@ function showSettings() {
     },
   });
   cloud?.refreshAdmin();                                       // a known answer is asked again only when due
+}
+
+/**
+ * Set New Password: opened by a password recovery link (or Settings → Set your new password while it is due). Saving
+ * or "Not now" closes it; a language switch draws it again with what was typed (carry).
+ */
+async function showNewPassword({ carry = null } = {}) {
+  const ready = cloud ?? await cloudReady;
+  if (!ready?.recoveryPending()) return;
+  logger.info("drawer-open", { name: "password" });
+  passwordView = openNewPassword({
+    drawer: drawers.password, cloud: ready, toast: showToast, log, carry,
+    onDone: () => drawers.password.close(),
+    onDismiss: () => {
+      ready.dismissRecovery();
+      drawers.password.close();
+    },
+  });
 }
 
 /** Settings → Open Sandbox / Sandbox Tools of a cloud admin (the gate checks the account again). */
@@ -1049,9 +1086,10 @@ function refreshLanguage() {
   else if (view === "loading") show("loading", renderLoading());
   if (drawers.settings.isOpen()) {
     const lang = i18n.getLanguage();
-    showSettings();
+    showSettings({ carry: settingsView?.accountState?.() ?? null });
     drawers.settings.el.querySelector(`[data-lang="${lang}"]`)?.focus();
   }
+  if (drawers.password.isOpen()) showNewPassword({ carry: passwordView?.state() ?? null });
   if (drawers.archive.isOpen()) showArchive();
   if (drawers.stats.isOpen()) showStats();
   if (drawers.tools.isOpen()) showSandboxTools();

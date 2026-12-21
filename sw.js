@@ -8,10 +8,12 @@
 //   - Images and icons: stale-while-revalidate (served from the cache, refreshed in the background).
 //
 // Never touched (the browser handles them as if there were no Service Worker):
-//   - anything that is not a GET, or not on this origin: Supabase (*.supabase.co: auth, REST, RPC), Google
-//     OAuth (accounts.google.com, …), Wikidata and GitHub links;
+//   - anything that is not a GET, or not on this origin: Supabase (*.supabase.co: auth — Google, Email + Password
+//     sign-in, the password recovery email and its /verify link —, REST, RPC), Google OAuth (accounts.google.com, …),
+//     Wikidata and GitHub links;
 //   - anything outside this scope;
-//   - URLs that carry an OAuth result (?code=, ?error=, ?access_token=, …): the app must read them live;
+//   - URLs that carry an OAuth or password recovery result (?code=, ?error=, ?access_token=, ?token_hash=,
+//     ?type=recovery, …): the app must read them live;
 //   - the Turkish share bridge tr/ (tr/index.html): it only redirects to ./?lang=tr, so the browser loads it
 //     itself (never the app shell in its place, which would break its ../ paths).
 //     (A "#access_token=…" fragment never reaches a Service Worker, and the page reads it itself.)
@@ -38,6 +40,7 @@ const SHELL = [
   "./data/manifest.json",
   "./data/i18n/tr.json",
   "./src/cloud/admin.js",
+  "./src/cloud/auth.js",
   "./src/cloud/config.js",
   "./src/cloud/index.js",
   "./src/cloud/leaderboard.js",
@@ -69,6 +72,7 @@ const SHELL = [
   "./src/ui/crashScreen.js",
   "./src/ui/dom.js",
   "./src/ui/drawer.js",
+  "./src/ui/emailAuth.js",
   "./src/ui/feedback.js",
   "./src/ui/labels.js",
   "./src/ui/leaderboardDrawer.js",

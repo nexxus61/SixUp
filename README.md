@@ -33,7 +33,7 @@ global leaderboards.
 - 🔍 **Tactical tools** — peek at a card's value (or a range on Hard) and compare two cards, for a small multiplier tax.
 - 🏆 **Global leaderboards** — **Daily**, **Weekly** (best 5 of 7 days) and **Monthly** (best 20 of 30 days).
   Every Daily run is checked on the server.
-- 🔐 **Optional Google Sign-In** — play as a guest, or sign in with Google to keep your scores on every device.
+- 🔐 **Optional sign-in** — play as a guest, or continue with Google or with an email and password to keep your scores on every device.
 - 🌍 **English & Turkish** — switch any time in *Settings → Language / Dil*.
 - 📱 **Offline-ready app (PWA)** — add it to your Home Screen; after the first visit it opens even without a connection.
 - 📊 **Streaks, stats, a 7-day practice archive** and a spoiler-free share card to challenge your friends.
@@ -95,7 +95,7 @@ arkadaşlarınla paylaşınca da Türkçe önizleme kartı görünür.
   başlar: kilitler el bitene kadar sonuç göstermez.
 - 🔍 **Taktik araçlar:** bir kartın değerine (Zor'da bir aralığa) bak ya da iki kartı karşılaştır; küçük bir çarpan vergisi karşılığında.
 - 🏆 **Küresel liderlik tabloları:** **Günlük**, **Haftalık** (7 günün en iyi 5'i) ve **Aylık** (30 günün en iyi 20'si).
-- 🔐 **İsteğe bağlı Google ile giriş:** misafir olarak oyna ya da skorlarını her cihazda görmek için Google ile giriş yap.
+- 🔐 **İsteğe bağlı giriş:** misafir olarak oyna ya da skorlarını her cihazda görmek için Google ile veya e-posta ve şifreyle giriş yap.
 - 🌍 **Türkçe ve İngilizce:** *Ayarlar → Language / Dil* bölümünden istediğin zaman değiştir.
 - 📱 **Çevrimdışı çalışan uygulama (PWA):** ilk ziyaretten sonra bağlantı olmadan da açılır. Reklam ve izleyici yok.
 
@@ -130,7 +130,8 @@ gerçek değerler açılır. Her gün 00:00 UTC'de (Türkiye saatiyle 03:00) yen
 ## Privacy
 
 You can play without an account; your history stays in your browser. The optional online leaderboard uses an
-anonymous guest session, and Google Sign-In is only used if you choose it. No ads, no ad trackers, no analytics
+anonymous guest session, and Google Sign-In or Email + Password sign-in is only used if you choose it (passwords are
+hashed and managed by Supabase Auth; SixUp never sees them). No ads, no ad trackers, no analytics
 cookies. Details: [Privacy Policy](https://nexxus61.github.io/SixUp/privacy.html) ·
 [Terms of Service](https://nexxus61.github.io/SixUp/terms.html).
 
@@ -191,7 +192,7 @@ Data standards: [docs/data-pipeline-standards.md](docs/data-pipeline-standards.m
 ### Supabase (leaderboard, optional)
 
 Follow [docs/supabase-setup.md](docs/supabase-setup.md): run the SQL migrations in
-[`supabase/migrations/`](supabase/migrations/) in order, enable Anonymous + Google sign-in, then put the project
+[`supabase/migrations/`](supabase/migrations/) in order, enable Anonymous, Google and Email (password) sign-in, then put the project
 URL and **anon** key in [`src/cloud/config.js`](src/cloud/config.js). Never commit a `service_role` key.
 
 ### Documentation
