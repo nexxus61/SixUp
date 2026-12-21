@@ -73,6 +73,11 @@ export const ICONS = Object.freeze({
   eyeOff: svg('<path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-2.9 3.9M6.6 6.6A17.4 17.4 0 0 0 2 12'
               + 's3.6 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/>'),
   key: svg('<circle cx="7.5" cy="15.5" r="4"/><path d="m10.4 12.6 9.1-9.1M16 7l3 3M18.5 4.5l2 2"/>'),
+  // v2.7.0 app updates: the "New update ready" arrow (the 6↑ arrow in a ring), "Check for updates" and "Up to date"
+  update: svg('<circle cx="12" cy="12" r="9"/><path d="M12 16.5V7.5M8 11.5l4-4 4 4"/>'),
+  refresh: svg('<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/>'
+               + '<path d="M20 20.5V16h-4.5"/>'),
+  check: svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
   // the multicolour "G" of a Sign in with Google button (Google's sign-in branding)
   google: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">'
     + '<path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.4 0 24 0 14.6 0 6.6 5.4 2.6 13.3l8 6.2C12.5 13.6 17.8 9.5 24 9.5z"/>'

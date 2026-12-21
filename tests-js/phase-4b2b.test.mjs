@@ -183,10 +183,10 @@ test("logger: diagnostic snapshot, log lines and crash report", () => {
   });
   assert.equal(snap.log.length, SNAPSHOT_LOG_ENTRIES);
   assert.equal(snap.browser, "Safari 18.2 · iOS");
-  assert.equal(snap.appVersion, "0.4.2");
+  assert.equal(snap.appVersion, APP_VERSION);
   assert.deepEqual(Object.keys(snap).sort(), ["appVersion", "browser", "categoryId", "dayNumber", "log", "mode", "theme", "viewport"]);
   const text = formatSnapshot(snap);
-  assert.match(text, /^App: SixUp v0\.4\.2$/m);
+  assert.ok(text.split("\n").includes(`App: SixUp v${APP_VERSION}`));
   assert.match(text, /^Puzzle: Day #5 · daily · capital-latitude$/m);
   assert.match(text, /^Recent log \(20\):$/m);
   assert.ok(!text.includes(KEY));
@@ -208,7 +208,7 @@ test("feedback: bug and idea reports are formatted and never leak the key or ans
   const snap = createDiagnosticSnapshot({ appVersion: APP_VERSION, dayNumber: 5, mode: "daily", entries: log.entries() });
   const bug = formatReport({ kind: "bug", summary: "Board  jumps", details: `It broke. My key: ${KEY}`, snapshot: snap });
   assert.match(bug, /^### Bug report\n\n\*\*Summary:\*\* Board jumps\n/);
-  assert.match(bug, /\*\*Diagnostic snapshot\*\*\n```\nApp: SixUp v0\.4\.2/);
+  assert.ok(bug.includes(`**Diagnostic snapshot**\n\`\`\`\nApp: SixUp v${APP_VERSION}\n`));
   assert.ok(bug.includes(`My key: ${REDACTED_KEY}`));
   for (const secret of [KEY, "4321", "4398", '"A","B","C"']) assert.ok(!bug.includes(secret), secret);
   const idea = formatReport({ kind: "idea", summary: "Dark sky theme", details: "Stars!", snapshot: snap });
@@ -547,7 +547,7 @@ test("shell: 3-icon top bar (+ the Leaderboard trophy, hidden until the cloud is
   assert.ok(html.includes('dark ? "#0D1117" : "#F8FAFC"'), "pre-paint theme colours match theme.js");
   assert.deepEqual(THEME_COLORS, { dark: "#0D1117", light: "#F8FAFC" });
   assert.deepEqual(THEME_OPTIONS.map((o) => o.label), ["System", "Dark", "Light"]);
-  assert.equal(APP_VERSION, "0.4.2");
+  assert.match(APP_VERSION, /^\d+\.\d+\.\d+$/, "SemVer (v2.7.0: tests-js/app-updater.test.mjs)");
   const css = readFileSync(join(ROOT, "src", "styles", "main.css"), "utf8");
   for (const v of [".sandbox-bar", ".mode-strip", "html.is-scroll-locked", ".crash__card", ".kpi-grid", ".archive-row",
                    "grid-template-areas"]) {

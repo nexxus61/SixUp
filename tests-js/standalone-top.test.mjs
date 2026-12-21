@@ -90,6 +90,7 @@ test("the top-bar logo is the static badge (no ambient glow next to the status b
   assert.doesNotMatch(/\n\.topbar \{([^}]*)\}/.exec(CSS)[1], /shadow|gradient/);
 });
 
-test("sw.js: cache v4 or later so installed apps fetch the new standalone frame", () => {
-  assert.ok(Number(/^const CACHE_VERSION = (\d+);$/m.exec(read("sw.js"))[1]) >= 4);
+test("sw.js: a cache newer than v4 (SemVer since v2.7.0) so installed apps fetch the new standalone frame", () => {
+  const [, major, minor] = /^const APP_VERSION = "(\d+)\.(\d+)\.(\d+)";$/m.exec(read("sw.js")).map(Number);
+  assert.ok(major > 2 || (major === 2 && minor >= 7), "sixup-v2.7.0 or later replaces the numeric sixup-v4 cache");
 });

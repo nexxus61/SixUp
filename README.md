@@ -154,7 +154,7 @@ optional **Supabase** project for the anonymous leaderboard. The project rules a
 | User interface | [`src/ui/`](src/ui/), [`src/main.js`](src/main.js), [`src/styles/`](src/styles/) | Mobile-first board, drawers (Archive, Stats, Leaderboard, Settings), share card, theme |
 | Languages | [`src/i18n/`](src/i18n/), [`data/i18n/`](data/i18n/) | English + Türkçe UI strings; Turkish card names built from Wikidata |
 | Cloud (optional) | [`src/cloud/`](src/cloud/), [`supabase/migrations/`](supabase/migrations/) | Fetch-only Supabase client, loaded only when [`src/cloud/config.js`](src/cloud/config.js) holds a project URL and anon key |
-| PWA | [`manifest.webmanifest`](manifest.webmanifest), [`sw.js`](sw.js), [`src/pwa.js`](src/pwa.js), [`icons/`](icons/) | Versioned offline cache; never touches Supabase / Google requests |
+| PWA | [`manifest.webmanifest`](manifest.webmanifest), [`sw.js`](sw.js), [`src/pwa.js`](src/pwa.js), [`src/pwa/updater.js`](src/pwa/updater.js), [`src/version.js`](src/version.js), [`icons/`](icons/) | Offline cache named after the app version (SemVer, `sixup-v2.7.0`); one-tap **Update** banner and Settings → App & Updates; never touches Supabase / Google requests |
 | Data pool | [`data/categories/`](data/categories/), [`data/manifest.json`](data/manifest.json) | 31 categories, 3,517 verified items with Wikidata sources and fame percentiles |
 | Data pipeline | [`scripts/`](scripts/), [`.github/workflows/`](.github/workflows/) | Python fetchers, validator, fame enrichment, Turkish names, telemetry export |
 | Legal pages | [`privacy.html`](privacy.html), [`terms.html`](terms.html) | English by default, full Turkish text behind the EN / TR switch |

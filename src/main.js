@@ -7,6 +7,9 @@
 // Monthly leaderboards and v2 telemetry; lazily loaded, the game never waits for it and works the same without it).
 // Phase 4B-4: English / Türkçe (src/i18n/). The language only changes texts: switching it mid-game keeps the
 // game state, timer, shield and card order, and never changes the day's cards, levels or scores.
+// v2.7.0: one-tap in-app updates (src/pwa/updater.js + src/ui/appUpdate.js): a new release waits in the Service
+// Worker, a "New update ready" banner shows outside a hand (never on the board), Settings → App & Updates checks on
+// demand; applying reloads once and keeps every save, the account session, the language and the theme.
 
 import {
   createGameState, DIFFICULTY_LEVELS, EPOCH_UTC, formatDuration, getDayNumber, getPublicView, isV2Puzzle, lockSlot,
@@ -18,6 +21,7 @@ import {
 import { i18n, legalPageHref, t, takeLanguageParam, tn } from "./i18n/index.js";
 import { pageCloudConfig, takeAuthCallback } from "./cloud/config.js";
 import { CLASSIC_SLOT, cleanHistoryEntry, createLocalStore, summarizeFinishedState } from "./storage/localStore.js";
+import { createUpdateBanner } from "./ui/appUpdate.js";
 import { openArchive } from "./ui/archiveDrawer.js";
 import { createBoard } from "./ui/board.js";
 import { copyText } from "./ui/clipboard.js";
@@ -48,7 +52,7 @@ import {
 } from "./utils/logger.js";
 import { pickDayBest } from "./utils/dayBest.js";
 import { APP_VERSION } from "./version.js";
-import { registerServiceWorker } from "./pwa.js";
+import { createUpdater } from "./pwa/updater.js";
 
 const FINISH_DELAY_MS = 900;
 const $ = (id) => document.getElementById(id);
@@ -176,6 +180,12 @@ const theme = initTheme({ store, onChange: (change) => {
   cloud?.pushPreferences();
 } });
 const howto = wireDialog(els.howto);
+
+// ---------------------------------------------------------------- app updates (v2.7.0)
+// The updater only offers a release that waits behind an older Service Worker; the banner stays away from the board.
+const updater = createUpdater({ log: (level, event, detail) => logger[level]?.(event, detail) });
+const updateBanner = createUpdateBanner({ updater, settingsButton: els.settingsBtn, before: $("site-footer"),
+                                         log: (event, detail) => logger.info(event, detail) });
 const DRAWER_TITLES = { archive: "archive.title", stats: "stats.title", settings: "settings.title",
                         feedback: "feedback.title", tools: "tools.title", leaderboard: "lb.title",
                         password: "account.recovery.title" };
@@ -545,6 +555,9 @@ function show(view, node) {
   app.stopCountdown = null;
   els.app.dataset.view = view;
   els.main.replaceChildren(node);
+  // a hand on the board: the update banner is held (shown again on the finish screen) and no reload may happen
+  updater.setInRound(view === "board");
+  updateBanner.relayout();                                     // a new screen: float or dock the banner again
 }
 
 function route() {
@@ -960,6 +973,12 @@ function showSettings({ carry = null } = {}) {
       onRecovery: guard(showNewPassword),
     } : null,
     accountCarry: carry,
+    updates: {
+      updater,
+      // no Service Worker here: a plain reload is offered only when saved progress survives it and no hand is on
+      canReload: () => store.persistent && els.app.dataset.view !== "board",
+      onReload: () => window.location.reload(),
+    },
     onHowTo: () => howto.open(),
     onFeedback: guard(() => {
       logger.info("drawer-open", { name: "feedback" });
@@ -1090,6 +1109,7 @@ function applyStaticTexts() {
  */
 function refreshLanguage() {
   applyStaticTexts();
+  updateBanner.refresh();                                      // banner texts, the gear's "update ready" label
   for (const [name, drawer] of Object.entries(drawers)) drawer.relabel(t(DRAWER_TITLES[name]));
   renderChrome();
   const view = els.app.dataset.view;
@@ -1140,4 +1160,4 @@ logger.info("app-open", {
 });
 if (!store.persistent) logger.warn("storage-unavailable");
 guard(boot)();
-registerServiceWorker({ log: (level, event, detail) => logger[level]?.(event, detail) });
+updater.start();                                             // registers ./sw.js after load, then watches for updates

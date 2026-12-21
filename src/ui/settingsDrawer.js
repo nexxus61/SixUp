@@ -5,12 +5,15 @@
 // Phase 4C-1: when the cloud is configured, an "Account & Leaderboard" block (accountSection.js) follows; a cloud
 // admin (003_admin_role.sql) sees an Admin badge and an Open Sandbox / Sandbox Tools row there. Continue with Google
 // and the collapsed Continue with Email (Email + Password, emailAuth.js) are its sign-in options.
+// v2.7.0: the last block, App & Updates (appUpdate.js), shows "SixUp v2.7.0" (still the 5-tap version line) and one
+// button: Check for updates → Checking... → Up to date (v2.7.0) / Offline — try again later / Update now.
 
 import { normalizeSyncKey } from "../engine/index.js";
 import { LANGUAGES, LANGUAGE_NAMES, i18n, legalPageHref, t } from "../i18n/index.js";
 import { APP_VERSION } from "../version.js";
 import { h, ICONS } from "./dom.js";
 import { renderAccountSection } from "./accountSection.js";
+import { renderUpdateSection } from "./appUpdate.js";
 import { THEME_OPTIONS } from "./theme.js";
 import { INVALID_ADMIN_CODE } from "./sandbox.js";
 
@@ -47,15 +50,17 @@ function adminErrorText(error) {
  *          account?: {cloud: object|null, onGoogle: () => Promise<void>, onSignOut: () => Promise<void>,
  *                     admin?: {isSandboxActive: () => boolean, onOpen: () => void}|null,
  *                     onRecovery?: () => void}|null,
- *          accountCarry?: object|null}} deps
+ *          accountCarry?: object|null,
+ *          updates?: {updater: object, canReload?: () => boolean, onReload?: () => void}|null}} deps
  *   account: only when the cloud is configured (cloud is null while it is still loading); account.admin: the
  *   Sandbox shortcut shown while a cloud admin is signed in (the 5 taps then open the Sandbox without the code);
  *   account.onRecovery: opens the Set New Password drawer; accountCarry: accountState() of the drawer this one
- *   replaces (a language switch keeps an open email form, its typed text and its messages).
+ *   replaces (a language switch keeps an open email form, its typed text and its messages); updates: the app updater
+ *   (src/pwa/updater.js) behind the App & Updates button (without it only the version line shows).
  * @returns {{refreshAccount: (cloud?: object|null) => void, accountState: () => object|null}}
  */
 export function openSettings({ drawer, theme, store, copyText, toast, log, onHowTo, onFeedback, onVersionTap,
-                               onAdminUnlock, onLanguage, account = null, accountCarry = null }) {
+                               onAdminUnlock, onLanguage, account = null, accountCarry = null, updates = null }) {
   const accountView = account ? renderAccountSection({ ...account, toast, log, carry: accountCarry }) : null;
 
   // ---- Appearance & Help
@@ -205,7 +210,7 @@ export function openSettings({ drawer, theme, store, copyText, toast, log, onHow
     adminInput.focus();
   });
 
-  // ---- Version line (Admin Access / Sandbox trigger)
+  // ---- Version line (Admin Access / Sandbox trigger), at the top of App & Updates
   const version = h("button", {
     class: "version-line", type: "button", id: "version-line", "aria-label": t("settings.version", { version: APP_VERSION }),
     text: `SixUp v${APP_VERSION}`,
@@ -216,6 +221,10 @@ export function openSettings({ drawer, theme, store, copyText, toast, log, onHow
       adminInput.focus();
     },
   });
+  const appSection = updates?.updater
+    ? renderUpdateSection({ ...updates, versionEl: version, log })
+    : { el: h("section", { class: "settings-block app-update", id: "settings-app", "aria-labelledby": "set-app" },
+        h("h3", { class: "settings-block__title", id: "set-app", text: t("settings.app") }), version) };
 
   drawer.setContent(
     h("section", { class: "settings-block", "aria-labelledby": "set-appearance" },
@@ -248,7 +257,7 @@ export function openSettings({ drawer, theme, store, copyText, toast, log, onHow
         h("span", { class: "row-btn__icon", "aria-hidden": "true", html: ICONS.document }),
         h("span", { class: "row-btn__text", text: t("settings.terms") }),
         h("span", { class: "row-btn__chev", "aria-hidden": "true", html: ICONS.chevron }))),
-    version,
+    appSection.el,
     adminBox);
   drawer.open();
   return { refreshAccount: (cloud) => accountView?.refresh(cloud), accountState: () => accountView?.state() ?? null };
