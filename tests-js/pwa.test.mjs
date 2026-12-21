@@ -318,7 +318,7 @@ test("sw.js: network first for pages, JS and JSON (fresh copy cached), cache fal
   } });
   await sw.lifecycle("install");
   await sw.lifecycle("activate");
-  const shell = [...sw.caches.store.get("sixup-v1").keys()];
+  const shell = [...sw.caches.store.get("sixup-v2").keys()];
   assert.ok(shell.includes(SCOPE) && shell.includes(`${SCOPE}index.html`) && shell.includes(`${SCOPE}src/main.js`));
   const categories = JSON.parse(read("data/manifest.json")).categories.map((c) => `${SCOPE}${c.file}`);
   assert.ok(categories.length > 0 && categories.every((url) => shell.includes(url)), "category files precached");

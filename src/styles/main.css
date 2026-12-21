@@ -2,14 +2,15 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html, body { margin: 0; height: 100%; }
+/* The root and the body both carry the theme background: iOS / iPadOS Home Screen web apps (and Safari 26) take the
+   status-bar and overscroll colour from the html / body background, and a transparent root shows as #000000. */
+html, body { margin: 0; height: 100%; background-color: var(--bg); }
 
 /* Phase 4B-4: while Türkçe is still loading (index.html set lang="tr" before the first paint), the static English
    texts stay invisible, so the page never flashes English; src/i18n/index.js adds .i18n-ready once a language is on. */
 html[lang="tr"]:not(.i18n-ready) :is([data-i18n], [data-i18n-html], .i18n-wait) { visibility: hidden; }
 
 body {
-  background: var(--bg);
   color: var(--text);
   font-family: var(--font);
   font-size: 16px;
