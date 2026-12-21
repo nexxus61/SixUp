@@ -2,7 +2,7 @@
 
 SixUp runs without any server: until a Supabase project is configured, the game keeps everything in `localStorage`,
 loads no cloud code and makes no request outside its own data files. These three steps in the
-[Supabase Dashboard](https://supabase.com/dashboard) turn on guest / Google accounts, cloud saves, the
+[Supabase Dashboard](https://supabase.com/dashboard) turn on guest / Google / Email + Password accounts, cloud saves, the
 Daily / Weekly / Monthly leaderboards and the v2 telemetry. The free plan is enough.
 
 Before you start: create a project (Dashboard → **New project**), pick a region close to your players and keep the
@@ -43,11 +43,11 @@ The leaderboards: **Daily** = a player's best final score of the day (`MAX` over
 of their best **5** day scores in the last 7 days; **Monthly** = the sum of their best **20** day scores in the last
 30 days. Ties share a rank. The top 50 rows are returned, plus the caller's own row when it is lower.
 
-## Step 2 — Turn on Anonymous and Google sign-in
+## Step 2 — Turn on Anonymous, Google and Email + Password sign-in
 
 1. **Authentication → Sign In / Providers** (called *Providers* in older dashboards):
    - turn on **Allow anonymous sign-ins** (players start as guests with zero friction);
-   - turn on **Allow manual linking** (a guest who taps *Sign in with Google* keeps the same account and scores).
+   - turn on **Allow manual linking** (a guest who taps *Continue with Google* keeps the same account and scores).
 2. **Google** provider → **Enable**. It needs an OAuth client from the
    [Google Cloud Console](https://console.cloud.google.com/apis/credentials):
    - *Create credentials → OAuth client ID → Web application*;
@@ -62,6 +62,49 @@ of their best **5** day scores in the last 7 days; **Monthly** = the sum of thei
 4. Recommended: **Authentication → Rate Limits** keeps the default 30 anonymous sign-ins per hour per IP; enable
    **Attack Protection → CAPTCHA** if guest accounts are abused. Guests are created only when a player finishes a
    daily game (or saves a nickname), never for a visit.
+
+### Email + Password
+
+Players can also create an account with an email address and a password (**Settings → Account & Leaderboard →
+Continue with Email**: *Sign In* / *Create Account*, *Forgot password?*). The game expects these settings:
+
+1. **Authentication → Sign In / Providers → Email**:
+
+   | Setting | Value | Why |
+   |---|---|---|
+   | **Enable Email provider** | On | Email + Password sign-in and sign-up |
+   | **Confirm email** | **Off** | *Create Account* returns a session at once: the player is signed in immediately |
+   | **Enable magic links and email OTP** | Off | The game only follows the password recovery link |
+   | **Secure email change** / **Secure password change** / **Require current password when updating** | Off | *Set New Password* after a recovery link needs only the recovery session |
+   | **Minimum password length** | **6** | The game checks the same minimum (`PASSWORD_MIN` in `src/cloud/auth.js`) before sending anything |
+   | **Password requirements** | None | No character rules; a server refusal still shows a clear message |
+
+   If **Confirm email** is ever turned on, the game keeps working: *Create Account* then says "check your inbox to
+   confirm your email, then sign in" instead of signing the player in.
+2. **Authentication → URL Configuration**: the same **Redirect URLs** as Google (step 2.3). The password reset email
+   sends the player back to the folder the game is served from (`https://nexxus61.github.io/SixUp/`); an address
+   missing from the list falls back to the **Site URL**.
+3. **Authentication → Emails → Templates → Reset Password**: keep the default template (`{{ .ConfirmationURL }}`).
+   Its link returns as `…/SixUp/#access_token=…&type=recovery`, which works in whatever browser opens the email.
+   A custom template may use `{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=recovery` instead; the game handles
+   both. A link that was already used or has expired returns with `error_code=otp_expired`: the game says so and
+   asks for a new link.
+4. **Authentication → Emails → SMTP Settings**: Supabase's built-in email service is meant for testing — it only
+   delivers to the project's team members and is strictly rate limited. For players to receive password reset
+   emails, set up a custom SMTP server (any transactional email provider). Sign-up and sign-in send no email while
+   **Confirm email** is off.
+5. **Authentication → Rate Limits**: the defaults are fine. A limit reached returns HTTP 429; the game shows "Too many
+   attempts. Wait a few minutes and try again, or continue with Google."
+
+Security notes:
+
+- Passwords never reach SixUp's tables or the game's storage: Supabase Auth keeps only a bcrypt hash. The game keeps
+  the session tokens in `sixup:v1:cloud:session`, exactly like a Google session, and never logs an email or a password.
+- An email account can never become an admin by itself: `public.is_admin()` (`003_admin_role.sql`) checks only
+  `auth.uid()` against `sixup_private.admins`, never an email address (see *Admin accounts*).
+- With **Confirm email** off, creating an account does not prove that the player owns the address. Grant admin rights
+  only to an account you checked is yours (see *Admin accounts*), and turn **Confirm email** on if a confirmed address
+  matters to you.
 
 Optional clean-up of old guests that never uploaded a result (deleting an `auth.users` row deletes its runs, so keep
 the `not exists`):
@@ -99,8 +142,20 @@ never holds an admin e-mail or id: it asks the server `is_admin()` and the serve
    and press **Run** (after 001 and 002; running it again is safe and keeps the admins). It creates the private table
    `sixup_private.admins` (not exposed by the API; no client role can read or write it) and the function
    `public.is_admin()` (`SECURITY DEFINER`, callable by signed-in users only; a guest is never an admin).
-2. The admin signs in once in the game with **Sign in with Google**, so the account exists in `auth.users`.
-3. **SQL Editor**, with the admin's e-mail:
+2. The admin signs in once in the game (**Continue with Google**, or **Continue with Email**), so the account exists
+   in `auth.users`.
+3. **SQL Editor**: first check that the account is really the admin's (it was created by their own sign-in and
+   lists only the sign-in methods they use — while **Confirm email** is off, anyone can create an email + password
+   account for any address):
+
+   ```sql
+   select u.id, u.email, u.created_at, array_agg(i.provider order by i.created_at) as providers
+   from auth.users u left join auth.identities i on i.user_id = u.id
+   where lower(u.email) = lower('you@example.com') and not u.is_anonymous
+   group by u.id;
+   ```
+
+   Then grant it, with the admin's e-mail (or `values ('<uuid>', 'owner')` with the id you checked):
 
    ```sql
    insert into sixup_private.admins (user_id, note)
@@ -131,9 +186,23 @@ Sandbox never writes saves or uploads anything, so nothing on the server depends
 - **First sign-in on a device.** Every local v2 result nobody has uploaded yet goes to the account. Results of the
   account come back into the local history, so Stats on a new device show them (validated and rescored like any
   local result).
-- **Guest → Google.** *Sign in with Google* links Google to the guest account (same id, same scores). If that Google
+- **Guest → Google.** *Continue with Google* links Google to the guest account (same id, same scores). If that Google
   account already has SixUp scores, the guest's cloud rows are removed and its local results are uploaded to the
   Google account after the sign-in. *Sign Out* keeps the local history; a new guest never re-uploads it.
+- **Email + Password.** *Create Account* (`POST /auth/v1/signup`) and *Sign In* (`POST /auth/v1/token?grant_type=password`)
+  check the address and the 6-character minimum first, then keep the returned session exactly like a Google one
+  (same storage, same account view, nickname, sync line, leaderboard name and Sign Out) and run a sync round
+  (upload, pull, profile, `is_admin()`). A guest of the device is handed over as in the Google case: its cloud rows
+  are removed, its local results go up to the email account, and a new account also takes over its nickname.
+  Access tokens refresh the same way for both kinds of account, and *Sign Out* ends either session.
+- **Forgot password?** sends `POST /auth/v1/recover` with `redirect_to` = the game's folder (the same address as the
+  Google sign-in). The email's link signs the player in on return and opens **Set New Password**
+  (`PUT /auth/v1/user`); the tokens are taken off the address bar with `history.replaceState` before anything else
+  reads them (a `?lang=` link is handled first, a Google `?code=` return is untouched), and the Service Worker never
+  answers those URLs. "Not now" keeps the player signed in; Settings shows *Set your new password* for one hour.
+- **Errors** reach the player as short messages in their language (invalid email, password shorter than 6
+  characters, wrong email or password, email already registered → sign in or continue with Google, too many attempts
+  (429) → wait or continue with Google, offline, or a generic "Something went wrong"), never as raw server text.
 - **Telemetry.** Each v2 hand also writes a `telemetry_v2` row (errors, shields, `k`, the snapshot at the 2nd error,
   `mV1`, `shadowScoreV1`, the untaxed v2 final, tools and what they showed). Export it for the ΔM / C* calibration
   (docs/game-rules.md §7, §11) with:
@@ -157,3 +226,7 @@ Sandbox never writes saves or uploads anything, so nothing on the server depends
 | Scores stay "waiting to sync" | **Allow anonymous sign-ins** is off, or the SQL of step 1 has not run |
 | `cloud-job-dropped` with code `23514` in the log | The server refused an impossible run (see the table in step 1) |
 | No **Admin** badge for an admin | `003_admin_role.sql` has not run (`cloud-admin-check-failed` in the log), the account is a guest, or its row is missing from `sixup_private.admins` |
+| "Email sign-in isn't available right now" | **Enable Email provider** is off (or sign-ups are disabled) |
+| The password reset email never arrives | No custom SMTP: the built-in service only delivers to team members (step 2, *Email + Password* 4) |
+| "This reset link is invalid or has expired" | The link was already used or is too old; request a new one. Check the game's URL is in **Redirect URLs** |
+| "Too many attempts…" | A rate limit of **Authentication → Rate Limits** was reached (HTTP 429); wait, or raise the limit |

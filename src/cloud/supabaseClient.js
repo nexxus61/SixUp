@@ -2,7 +2,8 @@
 //
 // Only what the game needs, over plain fetch():
 //   Auth (GoTrue, /auth/v1): anonymous sign-in, refresh, Google sign-in and identity linking with PKCE, the code
-//                            exchange after the redirect, the current user, sign-out;
+//                            exchange after the redirect, email + password sign-up / sign-in, the password recovery
+//                            email and its return, a password change, the current user, sign-out;
 //   Data (PostgREST, /rest/v1): insert (ignore duplicates / merge), select, delete and RPC calls.
 // fetch, the storage and the clock are injected (tests pass fakes: no network). The session lives in the bridge
 // storage of localStore.js (sixup:v1:cloud:session); tokens are never logged. Every failure is a CloudError with
@@ -265,6 +266,96 @@ export function createSupabaseClient({ url, anonKey, fetchFn = globalThis.fetch?
 
     /** Forget a pending sign-in (a failed redirect). */
     clearPkce: () => storage.remove(PKCE_KEY),
+
+    // ---- Email + Password (Supabase Auth → Providers → Email). These calls return a session WITHOUT keeping it:
+    // the sync layer first releases a guest of this device (its token is still needed for that), then keeps the new
+    // session with applySession() — the same setSession() as a Google sign-in (storage, listeners, admin check).
+
+    /**
+     * A new email + password account (POST /signup with the anon key, never a guest's token).
+     * { session, user }: session is null when the project asks to confirm the email first ("Confirm email" on).
+     */
+    async signUpWithPassword({ email, password }) {
+      const json = await request("/auth/v1/signup", { method: "POST", body: { email, password, data: {} } });
+      const next = sessionFromResponse(json, now());
+      const raw = json?.access_token ? json.user : json;
+      // with "Confirm email" on, an address that already has an account comes back as a user without identities
+      return { session: next, user: next?.user ?? slimUser(raw),
+               identities: Array.isArray(raw?.identities) ? raw.identities.length : null };
+    },
+
+    /** Sign in with email + password (POST /token?grant_type=password). Returns the new session (not kept yet). */
+    async signInWithPassword({ email, password }) {
+      const json = await request("/auth/v1/token?grant_type=password", { method: "POST", body: { email, password } });
+      const next = sessionFromResponse(json, now());
+      if (!next?.user) throw new CloudError("bad token response", { kind: "server" });
+      return next;
+    },
+
+    /**
+     * Send the password recovery email (POST /recover). No PKCE challenge on purpose: the link then returns with
+     * #access_token=…&type=recovery, which works in whatever browser opens the email (a PKCE link only works in the
+     * browser that asked for it). redirectTo is the page's own folder, exactly like the Google sign-in.
+     */
+    async recoverPassword({ email, redirectTo }) {
+      const suffix = redirectTo ? `?${query({ redirect_to: redirectTo })}` : "";
+      await request(`/auth/v1/recover${suffix}`, { method: "POST", body: { email } });
+    },
+
+    /** A ?token_hash=…&type=recovery link (custom email templates): verify it and return its session (not kept). */
+    async verifyOtp({ type, tokenHash }) {
+      const json = await request("/auth/v1/verify", { method: "POST", body: { type, token_hash: tokenHash } });
+      const next = sessionFromResponse(json, now());
+      if (!next?.user) throw new CloudError("bad verify response", { kind: "server" });
+      return next;
+    },
+
+    /** The session of an implicit-flow return (#access_token=…), its user loaded with that token (not kept yet). */
+    async sessionFromTokens({ accessToken, refreshToken, expiresIn, expiresAt }) {
+      const json = await request("/auth/v1/user", { token: accessToken });
+      const user = slimUser(json);
+      if (!user) throw new CloudError("bad user response", { kind: "server" });
+      return { accessToken, refreshToken, user,
+               expiresAt: Number.isFinite(expiresAt) ? expiresAt : Math.floor(now() / 1000) + (expiresIn ?? 3600) };
+    },
+
+    /**
+     * Keep a session returned by one of the calls above: stored and announced exactly like a Google sign-in.
+     * The session it replaces (a released guest, another account) is signed out on the server, best effort.
+     */
+    async applySession(next) {
+      if (!next || typeof next.accessToken !== "string" || typeof next.refreshToken !== "string") {
+        throw new CloudError("no session to apply", { kind: "server" });
+      }
+      const previous = session?.accessToken ?? null;
+      storage.remove(PKCE_KEY);
+      setSession(next);
+      if (previous && previous !== next.accessToken) {
+        try {
+          await request("/auth/v1/logout?scope=local", { method: "POST", token: previous });
+        } catch { /* the old tokens expire on their own */ }
+      }
+      return session;
+    },
+
+    /** Sign a session that was never kept out on the server (best effort; e.g. a sign-in abandoned half-way). */
+    async discardSession(unused) {
+      if (!unused?.accessToken || unused.accessToken === session?.accessToken) return;
+      try {
+        await request("/auth/v1/logout?scope=local", { method: "POST", token: unused.accessToken });
+      } catch { /* it expires on its own */ }
+    },
+
+    /**
+     * Change the signed-in user (PUT /user), e.g. { password } after a recovery link. The session keeps its tokens
+     * (a password change does not end it) and gets the updated user.
+     */
+    async updateUser(attributes) {
+      const json = await authed("/auth/v1/user", { method: "PUT", body: attributes });
+      const user = slimUser(json);
+      if (user && session) setSession({ ...session, user });
+      return user;
+    },
 
     /** Sign out on this device. The local session is dropped even when the server cannot be reached. */
     async signOut() {

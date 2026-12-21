@@ -1,17 +1,24 @@
 // SixUp — Phase 4C-1 Settings block "Account & Leaderboard" (shown only when the cloud is configured).
-// Guest → "Sign in with Google" links Google to the same account (its scores stay); signed in with Google →
-// "Sign Out". An optional nickname (2–20 characters) is the name shown on the leaderboards. A status line says
-// whether every score is synced or how many wait for a connection.
+// Guest → "Continue with Google" links Google to the same account (its scores stay); signed in → "Sign Out". Under
+// it, a collapsed "Continue with Email" opens Email + Password sign-in, account creation and the reset request
+// (emailAuth.js); an email account gets exactly the same view as a Google one (status, nickname, sync line,
+// leaderboard name, Sign Out). After a password recovery link, a "Set your new password" row reopens that form.
+// An optional nickname (2–20 characters) is the name shown on the leaderboards. A status line says whether every
+// score is synced or how many wait for a connection.
 // Admin accounts (003_admin_role.sql): while the signed-in account is a cloud admin (account.isAdmin), a small
 // "Admin" badge sits next to the account line and a row opens the Sandbox / its developer tools without the code.
 
 import { t, tn } from "../i18n/index.js";
 import { h, ICONS } from "./dom.js";
+import { renderEmailAuth } from "./emailAuth.js";
 
-/** The account line: guest / signed out / Google (with the e-mail when known). */
+/** The account line: guest / signed out / Google or email account (with the e-mail when known). */
 export function accountStatusText(account) {
   if (!account) return t("account.connecting");
   if (account.signedIn && !account.anonymous) {
+    if (account.method === "email") {
+      return account.email ? t("account.emailSignedInEmail", { email: account.email }) : t("account.emailSignedIn");
+    }
     return account.email ? t("account.googleEmail", { email: account.email }) : t("account.google");
   }
   return account.signedIn ? t("account.guest") : t("account.signedOut");
@@ -36,11 +43,14 @@ export const isAdminAccount = (account) => Boolean(account?.signedIn && account.
 /**
  * @param {{cloud: object|null, onGoogle: () => Promise<void>, onSignOut: () => Promise<void>,
  *          toast: Function, log: Function,
- *          admin?: {isSandboxActive: () => boolean, onOpen: () => void}|null}} deps
- *   cloud: the sync controller (null while it is still loading); admin: the Sandbox shortcut of a cloud admin.
- * @returns {{el: HTMLElement, refresh: (cloud?: object|null) => void}}
+ *          admin?: {isSandboxActive: () => boolean, onOpen: () => void}|null,
+ *          onRecovery?: (() => void)|null, carry?: object|null}} deps
+ *   cloud: the sync controller (null while it is still loading); admin: the Sandbox shortcut of a cloud admin;
+ *   onRecovery: opens the Set New Password drawer; carry: state() of the block this one replaces (language switch).
+ * @returns {{el: HTMLElement, refresh: (cloud?: object|null) => void, state: () => object}}
  */
-export function renderAccountSection({ cloud, onGoogle, onSignOut, toast, log, admin = null }) {
+export function renderAccountSection({ cloud, onGoogle, onSignOut, toast, log, admin = null, onRecovery = null,
+                                       carry = null }) {
   let current = cloud;
   let busy = false;
   const status = h("p", { class: "account__status", id: "account-status" });
@@ -60,6 +70,14 @@ export function renderAccountSection({ cloud, onGoogle, onSignOut, toast, log, a
     h("span", { class: "btn__icon", "aria-hidden": "true", html: ICONS.google }),
     t("account.signIn"));
   const googleNote = h("p", { class: "form__note", id: "account-google-note", text: t("account.signInNote") });
+  const recoveryBtn = h("button", { class: "row-btn account__recovery", type: "button", id: "account-recovery-open",
+                                    hidden: true, "aria-haspopup": "dialog" },
+    h("span", { class: "row-btn__icon", "aria-hidden": "true", html: ICONS.key }),
+    h("span", { class: "row-btn__text", text: t("account.recovery.open") }),
+    h("span", { class: "row-btn__chev", "aria-hidden": "true", html: ICONS.chevron }));
+  recoveryBtn.addEventListener("click", () => {
+    if (current?.account?.().recovery) onRecovery?.();
+  });
   const signOutBtn = h("button", { class: "btn btn--sm", type: "button", id: "account-signout",
                                    text: t("account.signOut") });
   const nameInput = h("input", {
@@ -69,16 +87,25 @@ export function renderAccountSection({ cloud, onGoogle, onSignOut, toast, log, a
   const nameError = h("p", { class: "field__error", id: "account-nickname-error", role: "alert", hidden: true });
   const saveBtn = h("button", { class: "btn btn--sm", type: "submit", id: "account-nickname-save",
                                 text: t("account.save") });
-  const nameForm = h("form", { class: "account__name", novalidate: true, autocomplete: "off" },
+  const nameForm = h("form", { class: "account__name", id: "account-nickname-form", novalidate: true,
+                               autocomplete: "off" },
     h("label", { class: "field__label", for: "account-nickname", text: t("account.nickname") }),
     h("div", { class: "synckey__restore" }, nameInput, saveBtn),
     nameError);
   let nameTouched = false;
 
-  const setBusy = (on) => {
+  const email = renderEmailAuth({
+    getCloud: () => current, toast, log,
+    busy: { get: () => busy, set: (on) => setBusy(on) },
+    onSignedIn: () => refresh(),
+    carry: carry?.email ?? null,
+  });
+
+  function setBusy(on) {
     busy = on;
     for (const btn of [googleBtn, signOutBtn, saveBtn]) btn.disabled = on || !current;
-  };
+    email.setDisabled(on || !current);
+  }
 
   function refresh(next = current) {
     current = next;
@@ -86,10 +113,12 @@ export function renderAccountSection({ cloud, onGoogle, onSignOut, toast, log, a
     status.textContent = accountStatusText(account);
     sync.textContent = syncStatusText(account);
     sync.hidden = !sync.textContent;
-    const google = Boolean(account?.signedIn && !account.anonymous);
-    googleBtn.hidden = google;
-    googleNote.hidden = google;
-    signOutBtn.hidden = !google;
+    const member = Boolean(account?.signedIn && !account.anonymous);   // a Google or email account
+    googleBtn.hidden = member;
+    googleNote.hidden = member;
+    email.setVisible(!member);
+    signOutBtn.hidden = !member;
+    recoveryBtn.hidden = !(member && account.recovery === true && onRecovery);
     const isAdmin = Boolean(admin) && isAdminAccount(account);
     adminBadge.hidden = !isAdmin;
     adminBtn.hidden = !isAdmin;
@@ -154,10 +183,20 @@ export function renderAccountSection({ cloud, onGoogle, onSignOut, toast, log, a
       adminBadge),
     sync,
     adminBtn,
+    recoveryBtn,
     googleBtn,
+    email.el,
     googleNote,
     h("div", { class: "account__actions" }, signOutBtn),
     nameForm);
+  if (typeof carry?.nickname === "string") {
+    nameInput.value = carry.nickname;
+    nameTouched = carry.nicknameTouched === true;
+  }
   refresh();
-  return { el, refresh };
+  return {
+    el, refresh,
+    /** The open email form and a nickname being typed, for the block that replaces this one (language switch). */
+    state: () => ({ email: email.state(), nickname: nameInput.value, nicknameTouched: nameTouched }),
+  };
 }
