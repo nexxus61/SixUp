@@ -15,6 +15,9 @@
   --accent-hover: #4338CA;
   --on-accent: #FFFFFF;
   --accent-soft: rgba(79, 70, 229, 0.12);
+  /* leaderboard ADMIN pill: a crisp darker rim and a soft drop shadow on light surfaces */
+  --admin-border: rgba(159, 18, 57, 0.55);
+  --admin-shadow: 0 1px 2px rgba(159, 18, 57, 0.30), 0 2px 6px rgba(234, 88, 12, 0.22);
 
   --emerald: #10B981;
   --correct-surface: rgba(16, 185, 129, 0.10);
@@ -81,6 +84,8 @@
   --skeleton-shine: #2B3340;
   --toast-bg: #1F2631;
   --shadow-toast: 0 10px 30px rgba(0, 0, 0, 0.55);
+  --admin-border: rgba(255, 255, 255, 0.38);
+  --admin-shadow: 0 0 0 1px rgba(251, 191, 36, 0.18), 0 0 10px rgba(244, 63, 94, 0.45), 0 0 18px rgba(245, 158, 11, 0.22);
   --theme-color: #0D1117;
 }
 
@@ -108,6 +113,8 @@
     --skeleton-shine: #2B3340;
     --toast-bg: #1F2631;
     --shadow-toast: 0 10px 30px rgba(0, 0, 0, 0.55);
+    --admin-border: rgba(255, 255, 255, 0.38);
+    --admin-shadow: 0 0 0 1px rgba(251, 191, 36, 0.18), 0 0 10px rgba(244, 63, 94, 0.45), 0 0 18px rgba(245, 158, 11, 0.22);
   }
 }
 

@@ -847,6 +847,21 @@ a.row-btn { text-decoration: none; }
   .hud__shields { gap: 0; }
 }
 
+/* Narrow phones (≤ 360 px): logo, HUD and up to 4 icons (with the trophy on the result screen) must fit 320 px
+   without a horizontal scroll, so the gaps, the HUD padding and the icon buttons tighten a little. */
+@media (max-width: 360px) {
+  .topbar { column-gap: 5px; }
+  .topbar__actions { gap: 2px; }
+  .topbar__actions .icon-btn { width: 32px; height: 32px; border-radius: 10px; }
+  .topbar__actions .icon-btn svg { width: 18px; height: 18px; }
+  .hud { gap: 4px; padding: 3px 6px; }
+}
+/* Below 340 px, beside the HUD and all 4 icons (the trophy shows off the board), "SixUp #N" would be cut to a
+   sliver: it steps aside (the category line below stays). */
+@media (max-width: 339.98px) {
+  .app:not([data-view="board"]) .topbar:has(.hud:not([hidden])):has(.icon-btn--lb:not([hidden])) .brand__title { display: none; }
+}
+
 .pill--blind { border-style: dashed; border-color: var(--slate); }
 
 .finish__rule-note {
@@ -994,6 +1009,33 @@ a.row-btn { text-decoration: none; }
   flex: 0 0 auto; padding: 1px 6px; border-radius: 999px; background: var(--accent); color: var(--on-accent);
   font-size: 11px; font-weight: 800;
 }
+/* ADMIN pill (005_leaderboard_admin_badge.sql: is_admin comes from the server only). Crimson → amber, clearly apart
+   from the indigo accent and the "You" chip; never shrinks, so a long name is cut before it. A light sweep crosses
+   it every 3.5 s (transform only, clipped by the pill: no layout shift); none with reduced motion. */
+.lb-admin {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0;
+  padding: 2px 7px; border-radius: 999px; border: 1px solid var(--admin-border);
+  background: linear-gradient(115deg, #BE123C 0%, #E11D48 36%, #EA580C 74%, #F59E0B 100%);
+  box-shadow: var(--admin-shadow);
+  color: #FFFFFF; text-shadow: 0 1px 1px rgba(76, 5, 25, 0.45);
+  font-size: 0.65rem; font-weight: 800; letter-spacing: 0.08em; line-height: 1.1; text-transform: uppercase;
+  white-space: nowrap;
+}
+.lb-admin__icon { position: relative; z-index: 1; display: inline-flex; color: #FEF3C7; }
+.lb-admin__icon svg { width: 10px; height: 10px; filter: drop-shadow(0 1px 0.5px rgba(76, 5, 25, 0.45)); }
+.lb-admin__text { position: relative; z-index: 1; margin-right: -0.08em; }
+.lb-admin::after {
+  content: ""; position: absolute; z-index: 0; top: -2px; bottom: -2px; left: 0; width: 55%;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: translateX(-130%) skewX(-20deg);
+  animation: admin-sweep 3.5s ease-in-out 0.6s infinite;
+  will-change: transform; pointer-events: none;
+}
+@keyframes admin-sweep {
+  0% { transform: translateX(-130%) skewX(-20deg); }
+  32%, 100% { transform: translateX(230%) skewX(-20deg); }
+}
 .lb-row__score { font-weight: 800; }
 .lb-gap { text-align: center; color: var(--muted); line-height: 1; padding: 2px 0; }
 .lb-state { margin: 0; padding: 24px 8px; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.4; }
@@ -1044,6 +1086,7 @@ a.row-btn { text-decoration: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .lb-admin::after { animation: none; display: none; }
   .logo-badge *, .logo-badge *::after { animation: none !important; }
   .logo-badge--animated .lb-main, .logo-badge--animated .lb-head { stroke-dashoffset: 0; }
   .logo-badge--animated .lb-full { opacity: 1; }

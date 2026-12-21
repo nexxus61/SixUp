@@ -451,7 +451,7 @@ test("share: effective multiplier on the card; the day's best named when another
   const view = getPublicView(finish(day.puzzleFor("easy")));
   const best = { finalScore: view.finalScore + 500, difficulty: "hard" };
   const text = formatShareText(view, undefined, { dayBest: best });
-  assert.match(text, new RegExp(`Today's best: ${best.finalScore} pts · HARD`));
+  assert.match(text, new RegExp(`\\n👑 Today's best: ${best.finalScore} pts · Hard\\n\\nhttps://`));
   assert.ok(!formatShareText(view).includes("Today's best"), "one level: no extra line");
   assert.ok(!formatShareText(view, undefined, { dayBest: { finalScore: view.finalScore, difficulty: "easy" } })
     .includes("Today's best"), "the shared game is the best");

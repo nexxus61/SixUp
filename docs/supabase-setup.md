@@ -25,10 +25,21 @@ database password somewhere safe (the game never needs it).
    Pre-launch test rows are kept but never rank; to delete them, run the two commented statements at the end of
    the file by hand. Run 004 **before** the game with the new epoch goes live (an old server would reject launch-day
    uploads), and again whenever 001 is run again.
+   Then run [`supabase/migrations/005_leaderboard_admin_badge.sql`](../supabase/migrations/005_leaderboard_admin_badge.sql)
+   **after 004**: every leaderboard row gets `is_admin`, computed on the server from `sixup_private.admins` (see
+   *Admin accounts* below; 005 creates that private table when 003 has not run, so the boards then simply have no
+   admin), and the game draws an **ADMIN** pill next to that player's name. Nothing else changes: the same windows,
+   launch filter, ranks, tie order, limit and grants as 004. It drops and re-creates the four leaderboard functions in
+   one transaction (a function's result columns cannot be changed in place) and touches no table or row; running it
+   again is safe. The full order is **001 → 002 → 003 → 004 → 005**; whenever 001 is run again, run 002, 004 and 005
+   after it. (Run 004 on its own after 005 and it stops with *cannot change return type of existing function*,
+   changing nothing: run 001 first, or simply run 005 again.)
 3. Check:
    - **Table Editor** shows `profiles`, `daily_runs` and `telemetry_v2`, each marked **RLS enabled**;
    - **Database → Functions** shows `get_leaderboard_daily`, `get_leaderboard_weekly` and `get_leaderboard_monthly`
-     (the helpers live in the private schema `sixup_private`, which the API does not expose).
+     (the helpers live in the private schema `sixup_private`, which the API does not expose);
+   - after 005, `select * from public.get_leaderboard_daily(current_date, 5);` lists the columns `rank`,
+     `display_name`, `score`, `is_me`, `is_admin`.
 
 What the SQL guarantees:
 
@@ -37,7 +48,7 @@ What the SQL guarantees:
 | A player reads and writes only their own rows | RLS on all three tables, policies `… = (select auth.uid())`; no access for `anon` |
 | A score is never trusted | A trigger recomputes `final_score` and `effective_multiplier` of every run from `base_score`, `errors`, `max_multiplier` and `tool_tax_pct` with the exact v2 integer rules (400 threshold, shields 2 / 2 / 1, tax 10 / 7 / 4 %), and rejects impossible runs: a future date, a base score outside its band, a multiplier off its level's grid, a tax without tools, a record of another day or level |
 | One result per player, day and level | `unique (user_id, puzzle_date, mode)`; the client sends with "ignore duplicates", so the first result is kept |
-| Leaderboards show nothing private | `SECURITY DEFINER` functions return only `rank`, `display_name`, `score`, `is_me`; a player without a nickname shows as `Player XXXX` (4 hex digits of a hash) |
+| Leaderboards show nothing private | `SECURITY DEFINER` functions return only `rank`, `display_name`, `score`, `is_me` and (005) `is_admin`, computed from the private `sixup_private.admins`; a player without a nickname shows as `Player XXXX` (4 hex digits of a hash) |
 
 The leaderboards: **Daily** = a player's best final score of the day (`MAX` over their levels); **Weekly** = the sum
 of their best **5** day scores in the last 7 days; **Monthly** = the sum of their best **20** day scores in the last
@@ -137,6 +148,9 @@ where u.is_anonymous and u.created_at < now() - interval '30 days'
 
 Designated accounts unlock the Sandbox / developer tools in the game without the 5-tap + admin-code gate. The game
 never holds an admin e-mail or id: it asks the server `is_admin()` and the server answers only for the caller.
+Once `005_leaderboard_admin_badge.sql` has run, the leaderboards also show an **ADMIN** pill next to an admin's
+name: the server sets `is_admin` on each row from `sixup_private.admins` (still unreadable by every client role), so
+neither a nickname nor any client value can make or hide the pill.
 
 1. **SQL Editor → New query**: paste [`supabase/migrations/003_admin_role.sql`](../supabase/migrations/003_admin_role.sql)
    and press **Run** (after 001 and 002; running it again is safe and keeps the admins). It creates the private table
@@ -226,6 +240,7 @@ Sandbox never writes saves or uploads anything, so nothing on the server depends
 | Scores stay "waiting to sync" | **Allow anonymous sign-ins** is off, or the SQL of step 1 has not run |
 | `cloud-job-dropped` with code `23514` in the log | The server refused an impossible run (see the table in step 1) |
 | No **Admin** badge for an admin | `003_admin_role.sql` has not run (`cloud-admin-check-failed` in the log), the account is a guest, or its row is missing from `sixup_private.admins` |
+| No **ADMIN** pill on the leaderboard for an admin | `005_leaderboard_admin_badge.sql` has not run (or 001 ran again after it without 005), or the admin's row is missing from `sixup_private.admins`; the pill follows the account, not the nickname |
 | "Email sign-in isn't available right now" | **Enable Email provider** is off (or sign-ups are disabled) |
 | The password reset email never arrives | No custom SMTP: the built-in service only delivers to team members (step 2, *Email + Password* 4) |
 | "This reset link is invalid or has expired" | The link was already used or is too old; request a new one. Check the game's URL is in **Redirect URLs** |

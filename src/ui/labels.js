@@ -98,7 +98,7 @@ function scoreBreakdownTextV2(view) {
   });
 }
 
-/** v2 shield result: "🛡️ Perfect Shield" / "💥 1/2 shields" / "💥 Out of shields" (prefix: finish | share | card). */
+/** v2 shield result: "🛡️ Perfect Shield" / "💥 1/2 shields" / "💥 Out of shields" (prefix: finish | card). */
 export function shieldResultText(view, prefix = "finish") {
   if (view.errors === 0) return t(`${prefix}.perfectShield`);
   if (view.won) return t(`${prefix}.shieldsWon`, { broken: view.shieldsBroken, max: view.shieldsMax });
