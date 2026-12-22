@@ -161,7 +161,8 @@ Continue with Email**: *Sign In* / *Create Account*, *Forgot password?*). The ga
    Its link returns as `…/SixUp/#access_token=…&type=recovery`, which works in whatever browser opens the email.
    A custom template may use `{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=recovery` instead; the game handles
    both. A link that was already used or has expired returns with `error_code=otp_expired`: the game says so and
-   asks for a new link.
+   asks for a new link. Keep **Email OTP Expiration** at the default 3600 seconds: the game recognises the player's own
+   reset link for one hour (v2.8.1; a later one still works, after a question).
 4. **Authentication → Emails → SMTP Settings**: Supabase's built-in email service is meant for testing — it only
    delivers to the project's team members and is strictly rate limited. For players to receive password reset
    emails, set up a custom SMTP server (any transactional email provider). Sign-up and sign-in send no email while
@@ -259,6 +260,12 @@ Sandbox never writes saves or uploads anything, so nothing on the server depends
 - **Offline first.** A finished real Daily v2 hand is queued in `localStorage` (`sixup:v1:cloud:queue`) and sent when
   a connection is there; Settings shows `Offline · 1 score waiting to sync`. Practice, Sandbox, classic and v1 games
   never go up. A row the server rejects is dropped (and logged in the diagnostic log), never retried forever.
+- **A device clock ahead of UTC** (v2.8.1) deals a day the server has not reached yet, and the server refuses its date
+  (`puzzle_date … is outside the played days`, code `23514`). That is the one refusal that does not drop the row: it
+  stays in the queue (`cloud-job-early` in the log, `1 score waiting to sync` in Settings) and is sent when its UTC day
+  starts: at the time the response's `Date` header shows, or after pauses of 15 minutes growing to 6 hours when the
+  browser cannot read it. One refusal holds every row from that day on, so nothing is asked twice. The client knows
+  this refusal by its message, so a new version of `check_run()` or of the telemetry trigger must keep the text.
 - **First sign-in on a device.** Every local v2 result nobody has uploaded yet goes to the account, and the account's
   own results since the launch come back (v2.8.0, `src/cloud/hydration.js`): a new device or a fresh PWA install shows
   the played days, Archive, Stats, streaks and today's finished levels again (validated and rescored like any local
@@ -284,6 +291,14 @@ Sandbox never writes saves or uploads anything, so nothing on the server depends
   (`PUT /auth/v1/user`); the tokens are taken off the address bar with `history.replaceState` before anything else
   reads them (a `?lang=` link is handled first, a Google `?code=` return is untouched), and the Service Worker never
   answers those URLs. "Not now" keeps the player signed in; Settings shows *Set your new password* for one hour.
+- **Links ask first** (v2.8.1). A link with a session of its own (`#access_token=…`, `?token_hash=…`) can come from
+  anybody, so it never switches the account or moves a guest's results by itself. The game checks it, then asks **Sign
+  in with this link?** with the account's address and what would change. *Cancel* (or closing the question) keeps the
+  session and the results; the link's session is dropped and signed out. There is no question when the account is
+  signed in already, or when a guest or signed-out player asked for that address's reset on the same device in the last
+  hour (`sixup:v1:cloud:reset`). A reset link opened in another browser (for example Safari instead of the Home Screen
+  app) therefore shows it once. Google returns (`?code=…`) need the PKCE verifier of the browser that started them and
+  are never asked about; the move to an existing Google account also needs a link started there.
 - **Errors** reach the player as short messages in their language (invalid email, password shorter than 6
   characters, wrong email or password, email already registered → sign in or continue with Google, too many attempts
   (429) → wait or continue with Google, offline, or a generic "Something went wrong"), never as raw server text.
@@ -309,6 +324,8 @@ Sandbox never writes saves or uploads anything, so nothing on the server depends
 | Google sign-in works but the guest is not linked | **Allow manual linking** is off |
 | Scores stay "waiting to sync" | **Allow anonymous sign-ins** is off, or the SQL of step 1 has not run |
 | `cloud-job-dropped` with code `23514` in the log | The server refused an impossible run (see the table in step 1) |
+| `cloud-job-early` in the log, a score stays "waiting to sync" | The device's clock is ahead of UTC: the score goes up when its day starts (v2.8.1); set the device's date and time to automatic |
+| "Sign in with this link?" after a reset email | The link was opened in a browser that did not ask for it, or more than an hour later: **Sign In** if the account is the player's own |
 | 006 stops with `check constraint … is violated by some row` | A stored row breaks a new limit and nothing was changed: run the pre-check of step 1.3 and clean that row first |
 | Guests, email sign-in and password reset all fail with `captcha_failed` | **Attack Protection → CAPTCHA** is on; turn it off (step 2.4) |
 | No **Admin** badge for an admin | `003_admin_role.sql` has not run (`cloud-admin-check-failed` in the log), the account is a guest, or its row is missing from `sixup_private.admins` |

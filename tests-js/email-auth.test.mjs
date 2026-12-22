@@ -29,7 +29,7 @@ import {
 } from "../src/cloud/auth.js";
 import { isEmailLinkError, isIdentityTaken, takeAuthCallback } from "../src/cloud/config.js";
 import { ADMIN_KEY } from "../src/cloud/admin.js";
-import { base64Url, CloudError, createSupabaseClient, SESSION_KEY } from "../src/cloud/supabaseClient.js";
+import { base64Url, CloudError, createSupabaseClient, PKCE_KEY, SESSION_KEY } from "../src/cloud/supabaseClient.js";
 import {
   createCloudSync, OWNERS_KEY, PROFILE_KEY, QUEUE_KEY, RECOVERY_KEY, RECOVERY_MAX_AGE_MS,
 } from "../src/cloud/sync.js";
@@ -597,6 +597,7 @@ test("4C-3 recovery return: the account signs in, a guest is handed over and a n
   recordHand(store, 2, "easy");
   await sync.sync();
   const guestId = client.getUser().id;
+  await sync.requestPasswordReset(EMAIL);                    // asked for here: no question (v2.8.1)
   const tokens = server.issue(user);
   const result = await sync.handleCallback({ kind: "tokens", accessToken: tokens.access_token,
                                               refreshToken: tokens.refresh_token, expiresIn: 3600, expiresAt: null,
@@ -618,6 +619,7 @@ test("4C-3 recovery return: the account signs in, a guest is handed over and a n
 
   // ?token_hash=…&type=recovery (custom template) → POST /verify
   const second = setup({ server });
+  await second.sync.requestPasswordReset(EMAIL);
   server.verifyHashes.set("hash-1", "email-1");
   assert.deepEqual(await second.sync.handleCallback({ kind: "otp", type: "recovery", tokenHash: "hash-1" }),
     { outcome: "recovery" });
@@ -628,7 +630,7 @@ test("4C-3 recovery return: the account signs in, a guest is handed over and a n
 
 test("4C-3 recovery return: used / expired links and network failures get their own outcome; Google errors stay", async () => {
   const server = fakeSupabase();
-  const { sync, client } = setup({ server });
+  const { sync, client, bridge } = setup({ server });
   assert.deepEqual(await sync.handleCallback({ kind: "otp", type: "recovery", tokenHash: "used" }), { outcome: "link-expired" });
   assert.deepEqual(await sync.handleCallback({ kind: "tokens", accessToken: "bad", refreshToken: "bad", expiresIn: 3600,
                                                recovery: true }), { outcome: "link-expired" });
@@ -641,6 +643,7 @@ test("4C-3 recovery return: used / expired links and network failures get their 
     { outcome: "link-expired" });
   assert.deepEqual(await sync.handleCallback({ kind: "error", error: "access_denied", code: "", description: "User denied" }),
     { outcome: "error" }, "a Google failure keeps its message");
+  bridge.set(PKCE_KEY, { verifier: "v".repeat(64), mode: "link", atMs: T0 });   // Continue with Google as a guest
   assert.deepEqual(await sync.handleCallback({ kind: "error", code: "identity_already_exists", description: "" }),
     { outcome: "identity-taken" });
 });
@@ -649,6 +652,7 @@ test("4C-3 updatePassword: PUT /user, session kept, recovery mode cleared; short
   const server = fakeSupabase();
   server.addEmailUser(EMAIL, PASSWORD, "email-1");
   const { sync, client, bridge, logs } = setup({ server });
+  await sync.requestPasswordReset(EMAIL);
   server.verifyHashes.set("h", "email-1");
   await sync.handleCallback({ kind: "otp", type: "recovery", tokenHash: "h" });
   const session = client.getSession();
@@ -685,6 +689,7 @@ test("4C-3 recovery flag: this user only, 1 hour, cleared by Not now, sign-out a
   server.addEmailUser(EMAIL, PASSWORD, "email-1");
   server.addEmailUser("b@example.test", "b-password", "email-2");
   const { sync, bridge } = setup({ server, now: () => clock });
+  await sync.requestPasswordReset(EMAIL);
   server.verifyHashes.set("h1", "email-1");
   await sync.handleCallback({ kind: "otp", type: "recovery", tokenHash: "h1" });
   assert.equal(sync.recoveryPending(), true);

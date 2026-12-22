@@ -56,11 +56,10 @@ function fakeSupabase() {
     server.refresh.set(refresh, user.id);
     return { access_token: access, refresh_token: refresh, expires_in: 3600, token_type: "bearer", user };
   };
-  /** The tokens a Google redirect would bring back (implicit flow) for `user`. */
+  /** The ?code= a Google redirect brings back for `user` (PKCE). */
   server.callbackFor = (user) => {
-    const json = server.issue(user);
-    return { kind: "tokens", accessToken: json.access_token, refreshToken: json.refresh_token, expiresIn: 3600,
-             expiresAt: null };
+    server.users.set(user.id, user);
+    return { kind: "code", code: `code:${user.id}` };
   };
   server.rpcCalls = () => server.calls.filter((c) => c.path === "/rest/v1/rpc/is_admin");
   server.fetch = async (href, init = {}) => {
@@ -75,6 +74,9 @@ function fakeSupabase() {
       return respond(200, server.issue({ id: `guest-${server.users.size + 1}`, is_anonymous: true, identities: [] }));
     }
     if (path === "/auth/v1/token") {
+      if (url.searchParams.get("grant_type") === "pkce") {
+        return respond(200, server.issue(server.users.get(body.auth_code.slice("code:".length))));
+      }
       const owner = server.refresh.get(body.refresh_token);
       if (!owner) return respond(400, { error_code: "refresh_token_not_found", msg: "Invalid Refresh Token" });
       return respond(200, server.issue(server.users.get(owner)));
@@ -109,7 +111,12 @@ function setup({ storage = createMemoryStorage(), server = fakeSupabase(), onlin
     redirectUrl: () => "https://nexxus61.github.io/SixUp/", preferences: () => ({ locale: "en", theme: "dark" }),
     setTimer: () => 1, clearTimer: () => {},
   });
-  return { storage, store, bridge, client, sync, server, logs, changes: () => changes };
+  /** Continue with Google: leave with a PKCE pair, come back with ?code=. */
+  const google = async (user) => {
+    await client.signInWithOAuthUrl({ provider: "google", redirectTo: "https://nexxus61.github.io/SixUp/" });
+    return sync.handleCallback(server.callbackFor(user));
+  };
+  return { storage, store, bridge, client, sync, server, logs, google, changes: () => changes };
 }
 
 /** A Sandbox controller + gate wired to a cloud sync like main.js does. */
@@ -158,8 +165,8 @@ test("admin: an anonymous guest never gets admin access — no RPC, and a plante
 });
 
 test("admin: a regular Google account is asked once and refused; nothing is cached", async () => {
-  const { sync, server, bridge } = setup();
-  assert.deepEqual(await sync.handleCallback(server.callbackFor(PLAYER_USER)), { outcome: "signed-in" });
+  const { sync, server, bridge, google } = setup();
+  assert.deepEqual(await google(PLAYER_USER), { outcome: "signed-in" });
   await sync.sync();
   assert.equal(server.rpcCalls().length, 1);
   assert.equal(server.rpcCalls()[0].method, "POST");
@@ -173,10 +180,10 @@ test("admin: a regular Google account is asked once and refused; nothing is cach
 });
 
 test("admin: a server without 003 (rpc missing) or a refused call means not an admin", async () => {
-  const { sync, server, bridge, logs } = setup();
+  const { sync, server, bridge, logs, google } = setup();
   server.missingRpc = true;
   server.admins.add(ADMIN_USER.id);
-  await sync.handleCallback(server.callbackFor(ADMIN_USER));
+  await google(ADMIN_USER);
   await sync.sync();
   assert.equal(sync.isAdmin(), false);
   assert.equal(bridge.get(ADMIN_KEY), null);
@@ -188,9 +195,9 @@ test("admin: a server without 003 (rpc missing) or a refused call means not an a
 // 2. A signed-in admin unlocks the Sandbox without the code
 // ---------------------------------------------------------------------------------------------------------------
 test("admin: a signed-in admin auto-unlocks — 5 taps and Settings open the Sandbox with no code prompt", async () => {
-  const { sync, server, bridge, logs } = setup();
+  const { sync, server, bridge, logs, google } = setup();
   server.admins.add(ADMIN_USER.id);
-  await sync.handleCallback(server.callbackFor(ADMIN_USER));
+  await google(ADMIN_USER);
   await sync.sync();
   assert.equal(sync.isAdmin(), true);
   assert.equal(sync.account().isAdmin, true);
@@ -217,7 +224,7 @@ test("admin: the cached flag works offline after a reload, for the same user onl
   const server = fakeSupabase();
   server.admins.add(ADMIN_USER.id);
   const first = setup({ storage, server });
-  await first.sync.handleCallback(server.callbackFor(ADMIN_USER));
+  await first.google(ADMIN_USER);
   await first.sync.sync();
   assert.equal(first.sync.isAdmin(), true);
 
@@ -240,9 +247,9 @@ test("admin: the cached flag works offline after a reload, for the same user onl
 
 test("admin: the server's later 'no' revokes the flag and closes a Sandbox the admin opened", async () => {
   let now = 1_800_000_000_000;
-  const { sync, server, bridge, changes } = setup({ now: () => now });
+  const { sync, server, bridge, changes, google } = setup({ now: () => now });
   server.admins.add(ADMIN_USER.id);
-  await sync.handleCallback(server.callbackFor(ADMIN_USER));
+  await google(ADMIN_USER);
   await sync.sync();
   const { gate, sandbox, fiveTaps } = gateFor(sync);
   assert.equal(fiveTaps(), "admin");
@@ -263,9 +270,9 @@ test("admin: the server's later 'no' revokes the flag and closes a Sandbox the a
 // 3. Sign-out and account switches revoke the cached flag at once
 // ---------------------------------------------------------------------------------------------------------------
 test("admin: signing out revokes the cached admin access immediately (before the server answers)", async () => {
-  const { sync, server, bridge, client } = setup();
+  const { sync, server, bridge, client, google } = setup();
   server.admins.add(ADMIN_USER.id);
-  await sync.handleCallback(server.callbackFor(ADMIN_USER));
+  await google(ADMIN_USER);
   await sync.sync();
   const { gate, sandbox, fiveTaps } = gateFor(sync);
   assert.equal(fiveTaps(), "admin");
@@ -285,13 +292,13 @@ test("admin: signing out revokes the cached admin access immediately (before the
 });
 
 test("admin: switching to another account clears the previous account's flag", async () => {
-  const { sync, server, bridge, client } = setup();
+  const { sync, server, bridge, client, google } = setup();
   server.admins.add(ADMIN_USER.id);
-  await sync.handleCallback(server.callbackFor(ADMIN_USER));
+  await google(ADMIN_USER);
   await sync.sync();
   assert.equal(sync.isAdmin(), true);
   // a new Google sign-in lands on a different account without a sign-out first
-  await sync.handleCallback(server.callbackFor(PLAYER_USER));
+  await google(PLAYER_USER);
   assert.equal(client.getUser().id, PLAYER_USER.id);
   assert.equal(sync.isAdmin(), false, "cleared by the session change itself");
   assert.equal(bridge.get(ADMIN_KEY), null);
@@ -301,9 +308,9 @@ test("admin: switching to another account clears the previous account's flag", a
 
 test("admin: a refused refresh token ends the session and the admin flag with it", async () => {
   let now = 1_800_000_000_000;
-  const { sync, server, bridge } = setup({ now: () => now });
+  const { sync, server, bridge, google } = setup({ now: () => now });
   server.admins.add(ADMIN_USER.id);
-  await sync.handleCallback(server.callbackFor(ADMIN_USER));
+  await google(ADMIN_USER);
   await sync.sync();
   assert.equal(sync.isAdmin(), true);
   server.refresh.clear();                                      // revoked on the server

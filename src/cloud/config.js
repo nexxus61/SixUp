@@ -86,8 +86,9 @@ export const RECOVERY_TYPE = "recovery";
  * The result of an OAuth / identity-link redirect or of a password recovery link back to the page, and the page URL
  * without it (the ?day= of a Practice day is kept). Returns null when the URL carries nothing from Supabase Auth.
  *   { kind: "code", code }                                      PKCE (the default flow of Google sign-in)
- *   { kind: "tokens", accessToken, refreshToken, expiresIn, expiresAt, recovery }   implicit flow: a Google fallback,
- *                                                               or (recovery: true) the password recovery link
+ *   { kind: "tokens", accessToken, refreshToken, expiresIn, expiresAt, recovery }   a link with a session of its own:
+ *                                                               the password recovery link (recovery: true) or any
+ *                                                               other; sync.js asks before it switches the account
  *   { kind: "otp", type: "recovery", tokenHash }                ?token_hash=…&type=recovery (custom email templates)
  *   { kind: "error", error, code, description }                 e.g. code "identity_already_exists", "otp_expired"
  * The ?lang= of a language link is taken off before (takeLanguageParam in src/i18n/index.js) and never read here.
