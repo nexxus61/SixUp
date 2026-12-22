@@ -32,7 +32,7 @@ global leaderboards.
   play in **Blind Mode**: locks stay hidden until the hand ends.
 - 🔍 **Tactical tools** — peek at a card's value (or a range on Hard) and compare two cards, for a small multiplier tax.
 - 🏆 **Global leaderboards** — **Daily**, **Weekly** (best 5 of 7 days) and **Monthly** (best 20 of 30 days).
-  Every Daily run is checked on the server.
+  Every Daily run is checked on the server and ranks when it gets there within 48 hours after its puzzle day.
 - 🔐 **Optional sign-in** — play as a guest, or continue with Google or with an email and password to get your scores, stats, streaks and Archive results back on every device.
 - 🌍 **English & Turkish** — switch any time in *Settings → Language / Dil*.
 - 📱 **Offline-ready app (PWA)** — add it to your Home Screen; after the first visit it opens even without a connection.
@@ -95,6 +95,7 @@ arkadaşlarınla paylaşınca da Türkçe önizleme kartı görünür.
   başlar: kilitler el bitene kadar sonuç göstermez.
 - 🔍 **Taktik araçlar:** bir kartın değerine (Zor'da bir aralığa) bak ya da iki kartı karşılaştır; küçük bir çarpan vergisi karşılığında.
 - 🏆 **Küresel liderlik tabloları:** **Günlük**, **Haftalık** (7 günün en iyi 5'i) ve **Aylık** (30 günün en iyi 20'si).
+  Bulmaca günü bittikten sonraki 48 saat içinde sunucuya ulaşan sonuçlar sıralanır.
 - 🔐 **İsteğe bağlı giriş:** misafir olarak oyna ya da skorlarını, istatistiklerini, serilerini ve Arşiv sonuçlarını her cihazda görmek için Google ile veya e-posta ve şifreyle giriş yap.
 - 🌍 **Türkçe ve İngilizce:** *Ayarlar → Language / Dil* bölümünden istediğin zaman değiştir.
 - 📱 **Çevrimdışı çalışan uygulama (PWA):** ilk ziyaretten sonra bağlantı olmadan da açılır. Reklam ve izleyici yok.

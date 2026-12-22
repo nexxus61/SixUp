@@ -217,7 +217,7 @@ test("docs: pre-check → 006 → data, in this order, with the same nickname ru
   assert.equal(nameRule(precheck), nameRule(SQL006));
   const query = /```sql\n([\s\S]+?)```/.exec(precheck)[1];
   assert.doesNotMatch(query, /\b(insert|update|delete|alter|create|drop|grant|revoke)\b/i, "the pre-check only reads");
-  assert.match(SETUP, /whenever 001 is run again, run 002, 004, 005 and 006 after it, and whenever 002 is run\s+again, run 006 after it/);
+  assert.match(SETUP, /whenever 001 is run again, run 002, 004, 005, 006 and 007 after it, whenever 002 is\s+run again, run 006 after it, and whenever 005 is run again, run 007 after it/);
 });
 
 test("docs: CAPTCHA is never recommended while the client sends no captcha token", () => {
@@ -227,7 +227,7 @@ test("docs: CAPTCHA is never recommended while the client sends no captcha token
   assert.match(SETUP, /\*\*Do not turn on Attack Protection → CAPTCHA \(Turnstile \/ hCaptcha\)\.\*\*/);
   assert.doesNotMatch(SETUP, /enable\s+\*\*Attack Protection → CAPTCHA\*\*/);
   const claude = read("CLAUDE.md");
-  for (const phrase of ["006_security_hardening.sql", "scripts/build_daily_multipliers.mjs", "supabase/data/daily_multipliers.sql", "Permanent server rules (006)"]) {
+  for (const phrase of ["006_security_hardening.sql", "scripts/build_daily_multipliers.mjs", "supabase/data/daily_multipliers.sql", "Permanent server rules (006, 007)"]) {
     assert.ok(claude.includes(phrase), phrase);
   }
 });

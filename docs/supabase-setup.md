@@ -33,9 +33,10 @@ database password somewhere safe (the game never needs it).
    one transaction (a function's result columns cannot be changed in place) and touches no table or row; running it
    again is safe. (Run 004 on its own after 005 and it stops with *cannot change return type of existing function*,
    changing nothing: run 001 first, or simply run 005 again.)
-   Then do the **security package 006** below. The full order is **001 → 002 → 003 → 004 → 005 → 006 →
-   `daily_multipliers.sql`**; whenever 001 is run again, run 002, 004, 005 and 006 after it, and whenever 002 is run
-   again, run 006 after it (001 and 002 bring back the older `check_run()`, 001 also the open DELETE policies; the
+   Then do the **security packages 006 and 007** below. The full order is **001 → 002 → 003 → 004 → 005 → 006 →
+   `daily_multipliers.sql` → 007**; whenever 001 is run again, run 002, 004, 005, 006 and 007 after it, whenever 002 is
+   run again, run 006 after it, and whenever 005 is run again, run 007 after it (001 and 002 bring back the older
+   `check_run()`, 001 also the open DELETE policies, 001 and 005 the leaderboards without the 48-hour window; the
    multiplier table keeps its rows).
 3. **Security package 006** — three steps, in this order, each in its own **New query**:
 
@@ -86,7 +87,69 @@ database password somewhere safe (the game never needs it).
    without a row never blocks a score: the server then checks only the level's range, as before 006.
 
    To take 006 back quickly, run 002 again: `check_run()` then ignores the table. The other limits can stay.
-4. Check:
+4. **Security package 007, the 48-hour leaderboard window** — three steps, each in its own **New query**:
+
+   **a. Pre-check** (only reads). Row 1 must say `ok = true`:
+
+   ```sql
+   with c (n, check_name, found, expected) as (
+     select 1, 'Migrations 001 to 006 have run (4 signs)',
+            (to_regclass('sixup_private.daily_multipliers') is not null)::int
+            + (sixup_private.epoch_date() = date '2026-12-21')::int
+            + (exists (select 1 from pg_policies where tablename = 'daily_runs' and policyname = 'daily_runs_delete_guest'))::int
+            + (exists (select 1 from pg_proc p where p.oid = to_regprocedure('sixup_private.leaderboard(date, date, integer, integer)')
+                         and 'is_admin' = any (p.proargnames)))::int, 4
+     union all
+     select 2, 'Stored runs that leave the leaderboards',
+            (select count(*)::int from public.daily_runs r
+             where r.created_at >= ((r.puzzle_date + 1)::timestamp at time zone 'utc') + interval '48 hours'), 0
+   )
+   select check_name, found, expected, found = expected as ok from c order by n;
+   ```
+
+   Row 2 is only for your information: that many runs reached the server too late (or were handed over by a guest too
+   late, before 007 kept their time). They are not deleted, they become personal results. Before 2026-12-24 00:00 UTC it
+   is always 0, so running 007 by then costs no player a place.
+
+   **b. The migration**:
+   [`supabase/migrations/007_leaderboard_window.sql`](../supabase/migrations/007_leaderboard_window.sql). It ends with
+   "Success. No rows returned". One transaction, safe to run again, no row changed; it needs no new game version.
+
+   **c. Check** (only reads). Every row must say `ok = true`:
+
+   ```sql
+   with c (n, check_name, found, expected) as (
+     select 1, 'The leaderboards have the 48-hour window',
+            (pg_get_functiondef('sixup_private.leaderboard(date, date, integer, integer)'::regprocedure) like '%48 hours%')::int, 1
+     union all
+     select 2, 'Triggers on daily_runs',
+            (select count(*)::int from pg_trigger where tgrelid = 'public.daily_runs'::regclass and tgenabled = 'O'
+               and tgname in ('daily_runs_check', 'daily_runs_released', 'daily_runs_restore_time')), 3
+     union all
+     select 3, 'Client roles that can read released_runs',
+            has_table_privilege('anon', 'sixup_private.released_runs', 'select')::int
+            + has_table_privilege('authenticated', 'sixup_private.released_runs', 'select')::int, 0
+     union all
+     select 4, 'released_runs has row level security',
+            (select relrowsecurity::int from pg_class where oid = 'sixup_private.released_runs'::regclass), 1
+     union all
+     select 5, '006 is still in place (date rule and real multiplier)',
+            (select (position('puzzle_date % is outside the played days' in prosrc) > 0)::int
+                    + (position('daily_multipliers' in prosrc) > 0)::int
+             from pg_proc where oid = 'sixup_private.check_run()'::regprocedure), 2
+   )
+   select check_name, found, expected, found = expected as ok from c order by n;
+   ```
+
+   **To take 007 back**, run [`005_leaderboard_admin_badge.sql`](../supabase/migrations/005_leaderboard_admin_badge.sql)
+   again: the leaderboards count every stored run again, at once and with no row lost. The rest of 007 only remembers
+   upload times and can stay; to stop that too:
+
+   ```sql
+   drop trigger if exists daily_runs_restore_time on public.daily_runs;
+   drop trigger if exists daily_runs_released on public.daily_runs;
+   ```
+5. Check:
    - **Table Editor** shows `profiles`, `daily_runs` and `telemetry_v2`, each marked **RLS enabled**;
    - **Database → Functions** shows `get_leaderboard_daily`, `get_leaderboard_weekly` and `get_leaderboard_monthly`
      (the helpers live in the private schema `sixup_private`, which the API does not expose);
@@ -95,6 +158,10 @@ database password somewhere safe (the game never needs it).
    - after 006, `select policyname from pg_policies where schemaname = 'public' and cmd = 'DELETE';` lists exactly
      `daily_runs_delete_guest` and `telemetry_v2_delete_guest`.
 
+To try a change of the SQL first, run [`supabase/tests/007_leaderboard_window.sql`](../supabase/tests/007_leaderboard_window.sql)
+with `psql` on an empty local Postgres (never on Supabase; its header has the commands): it runs every migration, plays the
+cases of 007 and checks that 006 still holds.
+
 What the SQL guarantees:
 
 | Rule | How |
@@ -102,12 +169,14 @@ What the SQL guarantees:
 | A player reads and writes only their own rows | RLS on all three tables, policies `… = (select auth.uid())`; no access for `anon` |
 | A score is never trusted | A trigger recomputes `final_score` and `effective_multiplier` of every run from `base_score`, `errors`, `max_multiplier` and `tool_tax_pct` with the exact v2 integer rules (400 threshold, shields 2 / 2 / 1, tax 10 / 7 / 4 %), and rejects impossible runs: a future date, a base score outside its band, a multiplier off its level's grid, a tax without tools, a record of another day or level. Since 006 it also replaces `max_multiplier` with the day's real one (`sixup_private.daily_multipliers`); it corrects and never rejects for that, because the client drops a rejected upload for good. It cannot prove that a hand was really played: a made-up base score inside its band still passes, now capped at the day's real maximum |
 | One result per player, day and level | `unique (user_id, puzzle_date, mode)`; the client sends with "ignore duplicates", so the first result is kept. No player may UPDATE a run, and since 006 only a guest session may DELETE its own rows (the hand-over to an existing account needs it); for a Google / email account a DELETE matches 0 rows |
+| Late results stay personal | Since 007 a leaderboard counts a run only when it reached the server within 48 hours after its puzzle day (day D ends at 00:00 UTC of D + 1, so before 00:00 UTC of D + 3), by the server's own `created_at`. A later run is stored and comes back to the player like any other (Archive, Stats, streaks). When a guest moves to an existing account, the private table `sixup_private.released_runs` gives each run its first upload time back, once and only for the same result; it holds the guest's id, the day, the level, two times and a hash, and an unused entry ends after 30 days |
 | Stored text and JSON stay small and visible | Size limits on every JSON column (006: `snapshot_at_error2` at most 4 KB); nicknames of 2–20 characters without `<`, `>`, control, invisible or direction-changing characters (006; the game's own list is stricter) |
 | Leaderboards show nothing private | `SECURITY DEFINER` functions return only `rank`, `display_name`, `score`, `is_me` and (005) `is_admin`, computed from the private `sixup_private.admins`; a player without a nickname shows as `Player XXXX` (4 hex digits of a hash) |
 
 The leaderboards: **Daily** = a player's best final score of the day (`MAX` over their levels); **Weekly** = the sum
 of their best **5** day scores in the last 7 days; **Monthly** = the sum of their best **20** day scores in the last
-30 days. Ties share a rank. The top 50 rows are returned, plus the caller's own row when it is lower.
+30 days. Ties share a rank. The top 50 rows are returned, plus the caller's own row when it is lower. Since 007 only
+runs that reached the server within 48 hours after their puzzle day count.
 
 ## Step 2 — Turn on Anonymous, Google and Email + Password sign-in
 
@@ -259,7 +328,8 @@ Sandbox never writes saves or uploads anything, so nothing on the server depends
 
 - **Offline first.** A finished real Daily v2 hand is queued in `localStorage` (`sixup:v1:cloud:queue`) and sent when
   a connection is there; Settings shows `Offline · 1 score waiting to sync`. Practice, Sandbox, classic and v1 games
-  never go up. A row the server rejects is dropped (and logged in the diagnostic log), never retried forever.
+  never go up. A row the server rejects is dropped (and logged in the diagnostic log), never retried forever. A result
+  that goes up more than 48 hours after its puzzle day is stored but does not rank (007).
 - **A device clock ahead of UTC** (v2.8.1) deals a day the server has not reached yet, and the server refuses its date
   (`puzzle_date … is outside the played days`, code `23514`). That is the one refusal that does not drop the row: it
   stays in the queue (`cloud-job-early` in the log, `1 score waiting to sync` in Settings) and is sent when its UTC day
@@ -279,7 +349,9 @@ Sandbox never writes saves or uploads anything, so nothing on the server depends
   in again. A guest's results are never set aside (see *Guest → Google*).
 - **Guest → Google.** *Continue with Google* links Google to the guest account (same id, same scores). If that Google
   account already has SixUp scores, the guest's cloud rows are removed (by the guest session itself: the only one
-  that may delete runs since 006) and its local results are uploaded to the Google account after the sign-in. *Sign Out* keeps the local history; a new guest never re-uploads it.
+  that may delete runs since 006) and its local results are uploaded to the Google account after the sign-in. Since 007
+  these rows keep the time of the guest's first upload, so the weekly and monthly scores move along, also days later.
+  *Sign Out* keeps the local history; a new guest never re-uploads it.
 - **Email + Password.** *Create Account* (`POST /auth/v1/signup`) and *Sign In* (`POST /auth/v1/token?grant_type=password`)
   check the address and the 6-character minimum first, then keep the returned session exactly like a Google one
   (same storage, same account view, nickname, sync line, leaderboard name and Sign Out) and run a sync round
@@ -326,6 +398,8 @@ Sandbox never writes saves or uploads anything, so nothing on the server depends
 | `cloud-job-dropped` with code `23514` in the log | The server refused an impossible run (see the table in step 1) |
 | `cloud-job-early` in the log, a score stays "waiting to sync" | The device's clock is ahead of UTC: the score goes up when its day starts (v2.8.1); set the device's date and time to automatic |
 | "Sign in with this link?" after a reset email | The link was opened in a browser that did not ask for it, or more than an hour later: **Sign In** if the account is the player's own |
+| A finished day is in the Archive and Stats but not on the leaderboards | Its result reached the server more than 48 hours after the puzzle day (the device was offline): it stays a personal result (007) |
+| A guest's weekly or monthly score is gone after moving to an account | The triggers of 007 are missing: run the check of step 1.4 c, then 007 again |
 | 006 stops with `check constraint … is violated by some row` | A stored row breaks a new limit and nothing was changed: run the pre-check of step 1.3 and clean that row first |
 | Guests, email sign-in and password reset all fail with `captcha_failed` | **Attack Protection → CAPTCHA** is on; turn it off (step 2.4) |
 | No **Admin** badge for an admin | `003_admin_role.sql` has not run (`cloud-admin-check-failed` in the log), the account is a guest, or its row is missing from `sixup_private.admins` |
