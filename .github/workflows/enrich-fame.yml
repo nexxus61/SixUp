@@ -4,8 +4,9 @@ name: Enrich fame (Wikidata + Pageviews)
 # sitelinks and enwiki titles (official Wikidata Action API, wbgetentities), the 12-month median of the
 # Wikimedia Pageviews API (`user` agent), the Wikipedia Vital Articles bonus (Talk: page categories) and
 # data/fame_overrides.json; refreshes data/manifest.json, writes the fame audit (docs/fame-audit-report.md
-# + job summary), runs every test with no skipped test allowed, prints the 365-day difficulty calibration
-# and commits the data to main.
+# + job summary), regenerates supabase/data/daily_multipliers.sql (the server's table of real multipliers,
+# security package 006: load it in the Supabase SQL Editor after the run), runs every test with no skipped
+# test allowed, prints the 365-day difficulty calibration and commits the data to main.
 
 on:
   workflow_dispatch:
@@ -67,6 +68,11 @@ jobs:
         id: validate
         run: python -u scripts/validate_data_pool.py
 
+      - name: Regenerate the daily multiplier table (supabase/data/daily_multipliers.sql)
+        # New fame data changes the multiplier of future days. Before the tests: they fail while this file does
+        # not match the pool. The workflow never talks to Supabase; the file is loaded there by hand.
+        run: node scripts/build_daily_multipliers.mjs
+
       - name: Python tests (none may be skipped)
         run: |
           python -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/python-tests.log"
@@ -104,11 +110,14 @@ jobs:
 
       - name: Commit and push enriched data
         run: |
-          if [ -z "$(git status --porcelain -- data/categories data/manifest.json)" ]; then
-            echo "data/categories and data/manifest.json are unchanged; nothing to commit."
+          multipliers=supabase/data/daily_multipliers.sql
+          if [ -z "$(git status --porcelain -- data/categories data/manifest.json "$multipliers")" ]; then
+            echo "data/categories, data/manifest.json and $multipliers are unchanged; nothing to commit."
             exit 0
           fi
-          git --no-pager diff --stat -- data/categories data/manifest.json
+          git --no-pager diff --stat -- data/categories data/manifest.json "$multipliers"
+          reload=false
+          if [ -n "$(git status --porcelain -- "$multipliers")" ]; then reload=true; fi
           if [ "$DRY_RUN" = "true" ]; then
             echo "Dry run: the enriched data above is not committed."
             echo "> Dry run: nothing was committed." >> "$GITHUB_STEP_SUMMARY"
@@ -118,13 +127,17 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898728+github-actions[bot]@users.noreply.github.com"
           # The reports document this run (source digests, audit of the new manifest, fame audit).
-          git add -- data/categories/*.json data/manifest.json \
+          git add -- data/categories/*.json data/manifest.json "$multipliers" \
             data/reports/fame-report.md data/reports/pool-audit-report.md docs/fame-audit-report.md
           git commit -m "data(fame): enrich pool fame via pageviews + vital articles [skip ci]"
 
           for attempt in 1 2 3; do
             if git push origin HEAD:main; then
               echo "Pushed to main on attempt ${attempt}."
+              if [ "$reload" = "true" ]; then
+                echo "::notice::$multipliers changed: run it in the Supabase SQL Editor now (docs/supabase-setup.md, step 1)."
+                echo "> **Next step:** \`$multipliers\` changed. Run it in the Supabase SQL Editor now (docs/supabase-setup.md, step 1)." >> "$GITHUB_STEP_SUMMARY"
+              fi
               exit 0
             fi
             echo "Push rejected; rebasing on the latest main (attempt ${attempt})."
