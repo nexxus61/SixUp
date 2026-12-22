@@ -595,6 +595,7 @@ a.btn { text-decoration: none; }
 .sheet__inner { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 12px; }
 .sheet__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .sheet__head h2 { margin: 0; font-size: 20px; }
+.sheet__head .icon-btn { flex: none; }  /* a title on two lines never squeezes the close button */
 .sheet ol, .sheet ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
 .sheet p { margin: 0; }
 .sheet .muted { color: var(--muted); font-size: 14px; }
@@ -1084,6 +1085,14 @@ html.has-update-banner .toast { bottom: calc(18px + env(safe-area-inset-bottom, 
 .password-field__icon { display: inline-flex; }
 .password-field__icon svg { width: 20px; height: 20px; }
 .password-form__intro { margin: 0; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+
+/* v2.8.1: "Sign in with this link?" (src/ui/linkConfirm.js); a long address wraps instead of widening the sheet */
+.link-confirm { display: flex; flex-direction: column; gap: 12px; min-width: 0; font-size: 14.5px; line-height: 1.45;
+  overflow-wrap: anywhere; }
+.link-confirm__email { padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); font-weight: 700; }
+.link-confirm__warning { color: var(--muted); font-size: 13.5px; }
+.link-confirm .form__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.link-confirm .btn:disabled { cursor: progress; opacity: 0.7; }
 
 .lb { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .lb-tabs {

@@ -4,6 +4,10 @@
 //   telemetry_v2 row (ΔM / C* calibration). Jobs wait in a localStorage queue (sixup:v1:cloud:queue) while the
 //   device is offline or signed out and are sent as soon as a connection is back; a job the server rejects is
 //   dropped (logged), never retried forever.
+// * The one exception (v2.8.1): a device clock ahead of UTC deals a day the server has not reached yet, and the server
+//   refuses its date. Such a job is an honest result sent too early: it stays in the queue, does not use up its tries,
+//   and waits for its UTC day (from the server's own clock when the answer shows it, else with a growing pause of
+//   15 min … 6 h). One refusal holds every job from that day on, so a round never repeats the question.
 // * The first time a player id is seen on this device, every local v2 result that no player has uploaded yet is
 //   queued for it ("owners" remember who uploaded what, so after a sign-out a new guest never re-uploads them).
 // * Results of the account kept in the cloud come back to this device in every round (hydration.js, v2.8.0): Archive,
@@ -22,12 +26,19 @@
 //   an existing Google account: its cloud rows are removed and its local results go up to the account (a new
 //   account also takes over the guest's nickname). A recovery link signs the player in and leaves a "set a new
 //   password" flag (sixup:v1:cloud:recovery, this user only, 1 hour) until the password is saved or dismissed.
+// * Links never switch the account by themselves (v2.8.1). Anybody can send a link that carries a session of their own
+//   (#access_token=…, ?token_hash=…); followed silently, it would sign the player in to a stranger's account and move
+//   the guest's results there. Such a session is only checked, held in memory (pendingLink) and offered to the player:
+//   acceptLink() signs in, declineLink() drops it and leaves the session and the results as they are. No question for
+//   the account that is signed in already, nor for the reset link this device asked for in the last hour
+//   (sixup:v1:cloud:reset). A Google return (?code=…) needs this browser's PKCE verifier, so it is never asked about.
 
 import {
-  applyScoringV2, DIFFICULTY_LEVELS, getUtcDateString, multiplierPct, SCORING_VERSION, SHIELDS_MAX, taxedToolsFromPct,
+  applyScoringV2, DIFFICULTY_LEVELS, EPOCH_UTC, getUtcDateString, multiplierPct, SCORING_VERSION, SHIELDS_MAX,
+  taxedToolsFromPct,
 } from "../engine/index.js";
 import { createAdminState } from "./admin.js";
-import { authErrorCode, validateCredentials, validateEmail, validatePassword } from "./auth.js";
+import { authErrorCode, normalizeEmail, validateCredentials, validateEmail, validatePassword } from "./auth.js";
 import { isEmailLinkError, isIdentityTaken, OAUTH_PROVIDER } from "./config.js";
 import { createHydration, fetchOwnRuns, isOnCalendar } from "./hydration.js";
 import { leaderboardRequest, normalizeLeaderboard } from "./leaderboard.js";
@@ -39,12 +50,20 @@ export const PROFILE_KEY = "cloud:profile";
 export const RECOVERY_KEY = "cloud:recovery";
 /** A recovery link asks for a new password for this long (then the player is simply signed in). */
 export const RECOVERY_MAX_AGE_MS = 60 * 60_000;
+/** The password reset asked for on this device: { email, atMs }. Supabase's reset links work for an hour. */
+export const RESET_KEY = "cloud:reset";
+export const RESET_MAX_AGE_MS = 60 * 60_000;
 /** The provider name of an email + password identity in Supabase Auth. */
 export const EMAIL_PROVIDER = "email";
 export const MAX_QUEUE = 300;
 export const MAX_SERVER_TRIES = 8;
 export const RETRY_BASE_MS = 30_000;
 export const RETRY_MAX_MS = 10 * 60_000;
+/** A job refused as a future date, when the server's clock is unknown: the first pause and the longest one. */
+export const EARLY_RETRY_BASE_MS = 15 * 60_000;
+export const EARLY_RETRY_MAX_MS = 6 * 60 * 60_000;
+/** The longest retry timer (a setTimeout of more than 24.8 days would fire at once). */
+export const TIMER_MAX_MS = 6 * 60 * 60_000;
 export const NAME_MIN = 2;
 export const NAME_MAX = 20;
 const NAME_CHARS = /^[\p{L}\p{N} _.'-]+$/u;
@@ -112,6 +131,31 @@ export function validateDisplayName(input) {
 /** Backoff of a job after `tries` failures: 30 s, 60 s, 120 s … at most 10 minutes. */
 export const retryDelayMs = (tries) => Math.min(RETRY_MAX_MS, RETRY_BASE_MS * 2 ** Math.max(0, tries - 1));
 
+/** What check_run() and the telemetry trigger say (supabase/migrations) about a day before the launch or after today. */
+const DATE_REFUSAL = /^puzzle_date (\d{4}-\d{2}-\d{2}) is outside the played days/;
+
+/**
+ * true when the server refused a row only because its puzzle day has not started there yet (the device clock runs
+ * ahead). The same message about a day before the launch is final, like every other refusal.
+ */
+export function isFutureDateRefusal(error, row) {
+  const date = error?.kind === "rejected" ? DATE_REFUSAL.exec(String(error.message ?? ""))?.[1] : null;
+  return Boolean(date) && date === row?.puzzle_date && date >= EPOCH_UTC;
+}
+
+/** The first moment of a "2026-12-24" puzzle day (UTC). */
+const dayStartMs = (date) => Date.parse(`${date}T00:00:00Z`);
+
+/**
+ * How long a refused future-dated row waits: until its day starts on the server's clock (plus a minute), or, when that
+ * clock is unknown, 15 min, 30 min, 1 h … at most 6 h.
+ */
+export function earlyWaitMs(date, serverMs, refusals) {
+  const left = Number.isFinite(serverMs) ? dayStartMs(date) - serverMs : 0;
+  if (left > 0) return left + 60_000;
+  return Math.min(EARLY_RETRY_MAX_MS, EARLY_RETRY_BASE_MS * 2 ** Math.max(0, refusals - 1));
+}
+
 /**
  * @param {{client: object, store: object, storage?: {get: Function, set: Function, remove: Function},
  *          now?: () => number, log?: (level: string, event: string, detail?: object) => void,
@@ -130,6 +174,7 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
   let prefsPushedFor = null;
   let profile = readProfile();
   let carryName = null;                      // { userId, displayName }: a released guest's nickname for a new account
+  let pendingLink = null;                    // { session, recovery, busy }: a link's session the player has not accepted
 
   const emit = () => {
     try { onChange(); } catch { /* the UI never breaks the sync */ }
@@ -166,6 +211,14 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
     return Boolean(user && user.anonymous === false && saved && saved.userId === user.id && Number.isFinite(saved.atMs)
       && now() - saved.atMs < RECOVERY_MAX_AGE_MS);
   }
+  /** The reset asked for on this device in the last hour ({ email, atMs }), or null. */
+  function resetRequest() {
+    const saved = storage.get(RESET_KEY);
+    const age = now() - saved?.atMs;
+    return typeof saved?.email === "string" && age >= 0 && age < RESET_MAX_AGE_MS ? saved : null;
+  }
+  if (storage.get(RESET_KEY) && !resetRequest()) storage.remove(RESET_KEY);   // the address is not kept any longer
+
   const hydration = createHydration({ store, storage, readOwners, writeOwners, readQueue, writeQueue, now, log });
   const historyChanged = () => {
     try { onHistoryChange(); } catch { /* the UI never breaks the sync */ }
@@ -212,6 +265,30 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
     return store.getDeviceHistory().some((entry) => isCloudEntry(entry) && !owners[resultKey(entry.dayNumber, entry.difficulty)]);
   };
 
+  /** When a waiting job may be sent (device clock). */
+  function dueAtMs(job) {
+    // the clock was set back since the server refused the job's date: now it can be trusted to know that day
+    if (job.refusals && now() < job.refusedAtMs) return dayStartMs(job.row.puzzle_date);
+    return job.nextAtMs;
+  }
+
+  /**
+   * The server has not reached `date` yet: this player's jobs from that day on wait for their day. They keep their
+   * tries: nothing is wrong with them. Returns the shortest wait.
+   */
+  function holdEarlyJobs(uid, date, serverMs) {
+    const waits = [];
+    writeQueue(readQueue().map((job) => {
+      if (job.uid !== uid || job.row.puzzle_date < date) return job;
+      const refusals = (job.refusals ?? 0) + 1;
+      const waitMs = earlyWaitMs(job.row.puzzle_date, serverMs, refusals);
+      waits.push(waitMs);
+      return { ...job, refusals, refusedAtMs: now(), nextAtMs: now() + waitMs };
+    }));
+    log("warn", "cloud-job-early", { date, jobs: waits.length, waitMin: Math.round(Math.min(...waits) / 60_000) });
+    return Math.min(...waits);
+  }
+
   /** Send the jobs of this player (adopting jobs queued before any sign-in). Stops at the first network error. */
   async function flush(uid) {
     let queue = readQueue();
@@ -235,10 +312,12 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
 
     let sent = 0;
     let waitMs = null;
+    let heldFrom = null;                                     // the first day the server has not reached (this round)
     for (const job of [...queue]) {
-      if (job.uid !== uid) continue;
-      if (job.nextAtMs > now()) {
-        waitMs = Math.min(waitMs ?? Infinity, job.nextAtMs - now());
+      if (job.uid !== uid || (heldFrom && job.row.puzzle_date >= heldFrom)) continue;
+      const dueMs = dueAtMs(job);
+      if (dueMs > now()) {
+        waitMs = Math.min(waitMs ?? Infinity, dueMs - now());
         continue;
       }
       try {
@@ -250,6 +329,11 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
       } catch (error) {
         const kind = error instanceof CloudError ? error.kind : "server";
         if (kind === "network" || kind === "auth") throw error;
+        if (isFutureDateRefusal(error, job.row)) {
+          heldFrom = job.row.puzzle_date;
+          waitMs = Math.min(waitMs ?? Infinity, holdEarlyJobs(uid, heldFrom, error.serverMs));
+          continue;
+        }
         queue = readQueue();
         const stored = queue.find((each) => each.id === job.id);
         if (!stored) continue;
@@ -358,33 +442,61 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
     return { ok: true, outcome: action === "signup" ? "signed-up" : "signed-in" };
   }
 
-  /** A password recovery link came back: sign its account in and ask for the new password. */
-  async function recoveryReturn(callback) {
-    let next;
-    try {
-      next = callback.kind === "otp" ? await client.verifyOtp({ type: callback.type, tokenHash: callback.tokenHash })
-        : await client.sessionFromTokens(callback);
-    } catch (error) {
-      const kind = error?.kind ?? "server";
-      log("warn", "cloud-recovery-failed", { kind, status: error?.status ?? 0 });
-      emit();
-      return { outcome: kind === "rejected" || kind === "auth" ? "link-expired" : "link-failed" };
-    }
+  /**
+   * Sign in to the account of a link: a guest of this device is handed over first, and a recovery link then asks for
+   * the new password. strict: a network error during the hand-over stops it (thrown) with nothing changed.
+   */
+  async function enterLink({ session: next, recovery }, { strict = false } = {}) {
     if (running) await running.catch(() => {});
     const current = client.getUser();
     if (current?.anonymous && current.id !== next.user.id) {
       try {
         await releaseGuest(current.id);
         log("info", "cloud-guest-released");
-      } catch { /* offline: the guest's results stay its own (logged in releaseGuest) */ }
+      } catch (error) {
+        if (strict) throw error;
+        // offline: the guest's results stay its own (logged in releaseGuest)
+      }
     }
+    pendingLink = null;
     await client.applySession(next);
     prefsPushedFor = null;
-    storage.set(RECOVERY_KEY, { userId: next.user.id, atMs: now() });
-    log("info", "cloud-recovery", { provider: EMAIL_PROVIDER });
+    storage.remove(RESET_KEY);
+    if (recovery) storage.set(RECOVERY_KEY, { userId: next.user.id, atMs: now() });
+    log("info", recovery ? "cloud-recovery" : "cloud-link-signed-in");
     emit();
     api.sync().catch(() => {});
-    return { outcome: "recovery" };
+    return { outcome: recovery ? "recovery" : "signed-in" };
+  }
+
+  /**
+   * A link brought a session of its own (#access_token=…, ?token_hash=…): a password recovery email, or any link
+   * somebody sent. It is checked, but it signs in at once only when that changes nothing the player did not ask for:
+   * the account is signed in already, or this device (as a guest or signed out) asked for that reset email. Everything
+   * else waits for the player's answer (acceptLink / declineLink).
+   */
+  async function linkReturn(callback) {
+    const recovery = callback.kind === "otp" || callback.recovery === true;
+    let next;
+    try {
+      next = callback.kind === "otp" ? await client.verifyOtp({ type: callback.type, tokenHash: callback.tokenHash })
+        : await client.sessionFromTokens(callback);
+    } catch (error) {
+      const kind = error?.kind ?? "server";
+      log("warn", recovery ? "cloud-recovery-failed" : "cloud-link-failed", { kind, status: error?.status ?? 0 });
+      emit();
+      if (!recovery) return { outcome: "error" };
+      return { outcome: kind === "rejected" || kind === "auth" ? "link-expired" : "link-failed" };
+    }
+    const link = { session: next, recovery, busy: false };
+    const current = client.getUser();
+    const asked = recovery && (!current || current.anonymous) && next.user.email !== null
+      && resetRequest()?.email === normalizeEmail(next.user.email);
+    if (current?.id === next.user.id || asked) return enterLink(link);
+    pendingLink = link;
+    log("info", "cloud-link-confirm", { recovery, current: !current ? "none" : current.anonymous ? "guest" : "account" });
+    emit();
+    return { outcome: "confirm-link" };
   }
 
   function scheduleRetry(ms) {
@@ -392,7 +504,7 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
     retryTimer = setTimer(() => {
       retryTimer = null;
       api.sync().catch(() => {});
-    }, Math.max(1000, ms));
+    }, Math.min(TIMER_MAX_MS, Math.max(1000, ms)));
   }
 
   /** One full round: sign in as a guest when needed, import, upload, pull, profile. Never throws. */
@@ -498,8 +610,9 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
     /**
      * Finish a redirect back from Google or from a password recovery email.
      * { outcome: "signed-in" | "linked" | "identity-taken" | "error" | "recovery" | "link-expired" | "link-failed" |
-     *   "none" }. "identity-taken": the Google account already has a SixUp player — useExistingAccount() moves
-     * there. "recovery": signed in from the reset email, a new password is due (account().recovery).
+     *   "confirm-link" | "none" }. "identity-taken": the Google account already has a SixUp player —
+     * useExistingAccount() moves there. "recovery": signed in from the reset email, a new password is due
+     * (account().recovery). "confirm-link": nothing changed yet, the player decides (pendingLink()).
      */
     async handleCallback(callback) {
       if (!callback) return { outcome: "none" };
@@ -507,17 +620,14 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
       try {
         if (callback.kind === "error") {
           client.clearPkce();
-          const taken = isIdentityTaken(callback);
+          // the move to an existing account releases the guest: only for a Google link started in this browser
+          const taken = pending?.mode === "link" && isIdentityTaken(callback);
           log("warn", "cloud-auth-error", { code: callback.code || callback.error || "unknown" });
           if (!taken && isEmailLinkError(callback)) return { outcome: "link-expired" };
           return { outcome: taken ? "identity-taken" : "error" };
         }
-        // a password recovery link (#access_token=…&type=recovery, or ?token_hash=…&type=recovery)
-        if (callback.kind === "otp" || (callback.kind === "tokens" && callback.recovery === true)) {
-          return await recoveryReturn(callback);
-        }
-        if (callback.kind === "code") await client.exchangeCode(callback.code);
-        else await client.setSessionFromTokens(callback);
+        if (callback.kind !== "code") return await linkReturn(callback);
+        await client.exchangeCode(callback.code);
         const linked = pending?.mode === "link";
         log("info", linked ? "cloud-linked" : "cloud-signed-in", { provider: OAUTH_PROVIDER });
         emit();
@@ -528,6 +638,53 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
         emit();
         return { outcome: "error" };
       }
+    },
+
+    /**
+     * The link that waits for the player's answer, or null: { email, recovery, current: "none" | "guest" | "account",
+     * currentEmail, results }. results: how many results of this device would move to the link's account.
+     */
+    pendingLink() {
+      if (!pendingLink) return null;
+      const user = client.getUser();
+      const owners = readOwners();
+      const results = store.getDeviceHistory().filter((entry) => {
+        const owner = owners[resultKey(entry.dayNumber, entry.difficulty)];
+        return isCloudEntry(entry) && (!owner || (user?.anonymous && owner === user.id));
+      }).length;
+      return {
+        email: pendingLink.session.user.email, recovery: pendingLink.recovery,
+        current: !user ? "none" : user.anonymous ? "guest" : "account",
+        currentEmail: user && !user.anonymous ? user.email : null, results,
+      };
+    },
+
+    /**
+     * The player said yes: sign in to the link's account. { outcome: "recovery" | "signed-in" }; "offline": nothing
+     * changed and the link still waits; "none": no link is waiting (or its sign-in is already running).
+     */
+    async acceptLink() {
+      const link = pendingLink;
+      if (!link || link.busy) return { outcome: "none" };
+      link.busy = true;
+      try {
+        return await enterLink(link, { strict: true });
+      } catch {
+        link.busy = false;
+        return { outcome: "offline" };
+      }
+    },
+
+    /** The player said no: drop the link's session; this device's own session and results stay. false: no link. */
+    declineLink() {
+      const link = pendingLink;
+      if (!link || link.busy) return false;
+      pendingLink = null;
+      log("info", "cloud-link-declined", { recovery: link.recovery });
+      emit();
+      client.discardSession(link.session).catch(() => {});
+      api.sync().catch(() => {});
+      return true;
     },
 
     /**
@@ -567,6 +724,7 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
       profile = null;
       storage.remove(PROFILE_KEY);
       storage.remove(RECOVERY_KEY);
+      storage.remove(RESET_KEY);
       prefsPushedFor = null;
       carryName = null;
       log("info", "cloud-signed-out");
@@ -617,6 +775,7 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
     /**
      * Send the password recovery email; its link comes back to the page's own folder (redirectUrl(), the same
      * address as the Google sign-in). { ok: true, email } even for an unknown address (the server does not say).
+     * The address is remembered for an hour, so the link opened on this device signs in without a question.
      */
     async requestPasswordReset(email) {
       const check = validateEmail(email);
@@ -627,6 +786,7 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
       } catch (error) {
         return authFailure("reset", error);
       }
+      storage.set(RESET_KEY, { email: check.email, atMs: now() });
       log("info", "cloud-password-reset-sent");
       return { ok: true, email: check.email };
     },

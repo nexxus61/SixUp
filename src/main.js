@@ -12,6 +12,8 @@
 // demand; applying reloads once and keeps every save, the account session, the language and the theme.
 // v2.8.0: the signed-in account's results from other devices (src/cloud/hydration.js) show up without a reload:
 // refreshProgress() redraws the open Archive / Stats and today's briefing or result when they arrive or go.
+// v2.8.1: a link that carries a session (a password reset link this device did not ask for, or one somebody sent) never
+// signs in by itself: showLinkConfirm() asks first, and a "no" leaves the session and the results as they are.
 
 import {
   createGameState, DIFFICULTY_LEVELS, EPOCH_UTC, formatDuration, getDayNumber, getPublicView, isV2Puzzle, lockSlot,
@@ -34,6 +36,7 @@ import { closeAllDialogs, createDrawer, wireDialog } from "./ui/drawer.js";
 import { openNewPassword } from "./ui/emailAuth.js";
 import { openFeedback } from "./ui/feedback.js";
 import { openLeaderboard } from "./ui/leaderboardDrawer.js";
+import { openLinkConfirm } from "./ui/linkConfirm.js";
 import { buildRecordView } from "./ui/recordView.js";
 import { cardLabel, levelName, localTitle, rejectedDayMessage } from "./ui/labels.js";
 import {
@@ -93,7 +96,8 @@ store.getOrCreateSyncKey();                                 // anonymous recover
 // Phase 4C-1: the optional cloud (Supabase). Off without a configuration (src/cloud/config.js): then nothing is
 // loaded and no request is made. A return from Google (?code=… / #access_token=… / ?error=…) or from a password
 // recovery email (#access_token=…&type=recovery / ?token_hash=…&type=recovery) is taken off the URL before anything
-// reads it, so no token stays in the address bar or the history (?day= is kept; ?lang= was taken off above).
+// reads it, so no token stays in the address bar or the history (?day= is kept; ?lang= was taken off above). That is
+// also before any question about the link: a player who says no has a clean address already.
 const cloudConfig = pageCloudConfig(window);
 const authReturn = takeAuthCallback(window.location.href);
 if (authReturn) window.history.replaceState(window.history.state, "", authReturn.cleanUrl);
@@ -195,7 +199,7 @@ const updateBanner = createUpdateBanner({ updater, settingsButton: els.settingsB
                                          log: (event, detail) => logger.info(event, detail) });
 const DRAWER_TITLES = { archive: "archive.title", stats: "stats.title", settings: "settings.title",
                         feedback: "feedback.title", tools: "tools.title", leaderboard: "lb.title",
-                        password: "account.recovery.title" };
+                        password: "account.recovery.title", link: "account.link.title" };
 const drawers = {
   archive: createDrawer({ id: "archive-drawer", title: t(DRAWER_TITLES.archive), className: "drawer--archive" }),
   stats: createDrawer({ id: "stats-drawer", title: t(DRAWER_TITLES.stats), className: "drawer--stats" }),
@@ -205,6 +209,8 @@ const drawers = {
   leaderboard: createDrawer({ id: "leaderboard-drawer", title: t(DRAWER_TITLES.leaderboard),
                               className: "drawer--leaderboard" }),
   password: createDrawer({ id: "password-drawer", title: t(DRAWER_TITLES.password), className: "drawer--password" }),
+  link: createDrawer({ id: "link-drawer", title: t(DRAWER_TITLES.link), className: "drawer--link",
+                       onClose: guard(declineLink) }),
 };
 
 // ---------------------------------------------------------------- cloud (Phase 4C-1)
@@ -252,13 +258,14 @@ function revokeAdminSandbox() {
 
 /**
  * The outcome of a return from Google or from a password recovery email: a toast, the move to the Google account that
- * already has scores, or the Set New Password drawer.
+ * already has scores, the Set New Password drawer, or the question before a link signs in to another account.
  */
 async function afterAuthReturn({ outcome }) {
   if (outcome === "signed-in") showToast(t("account.signedInToast"), { type: "success" });
   else if (outcome === "linked") showToast(t("account.linkedToast"), { type: "success" });
   else if (outcome === "error") showToast(t("account.authFailed"), { type: "warning-red", ms: 4000 });
   else if (outcome === "recovery") await showNewPassword();
+  else if (outcome === "confirm-link") showLinkConfirm();
   else if (outcome === "link-expired") showToast(t("account.recovery.expired"), { type: "warning-red", ms: 6000 });
   else if (outcome === "link-failed") showToast(t("account.recovery.failed"), { type: "warning-red", ms: 6000 });
   else if (outcome === "identity-taken") {
@@ -1094,6 +1101,34 @@ async function showNewPassword({ carry = null } = {}) {
   });
 }
 
+/**
+ * "Sign in with this link?" (v2.8.1): Sign In moves this device to the link's account (then Set New Password for a
+ * reset link); closing the drawer in any other way keeps everything as it is (declineLink).
+ */
+function showLinkConfirm() {
+  const link = cloud?.pendingLink();
+  if (!link) return;
+  logger.info("drawer-open", { name: "link" });
+  openLinkConfirm({
+    drawer: drawers.link, link,
+    onAccept: async () => {
+      const { outcome } = await cloud.acceptLink();
+      if (outcome === "offline" && drawers.link.isOpen()) return false;
+      drawers.link.close();
+      if (outcome === "offline") declineLink();                // closed while it was trying: a "no" after all
+      else if (outcome === "recovery") await showNewPassword();
+      else if (outcome === "signed-in") showToast(t("account.email.signedInToast"), { type: "success" });
+      return true;
+    },
+    onCancel: () => drawers.link.close(),
+  });
+}
+
+/** The link question was closed without Sign In (after a sign-in there is no waiting link: nothing to do). */
+function declineLink() {
+  if (cloud?.declineLink()) showToast(t("account.link.declinedToast"), { type: "success", ms: 3500 });
+}
+
 /** Settings → Open Sandbox / Sandbox Tools of a cloud admin (the gate checks the account again). */
 function openAdminTools() {
   if (sandbox.isActive()) {
@@ -1194,6 +1229,7 @@ function refreshLanguage() {
     drawers.settings.el.querySelector(`[data-lang="${lang}"]`)?.focus();
   }
   if (drawers.password.isOpen()) showNewPassword({ carry: passwordView?.state() ?? null });
+  if (drawers.link.isOpen()) showLinkConfirm();
   if (drawers.archive.isOpen()) showArchive();
   if (drawers.stats.isOpen()) showStats();
   if (drawers.tools.isOpen()) showSandboxTools();

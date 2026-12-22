@@ -8,7 +8,8 @@
 // fetch, the storage and the clock are injected (tests pass fakes: no network). The session lives in the bridge
 // storage of localStore.js (sixup:v1:cloud:session); tokens are never logged. Every failure is a CloudError with
 // a kind: "network" (offline, timeout — retry later), "auth" (no valid session), "rejected" (4xx: the server
-// refused the data — do not retry), "server" (5xx — retry later).
+// refused the data — do not retry), "server" (5xx — retry later); serverMs is the server's own clock when the answer
+// shows it (the Date header), else null.
 
 export const SESSION_KEY = "cloud:session";
 export const PKCE_KEY = "cloud:pkce";
@@ -19,12 +20,13 @@ export const REQUEST_TIMEOUT_MS = 15_000;
 export const PKCE_MAX_AGE_MS = 30 * 60_000;
 
 export class CloudError extends Error {
-  constructor(message, { kind = "server", status = 0, code = "" } = {}) {
+  constructor(message, { kind = "server", status = 0, code = "", serverMs = null } = {}) {
     super(message);
     this.name = "CloudError";
     this.kind = kind;
     this.status = status;
     this.code = code;
+    this.serverMs = serverMs;
   }
 }
 
@@ -123,7 +125,9 @@ export function createSupabaseClient({ url, anonKey, fetchFn = globalThis.fetch?
       const code = String(json?.error_code ?? json?.code ?? "");
       const kind = response.status === 401 ? "auth" : response.status >= 500 || response.status === 429 ? "server"
         : "rejected";
-      throw new CloudError(String(message), { kind, status: response.status, code });
+      const serverMs = Date.parse(response.headers?.get?.("date") ?? "");
+      throw new CloudError(String(message), { kind, status: response.status, code,
+                                              serverMs: Number.isFinite(serverMs) ? serverMs : null });
     }
     return json;
   }
@@ -252,16 +256,6 @@ export function createSupabaseClient({ url, anonKey, fetchFn = globalThis.fetch?
       const next = sessionFromResponse(json, now());
       if (!next) throw new CloudError("bad token response", { kind: "server" });
       return setSession(next);
-    },
-
-    /** Finish an implicit-flow redirect (#access_token=…): keep the tokens, then load the user. */
-    async setSessionFromTokens({ accessToken, refreshToken, expiresIn, expiresAt }) {
-      storage.remove(PKCE_KEY);
-      setSession({ accessToken, refreshToken,
-                   expiresAt: Number.isFinite(expiresAt) ? expiresAt : Math.floor(now() / 1000) + (expiresIn ?? 3600),
-                   user: null });
-      await this.reloadUser();
-      return session;
     },
 
     /** Forget a pending sign-in (a failed redirect). */

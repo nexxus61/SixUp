@@ -175,6 +175,7 @@
           <li>your settings: theme, language and preferred difficulty;</li>
           <li>a randomly generated Sync Key, meant to let you move your progress to another device yourself in a later version;</li>
           <li>when the online features are used: your sign-in session (tokens, account ID and, with Google or email sign-in, your email address), your nickname and a queue of results waiting to be uploaded (<code>sixup:v1:cloud:queue</code>);</li>
+          <li>when you ask for a password reset: the email address you typed (<code>sixup:v1:cloud:reset</code>), used for one hour only to recognise your own reset link on this device. It is removed when you use that link or sign out, otherwise the next time you open the game after that hour;</li>
           <li>a copy of your account's cloud results that this device does not already have (<code>sixup:v1:cloud:runs</code>), shown only while you are signed in to that account and removed when you sign out or another account signs in;</li>
           <li>on a device used by more than one Google or email account: the IDs of those accounts and, when another account signs in, the results, saved games and waiting uploads of the previous one, set aside (<code>sixup:v1:cloud:stash</code>) until it signs in there again.</li>
         </ul>
@@ -304,6 +305,7 @@
           <li>ayarlarınız: tema, dil ve tercih ettiğiniz zorluk seviyesi;</li>
           <li>ilerlemenizi ileriki bir sürümde kendiniz başka bir cihaza taşıyabilmeniz için rastgele oluşturulmuş bir Eşitleme Anahtarı (Sync Key);</li>
           <li>çevrimiçi özellikler kullanıldığında: oturum bilgileriniz (belirteçler (token), hesap kimliği ve Google ile ya da e-postayla girişte e-posta adresiniz), takma adınız ve yüklenmeyi bekleyen sonuçların kuyruğu (<code>sixup:v1:cloud:queue</code>);</li>
+          <li>şifre sıfırlama istediğinizde: yazdığınız e-posta adresi (<code>sixup:v1:cloud:reset</code>); yalnızca bir saat boyunca, bu cihazda kendi sıfırlama bağlantınızı tanımak için kullanılır. O bağlantıyı kullandığınızda veya çıkış yaptığınızda, aksi halde bu sürenin ardından oyunu ilk açışınızda silinir;</li>
           <li>hesabınızın buluttaki sonuçlarından bu cihazda bulunmayanların bir kopyası (<code>sixup:v1:cloud:runs</code>); yalnızca o hesapla oturumunuz açıkken gösterilir, çıkış yaptığınızda veya başka bir hesap giriş yaptığında silinir;</li>
           <li>birden fazla Google veya e-posta hesabının kullandığı bir cihazda: bu hesapların kimlikleri ve başka bir hesap giriş yaptığında önceki hesabın sonuçları, kayıtlı oyunları ve bekleyen yüklemeleri; bunlar, o hesap aynı cihazda yeniden giriş yapana kadar kenara ayrılır (<code>sixup:v1:cloud:stash</code>).</li>
         </ul>
