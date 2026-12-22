@@ -184,7 +184,7 @@ Tests never make live network calls.
 ### Data pipeline (GitHub Actions)
 
 - **Build data** ([`build-data.yml`](.github/workflows/build-data.yml)) — fetches and validates the category pool.
-- **Enrich fame (Wikidata + Pageviews)** ([`enrich-fame.yml`](.github/workflows/enrich-fame.yml)) — writes `famePercentile`, the fame audit ([docs/fame-audit-report.md](docs/fame-audit-report.md)) and the 365-day calibration.
+- **Enrich fame (Wikidata + Pageviews)** ([`enrich-fame.yml`](.github/workflows/enrich-fame.yml)) — writes `famePercentile`, the fame audit ([docs/fame-audit-report.md](docs/fame-audit-report.md)), the 365-day calibration and [`supabase/data/daily_multipliers.sql`](supabase/data/daily_multipliers.sql) (load it in Supabase again after a run that changed it).
 - **Build Turkish card names (Wikidata)** ([`build-i18n.yml`](.github/workflows/build-i18n.yml)) — writes `data/i18n/tr.json` and its report.
 
 Data standards: [docs/data-pipeline-standards.md](docs/data-pipeline-standards.md).
@@ -192,7 +192,8 @@ Data standards: [docs/data-pipeline-standards.md](docs/data-pipeline-standards.m
 ### Supabase (leaderboard, optional)
 
 Follow [docs/supabase-setup.md](docs/supabase-setup.md): run the SQL migrations in
-[`supabase/migrations/`](supabase/migrations/) in order, enable Anonymous, Google and Email (password) sign-in, then put the project
+[`supabase/migrations/`](supabase/migrations/) in order and the multiplier table
+[`supabase/data/daily_multipliers.sql`](supabase/data/daily_multipliers.sql), enable Anonymous, Google and Email (password) sign-in, then put the project
 URL and **anon** key in [`src/cloud/config.js`](src/cloud/config.js). Never commit a `service_role` key.
 
 ### Documentation
