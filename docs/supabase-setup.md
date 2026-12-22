@@ -197,9 +197,17 @@ Sandbox never writes saves or uploads anything, so nothing on the server depends
 - **Offline first.** A finished real Daily v2 hand is queued in `localStorage` (`sixup:v1:cloud:queue`) and sent when
   a connection is there; Settings shows `Offline · 1 score waiting to sync`. Practice, Sandbox, classic and v1 games
   never go up. A row the server rejects is dropped (and logged in the diagnostic log), never retried forever.
-- **First sign-in on a device.** Every local v2 result nobody has uploaded yet goes to the account. Results of the
-  account come back into the local history, so Stats on a new device show them (validated and rescored like any
-  local result).
+- **First sign-in on a device.** Every local v2 result nobody has uploaded yet goes to the account, and the account's
+  own results since the launch come back (v2.8.0, `src/cloud/hydration.js`): a new device or a fresh PWA install shows
+  the played days, Archive, Stats, streaks and today's finished levels again (validated and rescored like any local
+  result). The score recorded in the cloud is the official one, also when this device holds another score for that
+  level. No new migration is needed: the `daily_runs_select_own` policy of 001 already lets players read their own rows.
+- **Results that only the cloud has** are kept apart from the ones played on this device (`sixup:v1:cloud:runs`) and
+  shown only while that same account is signed in. *Sign Out* or another account's sign-in removes them from the device;
+  they come back with the account's next sign-in.
+- **Shared device.** When another Google / email account signs in, the results the previous Google / email account played
+  here are set aside with their saves and waiting uploads (`sixup:v1:cloud:stash`) and come back when that account signs
+  in again. A guest's results are never set aside (see *Guest → Google*).
 - **Guest → Google.** *Continue with Google* links Google to the guest account (same id, same scores). If that Google
   account already has SixUp scores, the guest's cloud rows are removed and its local results are uploaded to the
   Google account after the sign-in. *Sign Out* keeps the local history; a new guest never re-uploads it.
