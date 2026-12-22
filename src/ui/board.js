@@ -210,5 +210,9 @@ export function createBoard(handlers) {
     if (e.target.closest(".card")) e.preventDefault();       // long-press menus would break dragging
   });
 
-  return { el, render, shake, isDragging: () => Boolean(drag?.active) };
+  return {
+    el, render, shake, isDragging: () => Boolean(drag?.active),
+    /** Drop a press or drag in progress without a move (the board leaves the screen under the finger). */
+    release() { if (drag) endGesture(); },
+  };
 }

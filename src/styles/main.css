@@ -456,6 +456,11 @@ a.btn { text-decoration: none; }
 .reveal__change { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .reveal__value { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .finish__note { margin: 0; text-align: center; color: var(--muted); font-size: 12.5px; }
+/* v2.8.0: a result synced from another device (or another device's official score) */
+.finish__synced {
+  margin: 0; padding: 10px 14px; text-align: center; font-size: 13.5px; line-height: 1.4; color: var(--muted);
+  background: var(--surface); border: 1px dashed var(--border); border-radius: 12px; overflow-wrap: anywhere;
+}
 .finish__logo { align-self: center; margin-bottom: -2px; }
 .finish > .eyebrow { text-align: center; }
 .reveal__src {
@@ -467,6 +472,7 @@ a.btn { text-decoration: none; }
 .reveal__src:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* Share Result (primary, left) + Share Card (secondary, right): two equal columns, one line each */
 .finish__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.finish__actions--single { grid-template-columns: minmax(0, 1fr); }
 .finish__actions .btn { min-width: 0; padding: 0 12px; white-space: nowrap; }
 .finish__actions .btn__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 /* phones: the longest label (Türkçe "Sonucu Paylaş") must stay whole down to 320 px */
@@ -714,7 +720,7 @@ a.row-btn { text-decoration: none; }
 .admin-box__actions { display: flex; justify-content: flex-end; gap: 8px; }
 
 /* Archive */
-.archive-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.sheet .archive-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .archive-row {
   display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; column-gap: 10px;
   width: 100%; min-height: 54px; padding: 7px 10px; border-radius: 12px;
@@ -728,6 +734,11 @@ a.row-btn { text-decoration: none; }
 .archive-row__title { font-size: 14.5px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
 .archive-row__meta { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .archive-row--today .archive-row__meta { color: var(--accent); font-weight: 750; }
+/* phones: a played day's long score badge sits under the title, which would otherwise shrink to one letter per line */
+@media (max-width: 479.98px) {
+  .archive-row > .badge--done { grid-column: 2 / -1; justify-self: start; margin-top: 5px; }
+  .archive-row:has(> .badge--done) .archive-row__text { grid-column: 2 / -1; }
+}
 .badge {
   display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
   padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums;

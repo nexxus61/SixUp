@@ -46,8 +46,11 @@ export function slotTones(view) {
 /** One square per slot in the share text: the card's final distance from its true spot (as on the result screen). */
 export const TILE_EMOJI = Object.freeze({ exact: "🟩", near: "🟨", far: "🟥" });
 
-/** The 6-tile strip of a finished hand, slot 1 → 6, e.g. "🟩🟩🟨🟩🟥🟩" (no names, values or ranks). */
-export const tileStrip = (view) => slotTones(view).map((tone) => TILE_EMOJI[tone]).join("");
+/** true when the view knows each slot's distance (false for some results synced from another device, recordView.js). */
+export const hasTiles = (view) => Array.isArray(view?.slots) && view.slots.length > 0;
+
+/** The 6-tile strip of a finished hand, slot 1 → 6, e.g. "🟩🟩🟨🟩🟥🟩" (no names, values or ranks); null if unknown. */
+export const tileStrip = (view) => (hasTiles(view) ? slotTones(view).map((tone) => TILE_EMOJI[tone]).join("") : null);
 
 /** A compact time for the share text: "36.8s" under a minute, else "1:05.3" (tenths cut, as on the timer). */
 export function shareTimeText(elapsedMs) {
@@ -60,7 +63,7 @@ export function shareTimeText(elapsedMs) {
 /** True when all 6 cards ended in their true spot and no shield was spent. */
 export function isFlawless(view) {
   const clean = view.scoringVersion === 2 ? view.errors === 0 : view.shieldIntact === true;
-  return clean && view.slots.every((slot) => slot.delta === 0);
+  return clean && hasTiles(view) && view.slots.every((slot) => slot.delta === 0);
 }
 
 /** Shields kept / the level's shields: v2 "2/2", "1/2", "0/1"; a v1 hand has its one Warning Shield. */
@@ -77,7 +80,7 @@ function shieldsKept(view) {
  */
 export function shareDetailText(view) {
   const { kept, max } = shieldsKept(view);
-  const blind = view.slots.filter((slot) => slot.lockState === "blind-locked");
+  const blind = (view.slots ?? []).filter((slot) => slot.lockState === "blind-locked");
   return [
     `🛡️ ${kept}/${max}`,
     blind.length ? `🕶️ ${blind.filter((slot) => slot.correct).length}/${blind.length}` : null,
@@ -99,14 +102,15 @@ export function shareDetailText(view) {
  * messaging apps unfurl its preview card. Never a card name, value, rank or tool result.
  * dayBest: the day's best game ({ finalScore, difficulty }) when two or more levels are finished; when it is
  * another game than this one, a "👑 Today's best: 1950 pts · Medium" line follows the detail line.
+ * A result synced from another device may not know its tiles or its time: that line / part is left out.
  */
 export function formatShareText(view, shareUrl = shareUrlFor(i18n.getLanguage()), { dayBest = null } = {}) {
   assertFinished(view);
   const practice = view.mode === "archive" ? t("share.practice") : "";
-  const time = `⏱️ ${shareTimeText(view.elapsedMs)}`;
+  const time = Number.isFinite(view.elapsedMs) ? ` · ⏱️ ${shareTimeText(view.elapsedMs)}` : "";
   const stats = leveled(view)
-    ? `🏆 ${t("share.pts", { score: view.finalScore })} · ⭐ ${i18n.levelName(view.difficulty)} · ${time}`
-    : `🏆 ${view.score.total} / 1000 · ${time}`;
+    ? `🏆 ${t("share.pts", { score: view.finalScore })} · ⭐ ${i18n.levelName(view.difficulty)}${time}`
+    : `🏆 ${view.score.total} / 1000${time}`;
   const best = otherBest(view, dayBest);
   return [
     `6️⃣ SixUp #${view.dayNumber}${practice} — ${localTitle(view.categoryId, view.title)}`,
@@ -155,7 +159,7 @@ export function buildShareCardModel(view, { dayBest = null } = {}) {
                              + ` · ${t("card.base", { base: view.score.total })}` } : {}),
     scoreText: String(score),
     maxText: level ? t("card.pts") : " / 1000",
-    timeText: formatDuration(view.elapsedMs),
+    timeText: Number.isFinite(view.elapsedMs) ? formatDuration(view.elapsedMs) : "–",
     shieldIntact: view.scoringVersion === 2 ? view.errors === 0 : view.shieldIntact,
     shieldText: view.scoringVersion === 2 ? shieldResultText(view, "card")
       : t(view.shieldIntact ? "card.perfectShield" : "card.brokenShield"),

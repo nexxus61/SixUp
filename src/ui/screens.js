@@ -211,9 +211,13 @@ export function renderOtherModes({ current, preview, games, onPlay, onView = nul
  * Finish summary: score, the accuracy line, shield, breakdown, the other levels of the day, the 6 cards in
  * their true order with source links, Share Result (primary: the text + game link through the share sheet,
  * else copied) + Share Card (secondary: the PNG card), the category source note and the countdown to the next
- * puzzle. modes: renderOtherModes() options (omitted → no level buttons).
+ * puzzle. modes: renderOtherModes() options (omitted → no level buttons). officialScore: the recorded score of the
+ * level when another device saved it first (this hand's own score then does not count). A result synced from another
+ * device (view.recordOnly, recordView.js) gets renderRecord() instead.
  */
-export function renderFinish({ view, onShareResult, onShareCard, variant = screenVariant(view.mode), modes = null }) {
+export function renderFinish({ view, onShareResult, onShareCard, variant = screenVariant(view.mode), modes = null,
+                               officialScore = null }) {
+  if (view.recordOnly) return renderRecord({ view, onShareResult, onShareCard, modes });
   const eyebrow = t(`finish.eyebrow.${variant === "sandbox" || variant === "practice" ? variant : "daily"}`);
   const note = variant === "sandbox" || variant === "practice" ? t(`finish.note.${variant}`) : null;
   const v2 = view.scoringVersion === 2;
@@ -240,6 +244,9 @@ export function renderFinish({ view, onShareResult, onShareCard, variant = scree
         h("p", { class: "finish__math", id: "finish-math", text: multiplierEquationText(view) }),
         noteKey ? h("p", { class: "finish__rule-note", id: "second-shield-note", text: t(noteKey) }) : null)
       : null,
+    Number.isInteger(officialScore)
+      ? h("p", { class: "finish__synced", id: "official-score", text: t("finish.officialScore", { score: officialScore }) })
+      : null,
     h("div", { class: "finish__meta" },
       shield,
       h("span", { class: "pill", text: `⏱ ${formatDuration(view.elapsedMs)}` }),
@@ -259,20 +266,58 @@ export function renderFinish({ view, onShareResult, onShareCard, variant = scree
           h("span", { class: "reveal__value", text: i18n.display(card.display) }),
           sourceLink(card, label));
       })),
-    h("div", { class: "finish__actions" },
-      h("button", { class: "btn btn--primary", type: "button", id: "share-result-btn",
-                    "aria-label": t("finish.shareResultAria"), onclick: onShareResult },
-        h("span", { class: "btn__icon", "aria-hidden": "true", html: ICONS.share }),
-        h("span", { class: "btn__label", id: "share-result-label", text: t("finish.shareResult") })),
-      h("button", { class: "btn", type: "button", id: "share-card-btn", "aria-label": t("finish.shareCardAria"),
-                    onclick: onShareCard },
-        h("span", { class: "btn__icon", "aria-hidden": "true", html: ICONS.image }),
-        h("span", { class: "btn__label", text: t("finish.shareCard") })),
-      h("p", { class: "visually-hidden", id: "share-status", role: "status", "aria-live": "polite" })),
+    shareActions({ onShareResult, onShareCard }),
     view.sourceNote ? h("p", { class: "finish__note", text: t("finish.source", { note: view.sourceNote }) }) : null,
     note ? h("p", { class: "finish__note", text: note }) : null,
-    h("p", { class: "countdown", id: "countdown" },
-      t("finish.nextPuzzle"), h("span", { class: "countdown__time", id: "countdown-time", text: "--:--:--" })));
+    countdownLine());
+}
+
+/** Share Result (primary) + Share Card (left out without onShareCard: Share Result then takes the whole row). */
+function shareActions({ onShareResult, onShareCard }) {
+  return h("div", { class: `finish__actions${onShareCard ? "" : " finish__actions--single"}` },
+    h("button", { class: "btn btn--primary", type: "button", id: "share-result-btn",
+                  "aria-label": t("finish.shareResultAria"), onclick: onShareResult },
+      h("span", { class: "btn__icon", "aria-hidden": "true", html: ICONS.share }),
+      h("span", { class: "btn__label", id: "share-result-label", text: t("finish.shareResult") })),
+    onShareCard ? h("button", { class: "btn", type: "button", id: "share-card-btn", "aria-label": t("finish.shareCardAria"),
+                                onclick: onShareCard },
+      h("span", { class: "btn__icon", "aria-hidden": "true", html: ICONS.image }),
+      h("span", { class: "btn__label", text: t("finish.shareCard") })) : null,
+    h("p", { class: "visually-hidden", id: "share-status", role: "status", "aria-live": "polite" }));
+}
+
+const countdownLine = () => h("p", { class: "countdown", id: "countdown" },
+  t("finish.nextPuzzle"), h("span", { class: "countdown__time", id: "countdown-time", text: "--:--:--" }));
+
+/**
+ * v2.8.0 — a level finished on another device (view: buildRecordView()): the same score, multiplier line, shields,
+ * time and level buttons, with a note instead of the card list. Share Card is offered only when the 6 tiles are known.
+ */
+function renderRecord({ view, onShareResult, onShareCard, modes = null }) {
+  const noteKey = secondShieldNoteKey(view);
+  return h("section", { class: "finish finish--record", id: "record-summary", "aria-labelledby": "finish-score" },
+    view.won && view.errors === 0
+      ? h("div", { class: "finish__logo" }, createLogoBadge({ size: 56, label: t("finish.perfectLogo") }))
+      : null,
+    h("p", { class: "eyebrow", text: t("finish.eyebrow.daily") }),
+    finishScore(view),
+    h("div", { class: "finish__equation", id: "finish-equation" },
+      h("span", { class: `pill pill--level pill--${view.difficulty}` },
+        `${i18n.levelUpper(view.difficulty)} `,
+        h("span", { class: "pill__stars", "aria-hidden": "true", text: starsText(view.difficultyStars) }),
+        ` · ${upToText(view.multiplier)}`),
+      h("p", { class: "finish__math", id: "finish-math", text: multiplierEquationText(view) }),
+      noteKey ? h("p", { class: "finish__rule-note", id: "second-shield-note", text: t(noteKey) }) : null),
+    h("div", { class: "finish__meta" },
+      h("span", { class: `pill ${view.errors === 0 ? "pill--shield" : "pill--broken"}`, id: "finish-shield",
+                  text: shieldResultText(view) }),
+      Number.isFinite(view.elapsedMs) ? h("span", { class: "pill", text: `⏱ ${formatDuration(view.elapsedMs)}` }) : null,
+      Number.isInteger(view.correctCount)
+        ? h("span", { class: "pill", text: t("finish.correct", { count: view.correctCount }) }) : null),
+    h("p", { class: "finish__synced", id: "record-note", text: t("finish.synced") }),
+    modes ? renderOtherModes({ current: view.difficulty, ...modes }) : null,
+    shareActions({ onShareResult, onShareCard: view.slots ? onShareCard : null }),
+    countdownLine());
 }
 
 /** Inline feedback on Share Result, per outcome of shareResultText(); "cancelled" and "failed" show none. */
