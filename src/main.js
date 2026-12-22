@@ -10,6 +10,8 @@
 // v2.7.0: one-tap in-app updates (src/pwa/updater.js + src/ui/appUpdate.js): a new release waits in the Service
 // Worker, a "New update ready" banner shows outside a hand (never on the board), Settings → App & Updates checks on
 // demand; applying reloads once and keeps every save, the account session, the language and the theme.
+// v2.8.0: the signed-in account's results from other devices (src/cloud/hydration.js) show up without a reload:
+// refreshProgress() redraws the open Archive / Stats and today's briefing or result when they arrive or go.
 
 import {
   createGameState, DIFFICULTY_LEVELS, EPOCH_UTC, formatDuration, getDayNumber, getPublicView, isV2Puzzle, lockSlot,
@@ -32,6 +34,7 @@ import { closeAllDialogs, createDrawer, wireDialog } from "./ui/drawer.js";
 import { openNewPassword } from "./ui/emailAuth.js";
 import { openFeedback } from "./ui/feedback.js";
 import { openLeaderboard } from "./ui/leaderboardDrawer.js";
+import { buildRecordView } from "./ui/recordView.js";
 import { cardLabel, levelName, localTitle, rejectedDayMessage } from "./ui/labels.js";
 import {
   createAdminGate, createSandboxController, guardStore, openSandboxTools,
@@ -40,7 +43,9 @@ import {
   renderBriefing, renderError, renderFinish, renderLoading, screenVariant, showShareFeedback,
 } from "./ui/screens.js";
 import { openSettings } from "./ui/settingsDrawer.js";
-import { createShareCardBlob, formatShareText, shareCardFile, shareFileName, shareResultText } from "./ui/shareCard.js";
+import {
+  createShareCardBlob, formatShareText, hasTiles, shareCardFile, shareFileName, shareResultText,
+} from "./ui/shareCard.js";
 import { openStats } from "./ui/statsDrawer.js";
 import { initTheme } from "./ui/theme.js";
 import { hideToast, showToast } from "./ui/toast.js";
@@ -105,6 +110,8 @@ const gameStore = guardStore(store, () => sandbox.isActive());
 const app = {
   today: 0, dayNumber: 0, mode: "daily", sandbox: false,
   manifest: null, puzzle: null, day: null, classicPuzzle: null, state: null, badge: null, selected: null,
+  record: null,                                             // a result without its save here (recordView.js), or null
+  shownGames: "",                                           // the day's results the current screen was drawn with
   toolPick: null,                                           // v2: { type, first } while a tool waits for its card(s)
   timerId: 0, finishTimer: 0, loadToken: 0,
   stopCountdown: null, shareBlob: null, crashed: false, backfilled: false,
@@ -213,7 +220,7 @@ const cloudReady = cloudConfig.enabled
       redirectUrl: () => baseUrl.href,
       preferences: () => ({ locale: i18n.getLanguage(), theme: theme.getPreference() }),
       onChange: () => onCloudChange(),
-      onHistoryChange: () => { if (drawers.stats.isOpen()) showStats(); },
+      onHistoryChange: guard(refreshProgress),
     }))
     .then(({ cloud: started, callbackResult }) => {
       cloud = started;
@@ -268,7 +275,7 @@ async function afterAuthReturn({ outcome }) {
 /** A finished real Daily v2 hand goes into the upload queue (works offline; v1 and classic games are skipped). */
 function submitToCloud(dayNumber, level) {
   if (!cloudConfig.enabled) return;
-  const entry = store.getHistoryEntry(dayNumber, level);
+  const entry = store.getDeviceEntry(dayNumber, level);
   if (!entry) return;
   if (cloud) cloud.submit(entry);
   else cloudReady.then((ready) => ready?.submit(entry));
@@ -334,8 +341,8 @@ async function loadDay(dayNumber, mode) {
   clearTimeout(app.finishTimer);
   app.today = getDayNumber(new Date());
   app.sandbox = sandbox.isActive();
-  Object.assign(app, { dayNumber, mode, puzzle: null, day: null, classicPuzzle: null, state: null, badge: null,
-                       selected: null, shareBlob: null, loadError: null });
+  Object.assign(app, { dayNumber, mode, puzzle: null, day: null, classicPuzzle: null, state: null, record: null,
+                       badge: null, selected: null, shareBlob: null, loadError: null });
   app.sandboxGames = new Map();
   if (!app.sandbox) {
     gameStore.pruneGames(app.today - ARCHIVE_WINDOW_DAYS);
@@ -361,15 +368,8 @@ async function loadDay(dayNumber, mode) {
   if (token !== app.loadToken) return;
   app.day = loaded.day;
   app.classicPuzzle = loaded.puzzle;
-  // Which game to show: one in progress (resumed with its locked level, multiplier and brake); else the
-  // day's best once all three levels are done; else an old classic result; else the briefing.
   const games = dayGames();
-  const allDone = DIFFICULTY_LEVELS.every((level) => games.games[level].status === "finished");
-  const slot = games.playing
-    ?? (allDone ? games.best?.difficulty ?? null : null)
-    ?? (games.games[CLASSIC_SLOT].status === "finished" && games.finishedCount === 1 ? CLASSIC_SLOT : null);
-  const resumed = slot ? openSlot(slot, games) : false;
-  if (!resumed) app.puzzle = app.day.puzzleFor(defaultLevel(games));
+  const resumed = openDefaultGame(games);
   logger.info("puzzle-load", {
     day: dayNumber, mode: variant(), categoryId: app.puzzle.categoryId,
     ...difficultyLogDetail({ ...app.puzzle, sigmaCat: app.day.sigmaCat }), resumed,
@@ -377,6 +377,22 @@ async function loadDay(dayNumber, mode) {
   });
   route();
   if (!app.sandbox) backfillHistory();
+}
+
+/**
+ * Which game of the day to show: one in progress (resumed with its locked level, multiplier and brake); else the
+ * day's best once all three levels are done; else an old classic result; else the briefing (returns false).
+ */
+function openDefaultGame(games) {
+  const allDone = DIFFICULTY_LEVELS.every((level) => games.games[level].status === "finished");
+  const slot = games.playing
+    ?? (allDone ? games.best?.difficulty ?? null : null)
+    ?? (games.games[CLASSIC_SLOT].status === "finished" && games.finishedCount === 1 ? CLASSIC_SLOT : null);
+  if (slot && openSlot(slot, games)) return true;
+  const picked = app.puzzle?.difficulty;                        // keep the level picked on an open briefing
+  Object.assign(app, { state: null, record: null, badge: null, selected: null });
+  app.puzzle = app.day.puzzleFor(picked && isLevelOpen(picked, games) ? picked : defaultLevel(games));
+  return false;
 }
 
 /** The error screen of a failed load (again after a language switch). */
@@ -419,28 +435,78 @@ function defaultLevel(games) {
 }
 
 /**
- * Load the saved game of one slot (a level or the old classic game) into app.state. Returns false when the
- * save is missing or broken (a broken save is removed by the store).
+ * Load the saved game of one slot (a level or the old classic game) into app.state. A level whose result is known
+ * without its save (synced from another device) opens as app.record instead. Returns false when there is neither
+ * (a broken save is removed by the store).
  */
 function openSlot(slot, games = dayGames()) {
   if (app.sandbox) {
     const state = app.sandboxGames.get(slot);
     if (!state) return false;
-    Object.assign(app, { puzzle: state.puzzle, state, badge: null, selected: null });
+    Object.assign(app, { puzzle: state.puzzle, state, record: null, badge: null, selected: null });
     return true;
   }
+  if (games.games[slot]?.summaryOnly) return openRecord(slot);
   const locked = slot === CLASSIC_SLOT ? null : games.games[slot]?.locked ?? null;
   const puzzle = slot === CLASSIC_SLOT ? app.classicPuzzle : app.day.puzzleFor(slot, locked);
   const saved = gameStore.loadGame({ dayNumber: app.dayNumber, mode: app.mode, puzzle });
-  if (!saved) return false;
-  Object.assign(app, { puzzle, state: saved.state, badge: saved.warningBadge, selected: null });
+  if (!saved) return dayGames().games[slot]?.summaryOnly ? openRecord(slot) : false;
+  Object.assign(app, { puzzle, state: saved.state, record: null, badge: saved.warningBadge, selected: null });
   recordResult();
   return true;
 }
 
+/** Show the recorded result of a daily level whose card order is not on this device. */
+function openRecord(level) {
+  const entry = store.getHistoryEntry(app.dayNumber, level);
+  if (!entry) return false;
+  const puzzle = app.day.puzzleFor(level);
+  Object.assign(app, { puzzle, state: null, record: buildRecordView(entry, puzzle), badge: null, selected: null });
+  return true;
+}
+
+/** What a screen shows of the day's levels: status and recorded score of each (to redraw only on a change). */
+const gamesSignature = (games) => DIFFICULTY_LEVELS.map((level) => {
+  const { status, finalScore = null, summaryOnly = false } = games.games[level];
+  return `${status}:${finalScore}:${summaryOnly}`;
+}).join("|");
+
+/**
+ * The results this player sees changed (v2.8.0): the account's results arrived from the cloud, or the account signed
+ * out / changed. Open drawers and today's briefing or result follow at once, keeping the scroll position. A hand in
+ * progress goes on, unless its level turns out to be finished on another device already (it could not count).
+ */
+function refreshProgress() {
+  if (drawers.stats.isOpen()) showStats();
+  if (drawers.archive.isOpen()) showArchive();
+  if (!app.day || app.sandbox || sandbox.isActive() || app.mode !== "daily") return;
+  const view = els.app.dataset.view;
+  const games = dayGames();
+  const level = app.puzzle?.difficulty;
+  if (view === "board") {
+    if (app.state?.status !== "playing" || games.games[level]?.status !== "finished") return;
+    stopTimer();
+    board.release();
+    logger.info("level-played-elsewhere", { day: app.dayNumber, level });
+    openSlot(level, games);
+    route();
+    showToast(t("toast.playedElsewhere", { level: levelName(level) }), { type: "warning-yellow", ms: 4500 });
+    return;
+  }
+  if ((view !== "briefing" && view !== "finished") || gamesSignature(games) === app.shownGames) return;
+  const scrollY = window.scrollY;
+  const focusId = els.main.contains(document.activeElement) ? document.activeElement.id : "";
+  const keep = view === "finished" && games.games[level]?.status === "finished";
+  if (!keep || !openSlot(level, games)) openDefaultGame(games);
+  logger.info("progress-refresh", { day: app.dayNumber, played: games.finishedCount });
+  route();
+  window.scrollTo(0, scrollY);
+  if (focusId) document.getElementById(focusId)?.focus({ preventScroll: true });
+}
+
 /** Briefing picker: switch the level before Play (never after — the level is locked with the game). */
 function selectDifficulty(level) {
-  if (app.state || !app.day || !isLevelOpen(level)) return;
+  if (app.state || app.record || !app.day || !isLevelOpen(level)) return;
   app.puzzle = app.day.puzzleFor(level);
   gameStore.setDifficulty(level);                               // remembered for next time (not in Sandbox)
   logger.info("difficulty-select", { day: app.dayNumber, mode: variant(), ...difficultyLogDetail(app.puzzle) });
@@ -455,7 +521,7 @@ function playLevel(level) {
   }
   stopTimer();
   clearTimeout(app.finishTimer);
-  Object.assign(app, { state: null, badge: null, selected: null, shareBlob: null });
+  Object.assign(app, { state: null, record: null, badge: null, selected: null, shareBlob: null });
   app.puzzle = app.day.puzzleFor(level);
   gameStore.setDifficulty(level);
   logger.info("level-switch", { day: app.dayNumber, mode: variant(), ...difficultyLogDetail(app.puzzle) });
@@ -564,8 +630,9 @@ function route() {
   if (app.state?.status !== "playing") app.toolPick = null;
   renderChrome();
   const screen = variant();
-  if (!app.state) {
-    const games = app.day ? dayGames() : null;
+  const games = app.day ? dayGames() : null;
+  app.shownGames = games ? gamesSignature(games) : "";
+  if (!app.state && !app.record) {
     show("briefing", renderBriefing({
       puzzle: app.puzzle, mode: app.mode, dayNumber: app.dayNumber, variant: screen, onPlay: guard(play),
       difficulty: app.day
@@ -573,14 +640,15 @@ function route() {
             games: games.games, onView: guard(viewLevel) }
         : null,
     }));
-  } else if (app.state.status === "finished") {
-    const view = getPublicView(app.state);
-    const games = app.day ? dayGames() : null;
+  } else if (app.record || app.state.status === "finished") {
+    const view = finishedView();
+    const mine = app.record ? null : games?.games[app.puzzle.difficulty];
     const modes = games ? { preview: app.day.preview, games: games.games, onPlay: guard(playLevel),
                             onView: guard(viewLevel), best: games.best, finishedCount: games.finishedCount } : null;
-    show("finished", renderFinish({ view, variant: screen, onShareResult: guard(shareResult), onShareCard: guard(shareResultCard), modes }));
+    show("finished", renderFinish({ view, variant: screen, onShareResult: guard(shareResult), onShareCard: guard(shareResultCard), modes,
+                                     officialScore: mine?.officialDiffers ? mine.finalScore : null }));
     // Prepare the share image now, so the share sheet opens straight from the tap (iOS needs that).
-    app.shareBlob = createShareCardBlob(view, { dayBest: dayBestFor(games) }).catch((error) => {
+    app.shareBlob = !hasTiles(view) ? null : createShareCardBlob(view, { dayBest: dayBestFor(games) }).catch((error) => {
       logger.warn("share-card-failed", { message: error?.message });
       return null;
     });
@@ -592,6 +660,9 @@ function route() {
     startTimer();
   }
 }
+
+/** The finished game on screen: the played hand, or the recorded result of a level played on another device. */
+const finishedView = () => app.record ?? getPublicView(app.state);
 
 function renderBoard() {
   const view = getPublicView(app.state);
@@ -670,7 +741,7 @@ function dayBestFor(games = app.day ? dayGames() : null) {
 }
 
 function play() {
-  if (app.state || !app.puzzle) return;
+  if (app.state || app.record || !app.puzzle) return;
   const level = app.puzzle.difficulty;
   if (level && !isLevelOpen(level)) {                          // each level once a day (never twice by a stale tap)
     showToast(t("level.alreadyPlayed", { level: levelName(level) }), { type: "warning-yellow" });
@@ -854,7 +925,7 @@ function handleToolTarget(slotIndex) {
  * inside the tap's user activation.
  */
 async function shareResult() {
-  const text = formatShareText(getPublicView(app.state), undefined, { dayBest: dayBestFor() });
+  const text = formatShareText(finishedView(), undefined, { dayBest: dayBestFor() });
   const outcome = await shareResultText({ text });
   logger.info("result-share", { outcome });
   if (outcome === "failed") {
@@ -867,7 +938,7 @@ async function shareResult() {
 }
 
 async function shareResultCard() {
-  const view = getPublicView(app.state);
+  const view = finishedView();
   const dayBest = dayBestFor();
   const blob = await (app.shareBlob ?? createShareCardBlob(view, { dayBest }));
   if (!blob) {

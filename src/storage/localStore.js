@@ -30,6 +30,16 @@
 // engine's EPOCH_UTC (data from the pre-launch test calendar, whose #1–#6 were 2026-12-15 … 2026-12-20), every game
 // save, the Stats history and the cloud upload queue / owners are removed once, so no stale #N result can stand in
 // for a launch day. Theme, language, difficulty, sync key, the cloud session and the Sandbox state are kept.
+// v2.8.0 (cross-device progress, src/cloud/hydration.js): the results of the signed-in account that this device does
+// not have (or has with another score) live in their own record, "sixup:v1:cloud:runs" = { userId, runs }, and are
+// merged in only when read, only while that user's session is on this device. The device's own history and saves are
+// never overwritten, so card orders stay; the account's recorded result is the official one of its day and level.
+//   * getHistory() / getHistoryEntry() / getDaySummary() / getGameSummary() are the merged view (Stats, Archive,
+//     briefing); getDeviceHistory() is only what was played here (the cloud upload reads this one).
+//   * A daily level with a recorded result but no finished save is "finished" with summaryOnly: true; a finished save
+//     whose score is not the recorded one reports the recorded score with officialDiffers: true.
+//   * "sixup:v1:cloud:stash": the results another account played on this device, set aside with their saves while a
+//     different account is signed in (stashResults) and put back when it returns (restoreStash).
 
 import {
   BLIND_LOCKED, blindErrors, EPOCH_UTC, buildFinishResult, checkToolUse, compareCards, computeOrderAccuracy, computeFinalScore, DIFFICULTY_LEVELS, DRAW_VERSION, generateSyncKey,
@@ -48,6 +58,10 @@ export const KEYS = Object.freeze({
   difficulty: `${STORAGE_PREFIX}difficulty`,
   /** The calendar epoch (Day #1) the saved day numbers belong to. */
   epoch: `${STORAGE_PREFIX}epoch`,
+  /** v2.8.0: the signed-in account's cloud results, the results set aside per account, and the cloud session. */
+  cloudRuns: `${STORAGE_PREFIX}cloud:runs`,
+  cloudStash: `${STORAGE_PREFIX}cloud:stash`,
+  cloudSession: `${STORAGE_PREFIX}cloud:session`,
   /** One level's save (4B-3e); without a level: the old one-game-per-day key (classic and pre-4B-3e saves). */
   game: (mode, dayNumber, level = null) => `${STORAGE_PREFIX}game:${mode}:${dayNumber}${level ? `:${level}` : ""}`,
 });
@@ -162,8 +176,9 @@ export function cleanDifficulty(saved) {
            bonusThreshold: threshold, drawVersion, scoringVersion };
 }
 
-/** Keys numbered by day under the calendar epoch: game saves, the Stats history, the cloud upload queue and owners. */
-const EPOCH_BOUND_KEYS = Object.freeze([KEYS.history, `${STORAGE_PREFIX}cloud:queue`, `${STORAGE_PREFIX}cloud:owners`]);
+/** Keys numbered by day under the calendar epoch: the Stats history, the cloud upload queue / owners and results. */
+const EPOCH_BOUND_KEYS = Object.freeze([KEYS.history, `${STORAGE_PREFIX}cloud:queue`, `${STORAGE_PREFIX}cloud:owners`,
+  KEYS.cloudRuns, KEYS.cloudStash]);
 
 /** Two cleaned snapshots lock the same game: level, maximum multiplier, brake and draw. */
 const sameLock = (a, b) => Boolean(a) && Boolean(b) && a.difficulty === b.difficulty && a.multiplier === b.multiplier
@@ -593,6 +608,14 @@ export function cleanHistoryEntry(entry) {
 
 /** "5:hard" — the history key of one game (4B-3e); "5" was the one-game-per-day key before. */
 const historyKey = (entry) => `${entry.dayNumber}:${entry.difficulty ?? CLASSIC_SLOT}`;
+/** "5:hard" → { dayNumber: 5, level: "hard" }, or null (levels only: classic games never go to the cloud). */
+function parseResultKey(key) {
+  const match = /^([1-9]\d*):(easy|medium|hard)$/.exec(key);
+  return match ? { dayNumber: Number(match[1]), level: match[2] } : null;
+}
+
+/** Two results (entries or summaries) of one level carry the same score. */
+const sameScore = (a, b) => a.finalScore === b.finalScore && a.score === b.score && a.errors === b.errors;
 
 /**
  * @param {Storage|null} [storage] defaults to window.localStorage; null or a broken storage falls back to memory
@@ -623,6 +646,55 @@ export function createLocalStore(storage = globalLocalStorage(), { now = () => D
   const readHistoryMap = () => {
     const map = readJson(KEYS.history);
     return isObject(map) ? map : {};
+  };
+
+  // ------------------------------------------------------- recorded results: this device + the signed-in account
+  /** Parsed values of keys read many times per screen, kept until their text changes. Read-only. */
+  const parsed = new Map();
+  const peekJson = (key) => {
+    const raw = read(key);
+    const known = parsed.get(key);
+    if (known && known.raw === raw) return known.value;
+    const value = raw === null ? null : readJson(key);
+    parsed.set(key, { raw, value });
+    return value;
+  };
+  const activeUserId = () => {
+    const id = peekJson(KEYS.cloudSession)?.user?.id;
+    return typeof id === "string" ? id : null;
+  };
+  /** The cloud results stored for a user: raw entries by "5:hard" ({} for anybody else's). */
+  const cloudRunsOf = (userId) => {
+    const saved = peekJson(KEYS.cloudRuns);
+    return userId && isObject(saved) && saved.userId === userId && isObject(saved.runs) ? saved.runs : {};
+  };
+  const deviceEntry = (dayNumber, slot) => {
+    const map = peekJson(KEYS.history);
+    if (!isObject(map)) return null;
+    const own = cleanHistoryEntry(map[`${dayNumber}:${slot}`]);
+    if (own) return own;
+    const legacy = cleanHistoryEntry(map[dayNumber]);             // the one-game-per-day entry of old
+    return legacy && (legacy.difficulty ?? CLASSIC_SLOT) === slot ? legacy : null;
+  };
+  /** The recorded result of one day and level: the signed-in account's, else the one played on this device. */
+  const recordedEntry = (dayNumber, slot) => cleanHistoryEntry(cloudRunsOf(activeUserId())[`${dayNumber}:${slot}`])
+    ?? deviceEntry(dayNumber, slot);
+  /** The clean entries of raw records: one per day and level (the first wins), oldest day first. */
+  const cleanEntries = (raws) => {
+    const seen = new Set();
+    const entries = [];
+    for (const raw of raws) {
+      const entry = cleanHistoryEntry(raw);
+      if (!entry || seen.has(historyKey(entry))) continue;
+      seen.add(historyKey(entry));
+      entries.push(entry);
+    }
+    return entries.sort((a, b) => a.dayNumber - b.dayNumber
+      || (a.finishedAtMs ?? Infinity) - (b.finishedAtMs ?? Infinity));
+  };
+  const readStash = () => {
+    const stash = readJson(KEYS.cloudStash);
+    return isObject(stash) ? stash : {};
   };
 
   const api = {
@@ -721,7 +793,7 @@ export function createLocalStore(storage = globalLocalStorage(), { now = () => D
      * Status of one saved game without loading its puzzle:
      * { status: "unplayed" } | { status: "playing", difficulty, locked } | { status: "finished", score, shieldIntact,
      * difficulty, multiplier, maxMultiplier, effectiveMultiplier, accuracy, finalScore, difficultyStars,
-     * finishedAtMs, locked }.
+     * finishedAtMs, locked } (+ summaryOnly / officialDiffers, v2.8.0: see the top of this file).
      * score (the 0..1000 base score) / finalScore are null for saves written before summaries existed.
      * Without a level: the whole day (see getDaySummary): the game in progress, else the day's best game.
      */
@@ -736,7 +808,7 @@ export function createLocalStore(storage = globalLocalStorage(), { now = () => D
         }
         return { status: "unplayed" };
       }
-      return slotSummary(findSlot(dayNumber, mode, level ?? CLASSIC_SLOT), level ?? CLASSIC_SLOT);
+      return gameSummary(dayNumber, mode, level ?? CLASSIC_SLOT);
     },
 
     /**
@@ -748,7 +820,7 @@ export function createLocalStore(storage = globalLocalStorage(), { now = () => D
      */
     getDaySummary({ dayNumber, mode }) {
       const games = {};
-      for (const slot of SLOTS) games[slot] = slotSummary(findSlot(dayNumber, mode, slot), slot);
+      for (const slot of SLOTS) games[slot] = gameSummary(dayNumber, mode, slot);
       const playing = SLOTS.find((slot) => games[slot].status === "playing") ?? null;
       const finished = SLOTS.filter((slot) => games[slot].status === "finished").map((slot) => games[slot]);
       const best = pickDayBest(finished) ?? finished[0] ?? null;
@@ -776,24 +848,26 @@ export function createLocalStore(storage = globalLocalStorage(), { now = () => D
 
     /**
      * Clean history entries (one per finished game), oldest day first, then by finish time (broken entries
-     * are skipped; an entry kept under both the old and the new key counts once).
+     * are skipped; an entry kept under both the old and the new key counts once). Since v2.8.0 with the results of
+     * the signed-in account from the cloud: its recorded result of a level comes before the device's.
      */
     getHistory() {
-      const seen = new Set();
-      const entries = [];
-      for (const raw of Object.values(readHistoryMap())) {
-        const entry = cleanHistoryEntry(raw);
-        if (!entry || seen.has(historyKey(entry))) continue;
-        seen.add(historyKey(entry));
-        entries.push(entry);
-      }
-      return entries.sort((a, b) => a.dayNumber - b.dayNumber
-        || (a.finishedAtMs ?? Infinity) - (b.finishedAtMs ?? Infinity));
+      return cleanEntries([...Object.values(cloudRunsOf(activeUserId())), ...Object.values(readHistoryMap())]);
+    },
+
+    /** Only the results played on this device (what the cloud sync uploads), in the same order. */
+    getDeviceHistory() {
+      return cleanEntries(Object.values(readHistoryMap()));
+    },
+
+    /** The result of one day and level played on this device, or null. */
+    getDeviceEntry(dayNumber, level) {
+      return deviceEntry(dayNumber, level ?? CLASSIC_SLOT);
     },
 
     /** Days with a finished Daily save but no history entry yet (saves from before the history existed). */
     listUnrecordedDailyDays() {
-      const recorded = new Set(api.getHistory().map(historyKey));
+      const recorded = new Set(api.getDeviceHistory().map(historyKey));
       const days = new Set();
       for (const key of gameKeys()) {
         const match = GAME_KEY.exec(key);
@@ -865,12 +939,138 @@ export function createLocalStore(storage = globalLocalStorage(), { now = () => D
       };
     },
 
-    /** The clean history entry of one day and level, or null. */
+    /** The clean history entry of one day and level (the account's recorded result first), or null. */
     getHistoryEntry(dayNumber, level) {
-      return api.getHistory().find((entry) => entry.dayNumber === dayNumber
-        && (entry.difficulty ?? CLASSIC_SLOT) === (level ?? CLASSIC_SLOT)) ?? null;
+      return recordedEntry(dayNumber, level ?? CLASSIC_SLOT);
+    },
+
+    // ---------------------------------------------------------------- v2.8.0: the account's results on this device
+    /** true once the results of this account were stored on this device (since its last sign-in). */
+    hasCloudRuns(userId) {
+      const saved = peekJson(KEYS.cloudRuns);
+      return Boolean(userId) && isObject(saved) && saved.userId === userId;
+    },
+
+    /**
+     * Store an account's cloud results (all of them: rows gone from the server go away here too). Only results this
+     * device does not have, or has with another score, are kept: an equal one adds nothing to the device's own,
+     * richer record. Returns true when what the account sees may have changed.
+     */
+    setCloudRuns(userId, entries) {
+      const runs = {};
+      for (const entry of cleanEntries(entries)) {
+        if (!entry.difficulty || entry.scoringVersion !== SCORING_VERSION) continue;
+        const own = deviceEntry(entry.dayNumber, entry.difficulty);
+        if (!own || !sameScore(own, entry)) runs[historyKey(entry)] = entry;
+      }
+      const changed = JSON.stringify(cloudRunsOf(userId)) !== JSON.stringify(runs);
+      if (changed || !api.hasCloudRuns(userId)) write(KEYS.cloudRuns, JSON.stringify({ userId, runs }));
+      return changed;
+    },
+
+    /** Forget the stored cloud results unless they are this user's. Returns true when some were removed. */
+    clearCloudRuns({ except = null } = {}) {
+      const saved = readJson(KEYS.cloudRuns);
+      if (saved === null || (except !== null && saved.userId === except)) return false;
+      remove(KEYS.cloudRuns);
+      return isObject(saved.runs) && Object.keys(saved.runs).length > 0;
+    },
+
+    /** true when this device holds the finished save (the card order) of a daily level. */
+    hasFinishedSave(dayNumber, level) {
+      return findSlot(dayNumber, "daily", level)?.record.state.status === "finished";
+    },
+
+    /** Drop one device history entry (before v2.8.0 cloud results were copied into the device history). */
+    dropDeviceEntry(dayNumber, level) {
+      const map = readHistoryMap();
+      const key = `${dayNumber}:${level}`;
+      if (!(key in map)) return false;
+      delete map[key];
+      return write(KEYS.history, JSON.stringify(map));
+    },
+
+    /**
+     * Set the results another account played on this device aside: history entries and finished saves of the given
+     * "5:hard" keys, plus its waiting upload jobs. Nothing is removed unless the copy was written.
+     * Returns true when something was moved.
+     */
+    stashResults(userId, keys, jobs = []) {
+      const stash = readStash();
+      const mine = { history: {}, games: {}, jobs: [], ...(isObject(stash[userId]) ? stash[userId] : {}) };
+      const map = readHistoryMap();
+      const gone = [];
+      for (const key of keys) {
+        const at = parseResultKey(key);
+        if (!at) continue;
+        if (map[key]) {
+          mine.history[key] = map[key];
+          delete map[key];
+        }
+        const found = findSlot(at.dayNumber, "daily", at.level);
+        if (found?.record.state.status === "finished") {
+          mine.games[key] = found.record;
+          gone.push(found.key);
+        }
+      }
+      mine.jobs = [...mine.jobs, ...jobs];
+      if (!Object.keys(mine.history).length && !Object.keys(mine.games).length && !mine.jobs.length) return false;
+      if (!write(KEYS.cloudStash, JSON.stringify({ ...stash, [userId]: mine }))) return false;
+      write(KEYS.history, JSON.stringify(map));
+      gone.forEach(remove);
+      return true;
+    },
+
+    /**
+     * Put an account's results back (its next sign-in on this device). A level played here in the meantime keeps its
+     * own save; that result then stays set aside. Returns { keys, jobs }: the results back in the device history and
+     * the upload jobs that were waiting.
+     */
+    restoreStash(userId) {
+      const stash = readStash();
+      const mine = stash[userId];
+      if (!isObject(mine)) return { keys: [], jobs: [] };
+      const map = readHistoryMap();
+      const left = { history: {}, games: {}, jobs: [] };
+      const keys = [];
+      const history = isObject(mine.history) ? mine.history : {};
+      const games = isObject(mine.games) ? mine.games : {};
+      for (const key of new Set([...Object.keys(history), ...Object.keys(games)])) {
+        const at = parseResultKey(key);
+        if (!at) continue;
+        if (map[key] || findSlot(at.dayNumber, "daily", at.level)) {
+          if (history[key]) left.history[key] = history[key];
+          if (games[key]) left.games[key] = games[key];
+          continue;
+        }
+        if (games[key] && !write(KEYS.game("daily", at.dayNumber, at.level), JSON.stringify(games[key]))) {
+          left.games[key] = games[key];
+        }
+        if (history[key]) map[key] = history[key];
+        keys.push(key);
+      }
+      if (keys.length && !write(KEYS.history, JSON.stringify(map))) return { keys: [], jobs: [] };
+      const { [userId]: _, ...others } = stash;
+      const rest = Object.keys(left.history).length || Object.keys(left.games).length ? { ...others, [userId]: left } : others;
+      if (Object.keys(rest).length) write(KEYS.cloudStash, JSON.stringify(rest));
+      else remove(KEYS.cloudStash);
+      return { keys, jobs: Array.isArray(mine.jobs) ? mine.jobs.filter(isObject) : [] };
     },
   };
+
+  /**
+   * One slot's summary with the recorded result of a real daily level (v2.8.0): without a finished save the level is
+   * still finished (summaryOnly), and the recorded score is the one shown when the save holds another hand.
+   */
+  function gameSummary(dayNumber, mode, slot) {
+    const summary = slotSummary(findSlot(dayNumber, mode, slot), slot);
+    if (mode !== "daily" || slot === CLASSIC_SLOT) return summary;
+    const entry = recordedEntry(dayNumber, slot);
+    if (entry?.scoringVersion !== SCORING_VERSION) return summary;
+    if (summary.status !== "finished") return { ...entrySummary(entry), summaryOnly: true };
+    if (summary.scoringVersion !== SCORING_VERSION || sameScore(summary, entry)) return summary;
+    return { ...summary, ...entrySummary(entry), locked: summary.locked, officialDiffers: true };
+  }
 
   // ------------------------------------------------------------------- slots (Phase 4B-3e)
   /** Every game key in storage (both key shapes). */
@@ -927,6 +1127,20 @@ function withoutLevelFields(summary) {
   const { difficulty, multiplier, maxMultiplier, effectiveMultiplier, accuracy, finalScore, difficultyStars,
           locked, ...rest } = summary;
   return rest;
+}
+
+/** The getGameSummary() fields of a recorded v2 result (a clean history entry). */
+function entrySummary(entry) {
+  return {
+    status: "finished", score: entry.score, shieldIntact: entry.shieldIntact, finishedAtMs: entry.finishedAtMs,
+    difficulty: entry.difficulty, multiplier: entry.multiplier, maxMultiplier: entry.maxMultiplier,
+    difficultyStars: entry.difficultyStars, accuracy: null, effectiveMultiplier: entry.effectiveMultiplier,
+    finalScore: entry.finalScore,
+    locked: { difficulty: entry.difficulty, multiplier: entry.multiplier, difficultyStars: entry.difficultyStars,
+              bonusThreshold: entry.bonusThreshold, drawVersion: DRAW_VERSION, scoringVersion: SCORING_VERSION },
+    scoringVersion: SCORING_VERSION, errors: entry.errors, toolTaxPct: entry.toolTaxPct,
+    toolCount: entry.toolsUsed.length,
+  };
 }
 
 /** getGameSummary() of one slot's { key, record } (or null). */

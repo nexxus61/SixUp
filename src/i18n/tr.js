@@ -167,6 +167,8 @@ export default Object.freeze({
   "finish.shared": "Paylaşıldı!",
   "finish.source": "Kaynak: {note}",
   "finish.nextPuzzle": "Sonraki bulmaca: ",
+  "finish.synced": "Puanın eşitlendi. Kart sırası yalnızca oynadığın cihazda saklanır.",
+  "finish.officialScore": "Resmî puan: {score}. Bu seviye önce başka bir cihazdan kaydedildi.",
   "modes.title": "BUGÜN DİĞER SEVİYELER",
   "modes.region": "Bugünün diğer seviyeleri",
   "modes.titlePractice": "DİĞER PRATİK SEVİYELERİ",
@@ -185,6 +187,7 @@ export default Object.freeze({
   // ---- toasts
   "toast.copyFailed": "Kopyalanamadı, lütfen tekrar dene",
   "toast.crashCopied": "Hata raporu kopyalandı",
+  "toast.playedElsewhere": "{level}: başka bir cihazda zaten bitirdin. O sonuç geçerli.",
   "toast.resultGone": "Bu sonuç artık mevcut değil",
   "toast.cardFailed": "Kart oluşturulamadı, Sonucu Paylaş'ı dene",
   "toast.cardSaved": "Kart {file} olarak kaydedildi",

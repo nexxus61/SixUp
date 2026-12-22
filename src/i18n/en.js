@@ -167,6 +167,8 @@ export default Object.freeze({
   "finish.shared": "Shared!",
   "finish.source": "Source: {note}",
   "finish.nextPuzzle": "Next puzzle in ",
+  "finish.synced": "Your score is synced. The card order is kept only on the device you played on.",
+  "finish.officialScore": "Official score: {score} pts. This level was saved first from another device.",
   "modes.title": "MORE LEVELS TODAY",
   "modes.region": "Other levels today",
   "modes.titlePractice": "OTHER PRACTICE LEVELS",
@@ -185,6 +187,7 @@ export default Object.freeze({
   // ---- toasts
   "toast.copyFailed": "Couldn't copy — please try again",
   "toast.crashCopied": "Error report copied",
+  "toast.playedElsewhere": "{level}: already finished on another device. That result counts.",
   "toast.resultGone": "That result isn't available any more",
   "toast.cardFailed": "Couldn't create the card — try Share Result",
   "toast.cardSaved": "Card saved as {file}",

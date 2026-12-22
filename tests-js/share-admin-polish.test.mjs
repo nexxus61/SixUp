@@ -237,10 +237,11 @@ test("share text: the day's best line (EN + TR), practice label and the compact 
   assert.equal(tileStrip(view), "🟩🟩🟩🟩🟩🟩");
 });
 
-test("share text: Share Result keeps navigator.share({ text }) first, then the clipboard (main.js unchanged)", () => {
+test("share text: Share Result keeps navigator.share({ text }) first, then the clipboard (main.js: the hand on screen, or the synced result)", () => {
   const main = read("src/main.js");
-  const start = main.indexOf("const text = formatShareText(getPublicView(app.state)");
+  const start = main.indexOf("const text = formatShareText(finishedView()");
   assert.ok(start > 0);
+  assert.ok(main.includes("const finishedView = () => app.record ?? getPublicView(app.state);"));
   assert.ok(main.slice(start, start + 200).includes("await shareResultText({ text })"));
   const share = read("src/ui/shareCard.js");
   assert.match(share, /await nav\.share\(\{ text \}\);/);

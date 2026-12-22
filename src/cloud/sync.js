@@ -6,8 +6,9 @@
 //   dropped (logged), never retried forever.
 // * The first time a player id is seen on this device, every local v2 result that no player has uploaded yet is
 //   queued for it ("owners" remember who uploaded what, so after a sign-out a new guest never re-uploads them).
-// * Results of the account kept in the cloud come back into the local history (Stats on a new device) through
-//   store.recordDailyResult(): validated and rescored like any local entry; the first result of a level is kept.
+// * Results of the account kept in the cloud come back to this device in every round (hydration.js, v2.8.0): Archive,
+//   Stats / streaks and today's finished levels follow at once. They are validated and rescored like any local entry,
+//   kept apart from the device's own results and tied to the account (gone after a sign-out).
 // * A guest account is created only when there is something to upload (zero friction, no empty accounts).
 // Only v2 hands (scoringVersion 2) of real Daily games go up: Practice, Sandbox and v1 games never do.
 // * Launch epoch (004_launch_epoch.sql): a pulled row counts only when its puzzle_date is its record's day under
@@ -28,6 +29,7 @@ import {
 import { createAdminState } from "./admin.js";
 import { authErrorCode, validateCredentials, validateEmail, validatePassword } from "./auth.js";
 import { isEmailLinkError, isIdentityTaken, OAUTH_PROVIDER } from "./config.js";
+import { createHydration, fetchOwnRuns, isOnCalendar } from "./hydration.js";
 import { leaderboardRequest, normalizeLeaderboard } from "./leaderboard.js";
 import { CloudError } from "./supabaseClient.js";
 
@@ -43,7 +45,6 @@ export const MAX_QUEUE = 300;
 export const MAX_SERVER_TRIES = 8;
 export const RETRY_BASE_MS = 30_000;
 export const RETRY_MAX_MS = 10 * 60_000;
-export const PULL_LIMIT = 500;
 export const NAME_MIN = 2;
 export const NAME_MAX = 20;
 const NAME_CHARS = /^[\p{L}\p{N} _.'-]+$/u;
@@ -58,12 +59,7 @@ export function isCloudEntry(entry) {
     && Number.isInteger(entry.errors) && Number.isInteger(entry.toolTaxPct) && Number.isFinite(entry.maxMultiplier);
 }
 
-/** true when a pulled daily_runs row's date is its record's day under the current calendar epoch. */
-export function isOnCalendar(row) {
-  const day = row?.record_json?.dayNumber;
-  return Number.isSafeInteger(day) && day >= 1 && typeof row.puzzle_date === "string"
-    && row.puzzle_date === getUtcDateString(day);
-}
+export { isOnCalendar };
 
 /** The daily_runs row of a clean v2 entry (user_id is added when sent; the server recomputes the final score). */
 export function toDailyRunRow(entry) {
@@ -170,9 +166,15 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
     return Boolean(user && user.anonymous === false && saved && saved.userId === user.id && Number.isFinite(saved.atMs)
       && now() - saved.atMs < RECOVERY_MAX_AGE_MS);
   }
-  // the flag never outlives the session it was given to (sign-out, another account, a refused refresh token)
+  const hydration = createHydration({ store, storage, readOwners, writeOwners, readQueue, writeQueue, now, log });
+  const historyChanged = () => {
+    try { onHistoryChange(); } catch { /* the UI never breaks the sync */ }
+  };
   client.onAuthChange?.(({ session, changedUser }) => {
+    // the flag never outlives the session it was given to (sign-out, another account, a refused refresh token)
     if (!session || changedUser) storage.remove(RECOVERY_KEY);
+    // nor does one account's progress: another user (or nobody) never sees it, not even for a moment
+    if (hydration.adopt(session?.user ?? null)) historyChanged();
   });
 
   /** Queue the two jobs of one entry for a player (null: whoever signs in next). Replaces older copies. */
@@ -190,7 +192,7 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
   function importLocal(uid) {
     const owners = readOwners();
     let count = 0;
-    for (const entry of store.getHistory()) {
+    for (const entry of store.getDeviceHistory()) {
       if (!isCloudEntry(entry)) continue;
       const key = resultKey(entry.dayNumber, entry.difficulty);
       if (owners[key]) continue;
@@ -207,7 +209,7 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
 
   const hasUnowned = () => {
     const owners = readOwners();
-    return store.getHistory().some((entry) => isCloudEntry(entry) && !owners[resultKey(entry.dayNumber, entry.difficulty)]);
+    return store.getDeviceHistory().some((entry) => isCloudEntry(entry) && !owners[resultKey(entry.dayNumber, entry.difficulty)]);
   };
 
   /** Send the jobs of this player (adopting jobs queued before any sign-in). Stops at the first network error. */
@@ -268,30 +270,15 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
     return sent;
   }
 
-  /** Bring the account's results down into the local history (Stats on a new device). */
+  /** Bring the account's results to this device (hydration.js): Archive, Stats and today's finished levels. */
   async function pull(uid) {
-    const rows = await client.select("daily_runs",
-      `select=puzzle_date,record_json&order=puzzle_date.desc&limit=${PULL_LIMIT}`);
-    if (!Array.isArray(rows)) return 0;
-    const before = store.getHistory().length;
-    const owners = readOwners();
-    let ownersChanged = false;
-    for (const row of rows) {
-      const record = row?.record_json;
-      if (!record || typeof record !== "object" || !isOnCalendar(row) || !store.recordDailyResult(record)) continue;
-      const key = resultKey(record.dayNumber, record.difficulty);
-      if (!owners[key]) {
-        owners[key] = uid;
-        ownersChanged = true;
-      }
+    const rows = await fetchOwnRuns(client, uid);
+    if (!rows || currentUid() !== uid) return;               // the player changed while the rows were on their way
+    const { changed, results } = hydration.merge(uid, rows);
+    if (changed) {
+      log("info", "cloud-pull", { results });
+      historyChanged();
     }
-    if (ownersChanged) writeOwners(owners);
-    const added = store.getHistory().length - before;
-    if (added > 0) {
-      log("info", "cloud-pull", { results: added });
-      try { onHistoryChange(); } catch { /* ignore */ }
-    }
-    return added;
   }
 
   async function loadProfile(uid) {
@@ -446,6 +433,9 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
     }
   }
 
+  // the saved session may belong to nobody any more, or to an account first seen by this version
+  const adoptedAtStart = hydration.start(client.getUser());
+
   const api = {
     /** A snapshot for Settings. */
     account() {
@@ -566,7 +556,10 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
       return client.signInWithOAuthUrl({ provider: OAUTH_PROVIDER, redirectTo: redirectUrl() });
     },
 
-    /** Sign out on this device: local results stay; a later guest never re-uploads them. */
+    /**
+     * Sign out on this device: the results played here stay (a later guest never re-uploads them), the ones that only
+     * came from the account's cloud go (hydration.adopt) until it signs in again.
+     */
     async signOut() {
       admin.clear({ hold: true });                           // admin access ends before anything else
       await api.sync().catch(() => {});
@@ -714,5 +707,6 @@ export function createCloudSync({ client, store, storage = store.cloudStorage(),
       retryTimer = null;
     },
   };
+  if (adoptedAtStart) historyChanged();
   return api;
 }
