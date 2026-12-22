@@ -33,7 +33,7 @@ global leaderboards.
 - 🔍 **Tactical tools** — peek at a card's value (or a range on Hard) and compare two cards, for a small multiplier tax.
 - 🏆 **Global leaderboards** — **Daily**, **Weekly** (best 5 of 7 days) and **Monthly** (best 20 of 30 days).
   Every Daily run is checked on the server.
-- 🔐 **Optional sign-in** — play as a guest, or continue with Google or with an email and password to keep your scores on every device.
+- 🔐 **Optional sign-in** — play as a guest, or continue with Google or with an email and password to get your scores, stats, streaks and Archive results back on every device.
 - 🌍 **English & Turkish** — switch any time in *Settings → Language / Dil*.
 - 📱 **Offline-ready app (PWA)** — add it to your Home Screen; after the first visit it opens even without a connection.
 - 📊 **Streaks, stats, a 7-day practice archive** and a spoiler-free share card to challenge your friends.
@@ -95,7 +95,7 @@ arkadaşlarınla paylaşınca da Türkçe önizleme kartı görünür.
   başlar: kilitler el bitene kadar sonuç göstermez.
 - 🔍 **Taktik araçlar:** bir kartın değerine (Zor'da bir aralığa) bak ya da iki kartı karşılaştır; küçük bir çarpan vergisi karşılığında.
 - 🏆 **Küresel liderlik tabloları:** **Günlük**, **Haftalık** (7 günün en iyi 5'i) ve **Aylık** (30 günün en iyi 20'si).
-- 🔐 **İsteğe bağlı giriş:** misafir olarak oyna ya da skorlarını her cihazda görmek için Google ile veya e-posta ve şifreyle giriş yap.
+- 🔐 **İsteğe bağlı giriş:** misafir olarak oyna ya da skorlarını, istatistiklerini, serilerini ve Arşiv sonuçlarını her cihazda görmek için Google ile veya e-posta ve şifreyle giriş yap.
 - 🌍 **Türkçe ve İngilizce:** *Ayarlar → Language / Dil* bölümünden istediğin zaman değiştir.
 - 📱 **Çevrimdışı çalışan uygulama (PWA):** ilk ziyaretten sonra bağlantı olmadan da açılır. Reklam ve izleyici yok.
 
@@ -143,7 +143,7 @@ Found a wrong fact or a bug? Use **Settings → Report a Bug / Suggest an Idea**
 ## Development
 
 SixUp is a zero-cost, serverless app: static files on **GitHub Pages**, a **GitHub Actions** data pipeline and an
-optional **Supabase** project for the anonymous leaderboard. The project rules and the full phase history live in
+optional **Supabase** project for sign-in, cross-device sync and the leaderboards. The project rules and the full phase history live in
 [CLAUDE.md](CLAUDE.md).
 
 ### Architecture

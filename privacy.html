@@ -173,8 +173,10 @@
         <ul>
           <li>your game progress and history (card order, locks, tools used, times, scores, streak and statistics);</li>
           <li>your settings: theme, language and preferred difficulty;</li>
-          <li>a randomly generated Sync Key that lets you move your progress to another device yourself;</li>
-          <li>when the online features are used: your sign-in session tokens and a queue of results waiting to be uploaded.</li>
+          <li>a randomly generated Sync Key, meant to let you move your progress to another device yourself in a later version;</li>
+          <li>when the online features are used: your sign-in session (tokens, account ID and, with Google or email sign-in, your email address), your nickname and a queue of results waiting to be uploaded (<code>sixup:v1:cloud:queue</code>);</li>
+          <li>a copy of your account's cloud results that this device does not already have (<code>sixup:v1:cloud:runs</code>), shown only while you are signed in to that account and removed when you sign out or another account signs in;</li>
+          <li>on a device used by more than one Google or email account: the IDs of those accounts and, when another account signs in, the results, saved games and waiting uploads of the previous one, set aside (<code>sixup:v1:cloud:stash</code>) until it signs in there again.</li>
         </ul>
 
         <h3>b) Data stored in our cloud database (Supabase)</h3>
@@ -182,9 +184,9 @@
         <ul>
           <li><strong>Anonymous guest session ID</strong> — a random identifier created by Supabase Auth;</li>
           <li><strong>Optional nickname</strong> (2–20 characters) that you choose for the leaderboard; without one the leaderboard shows “Player” followed by a random code;</li>
-          <li><strong>Daily scores</strong> of finished Daily puzzles: the date and level, base score, errors, multiplier, tools used and the final score;</li>
+          <li><strong>Daily scores</strong> of finished Daily puzzles: the date, level and category, base score, errors, multiplier, tools used, playing time, finish time and the final score;</li>
           <li><strong>Gameplay balance telemetry</strong> (<code>telemetry_v2</code>): per-hand gameplay statistics such as whether the hand was won, the number of mistakes and broken shields, the tools used and the scores, used only to calibrate game difficulty;</li>
-          <li>your language and theme preference, so they follow you across devices.</li>
+          <li>your language and theme preference, saved with your profile (each device keeps its own setting).</li>
         </ul>
         <p>Practice games, Sandbox games and unfinished games are never uploaded.</p>
 
@@ -237,13 +239,13 @@
 
       <section class="card" aria-labelledby="retention">
         <h2 id="retention">5. Storage, security and retention</h2>
-        <p>Data in the cloud database is protected by row-level security: each account can read and write only its own rows, and leaderboards expose only rank, nickname and score. Connections are encrypted (HTTPS). Passwords never reach SixUp's database: Supabase Auth keeps only a one-way hash of them. Cloud data is kept while your account exists and is deleted when you ask us to delete it (see below). Local data stays on your device until you clear it.</p>
+        <p>Data in the cloud database is protected by row-level security: each account can read and write only its own rows, and leaderboards expose only rank, nickname, score and an ADMIN badge on the game's administrator accounts. Connections are encrypted (HTTPS). Passwords never reach SixUp's database: Supabase Auth keeps only a one-way hash of them. Cloud data is kept while your account exists and is deleted when you ask us to delete it (see below). Local data stays on your device until you clear it, except your sign-in session and the copies of cloud results, which are removed when you sign out.</p>
       </section>
 
       <section class="card" aria-labelledby="rights">
         <h2 id="rights">6. Your choices, rights and data deletion</h2>
         <ul>
-          <li><strong>Sign out:</strong> open <em>Settings → Account &amp; Leaderboard</em> and press <em>Sign Out</em>. This ends the session on that device.</li>
+          <li><strong>Sign out:</strong> open <em>Settings → Account &amp; Leaderboard</em> and press <em>Sign Out</em>. This ends the session on that device. Results played on that device stay in its browser; results that only came from your account are removed from it and come back when you sign in again. On a shared device, clear the local data too if others should not see your results.</li>
           <li><strong>Clear local data:</strong> clear this site's data in your browser settings (for example “Clear browsing data → Cookies and site data”, or remove the SixUp Home Screen app). This deletes your local history, settings and Sync Key from that device.</li>
           <li><strong>Reset your password:</strong> in <em>Settings → Account &amp; Leaderboard → Continue with Email</em>, choose <em>Forgot password?</em> and we email you a link to set a new one.</li>
           <li><strong>Revoke Google access:</strong> you can remove SixUp's access at any time from your Google Account at
@@ -300,8 +302,10 @@
         <ul>
           <li>oyun ilerlemeniz ve geçmişiniz (kart sırası, kilitler, kullanılan araçlar, süreler, skorlar, seri ve istatistikler);</li>
           <li>ayarlarınız: tema, dil ve tercih ettiğiniz zorluk seviyesi;</li>
-          <li>ilerlemenizi kendiniz başka bir cihaza taşımanızı sağlayan, rastgele oluşturulmuş bir Eşitleme Anahtarı (Sync Key);</li>
-          <li>çevrimiçi özellikler kullanıldığında: oturum açma belirteçleriniz (token) ve yüklenmeyi bekleyen sonuçların kuyruğu.</li>
+          <li>ilerlemenizi ileriki bir sürümde kendiniz başka bir cihaza taşıyabilmeniz için rastgele oluşturulmuş bir Eşitleme Anahtarı (Sync Key);</li>
+          <li>çevrimiçi özellikler kullanıldığında: oturum bilgileriniz (belirteçler (token), hesap kimliği ve Google ile ya da e-postayla girişte e-posta adresiniz), takma adınız ve yüklenmeyi bekleyen sonuçların kuyruğu (<code>sixup:v1:cloud:queue</code>);</li>
+          <li>hesabınızın buluttaki sonuçlarından bu cihazda bulunmayanların bir kopyası (<code>sixup:v1:cloud:runs</code>); yalnızca o hesapla oturumunuz açıkken gösterilir, çıkış yaptığınızda veya başka bir hesap giriş yaptığında silinir;</li>
+          <li>birden fazla Google veya e-posta hesabının kullandığı bir cihazda: bu hesapların kimlikleri ve başka bir hesap giriş yaptığında önceki hesabın sonuçları, kayıtlı oyunları ve bekleyen yüklemeleri; bunlar, o hesap aynı cihazda yeniden giriş yapana kadar kenara ayrılır (<code>sixup:v1:cloud:stash</code>).</li>
         </ul>
 
         <h3>b) Bulut veritabanımızda saklanan veriler (Supabase)</h3>
@@ -309,9 +313,9 @@
         <ul>
           <li><strong>Anonim misafir oturum kimliği</strong> — Supabase Auth tarafından oluşturulan rastgele bir tanımlayıcı;</li>
           <li>Liderlik tablosu için seçtiğiniz <strong>isteğe bağlı takma ad</strong> (2–20 karakter); takma ad yoksa liderlik tablosunda “Player” ve ardından rastgele bir kod gösterilir;</li>
-          <li>Bitirilen Günlük bulmacaların <strong>günlük skorları</strong>: tarih ve seviye, temel puan, hatalar, çarpan, kullanılan araçlar ve son puan;</li>
+          <li>Bitirilen Günlük bulmacaların <strong>günlük skorları</strong>: tarih, seviye ve kategori, temel puan, hatalar, çarpan, kullanılan araçlar, oynama süresi, bitirme zamanı ve son puan;</li>
           <li><strong>Oyun dengesi telemetrisi</strong> (<code>telemetry_v2</code>): elin kazanılıp kazanılmadığı, hata ve kırılan kalkan sayısı, kullanılan araçlar ve puanlar gibi el başına oyun istatistikleri; yalnızca oyun zorluğunu ayarlamak için kullanılır;</li>
-          <li>dil ve tema tercihiniz; böylece cihazlar arasında sizinle birlikte gelir.</li>
+          <li>profilinizle birlikte kaydedilen dil ve tema tercihiniz (her cihaz kendi ayarını korur).</li>
         </ul>
         <p>Pratik oyunları, Sandbox oyunları ve bitirilmemiş oyunlar hiçbir zaman yüklenmez.</p>
 
@@ -364,13 +368,13 @@
 
       <section class="card" aria-labelledby="tr-retention">
         <h2 id="tr-retention">5. Depolama, güvenlik ve saklama süresi</h2>
-        <p>Bulut veritabanındaki veriler satır düzeyinde güvenlikle (row-level security) korunur: her hesap yalnızca kendi satırlarını okuyup yazabilir ve liderlik tabloları yalnızca sıra, takma ad ve puanı gösterir. Bağlantılar şifrelidir (HTTPS). Şifreler SixUp'ın veritabanına hiç ulaşmaz: Supabase Auth yalnızca şifrelerin tek yönlü karma değerini tutar. Bulut verileri hesabınız var olduğu sürece saklanır ve silinmesini istediğinizde silinir (aşağıya bakın). Yerel veriler, siz temizleyene kadar cihazınızda kalır.</p>
+        <p>Bulut veritabanındaki veriler satır düzeyinde güvenlikle (row-level security) korunur: her hesap yalnızca kendi satırlarını okuyup yazabilir ve liderlik tabloları yalnızca sıra, takma ad, puan ve oyunun yönetici hesaplarında ADMIN rozetini gösterir. Bağlantılar şifrelidir (HTTPS). Şifreler SixUp'ın veritabanına hiç ulaşmaz: Supabase Auth yalnızca şifrelerin tek yönlü karma değerini tutar. Bulut verileri hesabınız var olduğu sürece saklanır ve silinmesini istediğinizde silinir (aşağıya bakın). Yerel veriler, siz temizleyene kadar cihazınızda kalır; yalnızca oturum bilgileriniz ve bulut sonuçlarının kopyaları çıkış yaptığınızda silinir.</p>
       </section>
 
       <section class="card" aria-labelledby="tr-rights">
         <h2 id="tr-rights">6. Seçenekleriniz, haklarınız ve verilerin silinmesi</h2>
         <ul>
-          <li><strong>Çıkış yapma:</strong> <em>Ayarlar → Hesap ve Liderlik</em> bölümünü açıp <em>Çıkış Yap</em>'a basın. Bu, o cihazdaki oturumu sonlandırır.</li>
+          <li><strong>Çıkış yapma:</strong> <em>Ayarlar → Hesap ve Liderlik</em> bölümünü açıp <em>Çıkış Yap</em>'a basın. Bu, o cihazdaki oturumu sonlandırır. O cihazda oynanan sonuçlar tarayıcıda kalır; yalnızca hesabınızdan gelen sonuçlar cihazdan silinir ve yeniden giriş yaptığınızda geri gelir. Ortak kullanılan bir cihazda sonuçlarınızı başkalarının görmesini istemiyorsanız yerel verileri de temizleyin.</li>
           <li><strong>Yerel verileri temizleme:</strong> tarayıcı ayarlarınızdan bu sitenin verilerini temizleyin (örneğin “Tarama verilerini temizle → Çerezler ve site verileri” ya da Ana Ekran'daki SixUp uygulamasını kaldırarak). Bu, o cihazdaki yerel geçmişinizi, ayarlarınızı ve Eşitleme Anahtarınızı siler.</li>
           <li><strong>Şifrenizi sıfırlama:</strong> <em>Ayarlar → Hesap ve Liderlik → E-posta ile Devam Et</em> bölümünde <em>Şifreni mi unuttun?</em> seçeneğine dokunun; yeni bir şifre belirlemeniz için size bir bağlantı e-postalarız.</li>
           <li><strong>Google erişimini iptal etme:</strong> SixUp'ın erişimini dilediğiniz zaman Google Hesabınızdan,
