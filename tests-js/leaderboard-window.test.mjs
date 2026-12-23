@@ -221,7 +221,7 @@ test("007 database test: every migration in order, 007 twice, never on a databas
 
 test("docs: pre-check → 007 → check in this order, reading only, with the window of the migration", () => {
   const start = SETUP.indexOf("**Security package 007");
-  const part = SETUP.slice(start, SETUP.indexOf("\n5. Check:", start));
+  const part = SETUP.slice(start, SETUP.indexOf("\n5. **Migration 008", start));
   const steps = ["**a. Pre-check**", "**b. The migration**", "**c. Check**", "**To take 007 back**"].map((step) => part.indexOf(step));
   assert.ok(steps[0] > 0 && steps.every((at, i) => i === 0 || at > steps[i - 1]));
   assert.ok(part.indexOf("(../supabase/migrations/007_leaderboard_window.sql)") > steps[1]);
@@ -229,7 +229,7 @@ test("docs: pre-check → 007 → check in this order, reading only, with the wi
   for (const query of [precheck, check]) assert.doesNotMatch(query, /\b(insert|update|delete|alter|create|drop|grant|revoke)\b/i);
   assert.ok(precheck.includes(WINDOW.trim().replace("and r.created_at <", "r.created_at >=")));
   assert.deepEqual(undo.match(/drop trigger if exists \w+/g), ["drop trigger if exists daily_runs_restore_time", "drop trigger if exists daily_runs_released"]);
-  assert.match(SETUP, /`daily_multipliers\.sql` → 007\*\*/);
+  assert.match(SETUP, /`daily_multipliers\.sql` → 007 → 008\*\*/);
   const claude = read("CLAUDE.md");
   for (const phrase of ["007_leaderboard_window.sql", "sixup_private.released_runs", "supabase/tests/007_leaderboard_window.sql"]) {
     assert.ok(claude.includes(phrase), phrase);

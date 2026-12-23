@@ -1,5 +1,5 @@
 // Phase 4B-5 UI texts: briefing strip, tool results in the category's style, card badges, the v2 finish line,
-// the 2nd-shield note, the share text / card 🔍 marker and the Easy ▲ / ▼ hint — in English and Türkçe.
+// the share text / card 🔍 marker and the Easy ▲ / ▼ hint — in English and Türkçe.
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -8,7 +8,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import {
-  createGameState, getPublicView, lockSlot, selectDailyPuzzleSpec, swapSlots, TOOL_TAX_PCT, useGameTool, VALUE_TOOL,
+  createGameState, getPublicView, lockSlot, multiplierPct, selectDailyPuzzleSpec, swapSlots, TOOL_TAX_PCT, useGameTool, VALUE_TOOL,
 } from "../src/engine/index.js";
 import { createDayPuzzles } from "../src/data/loader.js";
 import { i18n } from "../src/i18n/index.js";
@@ -136,7 +136,7 @@ test("4B-5 UI: Easy hints show ▲ / ▼ with the distance; Medium and Hard the 
   assert.equal(warningText({ severity: "red", direction: "down" }), "▼ 2+ spots away");
 });
 
-test("4B-5 UI: finish line with one multiplier, tool note, 2nd-shield note text, share text and card 🔍", async () => {
+test("4B-5 UI: finish line with one multiplier, tool note, share text and card 🔍", async () => {
   const { easy, hard } = dayLevels(14);
   // Easy, 1 tool, perfect
   let s = createGameState(easy, { startedAtMs: T0 });
@@ -167,7 +167,7 @@ test("4B-5 UI: finish line with one multiplier, tool note, 2nd-shield note text,
   };
   assert.equal(arcs(model) - arcs({ ...model, toolsUsed: false }), 1);
 
-  // Easy, 2 errors (2nd shield rule), 2 tools
+  // Easy, 2 errors, 2 tools: the bonus of the base score, then the tax (v2.9.0)
   s = createGameState(easy, { startedAtMs: T0 });
   s = useGameTool(s, { type: "exact", targets: [easy.solutionIds[3]] }, T0 + 500).state;
   s = useGameTool(s, { type: "compare", targets: [easy.solutionIds[4], easy.solutionIds[5]] }, T0 + 600).state;
@@ -175,13 +175,15 @@ test("4B-5 UI: finish line with one multiplier, tool note, 2nd-shield note text,
   s = lockWrong(s, T0 + 2000).state;
   for (let i = 0; i < 5; i += 1) if (s.status === "playing") s = lockRight(s, i, T0 + 40_000);
   view = getPublicView(s);
-  assert.equal(view.secondShieldRuleApplied, true);
-  assert.equal(multiplierEquationText(view), `Base ${view.score.total} → ×0.80 (incl. −20% tools) = ${view.finalScore}`);
+  const effPct = 100 + Math.floor(((multiplierPct(easy.multiplier) - 100) * (view.score.total - 400) + 300) / 600);
+  const taxed = `×${(Math.floor((effPct * 80 + 50) / 100) / 100).toFixed(2)}`;
+  assert.deepEqual([view.shieldsBroken, effPct > 100], [2, true]);
+  assert.equal(multiplierEquationText(view), `Base ${view.score.total} → ${taxed} (incl. −20% tools) = ${view.finalScore}`);
   assert.equal(shieldResultText(view), "💥 2/2 shields");
   assert.match(formatShareText(view), /\n🛡️ 0\/2 · 🕶️ (\d)\/\1 · 🔍 2 tools\n/, "won blind: every blind lock right");
   assert.equal(buildShareCardModel(view).shieldText, "2/2 shields");
   await inTurkish(() => {
-    assert.equal(multiplierEquationText(view), `Temel ${view.score.total} → ×0.80 (araçlar −%20 dahil) = ${view.finalScore}`);
+    assert.equal(multiplierEquationText(view), `Temel ${view.score.total} → ${taxed} (araçlar −%20 dahil) = ${view.finalScore}`);
     assert.equal(shieldResultText(view), "💥 2/2 kalkan");
   });
 
@@ -223,13 +225,13 @@ test("4B-5 docs: the v2 rules document and CLAUDE.md carry the spec", () => {
   const rules = readFileSync(join(ROOT, "docs", "game-rules.md"), "utf8");
   for (const phrase of ["locked v2 specification", "## 12. Test invariants", "SHIELDS_MAX", "0.888", "1.338", "+51 %",
                         "**2.07**", "**3.53**", "**5.00**", "4.2 %", "14.8 %", "21.4 %",
-                        "**1044** / 1161", "**691** / 743", "**1588** / 1657 / 1726", "**566** / 590", "**800**", "**688**",
+                        "**1044** / 1161", "**1010** / 1085", "**1588** / 1657 / 1726", "**566** / 590", "**800**", "**1004**",
                         "| Easy | exact value | 0 | 0 | ✓ | −10 % |", "| Medium | approximate value | 0.10 | 0.029 | ✓ | −7 % |",
                         "| Hard | shifted range | 0.25 | 0.072 | ✓ | −4 % |", "| Easy | ×1.00–1.40 | ×0.90–1.26 | ×0.80–1.12 |",
                         "| Medium | ×1.00–1.95 | ×0.93–1.81 | ×0.86–1.68 |", "| Hard | ×1.00–2.50 | ×0.96–2.40 | ×0.92–2.30 |",
                         "Phase 4C telemetry",
-                        "1004", "20 / 6,570 (0.30 %, widest 0.528)", "kBeforeFirstError", "ΔM", "**untaxed** v2 final score", "a_i = max(0, (B_i − 400) / 600)", "snapshotAtError2",
-                        "2nd shield saved the run; multiplier bonus disabled.", "`[min, max]` rule", "Year guard"]) {
+                        "20 / 6,570 (0.30 %, widest 0.528)", "kBeforeFirstError", "ΔM", "**untaxed** v2 final score", "a_i = max(0, (B_i − 400) / 600)", "snapshotAtError2",
+                        "One multiplier rule (v2.9.0)", "`[min, max]` rule", "Year guard"]) {
     assert.ok(rules.includes(phrase), `game-rules.md: ${phrase}`);
   }
   const claude = readFileSync(join(ROOT, "CLAUDE.md"), "utf8");

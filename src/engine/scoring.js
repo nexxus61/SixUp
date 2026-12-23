@@ -133,7 +133,8 @@ function scoreText(v) {
 }
 
 // =========================================================================================================
-// Scoring v2 (Phase 4B-5): shields per level, tactical-tool tax, second-shield rule, v1 shadow score.
+// Scoring v2 (Phase 4B-5): shields per level, tactical-tool tax, v1 shadow score. One multiplier rule for every
+// level, won and partial hands alike (v2.9.0): only the base score decides the bonus, never the broken shields.
 // Spec: docs/game-rules.md (v2). Integer percent arithmetic only, so every device (and a future server)
 // computes the same numbers. The v1 functions above stay for saves without `scoringVersion`.
 // =========================================================================================================
@@ -162,9 +163,6 @@ export const W_F = 49;
 export const PARTIAL_WEIGHTS = Object.freeze({ slot: 140, pair: 2, lock: 15, speed: 40 });
 /** Highest partial base score: 140·4 + 2·14 + 15·4 + 40 = 688. */
 export const MAX_PARTIAL_BASE = 688;
-/** Effective multiplier once the second shield broke (shieldsBroken ≥ 2): ×1.00, in whole percent. */
-export const SECOND_SHIELD_EFF = 1.0;
-export const SECOND_SHIELD_EFF_PCT = 100;
 /**
  * Tax of one tactical tool, in whole percent of the effective multiplier (Phase 4B-5b): the strongest hint pays
  * the most (Easy exact value), Hard's range stays cheap so the level keeps its appeal.
@@ -208,9 +206,6 @@ export function shieldsBrokenFor(errors, mode) {
   return Math.min(errors, SHIELDS_MAX[mode]);
 }
 
-/** True once the second shield broke (Easy / Medium only): the multiplier bonus is gone (×1.00). */
-export const secondShieldRuleApplies = (errors, mode) => shieldsBrokenFor(errors, mode) >= 2;
-
 function assertTime(t) {
   if (typeof t !== "number" || !Number.isFinite(t) || t < 0) throw new RangeError(`t must be seconds >= 0 (got ${t})`);
 }
@@ -253,11 +248,14 @@ export const multiplierPct = (multiplier) => Math.round(Number(multiplier) * 100
 
 /**
  * finalScore v2 from a base score (docs/game-rules.md v2, 4 steps, whole percent):
- *   1. effPct   = 100 when shieldsBroken ≥ 2 or base ≤ 400,
+ *   1. effPct   = 100 when base ≤ 400,
  *                 else 100 + floor(((mPct − 100)·(base − 400) + 300) / 600)   (accuracy brake, half up)
  *   2. C        = taxedTools · TOOL_TAX_PCT[mode]   (at most 2 tools; more throws)
  *   3. shownPct = floor((effPct · (100 − C) + 50) / 100)                      (the one multiplier shown)
  *   4. final    = floor((base · shownPct + 50) / 100)
+ * The same rule for every level, won or partial (v2.9.0). Broken shields cost points through the base score only
+ * (the 790 / 700 bands and the partial formula); `errors` is checked and reported here, it never moves the multiplier.
+ * (Until v2.8.1 a 2nd broken shield set effPct to 100. Stored results are rescored: recomputeRecordScore.)
  * @param {{baseScore: number, errors: number, taxedTools?: number}} hand
  * @param {"easy"|"medium"|"hard"} mode
  * @param {number} mPct the level's maximum multiplier of the day in whole percent (e.g. 195)
@@ -270,15 +268,12 @@ export function applyScoringV2({ baseScore, errors, taxedTools = 0 }, mode, mPct
   if (!Number.isInteger(taxedTools) || taxedTools < 0) throw new RangeError(`taxedTools must be an integer >= 0 (got ${taxedTools})`);
   const C = taxedTools * TOOL_TAX_PCT[mode];
   if (C > MAX_TAXED_TOOLS * TOOL_TAX_PCT[mode]) throw new Error(`Invalid tool tax C=${C} for mode=${mode}`);
-  const secondShieldRuleApplied = shieldsBroken >= 2;
   const threshold = BONUS_THRESHOLD;                         // 400, unchanged
-  let effPct = SECOND_SHIELD_EFF_PCT;
-  if (!secondShieldRuleApplied && baseScore > threshold) {
-    effPct = 100 + Math.floor(((mPct - 100) * (baseScore - threshold) + 300) / (MAX_SCORE - threshold));
-  }
+  const effPct = baseScore > threshold
+    ? 100 + Math.floor(((mPct - 100) * (baseScore - threshold) + 300) / (MAX_SCORE - threshold)) : 100;
   const shownPct = Math.floor((effPct * (100 - C) + 50) / 100);
   return {
-    scoringVersion: SCORING_VERSION, mode, base: baseScore, mPct, errors, shieldsBroken, secondShieldRuleApplied,
+    scoringVersion: SCORING_VERSION, mode, base: baseScore, mPct, errors, shieldsBroken,
     taxedTools, toolTaxPct: C, effPct, effBeforeTax: effPct / 100, shownPct, effShown: shownPct / 100,
     final: Math.floor((baseScore * shownPct + 50) / 100),
   };
@@ -370,12 +365,14 @@ export function taxedToolsFromPct(C, mode) {
 /**
  * The final score of a stored game, recomputed from its own fields (a stored finalScore is never trusted):
  *   scoringVersion 2 → applyScoringV2(baseScore, errors, taxedToolsFromPct(toolTaxPct)) with the stored maximum
- *                      (a 4B-5 tax is rescored at the current TOOL_TAX_PCT);
+ *                      (a 4B-5 tax is rescored at the current TOOL_TAX_PCT, a hand that lost its bonus to the 2nd
+ *                      shield before v2.9.0 with the bonus of its base score);
  *   no scoringVersion (v1) → the 4B-3e accuracy brake with the stored bonusThreshold;
  *   no bonusThreshold (saved before 4B-3e) → no brake, round(base × M) on whole 0.05 steps.
  * @param {{scoringVersion?: number, difficulty?: string|null, baseScore: number, maxMultiplier?: number,
  *          bonusThreshold?: number|null, errors?: number, toolTaxPct?: number}} record
- * @returns {{scoringVersion: number, finalScore: number, effectiveMultiplier: number, toolTaxPct?: number}}
+ * @returns {{scoringVersion: number, finalScore: number, effectiveMultiplier: number, toolTaxPct?: number,
+ *            effBeforeTax?: number}} toolTaxPct and effBeforeTax (the multiplier before the tool tax) for v2 only
  */
 export function recomputeRecordScore(record) {
   const multiplier = record.maxMultiplier ?? 1;
@@ -387,7 +384,7 @@ export function recomputeRecordScore(record) {
     const scored = applyScoringV2({ baseScore: record.baseScore, errors: record.errors, taxedTools },
       mode, multiplierPct(multiplier));
     return { scoringVersion: SCORING_VERSION, finalScore: scored.final, effectiveMultiplier: scored.effShown,
-             toolTaxPct: scored.toolTaxPct };
+             toolTaxPct: scored.toolTaxPct, effBeforeTax: scored.effBeforeTax };
   }
   const threshold = isValidBonusThreshold(record.bonusThreshold) ? record.bonusThreshold : null;
   const final = computeFinalScore(record.baseScore, multiplier, { bonusThreshold: threshold });

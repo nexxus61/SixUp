@@ -151,8 +151,8 @@ function shownValueTool(toolsUsed, type) {
 }
 
 /**
- * v2 result (Phase 4B-5): base score of the hand (won b = 0 / 1 / 2 or partial), the effective multiplier with
- * the second-shield rule and the tool tax, the v1 shadow score and the record fields.
+ * v2 result (Phase 4B-5): base score of the hand (won b = 0 / 1 / 2 or partial), the effective multiplier
+ * (accuracy brake, then the tool tax), the v1 shadow score and the record fields.
  * won = all 6 cards locked in their solution slot; a partial hand is a blind-mode hand with a wrong blind lock
  * (4B-5c), or a pre-4B-5c hand ended by a wrong lock with no shield left (its arrangement as it stands).
  */
@@ -189,8 +189,7 @@ function buildFinishResultV2({ puzzle, finalOrderIds, preShieldCorrectCount, ela
     finalScore: scored.final,
     scoringVersion: SCORING_VERSION, won, errors, shieldsBroken: scored.shieldsBroken,
     shieldsMax: SHIELDS_MAX[mode], kBeforeFirstError: k, correctLocks,
-    secondShieldRuleApplied: scored.secondShieldRuleApplied, toolTaxPct: scored.toolTaxPct,
-    effBeforeTax: scored.effBeforeTax, effPct: scored.effPct, shownPct: scored.shownPct,
+    toolTaxPct: scored.toolTaxPct, effBeforeTax: scored.effBeforeTax, effPct: scored.effPct, shownPct: scored.shownPct,
     toolsUsed: structuredClone(toolsUsed), errorLog: structuredClone(errorLog),
     snapshotAtError2: snapshotAtError2 ? { ...snapshotAtError2 } : null,
     approxShown: shownValueTool(toolsUsed, "approx"), rangeShown: shownValueTool(toolsUsed, "range"),
@@ -508,8 +507,7 @@ const scoreFields = (final) => ({
 const v2ResultFields = (r) => ({
   baseScore: r.baseScore, accuracy: null, maxMultiplier: r.maxMultiplier, effectiveMultiplier: r.effectiveMultiplier,
   finalScore: r.finalScore, won: r.won, shieldsBroken: r.shieldsBroken, kBeforeFirstError: r.kBeforeFirstError,
-  correctLocks: r.correctLocks,
-  secondShieldRuleApplied: r.secondShieldRuleApplied, toolTaxPct: r.toolTaxPct, effBeforeTax: r.effBeforeTax,
+  correctLocks: r.correctLocks, toolTaxPct: r.toolTaxPct, effBeforeTax: r.effBeforeTax,
   toolsUsed: r.toolsUsed, errorLog: r.errorLog, snapshotAtError2: r.snapshotAtError2, mV1: r.mV1,
   shadowScoreV1: r.shadowScoreV1, approxShown: r.approxShown, rangeShown: r.rangeShown,
 });

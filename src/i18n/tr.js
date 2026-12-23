@@ -39,7 +39,7 @@ export default Object.freeze({
   "howto.shield.html": "<strong>Kalkanlar.</strong> Kolay ve Orta'da 2, Zor'da 1 kalkan var. Yanlış kilit bir kalkanı kırar ve kartı bir ipucuyla geri gönderir: <em>1 sıra uzakta</em> ya da <em>2+ sıra uzakta</em> (Kolay'da doğru yerinin yönü ▲ / ▼ de). Son kalkan kırılınca <strong>kör moda</strong> geçersin: kartları taşımaya ve araçlarını kullanmaya devam edebilirsin, ama kilitler el bitene kadar hiçbir sonuç göstermez.",
   "howto.tools.html": "<strong>Araçlar (isteğe bağlı).</strong> Her elde bir değer aracı (Kolay: tam değer, Orta: yaklaşık değer, Zor: aralık) ve iki kartlık bir kıyaslama. Her araç çarpanını kendi vergisi kadar düşürür: Kolay'da −%10, Orta'da −%7, Zor'da −%4. Sonuç el bitene kadar kartın üzerinde kalır.",
   "howto.finish.html": "<strong>5. kartı kilitlediğinde 6. kart kendiliğinden kilitlenir.</strong> Oyun biter; gerçek değerler ve kaynaklar ortaya çıkar (kör kilitler de: hepsi o anda kontrol edilir).",
-  "howto.score.html": "<strong>1000 puana kadar temel skor, sonra çarpan.</strong> Hatasız el 880–1000, bir kırık kalkan 790–879, iki kırık kalkan 700–789 puan (kör kilitlerin hepsi doğruysa); tek bir yanlış kör kilit eli kısmi bitirir, en fazla 688 puan. 400'ün üstünde seviye çarpanı uygulanır; 2. kalkan kırılınca çarpan bonusu gider. Tam hız bonusu 10 saniye sürer, sonra azalır.",
+  "howto.score.html": "<strong>1000 puana kadar temel skor, sonra çarpan.</strong> Hatasız el 880–1000, bir kırık kalkan 790–879, iki kırık kalkan 700–789 puan (kör kilitlerin hepsi doğruysa); tek bir yanlış kör kilit eli kısmi bitirir, en fazla 688 puan. 400'ün üstünde seviye çarpanı uygulanır: skorun ne kadar yüksekse çarpan o kadar büyür. Tam hız bonusu 10 saniye sürer, sonra azalır.",
   "howto.note": "Süre Oyna'ya bastığında başlar. Her gün gece yarısı (UTC) yeni bir bulmaca gelir. Her ayın ilk 3 oyuncusu Onur Listesi'nde yer alır.",
   "howto.ok": "Anladım",
 
@@ -134,8 +134,6 @@ export default Object.freeze({
   "finish.equationV2": "Temel {base} → {mult} = {final}",
   "finish.multTools.one": "{mult} (araç {tax} dahil)",
   "finish.multTools.other": "{mult} (araçlar {tax} dahil)",
-  "finish.secondShield": "2. kalkan eli kurtardı, çarpan bonusu uygulanmadı.",
-  "finish.secondShieldLost": "2 kalkan kırıldığı için çarpan bonusu uygulanmadı.",
   "finish.blindResult": "Kör kilit: {total} kilitten {right} doğru",
   "finish.breakdownWon": "Yerleşim {placement} · Temiz kilit {locks} · Hız +{speed}",
   "finish.breakdownPartial": "Yerinde {placement} · Sıra {order} · Kilit {locks} · Hız +{speed}",

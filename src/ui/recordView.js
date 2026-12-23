@@ -26,7 +26,7 @@ export function buildRecordView(entry, puzzle) {
     bonusThreshold: entry.bonusThreshold, scoringVersion: SCORING_VERSION,
     score: { total: entry.score }, finalScore: entry.finalScore, won, errors: entry.errors, shieldsMax,
     shieldsBroken: entry.shieldsBroken, shieldIntact: entry.errors === 0,
-    secondShieldRuleApplied: entry.secondShieldRuleApplied, toolsUsed: entry.toolsUsed, toolTaxPct: entry.toolTaxPct,
+    toolsUsed: entry.toolsUsed, toolTaxPct: entry.toolTaxPct,
     correctCount: won ? SLOT_COUNT : entry.correctCount, elapsedMs: entry.elapsedMs, finishedAtMs: entry.finishedAtMs,
     slots: won ? Array.from({ length: SLOT_COUNT }, (_, slotIndex) => ({ slotIndex, lockState: "locked-correct",
                                                                          delta: 0, correct: true })) : null,

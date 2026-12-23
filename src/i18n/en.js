@@ -39,7 +39,7 @@ export default Object.freeze({
   "howto.shield.html": "<strong>Shields.</strong> Easy and Medium have 2 shields, Hard has 1. A wrong lock breaks a shield and bounces the card back with a hint: <em>1 spot away</em> or <em>2+ spots away</em> (on Easy also ▲ / ▼, the direction of its true spot). When the last shield breaks you play <strong>blind</strong>: you can still move cards and use your tools, but a lock shows nothing until the hand ends.",
   "howto.tools.html": "<strong>Tools (optional).</strong> One value tool per hand (Easy: exact value, Medium: approximate value, Hard: a range) and one compare of two cards. Each tool lowers your multiplier by its tax: −10% on Easy, −7% on Medium, −4% on Hard. The result stays on the card until the hand ends.",
   "howto.finish.html": "<strong>Lock the 5th card and the 6th locks itself.</strong> That ends the game and reveals the real values and sources (blind locks too: they are all checked at that moment).",
-  "howto.score.html": "<strong>Score up to 1000, then the multiplier.</strong> A clean hand scores 880–1000, one broken shield 790–879, two 700–789 (when every blind lock is right); one wrong blind lock makes it a partial hand, at most 688. Above 400 the level multiplier applies; after a 2nd broken shield it is gone. The full speed bonus lasts 10 seconds, then it fades.",
+  "howto.score.html": "<strong>Score up to 1000, then the multiplier.</strong> A clean hand scores 880–1000, one broken shield 790–879, two 700–789 (when every blind lock is right); one wrong blind lock makes it a partial hand, at most 688. Above 400 the level multiplier applies: the higher your score, the bigger it gets. The full speed bonus lasts 10 seconds, then it fades.",
   "howto.note": "The timer starts when you press Play. A new puzzle arrives every day at midnight UTC. The top 3 players of each month are featured in the Hall of Fame.",
   "howto.ok": "Got it",
 
@@ -134,8 +134,6 @@ export default Object.freeze({
   "finish.equationV2": "Base {base} → {mult} = {final}",
   "finish.multTools.one": "{mult} (incl. {tax} tool)",
   "finish.multTools.other": "{mult} (incl. {tax} tools)",
-  "finish.secondShield": "2nd shield saved the run; multiplier bonus disabled.",
-  "finish.secondShieldLost": "Multiplier bonus disabled after 2 broken shields.",
   "finish.blindResult": "Blind locks: {right} of {total} right",
   "finish.breakdownWon": "Placement {placement} · Clean locks {locks} · Speed +{speed}",
   "finish.breakdownPartial": "In place {placement} · Order {order} · Locks {locks} · Speed +{speed}",

@@ -6,8 +6,9 @@ difficulty levels and multiplier (4B-3, scale 4B-3c, accuracy brake and 18 cards
 popularity pipeline (4B-3b/d/f) and the Turkish language (4B-4). Phase 4B-5 added the shields per level, the
 tactical tools, scoring v2 and this full text; Phase 4B-5b reversed the tool tax (Easy −10 %, Medium −7 %,
 Hard −4 % per tool, §4, §6–§8); Phase 4B-5c added **blind mode** (Blind Lock: the hand goes on, unchecked, once the
-last shield breaks, §2, §3, §5, §11, §12) without changing a formula, a band or a tax. Change it only by an explicit
-decision.
+last shield breaks, §2, §3, §5, §11, §12) without changing a formula, a band or a tax; **v2.9.0** removed the
+second-shield rule, so one multiplier rule holds for every level, won and partial hands alike (§3, §6, §8, §11). Change
+it only by an explicit decision.
 
 Terms: *card* = one item of a category; *slot* = one of the 6 positions (slot 1 at the top); *solution* = the
 6 cards sorted in the day's direction; *hand* = one game of one level; *level* (mode) = Easy, Medium or Hard.
@@ -90,14 +91,14 @@ and known limitations.
 
 Counters: `errors` (`b`) = wrong locks so far, wrong blind locks included once the hand is judged (at most
 `MAX_ERRORS = SHIELDS_MAX + 6`: Easy / Medium 8, Hard 7); `shieldsBroken = Math.min(errors, SHIELDS_MAX[mode])` (never
-above the level's shields); `secondShieldRuleApplied = shieldsBroken >= 2`.
+above the level's shields).
 
 | Hand result | Easy / Medium (2 shields) | Hard (1 shield) | `base` band |
 |---|---|---|---|
 | Won, `b = 0` (Perfect Shield) | ✓ | ✓ | 880–1000 |
 | Won, `b = 1` | ✓ | ✓ (all blind locks right) | 790–879 |
-| Won, `b = 2` (2nd shield rule: no multiplier bonus) | ✓ (all blind locks right) | — | 700–789 |
-| Partial: a wrong blind lock | `b = 4 … 8` (2nd shield rule) | `b = 3 … 7` | ≤ 688 |
+| Won, `b = 2` | ✓ (all blind locks right) | — | 700–789 |
+| Partial: a wrong blind lock | `b = 4 … 8` | `b = 3 … 7` | ≤ 688 |
 
 *Before 4B-5c* a wrong lock with no shield left ended the hand at once (Easy / Medium at the 3rd error, Hard at the
 2nd: `out-of-shields`). Saves of such hands — and of a v2 hand that went on making checked locks after its last
@@ -117,9 +118,10 @@ shield — keep that rule when they are loaded (§11).
 - **The last shield** still gives its hint and bounces the card back; then blind mode starts (§2): a blind lock
   never gives a hint, and the wrong blind locks only show on the result screen, with every card's right / wrong
   reveal as usual (`Blind locks: 3 of 4 right` / `Kör kilit: 4 kilitten 3 doğru`).
-- **Second-shield rule.** `shieldsBroken >= 2 → eff = 1.00` (`SECOND_SHIELD_EFF`, `effPct = 100`): the multiplier
-  bonus is gone for good, for a `b = 2` win and for a partial blind finish. It can only happen on Easy and Medium; on
-  Hard `shieldsBroken ≤ 1`, so a Hard partial finish with `base > 400` **keeps** its multiplier bonus (Example 4).
+- **What a broken shield costs.** Base points only: the lower band of the win (790 or 700 instead of 880) or the partial
+  formula (§5). `shieldsBroken` never touches the multiplier, on any level: a `b = 2` win and a partial finish keep the
+  bonus of their base score like every other hand (§6). *Until v2.8.1* a second-shield rule set `eff = 1.00` once 2
+  shields were broken, which could only happen on Easy and Medium; it was removed in v2.9.0.
 - **Easy's directional hint — information per wrong lock** (the true slot uniform over the 5 other slots):
 
   | Wrong lock in slot | distance only (bits) | distance + direction (bits) |
@@ -218,8 +220,8 @@ decimals; `tests/fixtures/tool_rounding_vectors.json`) give identical results in
   v1's `G₀` / `preShieldCorrectCount`); `s` = cards in their solution slot at the end (0–4 in a partial finish);
   `p` = correctly ordered pairs of the 15 (0–14); `ℓ` = correct locks at the end (`ℓ ≤ s`) — *4B-5c:* only the
   checked locks made before blind mode, a blind lock never counts; `t` = seconds. A partial hand has
-  `SHIELDS_MAX + 2 … MAX_ERRORS` errors in blind mode (`SHIELDS_MAX + 1` for a pre-4B-5c save); the formula does not
-  read `errors`, only §6 does (through `shieldsBroken`).
+  `SHIELDS_MAX + 2 … MAX_ERRORS` errors in blind mode (`SHIELDS_MAX + 1` for a pre-4B-5c save); neither this
+  formula nor §6 reads how many errors it made.
 
 | Result | Formula | Band |
 |---|---|---|
@@ -236,8 +238,9 @@ The bands never overlap: `partial ≤ 688 < 700 ≤ b2 ≤ 789 < 790 ≤ b1 ≤ 
 Four steps, all in **integer percent** (no floating-point multiplier ever reaches the score):
 
 1. `base` (§5).
-2. `effPct = 100`; if `shieldsBroken < 2` and `base > 400` (`BONUS_THRESHOLD`):
-   `effPct = 100 + floor(((mPct − 100) · (base − 400) + 300) / 600)` (`mPct = 100 · M`, half up).
+2. `effPct = 100`; if `base > 400` (`BONUS_THRESHOLD`):
+   `effPct = 100 + floor(((mPct − 100) · (base − 400) + 300) / 600)` (`mPct = 100 · M`, half up). The base score is the
+   only condition: the same rule for Easy, Medium and Hard, for a win and for a partial finish.
 3. Tax `C = taxedTools · TOOL_TAX_PCT[mode]` (at most `2 · TOOL_TAX_PCT[mode]`, else an error);
    `shownPct = floor((effPct · (100 − C) + 50) / 100)`.
 4. `final = floor((base · shownPct + 50) / 100)`.
@@ -266,9 +269,8 @@ function baseScore(h) {
 
 function finalScore(h, mode, mPct /* e.g. 195 */) {
   const base = baseScore(h);
-  const shieldsBroken = Math.min(h.errors, SHIELDS_MAX[mode]);
   let effPct = 100;
-  if (shieldsBroken < 2 && base > 400) {
+  if (base > 400) {
     effPct = 100 + Math.floor(((mPct - 100) * (base - 400) + 300) / 600);
   }
   const C = h.taxedTools * TOOL_TAX_PCT[mode];
@@ -280,10 +282,15 @@ function finalScore(h, mode, mPct /* e.g. 195 */) {
 }
 ```
 
-**Ordering guarantees** (same level, same `M`, same tools): `effPct` never falls as `base` rises, so the bands
-carry through to `finalScore`; a won hand always beats a partial one (a `b = 2` win has `base ≥ 700 > 688` with the
-same `effPct = 100` as an Easy / Medium partial; a Hard partial keeps its bonus but tops out at 688 against
-`b = 1`'s 790). Losing on purpose can never pay more than winning.
+Reference values (Medium ×1.65, no tool): `847` (won, `b = 1`) → ×1.48 = `1254`; `757` (won, `b = 2`) → ×1.39 = `1052`;
+`663` (partial, 4 of 6) → ×1.28 = `849`; `343` (partial, 2 of 6) → ×1.00 = `343`.
+
+**Ordering guarantees** (same level, same `M`, same tools): `effPct` never falls as `base` rises, so a higher `base` never
+scores a lower `finalScore` (without a tool always a higher one; the tax can round two neighbours to the same score) and
+the bands carry through: perfect > `b = 1` > `b = 2` > every partial finish. The one tie between two bands (Easy ×1.05,
+2 tools, 880 and 879 → `730`) needs a perfect hand of 4 hours. Losing on purpose never pays more than winning, and
+breaking the 2nd shield never more than stopping at the first. Hands with a different number of tools are not covered:
+the tool tax is the player's own choice and can reorder them (as before v2.9.0).
 
 ## 7. Design rationale
 
@@ -319,17 +326,18 @@ same `effPct = 100` as an Easy / Medium partial; a Hard partial keeps its bonus 
 | # | Level, `M` | Hand | Tools | `base` | `effPct` | `C` | `shownPct` | `finalScore` |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Easy ×1.20 | won, `b = 0`, `t = 25` | 1 / 0 | 976 | 119 | 10 / 0 | 107 / 119 | **1044** / 1161 |
-| 2 | Medium ×1.80 | won, `b = 2`, `k = 1`, `t = 40` | 1 / 0 | 743 | 100 (2nd shield) | 7 / 0 | 93 / 100 | **691** / 743 |
+| 2 | Medium ×1.80 | won, `b = 2`, `k = 1`, `t = 40` | 1 / 0 | 743 | 146 | 7 / 0 | 136 / 146 | **1010** / 1085 |
 | 3 | Hard ×2.30 | won, `b = 1`, `k = 3`, `t = 18` | 2 / 1 / 0 | 863 | 200 | 8 / 4 / 0 | 184 / 192 / 200 | **1588** / 1657 / 1726 |
 | 4 | Hard ×2.30 | partial (blind, `b = 4`; pre-4B-5c: the 2nd error), `s = 3`, `p = 10`, `ℓ = 2`, `t = 60` | 1 / 0 | 492 | 120 | 4 / 0 | 115 / 120 | **566** / 590 |
 | 5 | Easy ×1.00 | won, `b = 0`, `base = 1000` | 2 | 1000 | 100 | 20 | 80 | **800** |
-| 6 | Medium ×1.95 | partial (blind, `b = 4`; pre-4B-5c: the 3rd error), `s = 4`, `p = 14`, `ℓ = 4`, `t = 10` | 0 | 688 | 100 (2nd shield) | 0 | 100 | **688** |
+| 6 | Medium ×1.95 | partial (blind, `b = 4`; pre-4B-5c: the 3rd error), `s = 4`, `p = 14`, `ℓ = 4`, `t = 10` | 0 | 688 | 146 | 0 | 146 | **1004** |
 
-Example 6 closes the old loophole: under the 4B-3e brake the same board scored `688 × 1.46 = 1004`, more than a
-`b = 2` win could; in v2 it is capped at 688.
+Example 6 is the best partial finish there is. It still loses to every win of the same day and tools: the lowest `b = 2`
+win (`base = 700`) scores `700 × 1.48 = 1036`.
 
-*4B-5b:* the same hands under the 4B-5 rates (3 / 8 / 12 %) scored 1122, 684, 1312 / 1519, 522 and 940; Example 6
-uses no tool and is unchanged.
+*Before v2.9.0* the second-shield rule gave Example 2 `effPct = 100` (691 / 743) and Example 6 688; the other examples
+are unchanged. *4B-5b:* the hands with a tool, under the 4B-5 rates (3 / 8 / 12 %) and that rule, scored 1122, 684, 1312 /
+1519, 522 and 940.
 
 ## 9. Difficulty model and calibration (unchanged)
 
@@ -477,13 +485,9 @@ Difficulty Levels & Score Multiplier (Phase 4B-3, scale 4B-3c, accuracy brake 4B
   `Kalkan bitti · Kör mod: kilitler el sonunda açılır` above the cards; blind-locked cards neutral (dim dashed frame,
   closed lock); the toast of the last shield ends with `Blind mode` / `Kör mod`.
 - Result: one score line `Base 863 → ×1.92 (incl. −4% tool) = 1657`, the shield result (`🛡️ Perfect Shield`,
-  `💥 1/2 shields`, `💥 Out of shields`), for a hand that went blind `Blind locks: 3 of 4 right`, and the
-  second-shield note (4B-5c):
-  - won with `secondShieldRuleApplied`: `2nd shield saved the run; multiplier bonus disabled.` /
-    `2. kalkan eli kurtardı, çarpan bonusu uygulanmadı.`;
-  - partial with `secondShieldRuleApplied` and `base > 400`: `Multiplier bonus disabled after 2 broken shields.` /
-    `2 kalkan kırıldığı için çarpan bonusu uygulanmadı.`;
-  - partial with `base ≤ 400`: **no note** (below 400 there is no multiplier bonus to lose).
+  `💥 1/2 shields`, `💥 Out of shields`), and for a hand that went blind `Blind locks: 3 of 4 right`. A result at or
+  below 400 points shows `×1.00` like any other multiplier, without a note (the second-shield note of 4B-5c went with its
+  rule in v2.9.0).
 - The shield / tool toast on screen is cleared the moment the hand ends and the result screen opens.
 - On a Practice (or Sandbox) day the result screen's level buttons are headed `OTHER PRACTICE LEVELS` /
   `DİĞER PRATİK SEVİYELERİ` instead of `MORE LEVELS TODAY` / `BUGÜN DİĞER SEVİYELER`.
@@ -503,7 +507,6 @@ Difficulty Levels & Score Multiplier (Phase 4B-3, scale 4B-3c, accuracy brake 4B
 | `W_K`, `W_F` | 10, 49 |
 | `PARTIAL_WEIGHTS` | 140 / 2 / 15 / 40 |
 | `BONUS_THRESHOLD` | 400 |
-| `SECOND_SHIELD_EFF` | 1.00 (`effPct = 100`) |
 | `TOOL_TAX_PCT` | `{ easy: 10, medium: 7, hard: 4 }` (4B-5b) |
 | `LEGACY_TOOL_TAX_PCT` | `{ easy: 3, medium: 8, hard: 12 }` (the 4B-5 rates, read from older v2 saves only) |
 | `REVEAL_W` | `{ exact: 0, approx: 0.10, range: 0.25 }` |
@@ -518,7 +521,7 @@ Difficulty Levels & Score Multiplier (Phase 4B-3, scale 4B-3c, accuracy brake 4B
 - `errorLog[]`: `{ lockIndex, cardId, distance, direction }` per error;
 - `toolsUsed[]`: `{ type, targets, result, taxPct, refunded, usedAtSec }` (the game save keeps
   `{ type, targets, usedAtSec }`; results are recomputed on load);
-- `toolTaxPct`, `effBeforeTax`, `secondShieldRuleApplied`;
+- `toolTaxPct`, `effBeforeTax` (saves from before v2.9.0 also carry `secondShieldRuleApplied`: ignored and dropped);
 - `approxShown` (`{ cardId, center, step, display }`), `rangeShown` (`{ cardId, lo, hi, kind, display, actualWidth,
   fallbackUsed }`);
 - `snapshotAtError2`: `{ s, p, l, t }` taken unconditionally when `errors === 2`, on every level; *4B-5c:* on Hard,
@@ -539,6 +542,11 @@ Cloud: `supabase/migrations/002_phase_4b5c_blind_lock.sql` lets the server accep
 (the bands and the v2 scoring of `001_phase_4c.sql` are unchanged). *4B-5b:* a v2 save with a `toolTaxPct` of the 4B-5 rates (Easy 3 / 6, Medium 8 / 16, Hard
 12 / 24) keeps its tool count and is rescored at the current `TOOL_TAX_PCT` (`taxedToolsFromPct`), as the game replay
 already does; within 2 tools the two sets never give the same `toolTaxPct`. `SCORING_VERSION` stays 2.
+*v2.9.0:* results of any earlier day whose bonus the second-shield rule had taken away (Easy / Medium, 2 or more errors,
+`base > 400`) are rescored by the rule of §6: on the device whenever they are read (`recomputeRecordScore`: Stats, Archive,
+the day's best, a reopened result, the results of the account), in the cloud once by
+`supabase/migrations/008_remove_second_shield_penalty.sql`. No score goes down; `errors`, `shieldsBroken`, the card order
+and `shadowScoreV1` stay as saved, and `SCORING_VERSION` stays 2.
 
 **Offline telemetry (no network until Phase 4C).**
 - `shadowScoreV1` = the same hand under the **v1 rules**, with `mV1` and **no tax**: `errors = 0` → v1 perfect
@@ -550,10 +558,11 @@ already does; within 2 tools the two sets never give the same `toolTaxPct`. `SCO
 - **Medium calibration** (after at least 2,000 Medium hands):
   `ΔM = −Σ(F_i − 1.10 · S_i) / Σ_active(B_i · a_i)`, with `F_i` the **untaxed** v2 final score of hand *i* (`C = 0`, no
   tool tax: `S_i` is untaxed too, so the tools cancel out), `S_i` its `shadowScoreV1`, `B_i` its base score and
-  `a_i = max(0, (B_i − 400) / 600)`; `Σ_active` runs over the hands whose bonus is active. Applied only if a player-level
+  `a_i = max(0, (B_i − 400) / 600)`; `Σ_active` runs over the hands whose bonus is active
+  (`B_i > 400`). Applied only if a player-level
   bootstrap 95 % CI excludes 0 and `|ΔM| ≥ 0.02`; rounded to 0.01; a fixed offset `[1.30 + ΔM, 1.95 + ΔM]`, at most
-  −0.10 in total; the 365-day `Easy < Medium` test must still pass. Model expectation: `ΔM ≈ −0.06`. The `b = 2` rate
-  is a monitoring indicator only.
+  −0.10 in total; the 365-day `Easy < Medium` test must still pass. The model expectation of 4B-5 (`ΔM ≈ −0.06`) is from
+  before v2.9.0, which raises `F` of the 2-error and partial hands. The `b = 2` rate is a monitoring indicator only.
 - **Tax monitoring** (Phase 4C telemetry) per level and player from `C*` (§7): the tool use rate and the net effect
   of a tool on the expected final score. The 4B-5b rates deliberately sit apart (Easy a net cost, Hard a net gain)
   instead of the old −5 % … 0 % band; any change of a rate is a new explicit decision (older saves are rescored as
@@ -561,15 +570,17 @@ already does; within 2 tools the two sets never give the same `toolTaxPct`. `SCO
 
 ## 12. Test invariants and known limitations
 
-**Invariants** (`tests-js/phase-4b5.test.mjs`, `tests-js/phase-4b5-ui.test.mjs`, `tests/test_tool_rounding_parity.py`):
+**Invariants** (`tests-js/phase-4b5.test.mjs`, `tests-js/phase-4b5-ui.test.mjs`, `tests-js/unified-multiplier.test.mjs`,
+`tests/test_tool_rounding_parity.py`):
 - Bands `partial ≤ 688 < 700 ≤ b2 ≤ 789 < 790 ≤ b1 ≤ 879 < 880 ≤ perfect ≤ 1000` over a grid of `t`, `k`, `s`, `p`, `ℓ`.
-- Easy / Medium partial: `eff = 1.00` (Example 6: 688, never above 789); a Hard partial with `base > 400` keeps its
-  bonus (Example 4: 566 / 590).
+- One multiplier rule (v2.9.0): for a given base score, `M` and tax, `effPct`, `shownPct` and `finalScore` are the same
+  for every number of errors, on every level; `base ≤ 400` is always `×1.00` before the tax. With the same `M` and tools
+  perfect > `b = 1` > `b = 2` > partial (one rounding tie, never a reversal: §6). The client and the server give the same numbers on all 1,030,029
+  inputs (`supabase/tests/008_remove_second_shield_penalty.sql`).
 - Blind mode (4B-5c): the last shield (Easy / Medium 2nd, Hard 1st) turns it on and the hand goes on; a blind lock
   gives no feedback, cannot move and cannot be a value tool's target; Easy / Medium with every blind lock right →
-  `b = 2` win (700–789, `eff = 1.00`), a wrong one → partial (≤ 688, `eff = 1.00`, no 2nd-shield note when
-  `base ≤ 400`); Hard with every blind lock right → `b = 1` win (790–879, bonus on), a wrong one → partial (bonus on
-  above 400); `errors ≤ MAX_ERRORS`; a blind hand round-trips through a save; edited blind saves are rejected; a
+  `b = 2` win (700–789), a wrong one → partial (≤ 688); Hard with every blind lock right → `b = 1` win (790–879), a wrong
+  one → partial; the bonus of §6 in every case; `errors ≤ MAX_ERRORS`; a blind hand round-trips through a save; edited blind saves are rejected; a
   pre-4B-5c v2 save keeps its old rule.
 - `shieldsBroken ≤ SHIELDS_MAX[mode]`; `C ≤ 2 · TOOL_TAX_PCT[mode]` (an error otherwise).
 - `finalScore === Math.floor((base · shownPct + 50) / 100)` exactly; the 6 examples of §8.
@@ -580,12 +591,15 @@ already does; within 2 tools the two sets never give the same `toolTaxPct`. `SCO
   JS / Python rounding parity.
 
 **Known limitations.**
-- `C*` and the expected Medium shift come from a Poisson error model and an assumed ~350-point mean partial hand;
-  they are estimates until real telemetry exists (§11).
+- `C*` and the expected Medium shift come from a Poisson error model and an assumed ~350-point mean partial hand, under
+  the second-shield rule of that time; they are estimates until real telemetry exists (§11).
 - The shadow score differs in behaviour, not only in formula: a v1 player would have played differently after the
   shield broke, so `shadowScoreV1` is a reference, not a counterfactual.
 - Easy's directional hint is not priced separately (§7).
 - The range fallback (step 8) can exceed `1.5 · w` on 0.30 % of the cards (widest 0.528); the save records it.
-- Blind mode (4B-5c): the partial `errors` grows by the wrong blind locks, which the v2 formula reads only through
-  `shieldsBroken`. `scripts/export_telemetry.py` (v1.1.0) accepts `errors ≤ MAX_ERRORS` (Easy / Medium 8, Hard 7), so
+- Blind mode (4B-5c): the partial `errors` grows by the wrong blind locks, which the v2 formula does not read.
+  `scripts/export_telemetry.py` (v1.2.0) accepts `errors ≤ MAX_ERRORS` (Easy / Medium 8, Hard 7), so
   blind partial hands stay in the ΔM / C* export; only rows above `MAX_ERRORS` are skipped (`bad-base-or-errors`).
+- Telemetry keeps `tax_free_final_v2` as the player's version of the game reported it. The export scores every hand again
+  from its base score, so hands from before and after v2.9.0 are compared under one rule; a hand reported under the old
+  rule is not counted as a mismatch.

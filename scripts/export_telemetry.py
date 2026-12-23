@@ -7,7 +7,8 @@ writes analysis-ready files:
 * ``telemetry_hands.csv``   one row per hand: a pseudonymous player id, the level, errors, base score ``B``, the
                             day's maximum multiplier, taxed tools, the **untaxed** v2 final score ``F`` (recomputed
                             here with the integer v2 rules, ``C = 0``), the v1 shadow score ``S``, ``a = max(0,
-                            (B − 400) / 600)``, whether the bonus is active, ``B · a`` and ``F − 1.10 · S``;
+                            (B − 400) / 600)``, whether the bonus is active (``B > 400``), ``B · a`` and
+                            ``F − 1.10 · S``;
 * ``telemetry_players.csv`` per player and level: hands, tool use rate, mean untaxed / taxed final score;
 * ``calibration_summary.json`` per level: hands, players, tool use, the empirical break-even tax ``C*`` and the net
                             effect of a tool at the current tax, the ``b = 2`` rate; for Medium the
@@ -44,14 +45,14 @@ from datetime import datetime, timezone
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 # The locked v2 constants (src/engine/scoring.js, docs/game-rules.md §11) — read only here.
 MODES = ("easy", "medium", "hard")
 SHIELDS_MAX = {"easy": 2, "medium": 2, "hard": 1}
 # Phase 4B-5c (Blind Lock): the most errors a hand can end with — the shields, then up to 6 wrong blind locks judged at
 # the end (scoring.js MAX_ERRORS = SHIELDS_MAX + 6). A blind partial hand has SHIELDS_MAX + 2 … MAX_ERRORS errors; a
-# hand saved before 4B-5c ended at SHIELDS_MAX + 1. The v2 scoring reads errors only through shieldsBroken.
+# hand saved before 4B-5c ended at SHIELDS_MAX + 1. Since v2.9.0 errors never move the multiplier.
 MAX_ERRORS = {"easy": 8, "medium": 8, "hard": 7}
 TOOL_TAX_PCT = {"easy": 10, "medium": 7, "hard": 4}
 LEGACY_TOOL_TAX_PCT = {"easy": 3, "medium": 8, "hard": 12}
@@ -93,9 +94,14 @@ def m_pct_of(max_multiplier) -> int:
 
 
 def score_v2(mode: str, base: int, errors: int, m_pct: int, tax_pct: int) -> dict:
-    """effPct, shownPct and the final score of the v2 rules (docs/game-rules.md §6)."""
+    """effPct, shownPct and the final score of the v2 rules (docs/game-rules.md §6): one rule for every level.
+
+    ``errors`` is only checked, as applyScoringV2 does: the base score alone decides the bonus (v2.9.0).
+    """
+    if not 0 <= errors <= MAX_ERRORS[mode]:
+        raise ValueError(f"errors {errors} is impossible on {mode}")
     eff = 100
-    if min(errors, SHIELDS_MAX[mode]) < 2 and base > BONUS_THRESHOLD:
+    if base > BONUS_THRESHOLD:
         eff = 100 + ((m_pct - 100) * (base - BONUS_THRESHOLD) + 300) // (MAX_BASE - BONUS_THRESHOLD)
     shown = (eff * (100 - tax_pct) + 50) // 100
     return {"eff_pct": eff, "shown_pct": shown, "final": (base * shown + 50) // 100}
@@ -198,12 +204,15 @@ def prepare_hands(rows: list[dict], salt: str = "") -> tuple[list[dict], dict]:
         untaxed = score_v2(mode, base, errors, m_pct, 0)
         taxed = score_v2(mode, base, errors, m_pct, tools * TOOL_TAX_PCT[mode])
         shields_broken = min(errors, SHIELDS_MAX[mode])
-        active = shields_broken < 2 and base > BONUS_THRESHOLD
+        active = base > BONUS_THRESHOLD
         a = max(0.0, (base - BONUS_THRESHOLD) / (MAX_BASE - BONUS_THRESHOLD))
         shadow = row.get("shadow_score_v1")
         shadow = shadow if isinstance(shadow, int) else None
         reported = row.get("tax_free_final_v2")
         reported = reported if isinstance(reported, int) else None
+        # A client before v2.9.0 took the bonus away at the 2nd broken shield and reported the base score itself: that
+        # row is rescored here like every other one, and it is no mismatch.
+        old_rule = shields_broken >= 2 and reported == base
         tools_used = row.get("tools_used")
         hands.append({
             "player": pseudonym(str(row.get("user_id", "")), salt),
@@ -222,7 +231,7 @@ def prepare_hands(rows: list[dict], salt: str = "") -> tuple[list[dict], dict]:
             "final_v2": taxed["final"],
             "tax_free_final_v2": untaxed["final"],
             "tax_free_final_reported": reported,
-            "reported_mismatch": reported is not None and reported != untaxed["final"],
+            "reported_mismatch": reported is not None and reported != untaxed["final"] and not old_rule,
             "shadow_score_v1": shadow,
             "bonus_active": active,
             "accuracy_a": round(a, 6),

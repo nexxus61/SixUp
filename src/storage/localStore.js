@@ -15,9 +15,10 @@
 // without it is a v1 game and keeps the v1 rules. A v2 save stores errors, errorLog, correctLocks,
 // snapshotAtError2 and toolsUsed; on load they are checked against a replay of the lock history and the tools'
 // results are recomputed from the puzzle (never trusted). Summaries and history entries carry the v2 record
-// fields (scoringVersion, errors, shieldsBroken, kBeforeFirstError, toolTaxPct, effBeforeTax,
-// secondShieldRuleApplied, toolsUsed, approxShown, rangeShown, snapshotAtError2, mV1, shadowScoreV1); the final
-// score is always recomputed with recomputeRecordScore().
+// fields (scoringVersion, errors, shieldsBroken, kBeforeFirstError, toolTaxPct, effBeforeTax, toolsUsed,
+// approxShown, rangeShown, snapshotAtError2, mV1, shadowScoreV1); the final score and both multipliers are always
+// recomputed with recomputeRecordScore(), so a result stored before v2.9.0 (a 2nd broken shield then took the bonus
+// away; its old secondShieldRuleApplied field is dropped here) reads with today's score everywhere, with no migration.
 // Phase 4B-5c (Blind Lock): a v2 save also stores blindMode; a hand in blind mode is rebuilt from its lock
 // history ("blind-locked" / "auto-blind-locked" entries, checked against the final slots) and a finished blind
 // hand is judged again by the engine. A v2 hand saved before 4B-5c that kept locking after its last shield
@@ -511,15 +512,16 @@ function summarizeV2(state) {
     kBeforeFirstError: r.kBeforeFirstError, errorLog: structuredClone(r.errorLog),
     toolsUsed: r.toolsUsed.map((tool) => ({ type: tool.type, targets: [...tool.targets], result: structuredClone(tool.result),
                                             taxPct: tool.taxPct, refunded: tool.refunded, usedAtSec: tool.usedAtSec })),
-    toolTaxPct: r.toolTaxPct, effBeforeTax: r.effBeforeTax, secondShieldRuleApplied: r.secondShieldRuleApplied,
+    toolTaxPct: r.toolTaxPct, effBeforeTax: r.effBeforeTax,
     approxShown: r.approxShown, rangeShown: r.rangeShown, snapshotAtError2: r.snapshotAtError2,
     mV1: r.mV1, shadowScoreV1: r.shadowScoreV1,
   };
 }
 
 /**
- * The v2 fields of a stored summary, validated (or null when broken). The final score and the shown multiplier
- * are recomputed (recomputeRecordScore); the other record fields are kept as stored when well-formed.
+ * The v2 fields of a stored summary, validated (or null when broken). The final score, the shown multiplier and the
+ * multiplier before the tool tax are recomputed (recomputeRecordScore), never read from the stored entry; the other
+ * record fields are kept as stored when well-formed.
  */
 function cleanV2Fields(summary, level, multiplier) {
   const { errors, toolTaxPct } = summary;
@@ -542,8 +544,7 @@ function cleanV2Fields(summary, level, multiplier) {
     kBeforeFirstError: isInt(summary.kBeforeFirstError, 0, 5) ? summary.kBeforeFirstError : null,
     errorLog: Array.isArray(summary.errorLog) ? summary.errorLog.filter(isObject).map((e) => ({ ...e })) : [],
     toolsUsed: Array.isArray(summary.toolsUsed) ? summary.toolsUsed.filter(isObject).map((e) => structuredClone(e)) : [],
-    effBeforeTax: Number.isFinite(summary.effBeforeTax) ? summary.effBeforeTax : null,
-    secondShieldRuleApplied: shieldsBroken >= 2,
+    effBeforeTax: scored.effBeforeTax,
     approxShown: shown(summary.approxShown), rangeShown: shown(summary.rangeShown),
     snapshotAtError2: errors >= 2 ? cleanSnap : null,
     mV1: isValidMultiplier(summary.mV1, level) ? summary.mV1 : null,

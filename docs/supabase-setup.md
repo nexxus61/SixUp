@@ -33,11 +33,11 @@ database password somewhere safe (the game never needs it).
    one transaction (a function's result columns cannot be changed in place) and touches no table or row; running it
    again is safe. (Run 004 on its own after 005 and it stops with *cannot change return type of existing function*,
    changing nothing: run 001 first, or simply run 005 again.)
-   Then do the **security packages 006 and 007** below. The full order is **001 → 002 → 003 → 004 → 005 → 006 →
-   `daily_multipliers.sql` → 007**; whenever 001 is run again, run 002, 004, 005, 006 and 007 after it, whenever 002 is
-   run again, run 006 after it, and whenever 005 is run again, run 007 after it (001 and 002 bring back the older
-   `check_run()`, 001 also the open DELETE policies, 001 and 005 the leaderboards without the 48-hour window; the
-   multiplier table keeps its rows).
+   Then do the **security packages 006 and 007** and **migration 008** below. The full order is **001 → 002 → 003 → 004 →
+   005 → 006 → `daily_multipliers.sql` → 007 → 008**; whenever 001 is run again, run 002, 004, 005, 006, 007 and 008 after
+   it, whenever 002 is run again, run 006 and 008 after it, and whenever 005 is run again, run 007 after it (001 and 002
+   bring back the older `check_run()`, 001 also the open DELETE policies and the old second-shield rule of the score, 001
+   and 005 the leaderboards without the 48-hour window; the multiplier table keeps its rows).
 3. **Security package 006** — three steps, in this order, each in its own **New query**:
 
    **a. Pre-check** (only reads). Every row must say `ok = true`:
@@ -149,7 +149,75 @@ database password somewhere safe (the game never needs it).
    drop trigger if exists daily_runs_restore_time on public.daily_runs;
    drop trigger if exists daily_runs_released on public.daily_runs;
    ```
-5. Check:
+5. **Migration 008, one multiplier rule for every level (v2.9.0)** — run it right when the v2.9.0 pull request is merged
+   to `main`, so that the game and the leaderboards show the same scores. A few minutes between the two do no harm in
+   either order: the server scores every upload itself, and the game computes the scores it shows itself. Until v2.8.1 a
+   2nd broken shield (Easy / Medium) set the multiplier to ×1.00; now only the base score decides (above 400: the
+   multiplier bonus), and the runs stored under the old rule get their new score. Three steps, each in its own **New
+   query**:
+
+   **a. Preview** (only reads). Every run that will change, with its old and its new score; no other run is touched, and
+   no score goes down. After the migration the same query lists 0 rows:
+
+   ```sql
+   select r.puzzle_date, r.mode, left(r.user_id::text, 8) as player, r.errors, r.base_score,
+          m.max_multiplier, r.tool_tax_pct,
+          r.effective_multiplier as old_multiplier, (s.shown_pct / 100.0)::numeric(6,2) as new_multiplier,
+          r.final_score as old_score, f.final_score as new_score, f.final_score - r.final_score as gain
+   from public.daily_runs r
+   left join sixup_private.daily_multipliers d on d.puzzle_date = r.puzzle_date and d.mode = r.mode
+   cross join lateral (select coalesce(d.max_multiplier, r.max_multiplier) as max_multiplier) m
+   cross join lateral (select 100 + ((round(m.max_multiplier * 100)::int - 100) * (r.base_score - 400) + 300) / 600 as eff_pct) e
+   cross join lateral (select (e.eff_pct * (100 - r.tool_tax_pct) + 50) / 100 as shown_pct) s
+   cross join lateral (select (r.base_score * s.shown_pct + 50) / 100 as final_score) f
+   where r.scoring_version = 2 and r.mode in ('easy', 'medium') and r.errors >= 2 and r.base_score > 400
+     and r.puzzle_date between sixup_private.epoch_date() and sixup_private.utc_today()
+     and (r.effective_multiplier, r.final_score) is distinct from (s.shown_pct / 100.0, f.final_score)
+   order by r.puzzle_date, r.mode, r.final_score desc;
+   ```
+
+   **b. The migration**:
+   [`supabase/migrations/008_remove_second_shield_penalty.sql`](../supabase/migrations/008_remove_second_shield_penalty.sql).
+   It ends with "Success. No rows returned". One transaction, safe to run again (a second run changes 0 rows). It needs
+   001 to 006; 007 may run before or after it.
+
+   **c. Check** (only reads). Every row must say `ok = true`:
+
+   ```sql
+   with c (n, check_name, found, expected) as (
+     select 1, 'Medium x1.65, 757 points, 2 errors (won): x1.39',
+            (select final_score from sixup_private.score_v2('medium', 757, 2, 1.65, 0)), 1052
+     union all
+     select 2, 'Medium x1.65, 663 points, partial: x1.28',
+            (select final_score from sixup_private.score_v2('medium', 663, 4, 1.65, 0)), 849
+     union all
+     select 3, 'Medium x1.65, 343 points, partial: x1.00',
+            (select final_score from sixup_private.score_v2('medium', 343, 4, 1.65, 0)), 343
+     union all
+     select 4, 'Stored runs since the launch with another score than the rule gives',
+            (select count(*)::int from public.daily_runs r
+             cross join lateral sixup_private.score_v2(r.mode, r.base_score, r.errors, r.max_multiplier, r.tool_tax_pct) s
+             where r.puzzle_date >= sixup_private.epoch_date()
+               and (r.effective_multiplier, r.final_score) is distinct from (s.shown_pct / 100.0, s.final_score)), 0
+     union all
+     select 5, 'Client roles that can call score_v2()',
+            has_function_privilege('anon', 'sixup_private.score_v2(text, integer, integer, numeric, integer)', 'execute')::int
+            + has_function_privilege('authenticated', 'sixup_private.score_v2(text, integer, integer, numeric, integer)', 'execute')::int, 0
+   )
+   select check_name, found, expected, found = expected as ok from c order by n;
+   ```
+
+   Not touched: `created_at` (so the 48-hour window and the order of a tie stay), `record_json` (the player's own copy;
+   no score is read from it) and `telemetry_v2` (what the game reported on that day; the export scores it again).
+
+   **To take 008 back** — only together with a game version that has the old rule — run 001, 002, 004, 005, 006 and 007
+   again and let the server score those runs once more:
+
+   ```sql
+   update public.daily_runs set errors = errors
+   where mode in ('easy', 'medium') and errors >= 2 and base_score > 400 and puzzle_date >= sixup_private.epoch_date();
+   ```
+6. Check:
    - **Table Editor** shows `profiles`, `daily_runs` and `telemetry_v2`, each marked **RLS enabled**;
    - **Database → Functions** shows `get_leaderboard_daily`, `get_leaderboard_weekly` and `get_leaderboard_monthly`
      (the helpers live in the private schema `sixup_private`, which the API does not expose);
@@ -159,15 +227,16 @@ database password somewhere safe (the game never needs it).
      `daily_runs_delete_guest` and `telemetry_v2_delete_guest`.
 
 To try a change of the SQL first, run [`supabase/tests/007_leaderboard_window.sql`](../supabase/tests/007_leaderboard_window.sql)
-with `psql` on an empty local Postgres (never on Supabase; its header has the commands): it runs every migration, plays the
-cases of 007 and checks that 006 still holds.
+and [`supabase/tests/008_remove_second_shield_penalty.sql`](../supabase/tests/008_remove_second_shield_penalty.sql) with
+`psql`, each on its own empty local Postgres database (never on Supabase; their headers have the commands): they run the
+migrations, play the cases of 007 and 008 and check that 006 still holds.
 
 What the SQL guarantees:
 
 | Rule | How |
 |---|---|
 | A player reads and writes only their own rows | RLS on all three tables, policies `… = (select auth.uid())`; no access for `anon` |
-| A score is never trusted | A trigger recomputes `final_score` and `effective_multiplier` of every run from `base_score`, `errors`, `max_multiplier` and `tool_tax_pct` with the exact v2 integer rules (400 threshold, shields 2 / 2 / 1, tax 10 / 7 / 4 %), and rejects impossible runs: a future date, a base score outside its band, a multiplier off its level's grid, a tax without tools, a record of another day or level. Since 006 it also replaces `max_multiplier` with the day's real one (`sixup_private.daily_multipliers`); it corrects and never rejects for that, because the client drops a rejected upload for good. It cannot prove that a hand was really played: a made-up base score inside its band still passes, now capped at the day's real maximum |
+| A score is never trusted | A trigger recomputes `final_score` and `effective_multiplier` of every run from `base_score`, `errors`, `max_multiplier` and `tool_tax_pct` with the exact v2 integer rules (the multiplier bonus above 400 points, since 008 whatever the number of broken shields; tax 10 / 7 / 4 %), and rejects impossible runs: a future date, a base score outside its band, a multiplier off its level's grid, a tax without tools, a record of another day or level. Since 006 it also replaces `max_multiplier` with the day's real one (`sixup_private.daily_multipliers`); it corrects and never rejects for that, because the client drops a rejected upload for good. It cannot prove that a hand was really played: a made-up base score inside its band still passes, now capped at the day's real maximum |
 | One result per player, day and level | `unique (user_id, puzzle_date, mode)`; the client sends with "ignore duplicates", so the first result is kept. No player may UPDATE a run, and since 006 only a guest session may DELETE its own rows (the hand-over to an existing account needs it); for a Google / email account a DELETE matches 0 rows |
 | Late results stay personal | Since 007 a leaderboard counts a run only when it reached the server within 48 hours after its puzzle day (day D ends at 00:00 UTC of D + 1, so before 00:00 UTC of D + 3), by the server's own `created_at`. A later run is stored and comes back to the player like any other (Archive, Stats, streaks). When a guest moves to an existing account, the private table `sixup_private.released_runs` gives each run its first upload time back, once and only for the same result; it holds the guest's id, the day, the level, two times and a hash, and an unused entry ends after 30 days |
 | Stored text and JSON stay small and visible | Size limits on every JSON column (006: `snapshot_at_error2` at most 4 KB); nicknames of 2–20 characters without `<`, `>`, control, invisible or direction-changing characters (006; the game's own list is stricter) |
@@ -398,6 +467,7 @@ Sandbox never writes saves or uploads anything, so nothing on the server depends
 | `cloud-job-dropped` with code `23514` in the log | The server refused an impossible run (see the table in step 1) |
 | `cloud-job-early` in the log, a score stays "waiting to sync" | The device's clock is ahead of UTC: the score goes up when its day starts (v2.8.1); set the device's date and time to automatic |
 | "Sign in with this link?" after a reset email | The link was opened in a browser that did not ask for it, or more than an hour later: **Sign In** if the account is the player's own |
+| A 2-error win or a partial hand on Easy / Medium scores more in the game than on the leaderboards | `008_remove_second_shield_penalty.sql` has not run, or 001 ran again after it (run the files of the order in step 1 again). The other way round, the player's app is still v2.8.1 or older: one tap on **Update** |
 | A finished day is in the Archive and Stats but not on the leaderboards | Its result reached the server more than 48 hours after the puzzle day (the device was offline): it stays a personal result (007) |
 | A guest's weekly or monthly score is gone after moving to an account | The triggers of 007 are missing: run the check of step 1.4 c, then 007 again |
 | 006 stops with `check constraint … is violated by some row` | A stored row breaks a new limit and nothing was changed: run the pre-check of step 1.3 and clean that row first |

@@ -46,16 +46,28 @@ class ScoringParityTest(unittest.TestCase):
         # (mode, base, errors, mPct, {taxed tools: (shownPct, final)}) — docs/game-rules.md §8
         examples = [
             ("easy", 976, 0, 120, {1: (107, 1044), 0: (119, 1161)}),
-            ("medium", 743, 2, 180, {1: (93, 691), 0: (100, 743)}),
+            ("medium", 743, 2, 180, {1: (136, 1010), 0: (146, 1085)}),
             ("hard", 863, 1, 230, {2: (184, 1588), 1: (192, 1657), 0: (200, 1726)}),
             ("hard", 492, 2, 230, {1: (115, 566), 0: (120, 590)}),
             ("easy", 1000, 0, 100, {2: (80, 800)}),
-            ("medium", 688, 3, 195, {0: (100, 688)}),
+            ("medium", 688, 4, 195, {0: (146, 1004)}),
         ]
         for mode, base, errors, m_pct, cases in examples:
             for tools, (shown, final) in cases.items():
                 got = et.score_v2(mode, base, errors, m_pct, tools * et.TOOL_TAX_PCT[mode])
                 self.assertEqual((got["shown_pct"], got["final"]), (shown, final), (mode, base, tools))
+
+    def test_one_multiplier_rule_for_every_level_and_number_of_errors(self):
+        # v2.9.0: only base > 400 opens the bonus (the reference values of applyScoringV2, Medium ×1.65)
+        for base, errors, eff, final in [(847, 1, 148, 1254), (757, 2, 139, 1052), (663, 4, 128, 849), (343, 4, 100, 343)]:
+            got = et.score_v2("medium", base, errors, 165, 0)
+            self.assertEqual((got["eff_pct"], got["final"]), (eff, final), (base, errors))
+        for mode in et.MODES:
+            for base in (0, 400, 401, 688, 757, 1000):
+                scores = {tuple(et.score_v2(mode, base, errors, 180, 0).values()) for errors in range(et.MAX_ERRORS[mode] + 1)}
+                self.assertEqual(len(scores), 1, (mode, base))
+            with self.assertRaises(ValueError):
+                et.score_v2(mode, 500, et.MAX_ERRORS[mode] + 1, 180, 0)
 
     def test_taxed_tools_reads_current_and_legacy_rates(self):
         self.assertEqual([et.taxed_tools(c, "hard") for c in (0, 4, 8, 12, 24)], [0, 1, 2, 1, 2])
@@ -78,10 +90,20 @@ class PrepareHandsTest(unittest.TestCase):
 
     def test_untaxed_final_is_recomputed_and_mismatches_flagged(self):
         medium = [h["tax_free_final_v2"] for h in self.hands if h["mode"] == "medium"]
-        self.assertEqual(medium, [1728, 743, 1398, 500, 1800])
+        self.assertEqual(medium, [1728, 1085, 1398, 565, 1800])
         flagged = [h for h in self.hands if h["reported_mismatch"]]
         self.assertEqual(len(flagged), 1)
         self.assertEqual((flagged[0]["tax_free_final_v2"], flagged[0]["tax_free_final_reported"]), (2300, 9999))
+
+    def test_a_hand_reported_under_the_old_shield_rule_is_rescored_and_no_mismatch(self):
+        # hands 1 and 3 of the fixture: 2 and 3 errors on Medium, reported ×1.00 by a client before v2.9.0
+        self.assertEqual([(h["tax_free_final_reported"], h["tax_free_final_v2"], h["reported_mismatch"])
+                          for h in (self.hands[1], self.hands[3])], [(743, 1085, False), (500, 565, False)])
+        row = dict(self.rows[1], tax_free_final_v2=1085)
+        self.assertFalse(et.prepare_hands([row])[0][0]["reported_mismatch"], "a v2.9.0 client reports the new score")
+        self.assertTrue(et.prepare_hands([dict(row, tax_free_final_v2=744)])[0][0]["reported_mismatch"])
+        one_error = dict(self.rows[2], tax_free_final_v2=863)
+        self.assertTrue(et.prepare_hands([one_error])[0][0]["reported_mismatch"], "1 error always had its bonus")
 
     def test_derived_fields(self):
         first = self.hands[0]
@@ -89,9 +111,9 @@ class PrepareHandsTest(unittest.TestCase):
         self.assertTrue(first["bonus_active"])
         self.assertEqual(first["b_times_a"], 936.96)
         self.assertEqual(first["f_minus_110s"], -142.0)
-        second_shield = self.hands[1]                       # Medium, 2 errors: the 2nd-shield rule, no bonus
-        self.assertFalse(second_shield["bonus_active"])
-        self.assertEqual(second_shield["b_times_a"], 0.0)
+        two_errors = self.hands[1]                          # Medium, 2 errors: base 743 > 400, so the bonus is active
+        self.assertTrue(two_errors["bonus_active"])
+        self.assertAlmostEqual(two_errors["b_times_a"], 743 * 343 / 600, places=4)
         taxed = self.hands[2]                               # Medium, 1 tool (7 %)
         self.assertEqual((taxed["taxed_tools"], taxed["final_v2"], taxed["tax_free_final_v2"]), (1, 1303, 1398))
 
@@ -107,8 +129,9 @@ class PrepareHandsTest(unittest.TestCase):
         self.assertEqual(len(hands), 7)
         self.assertTrue(all(not h["won"] for h in hands))
         self.assertEqual([h["shields_broken"] for h in hands], [2, 2, 2, 1, 1, 2, 1])
-        medium = hands[1]                                   # 2nd-shield rule: no bonus, final = base (as the server)
-        self.assertEqual((medium["bonus_active"], medium["tax_free_final_v2"]), (False, 628))
+        medium = hands[1]                                   # Medium above 400: ×1.30 → 816 (as the server, v2.9.0)
+        self.assertEqual((medium["bonus_active"], medium["tax_free_final_v2"]), (True, 816))
+        self.assertEqual((hands[2]["bonus_active"], hands[2]["tax_free_final_v2"]), (False, 60))
         hard = hands[3]                                     # Hard keeps its bonus above 400: ×1.47 → 910
         self.assertEqual((hard["bonus_active"], hard["tax_free_final_v2"]), (True, 910))
         self.assertEqual(hands[4]["tax_free_final_v2"], 30)
@@ -134,10 +157,10 @@ class DeltaMTest(unittest.TestCase):
     def test_fixture_value_matches_the_formula(self):
         hands, _ = et.prepare_hands(et.load_fixture(FIXTURE))
         report = et.delta_m_report(hands, iterations=400, seed=7)
-        # Σ(F − 1.10·S) = −376; Σ_active(B·a) = 976·0.96 + 863·463/600 + 1000·1
-        expected = 376 / (976 * 0.96 + 863 * 463 / 600 + 1000)
+        # Σ(F − 1.10·S) = +31; Σ_active(B·a) = every hand above 400, whatever its errors
+        expected = -31 / (976 * 0.96 + 743 * 343 / 600 + 863 * 463 / 600 + 500 * 100 / 600 + 1000)
         self.assertAlmostEqual(report["delta_m"], expected, places=5)
-        self.assertEqual((report["hands"], report["players"], report["active_hands"]), (5, 3, 3))
+        self.assertEqual((report["hands"], report["players"], report["active_hands"]), (5, 3, 5))
         lo, hi = report["ci95"]
         self.assertLessEqual(lo, report["delta_m"])
         self.assertGreaterEqual(hi, report["delta_m"])

@@ -609,9 +609,9 @@ const resultEntry = (dayNumber, puzzle, state) => ({
 /** Phase 4B-5: the v2 record fields of a finished game for its history entry. */
 function v2RecordFields(summary) {
   const { scoringVersion, errors, shieldsBroken, kBeforeFirstError, errorLog, toolsUsed, toolTaxPct, effBeforeTax,
-          secondShieldRuleApplied, approxShown, rangeShown, snapshotAtError2, mV1, shadowScoreV1 } = summary;
+          approxShown, rangeShown, snapshotAtError2, mV1, shadowScoreV1 } = summary;
   return { scoringVersion, errors, shieldsBroken, kBeforeFirstError, errorLog, toolsUsed, toolTaxPct, effBeforeTax,
-           secondShieldRuleApplied, approxShown, rangeShown, snapshotAtError2, mV1, shadowScoreV1 };
+           approxShown, rangeShown, snapshotAtError2, mV1, shadowScoreV1 };
 }
 
 /** A finished real Daily game goes into the Stats history (never Practice, never Sandbox). */
@@ -847,7 +847,7 @@ function handleLock(slotIndex) {
       ...(isV2Puzzle(state.puzzle) ? {
         scoringVersion: 2, errors: state.result.errors, won: state.result.won, toolTaxPct: state.result.toolTaxPct,
         blindMode: Boolean(state.blindMode), blindWrong: event.blindWrong ?? null,
-        secondShieldRuleApplied: state.result.secondShieldRuleApplied, shadowScoreV1: state.result.shadowScoreV1,
+        shadowScoreV1: state.result.shadowScoreV1,
       } : {}),
     });
     if (app.sandbox && app.puzzle.difficulty) app.sandboxGames.set(app.puzzle.difficulty, state);

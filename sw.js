@@ -4,7 +4,7 @@
 // The app version (SemVer). Keep it equal to APP_VERSION in src/version.js (a test checks it): bump both for every
 // release. The cache is named after it, so a new release installs a fresh cache and the old one is removed when the
 // new worker takes over.
-const APP_VERSION = "2.8.1";
+const APP_VERSION = "2.9.0";
 
 // Registered by src/pwa.js as ./sw.js, so its scope is the folder that holds index.html: the site root locally
 // and /SixUp/ on GitHub Pages. Every path here is relative to this file (no root-absolute path anywhere).
