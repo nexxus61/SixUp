@@ -973,10 +973,6 @@ html.has-update-banner .toast { bottom: calc(18px + env(safe-area-inset-bottom, 
 
 .pill--blind { border-style: dashed; border-color: var(--slate); }
 
-.finish__rule-note {
-  margin: 2px 0 0; font-size: 13px; font-weight: 650; color: var(--amber-text); text-align: center;
-}
-
 /* ---------------------------------------------------------------- breakpoints */
 /* Phone (< 640px): dialogs open as bottom sheets */
 @media (max-width: 639.98px) {

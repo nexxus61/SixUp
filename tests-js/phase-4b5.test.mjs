@@ -1,4 +1,4 @@
-// SixUp 4B-5 tests — scoring v2 (shields per level, tool tax, second-shield rule, integer percent arithmetic,
+// SixUp 4B-5 tests — scoring v2 (shields per level, tool tax, integer percent arithmetic,
 // the 6 end-to-end examples of docs/game-rules.md, the v1 shadow score and old saves) and the tactical tools
 // (exact / approximate value, shifted range, pairwise compare: 365 days × 18 cards over all 31 categories,
 // negative values, the JS side of the Python rounding parity check). No network, no DOM.
@@ -14,7 +14,7 @@ import {
   applyMultiplier, applyScoringV2, BAND_B, BONUS_THRESHOLD, computeBaseScoreV1Parts, computeBaseScoreV2,
   calculateScore, computeFinalScore, computeFinalScoreV2, computeShadowScoreV1, DIFFICULTY_LEVELS, halfUp, LEGACY_SCORING_VERSION,
   MAX_PARTIAL_BASE, MAX_TAXED_TOOLS, multiplierRange, PARTIAL_WEIGHTS, percentileRanks, PERFECT_BASE, PERFECT_SPEED,
-  recomputeRecordScore, SCORING_VERSION, SECOND_SHIELD_EFF, SECOND_SHIELD_EFF_PCT, secondShieldRuleApplies,
+  recomputeRecordScore, SCORING_VERSION,
   MAX_ERRORS, SHIELD_DIRECTIONAL, shieldsBrokenFor, SHIELDS_MAX, speedFactor, taxedToolsFromPct, TOOL_TAX_PCT, LEGACY_TOOL_TAX_PCT, VALUE_TOOL, W_F, W_K,
 } from "../src/engine/index.js";
 import {
@@ -67,8 +67,8 @@ function* partialHands(errors) {
 const EXAMPLES = [
   { name: "1 — Easy ×1.20, perfect in 25 s, 1 tool", mode: "easy", mPct: 120,
     hand: { won: true, errors: 0, t: 25 }, base: 976, finals: { 1: 1044, 0: 1161 }, shownPct: { 1: 107, 0: 119 } },
-  { name: "2 — Medium ×1.80, 2 errors won (second-shield rule), 1 tool", mode: "medium", mPct: 180,
-    hand: { won: true, errors: 2, k: 1, t: 40 }, base: 743, finals: { 1: 691, 0: 743 }, shownPct: { 1: 93, 0: 100 } },
+  { name: "2 — Medium ×1.80, 2 errors won keeps the bonus (v2.9.0), 1 tool", mode: "medium", mPct: 180,
+    hand: { won: true, errors: 2, k: 1, t: 40 }, base: 743, finals: { 1: 1010, 0: 1085 }, shownPct: { 1: 136, 0: 146 } },
   { name: "3 — Hard ×2.30, 1 error won, 2 tools", mode: "hard", mPct: 230,
     hand: { won: true, errors: 1, k: 3, t: 18 }, base: 863, finals: { 2: 1588, 1: 1657, 0: 1726 },
     shownPct: { 2: 184, 1: 192, 0: 200 } },
@@ -77,8 +77,8 @@ const EXAMPLES = [
     shownPct: { 1: 115, 0: 120 } },
   { name: "5 — Easy ×1.00, perfect, 2 tools (×0.80)", mode: "easy", mPct: 100,
     hand: { won: true, errors: 0, t: 8 }, base: 1000, finals: { 2: 800 }, shownPct: { 2: 80 } },
-  { name: "6 — Medium ×1.95, partial at the 3rd error (eff 1.00)", mode: "medium", mPct: 195,
-    hand: { won: false, errors: 3, s: 4, p: 14, l: 4, t: 10 }, base: 688, finals: { 0: 688 }, shownPct: { 0: 100 } },
+  { name: "6 — Medium ×1.95, the best partial hand keeps the bonus (v2.9.0)", mode: "medium", mPct: 195,
+    hand: { won: false, errors: 3, s: 4, p: 14, l: 4, t: 10 }, base: 688, finals: { 0: 1004 }, shownPct: { 0: 146 } },
 ];
 
 test("4B-5 constants: one source for the v2 rules", () => {
@@ -90,8 +90,6 @@ test("4B-5 constants: one source for the v2 rules", () => {
   assert.deepEqual([...BAND_B], [790, 700]);
   assert.deepEqual({ ...PARTIAL_WEIGHTS }, { slot: 140, pair: 2, lock: 15, speed: 40 });
   assert.equal(BONUS_THRESHOLD, 400);
-  assert.equal(SECOND_SHIELD_EFF, 1);
-  assert.equal(SECOND_SHIELD_EFF_PCT, 100);
   assert.deepEqual({ ...TOOL_TAX_PCT }, { easy: 10, medium: 7, hard: 4 });
   assert.deepEqual({ ...LEGACY_TOOL_TAX_PCT }, { easy: 3, medium: 8, hard: 12 });
   assert.deepEqual({ ...VALUE_TOOL }, { easy: "exact", medium: "approx", hard: "range" });
@@ -142,7 +140,7 @@ test("4B-5 bands never overlap: partial ≤ 688 < 700 ≤ b2 ≤ 789 < 790 ≤ b
   assert.throws(() => computeBaseScoreV2({ won: true, errors: 0, t: -1 }), RangeError);
 });
 
-test("4B-5 the 6 end-to-end examples (1044, 691, 1588, 566, 800, 688) reproduce exactly", () => {
+test("4B-5 the 6 end-to-end examples (1044, 1010, 1588, 566, 800, 1004) reproduce exactly", () => {
   for (const ex of EXAMPLES) {
     for (const [tools, final] of Object.entries(ex.finals)) {
       const r = computeFinalScoreV2({ ...ex.hand, taxedTools: Number(tools) }, ex.mode, ex.mPct);
@@ -152,7 +150,7 @@ test("4B-5 the 6 end-to-end examples (1044, 691, 1588, 566, 800, 688) reproduce 
       assert.equal(r.final, Math.floor((r.base * r.shownPct + 50) / 100));
     }
   }
-  // Example 1 shows "×1.07 (incl. −10% tool)"; example 2 is the second-shield rule
+  // Example 1 shows "×1.07 (incl. −10% tool)"
   const ex1 = computeFinalScoreV2({ won: true, errors: 0, t: 25, taxedTools: 1 }, "easy", 120);
   assert.deepEqual([ex1.effPct, ex1.toolTaxPct, ex1.shownPct, ex1.effShown], [119, 10, 107, 1.07]);
   // Example 3 with 2 tools: C = 8, ×1.84; Example 5: C = 20, ×0.80
@@ -160,43 +158,34 @@ test("4B-5 the 6 end-to-end examples (1044, 691, 1588, 566, 800, 688) reproduce 
   assert.deepEqual([ex3.effPct, ex3.toolTaxPct, ex3.shownPct, ex3.final], [200, 8, 184, 1588]);
   const ex5 = computeFinalScoreV2({ ...EXAMPLES[4].hand, taxedTools: 2 }, "easy", 100);
   assert.deepEqual([ex5.effPct, ex5.toolTaxPct, ex5.shownPct, ex5.final], [100, 20, 80, 800]);
+  // Example 2: 2 broken shields, and still the multiplier of its base score
   const ex2 = computeFinalScoreV2({ ...EXAMPLES[1].hand, taxedTools: 1 }, "medium", 180);
-  assert.equal(ex2.secondShieldRuleApplied, true);
-  assert.equal(ex2.effPct, 100);
-  // Example 6: without the second-shield rule the old gap paid 688 × 1.46 = 1004
-  const loophole = 100 + Math.floor(((195 - 100) * (688 - 400) + 300) / 600);
-  assert.equal(Math.floor((688 * loophole + 50) / 100), 1004);
-  assert.equal(computeFinalScoreV2(EXAMPLES[5].hand, "medium", 195).final, 688);
+  assert.deepEqual([ex2.shieldsBroken, ex2.effPct, ex2.toolTaxPct, ex2.shownPct], [2, 146, 7, 136]);
+  // Example 6, the best partial hand, still loses to the lowest 2-error win of the same day (700 × 1.48)
+  const lowestWin = computeFinalScoreV2({ won: true, errors: 2, k: 0, t: 1e9 }, "medium", 195);
+  assert.deepEqual([lowestWin.base, lowestWin.final], [700, 1036]);
+  assert.ok(computeFinalScoreV2(EXAMPLES[5].hand, "medium", 195).final < lowestWin.final);
 });
 
-test("4B-5 Easy / Medium partial at the 3rd error and 2-error wins score eff = 1.00 (never above 789)", () => {
+test("4B-5 Easy / Medium with 2 broken shields: 2-error wins and partial hands follow the base score (v2.9.0)", () => {
   for (const mode of ["easy", "medium"]) {
     for (const mPct of mPcts(mode)) {
-      for (const h of partialHands(3)) {
+      const brake = (base) => (base > 400 ? 100 + Math.floor(((mPct - 100) * (base - 400) + 300) / 600) : 100);
+      for (const h of [...partialHands(3), ...wonHands(2)]) {
         const r = computeFinalScoreV2(h, mode, mPct);
-        assert.equal(r.effPct, 100);
-        assert.equal(r.secondShieldRuleApplied, true);
-        assert.equal(r.final, r.base);
-        assert.ok(r.final <= 688);
-      }
-      for (const h of wonHands(2)) {
-        const r = computeFinalScoreV2(h, mode, mPct);
-        assert.equal(r.effPct, 100);
-        assert.ok(r.final <= 789);
+        assert.deepEqual([r.shieldsBroken, r.effPct, r.shownPct], [2, brake(r.base), brake(r.base)]);
+        assert.equal(r.final, Math.floor((r.base * r.effPct + 50) / 100));
+        assert.ok(r.final >= r.base);
       }
     }
-    assert.equal(secondShieldRuleApplies(2, mode), true);
-    assert.equal(secondShieldRuleApplies(1, mode), false);
   }
 });
 
 test("4B-5 Hard: the 2nd error ends the hand and a base above 400 keeps the multiplier bonus", () => {
-  assert.equal(secondShieldRuleApplies(2, "hard"), false);
   for (const h of partialHands(2)) {
     for (const mPct of mPcts("hard")) {
       const r = computeFinalScoreV2(h, "hard", mPct);
       assert.equal(r.shieldsBroken, 1);
-      assert.equal(r.secondShieldRuleApplied, false);
       if (r.base > 400 && mPct > 100) assert.ok(r.effPct > 100 || r.base < 403, `${r.base} ×${mPct}`);
       if (r.base <= 400) assert.equal(r.effPct, 100);
     }
@@ -207,7 +196,7 @@ test("4B-5 Hard: the 2nd error ends the hand and a base above 400 keeps the mult
   // a partial hand has more errors than shields: Hard 2 (pre-4B-5c) or 3..7 (blind), Easy / Medium 3 or 4..8
   for (let errors = 2; errors <= MAX_ERRORS.hard; errors += 1) {
     const r = computeFinalScoreV2({ won: false, errors, s: 1, p: 5, l: 1, t: 30 }, "hard", 200);
-    assert.deepEqual([r.shieldsBroken, r.secondShieldRuleApplied], [1, false]);
+    assert.equal(r.shieldsBroken, 1);
   }
   assert.throws(() => computeFinalScoreV2({ won: false, errors: 8, s: 1, p: 5, l: 1, t: 30 }, "hard", 200), RangeError);
   assert.throws(() => computeFinalScoreV2({ won: false, errors: 1, s: 1, p: 5, l: 1, t: 30 }, "hard", 200), RangeError);
@@ -356,10 +345,10 @@ test("4B-5 old saves keep their rules: no scoringVersion → v1 brake, no thresh
   // v2 save: base, errors and the stored tool tax
   const v2 = recomputeRecordScore({ scoringVersion: 2, difficulty: "hard", baseScore: 863, maxMultiplier: 2.3,
                                     errors: 1, toolTaxPct: 8 });
-  assert.deepEqual(v2, { scoringVersion: 2, finalScore: 1588, effectiveMultiplier: 1.84, toolTaxPct: 8 });
+  assert.deepEqual(v2, { scoringVersion: 2, finalScore: 1588, effectiveMultiplier: 1.84, toolTaxPct: 8, effBeforeTax: 2 });
   const v2b = recomputeRecordScore({ scoringVersion: 2, difficulty: "medium", baseScore: 743, maxMultiplier: 1.65,
                                      errors: 2, toolTaxPct: 7 });
-  assert.equal(v2b.finalScore, 691);
+  assert.deepEqual([v2b.finalScore, v2b.effectiveMultiplier, v2b.effBeforeTax], [944, 1.27, 1.37]);   // v2.9.0
   // a 4B-5 save (3 / 8 / 12 per tool) keeps its tool count and is rescored at the current tax
   const legacy = recomputeRecordScore({ scoringVersion: 2, difficulty: "hard", baseScore: 863, maxMultiplier: 2.3,
                                         errors: 1, toolTaxPct: 24 });
@@ -815,21 +804,24 @@ test("4B-5 a won hand: b = 0 / 1 / 2 bands, k, the shadow score and the finished
   const mPct = multiplierPct(easy.multiplier);
   assert.equal(s.result.finalScore, computeFinalScoreV2({ won: true, errors: 0, t: 25 }, "easy", mPct).final);
   assert.equal(s.result.shadowScoreV1, computeShadowScoreV1({ won: true, errors: 0, k: 4, t: 25 }, easy.mV1).finalScore);
-  // two errors, then won: 700 band, second-shield rule, snapshot used by the shadow score
+  // two errors, then won: 700 band with the bonus of its base score, snapshot used by the shadow score
   s = createGameState(easy, { startedAtMs: T0 });
   s = lockRight(s, 0, T0 + 1000);
   s = lockWrong(s, T0 + 2000).state;
   s = lockWrong(s, T0 + 3000).state;
   for (let i = 1; i < 5; i += 1) s = lockRight(s, i, T0 + 40_000);
   const r = s.result;
-  assert.deepEqual([r.won, r.errors, r.kBeforeFirstError, r.secondShieldRuleApplied, r.effectiveMultiplier], [true, 2, 1, true, 1]);
+  assert.deepEqual([r.won, r.errors, r.kBeforeFirstError, r.shieldsBroken], [true, 2, 1, 2]);
+  const scored = computeFinalScoreV2({ won: true, errors: 2, k: 1, t: 40 }, "easy", mPct);
+  assert.deepEqual([r.effectiveMultiplier, r.finalScore], [scored.effShown, scored.final]);
+  assert.ok(mPct === 100 || r.effectiveMultiplier > 1);
   assert.equal(r.baseScore, computeBaseScoreV2({ won: true, errors: 2, k: 1, t: 40 }));
   assert.ok(r.baseScore >= 700 && r.baseScore <= 789);
   assert.equal(r.shadowScoreV1, computeShadowScoreV1({ won: true, errors: 2, k: 1, t: 40,
                                                        snapshotAtError2: r.snapshotAtError2 }, easy.mV1).finalScore);
   const view = getPublicView(s);
   assert.equal(view.finalScore, r.finalScore);
-  assert.equal(view.secondShieldRuleApplied, true);
+  assert.equal(view.shieldsBroken, 2);
   assert.equal(view.scoringVersion, 2);
   assert.match(view.shareText, /💥 2\/2 shields/);
   assert.doesNotMatch(view.shareText, /🔍/);
@@ -909,10 +901,11 @@ test("4B-5 saves: a v2 game round-trips (errors, snapshot, tools); edits are rej
   const saved = JSON.parse(backing.getItem(key)).summary;
   for (const field of ["baseScore", "accuracy", "maxMultiplier", "effectiveMultiplier", "finalScore", "bonusThreshold",
                        "scoringVersion", "errors", "shieldsBroken", "kBeforeFirstError", "errorLog", "toolsUsed",
-                       "toolTaxPct", "effBeforeTax", "secondShieldRuleApplied", "approxShown", "rangeShown",
+                       "toolTaxPct", "effBeforeTax", "approxShown", "rangeShown",
                        "snapshotAtError2", "mV1", "shadowScoreV1"]) {
     assert.ok(field in saved, field);
   }
+  assert.equal("secondShieldRuleApplied" in saved, false, "gone with its rule (v2.9.0)");
   assert.equal(saved.effectiveMultiplier, done.result.effectiveMultiplier);
   assert.deepEqual(Object.keys(saved.errorLog[0]), ["lockIndex", "cardId", "distance", "direction"]);
   assert.deepEqual(Object.keys(saved.toolsUsed[0]), ["type", "targets", "result", "taxPct", "refunded", "usedAtSec"]);
@@ -953,7 +946,7 @@ test("4B-5b a history entry saved at the 4B-5 tax (3 / 8 / 12 per tool) keeps it
   const easy = cleanHistoryEntry(entry("easy", 1.2, 976, 0, 3));            // 1 tool at −3 %
   assert.deepEqual([easy.toolTaxPct, easy.finalScore, easy.effectiveMultiplier], [10, 1044, 1.07]);
   const medium = cleanHistoryEntry(entry("medium", 1.8, 743, 2, 16));       // 2 tools at −8 %
-  assert.deepEqual([medium.toolTaxPct, medium.finalScore], [14, 639]);
+  assert.deepEqual([medium.toolTaxPct, medium.finalScore], [14, 936]);
   assert.equal(cleanHistoryEntry(entry("hard", 2.3, 863, 1, 8)).finalScore, 1588, "current rate");
   for (const bad of [5, 36, undefined, "8"]) assert.equal(cleanHistoryEntry(entry("hard", 2.3, 863, 1, bad)), null, `${bad}`);
 });
@@ -1025,8 +1018,8 @@ function installFakeDom() {
   return () => { delete globalThis.Node; delete globalThis.document; };
 }
 
-test("4B-5c Easy / Medium: blind mode after the 2nd shield, every blind lock right → b = 2 win (700–789, eff 1.00)", async () => {
-  const { secondShieldNoteKey, blindResultText } = await import("../src/ui/screens.js");
+test("4B-5c Easy / Medium: blind mode after the 2nd shield, every blind lock right → b = 2 win (700–789, bonus on)", async () => {
+  const { blindResultText } = await import("../src/ui/screens.js");
   for (const { level, puzzle } of v2Day().levels.filter((l) => l.level !== "hard")) {
     const blind = toBlind(puzzle, { right: 1 });
     assert.deepEqual([blind.errors, blind.blindMode, blind.correctLocks], [2, true, 1]);
@@ -1042,59 +1035,59 @@ test("4B-5c Easy / Medium: blind mode after the 2nd shield, every blind lock rig
     assert.deepEqual([r.won, r.errors, r.shieldsBroken, r.kBeforeFirstError, r.correctLocks], [true, 2, 2, 1, 1]);
     assert.ok(r.baseScore >= 700 && r.baseScore <= 789, `${level} b = 2 base ${r.baseScore}`);
     assert.equal(r.baseScore, computeBaseScoreV2({ won: true, errors: 2, k: 1, t: 40 }));
-    assert.deepEqual([r.secondShieldRuleApplied, r.effectiveMultiplier, r.finalScore], [true, 1, r.baseScore]);
+    const scored = computeFinalScoreV2({ won: true, errors: 2, k: 1, t: 40 }, level, multiplierPct(puzzle.multiplier));
+    assert.deepEqual([r.effectiveMultiplier, r.finalScore], [scored.effShown, scored.final]);
     assert.equal(r.shadowScoreV1, computeShadowScoreV1({ won: true, errors: 2, k: 1, t: 40,
                                                          snapshotAtError2: r.snapshotAtError2 }, puzzle.mV1).finalScore);
     const view = getPublicView(done);
     assert.equal(view.correctCount, 6);
     assert.match(view.shareText, /💥 2\/2 shields/);
-    assert.equal(secondShieldNoteKey(view), "finish.secondShield");
     assert.equal(blindResultText(view), "Blind locks: 5 of 5 right");
   }
 });
 
-test("4B-5c Easy / Medium: a wrong blind lock → partial (≤ 688, eff 1.00; the 2nd-shield note only above 400)", async () => {
-  const { secondShieldNoteKey, blindResultText } = await import("../src/ui/screens.js");
+test("4B-5c Easy / Medium: a wrong blind lock → partial (≤ 688, bonus above 400, ×1.00 below)", async () => {
+  const { blindResultText } = await import("../src/ui/screens.js");
   for (const { level, puzzle } of v2Day().levels.filter((l) => l.level !== "hard")) {
     // 3 right locks, 2 shields, then one swapped pair: s = 4, p = 14, ℓ = 3 → base above 400
     const high = finishBlind(toBlind(puzzle, { right: 3 }), T0 + 30_000, { swaps: 1 });
     const r = high.state.result;
-    assert.deepEqual([r.won, r.errors, r.shieldsBroken, r.secondShieldRuleApplied], [false, 4, 2, true]);
+    assert.deepEqual([r.won, r.errors, r.shieldsBroken], [false, 4, 2]);
     assert.equal(high.events.at(-1).blindWrong, 2, "a swapped pair is two wrong blind locks");
     assert.deepEqual(r.errorLog.slice(2).map((e) => e.blind), [true, true]);
     assert.equal(r.correctCount, 4);
     assert.equal(r.baseScore, computeBaseScoreV2({ won: false, errors: 4, s: 4, p: 14, l: 3, t: 30 }));
     assert.ok(r.baseScore > 400 && r.baseScore <= MAX_PARTIAL_BASE, `${level} partial ${r.baseScore}`);
-    assert.deepEqual([r.effectiveMultiplier, r.finalScore], [1, r.baseScore]);
+    const scored = computeFinalScoreV2({ won: false, errors: 4, s: 4, p: 14, l: 3, t: 30 }, level, multiplierPct(puzzle.multiplier));
+    assert.deepEqual([r.effectiveMultiplier, r.finalScore], [scored.effShown, scored.final]);
+    assert.ok(level === "easy" || r.effectiveMultiplier > 1, "a Medium partial above 400 keeps its bonus");
     assert.equal(r.snapshotAtError2.l, 3, "Easy / Medium keep the snapshot of the 2nd error");
     assert.equal(r.shadowScoreV1, computeShadowScoreV1({ won: false, errors: 4, k: 3, t: 30,
                                                          snapshotAtError2: r.snapshotAtError2 }, puzzle.mV1).finalScore);
     const view = getPublicView(high.state);
     assert.match(view.shareText, /💥 Out of shields/);
-    assert.equal(secondShieldNoteKey(view), "finish.secondShieldLost");
     assert.equal(blindResultText(view), "Blind locks: 1 of 3 right");
-    // no right lock and every blind lock wrong: errors = MAX_ERRORS, base far below 400 → no note
+    // no right lock and every blind lock wrong: errors = MAX_ERRORS, base far below 400 → ×1.00
     const low = finishBlind(toBlind(puzzle, { right: 0 }), T0 + 30_000, { swaps: 3 }).state;
     assert.deepEqual([low.result.won, low.result.errors, low.result.correctCount, low.result.correctLocks],
       [false, MAX_ERRORS[level], 0, 0]);
     assert.ok(low.result.baseScore <= 400);
     assert.equal(low.result.effectiveMultiplier, 1);
-    assert.equal(secondShieldNoteKey(getPublicView(low)), null);
-    // with tools the shown multiplier is the tax only (eff 1.00)
+    assert.equal(low.result.finalScore, low.result.baseScore);
+    // a tool taxes the bonus of the base score
     let taxed = toBlind(puzzle, { right: 3 });
     taxed = useGameTool(taxed, { type: VALUE_TOOL[level], targets: [taxed.slots[openSlotsOf(taxed)[0]].cardId] }, T0 + 20_000).state;
     const tr = finishBlind(taxed, T0 + 30_000, { swaps: 1 }).state.result;
-    assert.equal(tr.effectiveMultiplier, (100 - TOOL_TAX_PCT[level]) / 100);
+    assert.equal(tr.effectiveMultiplier, Math.floor((scored.effPct * (100 - TOOL_TAX_PCT[level]) + 50) / 100) / 100);
   }
 });
 
-test("4B-5c Hard: blind mode after the only shield; all right → b = 1 (790–879, bonus on); wrong → partial (bonus above 400)", async () => {
-  const { secondShieldNoteKey } = await import("../src/ui/screens.js");
+test("4B-5c Hard: blind mode after the only shield; all right → b = 1 (790–879, bonus on); wrong → partial (bonus above 400)", () => {
   const hard = v2Day().levels[2].puzzle;
   const blind = toBlind(hard, { right: 1 });
   assert.deepEqual([blind.errors, blind.blindMode, blind.snapshotAtError2], [1, true, null]);
   const won = finishBlind(blind, T0 + 20_000).state.result;
-  assert.deepEqual([won.won, won.errors, won.shieldsBroken, won.secondShieldRuleApplied], [true, 1, 1, false]);
+  assert.deepEqual([won.won, won.errors, won.shieldsBroken], [true, 1, 1]);
   assert.ok(won.baseScore >= 790 && won.baseScore <= 879, `b = 1 base ${won.baseScore}`);
   assert.equal(won.baseScore, computeBaseScoreV2({ won: true, errors: 1, k: 1, t: 20 }));
   assert.ok(won.effectiveMultiplier > 1, "Hard keeps its multiplier bonus");
@@ -1103,7 +1096,7 @@ test("4B-5c Hard: blind mode after the only shield; all right → b = 1 (790–8
 
   const lost = finishBlind(blind, T0 + 20_000, { swaps: 1 }).state;
   const r = lost.result;
-  assert.deepEqual([r.won, r.errors, r.shieldsBroken, r.secondShieldRuleApplied, r.correctLocks], [false, 3, 1, false, 1]);
+  assert.deepEqual([r.won, r.errors, r.shieldsBroken, r.correctLocks], [false, 3, 1, 1]);
   assert.equal(r.baseScore, computeBaseScoreV2({ won: false, errors: 3, s: 4, p: 14, l: 1, t: 20 }));
   assert.ok(r.baseScore > 400 && r.effectiveMultiplier > 1, "a Hard partial above 400 keeps its bonus");
   assert.equal(r.finalScore, computeFinalScoreV2({ won: false, errors: 3, s: 4, p: 14, l: 1, t: 20 }, "hard",
@@ -1112,7 +1105,6 @@ test("4B-5c Hard: blind mode after the only shield; all right → b = 1 (790–8
   assert.deepEqual(r.snapshotAtError2, { s: 4, p: 14, l: 1, t: 20 });
   assert.equal(r.shadowScoreV1, computeShadowScoreV1({ won: false, errors: 3, k: 1, t: 20,
                                                        snapshotAtError2: r.snapshotAtError2 }, hard.mV1).finalScore);
-  assert.equal(secondShieldNoteKey(getPublicView(lost)), null, "no 2nd-shield rule on Hard");
   const worst = finishBlind(toBlind(hard, { right: 0 }), T0 + 20_000, { swaps: 3 }).state.result;
   assert.deepEqual([worst.won, worst.errors], [false, MAX_ERRORS.hard]);
 });
@@ -1214,7 +1206,9 @@ test("4B-5c compatibility: a v2 hand saved before blind mode (checked locks afte
   const out = lockWrong(s, T0 + 25_000);
   assert.deepEqual([out.event.type, out.event.finished], ["out-of-shields", true]);
   const r = out.state.result;
-  assert.deepEqual([r.won, r.errors, r.correctLocks, r.secondShieldRuleApplied, r.effectiveMultiplier], [false, 3, 2, true, 1]);
+  assert.deepEqual([r.won, r.errors, r.correctLocks, r.shieldsBroken], [false, 3, 2, 2]);
+  const scored = applyScoringV2({ baseScore: r.baseScore, errors: 3 }, "easy", multiplierPct(easy.multiplier));
+  assert.deepEqual([r.effectiveMultiplier, r.finalScore], [scored.effShown, scored.final], "one multiplier rule (v2.9.0)");
   // saved without blindMode (an old save) → loads under the old rule, the same result
   for (const state of [out.state, mid]) {
     store.saveGame({ dayNumber: 5, mode: "daily", state });
@@ -1255,15 +1249,11 @@ test("4B-5c UI: Practice / Sandbox finish heading, the toast is cleared on finis
     for (const [key, text] of Object.entries({
       "modes.titlePractice": "DİĞER PRATİK SEVİYELERİ",
       "board.blindStrip": "Kalkan bitti · Kör mod: kilitler el sonunda açılır",
-      "finish.secondShield": "2. kalkan eli kurtardı, çarpan bonusu uygulanmadı.",
-      "finish.secondShieldLost": "2 kalkan kırıldığı için çarpan bonusu uygulanmadı.",
     })) {
       assert.equal(TR[key], text, key);
     }
     i18n.use("en");
     assert.equal(i18n.t("board.blindStrip"), "No shields left · Blind mode: locks reveal at finish");
-    assert.equal(i18n.t("finish.secondShield"), "2nd shield saved the run; multiplier bonus disabled.");
-    assert.equal(i18n.t("finish.secondShieldLost"), "Multiplier bonus disabled after 2 broken shields.");
   } finally {
     restore();
   }
@@ -1285,7 +1275,7 @@ test("4B-5c UI: Practice / Sandbox finish heading, the toast is cleared on finis
 
 test("4B-5c docs: the rules, How to Play and CLAUDE.md describe blind mode", async () => {
   const rules = readFileSync(join(ROOT, "docs", "game-rules.md"), "utf8");
-  for (const phrase of ["blind mode", "blind-locked", "MAX_ERRORS", "Multiplier bonus disabled after 2 broken shields."]) {
+  for (const phrase of ["blind mode", "blind-locked", "MAX_ERRORS", "Blind locks: 3 of 4 right"]) {
     assert.ok(rules.includes(phrase), `game-rules.md: ${phrase}`);
   }
   const { i18n } = await import("../src/i18n/index.js");

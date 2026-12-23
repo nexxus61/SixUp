@@ -85,7 +85,7 @@ function resultEntry(day, puzzle, state) {
     finishedAtMs: state.finishedAtMs, difficulty: puzzle.difficulty, multiplier: puzzle.multiplier,
     difficultyStars: puzzle.difficultyStars, bonusThreshold: state.result.bonusThreshold,
     ...Object.fromEntries(["scoringVersion", "errors", "shieldsBroken", "kBeforeFirstError", "errorLog", "toolsUsed",
-      "toolTaxPct", "effBeforeTax", "secondShieldRuleApplied", "approxShown", "rangeShown", "snapshotAtError2", "mV1",
+      "toolTaxPct", "effBeforeTax", "approxShown", "rangeShown", "snapshotAtError2", "mV1",
       "shadowScoreV1"].map((k) => [k, summary[k]])),
   };
 }

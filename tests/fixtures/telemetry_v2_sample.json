@@ -1,5 +1,5 @@
 {
- "_comment": "Phase 4C-1 test fixture: telemetry_v2 rows as PostgREST returns them (synthetic players). Medium: F = 1728, 743, 1398, 500, 1800; S = 1700, 640, 1380, 480, 1750. The hard 1000-point row reports a wrong tax_free_final_v2 (9999, flagged; its multiplier arrives as a string). The last two rows are skipped: an unknown level and a multiplier off the 0.05 grid.",
+ "_comment": "Phase 4C-1 test fixture: telemetry_v2 rows as PostgREST returns them (synthetic players). Medium: F = 1728, 1085, 1398, 565, 1800; S = 1700, 640, 1380, 480, 1750. The Medium rows with 2 and 3 errors report 743 and 500, the untaxed score of a client before v2.9.0 (x1.00 after the 2nd broken shield). The hard 1000-point row reports a wrong tax_free_final_v2 (9999, flagged; its multiplier arrives as a string). The last two rows are skipped: an unknown level and a multiplier off the 0.05 grid.",
  "rows": [
   {
    "id": "00000000-0000-0000-0000-000000000000",

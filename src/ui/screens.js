@@ -153,19 +153,6 @@ function finishScore(view) {
     String(view.finalScore), h("small", { text: t("finish.pts") }));
 }
 
-/**
- * The finish note on the 2nd-shield rule (Phase 4B-5c), or null when none is due:
- *   won with the 2nd-shield rule                 → "2nd shield saved the run; multiplier bonus disabled."
- *   partial with the 2nd-shield rule, base > 400 → "Multiplier bonus disabled after 2 broken shields."
- *   partial with base ≤ 400                      → no note (below 400 there is no multiplier bonus anyway).
- */
-export function secondShieldNoteKey(view) {
-  if (view?.scoringVersion !== 2 || !view.secondShieldRuleApplied) return null;
-  if (view.won) return "finish.secondShield";
-  const threshold = Number.isInteger(view.bonusThreshold) ? view.bonusThreshold : 400;
-  return view.score.total > threshold ? "finish.secondShieldLost" : null;
-}
-
 /** "Blind locks: 3 of 4 right" for a hand that ended in blind mode (Phase 4B-5c), else null. */
 export function blindResultText(view) {
   const blind = (view?.slots ?? []).filter((slot) => slot.lockState === "blind-locked");
@@ -222,7 +209,6 @@ export function renderFinish({ view, onShareResult, onShareCard, variant = scree
   const note = variant === "sandbox" || variant === "practice" ? t(`finish.note.${variant}`) : null;
   const v2 = view.scoringVersion === 2;
   const clean = v2 ? view.errors === 0 : view.shieldIntact;
-  const noteKey = secondShieldNoteKey(view);
   const blindText = v2 ? blindResultText(view) : null;
   const shield = v2
     ? h("span", { class: `pill ${clean ? "pill--shield" : "pill--broken"}`, id: "finish-shield", text: shieldResultText(view) })
@@ -241,8 +227,7 @@ export function renderFinish({ view, onShareResult, onShareCard, variant = scree
           `${i18n.levelUpper(view.difficulty)} `,
           h("span", { class: "pill__stars", "aria-hidden": "true", text: starsText(view.difficultyStars) }),
           ` · ${upToText(view.multiplier)}`),
-        h("p", { class: "finish__math", id: "finish-math", text: multiplierEquationText(view) }),
-        noteKey ? h("p", { class: "finish__rule-note", id: "second-shield-note", text: t(noteKey) }) : null)
+        h("p", { class: "finish__math", id: "finish-math", text: multiplierEquationText(view) }))
       : null,
     Number.isInteger(officialScore)
       ? h("p", { class: "finish__synced", id: "official-score", text: t("finish.officialScore", { score: officialScore }) })
@@ -294,7 +279,6 @@ const countdownLine = () => h("p", { class: "countdown", id: "countdown" },
  * time and level buttons, with a note instead of the card list. Share Card is offered only when the 6 tiles are known.
  */
 function renderRecord({ view, onShareResult, onShareCard, modes = null }) {
-  const noteKey = secondShieldNoteKey(view);
   return h("section", { class: "finish finish--record", id: "record-summary", "aria-labelledby": "finish-score" },
     view.won && view.errors === 0
       ? h("div", { class: "finish__logo" }, createLogoBadge({ size: 56, label: t("finish.perfectLogo") }))
@@ -306,8 +290,7 @@ function renderRecord({ view, onShareResult, onShareCard, modes = null }) {
         `${i18n.levelUpper(view.difficulty)} `,
         h("span", { class: "pill__stars", "aria-hidden": "true", text: starsText(view.difficultyStars) }),
         ` · ${upToText(view.multiplier)}`),
-      h("p", { class: "finish__math", id: "finish-math", text: multiplierEquationText(view) }),
-      noteKey ? h("p", { class: "finish__rule-note", id: "second-shield-note", text: t(noteKey) }) : null),
+      h("p", { class: "finish__math", id: "finish-math", text: multiplierEquationText(view) })),
     h("div", { class: "finish__meta" },
       h("span", { class: `pill ${view.errors === 0 ? "pill--shield" : "pill--broken"}`, id: "finish-shield",
                   text: shieldResultText(view) }),
